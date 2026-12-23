@@ -40,7 +40,7 @@ A box is ticked only after the work was checked. Rules: [CLAUDE.md](CLAUDE.md). 
 
 On `main`: Claude B builds the app, Claude C writes the lessons, Claude A inspects. Contracts are version 0.
 
-- [ ] App shell and lesson engine built, with all seven step types.
+- [x] App shell and lesson engine built, with all seven step types.
 - [ ] Three genuine lessons created.
 - [ ] One foundational mathematics lesson.
 - [ ] One linear algebra lesson.
