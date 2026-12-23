@@ -1,56 +1,60 @@
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 
-const verify = (...args: string[]) =>
-  spawnSync('.venv/bin/python', ['scripts/verify-answers.py', ...args], { encoding: 'utf8' });
+/** Not `spawnSync`: it blocks the other tests of this file while their time already runs. */
+const run = (command: string, ...args: string[]) =>
+  new Promise<{ status: unknown; stdout: string; stderr: string }>(done =>
+    execFile(command, args, (error, stdout, stderr) => done({ status: error ? error.code : 0, stdout, stderr })),
+  );
+const verify = (...args: string[]) => run('.venv/bin/python', 'scripts/verify-answers.py', ...args);
 
 const questionIds = (dir: string): string[] => {
   const { steps, rules } = JSON.parse(readFileSync(`${dir}/lessons/checks.json`, 'utf8'));
   return [...steps.map((step: { id: string }) => step.id), ...rules.map((_: unknown, index: number) => `rules/${index}`)];
 };
 
-test.concurrent('proves every valid answer', () => {
-  const run = verify('--strict', 'tests/fixtures/answers/valid');
-  expect(run.stderr).toBe('');
+test.concurrent('proves every valid answer', async () => {
+  const result = await verify('--strict', 'tests/fixtures/answers/valid');
+  expect(result.stderr).toBe('');
   // Two of the fixture steps have nothing to calculate.
-  expect(run.stdout).toContain(`passed: ${questionIds('tests/fixtures/answers/valid').length - 2} answer(s)`);
-  expect(run.status).toBe(0);
+  expect(result.stdout).toContain(`passed: ${questionIds('tests/fixtures/answers/valid').length - 2} answer(s)`);
+  expect(result.status).toBe(0);
 });
 
-test.concurrent('rejects every invalid answer and says where it is', () => {
+test.concurrent('rejects every invalid answer and says where it is', async () => {
   const dir = 'tests/fixtures/answers/invalid';
-  const run = verify(dir);
-  const rejected = [...run.stderr.matchAll(/question (\S+)/g)].map(match => match[1]);
+  const result = await verify(dir);
+  const rejected = [...result.stderr.matchAll(/question (\S+)/g)].map(match => match[1]);
   expect(rejected).toEqual(questionIds(dir));
-  expect(run.stderr).toContain(
+  expect(result.stderr).toContain(
     'error lessons/checks.json\n' +
       '  unit unit.fixture, lesson lesson.invalid, question step.wrong-sum\n' +
       '  expected 6, verification gives 5\n',
   );
-  expect(run.status).toBe(1);
+  expect(result.status).toBe(1);
 });
 
-test.concurrent('covers boss battles, the placement test and book examples', () => {
-  const run = verify('tests/fixtures/content/valid');
-  expect(run.stdout).toContain('passed: 10 answer(s)');
+test.concurrent('covers boss battles, the placement test and book examples', async () => {
+  const result = await verify('tests/fixtures/content/valid');
+  expect(result.stdout).toContain('passed: 10 answer(s)');
 });
 
-test.concurrent('empty content passes normally and fails in strict mode', () => {
+test.concurrent('empty content passes normally and fails in strict mode', async () => {
   const empty = mkdtempSync(join(tmpdir(), 'empty-content-'));
-  expect(verify(empty).status).toBe(0);
-  expect(verify('--strict', empty).status).toBe(1);
+  expect((await verify(empty)).status).toBe(0);
+  expect((await verify('--strict', empty)).status).toBe(1);
 });
 
-test.concurrent('refuses to run outside the project .venv', () => {
-  const run = spawnSync('python3', ['scripts/verify-answers.py'], { encoding: 'utf8' });
-  expect(run.status).toBe(1);
-  expect(run.stderr).toContain('npm run setup');
+test.concurrent('refuses to run outside the project .venv', async () => {
+  const result = await run('python3', 'scripts/verify-answers.py');
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain('npm run setup');
 });
 
-test.concurrent('random numbers catch a wrong formula without any algebra', () => {
+test.concurrent('random numbers catch a wrong formula without any algebra', async () => {
   const code = [
     'import runpy, sympy as sp',
     'verifier = runpy.run_path("scripts/verify-answers.py")',
@@ -61,5 +65,5 @@ test.concurrent('random numbers catch a wrong formula without any algebra', () =
     'except verifier["Mismatch"]:',
     '    print("caught")',
   ].join('\n');
-  expect(spawnSync('.venv/bin/python', ['-c', code], { encoding: 'utf8' })).toMatchObject({ stdout: 'caught\n', stderr: '' });
+  expect(await run('.venv/bin/python', '-c', code)).toMatchObject({ stdout: 'caught\n', stderr: '' });
 });
