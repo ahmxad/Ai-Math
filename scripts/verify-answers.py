@@ -8,6 +8,7 @@ through a fixed table of operations; content is never evaluated as code.
 """
 
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -19,6 +20,8 @@ import sympy as sp  # noqa: E402  (after the .venv check, so a global SymPy is n
 
 # Keeps a typo such as 9^9^9 from hanging the check.
 MAX_EXPONENT = 1000
+# The same numbers in every run, so that a failure can be repeated.
+SEED = 20261223
 
 UNARY = {
     "neg": lambda a: -a,
@@ -127,6 +130,27 @@ def require_equal(expected, actual):
         raise Mismatch(expected, sp.simplify(actual))
 
 
+def try_numbers(expected, actual):
+    """Compares two formulas at random numbers: a second opinion that does not trust `simplify`."""
+    variables = sorted(expected.free_symbols | actual.free_symbols, key=str)
+    if not variables:
+        return
+    numbers = random.Random(SEED)
+    tried = 0
+    for _ in range(60):
+        at = {
+            v: sp.Rational(numbers.randint(1 if v.is_positive else -30, 30), numbers.randint(1, 6)) for v in variables
+        }
+        left, right = (sp.N(side.subs(at, simultaneous=True), 40) for side in (expected, actual))
+        if not (left.is_real and right.is_real and left.is_finite and right.is_finite):
+            continue  # For example a division by zero: the formula says nothing here.
+        if abs(left - right) > sp.Float("1e-25", 40) * (1 + abs(left)):
+            raise Mismatch(f"{left} at {at}", right)
+        tried += 1
+    if tried < 10:
+        raise SpecError(f"only {tried} of 60 random numbers could be tried, list the variables in `positive`")
+
+
 def run_check(check):
     """Verifies one AnswerCheck and returns the proven answer."""
     kind = check.get("kind") if isinstance(check, dict) else None
@@ -164,6 +188,7 @@ def run_check(check):
     if actual.has(sp.nan, sp.zoo, sp.oo, -sp.oo):
         raise SpecError("the expression is undefined at this point")
     require_equal(expected, actual)
+    try_numbers(expected, actual)
     return expected
 
 
@@ -229,10 +254,18 @@ def verify_mcq(step):
 
 
 def verify_tap_build(step):
-    # shortcut: proves the statement, not that the tokens spell it; the reviewer compares the two.
+    # shortcut: proves the statements, not that the tokens spell them; the reviewer compares the two.
     if step["verification"]["kind"] != "machine":
         return 0
     run_check(step["verification"]["check"])
+    for mistake in step.get("mistakes", ()):
+        if mistake["check"] is None:
+            continue
+        try:
+            run_check(mistake["check"])
+        except Mismatch:
+            continue
+        raise Mismatch(f"mistake {mistake['order']} to be false", "a true statement")
     return 1
 
 
@@ -328,6 +361,11 @@ def verify_step(step):
     return VERIFIERS[step["type"]](step)
 
 
+def verify_rule(rule):
+    run_check(rule["check"])
+    return 1
+
+
 def verify_example(block):
     if "check" not in block:
         return 0
@@ -348,6 +386,8 @@ def questions(content):
     for path, lesson in read("lessons/**/*.json"):
         for step in lesson["steps"]:
             yield path, lesson["unitId"], lesson["id"], step["id"], verify_step, step
+        for index, rule in enumerate(lesson.get("rules", ())):
+            yield path, lesson["unitId"], lesson["id"], f"rules/{index}", verify_rule, rule
     for path, boss in read("bosses/**/*.json"):
         for step in boss["steps"]:
             yield path, "-", boss["id"], step["id"], verify_step, step

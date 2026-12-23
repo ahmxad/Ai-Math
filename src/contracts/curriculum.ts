@@ -1,5 +1,5 @@
 /**
- * Curriculum contracts, DRAFT version 0.
+ * Curriculum contracts, version 1.
  *
  * Everything here is plain JSON. `npm run validate:content` type-checks each file in
  * `src/content` against these types, so this file is the only schema.
@@ -7,7 +7,7 @@
  * Text convention: fields named `latex` hold pure LaTeX. Any other string may embed
  * inline formulas as `$...$`; a literal dollar sign is written `\$`.
  */
-export const CONTRACT_VERSION = 0;
+export const CONTRACT_VERSION = 1;
 
 // ---------------------------------------------------------------- identifiers
 
@@ -265,6 +265,11 @@ export interface TapBuildStep extends QuestionBase {
   readonly mistakes: readonly {
     readonly order: readonly string[];
     readonly feedback: MistakeFeedback;
+    /**
+     * What this order says: the verifier proves it false. `null` when it says nothing, such as
+     * "+ 1 =". Required with machine verification.
+     */
+    readonly check?: AnswerCheck | null;
   }[];
   readonly fallbackFeedback: MistakeFeedback;
   readonly verification: Verification;
@@ -398,6 +403,13 @@ export interface LessonMetadata {
   readonly estimatedMinutes: number;
 }
 
+/** A general rule that the lesson states. SymPy proves it and also tries it on random numbers. */
+export interface GeneralRule {
+  /** Exactly as a step shows it. */
+  readonly latex: string;
+  readonly check: AnswerCheck;
+}
+
 /** `src/content/lessons/**.json` */
 export interface Lesson {
   readonly id: LessonId;
@@ -413,6 +425,7 @@ export interface Lesson {
   readonly usesSymbolIds: readonly SymbolId[];
   readonly aiApplications: readonly [AiApplication, ...AiApplication[]];
   readonly bookSectionIds: readonly SectionId[];
+  readonly rules?: readonly GeneralRule[];
   readonly steps: readonly [LessonStep, ...LessonStep[]];
 }
 

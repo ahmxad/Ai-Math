@@ -1,3 +1,4 @@
+import { lessons, openLesson, playStep } from './play.ts';
 import { expect, test } from './test.ts';
 
 test('the home page fits a phone and its navigation can be tapped', async ({ page }) => {
@@ -39,4 +40,46 @@ test('Dexie stores and reads data in this browser', async ({ page }) => {
     return item.name;
   });
   expect(name).toBe('saved');
+});
+
+test('progress saved by version 0 is kept and brought up to date', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('h1').waitFor();
+  const instant = '2026-12-23T08:00:00.000Z';
+  const node = { mastery: 'learning', attemptCount: 1, bestScore: 1, completedAt: instant, lastPractisedAt: instant };
+  const progress = {
+    schemaVersion: 0, createdAt: instant, updatedAt: instant, xp: 0, level: 1, coins: 0,
+    streak: { currentDays: 0, longestDays: 0, lastActiveDate: null, freezesOwned: 0, frozenDates: [] },
+    boosters: [], badges: {}, claimedChests: {}, attempts: [], reviews: [], migrations: [],
+    nodes: { [lessons[0]!.nodeId]: { status: 'completed', ...node } },
+  };
+  /** Writes when given a record, and returns what is saved. */
+  const saved = (record?: unknown) =>
+    page.evaluate(
+      record =>
+        new Promise<{ schemaVersion: number; progress: { nodes: object } }>((done, fail) => {
+          const open = indexedDB.open('ai-math-quest');
+          open.onerror = () => fail(open.error);
+          open.onsuccess = () => {
+            const store = open.result.transaction('progress', 'readwrite').objectStore('progress');
+            if (record) store.put(record);
+            const read = store.get('learner');
+            read.onsuccess = () => (open.result.close(), done(read.result));
+          };
+        }),
+      record,
+    );
+  await saved({ id: 'learner', schemaVersion: 0, progress });
+  await page.reload();
+  await expect(page.getByText(`1 of ${lessons.length} lessons finished`)).toBeVisible();
+
+  // The next answer writes the new version, with the old progress still in it.
+  const second = lessons[1]!;
+  await openLesson(page, second);
+  for (const step of second.steps) {
+    await playStep(page, step, false);
+    if (step.type !== 'story') break;
+  }
+  await expect.poll(async () => (await saved()).schemaVersion).toBe(1);
+  expect(Object.keys((await saved()).progress.nodes)).toEqual([lessons[0]!.nodeId, second.nodeId]);
 });
