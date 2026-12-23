@@ -62,4 +62,5 @@ A letter without a parameter has no value, and the curve cannot be drawn.
 
 `npm run build` and then `npm run screenshots -- <folder> [lesson-slug ...]` photographs every step at
 390 px in the light and the dark theme. Give each axis at most ten whole steps, so that one box is one
-step and a slope looks as steep as it is.
+step and a slope looks as steep as it is. A graph
+gets equal units only when its height range is 0.55 to 1.3 times its width range, so prefer square ranges.
