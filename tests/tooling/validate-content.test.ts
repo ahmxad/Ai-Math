@@ -1,0 +1,105 @@
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { validateContent } from '../../scripts/validate-content.ts';
+
+const VALID = 'tests/fixtures/content/valid';
+
+/** Validates a copy of the valid fixture after changing the value at `pointer` in `file`. */
+async function problemsAfter(file: string, pointer: string, value: unknown): Promise<readonly string[]> {
+  const dir = mkdtempSync(join(tmpdir(), 'content-'));
+  try {
+    cpSync(VALID, dir, { recursive: true });
+    const path = join(dir, file);
+    const data = JSON.parse(readFileSync(path, 'utf8'));
+    const keys = pointer.split('/');
+    const last = keys.pop() ?? '';
+    const parent = keys.reduce((node, key) => node[key], data);
+    if (value === undefined) delete parent[last];
+    else parent[last] = value;
+    writeFileSync(path, JSON.stringify(data));
+    return (await validateContent(dir)).problems;
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
+
+test('accepts valid content, also in strict mode', async () => {
+  expect(await validateContent(VALID, true)).toEqual({ problems: [], fileCount: 11 });
+});
+
+const LESSON = 'lessons/adding.json';
+const CONCEPTUAL = { kind: 'conceptual', rationale: 'Fixture.' };
+
+test.concurrent.each<[name: string, file: string, pointer: string, value: unknown, expected: RegExp]>([
+  // A. unique ids
+  ['duplicate symbol id', 'glossary/cdot.json', 'id', 'symbol.plus', /glossary\/plus\.json#\/id: duplicate id "symbol\.plus", first declared at glossary\/cdot\.json#\/id/],
+  ['duplicate lesson id', 'lessons/dots.json', 'id', 'lesson.adding', /duplicate id "lesson\.adding"/],
+  ['duplicate node id', 'manifest.json', 'nodes/1/id', 'node.adding', /manifest\.json#\/nodes\/1\/id: duplicate id/],
+  ['duplicate step id', LESSON, 'steps/1/id', 'step.story', /duplicate step id/],
+  ['badly formed id', 'badges/first.json', 'id', 'badge.First One', /must look like/],
+  // B. formulas
+  ['malformed latex field', LESSON, 'steps/0/latex', '\\frac{1}{', /lessons\/adding\.json#\/steps\/0\/latex: invalid LaTeX/],
+  ['malformed inline formula', LESSON, 'steps/0/prompt', 'See $x^$ here', /#\/steps\/0\/prompt: invalid LaTeX/],
+  ['unbalanced dollar', LESSON, 'steps/0/prompt', 'It costs $5', /unbalanced/],
+  // C. symbols
+  ['dangling symbol', LESSON, 'usesSymbolIds', ['symbol.none'], /"symbol\.none" does not exist/],
+  ['dangling related symbol', 'glossary/plus.json', 'relatedSymbolIds', ['symbol.none'], /glossary\/plus\.json#\/relatedSymbolIds\/0/],
+  ['symbol without Decoder entry', LESSON, 'steps/0/latex', '\\sum x', /"\\sum" has no Symbol Decoder entry/],
+  // D. prerequisite graph
+  ['missing prerequisite', 'manifest.json', 'nodes/1/prerequisites', ['node.none'], /prerequisite "node\.none" of "node\.dots" does not exist/],
+  ['cycle', 'manifest.json', 'nodes/1/prerequisites', ['node.boss'], /prerequisite cycle: node\.dots -> node\.boss -> node\.dots/],
+  ['locked forever', 'manifest.json', 'nodes/1/prerequisites', ['node.boss'], /"node\.chest" can never be unlocked/],
+  ['root with prerequisites', 'manifest.json', 'nodes/0/prerequisites', ['node.dots'], /root node "node\.adding" must not have prerequisites/],
+  ['undeclared root', 'manifest.json', 'nodes/1/prerequisites', [], /"node\.dots" has no prerequisites but is not listed/],
+  ['core path behind a branch', 'manifest.json', 'nodes/1/prerequisites', ['node.extra'], /which is on the optional branch "branch\.extra"/],
+  ['disconnected branch', 'manifest.json', 'nodes/4/branchId', null, /no node connects branch "branch\.extra"/],
+  // E. references
+  ['lesson with unknown unit', LESSON, 'unitId', 'unit.none', /lessons\/adding\.json#\/unitId: "unit\.none" does not exist/],
+  ['node with unknown lesson', 'manifest.json', 'nodes/0/content/lessonId', 'lesson.none', /"lesson\.none" does not exist/],
+  ['lesson without a node', 'manifest.json', 'nodes/0/content/lessonId', 'lesson.dots', /no map node shows "lesson\.adding"/],
+  ['prerequisite lesson that comes later', LESSON, 'prerequisiteLessonIds', ['lesson.dots'], /does not come before this lesson/],
+  ['section with unknown lesson', 'book/basics.json', 'sections/0/lessonIds', ['lesson.none'], /book\/basics\.json#\/sections\/0\/lessonIds\/0/],
+  ['chapter with unknown unit', 'book/basics.json', 'unitId', 'unit.none', /book\/basics\.json#\/unitId/],
+  ['chest with unknown node', 'manifest.json', 'chests/0/nodeId', 'node.none', /#\/chests\/0\/nodeId/],
+  ['boss with unknown node', 'bosses/first.json', 'nodeId', 'node.none', /bosses\/first\.json#\/nodeId/],
+  ['badge with unknown boss', 'badges/first.json', 'criterion/bossId', 'boss.none', /badges\/first\.json#\/criterion\/bossId/],
+  ['placement with unknown objective', 'placement-test.json', 'groups/0/questions/0/diagnosesObjectiveIds', ['objective.none'], /"objective\.none" does not exist/],
+  ['placement without a start from zero', 'placement-test.json', 'zeroStartNodeId', 'node.dots', /must be a root node/],
+  // F. answer specifications
+  ['missing check', LESSON, 'steps/5/check', undefined, /lessons\/adding\.json:\d+: does not match Lesson/],
+  ['calculable mcq marked conceptual', LESSON, 'steps/1/verification', CONCEPTUAL, /#\/steps\/1: is calculable/],
+  ['calculable build marked conceptual', LESSON, 'steps/3/verification', CONCEPTUAL, /#\/steps\/3: is calculable/],
+  ['calculable pairs marked conceptual', LESSON, 'steps/4/verification', CONCEPTUAL, /#\/steps\/4: is calculable/],
+  ['calculable lines marked conceptual', LESSON, 'steps/7/verification', CONCEPTUAL, /#\/steps\/7: is calculable/],
+  ['choice without a value', LESSON, 'steps/1/choices/1/value', undefined, /every choice needs a `value`/],
+  ['line without a check', LESSON, 'steps/7/lines/0/check', undefined, /every line needs a `check`/],
+  ['unknown token in the answer', LESSON, 'steps/3/answers/0', ['three'], /token "three" does not exist/],
+  // Shape, from the TypeScript contracts
+  ['step without a visual', LESSON, 'steps/0/visual', undefined, /does not match Lesson/],
+  ['wrong choice without feedback', LESSON, 'steps/1/choices/1/feedback', undefined, /does not match Lesson/],
+  ['unknown field', LESSON, 'steps/0/colour', 'red', /does not match Lesson.*\n?.*colour/],
+])('rejects %s', async (_name, file, pointer, value, expected) => {
+  expect((await problemsAfter(file, pointer, value)).join('\n')).toMatch(expected);
+});
+
+test.concurrent('two correct choices are rejected', async () => {
+  const correct = { id: 'b', label: '$3$', value: { op: 'rat', num: 3, den: 1 }, correct: true };
+  expect((await problemsAfter(LESSON, 'steps/1/choices/1', correct)).join('\n')).toMatch(/exactly one choice/);
+});
+
+test('the command reports invalid content and fails', () => {
+  const run = spawnSync('npx', ['tsx', 'scripts/validate-content.ts', 'tests/fixtures/content/invalid'], {
+    encoding: 'utf8',
+  });
+  expect(run.status).toBe(1);
+  expect(run.stderr).toContain('4 problem(s)');
+});
+
+test('empty content passes normally and fails in strict mode', async () => {
+  const empty = mkdtempSync(join(tmpdir(), 'content-'));
+  expect(await validateContent(empty)).toEqual({ problems: [], fileCount: 0 });
+  expect((await validateContent(empty, true)).problems).toContain('strict: no Lesson content has been authored');
+});

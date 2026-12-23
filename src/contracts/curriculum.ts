@@ -1,0 +1,544 @@
+/**
+ * Curriculum contracts, DRAFT version 0.
+ *
+ * Everything here is plain JSON. `npm run validate:content` type-checks each file in
+ * `src/content` against these types, so this file is the only schema.
+ *
+ * Text convention: fields named `latex` hold pure LaTeX. Any other string may embed
+ * inline formulas as `$...$`; a literal dollar sign is written `\$`.
+ */
+export const CONTRACT_VERSION = 0;
+
+// ---------------------------------------------------------------- identifiers
+
+export type UnitId = `unit.${string}`;
+export type LessonId = `lesson.${string}`;
+export type NodeId = `node.${string}`;
+export type BranchId = `branch.${string}`;
+export type ObjectiveId = `objective.${string}`;
+export type StepId = `step.${string}`;
+export type SymbolId = `symbol.${string}`;
+export type ChapterId = `chapter.${string}`;
+export type SectionId = `section.${string}`;
+export type BossId = `boss.${string}`;
+export type ChestId = `chest.${string}`;
+export type BadgeId = `badge.${string}`;
+
+// ---------------------------------------------------------- expression grammar
+
+/** Exact rational number. Both parts are integers and `den` is positive. */
+export interface Rational {
+  readonly op: 'rat';
+  readonly num: number;
+  readonly den: number;
+}
+
+/**
+ * Restricted expression tree. `scripts/verify-answers.py` accepts exactly these
+ * operations and nothing else, so an operation added here must be added there too.
+ */
+export type Expr =
+  | Rational
+  | { readonly op: 'var'; readonly name: string }
+  | { readonly op: 'const'; readonly name: 'pi' | 'e' }
+  | { readonly op: 'add' | 'mul' | 'max' | 'min'; readonly args: readonly [Expr, Expr, ...Expr[]] }
+  | { readonly op: 'sub' | 'div'; readonly left: Expr; readonly right: Expr }
+  | { readonly op: 'pow'; readonly base: Expr; readonly exponent: Expr }
+  | {
+      readonly op: 'neg' | 'sqrt' | 'abs' | 'exp' | 'sin' | 'cos' | 'tan' | 'tanh';
+      readonly arg: Expr;
+    }
+  /** Natural logarithm unless `base` is given. */
+  | { readonly op: 'log'; readonly arg: Expr; readonly base?: Expr };
+
+// --------------------------------------------------------------- answer checks
+
+interface CheckBase {
+  /** Variables that may be assumed positive. All others are only assumed real. */
+  readonly positive?: readonly string[];
+}
+
+/** A deterministic calculation SymPy can confirm. */
+export type AnswerCheck =
+  /** `expression` has no variables and equals `expected` exactly. */
+  | (CheckBase & { readonly kind: 'numeric'; readonly expression: Expr; readonly expected: Expr })
+  /** `expression` and `expected` are the same function of their variables. */
+  | (CheckBase & { readonly kind: 'symbolic'; readonly expression: Expr; readonly expected: Expr })
+  /** `expression` equals `expected` after replacing the variables listed in `at`. */
+  | (CheckBase & {
+      readonly kind: 'substitution';
+      readonly expression: Expr;
+      readonly at: Readonly<Record<string, Expr>>;
+      readonly expected: Expr;
+    })
+  /** `solutions` is the complete set of real solutions of `left = right`. */
+  | (CheckBase & {
+      readonly kind: 'equation';
+      readonly left: Expr;
+      readonly right: Expr;
+      readonly variable: string;
+      readonly solutions: readonly Expr[];
+    })
+  /** d(expression)/d(variable), optionally evaluated at a point. */
+  | (CheckBase & {
+      readonly kind: 'derivative';
+      readonly expression: Expr;
+      readonly variable: string;
+      readonly at?: Expr;
+      readonly expected: Expr;
+    });
+
+/**
+ * How we know an answer key is right. `conceptual` is only for questions that have
+ * nothing to calculate; `rationale` states why the key is correct, for human review.
+ */
+export type Verification =
+  | { readonly kind: 'machine'; readonly check: AnswerCheck }
+  | { readonly kind: 'conceptual'; readonly rationale: string };
+
+export interface MistakeFeedback {
+  /** Why this answer is wrong. */
+  readonly explanation: string;
+  /** What the learner probably thought. */
+  readonly misconception: string;
+  /** A nudge towards the right idea. */
+  readonly hint: string;
+}
+
+// --------------------------------------------------------------------- visuals
+
+export interface AxisRange {
+  readonly min: number;
+  readonly max: number;
+}
+
+interface VisualBase {
+  /** Text alternative that carries the same information as the picture. */
+  readonly altText: string;
+  readonly interactive: boolean;
+}
+
+/** Data for a reusable renderer. Numbers here position drawings; they are not answers. */
+export type VisualSpec = VisualBase &
+  (
+    | {
+        readonly kind: 'number-line';
+        readonly range: AxisRange;
+        readonly tick: number;
+        readonly marks: readonly { readonly value: number; readonly label?: string }[];
+      }
+    | {
+        readonly kind: 'arithmetic-groups';
+        readonly operation: 'count' | 'add' | 'subtract' | 'multiply' | 'divide';
+        readonly groups: readonly number[];
+      }
+    | {
+        readonly kind: 'fraction';
+        readonly shape: 'bar' | 'circle';
+        readonly numerator: number;
+        readonly denominator: number;
+      }
+    | {
+        readonly kind: 'equation-balance';
+        readonly left: Expr;
+        readonly right: Expr;
+        readonly variable: string;
+      }
+    | {
+        readonly kind: 'function-graph';
+        readonly functions: readonly { readonly expression: Expr; readonly label: string }[];
+        readonly variable: string;
+        readonly x: AxisRange;
+        readonly y: AxisRange;
+      }
+    | {
+        readonly kind: 'coordinate-plane';
+        readonly x: AxisRange;
+        readonly y: AxisRange;
+        readonly points: readonly {
+          readonly x: number;
+          readonly y: number;
+          readonly label?: string;
+        }[];
+      }
+    | {
+        readonly kind: 'vector-plane';
+        readonly x: AxisRange;
+        readonly y: AxisRange;
+        readonly vectors: readonly {
+          readonly x: number;
+          readonly y: number;
+          readonly label: string;
+        }[];
+      }
+    | {
+        readonly kind: 'matrix-grid';
+        readonly matrices: readonly {
+          readonly label: string;
+          readonly rows: readonly (readonly number[])[];
+        }[];
+      }
+    | {
+        readonly kind: 'probability-chart';
+        readonly outcomes: readonly { readonly label: string; readonly probability: number }[];
+      }
+    | {
+        readonly kind: 'derivative-tangent';
+        readonly expression: Expr;
+        readonly variable: string;
+        readonly at: number;
+        readonly x: AxisRange;
+        readonly y: AxisRange;
+      }
+    | {
+        readonly kind: 'gradient-descent';
+        readonly expression: Expr;
+        readonly variable: string;
+        readonly start: number;
+        readonly learningRate: number;
+        readonly steps: number;
+        readonly x: AxisRange;
+      }
+    | { readonly kind: 'neural-network'; readonly layers: readonly number[] }
+    | {
+        readonly kind: 'attention';
+        readonly tokens: readonly string[];
+        /** One row per token; each row sums to 1. */
+        readonly weights: readonly (readonly number[])[];
+      }
+  );
+
+// ---------------------------------------------------------------- lesson steps
+
+interface StepBase {
+  readonly id: StepId;
+  readonly prompt: string;
+  readonly visual: VisualSpec;
+}
+
+/** Explanation without a question. */
+export interface StoryStep extends StepBase {
+  readonly type: 'story';
+  readonly body: readonly string[];
+  readonly latex?: string;
+}
+
+/**
+ * `value` is the mathematical meaning of a choice. With machine verification every
+ * choice needs one: the verifier proves that only the correct choice is correct.
+ */
+export type McqChoice = { readonly id: string; readonly label: string; readonly value?: Expr } & (
+  | { readonly correct: true }
+  | { readonly correct: false; readonly feedback: MistakeFeedback }
+);
+
+export interface McqStep extends StepBase {
+  readonly type: 'mcq';
+  readonly choices: readonly [McqChoice, McqChoice, ...McqChoice[]];
+  readonly verification: Verification;
+}
+
+/** The learner taps tokens into order, for example to build an equation. */
+export interface TapBuildStep extends StepBase {
+  readonly type: 'tap-build';
+  readonly tokens: readonly { readonly id: string; readonly label: string }[];
+  /** Every accepted order of token ids. */
+  readonly answers: readonly [readonly string[], ...(readonly string[])[]];
+  readonly mistakes: readonly {
+    readonly order: readonly string[];
+    readonly feedback: MistakeFeedback;
+  }[];
+  readonly fallbackFeedback: MistakeFeedback;
+  readonly verification: Verification;
+}
+
+export interface MatchPair {
+  readonly id: string;
+  readonly left: string;
+  readonly right: string;
+  /** Set both on calculable pairs: the verifier proves they are equal. */
+  readonly leftValue?: Expr;
+  readonly rightValue?: Expr;
+}
+
+export interface MatchPairsStep extends StepBase {
+  readonly type: 'match-pairs';
+  readonly pairs: readonly [MatchPair, MatchPair, ...MatchPair[]];
+  readonly mistakes: readonly {
+    readonly leftPairId: string;
+    readonly rightPairId: string;
+    readonly feedback: MistakeFeedback;
+  }[];
+  readonly fallbackFeedback: MistakeFeedback;
+  /** `pairs`: SymPy checks the pair values. */
+  readonly verification:
+    | { readonly kind: 'pairs' }
+    | { readonly kind: 'conceptual'; readonly rationale: string };
+}
+
+export interface FillNumberStep extends StepBase {
+  readonly type: 'fill-number';
+  readonly answer: Expr;
+  /** Largest accepted distance from `answer`, for rounded answers. Exact when absent. */
+  readonly tolerance?: Rational;
+  readonly mistakes: readonly { readonly value: Expr; readonly feedback: MistakeFeedback }[];
+  readonly fallbackFeedback: MistakeFeedback;
+  readonly check: AnswerCheck;
+}
+
+export interface SliderParameter {
+  readonly id: string;
+  readonly label: string;
+  readonly min: Rational;
+  readonly max: Rational;
+  readonly step: Rational;
+  readonly initial: Rational;
+}
+
+export interface SliderLabStep extends StepBase {
+  readonly type: 'slider-lab';
+  readonly parameters: readonly [SliderParameter, ...SliderParameter[]];
+  /** `null` means free exploration with no right answer. */
+  readonly goal: {
+    readonly parameterId: string;
+    readonly target: Expr;
+    readonly tolerance?: Rational;
+    readonly fallbackFeedback: MistakeFeedback;
+    readonly check: AnswerCheck;
+  } | null;
+}
+
+/**
+ * One line of a worked solution. With `verification: 'lines'` each line carries a
+ * `check`: the verifier proves the wrong line false and every other line true.
+ */
+export type SpotErrorLine = {
+  readonly id: string;
+  readonly latex: string;
+  readonly check?: AnswerCheck;
+} & (
+  | { readonly isError: true; readonly correction: string }
+  | { readonly isError: false; readonly feedback: MistakeFeedback }
+);
+
+export interface SpotErrorStep extends StepBase {
+  readonly type: 'spot-error';
+  readonly lines: readonly [SpotErrorLine, SpotErrorLine, ...SpotErrorLine[]];
+  readonly verification:
+    | { readonly kind: 'lines' }
+    | { readonly kind: 'conceptual'; readonly rationale: string };
+}
+
+/** Steps with a deterministic answer key. */
+export type ObjectiveStep =
+  | McqStep
+  | TapBuildStep
+  | MatchPairsStep
+  | FillNumberStep
+  | SpotErrorStep;
+
+export type LessonStep = StoryStep | SliderLabStep | ObjectiveStep;
+export type LessonStepType = LessonStep['type'];
+
+// --------------------------------------------------------------------- lessons
+
+export interface LearningObjective {
+  readonly id: ObjectiveId;
+  readonly statement: string;
+}
+
+export interface AiApplication {
+  readonly title: string;
+  /** Where AI uses this idea, in plain words. */
+  readonly explanation: string;
+  /** How it shows up in a practical system. */
+  readonly example: string;
+}
+
+export interface LessonMetadata {
+  readonly title: string;
+  readonly summary: string;
+  readonly estimatedMinutes: number;
+}
+
+/** `src/content/lessons/**.json` */
+export interface Lesson {
+  readonly id: LessonId;
+  readonly unitId: UnitId;
+  readonly nodeId: NodeId;
+  readonly metadata: LessonMetadata;
+  /** Lessons that must come earlier on the map. */
+  readonly prerequisiteLessonIds: readonly LessonId[];
+  readonly objectives: readonly [LearningObjective, ...LearningObjective[]];
+  /** At most one new symbol per micro-lesson, by construction. */
+  readonly introducesSymbolId: SymbolId | null;
+  /** Previously taught symbols that appear in this lesson. */
+  readonly usesSymbolIds: readonly SymbolId[];
+  readonly aiApplications: readonly [AiApplication, ...AiApplication[]];
+  readonly bookSectionIds: readonly SectionId[];
+  readonly steps: readonly [LessonStep, ...LessonStep[]];
+}
+
+// ------------------------------------------------------------ units and the map
+
+/** `src/content/units/*.json` */
+export interface Unit {
+  readonly id: UnitId;
+  readonly metadata: {
+    readonly title: string;
+    readonly summary: string;
+    /** Why this unit matters for AI. */
+    readonly aiMotivation: string;
+  };
+}
+
+export type NodeContent =
+  | { readonly kind: 'lesson'; readonly lessonId: LessonId }
+  | { readonly kind: 'boss'; readonly bossId: BossId }
+  | { readonly kind: 'chest'; readonly chestId: ChestId };
+
+export interface MapNode {
+  readonly id: NodeId;
+  readonly unitId: UnitId;
+  readonly content: NodeContent;
+  /** All of these must be completed first. Empty only for root nodes. */
+  readonly prerequisites: readonly NodeId[];
+  /** `null` for the core path. */
+  readonly branchId: BranchId | null;
+}
+
+/** An optional side path. Core nodes never depend on branch nodes. */
+export interface Branch {
+  readonly id: BranchId;
+  readonly title: string;
+  readonly summary: string;
+}
+
+/** `src/content/manifest.json` */
+export interface CurriculumManifest {
+  readonly contractVersion: typeof CONTRACT_VERSION;
+  readonly title: string;
+  /** Teaching order. Lists every unit exactly once. */
+  readonly unitIds: readonly UnitId[];
+  readonly rootNodeIds: readonly NodeId[];
+  readonly nodes: readonly MapNode[];
+  readonly branches: readonly Branch[];
+  readonly chests: readonly LootChest[];
+}
+
+// ------------------------------------------------------------ bosses and chests
+
+/** `src/content/bosses/*.json` */
+export interface BossBattle {
+  readonly id: BossId;
+  readonly nodeId: NodeId;
+  readonly title: string;
+  readonly intro: string;
+  readonly steps: readonly [ObjectiveStep, ...ObjectiveStep[]];
+  /** Correct steps needed to win. Attempts are always unlimited. */
+  readonly requiredCorrect: number;
+}
+
+export type ChestReward =
+  | { readonly kind: 'coins'; readonly amount: number }
+  | { readonly kind: 'streak-freeze'; readonly count: number }
+  | { readonly kind: 'badge'; readonly badgeId: BadgeId };
+
+export interface LootChest {
+  readonly id: ChestId;
+  readonly nodeId: NodeId;
+  readonly title: string;
+  readonly rewards: readonly [ChestReward, ...ChestReward[]];
+}
+
+// -------------------------------------------------------------- placement test
+
+export interface PlacementQuestion {
+  readonly step: ObjectiveStep;
+  readonly points: number;
+  /** What a wrong answer tells us the learner still needs. */
+  readonly diagnosesObjectiveIds: readonly [ObjectiveId, ...ObjectiveId[]];
+}
+
+/** Questions about one mathematical foundation, for example fractions. */
+export interface PlacementGroup {
+  readonly id: string;
+  readonly foundation: string;
+  readonly questions: readonly [PlacementQuestion, ...PlacementQuestion[]];
+  /** Points needed to skip this foundation. */
+  readonly passPoints: number;
+  /** Suggested start when this is the first group not passed. */
+  readonly startNodeId: NodeId;
+}
+
+/** `src/content/placement-test.json`. The learner may always skip it and start at zero. */
+export interface PlacementTest {
+  readonly intro: string;
+  /** Always offered, whatever the score. Must be a root node. */
+  readonly zeroStartNodeId: NodeId;
+  /** Ordered from most basic to most advanced. */
+  readonly groups: readonly [PlacementGroup, ...PlacementGroup[]];
+  readonly allPassedStartNodeId: NodeId;
+}
+
+// ------------------------------------------------------------------------ book
+
+export type BookBlock =
+  | { readonly kind: 'text'; readonly text: string }
+  | { readonly kind: 'formula'; readonly latex: string; readonly plainMeaning: string }
+  | {
+      readonly kind: 'example';
+      readonly title: string;
+      readonly lines: readonly string[];
+      readonly check?: AnswerCheck;
+    }
+  | { readonly kind: 'visual'; readonly visual: VisualSpec };
+
+export interface BookSection {
+  readonly id: SectionId;
+  readonly title: string;
+  readonly lessonIds: readonly LessonId[];
+  readonly symbolIds: readonly SymbolId[];
+  readonly blocks: readonly [BookBlock, ...BookBlock[]];
+}
+
+/** `src/content/book/*.json` */
+export interface BookChapter {
+  readonly id: ChapterId;
+  readonly unitId: UnitId;
+  readonly title: string;
+  readonly sections: readonly [BookSection, ...BookSection[]];
+}
+
+// -------------------------------------------------------------- symbol decoder
+
+/** `src/content/glossary/*.json`: one mathematical symbol and its Decoder entry. */
+export interface SymbolEntry {
+  readonly id: SymbolId;
+  readonly latex: string;
+  readonly name: string;
+  /** How to say it out loud. */
+  readonly spokenAs: string;
+  readonly plainMeaning: string;
+  readonly example: { readonly latex: string; readonly explanation: string };
+  readonly aiUsage: string;
+  readonly relatedSymbolIds: readonly SymbolId[];
+}
+
+// ---------------------------------------------------------------------- badges
+
+export type BadgeCriterion =
+  | { readonly kind: 'lesson-completed'; readonly lessonId: LessonId }
+  | { readonly kind: 'unit-completed'; readonly unitId: UnitId }
+  | { readonly kind: 'boss-defeated'; readonly bossId: BossId }
+  | { readonly kind: 'branch-completed'; readonly branchId: BranchId }
+  | { readonly kind: 'lessons-completed'; readonly count: number }
+  | { readonly kind: 'streak-days'; readonly days: number };
+
+/** `src/content/badges/*.json` */
+export interface Badge {
+  readonly id: BadgeId;
+  readonly title: string;
+  readonly description: string;
+  readonly criterion: BadgeCriterion;
+}

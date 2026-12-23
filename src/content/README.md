@@ -1,0 +1,58 @@
+# Curriculum content
+
+Plain JSON, one entity per file. There is no lesson here yet: Phase 1 writes the first three.
+
+| Location | Type in `src/contracts/curriculum.ts` |
+|---|---|
+| `manifest.json` | `CurriculumManifest`: unit order, map, branches, chests |
+| `placement-test.json` | `PlacementTest` |
+| `units/*.json` | `Unit` |
+| `lessons/**/*.json` | `Lesson` |
+| `bosses/*.json` | `BossBattle` |
+| `book/*.json` | `BookChapter` with its sections |
+| `glossary/*.json` | `SymbolEntry`: a symbol and its Decoder entry |
+| `badges/*.json` | `Badge` |
+
+The contracts are the only schema. The validator type-checks each file against them, so a missing,
+misspelt or extra field is an error with a line number. A small complete example is in
+`tests/fixtures/content/valid`.
+
+## Ids
+
+`kind.lower-case-words`, for example `lesson.what-is-a-variable`. The kinds are `unit`, `lesson`,
+`node`, `branch`, `objective`, `step`, `symbol`, `chapter`, `section`, `boss`, `chest` and `badge`.
+Ids are unique across all content, except step ids, which are unique within their file. Saved
+progress refers to ids, so never rename one that has been released.
+
+## Formulas
+
+A field named `latex` holds pure LaTeX. Any other text may contain formulas between dollar signs:
+`"Read $x + 2$ aloud."` A literal dollar sign is `\$`, which JSON writes as `"\\$"`. KaTeX checks
+every formula in strict mode.
+
+## Symbols
+
+Refer to symbols by id: the one a lesson teaches in `introducesSymbolId`, earlier ones in
+`usesSymbolIds`. Any LaTeX command with a meaning, such as `\sum`, needs a glossary entry whose
+`latex` contains it. Commands that only arrange a formula, such as `\frac`, do not.
+
+## Map
+
+Nodes unlock when all their `prerequisites` are complete. Nodes without any are listed in
+`rootNodeIds`. Every lesson, boss and chest has exactly one node, and both name each other. Core nodes
+never depend on an optional branch.
+
+## Answers
+
+Every calculable question carries a specification that SymPy can prove, see
+[docs/MATH-VERIFICATION.md](../../docs/MATH-VERIFICATION.md). `conceptual` is only for questions
+with nothing to calculate.
+
+## Checking
+
+```sh
+npm run validate:content          # shape, ids, references, map, formulas
+npm run verify:answers            # proves the answers
+npm run validate:content:strict   # also fails while any kind of content is missing
+npm run verify:answers:strict     # also fails if there is nothing to prove
+```

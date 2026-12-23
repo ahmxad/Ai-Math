@@ -1,0 +1,29 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const DEV_URL = 'http://localhost:5183';
+const BUILT_URL = 'http://localhost:4183';
+
+/**
+ * `dev` runs against the dev server, the only build in which Solid reports diagnostics.
+ * `built` runs against dist/, the only build with a service worker.
+ */
+export default defineConfig({
+  testDir: 'tests/e2e',
+  outputDir: 'test-results',
+  forbidOnly: true,
+  reporter: 'list',
+  use: { ...devices['Pixel 7'], trace: 'retain-on-failure' },
+  projects: [
+    { name: 'dev', testIgnore: '**/pwa.spec.ts', use: { baseURL: DEV_URL } },
+    { name: 'built', use: { baseURL: BUILT_URL } },
+    {
+      name: 'built-small-phone',
+      testMatch: '**/app.spec.ts',
+      use: { baseURL: BUILT_URL, viewport: { width: 320, height: 568 } },
+    },
+  ],
+  webServer: [
+    { command: 'npx vite --port 5183 --strictPort', url: DEV_URL },
+    { command: 'npx vite preview --port 4183 --strictPort', url: BUILT_URL },
+  ],
+});

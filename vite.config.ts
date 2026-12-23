@@ -1,0 +1,42 @@
+import solid from '@solidjs/vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  // A GitHub Pages build sets BASE_PATH=/Ai-Math/; everything else is served from the root.
+  base: process.env.BASE_PATH ?? '/',
+  server: { watch: { ignored: ['**/.claude/worktrees/**', '**/.venv/**', '**/formal/**'] } },
+  plugins: [
+    solid(),
+    tailwindcss(),
+    VitePWA({
+      strategies: 'generateSW',
+      registerType: 'autoUpdate',
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      manifest: {
+        name: 'AI Math Quest',
+        short_name: 'Math Quest',
+        description: 'Learn the mathematics behind modern AI, from absolute zero.',
+        // Relative to the manifest, so the app installs correctly under any base path.
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        theme_color: '#1e1b4b',
+        background_color: '#1e1b4b',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
+        ],
+      },
+      workbox: {
+        // KaTeX also ships woff and ttf; every browser that runs this app uses woff2.
+        globPatterns: ['**/*.{html,js,css,json,svg,png,woff2}'],
+        navigateFallback: 'index.html',
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
+});
