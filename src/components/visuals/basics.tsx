@@ -34,14 +34,28 @@ export function NumberLine(props: BasicProps<'number-line'>) {
   const value = (index: number) => (index === 0 ? props.values.value : undefined) ?? props.visual.marks[index]!.value;
   /** Fractions are taller than the digits of a whole number. */
   const hasFractions = () => props.visual.numbers === 'fractions';
-  const height = () => (hasFractions() ? 100 : 84);
+  /** Labels that would touch the one before them move up into a second row. */
+  const isRaised = () => {
+    const raised = props.visual.marks.map(() => false);
+    let previous: { end: number; raised: boolean } | undefined;
+    const order = props.visual.marks.map((mark, index) => ({ index, label: mark.label, at: x(value(index)) }));
+    for (const { index, label, at } of order.sort((a, b) => a.at - b.at)) {
+      if (!label) continue;
+      const half = (label.replace(/\\(frac)?|[$_{}\s]/g, '').length * 9) / 2;
+      raised[index] = previous !== undefined && !previous.raised && at - half < previous.end;
+      previous = { end: at + half, raised: raised[index] };
+    }
+    return raised;
+  };
+  const lift = () => (isRaised().includes(true) ? 22 : 0);
+  const height = () => (hasFractions() ? 100 : 84) + lift();
   const drag = (event: PointerEvent) => {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
     props.onMove?.({ value: props.visual.range.min + (at.x - LINE.pad) / unit() });
   };
   return (
     <div class="relative select-none">
-      <svg ref={svg} viewBox={`0 0 ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
+      <svg ref={svg} viewBox={`0 ${-lift()} ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
         <line x1={LINE.pad - 12} x2={LINE.width - LINE.pad + 12} y1={LINE.y} y2={LINE.y} stroke="var(--color-edge)" stroke-width="2.5" stroke-linecap="round" />
         <g class="tick">
           <For each={ticks()}>
@@ -75,7 +89,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
               <span
                 aria-hidden="true"
                 class="pointer-events-none absolute -translate-1/2 text-base whitespace-nowrap"
-                style={{ left: `${(x(value(index())) / LINE.width) * 100}%`, top: `${(15 / height()) * 100}%` }}
+                style={{ left: `${(x(value(index())) / LINE.width) * 100}%`, top: `${((15 + (isRaised()[index()] ? 0 : lift())) / height()) * 100}%` }}
               >
                 <RichText text={label()} />
               </span>
@@ -89,7 +103,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
             <span
               aria-hidden="true"
               class="pointer-events-none absolute -translate-1/2 text-base text-muted"
-              style={{ left: `${(x(tick) / LINE.width) * 100}%`, top: `${(80 / height()) * 100}%` }}
+              style={{ left: `${(x(tick) / LINE.width) * 100}%`, top: `${((80 + lift()) / height()) * 100}%` }}
             >
               <RichText text={`$${formatFraction(tick, Math.round(1 / props.visual.tick))}$`} />
             </span>
@@ -97,7 +111,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
         </For>
       </Show>
       <Show when={props.onMove && props.visual.marks.length > 0}>
-        <DragHandle left={(x(value(0)) / LINE.width) * 100} top={(LINE.y / height()) * 100} onDrag={drag} />
+        <DragHandle left={(x(value(0)) / LINE.width) * 100} top={((LINE.y + lift()) / height()) * 100} onDrag={drag} />
       </Show>
     </div>
   );
