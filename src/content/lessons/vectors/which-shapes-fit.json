@@ -1,0 +1,2488 @@
+{
+  "id": "lesson.which-shapes-fit",
+  "unitId": "unit.vectors",
+  "nodeId": "node.which-shapes-fit",
+  "metadata": {
+    "title": "Which shapes fit?",
+    "summary": "The inner numbers must agree, and the order matters.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.rows-meet-columns"
+  ],
+  "objectives": [
+    {
+      "id": "objective.which-shapes-fit-1",
+      "statement": "Say which matrices can be multiplied"
+    },
+    {
+      "id": "objective.which-shapes-fit-2",
+      "statement": "Say the shape of a product"
+    },
+    {
+      "id": "objective.which-shapes-fit-3",
+      "statement": "Say why $AB$ and $BA$ are different"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.matrix",
+    "symbol.plus",
+    "symbol.shape",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "A common mistake in AI code",
+      "explanation": "When two shapes do not fit, a program stops with a message such as “shapes cannot be multiplied (32x512 and 768x512)”. Now you can read it: the inner numbers are $512$ and $768$.",
+      "example": "Here each input is a row of the first matrix, with $512$ numbers. But the second matrix has $768$ rows, so it needs inputs with $768$ numbers."
+    }
+  ],
+  "bookSectionIds": [
+    "section.which-shapes-fit"
+  ],
+  "rules": [
+    {
+      "latex": "(AB)C = A(BC)",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "a"
+                        },
+                        {
+                          "op": "var",
+                          "name": "p"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "b"
+                        },
+                        {
+                          "op": "var",
+                          "name": "r"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "a"
+                        },
+                        {
+                          "op": "var",
+                          "name": "q"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "b"
+                        },
+                        {
+                          "op": "var",
+                          "name": "s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "a"
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "p"
+                        },
+                        {
+                          "op": "var",
+                          "name": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "q"
+                        },
+                        {
+                          "op": "var",
+                          "name": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "b"
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "r"
+                        },
+                        {
+                          "op": "var",
+                          "name": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "var",
+                          "name": "s"
+                        },
+                        {
+                          "op": "var",
+                          "name": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.inner",
+      "type": "story",
+      "prompt": "A row must fit a column",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix A with the rows 1, 0, 2 and 0, 3, 1, times a matrix B with the rows 4, 1 and 2, 0 and 1, 5. The result has the rows 6, 11 and 7, 5. Row 1 and column 1 are marked.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "$B$",
+            "rows": [
+              [
+                4,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                1,
+                5
+              ]
+            ]
+          }
+        ],
+        "product": true,
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "body": [
+        "A row of $A$ meets a column of $B$. That works only if both are equally long.",
+        "The number of columns of $A$ says how long a row of $A$ is. The number of rows of $B$ says how long a column of $B$ is. Here both are $3$."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "Inside equal, outside the result",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix A with 2 rows and 3 columns, times a matrix B with 3 rows and 2 columns. The result has 2 rows and 2 columns.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$2 \\times 3$",
+            "rows": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "$3 \\times 2$",
+            "rows": [
+              [
+                4,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                1,
+                5
+              ]
+            ]
+          }
+        ],
+        "product": true
+      },
+      "body": [
+        "Write the two shapes next to each other: $2 \\times 3$ and $3 \\times 2$. The two inner numbers must be equal. Here they are $3$ and $3$.",
+        "The outer numbers are the shape of the result: $2 \\times 2$. Its rows come from $A$, its columns from $B$.",
+        "In general: $m \\times k$ times $k \\times n$ gives $m \\times n$. The $k$ disappears."
+      ]
+    },
+    {
+      "id": "step.partner",
+      "type": "mcq",
+      "prompt": "The matrix $A$ has the shape $2 \\times 4$. For which shape of $B$ does $AB$ exist?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix A with 2 rows and 4 columns.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                1,
+                0,
+                2,
+                5
+              ],
+              [
+                3,
+                1,
+                0,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "$2 \\times 4$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A row of $A$ has $4$ numbers, but a column of $B$ has only $2$.",
+            "misconception": "You may have thought of adding, where both shapes are the same.",
+            "hint": "How long is a column of $B$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$4 \\times 3$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "outer",
+          "label": "$3 \\times 2$",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The $2$ of $A$ and the $2$ of $B$ stand on the outside.",
+            "misconception": "You may have compared the outer numbers.",
+            "hint": "Write both shapes next to each other. Which two numbers meet?"
+          }
+        },
+        {
+          "id": "reversed",
+          "label": "$3 \\times 4$",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A column of $B$ has only $3$ numbers.",
+            "misconception": "You may have compared the last number of both shapes.",
+            "hint": "Which number of $B$ says how long a column is?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "expected": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "A row of $A$ has $4$ numbers. So a column of $B$ needs $4$ numbers, and $B$ needs $4$ rows."
+    },
+    {
+      "id": "step.entries",
+      "type": "fill-number",
+      "prompt": "$A$ has the shape $5 \\times 7$ and $B$ has the shape $7 \\times 3$. How many entries does $AB$ have?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 40, with a number at every fifth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 40
+        },
+        "tick": 5,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 15,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 35,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$35$ is the number of entries of $A$.",
+            "misconception": "You may have looked at the first matrix only.",
+            "hint": "Which numbers stand on the outside?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 21,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$21$ is the number of entries of $B$.",
+            "misconception": "You may have looked at the second matrix only.",
+            "hint": "Which numbers stand on the outside?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $5 + 3$.",
+            "misconception": "You may have added the outer numbers.",
+            "hint": "How many numbers stand in $5$ rows of $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 49,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$49$ is $7 \\cdot 7$.",
+            "misconception": "You may have used the inner numbers.",
+            "hint": "The inner numbers disappear."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of entries.",
+        "misconception": "First find the shape of the result.",
+        "hint": "The outer numbers are $5$ and $3$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 15,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The result has the shape $5 \\times 3$. That is $5 \\cdot 3 = 15$ entries."
+    },
+    {
+      "id": "step.order",
+      "type": "story",
+      "prompt": "The order matters",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "The product A times B. A has the rows 0, 1 and 0, 0. B has the rows 0, 0 and 1, 0. The result has the rows 1, 0 and 0, 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$B$",
+            "rows": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "product": true
+      },
+      "body": [
+        "For numbers, $2 \\cdot 3$ and $3 \\cdot 2$ are the same. For matrices this is mostly false.",
+        "In the picture, $AB$ has its $1$ at the top left. The formula shows $BA$: there the $1$ stands at the bottom right.",
+        "Sometimes only one of the two exists: $2 \\times 3$ times $3 \\times 4$ fits, but $3 \\times 4$ times $2 \\times 3$ does not."
+      ],
+      "latex": "BA = \\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}"
+    },
+    {
+      "id": "step.other-order",
+      "type": "mcq",
+      "prompt": "What is $BA$? Watch the order.",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two matrices. A has the rows 1, 2 and 0, 1. B has the rows 1, 0 and 3, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "$B$",
+            "rows": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "ab",
+          "label": "$\\begin{bmatrix} 7 & 2 \\\\ 3 & 1 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is $AB$.",
+            "misconception": "You may have multiplied from left to right as they stand in the picture.",
+            "hint": "Which matrix gives the rows in $BA$?"
+          }
+        },
+        {
+          "id": "places",
+          "label": "$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here only entries at the same place were multiplied.",
+            "misconception": "You may have worked as if this were a sum.",
+            "hint": "A row meets a column."
+          }
+        },
+        {
+          "id": "no-sum",
+          "label": "$\\begin{bmatrix} 1 & 2 \\\\ 3 & 1 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "One entry is not finished: $3 \\cdot 2 + 1 \\cdot 1$.",
+            "misconception": "You may have forgotten one of the products.",
+            "hint": "Row $2$ of $B$ meets column $2$ of $A$."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\begin{bmatrix} 1 & 2 \\\\ 3 & 7 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 3,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 3,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The rows come from $B$, the columns from $A$. Row $2$ of $B$ and column $2$ of $A$ give $6 + 1$, so $7$."
+    },
+    {
+      "id": "step.three",
+      "type": "story",
+      "prompt": "Three matrices, one after the other",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three matrices with the shapes 1 by 2, 2 by 2 and 2 by 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "$B$",
+            "rows": [
+              [
+                3,
+                0
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "$C$",
+            "rows": [
+              [
+                5
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "With three matrices you can start on the left or on the right. The result is the same: this has been proved for all matrices that fit. Only the order of the letters must stay.",
+        "The shapes form a chain: $1 \\times 2$, $2 \\times 2$, $2 \\times 1$. Every two neighbours must fit. The result has the first and the last number: one row, one column."
+      ],
+      "latex": "(AB)C = A(BC)"
+    },
+    {
+      "id": "step.chain",
+      "type": "mcq",
+      "prompt": "$A$ is $3 \\times 4$, $B$ is $4 \\times 5$ and $C$ is $5 \\times 2$. Which shape does $ABC$ have?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A smaller chain: three matrices with the shapes 1 by 2, 2 by 2 and 2 by 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "$B$",
+            "rows": [
+              [
+                3,
+                0
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "$C$",
+            "rows": [
+              [
+                5
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$3 \\times 2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "stopped",
+          "label": "$3 \\times 5$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the shape of $AB$.",
+            "misconception": "You may have stopped after the first product.",
+            "hint": "Now multiply by $C$."
+          }
+        },
+        {
+          "id": "turned",
+          "label": "$2 \\times 3$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The rows come first.",
+            "misconception": "You may have turned the two numbers around.",
+            "hint": "The rows come from the first matrix."
+          }
+        },
+        {
+          "id": "inner",
+          "label": "$4 \\times 5$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the numbers that disappear.",
+            "misconception": "You may have taken the inner numbers.",
+            "hint": "Which numbers have no equal neighbour?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$4$ meets $4$, and $5$ meets $5$. The outer numbers $3$ and $2$ remain."
+    },
+    {
+      "id": "step.layers",
+      "type": "story",
+      "prompt": "Two layers, one after the other",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two weight matrices and an input. W2 has 1 row and 3 columns. W1 has 3 rows and 2 columns. x has 2 entries.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W_2$",
+            "rows": [
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$W_1$",
+            "rows": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                4
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Here the small number names a layer: $W_1$ is the whole matrix of layer $1$. It turns $2$ numbers into $3$. Layer $2$ turns these $3$ into $1$.",
+        "Written down, layer $1$ stands on the right, next to the input: $W_2 (W_1 x)$. So you read from right to left. The bends and biases are left out here.",
+        "In a real network a bend, such as ReLU, mostly stands between the layers. With no bends and no biases, you may multiply $W_2 W_1$ first. Then one single matrix replaces both layers."
+      ]
+    },
+    {
+      "id": "step.second-layer",
+      "type": "mcq",
+      "prompt": "Layer $1$ turns $4$ numbers into $6$. Layer $2$ turns these $6$ numbers into $2$. Which shape does the weight matrix of layer $2$ have?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A smaller example: a matrix with 1 row and 3 columns turns 3 numbers into 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                1,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                4
+              ],
+              [
+                1
+              ],
+              [
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "turned",
+          "label": "$6 \\times 2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Its rows have only $2$ numbers. They cannot meet $6$ inputs.",
+            "misconception": "You may have written the input first.",
+            "hint": "How long must one row be?"
+          }
+        },
+        {
+          "id": "first",
+          "label": "$6 \\times 4$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the matrix of layer $1$.",
+            "misconception": "You may have taken the wrong layer.",
+            "hint": "What goes into layer $2$, and what comes out?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$2 \\times 6$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "both",
+          "label": "$2 \\times 4$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This matrix takes $4$ numbers.",
+            "misconception": "You may have looked at the first input and the last output.",
+            "hint": "How many numbers does layer $2$ get?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "Each row meets $6$ inputs, so there are $6$ columns. $2$ results need $2$ rows."
+    }
+  ]
+}

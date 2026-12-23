@@ -1,0 +1,1880 @@
+{
+  "id": "lesson.rows-meet-vector",
+  "unitId": "unit.vectors",
+  "nodeId": "node.rows-meet-vector",
+  "metadata": {
+    "title": "Rows meet a vector",
+    "summary": "One dot product for each row.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.row-and-column"
+  ],
+  "objectives": [
+    {
+      "id": "objective.rows-meet-vector-1",
+      "statement": "Multiply a matrix by a vector"
+    },
+    {
+      "id": "objective.rows-meet-vector-2",
+      "statement": "Say why the result has one entry for each row"
+    },
+    {
+      "id": "objective.rows-meet-vector-3",
+      "statement": "Read a layer as $Wx + b$"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.entry",
+    "symbol.equals",
+    "symbol.index",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.shape",
+    "symbol.sum",
+    "symbol.w",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "A layer of a neural network",
+      "explanation": "A typical layer of a neural network multiplies a matrix of weights by its inputs and adds the biases. Often a function such as ReLU then bends the result. Some models leave out the biases.",
+      "example": "A layer with a $2048 \\times 512$ matrix takes a list of $512$ numbers and returns $2048$ numbers."
+    }
+  ],
+  "bookSectionIds": [
+    "section.rows-meet-vector"
+  ],
+  "steps": [
+    {
+      "id": "step.bill",
+      "type": "story",
+      "prompt": "Two shopping lists, one list of prices",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix with the rows 2, 3 and 1, 5, times a column with the prices 4 and 1. The result is a column with 11 and 9. The first row is marked.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "lists",
+            "rows": [
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                5
+              ]
+            ]
+          },
+          {
+            "label": "prices",
+            "rows": [
+              [
+                4
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        ],
+        "product": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "Two people go shopping. Each row says how many loaves and how many apples a person buys. The prices are $4$ and $1$.",
+        "Each row meets the prices in a dot product. The first person pays $2 \\cdot 4 + 3 \\cdot 1 = 11$. Move to the second row to see the other bill."
+      ]
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "Matrix times vector",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. The first row is marked.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                5
+              ],
+              [
+                4
+              ]
+            ]
+          }
+        ],
+        "product": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "Take the first row and the vector, and work out their dot product. This is the first entry of the result. Then take the second row.",
+        "The vector stands as a column, and the result is a column too. We write no dot: $Wx$ means the matrix $W$ times the vector $x$. Read it aloud: W x."
+      ],
+      "latex": "Wx = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}\\begin{bmatrix} 5 \\\\ 4 \\end{bmatrix} = \\begin{bmatrix} 14 \\\\ 12 \\end{bmatrix}"
+    },
+    {
+      "id": "step.second-entry",
+      "type": "fill-number",
+      "prompt": "What is the second entry of $Wx$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 6, 2 and 3, minus 1. A column x with 2 and 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                6,
+                2
+              ],
+              [
+                3,
+                -1
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                2
+              ],
+              [
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 22,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$22$ is the first entry.",
+            "misconception": "You may have taken the first row.",
+            "hint": "The second entry comes from the second row."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is $6 + 5$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What is $-1 \\cdot 5$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-1$ is $2 \\cdot 2 - 1 \\cdot 5$: column $2$ met the vector.",
+            "misconception": "You may have gone down instead of across.",
+            "hint": "Take the numbers of row $2$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the second entry.",
+        "misconception": "One row and the vector make one entry.",
+        "hint": "Row $2$ is $3$, $-1$. Take its dot product with $x$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Row $2$ meets $x$: $3 \\cdot 2$ is $6$, and $-1 \\cdot 5$ is $-5$. Together they are $1$."
+    },
+    {
+      "id": "step.whole",
+      "type": "mcq",
+      "prompt": "What is $Wx$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 1, 4 and 2, 0. A column x with 3 and minus 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                3
+              ],
+              [
+                -1
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$\\begin{bmatrix} -1 \\\\ 6 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "no-sum",
+          "label": "$\\begin{bmatrix} 3 & -4 \\\\ 6 & 0 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the four products. They are not added yet.",
+            "misconception": "You may have stopped too early.",
+            "hint": "A dot product is one number for each row."
+          }
+        },
+        {
+          "id": "columns",
+          "label": "$\\begin{bmatrix} 1 \\\\ 12 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the columns of $W$ met the vector.",
+            "misconception": "You may have gone down instead of across.",
+            "hint": "The first entry comes from row $1$: $1$, $4$."
+          }
+        },
+        {
+          "id": "no-sign",
+          "label": "$\\begin{bmatrix} 7 \\\\ 6 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$1 \\cdot 3 + 4 \\cdot (-1)$ is not $7$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What is $4 \\cdot (-1)$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 3,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 4,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": -1,
+                            "den": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 3,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": -1,
+                            "den": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "Row $1$: $3 - 4$ is $-1$. Row $2$: $6 + 0$ is $6$."
+    },
+    {
+      "id": "step.shapes",
+      "type": "story",
+      "prompt": "What must fit?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 1, 0, 2 and 3, 1, 0, times a column x with 4, 5 and 1. The result is a column with 6 and 17. The first row is marked.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                3,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        ],
+        "product": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "Every row must be as long as the vector. So the matrix needs as many columns as $x$ has entries.",
+        "The result has one entry for each row. A $2 \\times 3$ matrix takes a vector with $3$ entries and returns one with $2$.",
+        "So a matrix is a machine: a list goes in, and another list comes out. It may be longer or shorter."
+      ]
+    },
+    {
+      "id": "step.out",
+      "type": "mcq",
+      "prompt": "A matrix has the shape $5 \\times 3$. It is multiplied by a vector. How long is the vector, and how long is the result?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Another matrix, with 2 rows and 4 columns.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "another matrix",
+            "rows": [
+              [
+                1,
+                0,
+                2,
+                5
+              ],
+              [
+                3,
+                1,
+                0,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "swapped",
+          "label": "$5$ entries go in, $3$ come out",
+          "correct": false,
+          "feedback": {
+            "explanation": "A row has only $3$ numbers. It cannot meet $5$ entries.",
+            "misconception": "You may have read the shape from left to right.",
+            "hint": "How long is one row?"
+          }
+        },
+        {
+          "id": "same",
+          "label": "$3$ entries go in, $3$ come out",
+          "correct": false,
+          "feedback": {
+            "explanation": "There is one result for each row.",
+            "misconception": "You may have thought that the length stays the same.",
+            "hint": "How many rows are there?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$3$ entries go in, $5$ come out",
+          "correct": true
+        },
+        {
+          "id": "all",
+          "label": "$5$ entries go in, $15$ come out",
+          "correct": false,
+          "feedback": {
+            "explanation": "A row has only $3$ numbers. And $15$ is the number of entries of the matrix.",
+            "misconception": "You may have multiplied the two numbers.",
+            "hint": "How long is one row, and how many rows are there?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which lengths fit a shape. It follows from the rule, without a calculation."
+      },
+      "whyCorrect": "A row has $3$ numbers, so the vector has $3$ entries. There are $5$ rows, so the result has $5$ entries."
+    },
+    {
+      "id": "step.layer",
+      "type": "story",
+      "prompt": "A whole layer",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. The second row is marked.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                5
+              ],
+              [
+                4
+              ]
+            ]
+          }
+        ],
+        "product": true,
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "Each row holds the weights of one neuron. So $Wx$ works out the weighted sums of all neurons at once.",
+        "Each neuron also has its own bias. All biases together form a vector $b$, which is added at the end.",
+        "After that, a function such as ReLU often works on each entry. This is the bend of the layer."
+      ],
+      "latex": "Wx + b"
+    },
+    {
+      "id": "step.layer-result",
+      "type": "mcq",
+      "prompt": "The biases are $b = \\begin{bmatrix} -3 \\\\ 10 \\end{bmatrix}$. What is $Wx + b$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 1, 2 and minus 2, 1. A column x with 4 and 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                1,
+                2
+              ],
+              [
+                -2,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                4
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "no-bias",
+          "label": "$\\begin{bmatrix} 10 \\\\ -5 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is $Wx$.",
+            "misconception": "You may have forgotten the biases.",
+            "hint": "Add the vector $b$, entry by entry."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\begin{bmatrix} 7 \\\\ 5 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "crossed",
+          "label": "$\\begin{bmatrix} 20 \\\\ -8 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 20,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -8,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here each bias was added to the wrong neuron.",
+            "misconception": "You may have mixed up the order of the biases.",
+            "hint": "The first entry of $b$ belongs to the first row."
+          }
+        },
+        {
+          "id": "no-sign",
+          "label": "$\\begin{bmatrix} 7 \\\\ 21 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 21,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-2 \\cdot 4 + 1 \\cdot 3$ is not $11$.",
+            "misconception": "You may have overlooked the minus sign in $W$.",
+            "hint": "What is $-2 \\cdot 4$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "add",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "rat",
+                              "num": 1,
+                              "den": 1
+                            },
+                            {
+                              "op": "rat",
+                              "num": 4,
+                              "den": 1
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "rat",
+                              "num": 2,
+                              "den": 1
+                            },
+                            {
+                              "op": "rat",
+                              "num": 3,
+                              "den": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": -2,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 4,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 3,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "num": 10,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "s"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$Wx$ has the entries $4 + 6 = 10$ and $-8 + 3 = -5$. With the biases: $10 - 3$ is $7$, and $-5 + 10$ is $5$."
+    },
+    {
+      "id": "step.letters",
+      "type": "story",
+      "prompt": "The same with letters",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. The first row is marked.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                5
+              ],
+              [
+                4
+              ]
+            ]
+          }
+        ],
+        "product": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "Papers often write only one entry of the result, the one in row $i$. Then $i$ stays fixed, and $j$ walks along the row.",
+        "Read it like this: to get entry $i$, multiply each weight in row $i$ by its input, and add up."
+      ],
+      "latex": "(Wx)_i = \\sum_j w_{ij} x_j"
+    },
+    {
+      "id": "step.entry-two",
+      "type": "fill-number",
+      "prompt": "Work out $\\sum_j w_{2j} x_j$.",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with the rows 1, 7, 2 and 3, 2, minus 4. A column x with 6, 5 and 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                1,
+                7,
+                2
+              ],
+              [
+                3,
+                2,
+                -4
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                6
+              ],
+              [
+                5
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 20,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 45,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$45$ comes from the first row.",
+            "misconception": "You may have taken row $1$.",
+            "hint": "The small $2$ in front of $j$ says which row."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$36$ is $18 + 10 + 8$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What is $-4 \\cdot 2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is only the first product.",
+            "misconception": "You may have stopped too early.",
+            "hint": "$j$ goes through all three places."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the sum of the weights in row $2$.",
+            "misconception": "You may have forgotten the inputs.",
+            "hint": "Each weight meets its input."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not this sum.",
+        "misconception": "The row stays the same. Only $j$ changes.",
+        "hint": "Write down row $2$. Then multiply place by place with $x$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 20,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Row $2$ is $3$, $2$, $-4$. The products are $18$, $10$ and $-8$. The sum is $20$."
+    }
+  ]
+}

@@ -1,0 +1,1164 @@
+{
+  "id": "lesson.add-them-all",
+  "unitId": "unit.vectors",
+  "nodeId": "node.add-them-all",
+  "metadata": {
+    "title": "Add them all up",
+    "summary": "One sign for a sum of any length.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.longer-and-shorter"
+  ],
+  "objectives": [
+    {
+      "id": "objective.add-them-all-1",
+      "statement": "Read and work out a sum with $\\sum$"
+    },
+    {
+      "id": "objective.add-them-all-2",
+      "statement": "Work out a weighted sum $\\sum_i w_i x_i$"
+    },
+    {
+      "id": "objective.add-them-all-3",
+      "statement": "Say what belongs to the sum and what does not"
+    }
+  ],
+  "introducesSymbolId": "symbol.sum",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "The sum in every neuron",
+      "explanation": "A neuron with thousands of inputs is one short formula: the sum over $i$ of $w_i x_i$, plus the bias. Papers use the same sign for the average loss over all examples.",
+      "example": "With the weights $[2, -1, 3]$ and the inputs $[4, 6, 5]$, the weighted sum is $17$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.add-them-all"
+  ],
+  "steps": [
+    {
+      "id": "step.long",
+      "type": "story",
+      "prompt": "A sum that is too long to write",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list called x with the numbers 4, 1, 6, 2 and 3.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                4,
+                1,
+                6,
+                2,
+                3
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "column": 1
+        }
+      },
+      "body": [
+        "To add up this list, you can write $x_1 + x_2 + x_3 + x_4 + x_5$. That is still short enough.",
+        "A model adds up thousands of numbers. Nobody wants to write that sum. But every part looks the same: $x_i$. Only the place changes."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "The sum sign",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list called x with the numbers 4, 1, 6, 2 and 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                4,
+                1,
+                6,
+                2,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "This large sign means: add up. It is the Greek letter for S, as in “sum”.",
+        "Below it, $i$ starts at $1$. Above it, $i$ stops at $3$. To the right stands what you add each time.",
+        "Read it aloud: the sum from i equals one to three of x i. With the list above it is $4 + 1 + 6$, so $11$."
+      ],
+      "latex": "\\sum_{i=1}^{3} x_i = x_1 + x_2 + x_3"
+    },
+    {
+      "id": "step.first-four",
+      "type": "fill-number",
+      "prompt": "The list is $x = [2, 7, 1, 4, 8]$. What is $\\sum_{i=1}^{4} x_i$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list called x with the numbers 2, 7, 1, 4 and 8.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                2,
+                7,
+                1,
+                4,
+                8
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 14,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 22,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$22$ is the sum of all five entries.",
+            "misconception": "You may have added the whole list.",
+            "hint": "At which place does $i$ stop?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $1 + 2 + 3 + 4$ or the first three entries.",
+            "misconception": "You may have added the places, or stopped one place early.",
+            "hint": "Add the entries, also the one at place $4$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the entry at place $4$.",
+            "misconception": "You may have taken only the last one.",
+            "hint": "The sign asks for a sum. Which entries belong to it?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the sum of the first four entries.",
+        "misconception": "Two things matter: where $i$ starts and where it stops.",
+        "hint": "Write down the entries from place $1$ to place $4$. Then add them."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 14,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The entries at the places $1$ to $4$ are $2$, $7$, $1$ and $4$. Their sum is $14$."
+    },
+    {
+      "id": "step.from-two",
+      "type": "fill-number",
+      "prompt": "The list is $x = [9, 3, -2, 7]$. What is $\\sum_{i=2}^{4} x_i$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list called x with the numbers 9, 3, minus 2 and 7.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                9,
+                3,
+                -2,
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 17,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$17$ is the sum of all four entries.",
+            "misconception": "You may have started at place $1$.",
+            "hint": "Look below the sign. Where does $i$ start?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is $3 + 2 + 7$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What stands at place $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $3 + 7$, or the first three entries.",
+            "misconception": "You may have added only the entries where $i$ starts and stops, or read the wrong places.",
+            "hint": "$i$ starts at $2$. It also takes the value between $2$ and $4$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $2 + 4$.",
+            "misconception": "You may have added the numbers at the sign.",
+            "hint": "These numbers are places. Which entries stand there?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the sum from place $2$ to place $4$.",
+        "misconception": "Look at both numbers at the sign.",
+        "hint": "Write down the entries at the places $2$, $3$ and $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The entries at the places $2$, $3$ and $4$ are $3$, $-2$ and $7$. Their sum is $8$."
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "A calculation for each $i$",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Three groups of dots with a plus sign between them: 2 dots, 4 dots and 6 dots.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          2,
+          4,
+          6
+        ]
+      },
+      "body": [
+        "To the right of the sign there can be a calculation. Do it once for each $i$, and then add up the results.",
+        "Here it is $2i$. For $i = 1$ this is $2$, for $i = 2$ it is $4$, for $i = 3$ it is $6$."
+      ],
+      "latex": "\\sum_{i=1}^{3} 2i = 2 + 4 + 6 = 12"
+    },
+    {
+      "id": "step.squares",
+      "type": "fill-number",
+      "prompt": "What is $\\sum_{i=2}^{4} i^2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 40, with a number at every fifth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 40
+        },
+        "tick": 5,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 29,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 81,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$81$ is the square of $2 + 3 + 4$.",
+            "misconception": "You may have added first and squared then.",
+            "hint": "Work out $i^2$ for each $i$. Add at the end."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is only the last part, $4^2$.",
+            "misconception": "You may have used only the number above the sign.",
+            "hint": "Which values does $i$ take?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is $4 + 6 + 8$.",
+            "misconception": "You may have doubled instead of squaring.",
+            "hint": "What is $3^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ also has the square of $1$ in it.",
+            "misconception": "You may have started at $1$.",
+            "hint": "Look below the sign. Where does $i$ start?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the sum of the three squares.",
+        "misconception": "First comes the calculation for each $i$, then the sum.",
+        "hint": "Work out $2^2$, $3^2$ and $4^2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 29,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$2^2$ is $4$, $3^2$ is $9$ and $4^2$ is $16$. Together they are $29$."
+    },
+    {
+      "id": "step.weighted",
+      "type": "story",
+      "prompt": "The sum inside a neuron",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The weights w are 2, 1 and 3. The inputs x are 4, 5 and 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "weights $w$",
+            "rows": [
+              [
+                2,
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "inputs $x$",
+            "rows": [
+              [
+                4,
+                5,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A neuron multiplies each input by its weight and adds up the results. This is called a weighted sum.",
+        "Sometimes only $i$ stands below the sign. Then take every place there is.",
+        "Here it is $2 \\cdot 4 + 1 \\cdot 5 + 3 \\cdot 0$, so $13$."
+      ],
+      "latex": "\\sum_i w_i x_i"
+    },
+    {
+      "id": "step.neuron",
+      "type": "fill-number",
+      "prompt": "The weights are $w = [2, -1, 3]$ and the inputs are $x = [4, 6, 5]$. What is $\\sum_i w_i x_i$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The weights w are 2, minus 1 and 3. The inputs x are 4, 6 and 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "weights $w$",
+            "rows": [
+              [
+                2,
+                -1,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "inputs $x$",
+            "rows": [
+              [
+                4,
+                6,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 17,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 60,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$60$ is $4 \\cdot 15$: the sum of the weights times the sum of the inputs.",
+            "misconception": "You may have added each list first.",
+            "hint": "Multiply at each place first. Add at the end."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 29,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$29$ is $8 + 6 + 15$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What is $-1 \\cdot 6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$19$ is the sum of all six numbers.",
+            "misconception": "You may have added everything.",
+            "hint": "What stands between $w_i$ and $x_i$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the weighted sum.",
+        "misconception": "There are three products, and one of them is below zero.",
+        "hint": "Work out $w_1 x_1$, $w_2 x_2$ and $w_3 x_3$. Then add them."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 17,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The three products are $8$, $-6$ and $15$. Their sum is $17$."
+    },
+    {
+      "id": "step.end",
+      "type": "story",
+      "prompt": "Where the sum ends",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list called x with the numbers 2, 5 and 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                2,
+                5,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "In this course, a plus or a minus ends the sum, unless brackets hold the parts together.",
+        "So $\\sum_{i=1}^{3} x_i + 10$ adds up the list, and then adds $10$ once: $8 + 10$ is $18$.",
+        "With brackets, $\\sum_{i=1}^{3} (x_i + 10)$ adds $10$ three times: $12 + 15 + 11$ is $38$."
+      ]
+    },
+    {
+      "id": "step.bias",
+      "type": "mcq",
+      "prompt": "A neuron has three inputs and one bias $b$. Which formula says $w_1 x_1 + w_2 x_2 + w_3 x_3 + b$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists from the neuron before. The weights w are 2, minus 1 and 3. The inputs x are 4, 6 and 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "weights $w$",
+            "rows": [
+              [
+                2,
+                -1,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "inputs $x$",
+            "rows": [
+              [
+                4,
+                6,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "inside",
+          "label": "$\\sum_{i=1}^{3} (w_i x_i + b)$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w1"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x1"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "b"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w2"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x2"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "b"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w3"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x3"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here $b$ is added three times.",
+            "misconception": "You may have thought that the brackets change nothing.",
+            "hint": "How often does $b$ stand in the long sum?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\sum_{i=1}^{3} w_i x_i + b$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w1"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x1"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w2"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x2"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w3"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x3"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "two",
+          "label": "$\\sum_{i=1}^{2} w_i x_i + b$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w1"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x1"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w2"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x2"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This sum stops at $i = 2$.",
+            "misconception": "You may have counted the plus signs between the products.",
+            "hint": "What is the last place that you need?"
+          }
+        },
+        {
+          "id": "split",
+          "label": "$\\sum_{i=1}^{3} w_i + x_i + b$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "w1"
+              },
+              {
+                "op": "var",
+                "name": "w2"
+              },
+              {
+                "op": "var",
+                "name": "w3"
+              },
+              {
+                "op": "var",
+                "name": "x1"
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the weights are not multiplied by the inputs.",
+            "misconception": "You may have added $w_i$ and $x_i$.",
+            "hint": "What stands between $w_1$ and $x_1$ in the long sum?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w1"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x1"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w2"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x2"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w3"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x3"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w1"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x1"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w2"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x2"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w3"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x3"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The three products belong to the sum. The plus ends it, so $b$ is added once."
+    },
+    {
+      "id": "step.mean",
+      "type": "story",
+      "prompt": "The average, as papers write it",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list called x with the numbers 5, 1, 0 and 6.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                5,
+                1,
+                0,
+                6
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "You know the average: add up all $n$ numbers, then divide by $n$. Papers write $\\frac{1}{n}$ in front of the sum, which is the same.",
+        "Here $n$ is $4$. The sum is $12$, and a quarter of it is $3$.",
+        "The loss of a model is mostly such an average, over many examples."
+      ],
+      "latex": "\\frac{1}{n} \\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "step.average",
+      "type": "fill-number",
+      "prompt": "The losses of four examples are $x = [13, 0, 9, 2]$. What is $\\frac{1}{n} \\sum_{i=1}^{n} x_i$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list called x with the numbers 13, 0, 9 and 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                13,
+                0,
+                9,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ is the sum.",
+            "misconception": "You may have overlooked the fraction in front.",
+            "hint": "How many examples are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ shares the sum among three.",
+            "misconception": "You may have left out the example with the loss $0$.",
+            "hint": "How many entries does the list have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the number of examples.",
+            "misconception": "You may have stopped at $n$.",
+            "hint": "Add up the losses. Then divide by $n$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the average loss.",
+        "misconception": "You need the sum and the number of entries.",
+        "hint": "Add all entries. Then divide by how many there are."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 13,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The sum is $24$ and there are $4$ entries. $\\frac{24}{4}$ is $6$. The entry $0$ counts too."
+    }
+  ]
+}

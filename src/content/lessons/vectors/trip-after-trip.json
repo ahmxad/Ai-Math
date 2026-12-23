@@ -1,0 +1,2160 @@
+{
+  "id": "lesson.trip-after-trip",
+  "unitId": "unit.vectors",
+  "nodeId": "node.trip-after-trip",
+  "metadata": {
+    "title": "Trip after trip",
+    "summary": "Add two lists place by place.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.one-of-many"
+  ],
+  "objectives": [
+    {
+      "id": "objective.trip-after-trip-1",
+      "statement": "Add two vectors, entry by entry"
+    },
+    {
+      "id": "objective.trip-after-trip-2",
+      "statement": "Take one vector away from another one"
+    },
+    {
+      "id": "objective.trip-after-trip-3",
+      "statement": "Say when two vectors cannot be added"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "Word plus place",
+      "explanation": "The first transformer added two lists: one for the word and one for its place in the text. After that, the same word at two places has two different lists.",
+      "example": "In “the dog saw the cat”, both words “the” begin with the same list. After adding their places, the two lists differ."
+    }
+  ],
+  "bookSectionIds": [
+    "section.trip-after-trip"
+  ],
+  "rules": [
+    {
+      "latex": "u + v = v + u",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "var",
+              "name": "a"
+            },
+            {
+              "op": "var",
+              "name": "b"
+            }
+          ]
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "var",
+              "name": "b"
+            },
+            {
+              "op": "var",
+              "name": "a"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.two-trips",
+      "type": "story",
+      "prompt": "One trip, then another",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Two arrows, one after the other. The first goes from zero 2 right and 1 up. The second starts at its tip and goes 1 right and 3 up. It ends 3 right and 4 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 6
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": 1,
+            "label": "first"
+          },
+          {
+            "x": 1,
+            "y": 3,
+            "label": "second",
+            "from": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "body": [
+        "First go $2$ steps right and $1$ up. From there, go $1$ step right and $3$ up. Where are you now?",
+        "Count from zero: $3$ steps right and $4$ up. The steps to the right add up, and so do the steps up."
+      ]
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "Add place by place",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Three arrows. One goes from zero 2 right and 1 up. The next starts at its tip and goes 1 right and 3 up. The third goes directly from zero to the end, 3 right and 4 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 6
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": 1,
+            "label": "$[2, 1]$"
+          },
+          {
+            "x": 1,
+            "y": 3,
+            "label": "$[1, 3]$",
+            "from": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "label": "$[3, 4]$"
+          }
+        ]
+      },
+      "body": [
+        "To add two vectors, add the first entries. Then add the second entries. The two places never mix.",
+        "The third arrow goes straight from the start to the end. It is the sum of the two trips.",
+        "An arrow may start anywhere. Its list says only how far it goes from its own start."
+      ],
+      "latex": "[2, 1] + [1, 3] = [3, 4]"
+    },
+    {
+      "id": "step.add",
+      "type": "mcq",
+      "prompt": "What is $[1, 4] + [2, -3]$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The first is 1, 4. The second is 2, minus 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "first",
+            "rows": [
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "second",
+            "rows": [
+              [
+                2,
+                -3
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$[3, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "no-sign",
+          "label": "$[3, 7]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The second trip goes down, not up.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "Start at $4$ and go $3$ steps down."
+          }
+        },
+        {
+          "id": "inside",
+          "label": "$[5, -1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$5$ is $1 + 4$, and $-1$ is $2 - 3$.",
+            "misconception": "You may have added the numbers inside each list.",
+            "hint": "Which entries stand at the same place?"
+          }
+        },
+        {
+          "id": "joined",
+          "label": "$[1, 4, 2, -3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is one longer list, not a sum.",
+            "misconception": "You may have put the two lists behind each other.",
+            "hint": "Two trips on paper together are again one trip on paper. How many entries does it have?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "First entries: $1 + 2$ is $3$. Second entries: $4 + (-3)$ is $1$."
+    },
+    {
+      "id": "step.longer",
+      "type": "story",
+      "prompt": "More than two places",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists with three entries. The first is 1, 0, 2. The second is 3, 1, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "first",
+            "rows": [
+              [
+                1,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "second",
+            "rows": [
+              [
+                3,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "With more entries nothing changes: add place by place, as often as needed.",
+        "But both lists must have the same number of entries. $[1, 2] + [3, 1, 1]$ has no meaning, because the last $1$ has no partner.",
+        "The order of two lists $u$ and $v$ does not matter: $u + v = v + u$."
+      ],
+      "latex": "[1, 0, 2] + [3, 1, 1] = [4, 1, 3]"
+    },
+    {
+      "id": "step.no-sum",
+      "type": "mcq",
+      "prompt": "Three of these sums exist. Which one has no meaning?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists with three entries. The first is 1, 0, 2. The second is 3, 1, 1. They belong to no answer.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "an example",
+            "rows": [
+              [
+                1,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "another one",
+            "rows": [
+              [
+                3,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "zeros",
+          "label": "$[0, 0] + [-3, 1]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both lists have two entries. So this sum exists.",
+            "misconception": "You may have thought that zeros cannot be added.",
+            "hint": "Count the entries of both lists."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[4, 0, 6] + [2, 5]$",
+          "correct": true
+        },
+        {
+          "id": "minus",
+          "label": "$[-1, -1] + [1, 1]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both lists have two entries. The sum is $[0, 0]$, and that is a vector too.",
+            "misconception": "You may have thought that nothing is left.",
+            "hint": "Count the entries of both lists."
+          }
+        },
+        {
+          "id": "three",
+          "label": "$[5, 0, 0] + [0, 0, 7]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both lists have three entries. So this sum exists.",
+            "misconception": "You may have thought that no numbers meet here.",
+            "hint": "A zero is an entry too. Count the entries of both lists."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Counting the entries decides it. No sum is worked out."
+      },
+      "whyCorrect": "$[4, 0, 6]$ has three entries and $[2, 5]$ has only two. The $6$ has no partner."
+    },
+    {
+      "id": "step.false-sum",
+      "type": "spot-error",
+      "prompt": "One row is false. Which one?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists that belong to no row. The first is 2, 2. The second is 1, 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "",
+            "rows": [
+              [
+                2,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "",
+            "rows": [
+              [
+                1,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "lines": [
+        {
+          "id": "zero",
+          "latex": "[0, 4] + [0, -4] = [0, 0]",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -4,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $4$ up and $4$ down brings you back.",
+            "misconception": "You may have thought that a sum cannot be zero.",
+            "hint": "Add the second entries again."
+          }
+        },
+        {
+          "id": "left",
+          "latex": "[2, 2] + [-5, 1] = [-3, 3]",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -5,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $2 + (-5)$ is $-3$, and $2 + 1$ is $3$.",
+            "misconception": "You may have expected a number above zero at the first place.",
+            "hint": "Start at $2$ and go $5$ steps to the left."
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "[5, 1] + [1, -1] = [6, 2]",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -1,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "[5, 1] + [1, -1] = [6, 0]",
+            "check": {
+              "kind": "symbolic",
+              "expression": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 5,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -1,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "expected": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 6,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "three",
+          "latex": "[1, 2, 3] + [3, 0, 1] = [4, 2, 4]",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true at all three places.",
+            "misconception": "You may have thought that a zero changes something.",
+            "hint": "Add place by place: first, second, third."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "At the second place, $1 + (-1)$ is $0$, not $2$."
+    },
+    {
+      "id": "step.difference",
+      "type": "story",
+      "prompt": "From one tip to the other",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Three arrows. u goes from zero 4 right and 1 up. v goes from zero 1 right and 3 up. The third starts at the tip of v and ends at the tip of u: 3 right and 2 down.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 4,
+            "y": 1,
+            "label": "$u$"
+          },
+          {
+            "x": 1,
+            "y": 3,
+            "label": "$v$"
+          },
+          {
+            "x": 3,
+            "y": -2,
+            "label": "$u - v$",
+            "from": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      "body": [
+        "Taking away also works place by place. Let $u = [4, 1]$ and $v = [1, 3]$. Then $u - v$ is $[3, -2]$.",
+        "In the picture, $u - v$ is the way from the tip of $v$ to the tip of $u$. Go along $v$ first and then along this way: you arrive at $u$.",
+        "Here the order matters. $v - u$ is the way back: $[-3, 2]$."
+      ],
+      "latex": "[4, 1] - [1, 3] = [3, -2]"
+    },
+    {
+      "id": "step.subtract",
+      "type": "mcq",
+      "prompt": "What is $[2, 1] - [5, -3]$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The first is 2, 1. The second is 5, minus 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "first",
+            "rows": [
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "second",
+            "rows": [
+              [
+                5,
+                -3
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$[-3, 4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "no-sign",
+          "label": "$[-3, -2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-2$ is $1 - 3$. But here $-3$ is taken away.",
+            "misconception": "You may have overlooked one of the two minus signs.",
+            "hint": "What happens when you take away a number below zero?"
+          }
+        },
+        {
+          "id": "reversed",
+          "label": "$[3, -4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the second list minus the first one.",
+            "misconception": "You may have turned the order around.",
+            "hint": "Start with the entries of the first list."
+          }
+        },
+        {
+          "id": "added",
+          "label": "$[7, -2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the sum of the two lists.",
+            "misconception": "You may have added instead of taking away.",
+            "hint": "Look at the sign between the lists."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "First entries: $2 - 5$ is $-3$. Second entries: $1 - (-3)$ is $1 + 3$, and that is $4$."
+    },
+    {
+      "id": "step.position",
+      "type": "story",
+      "prompt": "Which word, and where",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The list for the word dog is 2, minus 1, 3. The list for place 1 in the sentence is 1, 1, 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "“dog”",
+            "rows": [
+              [
+                2,
+                -1,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "place 1",
+            "rows": [
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "“Dog bites man” and “man bites dog” have the same words. Only the order tells who is bitten.",
+        "So a language model needs to know where each word stands. The first transformer, a well-known kind of model, had one list for each place in the text. It added that list to the list of the word.",
+        "Many newer models bring in the place in another way."
+      ],
+      "latex": "[2, -1, 3] + [1, 1, 0] = [3, 0, 3]"
+    },
+    {
+      "id": "step.position-sum",
+      "type": "fill-number",
+      "prompt": "A model adds the list of a word, $[4, 2, 3]$, and the list of its place, $[0, 6, -5]$. What is the last entry of the result?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The list for the word is 4, 2, 3. The list for the place is 0, 6, minus 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "word",
+            "rows": [
+              [
+                4,
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "place",
+            "rows": [
+              [
+                0,
+                6,
+                -5
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $3 + 5$, and it is also $2 + 6$.",
+            "misconception": "You may have overlooked the minus sign, or taken the middle place.",
+            "hint": "Which two numbers stand at the last place?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is $5 - 3$.",
+            "misconception": "You may have dropped the minus sign of the result.",
+            "hint": "Start at $3$ and go $5$ steps to the left."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the first entry of the result.",
+            "misconception": "You may have looked at the wrong end.",
+            "hint": "The last entry stands on the right."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the last entry of the sum.",
+        "misconception": "Only the numbers at the last place count here.",
+        "hint": "Which two numbers stand at the last place?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -5,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "At the last place stand $3$ and $-5$. Their sum is $-2$."
+    }
+  ]
+}

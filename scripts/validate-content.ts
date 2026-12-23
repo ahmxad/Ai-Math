@@ -162,7 +162,7 @@ async function checkShapes(files: readonly ContentFile[]): Promise<string[]> {
   }
 }
 
-const PILOT_LESSONS: ReadonlySet<string> = new Set(['lesson.arrows-and-matching', 'lesson.slope-of-a-curve']);
+const PILOT_LESSONS: ReadonlySet<string> = new Set(['lesson.slope-of-a-curve']);
 
 function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] {
   const problems: string[] = [];
@@ -299,7 +299,7 @@ function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] 
     const listed = new Set([data.introducesSymbolId, ...data.usesSymbolIds]);
     const shown = new Set([...formulasIn(data, '')].flatMap(({ latex }) => symbolsIn(latex ?? '', entries)));
     for (const { id } of shown) if (!listed.has(id)) report(file, '/usesSymbolIds', `shows "${id}" but does not list it`);
-    // shortcut: the two pilot lessons use symbols of later levels. Remove this when levels 2 and 4 replace them.
+    // shortcut: the last pilot lesson uses symbols of later levels. Remove this when level 4 replaces it.
     if (PILOT_LESSONS.has(data.id) && !strict) continue;
     data.usesSymbolIds.forEach((id, i) => {
       const teacher = taughtBy.get(id);

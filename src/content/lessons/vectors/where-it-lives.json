@@ -1,0 +1,638 @@
+{
+  "id": "lesson.where-it-lives",
+  "unitId": "unit.vectors",
+  "nodeId": "node.where-it-lives",
+  "metadata": {
+    "title": "Where numbers live",
+    "summary": "One short sign says what kind of thing a letter stands for.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.one-of-a-set"
+  ],
+  "objectives": [
+    {
+      "id": "objective.where-it-lives-1",
+      "statement": "Read $x \\in \\mathbb{R}$, $x \\in \\mathbb{R}^n$ and $W \\in \\mathbb{R}^{m \\times n}$"
+    },
+    {
+      "id": "objective.where-it-lives-2",
+      "statement": "Find the shapes in a line of a paper"
+    }
+  ],
+  "introducesSymbolId": "symbol.real",
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.in",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.root",
+    "symbol.shape",
+    "symbol.transpose",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Reading the first lines of a paper",
+      "explanation": "Many AI papers name the shapes before they calculate. These lines are short, but they tell you what goes in and what comes out.",
+      "example": "“$W \\in \\mathbb{R}^{d \\times d}$” says: a table with as many rows as columns. It turns a list of $d$ numbers into another list of $d$ numbers."
+    }
+  ],
+  "bookSectionIds": [
+    "section.where-it-lives"
+  ],
+  "steps": [
+    {
+      "id": "step.line",
+      "type": "story",
+      "prompt": "Every number on the line",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. Dots sit on minus 3, one half, about 1.41 and 4.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -3
+          },
+          {
+            "value": 0.5
+          },
+          {
+            "value": 1.4142,
+            "label": "$\\sqrt{2}$"
+          },
+          {
+            "value": 4
+          }
+        ]
+      },
+      "body": [
+        "Whole numbers, fractions and decimals, above and below zero: each has its place on the number line. Many roots do too.",
+        "The dot at about $1.41$ is the square root of $2$. All numbers on the line together are called the real numbers.",
+        "But a square root of a number below zero has no place there. Multiply any number on the line by itself: the result is never below zero."
+      ]
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "A special R",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. Dots sit on minus 3, one half, about 1.41 and 4.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -3
+          },
+          {
+            "value": 0.5
+          },
+          {
+            "value": 1.4142,
+            "label": "$\\sqrt{2}$"
+          },
+          {
+            "value": 4
+          }
+        ]
+      },
+      "body": [
+        "The set of all real numbers has its own sign, an R with a double line. The sign from the last lesson says that a number belongs to it.",
+        "Read it aloud: x is in R. It means: $x$ is one number, any number on the line."
+      ],
+      "latex": "x \\in \\mathbb{R}"
+    },
+    {
+      "id": "step.not-real",
+      "type": "mcq",
+      "prompt": "One of these lists holds something that is not a real number. Which list?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "root",
+          "label": "$[\\sqrt{7}, 1, 2]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\sqrt{7}$ has a place on the line, between $2$ and $3$.",
+            "misconception": "You may have thought that only whole numbers and fractions are real numbers.",
+            "hint": "Can you point to each one on the line?"
+          }
+        },
+        {
+          "id": "front",
+          "label": "$[3, -\\sqrt{4}, 1]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\sqrt{4}$ is $2$. With the minus sign in front it is $-2$.",
+            "misconception": "You may have seen a root and a minus sign, and stopped there.",
+            "hint": "Does the minus sign stand under the root or in front of it?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[5, \\sqrt{-4}, 3]$",
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "$[0, -2.75, 4]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$0$ and $-2.75$ both have a place on the line.",
+            "misconception": "You may have thought that zero is no number, or that numbers below zero do not count.",
+            "hint": "Can you point to each one on the line?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question is whether a number has a place on the line. This was taught with square roots."
+      },
+      "whyCorrect": "No number on the line times itself is $-4$. So $\\sqrt{-4}$ has no place there."
+    },
+    {
+      "id": "step.lists",
+      "type": "story",
+      "prompt": "Lists of real numbers",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow from zero, 3 steps right and 1 step up. Its label is the list 3, 1.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 1,
+            "label": "$[3, 1]$"
+          }
+        ]
+      },
+      "body": [
+        "$\\mathbb{R}^2$ means all lists with two real numbers. These are all the arrows on graph paper.",
+        "$\\mathbb{R}^3$ means all lists with three real numbers, and $\\mathbb{R}^n$ all lists with $n$. Read it aloud: R n.",
+        "The small number is no power here. It says how many entries a list has."
+      ],
+      "latex": "[3, 1] \\in \\mathbb{R}^2"
+    },
+    {
+      "id": "step.in-r-three",
+      "type": "mcq",
+      "prompt": "Which one is in $\\mathbb{R}^3$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "number",
+          "label": "$27$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This is one number, so it is in $\\mathbb{R}$.",
+            "misconception": "You may have read the small $3$ as a power.",
+            "hint": "How many entries does a list in $\\mathbb{R}^3$ have?"
+          }
+        },
+        {
+          "id": "four",
+          "label": "$[3, -3, 3, 0.5]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This list has four entries.",
+            "misconception": "You may have looked for the number $3$.",
+            "hint": "Count the entries."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[0, -2, 5]$",
+          "correct": true
+        },
+        {
+          "id": "two",
+          "label": "$[1, -3]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This list has two entries, so it is in $\\mathbb{R}^2$.",
+            "misconception": "You may have looked for the number $3$.",
+            "hint": "Count the entries."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Counting the entries of a list decides it. Nothing is calculated."
+      },
+      "whyCorrect": "It has three entries, and each one is a real number."
+    },
+    {
+      "id": "step.tables",
+      "type": "story",
+      "prompt": "Tables of real numbers",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix W with 2 rows and 3 columns. Row 1: 1, 0, 2. Row 2: 3, minus 1, 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$W$",
+            "rows": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                3,
+                -1,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "For a matrix, the whole shape stands there. This says: $W$ is a table of real numbers with $2$ rows and $3$ columns.",
+        "Read it aloud: W is in R two by three. As always, the rows come first."
+      ],
+      "latex": "W \\in \\mathbb{R}^{2 \\times 3}"
+    },
+    {
+      "id": "step.read-shape",
+      "type": "mcq",
+      "prompt": "A paper says $W \\in \\mathbb{R}^{4 \\times 2}$ and works out $Wx$. What must $x$ be?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A smaller example. W has 2 rows and 1 column, and x has 1 entry.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "smaller $W$",
+            "rows": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ]
+          },
+          {
+            "label": "smaller $x$",
+            "rows": [
+              [
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "rows",
+          "label": "$x \\in \\mathbb{R}^4$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then $x$ has $4$ entries, but a row of $W$ has only $2$.",
+            "misconception": "You may have taken the first number.",
+            "hint": "How long is a row of $W$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$x \\in \\mathbb{R}^2$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "$x \\in \\mathbb{R}$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then $x$ is only one number.",
+            "misconception": "You may have thought that a letter without brackets is a number.",
+            "hint": "How many numbers does one row of $W$ need?"
+          }
+        },
+        {
+          "id": "same",
+          "label": "$x \\in \\mathbb{R}^8$",
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$8$ is the number of entries of $W$.",
+            "misconception": "You may have multiplied the two numbers.",
+            "hint": "How long is a row of $W$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "expected": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "$W$ has $2$ columns, so each row has $2$ numbers. The vector needs just as many entries."
+    },
+    {
+      "id": "step.weights",
+      "type": "fill-number",
+      "prompt": "A layer turns $x \\in \\mathbb{R}^6$ into $Wx + b \\in \\mathbb{R}^4$. How many numbers do $W$ and $b$ hold together?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 40, with a number at every fifth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 40
+        },
+        "tick": 5,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 28,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ is the number of entries of $W$.",
+            "misconception": "You may have forgotten the biases.",
+            "hint": "How many entries does $b$ have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ has one bias for each input.",
+            "misconception": "You may have turned the shape of $W$ around.",
+            "hint": "$b$ is added to $Wx$. How long is $Wx$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $6 + 4$.",
+            "misconception": "You may have added the two numbers.",
+            "hint": "How many rows does $W$ have, and how long is each one?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of weights and biases.",
+        "misconception": "First find the shape of $W$. Then find the length of $b$.",
+        "hint": "$W$ takes $6$ numbers and returns $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 28,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$W$ is in $\\mathbb{R}^{4 \\times 6}$, so it has $24$ entries. $b$ is in $\\mathbb{R}^4$. Together that makes $28$."
+    },
+    {
+      "id": "step.paper",
+      "type": "story",
+      "prompt": "A line from a paper",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix X with 3 rows and 2 columns. Row 1: 1, 4. Row 2: 0, 2. Row 3: 5, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$X$",
+            "rows": [
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "“Let $X \\in \\mathbb{R}^{n \\times d}$ be the input.” You can read this now. $X$ is a table with $n$ rows and $d$ columns.",
+        "In papers about language, $n$ is mostly the number of words, or pieces of text. The letter $d$ is how long the list of each word is. Here $n$ is $3$ and $d$ is $2$.",
+        "Many papers have such lines near the start. Whoever knows the shapes can follow the rest much better."
+      ],
+      "latex": "X \\in \\mathbb{R}^{n \\times d}"
+    },
+    {
+      "id": "step.scores",
+      "type": "fill-number",
+      "prompt": "Let $X \\in \\mathbb{R}^{n \\times d}$ with $n = 5$ and $d = 3$. How many entries does $XX^{\\top}$ have?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A smaller example: a matrix X with 3 rows and 2 columns.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "smaller $X$",
+            "rows": [
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 25,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is the number of entries of $X$.",
+            "misconception": "You may have stopped at the shape of $X$.",
+            "hint": "Which shape does $X^{\\top}$ have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ belongs to $X^{\\top} X$.",
+            "misconception": "You may have kept the inner numbers.",
+            "hint": "Write both shapes next to each other: $5 \\times 3$ and $3 \\times 5$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 225,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$225$ is $15 \\cdot 15$.",
+            "misconception": "You may have multiplied the numbers of entries.",
+            "hint": "Which numbers stand on the outside?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of entries.",
+        "misconception": "Write down both shapes first.",
+        "hint": "$X$ is $5 \\times 3$. What is $X^{\\top}$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 25,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$5 \\times 3$ times $3 \\times 5$ gives $5 \\times 5$. So there are $25$ entries: a score for each pair of words."
+    }
+  ]
+}
