@@ -13,8 +13,10 @@ const axes = { x: { min: -4, max: 4 }, y: { min: 0, max: 16 } };
 test('expressions are written the way a textbook writes them', () => {
   const cases: [Expr, string][] = [
     [{ op: 'add', args: [{ op: 'mul', args: [n(2), x] }, n(1)] }, '2x + 1'],
-    [{ op: 'mul', args: [n(2), { op: 'add', args: [x, n(1)] }] }, '2 \\times (x + 1)'],
-    [{ op: 'mul', args: [n(2), n(3)] }, '2 \\times 3'],
+    [{ op: 'mul', args: [n(2), { op: 'add', args: [x, n(1)] }] }, '2(x + 1)'],
+    [{ op: 'add', args: [{ op: 'mul', args: [n(-2), x] }, n(6)] }, '-2x + 6'],
+    [{ op: 'add', args: [x, { op: 'mul', args: [n(-2), x] }] }, 'x + (-2x)'],
+    [{ op: 'mul', args: [n(2), n(3)] }, '2 \\cdot 3'],
     [{ op: 'sub', left: x, right: { op: 'sub', left: n(3), right: n(1) } }, 'x - (3 - 1)'],
     [{ op: 'add', args: [x, n(-3)] }, 'x + (-3)'],
     [{ op: 'pow', base: { op: 'neg', arg: x }, exponent: n(2) }, '(-x)^{2}'],
