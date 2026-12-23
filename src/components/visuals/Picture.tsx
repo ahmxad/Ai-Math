@@ -1,6 +1,6 @@
 import { createSignal, For, Match, Show, Switch } from 'solid-js';
 import type { VisualSpec } from '../../contracts/curriculum.ts';
-import { formatNumber, type Values } from '../../services/math.ts';
+import { decimalsFor, formatNumber, type Values } from '../../services/math.ts';
 import { describe, snap, visualParameters, type Parameter, type VisualOf } from '../../services/visuals.ts';
 import { speakText } from '../../services/speech.ts';
 import { Icon } from '../Icon.tsx';
@@ -103,7 +103,7 @@ function Slider(props: {
           <RichText text={props.parameter.label} />
         </span>
         <Show when={!props.isCompact}>
-          <span class="tabular-nums">{formatNumber(props.value)}</span>
+          <span class="tabular-nums">{formatNumber(props.value, decimalsFor(props.parameter.step))}</span>
         </Show>
       </div>
       <div class="flex items-center justify-between gap-2">

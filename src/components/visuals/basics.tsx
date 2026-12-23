@@ -1,6 +1,6 @@
 /** The first pictures a beginner meets: groups of things, the number line and the balance. */
 import { For, Repeat, Show } from 'solid-js';
-import { evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
+import { decimalsFor, evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
 import type { VisualOf } from '../../services/visuals.ts';
 import { RichText } from '../RichText.tsx';
 import { Ball, DragHandle, fitScreen, tickStep } from './Plane.tsx';
@@ -21,11 +21,12 @@ export function NumberLine(props: BasicProps<'number-line'>) {
     const { min, max } = props.visual.range;
     return Array.from({ length: Math.round((max - min) / props.visual.tick) + 1 }, (_, index) => min + index * props.visual.tick);
   };
+  const written = (value: number) => formatNumber(value, decimalsFor(props.visual.tick));
   /** Every tick is drawn, but only as many are numbered as fit. */
   const isNumbered = (value: number) => {
     let every = Math.max(props.visual.tick, tickStep(props.visual.range));
     // With a gap that is too small, "-10 -8" reads like a calculation.
-    const widest = Math.max(...ticks().map(tick => formatNumber(tick).length)) * 7;
+    const widest = Math.max(...ticks().map(tick => written(tick).length)) * 7;
     while (widest > every * unit() * 0.75) every *= 2;
     return Math.abs(value / every - Math.round(value / every)) < 1e-9;
   };
@@ -48,7 +49,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
                 <line x1={x(tick)} x2={x(tick)} y1={LINE.y - 6} y2={LINE.y + 6} stroke="var(--color-edge)" stroke-width="2" />
                 <Show when={isNumbered(tick) && !hasFractions()}>
                   <text x={x(tick)} y={LINE.y + 24} text-anchor="middle">
-                    {formatNumber(tick)}
+                    {written(tick)}
                   </text>
                 </Show>
               </>

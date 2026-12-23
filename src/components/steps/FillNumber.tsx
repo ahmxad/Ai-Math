@@ -62,7 +62,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
         </div>
         <Show when={keys().includes('/')}>
           <p class="mt-3 text-center text-base text-muted">
-            The key / writes a fraction: 1/2 is one half.
+            The key / writes a fraction: 3/4 is three quarters.
           </p>
         </Show>
       </Show>

@@ -354,7 +354,7 @@ function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] 
   }
 
   // --- formulas
-  const decoded = new Set(symbols.flatMap(({ data }) => commandsIn(data.latex)));
+  const decoded = new Set(symbols.flatMap(({ data }) => [data.latex, ...(data.foundIn ?? [])].flatMap(commandsIn)));
   for (const { path, data, type } of files) {
     for (const { latex, at } of formulasIn(data, '')) {
       if (latex === null) {
