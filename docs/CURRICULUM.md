@@ -1,0 +1,204 @@
+# Curriculum map
+
+The plan of the whole course: one row per lesson, in teaching order. Every lesson needs all the lessons
+above it, so nothing is used before its row. Each has at most one new symbol, with a Symbol Decoder entry.
+The rules for a lesson are in [LESSON-STANDARD.md](LESSON-STANDARD.md).
+
+**What the learner brings:** counting, and adding and subtracting small whole numbers in the head. Nothing
+else: not the number line, not the word "equation".
+
+**Where it leads:** the learner reads the attention formula, a loss with an expected value, and an update
+rule, from real papers. An idea is in the course only if one of those needs it, or if most
+papers use it, such as cosine similarity.
+
+**Values of $e^x$, logarithms and roots** are never asked from memory. The step shows a small table or a graph
+with rounded values, and says that a calculator gives them.
+
+**A sign with a second meaning** ($\sigma$, $\cdot$, $\times$, $\lvert\ \rvert$, $\mid$, $d$, $\alpha$, $B$, the hat, brackets after a
+letter) gets one sentence in the later lesson that names both meanings, and the Symbol Decoder explains both.
+
+A level is one unit. Its last lesson is a mixed review: only questions, in mixed order, also about
+earlier levels.
+
+## Level 0. Numbers (`unit.numbers`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `steps-to-the-right` | A number is a place on a line. Adding is moving right | $+$ | Picture brightness is a number |
+| `same-number` | Both sides are the same number, whatever is written on them | $=$ | A program checks its result against the right one |
+| `steps-to-the-left` | Taking away is moving left, also past zero. Numbers below zero | $-$ | A weight below zero counts against |
+| `smaller-or-larger` | Further left is smaller, also below zero. $<$ and its mirror $>$ | $<$ | The largest score wins |
+| `groups` | Repeated adding | $\cdot$ | Counting the weights of a layer |
+| `brackets-first` | What belongs together: brackets, then times, then plus | $(\ )$ | Weigh first, then add up |
+| `below-zero-sums` | Adding and taking away numbers below zero |  | Scores for and against add up |
+| `turn-around` | Multiplying numbers below zero. Two turns cancel |  | A negative weight on a negative input counts for |
+| `equal-parts` | A fraction: parts of one whole, and one place on the line | $\frac{3}{4}$ | A share of attention |
+| `same-place` | Different fractions for one place | | Shares are compared in equal parts |
+| `add-the-parts` | Adding and taking away fractions: first make equal parts |  | Shares add up to the whole |
+| `sharing` | The fraction bar also divides. Never by zero | | An average shares a total equally |
+| `part-of` | Times a fraction: one quarter of 8, and half of a quarter |  | A small part of a correction |
+| `after-the-point` | Decimals: tenths and hundredths | $0.1$ | Weights are stored as decimals |
+| `decimal-sums` | Adding and taking away decimals |  | Updating a weight |
+| `decimal-times` | Multiplying and dividing decimals |  | A learning rate times a slope |
+| `close-enough` | Rounding: near enough, and how near | $\approx$ | Results in papers are rounded |
+| `powers` | Repeated multiplying | $2^3$ | Memory sizes are powers of 2 |
+| `power-moves` | Same base: multiply by adding the exponents |  | Counting combinations |
+| `power-zero-and-below` | Power 0 is 1. A power below zero divides |  | Very small steps and chances |
+| `very-big-very-small` | Powers of ten for huge and tiny numbers | $\times 10^{n}$ | Billions of weights, a learning rate of 0.0001 |
+| `root` | Which number times itself gives this? | $\sqrt{\ }$ | Attention divides by a root |
+| `at-most` | Smaller or equal, larger or equal | $\le$ | Limits in a formula |
+| `review-numbers` | Mixed review | | |
+
+## Level 1. Functions (`unit.functions`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `a-letter-for-a-number` | A letter holds a place for a number | $x$ | An input that changes |
+| `short-writing` | $2x$ is $2 \cdot x$. Put a number in the place of a letter | | A formula runs with new inputs |
+| `keep-the-balance` | Find the number: do the same on both sides | | Working back from a result |
+| `open-the-brackets` | $a(b + c) = ab + ac$ | | The same result with less work |
+| `two-directions` | A point has two numbers | $(x, y)$ | Plotting data |
+| `machine` | A function: one input gives one output | $f(x)$ | A model is one big function |
+| `straight-line` | The graph of a function. $y = 2x + 1$ | | The simplest prediction |
+| `how-steep` | Slope: climb for one step right. Start height | $\Delta$ | How strongly an input counts |
+| `weight-and-bias` | $wx + b$: two numbers that shape a line | $w$ | One artificial neuron, before its bend |
+| `curves` | $x^2$ and its valley | | Errors are often squared |
+| `distance-from-zero` | How far, without the direction | $\lvert x \rvert$ | How wrong, in either direction |
+| `cut-off` | The larger of two. A line with a bend | $\max$ | ReLU |
+| `doubling` | $2^x$ grows by a factor in each step | | Growth of computing in training |
+| `the-number-e` | The base that AI uses. $e^x$ is always above zero | $e$ | Softmax makes scores positive |
+| `which-power` | The logarithm asks for the exponent. Base 2 first | $\log$ | Counting yes-or-no questions |
+| `natural-log` | Base $e$, the $\log$ of AI papers. Below zero for numbers between 0 and 1. It undoes $e^x$ |  | Loss is measured with it |
+| `times-becomes-plus` | $\log(ab) = \log a + \log b$, for numbers above zero |  | Many small chances without rounding to zero |
+| `divide-becomes-minus` | $\log\frac{a}{b} = \log a - \log b$ |  | Comparing two models |
+| `chain-of-machines` | $f(g(x))$: the output of one is the input of the next | | Layers |
+| `review-functions` | Mixed review | | |
+
+## Level 2. Vectors and matrices (`unit.vectors`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `arrow-and-list` | A list of numbers is an arrow | $[3, 1]$ | A word as a list |
+| `one-of-many` | Number the entries | $x_i$ | Naming one of thousands of inputs |
+| `trip-after-trip` | Add vectors entry by entry | | Word and position are added |
+| `longer-and-shorter` | A number times a vector | | The size of an update |
+| `add-them-all` | A short way to write a long sum | $\sum$ | The weighted sum in a layer |
+| `matching-score` | Dot product: multiply and add up | $u \cdot v$ | How well two lists match |
+| `same-way-or-not` | Above zero, zero, below zero | | Related and unrelated |
+| `corner-to-corner` | In a square corner: $a^2 + b^2 = c^2$ |  | How far apart two points are |
+| `length` | The length of an arrow | $\lVert v \rVert$ | Making vectors comparable |
+| `direction-only` | Cosine similarity: the score without the lengths. $\cos$ is only a name here | $\cos$ | Search by meaning |
+| `table-of-numbers` | Matrix, rows, columns | $W$ | The weights of a layer |
+| `shape` | Rows times columns: the shape of a table | $m \times n$ | The first thing to check in code |
+| `row-and-column` | One entry of a matrix | $a_{ij}$ | How much word i looks at word j |
+| `rows-meet-vector` | Matrix times vector: one score for each row | | A layer without its bend |
+| `rows-meet-columns` | Matrix times matrix: every row meets every column |  | Many inputs at once |
+| `which-shapes-fit` | The inner numbers must agree. The order matters |  | Most errors in AI code |
+| `turn-the-table` | Rows become columns. A list as a row or a column, $u^{\top} v$ | $A^{\top}$ | $QK^{\top}$ |
+| `one-of-a-set` | A set, and what belongs to it | $\in$ | All words of a language model |
+| `where-it-lives` | $\mathbb{R}^3$ and $\mathbb{R}^{2 \times 3}$: lists and tables of real numbers | $\mathbb{R}^n$ | Shapes in papers |
+| `review-vectors` | Mixed review | | |
+
+## Level 3. Chance (`unit.chance`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `chance` | A number from 0 to 1. Percent | $P$ | Chance of the next word |
+| `shares-of-one` | A distribution: all outcomes together make 1 | $p(x)$ | A choice over all words |
+| `both-happen` | Independent events: multiply the chances |  | Drawing several times |
+| `when-we-know` | Chance when something is known | $\mid$ | The next word, given the text |
+| `word-after-word` | Not independent: multiply each chance, given what came before | $\prod$ | The chance of a sentence |
+| `drawing` | Drawing from a distribution | $\sim$ | Why answers differ each time |
+| `balance-point` | The mean of data | $\mu$ | Centring data |
+| `what-to-expect` | The mean of a distribution | $\mathbb{E}$ | Average loss |
+| `spread` | Variance: the mean squared distance from the mean | $\sigma^2$ | How different the numbers in a layer are |
+| `spreads-add` | Add independent numbers, and their variances add |  | Why scores spread wider with more entries |
+| `typical-distance` | Standard deviation: the root of the variance | $\sigma$ | The usual size of a difference |
+| `same-scale` | Rescaling to mean 0 and standard deviation 1 |  | Layer norm |
+| `bell` | The normal distribution. For numbers on a line, chance is an area under the curve | $\mathcal{N}$ | Starting weights, noise |
+| `surprise` | $-\log p$: rare is surprising | | The loss of one word |
+| `review-chance` | Mixed review | | |
+
+## Level 4. Change (`unit.change`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `slope-between` | The slope between two points of a curve | | How a loss reacts |
+| `slope-at-a-place` | Zoom in: the curve becomes a line. Closer and closer | $\lim$ | The exact direction of a change |
+| `derivative` | A function that gives the slope everywhere | $\frac{dy}{dx}$ | What training computes |
+| `power-rule` | $x^n$ has slope $n x^{n-1}$. The short way to write it | $f'(x)$ | Slope of a squared error |
+| `sums-and-factors` | Slope of a sum, and of a number times a function | | Many losses add up |
+| `its-own-slope` | $e^x$ is its own slope |  | Softmax and sigmoid |
+| `slope-of-the-log` | $\log x$ (base $e$) has slope $\frac{1}{x}$, for $x$ above zero |  | Why the loss formula is so short |
+| `chain-rule` | Slopes multiply along a chain | | Backpropagation |
+| `backwards` | Two layers, worked out from the end |  | The backward half of training |
+| `one-at-a-time` | Several inputs, only one moves | $\partial$ | One weight among many |
+| `two-paths` | One number acts along two paths: add the slopes |  | A weight that reaches several outputs |
+| `gradient` | All slopes as a vector: the steepest way up | $\nabla$ | Training moves the opposite way |
+| `lowest-place` | Slope 0: a valley, a top, or a flat place | | Where training slows down |
+| `review-change` | Mixed review | | |
+
+## Level 5. Learning (`unit.learning`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `prediction` | A model with its numbers. The prediction | $\hat{y}$ | Predict a price |
+| `how-wrong` | Loss: the mean squared error | $L$ | The one number training lowers |
+| `all-the-weights` | One name for all numbers of a model | $\theta$ | Billions of them |
+| `model-with-its-weights` | A function that depends on its weights: $f_\theta$, $p_\theta$ | $f_\theta$ | A language model is $p_\theta$ |
+| `downhill` | Gradient descent: the rule for one move, with a fixed 0.1 | $\leftarrow$ | Training |
+| `size-of-the-move` | The learning rate: too small, good, too big | $\eta$ | The first setting to choose |
+| `now-and-next` | Numbering the moves: $\theta_{t+1} = \theta_t - \eta \nabla L$ | $\theta_t$ | How papers write an update |
+| `a-few-at-a-time` | Batches: a rough gradient is good enough | $\mathcal{B}$ | How large data sets are used |
+| `squash` | The sigmoid: any score becomes a chance | $\sigma(x)$ | Yes or no answers |
+| `why-a-bend` | Without a bend, two layers are one | | Why networks need ReLU |
+| `small-network` | A whole network by hand, forward | $h$ | Hidden layers |
+| `small-network-back` | The same network, backward. The slope of ReLU is 0 or 1 |  | One training step by hand |
+| `scores-to-shares` | Softmax | $\operatorname{softmax}$ | The last layer of a chatbot |
+| `right-answer-as-list` | One-hot vectors | | The target of training |
+| `cross-entropy` | Loss: the surprise about the right answer | $H$ | The loss of language models |
+| `prediction-minus-truth` | The gradient of softmax with cross-entropy | | The first step backwards |
+| `review-learning` | Mixed review | | |
+
+## Level 6. Attention (`unit.attention`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `text-to-vectors` | Tokens, and a table that gives each its vector | $d$ | The input of a language model |
+| `next-word` | Predict the next token, again and again | | How a chatbot writes |
+| `who-looks-at-whom` | A word collects from other words, by shares | $\alpha_{ij}$ | What attention is for |
+| `query-and-key` | What I look for, what I offer | $Q$ |  |
+| `three-views` | One word vector, three learned matrices: $Q = XW^Q$. A raised letter can be a label | $W^Q$ | What attention learns |
+| `scores-in-a-table` | $QK^{\top}$: every score at once | $K$ | |
+| `why-the-root` | More entries spread the scores wider. Softmax then gives nearly everything to one word. Divide by the root | $d_k$ |  |
+| `mix-the-values` | Shares times values | $V$ | |
+| `whole-formula` | $\operatorname{softmax}(QK^{\top}/\sqrt{d_k})V$ with numbers. Softmax acts on each row |  |  |
+| `no-looking-ahead` | The mask | $-\infty$ | |
+| `several-heads` | Several questions at once, put side by side | $\operatorname{Concat}$ | |
+| `where-in-the-text` | Learned position vectors. The paper also shows a formula with waves, which we skip |  |  |
+| `keep-and-correct` | Residual connection: keep the input, add a correction |  |  |
+| `layer-norm` | Rescale each vector, then shift and stretch. A tiny number avoids dividing by zero | $\epsilon$ |  |
+| `one-block` | Attention, then a small network. Stack them | | |
+| `mini-transformer` | From text to scores, by hand |  |  |
+| `mini-transformer-writes` | From scores to the next word, and again |  |  |
+| `review-attention` | Mixed review | | |
+
+## Level 7. Papers (`unit.papers`)
+
+| Lesson | Idea | New symbol | AI |
+|---|---|---|---|
+| `how-to-read-a-formula` | Name, shape, aim: three passes over a formula | $:=$ | |
+| `for-all-in-a-set` | Sets | $\forall$ | |
+| `where-the-best-is` | The input that gives the most or the least, not the value itself | $\arg\max$ | Picking a word. Picking weights |
+| `under-the-e` | Expected value with its source written below | $\mathbb{E}_{x \sim p}$ | Losses in papers |
+| `far-apart` | Relative entropy: the extra surprise from using the wrong distribution. Swapping the two changes it, so it is no distance | $D_{\mathrm{KL}}$ | Learning from a larger model |
+| `how-it-grows` | Cost when the input grows | $\mathcal{O}$ | Why long texts are expensive |
+| `read-attention` | From "Attention Is All You Need" | | |
+| `memory-of-slopes` | A moving average: mostly the old value, a bit of the new | $\beta$ | Smoother moves |
+| `memory-of-squares` | The same for squares, entry by entry | $v_t$ | Each weight gets its own size of move |
+| `read-adam` | Both memories in one update rule. A hat can also mean "corrected" | $m_t$ |  |
+| `read-lora` | A big change as a product of two thin matrices | | |
+| `everything-before` | All tokens before place $t$ | $x_{<t}$ | What the model may see |
+| `read-a-loss` | The loss of a language model, as papers write it |  |  |
+| `read-the-results` | Tables, $\pm$, and what a result does not show | $\pm$ | |
+| `review-papers` | Final review | | |

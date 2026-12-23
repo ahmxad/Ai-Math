@@ -6,10 +6,9 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 2, lock the standard.
-- **Branch:** `stage-2`.
-- **Next action:** write `docs/LESSON-STANDARD.md`, contract version 1 with a progress migration, and the
-  tools of the lesson gate. Then Stage 3 starts with the curriculum map.
+- **Stage:** 3, build the course.
+- **Branch:** `level-0`.
+- **Next action:** finish the review of [CURRICULUM.md](CURRICULUM.md), load lessons per level, then write level 0.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 
 ## Done
@@ -31,6 +30,11 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 s.
 
+- **Stage 2.** The standard is [LESSON-STANDARD.md](LESSON-STANDARD.md). Contract and progress are at version 1;
+  progress of version 0 is migrated. The gate has tools (`npm run gate`, `npm run screenshots`) and was tried
+  on the pilot: the solver matched all 16 answers, the beginner found no High, the examiner found no Critical
+  and two High problems. Both are fixed.
+
 ## Known problems
 
 - iPhone, Safari, a real Android phone, Firefox and real screen readers are **untested**.
@@ -38,8 +42,14 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.
-- The rewritten pilot lessons have not had fresh reviewers. They get the full lesson gate when Stage 3
-  splits them.
+- The pilot lessons have not passed the gate: they are too long and use symbols that no lesson teaches. Their
+  open Medium findings, to solve when they are split:
+  - `flat-place` and `pattern` print the slope live, so sliding finds the answer without understanding.
+  - `match-parts` and `wrong-slope` can be solved by copying digits or by picking the odd one out.
+  - No question asks for a score of zero, or for the slope of a road that goes down.
+  - The score rises with the length of an arrow, which contradicts "a big score is a good match" said before.
+  - Curves up to height 25 are not drawn with one box for one step.
+  - The general rules they state are not listed in `rules`.
 
 ## Findings of the two reviews
 
