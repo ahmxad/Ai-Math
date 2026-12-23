@@ -195,6 +195,8 @@ export type VisualSpec = VisualBase &
           /** Where the arrow starts. Zero when absent. */
           readonly from?: { readonly x: number; readonly y: number };
         }[];
+        /** The sentence also gives the dot product of the first two arrows. */
+        readonly score?: true;
       }
     | {
         /** Tables of numbers side by side. A vector is a table with one row or one column. */

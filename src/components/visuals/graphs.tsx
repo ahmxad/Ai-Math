@@ -99,6 +99,17 @@ export function VectorPlane(props: PictureProps<'vector-plane'>) {
     ),
   );
   const tip = ({ x, y, from }: DrawnVector) => ({ x: x + (from?.x ?? 0), y: y + (from?.y ?? 0) });
+  /** Do both start at the same place and go the same way, and is the first one longer? */
+  const covers = (long: DrawnVector, short: DrawnVector) =>
+    (long.from?.x ?? 0) === (short.from?.x ?? 0) &&
+    (long.from?.y ?? 0) === (short.from?.y ?? 0) &&
+    long.x * short.y === long.y * short.x &&
+    long.x * short.x + long.y * short.y > short.x ** 2 + short.y ** 2 + 1e-9;
+  /** An arrow under a shorter one comes first and is wide, so that both can be seen for their whole length. */
+  const drawn = () =>
+    vectors()
+      .map((vector, index) => ({ vector, index, isWide: vectors().some(other => covers(vector, other)) }))
+      .sort((a, b) => Number(b.isWide) - Number(a.isWide));
   /** The middle of all arrows, to put labels on the outside of a chain. */
   const centre = () => {
     const tips = vectors().map(tip);
@@ -117,8 +128,7 @@ export function VectorPlane(props: PictureProps<'vector-plane'>) {
     const gap = offset(props.visual.x) * 1.2;
     const end = tip(vector);
     // A longer arrow the same way would run through a label past the tip, so that one goes beside it.
-    const isOnLonger = vectors().some(other => other.x * y === other.y * x && other.x * x + other.y * y > length ** 2 + 1e-9);
-    if (isOnLonger) return { x: x + (y / length) * gap, y: y - (x / length) * gap, text };
+    if (vectors().some(other => covers(other, vector))) return { x: x + (y / length) * gap, y: y - (x / length) * gap, text };
     if (!vectors().some(({ from }) => from)) return { x: x + (x / length) * gap, y: y + (y / length || 1) * gap, text };
     const middle = { x: end.x - x / 2, y: end.y - y / 2 };
     const isLeft = (middle.x - centre().x) * -y + (middle.y - centre().y) * x >= 0;
@@ -141,13 +151,14 @@ export function VectorPlane(props: PictureProps<'vector-plane'>) {
       handle={handle()}
     >
       {scale => (
-        <For each={vectors()} keyed={false}>
-          {(vector, index) => (
+        <For each={drawn()} keyed={false}>
+          {arrow => (
             <Arrow
-              from={[scale.x(vector().from?.x ?? 0), scale.y(vector().from?.y ?? 0)]}
-              to={[scale.x(tip(vector()).x), scale.y(tip(vector()).y)]}
-              isMovable={Boolean(props.onMove) && index === 0}
-              index={index}
+              from={[scale.x(arrow().vector.from?.x ?? 0), scale.y(arrow().vector.from?.y ?? 0)]}
+              to={[scale.x(tip(arrow().vector).x), scale.y(tip(arrow().vector).y)]}
+              isMovable={Boolean(props.onMove) && arrow().index === 0}
+              isWide={arrow().isWide}
+              index={arrow().index}
             />
           )}
         </For>
@@ -162,9 +173,10 @@ function Arrow(props: {
   readonly from: Pixel;
   readonly to: Pixel;
   readonly isMovable: boolean;
+  readonly isWide: boolean;
   readonly index: number;
 }) {
-  const size = () => (props.isMovable ? 20 : 14);
+  const size = () => (props.isWide ? 26 : props.isMovable ? 20 : 14);
   const head = () => {
     const [x, y] = props.to;
     const angle = Math.atan2(y - props.from[1], x - props.from[0]);
@@ -191,7 +203,7 @@ function Arrow(props: {
         x2={props.from[0] + (props.to[0] - props.from[0]) * shaft()}
         y2={props.from[1] + (props.to[1] - props.from[1]) * shaft()}
         stroke={series(props.index).stroke}
-        stroke-width="4"
+        stroke-width={props.isWide ? 12 : 4}
       />
       <Show when={hasLength()} fallback={<circle cx={props.to[0]} cy={props.to[1]} r="6" fill={series(props.index).stroke} />}>
         <polygon

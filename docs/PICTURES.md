@@ -18,7 +18,7 @@ lesson and fails when a lesson uses something the app cannot show.
 | `arithmetic-groups` | `group-1`, `group-2`, …: the size of each group | 2 + 3 = 5 | See below. |
 | `equation-balance` | the `variable`, 0 to 10 | Left 3, right 5. The right side is heavier. | Drawn level when not interactive. |
 | `coordinate-plane` | `x`, `y`: the first point | 3 right, 2 up | Whole steps. `joined` draws lines between the points. |
-| `vector-plane` | `x`, `y`: the first arrow | 3 right, 2 up | Arrows start at zero, or at `from`. Up to four colours. The movable one shows its two numbers as a dotted path. |
+| `vector-plane` | `x`, `y`: the first arrow | 3 right, 2 up | Arrows start at zero, or at `from`. Up to four colours. The movable one shows its two numbers as a dotted path. An arrow that a shorter one covers is drawn wide. With `score: true` the sentence adds the dot product of the first two arrows. |
 | `function-graph` | the `variable`: a point on the first function | At x = 2 the height is 4 | Up to three functions. |
 | `derivative-tangent` | the `variable`: where the line touches | At x = 1 the slope is 2 | Shows one unit to the right and the slope as a dotted triangle. A slider lab with the parameter `zoom` moves closer to the point instead. |
 | `gradient-descent` | `steps`: from 0 to `steps` | After 2 moves: x = 1, height 1 | The height range comes from the curve. |

@@ -167,8 +167,11 @@ export function describe(visual: VisualSpec, values: Values): string {
     }
     case 'coordinate-plane':
     case 'vector-plane': {
-      const first = visual.kind === 'vector-plane' ? visual.vectors[0] : visual.points[0];
-      return `${along(values.x ?? first?.x ?? 0, 'right', 'left')}, ${along(values.y ?? first?.y ?? 0, 'up', 'down')}`;
+      const [first, second] = visual.kind === 'vector-plane' ? visual.vectors : visual.points;
+      const x = values.x ?? first?.x ?? 0;
+      const y = values.y ?? first?.y ?? 0;
+      const place = `${along(x, 'right', 'left')}, ${along(y, 'up', 'down')}`;
+      return visual.kind === 'vector-plane' && visual.score && second ? `${place}. The score is $${formatNumber(x * second.x + y * second.y)}$.` : place;
     }
     case 'derivative-tangent': {
       const x = values[visual.variable] ?? visual.at;

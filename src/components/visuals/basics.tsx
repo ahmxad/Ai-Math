@@ -269,7 +269,7 @@ export function MatrixGrid(props: BasicProps<'matrix-grid'>) {
     <div
       role="img"
       aria-label={props.visual.altText}
-      class={['gap-y-3 py-1', isStack() && !second() ? 'grid grid-cols-[auto_auto] items-center justify-center gap-x-3' : 'flex flex-wrap items-center justify-center gap-x-2']}
+      class={['gap-y-3 py-1', isStack() && !second() ? 'grid grid-cols-[auto_auto] items-center justify-center gap-x-3' : 'flex flex-wrap items-center justify-center', second() ? 'gap-x-2' : 'gap-x-6']}
     >
       <For each={props.visual.matrices}>
         {(matrix, index) => (

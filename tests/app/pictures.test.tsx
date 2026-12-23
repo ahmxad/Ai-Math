@@ -26,6 +26,7 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'equation-balance', variable: 'x', left: { op: 'add', args: [x, two] }, right: two }, 'x: more', 'Left 3, right 2. The left side is heavier.'],
   [{ ...base, kind: 'coordinate-plane', ...axes, points: [{ x: 1, y: 2 }] }, 'Left and right: less', '0 right, 2 up'],
   [{ ...base, kind: 'vector-plane', ...axes, vectors: [{ x: 1, y: 2, label: 'a' }] }, 'Up and down: more', '1 right, 3 up'],
+  [{ ...base, kind: 'vector-plane', ...axes, score: true, vectors: [{ x: 1, y: 2, label: 'v' }, { x: 3, y: -1, label: 'u' }] }, 'Up and down: more', '1 right, 3 up. The score is 0.'],
   [{ ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] }, 'x: more', 'At x equals 0.5 the height is 0.25'],
   [{ ...base, kind: 'derivative-tangent', ...axes, variable: 'x', at: 1, expression: square }, 'x: more', 'At x equals 1.5 the slope is 3'],
   [{ ...base, kind: 'gradient-descent', x: axes.x, variable: 'x', start: 4, learningRate: 0.25, steps: 3, expression: square }, 'Moves made: more', 'After 1 move: x equals 2, height 4'],
@@ -64,6 +65,17 @@ test('an arrow can start where another one ends', () => {
   expect(`${start.getAttribute('x1')},${start.getAttribute('y1')}`).toBe(first);
   // One unit is 264 / 5 = 52.8 wide: the second arrow ends at 4 right, 3 up.
   expect(second!.split(',').map(Number)[0]).toBeCloseTo(18 + 4 * 52.8);
+});
+
+test('an arrow under a shorter one is drawn first and wide, and an opposite one is not', () => {
+  const vectors = [{ x: 1, y: 1, label: 'v' }, { x: 3, y: 3, label: '3v' }, { x: -2, y: -2, label: '-2v' }];
+  const visual = { ...base, interactive: false, kind: 'vector-plane', x: { min: -5, max: 5 }, y: { min: -5, max: 5 }, vectors } as const;
+  dispose = render(() => <Picture visual={visual} />, document.body);
+  const heads = [...document.querySelectorAll('polygon')];
+  const widths = heads.map(head => head.previousElementSibling!.getAttribute('stroke-width'));
+  expect(widths).toEqual(['12', '4', '4']);
+  // The colour still follows the order in the lesson.
+  expect(heads.map(head => head.getAttribute('fill'))).toEqual([2, 1, 3].map(n => `var(--color-series-${n})`));
 });
 
 test('a picture that is not interactive has no controls and gives nothing away', () => {
