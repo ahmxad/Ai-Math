@@ -67,7 +67,7 @@ test('answers and formulas have spoken names', async ({ page }) => {
   };
   await page.goto('/');
   await openAt('smaller-or-larger', 'coldest');
-  await expect(page.getByRole('radio', { name: /^negative 5 ?, because/ })).toBeVisible();
+  await expect(page.getByRole('radio', { name: /^negative 4 ?, because/ })).toBeVisible();
   await openAt('after-the-point', 'same');
   await expect(page.getByRole('button', { name: 'one quarter' })).toBeVisible();
 });

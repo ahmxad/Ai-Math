@@ -495,7 +495,7 @@
     {
       "id": "step.solve",
       "type": "mcq",
-      "prompt": "For which $x$ is $e^x = 7$ true?",
+      "prompt": "For which $x$ is $\\log x = 7$ true?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -509,19 +509,6 @@
       },
       "choices": [
         {
-          "id": "log",
-          "label": "$\\log 7$",
-          "value": {
-            "op": "log",
-            "arg": {
-              "op": "rat",
-              "num": 7,
-              "den": 1
-            }
-          },
-          "correct": true
-        },
-        {
           "id": "power",
           "label": "$e^7$",
           "value": {
@@ -532,54 +519,66 @@
               "den": 1
             }
           },
-          "correct": false,
-          "feedback": {
-            "explanation": "$e^7$ is more than a thousand. On top of $e$ it gives far too much.",
-            "misconception": "You may have used $e$ once more instead of undoing it.",
-            "hint": "What undoes “$e$ to the power of”?"
-          }
+          "correct": true
         },
         {
-          "id": "divide",
-          "label": "$\\frac{7}{e}$",
+          "id": "log",
+          "label": "$\\log 7$",
           "value": {
-            "op": "div",
-            "left": {
+            "op": "log",
+            "arg": {
               "op": "rat",
               "num": 7,
               "den": 1
-            },
-            "right": {
-              "op": "const",
-              "name": "e"
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "This would undo $e$ times $x$.",
-            "misconception": "You may have divided both sides by $e$.",
-            "hint": "Here $x$ stands on top. What undoes “$e$ to the power of”?"
+            "explanation": "$\\log 7$ is only about $1.9$, and its log is less than $1$.",
+            "misconception": "You may have taken the log once more instead of undoing it.",
+            "hint": "What undoes the log?"
+          }
+        },
+        {
+          "id": "times",
+          "label": "$7e$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              {
+                "op": "const",
+                "name": "e"
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$7e$ is about $19$, and its log is only about $2.9$.",
+            "misconception": "You may have multiplied by the base.",
+            "hint": "What undoes the log?"
           }
         },
         {
           "id": "minus",
-          "label": "$-\\log 7$",
+          "label": "$e^{-7}$",
           "value": {
-            "op": "neg",
+            "op": "exp",
             "arg": {
-              "op": "log",
-              "arg": {
-                "op": "rat",
-                "num": 7,
-                "den": 1
-              }
+              "op": "rat",
+              "num": -7,
+              "den": 1
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "With this number, $e^x$ is $\\frac{1}{7}$.",
-            "misconception": "You may have thought of the loss, which has a minus in front.",
-            "hint": "Must $x$ be above or below zero, so that $e^x$ is $7$?"
+            "explanation": "The log of this number is $-7$, not $7$.",
+            "misconception": "You may have put in a minus sign to undo the log.",
+            "hint": "Which power of $e$ has the log $7$?"
           }
         }
       ],
@@ -588,7 +587,7 @@
         "check": {
           "kind": "equation",
           "left": {
-            "op": "exp",
+            "op": "log",
             "arg": {
               "op": "var",
               "name": "x"
@@ -602,7 +601,7 @@
           "variable": "x",
           "solutions": [
             {
-              "op": "log",
+              "op": "exp",
               "arg": {
                 "op": "rat",
                 "num": 7,
@@ -612,7 +611,7 @@
           ]
         }
       },
-      "whyCorrect": "Take the log of both sides. On the left only $x$ remains, and on the right stands $\\log 7$, about $1.9$."
+      "whyCorrect": "Take $e$ to the power of both sides. On the left only $x$ remains, and on the right stands $e^7$. That is more than a thousand."
     },
     {
       "id": "step.loss",

@@ -162,7 +162,7 @@
       },
       "body": [
         "$4$ is $2^2$ and $8$ is $2^3$. Multiply them, and the numbers on top are added: $2^5$, which is $32$.",
-        "The log is the number on top. So the log of the product is the sum of the two logs: $2 + 3 = 5$."
+        "The log is the number on top. The result of multiplying is called the product. So the log of the product is the sum of the two logs: $2 + 3 = 5$."
       ],
       "latex": "\\log_2 (4 \\cdot 8) = \\log_2 4 + \\log_2 8"
     },
@@ -315,7 +315,7 @@
     {
       "id": "step.two-and-five",
       "type": "mcq",
-      "prompt": "Which one is the same as $\\log 2 + \\log 5$?",
+      "prompt": "Which one is the same as $\\log 2 + \\log 7$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -330,12 +330,12 @@
       "choices": [
         {
           "id": "ten",
-          "label": "$\\log 10$",
+          "label": "$\\log 14$",
           "value": {
             "op": "log",
             "arg": {
               "op": "rat",
-              "num": 10,
+              "num": 14,
               "den": 1
             }
           },
@@ -343,43 +343,43 @@
         },
         {
           "id": "seven",
-          "label": "$\\log 7$",
+          "label": "$\\log 9$",
           "value": {
             "op": "log",
             "arg": {
               "op": "rat",
-              "num": 7,
+              "num": 9,
               "den": 1
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "$7$ is $2 + 5$. But a sum of logs belongs to a multiplication.",
+            "explanation": "$9$ is $2 + 7$. But a sum of logs belongs to a multiplication.",
             "misconception": "You may have added the numbers inside.",
             "hint": "Which calculation turns into a plus when you take the log?"
           }
         },
         {
           "id": "square",
-          "label": "$\\log 25$",
+          "label": "$\\log 49$",
           "value": {
             "op": "log",
             "arg": {
               "op": "rat",
-              "num": 25,
+              "num": 49,
               "den": 1
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "$25$ is $5 \\cdot 5$. Here the numbers are $2$ and $5$.",
+            "explanation": "$49$ is $7 \\cdot 7$. Here the numbers are $2$ and $7$.",
             "misconception": "You may have used the $2$ as a power.",
             "hint": "Which calculation turns into a plus when you take the log?"
           }
         },
         {
           "id": "product",
-          "label": "$\\log 2 \\cdot \\log 5$",
+          "label": "$\\log 2 \\cdot \\log 7$",
           "value": {
             "op": "mul",
             "args": [
@@ -395,7 +395,7 @@
                 "op": "log",
                 "arg": {
                   "op": "rat",
-                  "num": 5,
+                  "num": 7,
                   "den": 1
                 }
               }
@@ -428,7 +428,7 @@
                 "op": "log",
                 "arg": {
                   "op": "rat",
-                  "num": 5,
+                  "num": 7,
                   "den": 1
                 }
               }
@@ -438,13 +438,13 @@
             "op": "log",
             "arg": {
               "op": "rat",
-              "num": 10,
+              "num": 14,
               "den": 1
             }
           }
         }
       },
-      "whyCorrect": "A sum of logs is the log of the product: $2 \\cdot 5 = 10$."
+      "whyCorrect": "A sum of logs is the log of the product: $2 \\cdot 7 = 14$."
     },
     {
       "id": "step.no-sum",
@@ -493,7 +493,7 @@
       },
       "body": [
         "A power is a repeated multiplication. So its log is a repeated sum: $\\log_2 4^3$ is $\\log_2 4 + \\log_2 4 + \\log_2 4$. In the picture, that is $2 + 2 + 2$.",
-        "In short, the number on top comes down in front. The power belongs to the $a$, not to the log. This holds for every number $n$, as long as $a$ is above zero."
+        "In short, the number on top comes down in front. $n \\log a$ means $n$ times $\\log a$. The power belongs to the $a$, not to the log. This holds for every number $n$, as long as $a$ is above zero."
       ],
       "latex": "\\log a^n = n \\log a"
     },
@@ -703,6 +703,78 @@
       },
       "lines": [
         {
+          "id": "wrong",
+          "latex": "\\log 9 = \\log 4 + \\log 5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\log 20 = \\log 4 + \\log 5",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 20,
+                  "den": 1
+                }
+              },
+              "expected": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
           "id": "six",
           "latex": "\\log 6 = \\log 2 + \\log 3",
           "check": {
@@ -784,78 +856,6 @@
           }
         },
         {
-          "id": "wrong",
-          "latex": "\\log 9 = \\log 4 + \\log 5",
-          "check": {
-            "kind": "numeric",
-            "expression": {
-              "op": "log",
-              "arg": {
-                "op": "rat",
-                "num": 9,
-                "den": 1
-              }
-            },
-            "expected": {
-              "op": "add",
-              "args": [
-                {
-                  "op": "log",
-                  "arg": {
-                    "op": "rat",
-                    "num": 4,
-                    "den": 1
-                  }
-                },
-                {
-                  "op": "log",
-                  "arg": {
-                    "op": "rat",
-                    "num": 5,
-                    "den": 1
-                  }
-                }
-              ]
-            }
-          },
-          "isError": true,
-          "corrected": {
-            "latex": "\\log 20 = \\log 4 + \\log 5",
-            "check": {
-              "kind": "numeric",
-              "expression": {
-                "op": "log",
-                "arg": {
-                  "op": "rat",
-                  "num": 20,
-                  "den": 1
-                }
-              },
-              "expected": {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "log",
-                    "arg": {
-                      "op": "rat",
-                      "num": 4,
-                      "den": 1
-                    }
-                  },
-                  {
-                    "op": "log",
-                    "arg": {
-                      "op": "rat",
-                      "num": 5,
-                      "den": 1
-                    }
-                  }
-                ]
-              }
-            }
-          }
-        },
-        {
           "id": "fifteen",
           "latex": "\\log 15 = \\log 3 + \\log 5",
           "check": {
@@ -924,7 +924,7 @@
       },
       "body": [
         "Say each word of a text has the chance $0.1$: one time in ten. Two such words in a row come one time in a hundred. So the chances are multiplied.",
-        "With $400$ words you get $10^{-400}$. Most programs round such a tiny number to zero.",
+        "$0.1$ is $10^{-1}$, so with $400$ words you get $10^{-400}$. Most programs round such a tiny number to zero.",
         "With logs they add instead. $400$ times $\\log 0.1$ is about $-921$. That is no problem for a computer."
       ],
       "latex": "\\log 0.1^{400} = 400 \\log 0.1"
