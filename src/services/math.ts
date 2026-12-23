@@ -49,10 +49,16 @@ export function slopeAt(expr: Expr, variable: string, x: number, values: Values 
   return (f(x + h) - f(x - h)) / (2 * h);
 }
 
-/** At most two decimals, with a real minus sign. */
-export function formatNumber(value: number): string {
-  const rounded = Math.round(value * 100) / 100;
+/** At most two decimals unless asked for more, with a real minus sign. */
+export function formatNumber(value: number, decimals = 2): string {
+  const rounded = Number(value.toFixed(decimals));
   return (rounded === 0 ? 0 : rounded).toString().replace('-', '−');
+}
+
+/** LaTeX of a number as so many parts of a whole. Two of four parts stay 2/4: only a lesson may simplify. */
+export function formatFraction(value: number, parts: number): string {
+  const top = Math.round(value * parts);
+  return top % parts === 0 ? formatNumber(value) : `${top < 0 ? '-' : ''}\\frac{${Math.abs(top)}}{${parts}}`;
 }
 
 /** Reads `3`, `-2`, `0.5`, `0,5`, `1/2`. Returns null when it is not a complete number. */

@@ -39,7 +39,7 @@ test('gradient descent on x squared moves by the learning rate times the slope',
   // Each step is x − 0.25 · 2x, which halves x.
   const path = descentPath(visual, {});
   [4, 2, 1, 0.5].forEach((expected, step) => expect(path[step]).toBeCloseTo(expected, 5));
-  expect(describeVisual(visual, { steps: 1 })).toBe('After 1 step: $x = 2$, height $4$');
+  expect(describeVisual(visual, { steps: 1 })).toBe('After 1 move: $x = 2$, height $4$');
 });
 
 test('each picture says in words what it shows', () => {

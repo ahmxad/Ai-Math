@@ -61,8 +61,9 @@ A correct check is worthless if the lesson shows something else, so the verifier
 - **fill-number**: `answer` is the proven result, and no listed mistake is;
 - **mcq**: the correct choice has the proven value and no other choice does;
 - **match-pairs**: each left side equals its own right side and no other;
-- **slider-lab**: the target is the proven result and the slider can reach it;
-- **spot-error**: the marked line is false and all others are true.
+- **slider-lab**: every target is the proven result, the sliders can reach it and every listed
+  mistake, and no mistake is a right answer;
+- **spot-error**: the marked line is false, its correction is true, and so are all others.
 
 ## When it fails
 

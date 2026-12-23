@@ -17,10 +17,10 @@ export function Symbols() {
             {symbol => (
               <details class="card group">
                 <summary class="flex min-h-16 cursor-pointer items-center gap-4 rounded-card px-5">
-                  <span class="w-10 text-center text-2xl">
+                  <span class="min-w-10 text-center text-2xl" aria-hidden="true">
                     <RichText text={`$${symbol.latex}$`} />
                   </span>
-                  <span class="flex-1 font-semibold">{symbol.name}</span>
+                  <h2 class="flex-1 text-lg">{symbol.name}</h2>
                   <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
                     +
                   </span>

@@ -1,7 +1,7 @@
 import { createSignal, For, Show } from 'solid-js';
 import type { FillNumberStep } from '../../contracts/curriculum.ts';
 import { gradeNumber } from '../../services/grading.ts';
-import { evaluate, parseNumber, toLatex } from '../../services/math.ts';
+import { evaluate, formatNumber, parseNumber, toLatex } from '../../services/math.ts';
 import { createAttempt } from '../../state/attempt.ts';
 import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
@@ -11,7 +11,8 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
   const attempt = createAttempt();
   const [typed, setTyped] = createSignal('');
   const value = () => parseNumber(typed());
-  /** A beginner sees no minus or decimal key until some plausible answer needs one. */
+  const isDecimal = () => props.step.notation === 'decimal';
+  /** A beginner sees no minus, slash or decimal point until some plausible answer needs one. */
   const keys = () => {
     const possible = [props.step.answer, ...props.step.mistakes.map(mistake => mistake.value)].map(expr => evaluate(expr));
     return [
@@ -19,7 +20,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
       possible.some(number => number < 0) ? '−' : '',
       '0',
       'delete',
-      ...(possible.some(number => !Number.isInteger(number)) ? ['.', '/'] : []),
+      possible.some(number => !Number.isInteger(number)) ? (isDecimal() ? '.' : '/') : '',
     ];
   };
   const press = (key: string) => setTyped(text => (key === 'delete' ? text.slice(0, -1) : text + key));
@@ -31,13 +32,13 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
   return (
     <StepFrame
       {...props}
-      question={{ attempt, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), waiting: 'Enter a number' }}
+      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), waiting: 'Enter a number' }}
     >
       <Show
         when={!attempt.isOver()}
         fallback={
           <p class="rounded-card bg-right-soft p-4 text-center text-3xl">
-            <RichText text={`$${toLatex(props.step.answer)}$`} />
+            <RichText text={`$${isDecimal() ? formatNumber(evaluate(props.step.answer), 6) : toLatex(props.step.answer)}$`} />
           </p>
         }
       >
@@ -63,6 +64,11 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
             )}
           </For>
         </div>
+        <Show when={keys().includes('/')}>
+          <p class="mt-3 text-center text-base text-muted">
+            The key / writes a fraction: 1/2 is one half.
+          </p>
+        </Show>
       </Show>
     </StepFrame>
   );

@@ -37,6 +37,7 @@ export function MatchPairs(props: StepProps<MatchPairsStep>) {
         {pair => (
           <button
             type="button"
+            value={pair.id}
             class={['token relative h-full w-full', { 'token-matched': matched().includes(pair.id) }]}
             aria-pressed={picked()?.side === column.side && picked()?.id === pair.id ? 'true' : 'false'}
             onClick={() => pick(column.side, pair.id)}
@@ -59,6 +60,7 @@ export function MatchPairs(props: StepProps<MatchPairsStep>) {
       {...props}
       question={{
         attempt,
+        whyCorrect: props.step.whyCorrect,
         canCheck: false,
         onCheck: () => {},
         onReveal: () => setMatched(props.step.pairs.map(({ id }) => id)),

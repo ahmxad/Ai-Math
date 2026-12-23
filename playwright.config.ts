@@ -11,6 +11,9 @@ export default defineConfig({
   testDir: 'tests/e2e',
   outputDir: 'test-results',
   forbidOnly: true,
+  // Every test has its own browser context, so tests of one file can run side by side too.
+  fullyParallel: true,
+  workers: 4,
   reporter: 'list',
   use: { ...devices['Pixel 7'], trace: 'retain-on-failure' },
   projects: [
@@ -23,7 +26,11 @@ export default defineConfig({
     },
   ],
   webServer: [
-    { command: 'npx vite --port 5183 --strictPort', url: DEV_URL },
+    {
+      command: 'npx vite --port 5183 --strictPort',
+      url: DEV_URL,
+      env: { VITE_CACHE_DIR: 'node_modules/.vite-e2e' },
+    },
     { command: 'npx vite preview --port 4183 --strictPort', url: BUILT_URL },
   ],
 });

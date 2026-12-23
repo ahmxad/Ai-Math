@@ -5,7 +5,7 @@
   "metadata": {
     "title": "How steep is it right here?",
     "summary": "Measure how steep a road is, then a curve, and follow the slope down into a valley.",
-    "estimatedMinutes": 10
+    "estimatedMinutes": 13
   },
   "prerequisiteLessonIds": [
     "lesson.arrows-and-matching"
@@ -56,11 +56,11 @@
         "variable": "x",
         "x": {
           "min": 0,
-          "max": 6
+          "max": 5
         },
         "y": {
           "min": 0,
-          "max": 12
+          "max": 10
         },
         "functions": [
           {
@@ -93,35 +93,36 @@
       "prompt": "Slope: share the climb over the steps",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Two points. The start is 1 right and 2 up. The end is 3 right and 6 up.",
+        "altText": "A straight road between two points. The start is 1 right and 1 up. The end is 4 right and 7 up.",
         "interactive": false,
         "x": {
           "min": 0,
-          "max": 7
+          "max": 8
         },
         "y": {
           "min": 0,
-          "max": 7
+          "max": 8
         },
         "points": [
           {
             "x": 1,
-            "y": 2,
+            "y": 1,
             "label": "start"
           },
           {
-            "x": 3,
-            "y": 6,
+            "x": 4,
+            "y": 7,
             "label": "end"
           }
-        ]
+        ],
+        "joined": true
       },
       "body": [
-        "From start to end you go $2$ steps right and climb $4$ steps up.",
-        "Share the $4$ steps up equally over the $2$ steps right. Each step right gets $2$ steps up. So the slope is $2$.",
-        "The fraction bar can say this too. Read it as “$4$ divided by $2$”: the climb on top, the steps right below."
+        "From start to end you go $3$ steps right and climb $6$ steps up.",
+        "Share the $6$ steps up equally over the $3$ steps right. Each step right gets $2$ steps up. So the slope is $2$.",
+        "The fraction bar can say this too. Read it as “$6$ divided by $3$”: the climb on top, the steps right below."
       ],
-      "latex": "\\frac{4}{2} = 2"
+      "latex": "\\frac{6}{3} = 2"
     },
     {
       "id": "step.find-slope",
@@ -129,7 +130,7 @@
       "prompt": "What is the slope from start to end?",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Two points. The start is 1 right and 1 up. The end is 3 right and 7 up.",
+        "altText": "A straight road between two points. The start is 1 right and 1 up. The end is 3 right and 7 up.",
         "interactive": false,
         "x": {
           "min": 0,
@@ -150,7 +151,8 @@
             "y": 7,
             "label": "end"
           }
-        ]
+        ],
+        "joined": true
       },
       "answer": {
         "op": "rat",
@@ -248,7 +250,51 @@
           "num": 3,
           "den": 1
         }
-      }
+      },
+      "whyCorrect": "You go $2$ steps right and climb $6$ steps up. Shared equally, each step right gets $3$ steps up."
+    },
+    {
+      "id": "step.letters",
+      "type": "story",
+      "prompt": "Two letters for place and height",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A straight road. At place 1 its height is 2, at place 2 it is 4 and at place 3 it is 6.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$y = 2 \\cdot x$"
+          }
+        ]
+      },
+      "body": [
+        "$x$ says how far right you are, and $y$ says how high. Both letters stand for numbers that can change.",
+        "On this road the height is always twice the place. Move the ball: at $x = 3$ the height is $2 \\cdot 3 = 6$."
+      ],
+      "latex": "y = 2 \\cdot x"
     },
     {
       "id": "step.curve",
@@ -287,16 +333,76 @@
         ]
       },
       "body": [
-        "Before, you climbed $6$ in $2$ steps, so $3$ for each step. That road was equally steep everywhere. This valley is not.",
-        "We need two letters. $x$ says how far right you are, and $y$ says how high. Both stand for numbers that can change.",
-        "Here the height is the place times itself. At $x = 3$ the height is $3 \\cdot 3 = 9$. The left side is a mirror image of the right side."
+        "A straight road is equally steep everywhere. This valley is not: flat at the bottom, steeper and steeper on the sides.",
+        "Here the height is the place times itself. At $x = 1$ it is $1$, at $x = 2$ it is $2 \\cdot 2 = 4$, and at $x = 3$ it is $9$.",
+        "The left side is a mirror image. There both numbers are below zero, and the second minus sign turns the direction around again: $(-2) \\cdot (-2) = 4$."
       ],
       "latex": "y = x \\cdot x"
     },
     {
+      "id": "step.zoom",
+      "type": "slider-lab",
+      "prompt": "Zoom in on the ball, at $x = 1$. What happens to the curve?",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The valley curve with a ball at x = 1, and a straight line that touches the curve there. The closer you zoom in, the less the curve and the line differ, until the curve looks straight.",
+        "interactive": false,
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "var",
+              "name": "x"
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
+      },
+      "parameters": [
+        {
+          "id": "zoom",
+          "label": "Closer",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
       "id": "step.tangent",
       "type": "story",
-      "prompt": "Zoom in on one place",
+      "prompt": "Close up, the curve looks straight",
       "visual": {
         "kind": "derivative-tangent",
         "altText": "The valley curve and a straight line that touches it at x = 1. The line climbs 2 for every step to the right.",
@@ -321,14 +427,13 @@
           "max": 3
         },
         "y": {
-          "min": -3,
+          "min": -1,
           "max": 9
         }
       },
       "body": [
-        "Take a tiny piece of the curve around the ball and look closer and closer. It looks more and more like a straight line.",
-        "That straight line is called the tangent. It touches the curve at the ball and is exactly as steep as the curve is there.",
-        "A straight line has a slope, so now the curve has one too, at each single place. Here, at $x = 1$, it is $2$."
+        "The straight line that the curve turns into is called the tangent. It touches the curve at the ball and is exactly as steep as the curve is there.",
+        "A straight line has a slope. So now the curve has one too, at each single place. Here, at $x = 1$, it is $2$."
       ]
     },
     {
@@ -359,7 +464,7 @@
           "max": 3
         },
         "y": {
-          "min": -3,
+          "min": -1,
           "max": 9
         }
       },
@@ -390,53 +495,96 @@
         }
       ],
       "goal": {
-        "parameterId": "x",
-        "target": {
-          "op": "rat",
-          "num": 0,
-          "den": 1
-        },
+        "targets": [
+          {
+            "parameterId": "x",
+            "target": {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            },
+            "check": {
+              "kind": "equation",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              "variable": "x",
+              "solutions": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ],
+        "mistakes": [],
         "fallbackFeedback": {
           "explanation": "Here the line still tilts, so the slope is not $0$.",
           "misconception": "It is easy to look for a low number under the ball. Look at how much the line tilts instead.",
           "hint": "Slope $0$ means perfectly flat. Try the bottom of the valley."
         },
-        "check": {
-          "kind": "equation",
-          "left": {
-            "op": "mul",
-            "args": [
-              {
-                "op": "rat",
-                "num": 2,
-                "den": 1
-              },
-              {
-                "op": "var",
-                "name": "x"
-              }
-            ]
-          },
-          "right": {
-            "op": "rat",
-            "num": 0,
-            "den": 1
-          },
-          "variable": "x",
-          "solutions": [
+        "whyCorrect": "At the bottom of the valley the curve has stopped going down and has not started to go up. The line lies flat there, so the slope is $0$."
+      }
+    },
+    {
+      "id": "step.pattern",
+      "type": "story",
+      "prompt": "The slopes follow a pattern",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The valley curve and its tangent at x = 2, where the slope is 4.",
+        "interactive": true,
+        "expression": {
+          "op": "mul",
+          "args": [
             {
-              "op": "rat",
-              "num": 0,
-              "den": 1
+              "op": "var",
+              "name": "x"
+            },
+            {
+              "op": "var",
+              "name": "x"
             }
           ]
+        },
+        "variable": "x",
+        "at": 2,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
         }
-      }
+      },
+      "body": [
+        "Move the ball and compare. At $x = 0$ the slope is $0$. At $x = 1$ it is $2$. At $x = 2$ it is $4$.",
+        "Do you see it? On this curve the slope is always twice the place: $2 \\cdot x$."
+      ]
     },
     {
       "id": "step.derivative",
       "type": "story",
-      "prompt": "A short name for the slope at one place",
+      "prompt": "A name for the slope at one place",
       "visual": {
         "kind": "derivative-tangent",
         "altText": "The valley curve and its tangent at x = 2, where the slope is 4.",
@@ -461,14 +609,13 @@
           "max": 3
         },
         "y": {
-          "min": -3,
+          "min": -1,
           "max": 9
         }
       },
       "body": [
-        "The bottom is flat: at $x = 0$ the slope is $0$. At $x = 1$ it is $2$, and at $x = 2$ it is $4$. On this curve the slope is always twice $x$.",
         "The slope at one place is called the derivative. It is written $\\frac{dy}{dx}$. Say the letters: “d y, d x”.",
-        "Think of $dx$ as a tiny step to the right and $dy$ as the climb that goes with it. The derivative is what climb divided by step gets closer to as the step shrinks."
+        "It looks like climb over steps, and that is the idea: $dy$ is a tiny climb, $dx$ is the tiny step to the right that goes with it."
       ],
       "latex": "\\frac{dy}{dx} = 2 \\cdot x"
     },
@@ -500,7 +647,7 @@
           "max": 4
         },
         "y": {
-          "min": -4,
+          "min": 0,
           "max": 16
         }
       },
@@ -590,12 +737,13 @@
           "num": 6,
           "den": 1
         }
-      }
+      },
+      "whyCorrect": "Put $3$ in the place of $x$: $2 \\cdot 3 = 6$. The height there is $3 \\cdot 3 = 9$, but the question was how steep it is."
     },
     {
       "id": "step.wrong-slope",
       "type": "spot-error",
-      "prompt": "Four slopes, worked out with the rule $2 \\cdot x$ for our curve. Which line is wrong?",
+      "prompt": "Four slopes, worked out with the rule $2 \\cdot x$ for our curve. Which row is wrong?",
       "visual": {
         "kind": "function-graph",
         "altText": "The valley curve. It goes down on the left of zero, is flat at zero and goes up on the right.",
@@ -661,7 +809,7 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This line is right. Two groups of $2$ make $4$, and right of zero the curve goes up.",
+            "explanation": "This row is right. Two groups of $2$ make $4$, and right of zero the curve goes up.",
             "misconception": "The two $2$s look alike: one belongs to the rule, the other is the place.",
             "hint": "Look at both sides of the valley. Where should the slope be below zero?"
           }
@@ -698,7 +846,7 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This line is right. At the bottom of the valley the curve is flat.",
+            "explanation": "This row is right. At the bottom of the valley the curve is flat.",
             "misconception": "A slope of $0$ can look like a mistake, but it only means flat.",
             "hint": "Look at both sides of the valley. Where should the slope be below zero?"
           }
@@ -734,7 +882,36 @@
             }
           },
           "isError": true,
-          "correction": "$2 \\cdot (-2) = -4$. Two moves of $2$ to the left end at $-4$. The curve goes down there, so its slope must be below zero."
+          "corrected": {
+            "latex": "{x = -2}\\text{: } \\; {2 \\cdot (-2)} = -4",
+            "check": {
+              "kind": "derivative",
+              "expression": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "variable": "x",
+              "at": {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              },
+              "expected": {
+                "op": "rat",
+                "num": -4,
+                "den": 1
+              }
+            }
+          }
         },
         {
           "id": "three",
@@ -768,7 +945,7 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This line is right. It is the slope you just worked out.",
+            "explanation": "This row is right. It is the slope you just worked out.",
             "misconception": "You may have thought of the height at $x = 3$, which is $9$.",
             "hint": "Look at both sides of the valley. Where should the slope be below zero?"
           }
@@ -776,15 +953,54 @@
       ],
       "verification": {
         "kind": "lines"
-      }
+      },
+      "whyCorrect": "Two moves of $2$ to the left end at $-4$. The picture agrees: left of zero the curve goes down, so its slope must be below zero."
+    },
+    {
+      "id": "step.which-way",
+      "type": "story",
+      "prompt": "The slope shows the way down",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The valley curve and its tangent at x = 2. The line climbs to the right, so down is to the left.",
+        "interactive": true,
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "var",
+              "name": "x"
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        },
+        "variable": "x",
+        "at": 2,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
+      },
+      "body": [
+        "Let the height be how wrong an AI is. Lower is better, so it wants to go down into the valley.",
+        "Slope above zero: right is up, so go left. Slope below zero: right is down, so go right.",
+        "Always go against the slope. Move the ball to both sides and check."
+      ]
     },
     {
       "id": "step.downhill",
       "type": "story",
-      "prompt": "The slope shows the way down",
+      "prompt": "Move a little, then look again",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "The valley curve. A ball starts at x = 4, high on the right side. In two steps it moves down to x = 2 and then to x = 1.",
+        "altText": "The valley curve. A ball starts at x = 4, high on the right side. In two moves it goes down to x = 2 and then to x = 1.",
         "interactive": true,
         "expression": {
           "op": "mul",
@@ -809,19 +1025,18 @@
         }
       },
       "body": [
-        "Let the height be how wrong an AI is. Lower is better, so it wants to go down into the valley.",
-        "A slope above zero means that right is up, so go left. A slope below zero means that right is down, so go right. Always go against the slope.",
-        "At $x = 4$ the slope is $8$. Take one quarter of it, $2$, and go that far left: you are at $2$. There the slope is $4$, one quarter is $1$, and you reach $1$. Tap the plus to watch."
+        "At $x = 4$ the slope is $8$. We choose to move only one quarter of the slope, so that we do not go too far. One quarter of $8$ is $2$. Go $2$ to the left and you are at $2$.",
+        "Now look again. The slope at $2$ is $4$, and one quarter of it is $1$. So you reach $1$. Tap the plus to watch."
       ],
-      "latex": "4 - \\frac{1}{4} \\cdot 8 = 4 - 2 = 2"
+      "latex": "\\frac{1}{4} \\cdot 8 = 2, \\quad 4 - 2 = 2"
     },
     {
       "id": "step.step-down",
       "type": "mcq",
       "prompt": "The ball is at $x = -4$ and the slope there is $-8$. It moves one quarter of that, downhill. Where does it land?",
       "visual": {
-        "kind": "derivative-tangent",
-        "altText": "The valley curve and its tangent at x = minus 4, high on the left side. The line goes down steeply to the right.",
+        "kind": "gradient-descent",
+        "altText": "The valley curve. A ball sits at x = minus 4, high on the left side. To its right the curve goes down.",
         "interactive": false,
         "expression": {
           "op": "mul",
@@ -837,14 +1052,12 @@
           ]
         },
         "variable": "x",
-        "at": -4,
+        "start": -4,
+        "learningRate": 0.25,
+        "steps": 0,
         "x": {
           "min": -5,
           "max": 5
-        },
-        "y": {
-          "min": -5,
-          "max": 25
         }
       },
       "choices": [
@@ -870,7 +1083,7 @@
           "feedback": {
             "explanation": "At $-6$ the curve is even higher than at $-4$.",
             "misconception": "You may have gone the way the minus sign points. The slope says which way is up, and you want down.",
-            "hint": "Look at the line. Going right, does it fall or climb?"
+            "hint": "Look at the ball. Going right, does the curve fall or climb?"
           }
         },
         {
@@ -885,7 +1098,7 @@
           "feedback": {
             "explanation": "Only a slope of exactly $0$ means flat. Here it is steep.",
             "misconception": "You may have read “below zero” as “nothing”. A slope of $-8$ is as steep as $8$, only the other way.",
-            "hint": "Which way does the line fall?"
+            "hint": "Look at the ball. Which way does the curve fall?"
           }
         },
         {
@@ -899,7 +1112,7 @@
           "correct": false,
           "feedback": {
             "explanation": "The direction is right, but the ball moves only one quarter of $8$.",
-            "misconception": "You may have used the whole slope as the step.",
+            "misconception": "You may have moved by the whole slope.",
             "hint": "Share $8$ into four equal parts. The ball moves one part."
           }
         }
@@ -937,15 +1150,16 @@
             "den": 1
           }
         }
-      }
+      },
+      "whyCorrect": "The slope is below zero, so down is to the right. One quarter of $8$ is $2$. From $-4$, two steps right is $-2$."
     },
     {
       "id": "step.step-size",
       "type": "story",
-      "prompt": "Too big a step jumps over the valley",
+      "prompt": "Too big a move jumps over the valley",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "The valley curve. A ball starts at x = 3. Every step throws it across to the other side, to minus 3 and then back to 3, always at height 9.",
+        "altText": "The valley curve. A ball starts at x = 3. Every move throws it across to the other side, to minus 3 and then back to 3, always at height 9.",
         "interactive": true,
         "expression": {
           "op": "mul",
@@ -970,9 +1184,8 @@
         }
       },
       "body": [
-        "One quarter of $8$ is $2$, so the ball went $2$ to the right, from $-4$ to $-2$. That was a good step.",
-        "Here the ball moves by the whole slope each time. It jumps from $3$ to $-3$ and back, and never gets lower. Tap the plus to see it.",
-        "That is why people choose the size of the steps with care. It is called the learning rate."
+        "One quarter of the slope was a good move. Here the ball moves by the whole slope each time. It jumps from $3$ to $-3$ and back, and never gets lower. Tap the plus to see it.",
+        "The number that sets how big the moves are, here one quarter or one whole, is called the learning rate. People choose it with care."
       ]
     },
     {
@@ -981,7 +1194,7 @@
       "prompt": "This is how an AI learns",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "The valley curve. A ball goes from x = 4 to 2 to 1, lower with every step.",
+        "altText": "The valley curve. A ball goes from x = 4 to 2 to 1, lower with every move.",
         "interactive": false,
         "expression": {
           "op": "mul",
@@ -1006,7 +1219,7 @@
         }
       },
       "body": [
-        "Measure how wrong the AI is. Find the slope. Take a small step downhill. Repeat. This is called gradient descent.",
+        "Measure how wrong the AI is. Find the slope. Make a small move downhill. Repeat. This is called gradient descent.",
         "A real AI has not one $x$ but millions or even billions of weights. It works out a slope for each of them, and moves them all a little at a time.",
         "Its landscape is not one smooth valley. Following the slope finds a low place, but not always the very lowest one."
       ]

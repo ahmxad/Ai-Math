@@ -1,13 +1,17 @@
 import { flush } from 'solid-js';
-import { expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { LessonStepType } from '../../src/contracts/curriculum.ts';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
 import { click, fixtureCurriculum, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
+// Each look at the clock is a second later, so no tap counts as the second half of a double tap.
+let clock = 0;
+beforeEach(() => void vi.spyOn(performance, 'now').mockImplementation(() => (clock += 1000)));
+afterEach(() => void vi.restoreAllMocks());
 const lesson = fixtureCurriculum.lessons[0]!;
 const status = () => [...document.querySelectorAll('main [role=status]')].at(-1)?.textContent;
-const mainButton = () => document.querySelector<HTMLButtonElement>('footer button:last-child')!;
+const mainButton = () => document.querySelector<HTMLButtonElement>('footer .button:last-of-type')!;
 const next = () => {
   mainButton().click();
   flush();
@@ -51,6 +55,7 @@ test('mcq: a wrong answer explains itself, and the learner can try again', () =>
   choose('3');
   next();
   expect(status()).toContain('That’s right');
+  expect(status()).toContain('Two jumps from one end at three.');
   next();
   expect(progress().attempts[0]?.answers.at(-1)).toEqual({ stepId: 'step.mcq', correct: false, tries: 2 });
 });
@@ -63,6 +68,7 @@ test('the answer is offered after two wrong tries, and using it is not counted a
   next();
   click('Show me the answer');
   expect(document.querySelector('.choice-answer')?.textContent).toContain('3');
+  expect(status()).toContain('Two jumps from one end at three.');
   next();
   expect(progress().attempts[0]?.answers.at(-1)).toEqual({ stepId: 'step.mcq', correct: false, tries: 2 });
 });
@@ -134,7 +140,11 @@ test('spot-error: the right line shows its correction, and the lesson ends', () 
   const { progress } = openStep('spot-error');
   choose('2+2=5');
   next();
-  expect(status()).toContain('It should be:');
+  const line = document.querySelector('.choice-mistake')!;
+  expect(line.textContent).toContain('This is the mistake');
+  expect(line.textContent).toContain('2 plus 2 equals 4');
+  expect(document.querySelector('.choice-answer')).toBeNull();
+  expect(status()).toContain('Two and two make four.');
   next();
   expect(text('h1')).toBe('Lesson finished');
   expect(text('main')).toContain('2 of 2 right on the first try.');
@@ -142,6 +152,47 @@ test('spot-error: the right line shows its correction, and the lesson ends', () 
   expect(progress().nodes['node.adding']?.status).toBe('completed');
   click('Next: Fixture dots');
   expect(document.title).toBe('Fixture dots · AI Math Quest');
+});
+
+test('slider-lab: feedback disappears as soon as the learner moves on', () => {
+  openStep('slider-lab');
+  next();
+  expect(status()).toContain('Not yet');
+  click('x: more');
+  expect(status()).not.toContain('Not yet');
+});
+
+test('Enter checks a number, and a second Enter can continue', () => {
+  openStep('fill-number');
+  const input = document.querySelector<HTMLInputElement>('main input')!;
+  input.focus();
+  input.value = '5';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  flush();
+  input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  flush();
+  expect(status()).toContain('That’s right');
+  expect(document.activeElement).toBe(mainButton());
+});
+
+test('the second half of a double tap does not skip the explanation', () => {
+  openStep('fill-number');
+  click('5');
+  vi.spyOn(performance, 'now').mockReturnValue(5);
+  next();
+  next();
+  expect(status()).toContain('That’s right');
+});
+
+test('feedback jumps into view without gliding when the learner asked for less motion', () => {
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+  openStep('mcq');
+  choose('7');
+  next();
+  expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'auto' }));
+  vi.unstubAllGlobals();
 });
 
 test('the learner can go back, and practise a finished lesson again from the start', () => {

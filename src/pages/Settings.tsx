@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Loading, Show, useContext } from 'solid-js';
+import { createMemo, createSignal, For, Loading, onSettled, Show, useContext } from 'solid-js';
 import { Title } from '../components/Title.tsx';
 import type { LearnerProgress, ProgressImportResult } from '../contracts/progress.ts';
 import { exportProgress, importProgress } from '../services/backup.ts';
@@ -64,7 +64,9 @@ function Appearance() {
 }
 
 function Backup() {
-  const { progress, change } = useContext(ProgressContext);
+  const { progress, change, refresh } = useContext(ProgressContext);
+  // Another tab may have saved something since this one was opened.
+  onSettled(() => void refresh());
   const [found, setFound] = createSignal<ProgressImportResult | null>(null);
   const [isRestored, setRestored] = createSignal(false);
   const backup = () => {
@@ -76,9 +78,10 @@ function Backup() {
     return result && !result.ok ? result.detail : undefined;
   };
 
-  const save = () => {
+  const save = async () => {
+    const newest = await refresh();
     const now = new Date();
-    const url = URL.createObjectURL(new Blob([exportProgress(progress(), now)], { type: 'application/json' }));
+    const url = URL.createObjectURL(new Blob([exportProgress(newest, now)], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = `ai-math-quest-${now.toISOString().slice(0, 10)}.json`;
@@ -106,7 +109,7 @@ function Backup() {
         <StorageState />
       </Loading>
       <div class="mt-4 grid gap-3">
-        <button type="button" class="button" onClick={save}>
+        <button type="button" class="button" onClick={() => void save()}>
           Save a backup file
         </button>
         <label class="button button-quiet cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary">
@@ -136,11 +139,11 @@ function Backup() {
               <button
                 type="button"
                 class="button"
-                onClick={() => {
+                onClick={async () => {
                   const chosen = saved();
-                  void change(() => chosen);
                   setFound(null);
-                  setRestored(true);
+                  // If saving fails, the notice at the top of the page says so.
+                  setRestored(await change(() => chosen));
                 }}
               >
                 Replace with the backup

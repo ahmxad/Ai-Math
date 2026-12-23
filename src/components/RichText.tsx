@@ -1,31 +1,56 @@
 import { For, Show } from 'solid-js';
+import { speak } from '../services/speech.ts';
 import { parseText, renderLatex } from '../services/text.ts';
+
+/** Marks that must stay on the same line as the formula they touch. */
+const OPENING = /[(“‘]+$/;
+const CLOSING = /^[.,;:!?)”’%°]+/;
 
 /** Text from the curriculum, with its inline formulas. */
 export function RichText(props: { readonly text: string }) {
+  const parts = () => {
+    const found = parseText(props.text);
+    const text = (index: number) => {
+      const part = found[index];
+      return part && 'text' in part ? part.text : '';
+    };
+    return found.map((part, index) =>
+      'latex' in part
+        ? { latex: part.latex, before: OPENING.exec(text(index - 1))?.[0], after: CLOSING.exec(text(index + 1))?.[0] }
+        : {
+            latex: null,
+            // The marks at a formula are drawn together with it.
+            text: part.text
+              .replace(index > 0 ? CLOSING : '', '')
+              .replace(index < found.length - 1 ? OPENING : '', ''),
+          },
+    );
+  };
   return (
-    <For each={parseText(props.text)} keyed={false}>
-      {part => {
-        const latex = () => {
-          const value = part();
-          return 'latex' in value ? value.latex : null;
-        };
-        const text = () => {
-          const value = part();
-          return 'text' in value ? value.text : null;
-        };
-        return (
-          <Show when={latex()} fallback={text()}>
-            {/* As one block, a formula moves to the next line whole instead of breaking in the middle. */}
-            {formula => <span class="inline-block" innerHTML={renderLatex(formula())} />}
-          </Show>
-        );
-      }}
+    <For each={parts()} keyed={false}>
+      {part => (
+        <Show when={part().latex} fallback={part().text}>
+          {formula => (
+            // As one block, a formula moves to the next line whole instead of breaking in the middle.
+            <span class="relative inline-block whitespace-nowrap">
+              {part().before}
+              <span class="sr-only">{speak(formula())}</span>
+              <span aria-hidden="true" innerHTML={renderLatex(formula())} />
+              {part().after}
+            </span>
+          )}
+        </Show>
+      )}
     </For>
   );
 }
 
 /** A formula on its own line. Long ones scroll sideways instead of widening the page. */
 export function Formula(props: { readonly latex: string }) {
-  return <div class="overflow-x-auto overflow-y-hidden py-1 text-xl" innerHTML={renderLatex(props.latex, true)} />;
+  return (
+    <div class="relative overflow-x-auto overflow-y-hidden py-1 text-xl">
+      <span class="sr-only">{speak(props.latex)}</span>
+      <div aria-hidden="true" innerHTML={renderLatex(props.latex, true)} />
+    </div>
+  );
 }

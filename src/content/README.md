@@ -34,7 +34,8 @@ every formula in strict mode.
 
 Refer to symbols by id: the one a lesson teaches in `introducesSymbolId`, earlier ones in
 `usesSymbolIds`. Any LaTeX command with a meaning, such as `\sum`, needs a glossary entry whose
-`latex` contains it. Commands that only arrange a formula, such as `\frac`, do not.
+`latex` contains it. When `latex` is only an example, such as `[3, 1]` for every vector, `foundIn` lists the
+pieces that show the symbol is used. Commands that only arrange a formula, such as `\frac`, do not.
 
 ## Map
 

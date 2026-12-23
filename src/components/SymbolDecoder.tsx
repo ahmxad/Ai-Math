@@ -52,9 +52,11 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
                 class="flex min-h-11 items-center gap-2 rounded-full bg-primary-soft px-4 text-base"
                 onClick={() => setOpen(symbol)}
               >
-                <RichText text={`$${symbol.latex}$`} />
+                <span aria-hidden="true">
+                  <RichText text={`$${symbol.latex}$`} />
+                </span>
                 <span>
-                  <span class="sr-only">What is the </span>
+                  <span class="sr-only">What does this mean: </span>
                   {symbol.name}
                   <span aria-hidden="true"> ?</span>
                 </span>

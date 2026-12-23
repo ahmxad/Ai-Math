@@ -75,7 +75,7 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
   ['calculable pairs marked conceptual', LESSON, 'steps/4/verification', CONCEPTUAL, /#\/steps\/4: is calculable/],
   ['calculable lines marked conceptual', LESSON, 'steps/7/verification', CONCEPTUAL, /#\/steps\/7: is calculable/],
   ['choice without a value', LESSON, 'steps/1/choices/1/value', undefined, /every choice needs a `value`/],
-  ['line without a check', LESSON, 'steps/7/lines/0/check', undefined, /every line needs a `check`/],
+  ['line without a check', LESSON, 'steps/7/lines/0/check', undefined, /every line and the correction need a `check`/],
   ['unknown token in the answer', LESSON, 'steps/3/answers/0', ['three'], /token "three" does not exist/],
   // Shape, from the TypeScript contracts
   ['step without a visual', LESSON, 'steps/0/visual', undefined, /does not match Lesson/],

@@ -3,11 +3,22 @@ import type { LearnerProgress } from '../contracts/progress.ts';
 
 export type ProgressChange = (progress: LearnerProgress) => LearnerProgress;
 
+/** Where progress is kept. Both functions reject when the device refuses. */
+export interface ProgressStorage {
+  readonly load: () => Promise<LearnerProgress>;
+  readonly change: (change: ProgressChange) => Promise<void>;
+}
+
 export interface ProgressState {
   readonly progress: Accessor<LearnerProgress>;
   /** True while the latest changes exist only in this open page. */
   readonly unsaved: Accessor<boolean>;
-  readonly change: (change: ProgressChange) => Promise<void>;
+  /** True while the saved progress could not be read, so that the page shows none. */
+  readonly unread: Accessor<boolean>;
+  /** Resolves with whether the change was saved. */
+  readonly change: (change: ProgressChange) => Promise<boolean>;
+  /** Reads the saved progress again, which another tab may have changed. Resolves with the newest. */
+  readonly refresh: () => Promise<LearnerProgress>;
 }
 
 export const ProgressContext = createContext<ProgressState>();
@@ -18,33 +29,55 @@ export const ProgressContext = createContext<ProgressState>();
  */
 export function createProgressState(
   initial: LearnerProgress,
-  save: (change: ProgressChange) => Promise<void>,
+  storage: ProgressStorage,
+  isInitialRead = true,
 ): ProgressState {
   const [progress, setProgress] = createSignal(initial);
   const [unsaved, setUnsaved] = createSignal(false);
+  const [unread, setUnread] = createSignal(!isInitialRead);
   const waiting: ProgressChange[] = [];
-  let saving = Promise.resolve();
+  const applyWaiting = (stored: LearnerProgress) => waiting.reduce((value, change) => change(value), stored);
+  let saving: Promise<unknown> = Promise.resolve();
 
   const saveWaiting = async () => {
     const batch = [...waiting];
-    if (batch.length === 0) return;
+    if (batch.length === 0) return true;
     try {
-      await save(stored => batch.reduce((value, change) => change(value), stored));
+      await storage.change(stored => batch.reduce((value, change) => change(value), stored));
       waiting.splice(0, batch.length);
       setUnsaved(false);
+      return true;
     } catch {
       setUnsaved(true);
+      return false;
+    }
+  };
+  const readAgain = async () => {
+    try {
+      const newest = applyWaiting(await storage.load());
+      setProgress(() => newest);
+      setUnread(false);
+      return newest;
+    } catch {
+      return progress();
     }
   };
 
   return {
     progress,
     unsaved,
+    unread,
     change(change) {
       setProgress(change);
       waiting.push(change);
-      saving = saving.then(saveWaiting);
-      return saving;
+      const saved = saving.then(saveWaiting);
+      saving = saved;
+      return saved;
+    },
+    refresh() {
+      const newest = saving.then(readAgain);
+      saving = newest;
+      return newest;
     },
   };
 }

@@ -2,9 +2,10 @@ import { createSignal, For, Match, Show, Switch } from 'solid-js';
 import type { VisualSpec } from '../../contracts/curriculum.ts';
 import { formatNumber, type Values } from '../../services/math.ts';
 import { describe, snap, visualParameters, type Parameter, type VisualOf } from '../../services/visuals.ts';
+import { speakText } from '../../services/speech.ts';
 import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
-import { ArithmeticGroups, EquationBalance, NumberLine } from './basics.tsx';
+import { ArithmeticGroups, EquationBalance, FractionBars, NumberLine } from './basics.tsx';
 import { CoordinatePlane, DerivativeTangent, FunctionGraph, GradientDescent, VectorPlane } from './graphs.tsx';
 
 interface DrawingProps {
@@ -26,6 +27,7 @@ function Drawing(props: DrawingProps) {
       <Match when={as('arithmetic-groups')}>
         {visual => <ArithmeticGroups visual={visual()} values={props.values} />}
       </Match>
+      <Match when={as('fraction')}>{visual => <FractionBars visual={visual()} values={props.values} />}</Match>
       <Match when={as('equation-balance')}>
         {visual => <EquationBalance visual={visual()} values={props.values} />}
       </Match>
@@ -93,7 +95,7 @@ function Slider(props: {
   readonly isCompact: boolean;
   readonly onInput: (value: number) => void;
 }) {
-  const plainLabel = () => props.parameter.label.replaceAll('$', '');
+  const plainLabel = () => speakText(props.parameter.label);
   return (
     <div>
       <div class={['flex text-base', props.isCompact ? 'justify-center' : 'justify-between']} aria-hidden="true">

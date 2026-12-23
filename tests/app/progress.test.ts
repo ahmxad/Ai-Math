@@ -49,19 +49,23 @@ test('finishing scores the attempt and a worse repeat does not lower the best sc
 test('changes that could not be saved are kept, reported, and saved with the next one', async () => {
   let stored: LearnerProgress = start;
   let diskFull = true;
-  const state = createProgressState(start, async (change: ProgressChange) => {
+  const change = async (change: ProgressChange) => {
     if (diskFull) throw new Error('QuotaExceededError');
     stored = change(stored);
-  });
+  };
+  const state = createProgressState(start, { load: async () => stored, change });
 
-  await state.change(progress => recordAnswer(progress, lesson, right, at(1)));
+  expect(await state.change(progress => recordAnswer(progress, lesson, right, at(1)))).toBe(false);
   flush();
   expect(state.unsaved()).toBe(true);
   expect(resumeIndex(state.progress(), lesson)).toBe(2);
   expect(stored).toBe(start);
 
+  // Reading again must not lose what is only in this page.
+  expect(resumeIndex(await state.refresh(), lesson)).toBe(2);
+
   diskFull = false;
-  await state.change(progress => recordAnswer(progress, lesson, missed, at(2)));
+  expect(await state.change(progress => recordAnswer(progress, lesson, missed, at(2)))).toBe(true);
   flush();
   expect(state.unsaved()).toBe(false);
   expect(stored).toEqual(state.progress());

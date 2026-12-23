@@ -267,15 +267,30 @@ def verify_slider_lab(step):
     goal = step["goal"]
     if goal is None:
         return 0
-    proven = require_single(run_check(goal["check"]))
-    target = parse(goal["target"])
-    tolerance = parse(goal["tolerance"]) if "tolerance" in goal else None
-    check_close(target, proven, tolerance)
-    slider = next(p for p in step["parameters"] if p["id"] == goal["parameterId"])
-    low, high, size = (parse(slider[name]) for name in ("min", "max", "step"))
-    nearest = low + size * sp.floor((target - low) / size + sp.Rational(1, 2))
-    if not low <= nearest <= high or sp.Abs(nearest - target) > (tolerance or 0):
-        raise SpecError(f"the slider cannot reach its target {target}")
+    sliders = {p["id"]: tuple(parse(p[name]) for name in ("min", "max", "step")) for p in step["parameters"]}
+
+    def reaches(parameter_id, value, tolerance):
+        low, high, size = sliders[parameter_id]
+        nearest = low + size * sp.floor((value - low) / size + sp.Rational(1, 2))
+        return low <= nearest <= high and sp.Abs(nearest - value) <= tolerance
+
+    targets = {}
+    for goal_target in goal["targets"]:
+        proven = require_single(run_check(goal_target["check"]))
+        target = parse(goal_target["target"])
+        tolerance = parse(goal_target["tolerance"]) if "tolerance" in goal_target else None
+        check_close(target, proven, tolerance)
+        if not reaches(goal_target["parameterId"], target, tolerance or 0):
+            raise SpecError(f"the slider cannot reach its target {target}")
+        targets[goal_target["parameterId"]] = (proven, tolerance or 0)
+    for mistake in goal["mistakes"]:
+        values = {name: parse(value) for name, value in mistake["values"].items()}
+        for name, value in values.items():
+            if not reaches(name, value, 0):
+                raise SpecError(f"the slider cannot reach the mistake {name} = {value}")
+        # Wrong only if some named value misses its target; the others may be anywhere.
+        if all(name not in targets or sp.Abs(value - targets[name][0]) <= targets[name][1] for name, value in values.items()):
+            raise Mismatch(f"mistake {values} to be wrong", "it can be the right position")
     return 1
 
 
@@ -290,6 +305,8 @@ def verify_spot_error(step):
             holds, found = False, str(mismatch)
         if holds == line["isError"]:
             raise Mismatch(f"line {line['id']!r} to be {'false' if line['isError'] else 'true'}", found)
+        if line["isError"]:
+            run_check(line["corrected"].get("check"))
     return 1
 
 

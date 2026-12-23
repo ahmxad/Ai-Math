@@ -5,7 +5,7 @@
   "metadata": {
     "title": "Arrows that can be compared",
     "summary": "Turn an arrow into a list of numbers, add two trips, and score how well two lists match.",
-    "estimatedMinutes": 9
+    "estimatedMinutes": 12
   },
   "prerequisiteLessonIds": [
     "lesson.numbers-on-a-line"
@@ -109,88 +109,216 @@
     },
     {
       "id": "step.aim",
-      "type": "slider-lab",
-      "prompt": "The arrow is $[2, 1]$. Change the second number so that it becomes $[2, -3]$.",
+      "type": "mcq",
+      "prompt": "Which list belongs to this arrow?",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero to the point 2 steps right and 1 step up. The first number is fixed at 2.",
+        "altText": "An arrow from zero to the point 1 step left and 2 steps up.",
         "interactive": false,
         "x": {
           "min": -3,
-          "max": 4
+          "max": 3
         },
         "y": {
-          "min": -4,
+          "min": -3,
           "max": 3
         },
         "vectors": [
           {
-            "x": 2,
-            "y": 1,
+            "x": -1,
+            "y": 2,
             "label": "arrow"
           }
         ]
       },
-      "parameters": [
+      "choices": [
         {
-          "id": "y",
-          "label": "Second number",
-          "min": {
-            "op": "rat",
-            "num": -4,
-            "den": 1
+          "id": "right",
+          "label": "$[-1, 2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
           },
-          "max": {
-            "op": "rat",
-            "num": 3,
-            "den": 1
+          "correct": true
+        },
+        {
+          "id": "no-sign",
+          "label": "$[1, 2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
           },
-          "step": {
-            "op": "rat",
-            "num": 1,
-            "den": 1
+          "correct": false,
+          "feedback": {
+            "explanation": "$[1, 2]$ goes $1$ step right. This arrow goes left.",
+            "misconception": "You may have counted the steps without looking at the direction.",
+            "hint": "Which side of zero is the tip on? A minus sign turns the direction around."
+          }
+        },
+        {
+          "id": "swapped",
+          "label": "$[2, -1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
           },
-          "initial": {
-            "op": "rat",
-            "num": 1,
-            "den": 1
+          "correct": false,
+          "feedback": {
+            "explanation": "$[2, -1]$ goes $2$ steps right and $1$ step down.",
+            "misconception": "You may have written up and down first.",
+            "hint": "The first number is always left or right. The second is up or down."
+          }
+        },
+        {
+          "id": "wrong-sign",
+          "label": "$[1, -2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$[1, -2]$ goes $1$ step right and $2$ steps down.",
+            "misconception": "You may have put the minus sign on the wrong number.",
+            "hint": "This arrow goes left and up. Which of the two directions needs the minus sign?"
           }
         }
       ],
-      "goal": {
-        "parameterId": "y",
-        "target": {
-          "op": "rat",
-          "num": -3,
-          "den": 1
-        },
-        "fallbackFeedback": {
-          "explanation": "The second number is not $-3$ yet.",
-          "misconception": "It is easy to move $3$ up, or to go $3$ steps from where the arrow is now. The number counts from zero.",
-          "hint": "The minus sign means down. The sentence under the picture should say $2$ right, $3$ down."
-        },
+      "verification": {
+        "kind": "machine",
         "check": {
-          "kind": "numeric",
+          "kind": "symbolic",
           "expression": {
-            "op": "sub",
-            "left": {
-              "op": "rat",
-              "num": 0,
-              "den": 1
-            },
-            "right": {
-              "op": "rat",
-              "num": 3,
-              "den": 1
-            }
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
           },
           "expected": {
-            "op": "rat",
-            "num": -3,
-            "den": 1
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
           }
         }
-      }
+      },
+      "whyCorrect": "The tip is $1$ step left of zero, so the first number is $-1$. It is $2$ steps up, so the second number is $2$."
     },
     {
       "id": "step.add-trips",
@@ -198,7 +326,7 @@
       "prompt": "Two trips, one after the other",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows from zero. The first goes to 1 right, 2 up. The second goes to 3 right, 1 up. The third is their sum and goes to 4 right, 3 up.",
+        "altText": "Three arrows. The first goes from zero to 1 right, 2 up. The second starts where the first ends and goes 3 right, 1 up. The third goes straight from zero to the end of the second, at 4 right, 3 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -206,7 +334,7 @@
         },
         "y": {
           "min": -1,
-          "max": 6
+          "max": 5
         },
         "vectors": [
           {
@@ -217,7 +345,11 @@
           {
             "x": 3,
             "y": 1,
-            "label": "$[3, 1]$"
+            "label": "$[3, 1]$",
+            "from": {
+              "x": 1,
+              "y": 2
+            }
           },
           {
             "x": 4,
@@ -227,18 +359,18 @@
         ]
       },
       "body": [
-        "First go $1$ right and $2$ up. From there, go $3$ right and $1$ up. You have gone $4$ right and $3$ up in total.",
-        "The longest arrow is that total. To find it, add the first numbers, then add the second numbers. Never mix the two."
+        "First go $1$ right and $2$ up. From there, go $3$ right and $1$ up. The second arrow starts where the first one ends.",
+        "The longest arrow goes straight from the start to the end. It is the total: $4$ right and $3$ up. To find it, add the first numbers, then add the second numbers. Never mix the two."
       ],
       "latex": "[1, 2] + [3, 1] = [4, 3]"
     },
     {
       "id": "step.build-sum",
       "type": "tap-build",
-      "prompt": "You go $[1, 3]$ and then $[2, 1]$. Build the line that says where you end up. One piece is left over.",
+      "prompt": "You go $[1, 3]$ and then $[2, 1]$. Build the maths sentence that says where you end up. One piece is left over.",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero. One goes to 1 right, 3 up. The other goes to 2 right, 1 up.",
+        "altText": "Two arrows, one after the other. The first goes from zero to 1 right, 3 up. The second starts there and goes 2 right, 1 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -246,7 +378,7 @@
         },
         "y": {
           "min": -1,
-          "max": 6
+          "max": 5
         },
         "vectors": [
           {
@@ -257,7 +389,11 @@
           {
             "x": 2,
             "y": 1,
-            "label": "$[2, 1]$"
+            "label": "$[2, 1]$",
+            "from": {
+              "x": 1,
+              "y": 3
+            }
           }
         ]
       },
@@ -376,7 +512,7 @@
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This line does not say that the two trips together make the total.",
+        "explanation": "This does not say that the two trips together make the total.",
         "misconception": "The pieces may be right but in another order, or one of them may be missing.",
         "hint": "Start with the first trip, then $+$, then the second trip. After $=$ comes the total."
       },
@@ -462,7 +598,8 @@
             ]
           }
         }
-      }
+      },
+      "whyCorrect": "To the right you go $1$ and then $2$, together $3$. Up you go $3$ and then $1$, together $4$. So the two trips end at $[3, 4]$. You may also swap the trips, or write the total first."
     },
     {
       "id": "step.times",
@@ -480,11 +617,99 @@
         ]
       },
       "body": [
-        "Your total was $[3, 4]$: $1$ and $2$ make $3$ to the right, $3$ and $1$ make $4$ up.",
-        "Now a short way to write repeated adding. $3 \\cdot 2$ means $3$ groups of $2$. Say “three times two”.",
-        "It works left of zero too: $2 \\cdot (-3)$ is two moves of $3$ steps to the left, so it is $-6$. The round brackets only keep the two signs apart."
+        "A short way to write repeated adding: $3 \\cdot 2$ means $3$ groups of $2$. Say “three times two”.",
+        "Count the dots, or add: $2$ and $2$ and $2$ make $6$."
       ],
       "latex": "3 \\cdot 2 = 2 + 2 + 2 = 6"
+    },
+    {
+      "id": "step.times-try",
+      "type": "fill-number",
+      "prompt": "What is $4 \\cdot 3$?",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Four groups with 3 dots in each group.",
+        "interactive": false,
+        "operation": "multiply",
+        "groups": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 12,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $4 + 3$.",
+            "misconception": "You may have added where the dot asks you to multiply.",
+            "hint": "$4 \\cdot 3$ means $4$ groups with $3$ in each. How many are there altogether?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is only three groups of $3$.",
+            "misconception": "You may have missed one group.",
+            "hint": "Count the groups in the picture. There are four."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 43,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$43$ only puts the two digits next to each other.",
+            "misconception": "You may have read the dot as part of one number.",
+            "hint": "The dot means “groups of”: $4$ groups of $3$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not four groups of three.",
+        "misconception": "It is easy to lose count when the groups get bigger.",
+        "hint": "Add one group at a time: $3$, $6$, and so on."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 12,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Four groups of three: $3 + 3 + 3 + 3 = 12$."
     },
     {
       "id": "step.match-score",
@@ -492,7 +717,7 @@
       "prompt": "A score for how well two lists match",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero that point almost the same way. Your taste goes to 3 right, 1 up. The film goes to 2 right, 1 up.",
+        "altText": "Two arrows from zero that point almost the same way. Your taste goes to 2 right, 3 up. The film goes to 1 right, 4 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -504,28 +729,28 @@
         },
         "vectors": [
           {
-            "x": 3,
-            "y": 1,
+            "x": 2,
+            "y": 3,
             "label": "you"
           },
           {
-            "x": 2,
-            "y": 1,
+            "x": 1,
+            "y": 4,
             "label": "film"
           }
         ]
       },
       "body": [
-        "You like action a lot, $3$, and jokes a little, $1$. A film has $2$ action and $1$ joke. Do you match?",
-        "Multiply the numbers that belong together. Action: $3 \\cdot 2 = 6$. Jokes: $1 \\cdot 1 = 1$. Then add: $6 + 1 = 7$.",
-        "This score is called the dot product. Between two vectors, the dot means exactly these steps."
+        "You give action $2$ points and jokes $3$ points. A film scores $1$ for action and $4$ for jokes. Do you match?",
+        "Multiply the numbers that belong together. Action: $2 \\cdot 1 = 2$. Jokes: $3 \\cdot 4 = 12$. Then add: $2 + 12 = 14$. This score is called the dot product.",
+        "Why multiply? If you and the film both have a lot of something, you get a big number. If one of you has none of it, you get $0$."
       ],
-      "latex": "[3, 1] \\cdot [2, 1] = 7"
+      "latex": "[2, 3] \\cdot [1, 4] = 14"
     },
     {
       "id": "step.dot-product",
       "type": "fill-number",
-      "prompt": "How well does this film match your taste? Work out the score $[2, 3] \\cdot [4, 1]$",
+      "prompt": "Another film, $[4, 1]$. Your taste is still $[2, 3]$. Work out the score $[2, 3] \\cdot [4, 1]$",
       "visual": {
         "kind": "vector-plane",
         "altText": "Two arrows from zero. Your taste goes to 2 right, 3 up. The film goes to 4 right, 1 up.",
@@ -600,7 +825,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$14$ comes from $2 \\cdot 1$ and $3 \\cdot 4$.",
+            "explanation": "$14$ comes from $2 \\cdot 1$ and $3 \\cdot 4$. It was also the score of the last film.",
             "misconception": "You may have multiplied across, the first number of one list with the second of the other.",
             "hint": "First goes with first, second goes with second."
           }
@@ -653,12 +878,13 @@
           "num": 11,
           "den": 1
         }
-      }
+      },
+      "whyCorrect": "First numbers: $2 \\cdot 4 = 8$. Second numbers: $3 \\cdot 1 = 3$. Together $11$. That is less than $14$, so this film matches you less well than the last one. The picture agrees: its arrow points further away from yours."
     },
     {
-      "id": "step.direction",
+      "id": "step.no-match",
       "type": "story",
-      "prompt": "What the score tells you",
+      "prompt": "A score of zero: nothing in common",
       "visual": {
         "kind": "vector-plane",
         "altText": "Two arrows from zero. One goes 2 to the right, the other goes 3 straight up. They share no direction.",
@@ -685,19 +911,289 @@
         ]
       },
       "body": [
-        "Last time you had $2 \\cdot 4 = 8$ and $3 \\cdot 1 = 3$, so $11$: a good match. Here one arrow is only action, the other only jokes. They share nothing, and the score is $0$.",
-        "When arrows point in opposite directions, the score falls below zero: $[3, 0] \\cdot [-2, 0] = -6$.",
-        "Be careful: a longer arrow also gives bigger scores. To compare directions fairly, use arrows of the same length."
+        "One arrow is only action, the other is only jokes. Work it out: $2 \\cdot 0 = 0$ and $0 \\cdot 3 = 0$.",
+        "They share nothing, and the score is $0$."
       ],
       "latex": "[2, 0] \\cdot [0, 3] = 0"
     },
     {
-      "id": "step.best-match",
-      "type": "mcq",
-      "prompt": "All these arrows are equally long. Which one has the highest score with your search, $[4, 3]$?",
+      "id": "step.times-below",
+      "type": "story",
+      "prompt": "Groups of a number below zero",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 7 to 1. Dots mark 0, minus 2, minus 4 and minus 6: three moves of 2 steps to the left.",
+        "interactive": false,
+        "range": {
+          "min": -7,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0,
+            "label": "start"
+          },
+          {
+            "value": -2
+          },
+          {
+            "value": -4
+          },
+          {
+            "value": -6,
+            "label": "end"
+          }
+        ]
+      },
+      "body": [
+        "$3 \\cdot (-2)$ is three moves of $2$ steps to the left. You end at $-6$.",
+        "The round brackets only keep the two signs apart. Say “three times negative two”."
+      ],
+      "latex": "3 \\cdot (-2) = -6"
+    },
+    {
+      "id": "step.opposite",
+      "type": "story",
+      "prompt": "A score below zero: opposite ways",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Four arrows from zero, all equally long. The search goes to 4 right, 3 up. The others go to 3 right, 4 up, to 5 right, and to 5 up.",
+        "altText": "Two arrows from zero on one line. One goes 3 to the right, the other goes 2 to the left.",
+        "interactive": false,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 0,
+            "label": "$[3, 0]$"
+          },
+          {
+            "x": -2,
+            "y": 0,
+            "label": "$[-2, 0]$"
+          }
+        ]
+      },
+      "body": [
+        "These arrows point in opposite directions. First numbers: $3 \\cdot (-2) = -6$. Second numbers: $0 \\cdot 0 = 0$.",
+        "Together that is $-6$. A score below zero means: they point away from each other."
+      ],
+      "latex": "[3, 0] \\cdot [-2, 0] = -6"
+    },
+    {
+      "id": "step.sign",
+      "type": "mcq",
+      "prompt": "Your taste is $[2, 1]$ and a film is $[-3, 1]$. What is true about their score?",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Two arrows from zero. Your taste goes to 2 right, 1 up. The film goes to 3 left, 1 up.",
+        "interactive": false,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 3
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": 1,
+            "label": "you"
+          },
+          {
+            "x": -3,
+            "y": 1,
+            "label": "film"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "below",
+          "label": "It is below zero",
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "It is exactly zero",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The score is $0$ only when nothing is left after adding. Here something is left.",
+            "misconception": "You may have thought that a plus and a minus always cancel out.",
+            "hint": "Work out both parts: $2 \\cdot (-3)$ and $1 \\cdot 1$. Then add them."
+          }
+        },
+        {
+          "id": "above",
+          "label": "It is above zero",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the second numbers agree. The first numbers pull the other way, and they are bigger.",
+            "misconception": "You may have left out the minus sign: $2 \\cdot 3 + 1 \\cdot 1$ would be $7$.",
+            "hint": "$2 \\cdot (-3)$ is two moves of $3$ steps to the left. Which side of zero is that?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": -3,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "abs",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": -3,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "$2 \\cdot (-3) = -6$ and $1 \\cdot 1 = 1$. From $-6$ one step right is $-5$, which is below zero. The arrows point mostly away from each other."
+    },
+    {
+      "id": "step.length",
+      "type": "story",
+      "prompt": "Longer arrows get bigger scores",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Three arrows from zero. Your taste goes to 1 right, 2 up. Film A goes to 2 right, 1 up. Film B points the same way as film A but is twice as long, to 4 right, 2 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 4
+        },
+        "vectors": [
+          {
+            "x": 1,
+            "y": 2,
+            "label": "you"
+          },
+          {
+            "x": 4,
+            "y": 2,
+            "label": "B"
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "label": "A"
+          }
+        ]
+      },
+      "body": [
+        "Films A and B point the same way, but B is twice as long. With you, A scores $1 \\cdot 2 + 2 \\cdot 1 = 4$. B scores $1 \\cdot 4 + 2 \\cdot 2 = 8$.",
+        "B does not fit your taste better. Its numbers are only bigger.",
+        "So to compare directions fairly, use arrows of the same length."
+      ]
+    },
+    {
+      "id": "step.best-match",
+      "type": "mcq",
+      "prompt": "These film arrows are all equally long. Which film has the highest score with your taste, $[4, 3]$?",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Four arrows from zero, all equally long. Your taste goes to 4 right, 3 up. The others go to 3 right, 4 up, to 5 right, and to 5 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -711,7 +1207,7 @@
           {
             "x": 4,
             "y": 3,
-            "label": "search"
+            "label": "you"
           },
           {
             "x": 3,
@@ -858,7 +1354,7 @@
           "feedback": {
             "explanation": "Its score is $4 \\cdot 0 + 3 \\cdot 5 = 15$. That is the lowest of the three.",
             "misconception": "You may have looked only at the second number.",
-            "hint": "Which arrow in the picture points most nearly the same way as the search?"
+            "hint": "Which arrow in the picture points most nearly the same way as yours?"
           }
         }
       ],
@@ -982,7 +1478,8 @@
             "den": 1
           }
         }
-      }
+      },
+      "whyCorrect": "$4 \\cdot 3 + 3 \\cdot 4 = 24$. That is more than $20$ and $15$. The arrows are equally long, so the best match is the one that points most nearly your way."
     },
     {
       "id": "step.words",
@@ -1019,8 +1516,7 @@
         ]
       },
       "body": [
-        "The best match scored $4 \\cdot 3 + 3 \\cdot 4 = 24$, more than $20$ and $15$.",
-        "A chatbot does the same with words. Each word becomes a vector, and words used in similar ways point in similar directions. Here cat and dog score $24$, but cat and car only $15$.",
+        "A chatbot compares words in the same way. Each word becomes a vector, and words used in similar ways point in similar directions. Here cat and dog score $24$, but cat and car only $15$.",
         "These small numbers are made up. Real vectors have hundreds or thousands of numbers, and the AI learns them by reading a lot of text."
       ]
     }
