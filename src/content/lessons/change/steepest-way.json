@@ -1,0 +1,822 @@
+{
+  "id": "lesson.steepest-way",
+  "unitId": "unit.change",
+  "nodeId": "node.steepest-way",
+  "metadata": {
+    "title": "The steepest way",
+    "summary": "The gradient points up. Training goes the other way.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.gradient"
+  ],
+  "objectives": [
+    {
+      "id": "objective.steepest-way-1",
+      "statement": "Say where the gradient points"
+    },
+    {
+      "id": "objective.steepest-way-2",
+      "statement": "Choose the move that goes down most steeply"
+    },
+    {
+      "id": "objective.steepest-way-3",
+      "statement": "Say what a move across the gradient does"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot-product",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.gradient",
+    "symbol.minus",
+    "symbol.norm",
+    "symbol.plus",
+    "symbol.root",
+    "symbol.vector",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Against the gradient",
+      "explanation": "Training moves all weights a little against the gradient of the loss. For a small move, no other direction lowers the loss as fast.",
+      "example": "Weights $[1, 4]$, gradient $[5, -20]$, factor $0.1$: the new weights are $[0.5, 6]$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.steepest-way"
+  ],
+  "steps": [
+    {
+      "id": "step.try",
+      "type": "story",
+      "prompt": "Try different directions",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Graph paper with two arrows from 0, 0. The first one, the move, goes 5 to the right. The second one, the gradient, goes 3 to the right and 4 up. The score is 15.",
+        "interactive": true,
+        "score": true,
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": -6,
+          "max": 6
+        },
+        "vectors": [
+          {
+            "x": 5,
+            "y": 0,
+            "label": "move"
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "label": "$\\nabla f$"
+          }
+        ]
+      },
+      "body": [
+        "You stand on a hill. The gradient at your place is $[3, 4]$. You may walk in any direction. How steep is it that way?",
+        "The dot product tells you: it is the score below the picture. Try the moves $[5, 0]$, $[4, 3]$, $[3, 4]$ and $[0, 5]$. They all have the length $5$.",
+        "For which one is the score the largest?"
+      ]
+    },
+    {
+      "id": "step.compare",
+      "type": "story",
+      "prompt": "The same length, four directions",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two rows for the four moves. First move, 5 right: 15. Second move, 4 right and 3 up: 24. Third move, 3 right and 4 up: 25. Fourth move, 5 up: 20.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "move",
+            "rows": [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "score",
+            "rows": [
+              [
+                15,
+                24,
+                25,
+                20
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Here are the scores with $[3, 4]$: $15$, $24$, $25$ and $20$. The third move wins. It goes exactly the way of the gradient.",
+        "You have seen this before: of all arrows with the same length, the one with the same direction matches best."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "Up and down",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Graph paper with two arrows from 0, 0. The gradient goes 3 to the right and 4 up. The opposite arrow goes 3 to the left and 4 down.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 4,
+            "label": "$\\nabla f$"
+          },
+          {
+            "x": -3,
+            "y": -4,
+            "label": "$-\\nabla f$"
+          }
+        ]
+      },
+      "body": [
+        "The gradient points the way in which the function climbs most steeply. The opposite arrow points the way down that is steepest. It has the same entries with the other signs.",
+        "This holds for small moves of the same length, and if the gradient is not zero. The rule has a proof: a machine checked it for this course."
+      ]
+    },
+    {
+      "id": "step.steepest-down",
+      "type": "mcq",
+      "prompt": "At your place, the gradient of the loss is $[2, -1]$. All four small moves are equally long. Which one makes the loss smaller the fastest?",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Graph paper with one arrow from 0, 0. The gradient goes 2 to the right and 1 down.",
+        "interactive": false,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -3,
+          "max": 3
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": -1,
+            "label": "$\\nabla f$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "$[2, -1]$",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the steepest way up.",
+            "misconception": "You may have followed the gradient itself.",
+            "hint": "Do you want to go up or down?"
+          }
+        },
+        {
+          "id": "one-sign",
+          "label": "$[-2, -1]$",
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This way goes down too, but not as steeply.",
+            "misconception": "You may have turned around only one of the two signs.",
+            "hint": "Work out the dot product with the gradient for each move."
+          }
+        },
+        {
+          "id": "across",
+          "label": "$[1, 2]$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the dot product is $0$: the loss does not change at first.",
+            "misconception": "You may have swapped the two entries.",
+            "hint": "Work out the dot product with the gradient."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[-2, 1]$",
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -1,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": -1,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": -1,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": -1,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "The steepest way down is the opposite of the gradient. Turn both signs around: $[-2, 1]$. Its dot product with the gradient is $-4 - 1 = -5$, the smallest of the four."
+    },
+    {
+      "id": "step.across",
+      "type": "story",
+      "prompt": "Straight across",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Graph paper with two arrows from 0, 0. The gradient goes 3 to the right and 4 up. The move goes 4 to the right and 3 down. They form a square corner.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 4,
+            "label": "$\\nabla f$"
+          },
+          {
+            "x": 4,
+            "y": -3,
+            "label": "move"
+          }
+        ]
+      },
+      "body": [
+        "What if the move makes a square corner with the gradient? Then the score is $0$: $3 \\cdot 4 + 4 \\cdot (-3) = 0$.",
+        "So the height stays the same for a small move. That is how a level path runs around a hill: across the steepest way."
+      ],
+      "latex": "[3, 4] \\cdot [4, -3] = 12 - 12 = 0"
+    },
+    {
+      "id": "step.level-move",
+      "type": "fill-number",
+      "prompt": "The gradient is $[6, 2]$. A small move is $1$ to the right and some steps up or down. The height should not change. What is the second entry of the move?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then both parts are above zero, and you climb.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "$6 \\cdot 1$ brings you up. What must the second part do?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "Then the second part is less than $1$ in size.",
+            "misconception": "You may have divided the wrong way round.",
+            "hint": "Which number times $2$ gives $-6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2 \\cdot (-6)$ is $-12$. That is too much.",
+            "misconception": "You may have forgotten the slope $2$.",
+            "hint": "Which number times $2$ gives $-6$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this move the height changes.",
+        "misconception": "The dot product of the gradient and the move must be $0$.",
+        "hint": "Solve $6 \\cdot 1 + 2y = 0$."
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "variable": "y",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "$6 \\cdot 1 + 2 \\cdot (-3) = 0$. The way right brings you up, the way down brings you back to the same height."
+    },
+    {
+      "id": "step.length",
+      "type": "story",
+      "prompt": "The length says how steep",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Graph paper with two arrows from 0, 0. One gradient goes 3 to the right and 4 up. Another one, much shorter, goes 1 to the right.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 4,
+            "label": "steep"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "label": "gentle"
+          }
+        ]
+      },
+      "body": [
+        "The direction of the gradient says where to go. Its length says how steep it is that way.",
+        "The gradient $[3, 4]$ has the length $\\sqrt{9 + 16} = 5$. So in the steepest direction, you climb about $5$ for each step.",
+        "Near the lowest place of a valley, the gradient gets short."
+      ],
+      "latex": "\\lVert [3, 4] \\rVert = 5"
+    },
+    {
+      "id": "step.how-steep",
+      "type": "fill-number",
+      "prompt": "The gradient of a loss is $[6, -8]$. How steep is it in the steepest direction?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 10,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is $6 + 8$.",
+            "misconception": "You may have added the sizes of the entries.",
+            "hint": "How do you find the length of an arrow?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$100$ is the sum of the squares.",
+            "misconception": "You may have forgotten the root.",
+            "hint": "Which number times itself is $100$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is only the size of the largest entry.",
+            "misconception": "You may have walked in the direction of one input only.",
+            "hint": "Both inputs may change at the same time."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2$ is $6 - 8$.",
+            "misconception": "You may have added the entries.",
+            "hint": "How do you find the length of an arrow?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the length of the gradient.",
+        "misconception": "Square both entries, add them, and take the root.",
+        "hint": "$36 + 64$ is $100$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": -8,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 10,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The length is $\\sqrt{36 + 64} = \\sqrt{100} = 10$. So in the steepest direction, the loss climbs about $10$ for each step."
+    },
+    {
+      "id": "step.training",
+      "type": "story",
+      "prompt": "How training uses it",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Graph paper with two arrows from 0, 0. The gradient goes 4 to the right and 2 up. The move, much shorter, goes 2 to the left and 1 down.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 4,
+            "y": 2,
+            "label": "$\\nabla f$"
+          },
+          {
+            "x": -2,
+            "y": -1,
+            "label": "move"
+          }
+        ]
+      },
+      "body": [
+        "Training wants a small loss. So it takes the gradient, turns it around, and moves all weights a little in this direction. Then it works out the new gradient.",
+        "It must look again after each move. The gradient is good only close to the place where you stand.",
+        "That is the main idea of training. The next level is about it."
+      ]
+    },
+    {
+      "id": "step.new-weight",
+      "type": "fill-number",
+      "prompt": "A model has the weights $[2, 5]$. The gradient of the loss is $[-30, 10]$. The program adds $-0.1$ times the gradient to the weights. What is the new second weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-0.1 \\cdot 10$ is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "The slope is above zero: should this weight grow or shrink?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "This is the old second weight. It is also the new first weight.",
+            "misconception": "You may have taken the first entry of the gradient.",
+            "hint": "The second weight belongs to the second slope."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-5$ is $5 - 10$.",
+            "misconception": "You may have forgotten the $0.1$.",
+            "hint": "How much is one tenth of $10$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-1$ is only the change.",
+            "misconception": "You may have forgotten to add it to the old weight.",
+            "hint": "What was the weight before?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new second weight.",
+        "misconception": "You need only the second entry of both lists.",
+        "hint": "Work out $-0.1 \\cdot 10$, then add it to $5$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$-0.1 \\cdot 10$ is $-1$. So the second weight goes from $5$ to $4$. Its slope is above zero, so a smaller weight lowers the loss."
+    }
+  ]
+}

@@ -378,7 +378,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const isList = args[0] === '--list';
   const wanted = isList ? args.slice(1) : args;
-  /** Levels whose lessons passed the gate. The pilot lessons lie outside these folders. */
   const paths = readdirSync('src/content/lessons', { recursive: true, encoding: 'utf8' }).filter(path => /\/.*\.json$/.test(path));
   let questions = 0;
   let tried = 0;

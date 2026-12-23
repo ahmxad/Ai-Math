@@ -125,18 +125,26 @@ earlier levels.
 | Lesson | Idea | New symbol | AI |
 |---|---|---|---|
 | `slope-between` | The slope between two points of a curve | | How a loss reacts |
-| `slope-at-a-place` | Zoom in: the curve becomes a line. Closer and closer | $\lim$ | The exact direction of a change |
+| `slope-at-a-place` | Zoom in: the curve becomes a line | | The exact direction of a change |
+| `closer-and-closer` | What the slopes come close to: the limit | $\lim$ | The slope at one weight |
 | `derivative` | A function that gives the slope everywhere | $\frac{dy}{dx}$ | What training computes |
 | `power-rule` | $x^n$ has slope $n x^{n-1}$. The short way to write it | $f'(x)$ | Slope of a squared error |
-| `sums-and-factors` | Slope of a sum, and of a number times a function | | Many losses add up |
-| `its-own-slope` | $e^x$ is its own slope |  | Softmax and sigmoid |
-| `slope-of-the-log` | $\log x$ (base $e$) has slope $\frac{1}{x}$, for $x$ above zero |  | Why the loss formula is so short |
-| `chain-rule` | Slopes multiply along a chain | | Backpropagation |
-| `backwards` | Two layers, worked out from the end |  | The backward half of training |
+| `moved-and-stretched` | A number added changes no slope, a factor stays | | Halving a loss halves its slopes |
+| `slopes-add` | The slope of a sum is the sum of the slopes | | Many losses add up |
+| `its-own-slope` | $e^x$ is its own slope | | Softmax and sigmoid |
+| `slope-of-the-log` | $\log x$ (base $e$) has slope $\frac{1}{x}$, for $x$ above zero | | Why bad guesses are corrected strongly |
+| `slopes-multiply` | A small change goes through a chain of machines | | How a weight reaches the loss |
+| `chain-rule` | $f'(g(x)) \cdot g'(x)$ | | Slope of a squared error |
+| `long-chains` | Three and more steps, with names for the numbers in between | | Deep networks |
 | `one-at-a-time` | Several inputs, only one moves | $\partial$ | One weight among many |
-| `two-paths` | One number acts along two paths: add the slopes |  | A weight that reaches several outputs |
-| `gradient` | All slopes as a vector: the steepest way up | $\nabla$ | Training moves the opposite way |
-| `lowest-place` | Slope 0: a valley, a top, or a flat place | | Where training slows down |
+| `slope-for-a-weight` | The squared error of one prediction, for the weight and for the bias | | Who gets corrected, and how much |
+| `two-paths` | One number acts along two paths: add the slopes | | A weight that is used many times |
+| `both-factors-move` | The slope of a product | | A share times a value |
+| `backwards` | Two layers, worked out from the end | | The backward half of training |
+| `gradient` | All slopes as one vector | $\nabla$ | One slope for each weight |
+| `steepest-way` | The gradient points the steepest way up | | Training moves the opposite way |
+| `lowest-place` | Slope 0: a valley, a top, or a flat step | | Where training slows down |
+| `all-slopes-zero` | Several inputs: the gradient is zero. Saddles | | What training looks for |
 | `review-change` | Mixed review | | |
 
 ## Level 5. Learning (`unit.learning`)

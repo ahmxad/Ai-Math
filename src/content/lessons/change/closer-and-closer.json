@@ -1,0 +1,1282 @@
+{
+  "id": "lesson.closer-and-closer",
+  "unitId": "unit.change",
+  "nodeId": "node.closer-and-closer",
+  "metadata": {
+    "title": "Closer and closer",
+    "summary": "How to work out the slope at one single place.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.slope-at-a-place"
+  ],
+  "objectives": [
+    {
+      "id": "objective.closer-and-closer-1",
+      "statement": "Work out the slope for a smaller and smaller distance"
+    },
+    {
+      "id": "objective.closer-and-closer-2",
+      "statement": "Read $\\lim_{h \\to 0}$"
+    },
+    {
+      "id": "objective.closer-and-closer-3",
+      "statement": "Find the slope of $x^2$ at a place"
+    }
+  ],
+  "introducesSymbolId": "symbol.limit",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Checking a slope with a tiny step",
+      "explanation": "Programmers compare the slopes of a new program with a simple calculation: change one weight by a tiny amount and see how the loss changes.",
+      "example": "Weight $4$ gives the loss $2$, weight $4.01$ gives $2.07$. So the slope is about $7$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.closer-and-closer"
+  ],
+  "rules": [
+    {
+      "latex": "(1 + h)^2 - 1 = 2h + h^2",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "h"
+                }
+              ]
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "h"
+                }
+              ]
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "h"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "latex": "\\frac{2h + h^2}{h} = 2 + h",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "h"
+                  }
+                ]
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "h"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "var",
+            "name": "h"
+          }
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "var",
+              "name": "h"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.problem",
+      "type": "story",
+      "prompt": "One point is not enough",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The valley curve with a ball at x = 1. A straight line touches it there.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
+      },
+      "body": [
+        "You can read a slope from a picture. But how do you work it out exactly?",
+        "To calculate a slope you need two points. At one single place, both changes are $0$. And you cannot divide $0$ by $0$.",
+        "The trick: take a second point close by, and let it come closer."
+      ]
+    },
+    {
+      "id": "step.second-point",
+      "type": "slider-lab",
+      "prompt": "The second point lies $h$ to the right of the first one. Make $h$ smaller. What happens to the line?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The valley curve, and a straight line that meets it at 1 and 1 and at a second point further right. The closer the second point comes, the less steep the line becomes. Its slope is 2 plus the distance.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          },
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "var",
+                          "name": "h"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "sub",
+                      "left": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "label": "line through both points"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "h",
+          "label": "$h$",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "max": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "initial": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.table",
+      "type": "story",
+      "prompt": "Look at the numbers",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with the distance h and the slope. 1: 3. 0.1: 2.1. 0.01: 2.01.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$h$, slope",
+            "rows": [
+              [
+                1,
+                3
+              ],
+              [
+                0.1,
+                2.1
+              ],
+              [
+                0.01,
+                2.01
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The curve is $y = x^2$, and the first point is $(1, 1)$. The second one lies $h$ further right.",
+        "For $h = 0.1$, the second height is $1.1 \\cdot 1.1 = 1.21$. The slope between the points is $\\frac{0.21}{0.1}$.",
+        "Column $1$ of the table shows $h$, column $2$ the slope. The slope comes closer and closer to $2$."
+      ],
+      "latex": "\\frac{1.21 - 1}{0.1} = 2.1"
+    },
+    {
+      "id": "step.thousandth",
+      "type": "fill-number",
+      "prompt": "Look at the same curve $y = x^2$ and the first point $(1, 1)$. The second point is now only $h = 0.001$ further right. Its height is $1.002001$. What is the slope between them?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2001,
+        "den": 1000
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The slope is close to $2$, but not exactly $2$.",
+            "misconception": "You may have named the number that it comes close to.",
+            "hint": "Divide $0.002001$ by $0.001$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 201,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$2.01$ belongs to $h = 0.01$.",
+            "misconception": "You may have lost a zero.",
+            "hint": "Look at the pattern: $2.1$, then $2.01$. What comes next?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2001,
+            "den": 1000000
+          },
+          "feedback": {
+            "explanation": "$0.002001$ is only the climb.",
+            "misconception": "You may have stopped too early.",
+            "hint": "For how small a step to the right is this climb?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope between these two points.",
+        "misconception": "The numbers are tiny, but the calculation is the same as before.",
+        "hint": "The climb is $1.002001 - 1$. Divide it by $0.001$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "pow",
+              "base": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1000
+                  }
+                ]
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1000
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2001,
+          "den": 1000
+        }
+      },
+      "whyCorrect": "The climb is $0.002001$. Divided by $0.001$ it is $2.001$. One more zero, and even closer to $2$."
+    },
+    {
+      "id": "step.letters",
+      "type": "story",
+      "prompt": "With a letter",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with a square in two parts. The large square has the sides 1 and 1. A small strip lies to its right and one above it. Together they form a slightly larger square.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 2
+        },
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1.2,
+            "y": 0
+          },
+          {
+            "x": 1.2,
+            "y": 1.2
+          },
+          {
+            "x": 0,
+            "y": 1.2
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1.2
+          },
+          {
+            "x": 1.2,
+            "y": 1.2
+          },
+          {
+            "x": 1.2,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "joined": true
+      },
+      "body": [
+        "Is it really $2$? Leave $h$ as a letter. Then you see all distances at once.",
+        "The second height is $(1 + h)^2$. Open the brackets, and you get $1 + 2h + h^2$. The picture shows these parts: a square of $1$, two strips of $h$, and a tiny corner of $h^2$.",
+        "Take away the first height, $1$. The climb is $2h + h^2$."
+      ],
+      "latex": "(1 + h)^2 - 1 = 2h + h^2"
+    },
+    {
+      "id": "step.divide",
+      "type": "story",
+      "prompt": "Now divide",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with the distance h and the slope. 1: 3. 0.1: 2.1. 0.01: 2.01.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$h$, slope",
+            "rows": [
+              [
+                1,
+                3
+              ],
+              [
+                0.1,
+                2.1
+              ],
+              [
+                0.01,
+                2.01
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Divide the climb by the distance $h$. Each part has an $h$ in it, so each part gets simpler.",
+        "The slope between the two points is $2 + h$. Compare it with the table: for $h = 0.1$ it is $2.1$.",
+        "When $h$ shrinks, only the $2$ remains."
+      ],
+      "latex": "\\frac{2h + h^2}{h} = 2 + h"
+    },
+    {
+      "id": "step.lim",
+      "type": "story",
+      "prompt": "A sign for closer and closer",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 1 to 4, with ten small steps in each whole step. Dots sit on 2.01, on 2.1 and on 3.",
+        "interactive": false,
+        "range": {
+          "min": 1,
+          "max": 4
+        },
+        "tick": 0.5,
+        "marks": [
+          {
+            "value": 2.01
+          },
+          {
+            "value": 2.1
+          },
+          {
+            "value": 3
+          }
+        ]
+      },
+      "body": [
+        "The number that a result comes closer and closer to is called the limit. Papers write $\\lim$. Below it stands: $h$ goes to $0$.",
+        "Read it aloud: the limit, as $h$ goes to zero, of two plus $h$, equals two.",
+        "The limit is the slope at the place $x = 1$ itself. No picture is needed."
+      ],
+      "latex": "\\lim_{h \\to 0} (2 + h) = 2"
+    },
+    {
+      "id": "step.limit-of-square",
+      "type": "fill-number",
+      "prompt": "What is $\\lim_{h \\to 0} (3 + h)^2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is what stands in the brackets at the end.",
+            "misconception": "You may have forgotten the square.",
+            "hint": "What comes close to $3$? And what is done with it?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $3 \\cdot 2$.",
+            "misconception": "You may have multiplied by the small $2$.",
+            "hint": "$3^2$ means $3 \\cdot 3$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Only $h$ comes close to $0$.",
+            "misconception": "You may have thought that the whole result goes to $0$.",
+            "hint": "What do you get for $h = 0.001$, roughly?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number it comes close to.",
+        "misconception": "Try a small number for $h$.",
+        "hint": "For $h = 0.001$ it is $3.001^2$. Which whole number is close?"
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "h"
+              }
+            ]
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "at": {
+          "h": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "When $h$ shrinks, $3 + h$ comes closer and closer to $3$. So its square comes closer and closer to $9$."
+    },
+    {
+      "id": "step.never-zero",
+      "type": "story",
+      "prompt": "Why not take zero?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 1 to 1. A dot labelled h sits close to 0, on 0.1.",
+        "interactive": false,
+        "range": {
+          "min": -1,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.1,
+            "label": "$h$"
+          }
+        ]
+      },
+      "body": [
+        "In $\\frac{2h + h^2}{h}$ you may not put $0$ in the place of $h$: you would divide by zero. The limit asks something else: where do the results go when $h$ gets close to $0$?",
+        "So first divide while $h$ is not $0$. Then let $h$ shrink.",
+        "$h$ may also be below zero, for a second point on the left. A slope at one place exists only if both sides lead to the same number."
+      ]
+    },
+    {
+      "id": "step.wrong-row",
+      "type": "spot-error",
+      "prompt": "This is the slope of $y = x^2$ at $x = 3$, row by row. Which row is false?",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The valley curve with a ball at x = 3, high up on the right side. A steep straight line touches it there.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 3,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
+      },
+      "lines": [
+        {
+          "id": "open",
+          "latex": "(3 + h)^2 = 9 + 6h + h^2",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "h"
+                  }
+                ]
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 1
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "h"
+                    }
+                  ]
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "h"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $3h$ comes twice, so together it is $6h$.",
+            "misconception": "You may have expected only $9 + h^2$.",
+            "hint": "Open the brackets: $(3 + h) \\cdot 3$ and $(3 + h) \\cdot h$."
+          }
+        },
+        {
+          "id": "climb",
+          "latex": "9 + 6h + h^2 - 9 = 6h + h^2",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 6,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "h"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "h"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "h"
+                    }
+                  ]
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "h"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: the first height, $9$, is taken away.",
+            "misconception": "You may have wondered where the $9$ comes from.",
+            "hint": "How high is the curve at $x = 3$?"
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "\\frac{6h + h^2}{h} = 6 + h^2",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 6,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "h"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "h"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              "right": {
+                "op": "var",
+                "name": "h"
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "h"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\frac{6h + h^2}{h} = 6 + h",
+            "check": {
+              "kind": "symbolic",
+              "expression": {
+                "op": "div",
+                "left": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        },
+                        {
+                          "op": "var",
+                          "name": "h"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "h"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "var",
+                  "name": "h"
+                }
+              },
+              "expected": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "h"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "last",
+          "latex": "\\lim_{h \\to 0} (6 + h) = 6",
+          "check": {
+            "kind": "substitution",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "h"
+                }
+              ]
+            },
+            "at": {
+              "h": {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: when $h$ shrinks, only the $6$ remains.",
+            "misconception": "You may have expected a $0$.",
+            "hint": "What is $6 + h$ for $h = 0.001$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "Both parts on top must be divided by $h$. $\\frac{h^2}{h}$ is $h$, not $h^2$. The last row is right again, so the slope at $3$ is $6$."
+    },
+    {
+      "id": "step.meaning",
+      "type": "mcq",
+      "prompt": "Which sentence says what $\\lim_{h \\to 0}$ asks for?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 1 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -1,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "put-in",
+          "label": "What do you get when you put $0$ in the place of $h$?",
+          "correct": false,
+          "feedback": {
+            "explanation": "Often you cannot do that: you would divide by zero.",
+            "misconception": "You may have seen examples in which it gives the same number.",
+            "hint": "What happens with $\\frac{2h + h^2}{h}$ for $h = 0$?"
+          }
+        },
+        {
+          "id": "smallest",
+          "label": "What is the smallest result for any $h$?",
+          "correct": false,
+          "feedback": {
+            "explanation": "The results may shrink or grow on the way.",
+            "misconception": "You may have mixed it up with “the smallest number”.",
+            "hint": "What shrinks: the result or $h$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Which number do the results come close to when $h$ comes close to $0$?",
+          "correct": true
+        },
+        {
+          "id": "times",
+          "label": "What do you get when you multiply by an $h$ that is almost $0$?",
+          "correct": false,
+          "feedback": {
+            "explanation": "Nothing is multiplied here.",
+            "misconception": "You may have read the sign as a factor.",
+            "hint": "Read it aloud: the limit, as $h$ goes to zero, of ..."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the meaning of a sign."
+      },
+      "whyCorrect": "The limit looks at where the results go. $h$ comes as close to $0$ as you like, but it never has to be $0$."
+    },
+    {
+      "id": "step.programs",
+      "type": "story",
+      "prompt": "How programs check a slope",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with ten small steps. A dot labelled h sits very close to 0.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.01,
+            "label": "$h$"
+          }
+        ]
+      },
+      "body": [
+        "A program can do the same with numbers. It works out the loss twice: for a weight $w$, and for a weight that is a tiny bit larger. Then it divides the change of the loss by the tiny change of the weight.",
+        "This gives nearly the slope at $w$. People use it to check whether a faster method was programmed correctly. For billions of weights it would take far too long."
+      ]
+    },
+    {
+      "id": "step.check",
+      "type": "fill-number",
+      "prompt": "A weight is $4$, and the loss is $2$. With the weight $4.01$ the loss is $2.07$. About how large is the slope at $4$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.07$ is the change of the loss.",
+            "misconception": "You may have stopped too early.",
+            "hint": "By how much did the weight change?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 7
+          },
+          "feedback": {
+            "explanation": "Here the two changes stand the wrong way round.",
+            "misconception": "You may have divided the change of the weight by the change of the loss.",
+            "hint": "What stands on top: the change of the loss or of the weight?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.01$ fits $7$ times into $0.07$.",
+            "misconception": "You may have put the point in the wrong place.",
+            "hint": "Multiply both by $100$. What is left to divide?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope.",
+        "misconception": "Find both changes first.",
+        "hint": "The loss changes by $0.07$, the weight by $0.01$. Divide."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 207,
+              "den": 100
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 401,
+              "den": 100
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The loss changes by $0.07$ while the weight changes by $0.01$. $\\frac{0.07}{0.01}$ is $7$."
+    }
+  ]
+}

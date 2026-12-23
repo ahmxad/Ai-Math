@@ -1,0 +1,883 @@
+{
+  "id": "lesson.one-at-a-time",
+  "unitId": "unit.change",
+  "nodeId": "node.one-at-a-time",
+  "metadata": {
+    "title": "One at a time",
+    "summary": "With several inputs, change only one and keep the others.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.long-chains"
+  ],
+  "objectives": [
+    {
+      "id": "objective.one-at-a-time-1",
+      "statement": "Read $\\frac{\\partial f}{\\partial x}$"
+    },
+    {
+      "id": "objective.one-at-a-time-2",
+      "statement": "Find both slopes of $x^2 + 3y$"
+    },
+    {
+      "id": "objective.one-at-a-time-3",
+      "statement": "Find the slope of a neuron for one of its weights"
+    }
+  ],
+  "introducesSymbolId": "symbol.partial",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "One slope for each weight",
+      "explanation": "Training needs to know for each weight: how does the loss react if only this weight changes? These are partial derivatives. A model with a billion weights has a billion of them.",
+      "example": "In a neuron, the slope for a weight is the input that it is multiplied by."
+    }
+  ],
+  "bookSectionIds": [
+    "section.one-at-a-time"
+  ],
+  "rules": [
+    {
+      "latex": "\\frac{\\partial f}{\\partial x} = 2xy, \\quad \\frac{\\partial f}{\\partial y} = x^2",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "var",
+              "name": "y"
+            }
+          ]
+        },
+        "variable": "x",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "var",
+              "name": "x"
+            },
+            {
+              "op": "var",
+              "name": "y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "latex": "\\frac{\\partial y}{\\partial w_1} = x_1",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "w"
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "v"
+                },
+                {
+                  "op": "var",
+                  "name": "u"
+                }
+              ]
+            },
+            {
+              "op": "var",
+              "name": "b"
+            }
+          ]
+        },
+        "variable": "w",
+        "expected": {
+          "op": "var",
+          "name": "x"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.two-inputs",
+      "type": "story",
+      "prompt": "Two inputs",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with three rows and four columns. The columns are for x = 0, 1, 2 and 3. The rows are for y = 0, 1 and 2. Row 1: 0, 1, 4, 9. Row 2: 3, 4, 7, 12. Row 3: 6, 7, 10, 15.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "$f(x, y)$",
+            "rows": [
+              [
+                0,
+                1,
+                4,
+                9
+              ],
+              [
+                3,
+                4,
+                7,
+                12
+              ],
+              [
+                6,
+                7,
+                10,
+                15
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 2,
+          "column": 3
+        }
+      },
+      "body": [
+        "The function $f(x, y) = x^2 + 3y$ has two inputs. The table shows its results. Go right, and $x$ grows from $0$ to $3$. Go down, and $y$ grows from $0$ to $2$.",
+        "How does the result react to a change? That depends on which input you change."
+      ]
+    },
+    {
+      "id": "step.keep",
+      "type": "story",
+      "prompt": "Keep one, change the other",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with three rows and four columns. The columns are for x = 0, 1, 2 and 3. The rows are for y = 0, 1 and 2. Row 1: 0, 1, 4, 9. Row 2: 3, 4, 7, 12. Row 3: 6, 7, 10, 15. Row 2 is marked.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$f(x, y)$",
+            "rows": [
+              [
+                0,
+                1,
+                4,
+                9
+              ],
+              [
+                3,
+                4,
+                7,
+                12
+              ],
+              [
+                6,
+                7,
+                10,
+                15
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "Stay in one row: then $y$ is fixed, and only $x$ changes. In row $2$, $y$ is $1$, and the results are $x^2 + 3$. That is a function with one input, and you know its slope: $2x$.",
+        "Stay in one column: then $x$ is fixed. With each row the result grows by $3$.",
+        "So a function with two inputs has two slopes at each place."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "A curly d",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with three rows and four columns. The columns are for x = 0, 1, 2 and 3. The rows are for y = 0, 1 and 2. Row 1: 0, 1, 4, 9. Row 2: 3, 4, 7, 12. Row 3: 6, 7, 10, 15. Row 2 is marked.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$f(x, y)$",
+            "rows": [
+              [
+                0,
+                1,
+                4,
+                9
+              ],
+              [
+                3,
+                4,
+                7,
+                12
+              ],
+              [
+                6,
+                7,
+                10,
+                15
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "Papers write these slopes with a curly d. Below stands the input that changes. All others stay fixed. This is called a partial derivative.",
+        "Read it aloud: partial f, partial x, equals two x."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial x} = 2x, \\quad \\frac{\\partial f}{\\partial y} = 3"
+    },
+    {
+      "id": "step.in-the-table",
+      "type": "fill-number",
+      "prompt": "The table shows a function $f(x, y)$. From left to right $x$ is $1$, $2$, $3$. From top to bottom $y$ is $1$, $2$, $3$. Start at $x = 2$ and $y = 1$. Now only $y$ grows by $1$. By how much does the result change?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with three rows and three columns. Row 1: 8, 3, 9. Row 2: 4, 1, 6. Row 3: 7, 5, 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$f(x, y)$",
+            "rows": [
+              [
+                8,
+                3,
+                9
+              ],
+              [
+                4,
+                1,
+                6
+              ],
+              [
+                7,
+                5,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "This happens when $x$ grows.",
+            "misconception": "You may have gone right instead of down.",
+            "hint": "In which direction does $y$ grow in this table?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the new result.",
+            "misconception": "You may have read the entry instead of the change.",
+            "hint": "What was the result before?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The result gets smaller.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "New result minus old result: what is that?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "This is the change in the first column.",
+            "misconception": "You may have started at $x = 1$.",
+            "hint": "Which column belongs to $x = 2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the change.",
+        "misconception": "Find the start first: column $2$, row $1$.",
+        "hint": "From there go one row down. What was the result, and what is it now?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Column $2$, row $1$ holds $3$. One row further down stands $1$. The change is $1 - 3 = -2$."
+    },
+    {
+      "id": "step.rules",
+      "type": "story",
+      "prompt": "The other letters are numbers",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "You need no new rules. Treat every other letter like a fixed number.",
+        "Take $f(x, y) = x^2 y$. For the slope in $x$, think of $y$ as a number in front: $2x \\cdot y$. For the slope in $y$, think of $x^2$ as a number in front: $x^2$."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial x} = 2xy, \\quad \\frac{\\partial f}{\\partial y} = x^2"
+    },
+    {
+      "id": "step.x-squared-y",
+      "type": "fill-number",
+      "prompt": "Let $f(x, y) = x^2 y$. What is $\\frac{\\partial f}{\\partial x}$ at $x = 3$ and $y = 5$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 30,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 45,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$45$ is the result of $f$ at this place.",
+            "misconception": "You may have worked out $f$ instead of its slope.",
+            "hint": "Find the slope first. Treat $y$ like a fixed number."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the slope in the other direction.",
+            "misconception": "You may have changed $y$ instead of $x$.",
+            "hint": "Which letter stands below the line?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $2 \\cdot 3$.",
+            "misconception": "You may have lost the $y$.",
+            "hint": "A factor stays in front. How large is $y$ here?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not this slope.",
+        "misconception": "Only $x$ changes. $y$ is a factor.",
+        "hint": "The slope is $2xy$. Put in both numbers."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          ]
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 30,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$y$ is a fixed factor, so the slope is $2x \\cdot y$. At this place it is $2 \\cdot 3 \\cdot 5 = 30$."
+    },
+    {
+      "id": "step.for-y",
+      "type": "mcq",
+      "prompt": "Let $f(x, y) = 4xy + x^2$. Which one is $\\frac{\\partial f}{\\partial y}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "x-slope",
+          "label": "$4y + 2x$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "y"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the slope when $x$ changes.",
+            "misconception": "You may have used the other letter.",
+            "hint": "Which letter stands below the line?"
+          }
+        },
+        {
+          "id": "kept",
+          "label": "$4x + x^2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$x^2$ has no $y$ in it. For this slope it is a fixed number.",
+            "misconception": "You may have kept the second part.",
+            "hint": "How much does $x^2$ change when only $y$ changes?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$4x$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "four",
+          "label": "$4$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$x$ is a factor here, and factors stay.",
+            "misconception": "You may have lost the $x$.",
+            "hint": "Think of $x$ as a number, such as $7$. What is the slope of $28y$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "derivative",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  {
+                    "op": "var",
+                    "name": "y"
+                  }
+                ]
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "variable": "y",
+          "expected": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "Only $y$ changes. In $4xy$, the factor $4x$ stays. $x^2$ does not change at all, so its slope is $0$."
+    },
+    {
+      "id": "step.neuron",
+      "type": "story",
+      "prompt": "One weight among many",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the inputs 2 and minus 7, and a list with the weights w1 and w2 as 4 and 0.5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "inputs",
+            "rows": [
+              [
+                2,
+                -7
+              ]
+            ]
+          },
+          {
+            "label": "weights",
+            "rows": [
+              [
+                4,
+                0.5
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A neuron with two inputs works out $y = w_1 x_1 + w_2 x_2 + b$. In training, the inputs are given, and the weights change.",
+        "Change only $w_1$. Then all the other parts are fixed numbers, and the slope is $x_1$. So the slope for a weight is the input that it is multiplied by.",
+        "A real model has billions of weights. It is always the same question: what if only this one changes?"
+      ],
+      "latex": "\\frac{\\partial y}{\\partial w_1} = x_1"
+    },
+    {
+      "id": "step.second-weight",
+      "type": "fill-number",
+      "prompt": "A neuron has the inputs $x_1 = 2$ and $x_2 = -7$, the weights $w_1 = 4$ and $w_2 = 0.5$, and the bias $b = 1$. Its result is multiplied by $3$: $y = 3(w_1 x_1 + w_2 x_2 + b)$. What is $\\frac{\\partial y}{\\partial w_2}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -21,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-7$ is the input of this weight.",
+            "misconception": "You may have lost the factor $3$.",
+            "hint": "What happens to a factor in front of a bracket?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 21,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The input is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "If $w_2$ grows, does the result grow?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the slope for the first weight.",
+            "misconception": "You may have used the wrong input.",
+            "hint": "Which input is multiplied by $w_2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$1.5$ is $3 \\cdot 0.5$.",
+            "misconception": "You may have used the weight itself.",
+            "hint": "The weight changes. What is it multiplied by?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for the second weight.",
+        "misconception": "Only $w_2$ changes. Everything without it is a fixed number.",
+        "hint": "$w_2$ is multiplied by its input, and by the $3$ in front."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "rat",
+                      "num": -7,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "variable": "w",
+        "at": {
+          "op": "rat",
+          "num": 1,
+          "den": 2
+        },
+        "expected": {
+          "op": "rat",
+          "num": -21,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Only $w_2$ changes. It is multiplied by its input $-7$ and by $3$. So the slope is $3 \\cdot (-7) = -21$."
+    }
+  ]
+}

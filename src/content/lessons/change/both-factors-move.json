@@ -1,0 +1,940 @@
+{
+  "id": "lesson.both-factors-move",
+  "unitId": "unit.change",
+  "nodeId": "node.both-factors-move",
+  "metadata": {
+    "title": "When both factors change",
+    "summary": "The rule for the slope of a product.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.two-paths"
+  ],
+  "objectives": [
+    {
+      "id": "objective.both-factors-move-1",
+      "statement": "Find the slope of a product"
+    },
+    {
+      "id": "objective.both-factors-move-2",
+      "statement": "Find the derivative of $x e^x$"
+    },
+    {
+      "id": "objective.both-factors-move-3",
+      "statement": "Say why the slopes themselves are not multiplied"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.derivative",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "A share times a value",
+      "explanation": "Language models multiply shares by values, and both depend on the words. When the program works out slopes, each such product brings two parts.",
+      "example": "Share $0.25$ with the slope $0.1$, value $8$ with the slope $-2$: the product has the slope $0.3$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.both-factors-move"
+  ],
+  "rules": [
+    {
+      "latex": "1 \\cdot x^2 + x \\cdot 2x = 3x^2",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "var",
+              "name": "x"
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "variable": "x",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.rectangle",
+      "type": "story",
+      "prompt": "A growing rectangle",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with a point at 5, 3. It marks the corner of a rectangle that begins at 0, 0: 5 steps wide and 3 steps high.",
+        "interactive": true,
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": 0,
+          "max": 6
+        },
+        "points": [
+          {
+            "x": 5,
+            "y": 3,
+            "label": "corner"
+          }
+        ]
+      },
+      "body": [
+        "Think of a rectangle from $0$ to the point: $5$ wide and $3$ high. Its area is $5 \\cdot 3 = 15$. Move the corner, and both sides change.",
+        "How fast does the area grow if both sides grow at the same time?"
+      ]
+    },
+    {
+      "id": "step.strips",
+      "type": "story",
+      "prompt": "Two strips",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with a rectangle, 5 steps wide and 3 steps high. A thin strip lies to its right and another one on top. Where they meet there is a tiny square.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": 0,
+          "max": 6
+        },
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5.4,
+            "y": 0
+          },
+          {
+            "x": 5.4,
+            "y": 3.4
+          },
+          {
+            "x": 0,
+            "y": 3.4
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 3.4
+          },
+          {
+            "x": 5.4,
+            "y": 3.4
+          },
+          {
+            "x": 5.4,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "joined": true
+      },
+      "body": [
+        "The width grows by a tiny bit. Then a thin strip appears on the right, as high as the rectangle. The height grows by a tiny bit. Then a thin strip appears on top, as wide as the rectangle.",
+        "There is also a tiny corner where both strips meet. It is so small that it disappears in the limit.",
+        "So the growth has two parts, one for each side."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "The product rule",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with a rectangle, 5 steps wide and 3 steps high. A thin strip lies to its right and another one on top. Where they meet there is a tiny square.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": 0,
+          "max": 6
+        },
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5.4,
+            "y": 0
+          },
+          {
+            "x": 5.4,
+            "y": 3.4
+          },
+          {
+            "x": 0,
+            "y": 3.4
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 3.4
+          },
+          {
+            "x": 5.4,
+            "y": 3.4
+          },
+          {
+            "x": 5.4,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "joined": true
+      },
+      "body": [
+        "Let $y = a \\cdot b$, where $a$ and $b$ both depend on $x$. The slope of $a$ is multiplied by $b$. The slope of $b$ is multiplied by $a$. Add both.",
+        "It is the same as two paths: $x$ reaches $y$ through $a$, and also through $b$."
+      ],
+      "latex": "\\frac{dy}{dx} = \\frac{da}{dx} \\cdot b + a \\cdot \\frac{db}{dx}"
+    },
+    {
+      "id": "step.four-numbers",
+      "type": "fill-number",
+      "prompt": "At one place, $a$ is $4$ with the slope $2$, and $b$ is $3$ with the slope $5$. What is the slope of $a \\cdot b$ there?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 26,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $2 \\cdot 5$.",
+            "misconception": "You may have multiplied the two slopes.",
+            "hint": "Each slope is multiplied by the other number, not by the other slope."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$23$ is $2 \\cdot 4 + 3 \\cdot 5$.",
+            "misconception": "You may have multiplied each number by its own slope.",
+            "hint": "When $a$ grows, how long is the new strip?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $2 + 5$.",
+            "misconception": "You may have used the rule for a sum.",
+            "hint": "Here $a$ and $b$ are multiplied."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the first part.",
+            "misconception": "You may have forgotten that $b$ grows too.",
+            "hint": "Which part does the slope of $b$ bring?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope of the product.",
+        "misconception": "There are two parts.",
+        "hint": "Slope of $a$ times $b$, plus $a$ times slope of $b$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 26,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The slope of $a$ times $b$ is $2 \\cdot 3 = 6$. $a$ times the slope of $b$ is $4 \\cdot 5 = 20$. Together: $26$."
+    },
+    {
+      "id": "step.check",
+      "type": "story",
+      "prompt": "Check it",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with the curve of x cubed, right of 0. It starts flat and gets steep.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "label": "$x \\cdot x^2$"
+          }
+        ]
+      },
+      "body": [
+        "Take $a = x$ and $b = x^2$. The slopes are $1$ and $2x$. The rule gives $1 \\cdot x^2 + x \\cdot 2x$. That is $x^2 + 2x^2 = 3x^2$.",
+        "And $x \\cdot x^2$ is $x^3$, with the slope $3x^2$. It fits."
+      ],
+      "latex": "1 \\cdot x^2 + x \\cdot 2x = 3x^2"
+    },
+    {
+      "id": "step.x-times-exp",
+      "type": "mcq",
+      "prompt": "Which one is the derivative of $x e^x$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "product",
+          "label": "$e^x$",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is $1 \\cdot e^x$, the product of the two slopes.",
+            "misconception": "You may have multiplied the slopes.",
+            "hint": "There must be two parts."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$e^x + x e^x$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "second",
+          "label": "$x e^x$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "x"
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "One part is missing.",
+            "misconception": "You may have treated $x$ like a fixed number.",
+            "hint": "What does the slope of $x$ bring?"
+          }
+        },
+        {
+          "id": "sum",
+          "label": "$1 + e^x$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the slope of $x + e^x$.",
+            "misconception": "You may have used the rule for a sum.",
+            "hint": "Here $x$ and $e^x$ are multiplied."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "derivative",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "x"
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            ]
+          },
+          "variable": "x",
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The slope of $x$ is $1$: that brings $1 \\cdot e^x$. The slope of $e^x$ is $e^x$: that brings $x \\cdot e^x$."
+    },
+    {
+      "id": "step.at-zero",
+      "type": "fill-number",
+      "prompt": "Let $f(x) = (x + 3) \\cdot e^x$. What is $f'(0)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is only the second part. It is also the height at this place.",
+            "misconception": "You may have forgotten that $x + 3$ grows too.",
+            "hint": "What is the slope of $x + 3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is $1 \\cdot 1$, the product of the slopes.",
+            "misconception": "You may have multiplied the slopes.",
+            "hint": "Each slope is multiplied by the other factor."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$e^0$ is $1$, not $0$.",
+            "misconception": "You may have thought that everything is $0$ at this place.",
+            "hint": "What is $e^0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at $0$.",
+        "misconception": "Find the two parts first.",
+        "hint": "The derivative is $1 \\cdot e^x + (x + 3) \\cdot e^x$. Put in $0$."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          ]
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The derivative is $1 \\cdot e^x + (x + 3) \\cdot e^x$. At $0$ the power of $e$ is $1$. So it is $1 + 3 = 4$."
+    },
+    {
+      "id": "step.fixed",
+      "type": "story",
+      "prompt": "A fixed factor is a special case",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "What if $a$ is a fixed number, such as $5$? Then its slope is $0$, and the first part disappears. The rest is $5$ times the slope of $b$.",
+        "That is the rule you know: a factor stays. So use the new rule only when both factors change."
+      ]
+    },
+    {
+      "id": "step.which-rule",
+      "type": "mcq",
+      "prompt": "For which function do you need the product rule?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "fixed",
+          "label": "$7 \\cdot \\log x$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$7$ is a fixed number. The rule for a factor is enough.",
+            "misconception": "You may have looked only for a dot.",
+            "hint": "Do both factors change when $x$ changes?"
+          }
+        },
+        {
+          "id": "inside",
+          "label": "$e^{5x}$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here one function goes into the other: that is the chain rule.",
+            "misconception": "You may have seen a product on top.",
+            "hint": "What is the outside, and what is the inside?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$x^2 \\cdot \\log x$",
+          "correct": true
+        },
+        {
+          "id": "sum",
+          "label": "$x^2 + \\log x$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the slopes are just added.",
+            "misconception": "You may have looked only for two functions.",
+            "hint": "Which sign stands between the two functions?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the form of a function: are two changing factors multiplied?"
+      },
+      "whyCorrect": "Both $x^2$ and $\\log x$ change with $x$, and they are multiplied. So both parts of the rule are needed."
+    },
+    {
+      "id": "step.attention",
+      "type": "story",
+      "prompt": "Where AI needs it",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with a share of 0.25 and a list with a value of 8.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "share",
+            "rows": [
+              [
+                0.25
+              ]
+            ]
+          },
+          {
+            "label": "value",
+            "rows": [
+              [
+                8
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "In a language model, a word collects from other words. It multiplies a share by a value: how much it takes, times what it takes.",
+        "Both the share and the value are worked out from the same words. So both change when the numbers of a word change. The slope has two parts."
+      ]
+    },
+    {
+      "id": "step.share-value",
+      "type": "fill-number",
+      "prompt": "A share is $0.25$ and has the slope $0.1$. It is multiplied by a value of $8$ with the slope $-2$. What is the slope of the product?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$-0.2$ is $0.1 \\cdot (-2)$.",
+            "misconception": "You may have multiplied the two slopes.",
+            "hint": "Each slope is multiplied by the other number."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "The second part is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "What is $0.25 \\cdot (-2)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.8$ is the first part.",
+            "misconception": "You may have forgotten that the value changes too.",
+            "hint": "What does the slope $-2$ bring?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$-0.5$ is the second part.",
+            "misconception": "You may have forgotten that the share changes too.",
+            "hint": "What does the slope $0.1$ bring?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope of the product.",
+        "misconception": "There are two parts.",
+        "hint": "$0.1 \\cdot 8$ is one part. $0.25 \\cdot (-2)$ is the other one."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 4
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The share brings $0.1 \\cdot 8 = 0.8$. The value brings $0.25 \\cdot (-2) = -0.5$. Together that is $0.3$."
+    }
+  ]
+}

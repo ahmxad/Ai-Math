@@ -1,0 +1,876 @@
+{
+  "id": "lesson.slope-at-a-place",
+  "unitId": "unit.change",
+  "nodeId": "node.slope-at-a-place",
+  "metadata": {
+    "title": "How steep is it right here?",
+    "summary": "Zoom in, and a curve becomes a straight line.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.slope-between"
+  ],
+  "objectives": [
+    {
+      "id": "objective.slope-at-a-place-1",
+      "statement": "Say what a tangent is"
+    },
+    {
+      "id": "objective.slope-at-a-place-2",
+      "statement": "Read the slope at one place from a picture"
+    },
+    {
+      "id": "objective.slope-at-a-place-3",
+      "statement": "Use a slope to say what a small step does"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.absolute",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Which way, and how much",
+      "explanation": "For each weight, training finds the slope of the loss at the present value. The slope says which way makes the loss smaller, and about how much a small step changes it.",
+      "example": "With the slope $6$, making the weight smaller by $0.01$ lowers the loss by about $0.06$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.slope-at-a-place"
+  ],
+  "steps": [
+    {
+      "id": "step.right-here",
+      "type": "story",
+      "prompt": "Right here, not on average",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A valley curve with a ball at x = 1. A straight line touches the curve there. It climbs 2 for one step to the right.",
+        "interactive": true,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
+      },
+      "body": [
+        "You walk along this road. The slope between two points is only an average. But how steep is it right here, under your feet?",
+        "Move the ball. The straight line shows how steep the curve is at the ball.",
+        "How do we find this line? The next step shows it."
+      ]
+    },
+    {
+      "id": "step.zoom",
+      "type": "slider-lab",
+      "prompt": "Zoom in on the ball, at $x = 1$. What happens to the curve?",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The valley curve with a ball at x = 1, and a straight line that touches the curve there. The closer you zoom in, the less the curve and the line differ, until the curve looks straight.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
+      },
+      "parameters": [
+        {
+          "id": "zoom",
+          "label": "Closer",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.tangent",
+      "type": "story",
+      "prompt": "The tangent",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The valley curve with a ball at x = 1. A straight line touches it there and climbs 2 for one step to the right.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
+      },
+      "body": [
+        "Close up, the curve looks like a straight line. This line is called the tangent. It touches the curve at the ball and is exactly as steep as the curve is there.",
+        "So now a curve has a slope at one single place: the slope of its tangent. At $x = 1$ this curve has the slope $2$."
+      ]
+    },
+    {
+      "id": "step.read",
+      "type": "story",
+      "prompt": "Read it from a picture",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A curve that is flat at 0 and then climbs. A ball sits at 2, 1. The tangent there goes up 1 for one step to the right, to the point 3, 2.",
+        "interactive": false,
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 2,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 8
+        }
+      },
+      "body": [
+        "Start at the ball. Go one step to the right, and then up to the straight line. How far up is it?",
+        "Here it is $1$ up. So the slope at $x = 2$ is $1$. Always go to the tangent, not to the curve."
+      ]
+    },
+    {
+      "id": "step.read-slope",
+      "type": "fill-number",
+      "prompt": "The straight line is the tangent at $x = -4$. How steep is the curve there?",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A curve that falls until 0 and then climbs. A ball sits at minus 4, 4. The tangent there falls. It passes through minus 5, 6 and through minus 3, 2.",
+        "interactive": false,
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": -4,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 8
+        }
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The line goes down from left to right.",
+            "misconception": "You may have dropped the minus sign, or read the height of the line at $x = -3$.",
+            "hint": "Does the line climb or fall when you go to the right?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the height at the ball.",
+            "misconception": "You may have mixed up how high and how steep.",
+            "hint": "Go one step to the right of the ball. How much lower is the straight line there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-1$ is the average slope on the way from $-4$ to $0$.",
+            "misconception": "You may have used the end of the curve.",
+            "hint": "Use only the straight line. What does it do in one step?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "Here the two directions are swapped.",
+            "misconception": "You may have counted steps to the right for one step down.",
+            "hint": "How much does the line fall for one step to the right?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope of the straight line.",
+        "misconception": "Count on the tangent, not on the curve.",
+        "hint": "From the ball, go one step to the right. How far down is the line now?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": -4,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "From the ball at $(-4, 4)$, one step to the right leads to $(-3, 2)$ on the line. That is $2$ down, so the slope is $-2$."
+    },
+    {
+      "id": "step.signs",
+      "type": "story",
+      "prompt": "Up, down and flat",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A curve with a hill at minus 2 and a valley at 2. A ball sits at 0, 0. The tangent there falls.",
+        "interactive": true,
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 12,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 0,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        }
+      },
+      "body": [
+        "Move the ball over the hill and through the valley.",
+        "Where the curve climbs, the slope is above zero. Where it falls, the slope is below zero.",
+        "On top of the hill and at the lowest place of the valley, the tangent is level. There the slope is $0$."
+      ]
+    },
+    {
+      "id": "step.below-zero",
+      "type": "mcq",
+      "prompt": "The picture shows one curve. At which place is its slope below zero?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve on graph paper. From the left it climbs to a hill at x = minus 2, with the height 2. It falls through the point 0, 0 to a valley at x = 2, with the height minus 2. Then it climbs again. At x = minus 3 the height is about 1.1, at x = 3 it is about minus 1.1.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "sub",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              },
+              "right": {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            },
+            "label": "curve"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "valley",
+          "label": "at $x = 2$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the curve is lowest. The tangent is level, so the slope is $0$.",
+            "misconception": "You may have mixed up how high and how steep.",
+            "hint": "Does the curve climb or fall there, or neither?"
+          }
+        },
+        {
+          "id": "low",
+          "label": "at $x = 3$",
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 8
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The height is below zero there, but the curve climbs.",
+            "misconception": "You may have mixed up how high and how steep.",
+            "hint": "Go a little to the right from there. Do you go up or down?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "at $x = 0$",
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 2
+          },
+          "correct": true
+        },
+        {
+          "id": "left",
+          "label": "at $x = -3$",
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 8
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The place is below zero, but the curve climbs there.",
+            "misconception": "You may have mixed up the place and the slope.",
+            "hint": "Go a little to the right from there. Do you go up or down?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "derivative",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "sub",
+              "left": {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          },
+          "variable": "x",
+          "at": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "expected": {
+            "op": "rat",
+            "num": -3,
+            "den": 2
+          }
+        }
+      },
+      "whyCorrect": "At $x = 0$ the curve falls from left to right. So its slope is below zero there. Its height at this place is $0$, but that does not matter."
+    },
+    {
+      "id": "step.small-step",
+      "type": "story",
+      "prompt": "What a small step does",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 5 to 6, with ten small steps. A dot labelled now sits on 5 and a dot labelled then sits on 5.3.",
+        "interactive": false,
+        "range": {
+          "min": 5,
+          "max": 6
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 5,
+            "label": "now"
+          },
+          {
+            "value": 5.3,
+            "label": "then"
+          }
+        ]
+      },
+      "body": [
+        "Close to the ball, the curve and its tangent are almost the same. So the slope tells you what a small step does.",
+        "Say the height is $5$ and the slope is $3$. Go $0.1$ to the right. Then you climb about $3 \\cdot 0.1 = 0.3$. The new height is about $5.3$.",
+        "This is good only for small steps. Further away, the curve leaves its tangent."
+      ],
+      "latex": "5 + 3 \\cdot 0.1 = 5.3"
+    },
+    {
+      "id": "step.small-step-down",
+      "type": "fill-number",
+      "prompt": "At $x = 2$ a curve has the height $7$ and the slope $-4$. Go $0.1$ to the right. About how high are you now?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 33,
+        "den": 5
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 37,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$7.4$ is higher than before, but the slope is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "Does the curve climb or fall?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ would be right for a whole step.",
+            "misconception": "You may have forgotten that the step is small.",
+            "hint": "How much is one tenth of $-4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$-0.4$ is how much the height changes.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Where did you start?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 69,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$6.9$ is $7 - 0.1$.",
+            "misconception": "You may have used the step to the right as the fall.",
+            "hint": "For one whole step you fall about $4$. How much is it for $0.1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the height after this small step.",
+        "misconception": "First find how much the height changes.",
+        "hint": "$-4 \\cdot 0.1$ is the change. Add it to the height."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 33,
+          "den": 5
+        }
+      },
+      "whyCorrect": "The height changes by about $-4 \\cdot 0.1 = -0.4$. So it goes from $7$ to about $6.6$. The place $x = 2$ is not needed."
+    },
+    {
+      "id": "step.corner",
+      "type": "story",
+      "prompt": "A corner has no slope",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a graph like the letter V. It falls to the corner at 0, 0 and climbs from there.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -2,
+          "max": 6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "abs",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = \\lvert x \\rvert$"
+          }
+        ]
+      },
+      "body": [
+        "Zoom in on the corner of $\\lvert x \\rvert$ as far as you like. It stays a corner and never looks like a straight line.",
+        "On the left the slope is $-1$, on the right it is $1$. At the corner itself there is no single slope.",
+        "ReLU has such a corner too, at $0$. Programs then use one of the two slopes."
+      ]
+    },
+    {
+      "id": "step.loss-change",
+      "type": "fill-number",
+      "prompt": "At its present value, a weight has a loss of $2$ with the slope $6$. The program makes the weight smaller by $0.01$. By about how much does the loss change?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -6,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "The weight goes to the left, and to the left this curve goes down.",
+            "misconception": "You may have forgotten the direction of the step.",
+            "hint": "Slope above zero: what happens when you go to the left?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 194,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$1.94$ is the new loss.",
+            "misconception": "You may have added the change to the old loss.",
+            "hint": "The question asks only for the change."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$-0.6$ would belong to a step of $0.1$.",
+            "misconception": "You may have put the point in the wrong place.",
+            "hint": "How much is one hundredth of $6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That would be for a whole step to the left.",
+            "misconception": "You may have forgotten that the step is small.",
+            "hint": "How much is one hundredth of $6$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the change of the loss.",
+        "misconception": "Multiply the slope by the step of the weight.",
+        "hint": "The step is $-0.01$, because the weight gets smaller."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -1,
+              "den": 100
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -3,
+          "den": 50
+        }
+      },
+      "whyCorrect": "The step is $-0.01$. The loss changes by about $6 \\cdot (-0.01) = -0.06$. It gets a little smaller, as training wants."
+    }
+  ]
+}

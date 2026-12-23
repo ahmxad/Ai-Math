@@ -1,0 +1,975 @@
+{
+  "id": "lesson.lowest-place",
+  "unitId": "unit.change",
+  "nodeId": "node.lowest-place",
+  "metadata": {
+    "title": "The lowest place",
+    "summary": "Where the slope is zero: a valley, a hill or a flat step.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.steepest-way"
+  ],
+  "objectives": [
+    {
+      "id": "objective.lowest-place-1",
+      "statement": "Find the lowest place of a valley"
+    },
+    {
+      "id": "objective.lowest-place-2",
+      "statement": "Tell a valley from a hill by the slopes on both sides"
+    },
+    {
+      "id": "objective.lowest-place-3",
+      "statement": "Say what a slope of zero does not tell you"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.function",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Where training ends",
+      "explanation": "Training looks for weights with a small loss. When the slope is close to $0$, the weights hardly change any more. This may be a good valley, or only a flat place on the way.",
+      "example": "The loss $3w^2 - 12w + 20$ is smallest at $w = 2$, where its slope is $0$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.lowest-place"
+  ],
+  "steps": [
+    {
+      "id": "step.level",
+      "type": "story",
+      "prompt": "Level at the bottom",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A valley curve with its lowest place at 3, 1. A ball sits at 1, 5. The tangent there falls 4 for one step to the right.",
+        "interactive": true,
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "sub",
+              "left": {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          ]
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -1,
+          "max": 7
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "body": [
+        "Move the ball to the lowest place. What does the line do there?",
+        "At the bottom the line is level: the slope is $0$. If it was not level, one direction would still lead down. Then this would not be the lowest place."
+      ]
+    },
+    {
+      "id": "step.solve",
+      "type": "story",
+      "prompt": "Find it without a picture",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A valley curve. A ball sits at its lowest place, 3 and 1. The tangent there is level.",
+        "interactive": false,
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "sub",
+              "left": {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          ]
+        },
+        "variable": "x",
+        "at": 3,
+        "x": {
+          "min": -1,
+          "max": 7
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "body": [
+        "So ask: where is the derivative zero? That is an equation, and you can solve it.",
+        "For $f(x) = x^2 - 6x + 10$ the derivative is $2x - 6$. It is $0$ when $x$ is $3$. There lies the lowest place."
+      ],
+      "latex": "f'(x) = 2x - 6 = 0, \\quad x = 3"
+    },
+    {
+      "id": "step.find-lowest",
+      "type": "fill-number",
+      "prompt": "At which $x$ is the lowest place of the valley $f(x) = x^2 + 8x + 5$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $4$ the slope is $16$, not $0$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "Solve $2x + 8 = 0$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $-8$ the slope is $-8$.",
+            "misconception": "You may have forgotten the $2$ in front of $x$.",
+            "hint": "The derivative of $x^2$ is $2x$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-11$ is the height of the lowest place.",
+            "misconception": "You may have worked out how low it is.",
+            "hint": "The question asks for $x$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $0$ the slope is $8$.",
+            "misconception": "You may have thought of the plain curve $x^2$.",
+            "hint": "What does $8x$ add to the slope?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The slope is not $0$ there.",
+        "misconception": "Find the derivative first. Then ask where it is $0$.",
+        "hint": "The derivative is $2x + 8$. The $5$ does not matter."
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "variable": "x",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "The derivative is $2x + 8$. It is $0$ when $2x$ is $-8$, so at $x = -4$."
+    },
+    {
+      "id": "step.three-kinds",
+      "type": "story",
+      "prompt": "Three kinds of level places",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with one curve. It has a hill at minus 2 and a valley at 2.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "sub",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              },
+              "right": {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            },
+            "label": "curve"
+          }
+        ]
+      },
+      "body": [
+        "At the lowest place of a valley the slope is $0$. But on top of a hill it is $0$ too.",
+        "There is a third kind: a flat step. The curve of $x^3$ climbs, is level at $0$ for a moment, and climbs on.",
+        "So a slope of $0$ finds places worth looking at. It does not say which kind they are."
+      ]
+    },
+    {
+      "id": "step.both-sides",
+      "type": "story",
+      "prompt": "Look at both sides",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A curve with a hill at minus 2 and a valley at 2. A ball sits at 1. The tangent there falls.",
+        "interactive": true,
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 12,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        }
+      },
+      "body": [
+        "Look at the slope a little to the left and a little to the right of the level place.",
+        "First below zero, then above zero: it goes down, then up. That is a valley. The other way round it is a hill.",
+        "The same sign on both sides: a flat step."
+      ]
+    },
+    {
+      "id": "step.kinds",
+      "type": "match-pairs",
+      "prompt": "Each row shows three slopes: a little to the left of a place, at the place, and a little to the right. What kind of place is it?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "valley",
+          "left": "$-2, \\; 0, \\; 3$",
+          "right": "a valley"
+        },
+        {
+          "id": "hill",
+          "left": "$1, \\; 0, \\; -4$",
+          "right": "a hill"
+        },
+        {
+          "id": "step",
+          "left": "$2, \\; 0, \\; 1$",
+          "right": "a flat step on the way up"
+        },
+        {
+          "id": "down",
+          "left": "$-3, \\; 0, \\; -1$",
+          "right": "a flat step on the way down"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "valley",
+          "rightPairId": "hill",
+          "feedback": {
+            "explanation": "First the slope is below zero: the curve falls. Then it climbs.",
+            "misconception": "You may have read the signs the other way round.",
+            "hint": "Draw it: down, level, up."
+          }
+        },
+        {
+          "leftPairId": "hill",
+          "rightPairId": "valley",
+          "feedback": {
+            "explanation": "First the curve climbs. Then it falls.",
+            "misconception": "You may have looked only at the last slope.",
+            "hint": "Draw it: up, level, down."
+          }
+        },
+        {
+          "leftPairId": "step",
+          "rightPairId": "valley",
+          "feedback": {
+            "explanation": "The curve climbs on both sides.",
+            "misconception": "You may have looked only at the last slope.",
+            "hint": "What does the curve do before the level place?"
+          }
+        },
+        {
+          "leftPairId": "down",
+          "rightPairId": "hill",
+          "feedback": {
+            "explanation": "The curve falls on both sides.",
+            "misconception": "You may have looked only at the last slope.",
+            "hint": "What does the curve do before the level place?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That does not fit.",
+        "misconception": "Read each row from left to right.",
+        "hint": "A slope below zero means down. A slope above zero means up."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The signs of the slopes are translated into words. Nothing is calculated."
+      },
+      "whyCorrect": "Down, then up: a valley. Up, then down: a hill. The same sign on both sides: a flat step."
+    },
+    {
+      "id": "step.log-minus",
+      "type": "mcq",
+      "prompt": "The curve $y = e^x - 4x$ has one valley. At which $x$ is its lowest place?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve that falls, has its lowest place between 1 and 2, and then climbs steeply.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -2,
+          "max": 3
+        },
+        "y": {
+          "min": -3,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            "label": "$y = e^x - 4x$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "four",
+          "label": "$4$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "At $4$ the slope is $e^4 - 4$, far above zero.",
+            "misconception": "You may have forgotten the $e$.",
+            "hint": "For which $x$ is $e^x$ equal to $4$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\log 4$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "At $0$ the slope is $1 - 4 = -3$. The curve still falls.",
+            "misconception": "You may have thought of the lowest place of $x^2$.",
+            "hint": "For which $x$ is $e^x$ equal to $4$?"
+          }
+        },
+        {
+          "id": "exp",
+          "label": "$e^4$",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then $x$ would be more than $50$.",
+            "misconception": "You may have used $e$ instead of undoing it.",
+            "hint": "What undoes $e$ to the power of $x$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "equation",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "variable": "x",
+          "solutions": [
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          ]
+        }
+      },
+      "whyCorrect": "The derivative is $e^x - 4$. It is $0$ when $e^x$ is $4$. The log undoes $e^x$, so $x = \\log 4$, about $1.39$."
+    },
+    {
+      "id": "step.more-valleys",
+      "type": "story",
+      "prompt": "More than one valley",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve that has two valleys. The left one is lower than the right one. Between them is a hill.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -3,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 4,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "right": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "op": "div",
+                  "left": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "curve"
+          }
+        ]
+      },
+      "body": [
+        "A curve can have many valleys. In each of them the slope is $0$ at the bottom. Here the left valley is lower than the right one.",
+        "A place that is lower than everything close to it is called a local minimum. The lowest place of all is the global minimum.",
+        "The slope alone does not tell you which one you have found."
+      ]
+    },
+    {
+      "id": "step.sure",
+      "type": "mcq",
+      "prompt": "You found a place with the slope $0$. When you walk away from it, left or right, you go up. What do you know?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "global",
+          "label": "It is the lowest place of the whole curve.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Further away there may be a deeper valley.",
+            "misconception": "You may have thought that there is only one valley.",
+            "hint": "What do you know about places far away?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "It is the lowest place close by.",
+          "correct": true
+        },
+        {
+          "id": "height",
+          "label": "The height there is $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The slope is $0$. The height can be anything.",
+            "misconception": "You may have mixed up how high and how steep.",
+            "hint": "Can a valley lie high up in the mountains?"
+          }
+        },
+        {
+          "id": "hill",
+          "label": "It is the top of a hill.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Walking away from a top leads down, not up.",
+            "misconception": "You may have thought only of the level line.",
+            "hint": "You walk away and go up. Where did you stand?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a level place and its near neighbours say about the whole curve."
+      },
+      "whyCorrect": "You go up in both directions, so it is a valley. But the slope speaks only about places close by."
+    },
+    {
+      "id": "step.slow",
+      "type": "story",
+      "prompt": "Where training slows down",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A curve that is almost flat between minus 1 and 1 and climbs on both sides. A ball sits at 0. The tangent is level.",
+        "interactive": false,
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 0,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -6,
+          "max": 6
+        }
+      },
+      "body": [
+        "Training moves the weights by a small part of the slope. Where the slope is almost $0$, the moves are tiny. So training gets slow.",
+        "That is good at the bottom of a deep valley. But it also happens on flat steps, where a lower loss is still possible."
+      ]
+    },
+    {
+      "id": "step.loss-weight",
+      "type": "fill-number",
+      "prompt": "The loss of a small model is $f(w) = 3w^2 - 12w + 20$. It has one valley. Which weight $w$ gives the smallest loss?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $4$ the slope is $24 - 12 = 12$.",
+            "misconception": "You may have lost the $2$ that comes down.",
+            "hint": "The derivative of $3w^2$ is $6w$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is the smallest loss.",
+            "misconception": "You may have worked out how low it is.",
+            "hint": "The question asks for the weight."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $-2$ the slope is $-24$.",
+            "misconception": "You may have lost a sign.",
+            "hint": "Solve $6w - 12 = 0$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $6$ the slope is $24$.",
+            "misconception": "You may have stopped after finding $12 - 6$ or $6w$.",
+            "hint": "Solve $6w - 12 = 0$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The slope of the loss is not $0$ there.",
+        "misconception": "Find the derivative. Then ask where it is $0$.",
+        "hint": "The derivative is $6w - 12$."
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "sub",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "w"
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          }
+        },
+        "right": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "variable": "w",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "The derivative is $6w - 12$. It is $0$ when $w$ is $2$. There the loss is $12 - 24 + 20 = 8$."
+    }
+  ]
+}

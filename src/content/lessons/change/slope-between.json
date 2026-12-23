@@ -1,0 +1,861 @@
+{
+  "id": "lesson.slope-between",
+  "unitId": "unit.change",
+  "nodeId": "node.slope-between",
+  "metadata": {
+    "title": "The slope between two points",
+    "summary": "On a curve, the slope depends on where you look.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.review-chance"
+  ],
+  "objectives": [
+    {
+      "id": "objective.slope-between-1",
+      "statement": "Find the slope between two points of a curve"
+    },
+    {
+      "id": "objective.slope-between-2",
+      "statement": "Say why one curve has many slopes"
+    },
+    {
+      "id": "objective.slope-between-3",
+      "statement": "Say what a slope of zero between two points means"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.delta",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "How a loss reacts to a weight",
+      "explanation": "Before a program changes a weight, it needs to know how the loss reacts. The slope between two points gives a first answer.",
+      "example": "The weight goes from $0.5$ to $0.7$, and the loss from $3$ to $2.4$. That is a slope of $-3$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.slope-between"
+  ],
+  "steps": [
+    {
+      "id": "step.no-single",
+      "type": "story",
+      "prompt": "No single slope",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve like a valley. It passes through minus 3 and 9, 0 and 0, 1 and 1, 2 and 4, 3 and 9. A ball sits at 0, 0.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          }
+        ]
+      },
+      "body": [
+        "A straight line climbs by the same amount with every step. A curve does not. Move the ball and watch the height.",
+        "From $x = 1$ to $x = 2$ the curve climbs $3$. From $x = 2$ to $x = 3$ it climbs $5$.",
+        "So how steep is this curve? First we need to say between which two places."
+      ]
+    },
+    {
+      "id": "step.join",
+      "type": "story",
+      "prompt": "Join two points",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The valley curve, and a straight line that meets it at 1 and 1 and at 3 and 9.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          },
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "label": "line through both points"
+          }
+        ]
+      },
+      "body": [
+        "Choose two points of the curve: $(1, 1)$ and $(3, 9)$. Draw a straight line through them.",
+        "A straight line has a slope, and you can work it out: the change in $y$, divided by the change in $x$.",
+        "We call it the slope between the two points."
+      ],
+      "latex": "\\frac{\\Delta y}{\\Delta x} = \\frac{9 - 1}{3 - 1} = 4"
+    },
+    {
+      "id": "step.one-to-three",
+      "type": "fill-number",
+      "prompt": "What is the slope of the curve $y = x^2 + x$ between $x = 1$ and $x = 3$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the climb from $2$ to $12$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "For how many steps to the right is this climb?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the slope for $y = x^2$.",
+            "misconception": "You may have left out the $+ x$.",
+            "hint": "Work out $x^2 + x$ for $x = 1$ and for $x = 3$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $12$ divided by $2$.",
+            "misconception": "You may have forgotten the height of the first point.",
+            "hint": "How high is the curve at $x = 1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "Here the two changes stand the wrong way round.",
+            "misconception": "You may have divided the steps to the right by the climb.",
+            "hint": "The change in $y$ stands on top."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope between these two points.",
+        "misconception": "There are several things to do, one after the other.",
+        "hint": "Find both heights first. Then divide the climb by the steps to the right."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "At $x = 1$ the height is $2$, at $x = 3$ it is $12$. The curve climbs $10$ in $2$ steps, so $5$ for each step."
+    },
+    {
+      "id": "step.other-pair",
+      "type": "story",
+      "prompt": "Other points, another slope",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The valley curve, and two straight lines. One meets the curve at 1 and 1 and at 2 and 4. The other one meets it at 1 and 1 and at 3 and 9 and is steeper.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          },
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "from 1 to 2"
+          },
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "label": "from 1 to 3"
+          }
+        ]
+      },
+      "body": [
+        "Keep the first point, and take $(2, 4)$ as the second one. Now the slope is $3$, not $4$.",
+        "So the slope between two points depends on both points. It is an average: the climb for each step on the way from one point to the other."
+      ],
+      "latex": "\\frac{4 - 1}{2 - 1} = 3"
+    },
+    {
+      "id": "step.falling",
+      "type": "story",
+      "prompt": "Where the curve falls",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The valley curve, and a falling straight line that meets it at minus 3 and 9 and at minus 1 and 1.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          },
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "label": "from minus 3 to minus 1"
+          }
+        ]
+      },
+      "body": [
+        "On the left side the curve falls. From $x = -3$ to $x = -1$ the height goes from $9$ to $1$.",
+        "The change in $y$ is $1 - 9 = -8$. The change in $x$ is $-1 - (-3) = 2$. So the slope is below zero."
+      ],
+      "latex": "\\frac{1 - 9}{-1 - (-3)} = \\frac{-8}{2} = -4"
+    },
+    {
+      "id": "step.twelve-over",
+      "type": "fill-number",
+      "prompt": "What is the slope of the curve $y = \\frac{12}{x}$ between $x = 4$ and $x = 6$?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve that falls from left to right, quickly at first and then more and more slowly.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              "right": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = \\frac{12}{x}$"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -1,
+        "den": 2
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "The curve falls here, so the slope is below zero.",
+            "misconception": "You may have taken the smaller height away from the larger one.",
+            "hint": "New height minus old height: which one comes first?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-1$ is the change in $y$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How many steps to the right is it from $4$ to $6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the change in $x$.",
+            "misconception": "You may have looked only at the two places.",
+            "hint": "How high is the curve at each of the two places?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the division is turned around.",
+            "misconception": "You may have divided the steps to the right by the change in height.",
+            "hint": "Which one stands on top: the climb or the steps to the right?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope between these two points.",
+        "misconception": "There are several things to do, one after the other.",
+        "hint": "Work out $\\frac{12}{4}$ and $\\frac{12}{6}$ first. Those are the heights."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -1,
+          "den": 2
+        }
+      },
+      "whyCorrect": "The height goes from $3$ to $2$, so it changes by $-1$. That happens in $2$ steps. The slope is $\\frac{-1}{2} = -\\frac{1}{2}$."
+    },
+    {
+      "id": "step.level",
+      "type": "story",
+      "prompt": "Down and up again",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The valley curve, and a level straight line that meets it at minus 2 and 4 and at 2 and 4.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          },
+          {
+            "expression": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "label": "from minus 2 to 2"
+          }
+        ]
+      },
+      "body": [
+        "From $x = -2$ to $x = 2$ the curve falls to $0$ and climbs back to $4$. Both points are equally high, so the slope between them is $0$.",
+        "But the curve is not flat on the way. The slope between two points knows only the start and the end."
+      ],
+      "latex": "\\frac{4 - 4}{2 - (-2)} = 0"
+    },
+    {
+      "id": "step.zero-means",
+      "type": "mcq",
+      "prompt": "The slope between two points of a curve is $0$. What do you know for sure?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "flat",
+          "label": "The curve is flat all the way between them.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The curve may go down and up again on the way.",
+            "misconception": "You may have thought of a straight line.",
+            "hint": "Which points does the calculation use?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Both points have the same height.",
+          "correct": true
+        },
+        {
+          "id": "valley",
+          "label": "There is a valley between them.",
+          "correct": false,
+          "feedback": {
+            "explanation": "There could also be a hill, or a flat piece.",
+            "misconception": "You may have thought of the curve $y = x^2$ only.",
+            "hint": "What must the top of the fraction be, so that the result is $0$?"
+          }
+        },
+        {
+          "id": "axis",
+          "label": "Both points lie on the axis, at the height $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the heights would be $0$. Here only their difference is $0$.",
+            "misconception": "You may have mixed up the height and the change in height.",
+            "hint": "What must the top of the fraction be, so that the result is $0$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a slope of zero between two points says about a curve. No numbers are given."
+      },
+      "whyCorrect": "The slope is $0$ exactly when the change in $y$ is $0$. So both points are equally high. Nothing is said about the way between them."
+    },
+    {
+      "id": "step.loss",
+      "type": "story",
+      "prompt": "How a loss reacts",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two joined points, at 2, 9 and at 4, 5. The line between them falls.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "points": [
+          {
+            "x": 2,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "joined": true
+      },
+      "body": [
+        "The loss is the number that training lowers. It depends on the weights. Right means the weight, up means the loss.",
+        "A program changes one weight from $2$ to $4$. The loss falls from $9$ to $5$. So for each step of the weight, the loss falls by $2$ on average."
+      ],
+      "latex": "\\frac{5 - 9}{4 - 2} = -2"
+    },
+    {
+      "id": "step.weight",
+      "type": "fill-number",
+      "prompt": "A program changes a weight from $0.5$ to $0.7$. The loss changes from $3$ to $2.4$. What is the slope between these two points?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The loss got smaller, so the slope is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "New loss minus old loss: what is that?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$-0.6$ is the change of the loss.",
+            "misconception": "You may have stopped too early.",
+            "hint": "By how much did the weight change?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "Here the two changes stand the wrong way round.",
+            "misconception": "You may have divided the change of the weight by the change of the loss.",
+            "hint": "The loss is what goes up or down, so it stands on top."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope between these two points.",
+        "misconception": "Decimals make it look harder than it is.",
+        "hint": "The loss changes by $-0.6$, the weight by $0.2$. How often does $0.2$ fit?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 12,
+              "den": 5
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 7,
+              "den": 10
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The loss changes by $2.4 - 3 = -0.6$. The weight changes by $0.2$. $\\frac{-0.6}{0.2}$ is $-3$: the loss falls by $3$ for each step of the weight."
+    }
+  ]
+}

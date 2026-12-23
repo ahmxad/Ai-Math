@@ -1,0 +1,969 @@
+{
+  "id": "lesson.slope-for-a-weight",
+  "unitId": "unit.change",
+  "nodeId": "node.slope-for-a-weight",
+  "metadata": {
+    "title": "The slope for a weight",
+    "summary": "How the loss of one prediction reacts to a weight and a bias.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.one-at-a-time"
+  ],
+  "objectives": [
+    {
+      "id": "objective.slope-for-a-weight-1",
+      "statement": "Find the slope of a squared error for a weight"
+    },
+    {
+      "id": "objective.slope-for-a-weight-2",
+      "statement": "Find it for a bias"
+    },
+    {
+      "id": "objective.slope-for-a-weight-3",
+      "statement": "Say why an input of zero gives a weight no slope"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.partial",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.w",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Who gets corrected, and how much",
+      "explanation": "After each prediction, training works out for each weight: $2$ times the error, times the input. So weights with a large input are changed most. That holds for a model with one layer and a squared error.",
+      "example": "Error $-3$, input $-5$: the slope for this weight is $30$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.slope-for-a-weight"
+  ],
+  "rules": [
+    {
+      "latex": "\\frac{\\partial f}{\\partial w} = 2(wx + b - t) \\cdot x",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            },
+            "right": {
+              "op": "var",
+              "name": "t"
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "w"
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              },
+              "right": {
+                "op": "var",
+                "name": "t"
+              }
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "latex": "\\frac{\\partial f}{\\partial b} = 2(wx + b - t)",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            },
+            "right": {
+              "op": "var",
+              "name": "t"
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "b",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "w"
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              },
+              "right": {
+                "op": "var",
+                "name": "t"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.follow",
+      "type": "story",
+      "prompt": "From the weight to the loss",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Three rules. The weight 2 goes in. The first rule makes w times 3 plus 1 and gives 7. The second one takes 10 away and gives minus 3. The third one squares and gives 9.",
+        "interactive": true,
+        "variable": "w",
+        "input": 2,
+        "machines": [
+          {
+            "label": "$w \\cdot 3 + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "minus $10$",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "w"
+              },
+              "right": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            }
+          },
+          {
+            "label": "squared",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "w"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "A model predicts $wx + b$. Now the input $x$ is $3$ and the bias $b$ is $1$. The right answer is $10$.",
+        "Change the weight and follow it: first comes the prediction, then the error, then the squared error. That is the loss $f$."
+      ]
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "One formula",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Three rules. The weight 2 goes in. The first rule makes w times 3 plus 1 and gives 7. The second one takes 10 away and gives minus 3. The third one squares and gives 9.",
+        "interactive": false,
+        "variable": "w",
+        "input": 2,
+        "machines": [
+          {
+            "label": "$w \\cdot 3 + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "minus $10$",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "w"
+              },
+              "right": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            }
+          },
+          {
+            "label": "squared",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "w"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "Call the right answer $t$. Then the loss is the square of prediction minus $t$.",
+        "It is a chain. The outside is a square. The inside is $wx + b - t$, the error."
+      ],
+      "latex": "f = (wx + b - t)^2"
+    },
+    {
+      "id": "step.weight",
+      "type": "story",
+      "prompt": "The slope for the weight",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Three rules. The weight 2 goes in. The first rule makes w times 3 plus 1 and gives 7. The second one takes 10 away and gives minus 3. The third one squares and gives 9.",
+        "interactive": false,
+        "variable": "w",
+        "input": 2,
+        "machines": [
+          {
+            "label": "$w \\cdot 3 + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "minus $10$",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "w"
+              },
+              "right": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            }
+          },
+          {
+            "label": "squared",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "w"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "Only $w$ changes. The outside gives $2$ times the error. The inside has the slope $x$, because $w$ is multiplied by $x$.",
+        "With the numbers: the error is $-3$, and the input is $3$. So the slope is $2 \\cdot (-3) \\cdot 3 = -18$. A larger weight lowers the loss."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial w} = 2(wx + b - t) \\cdot x"
+    },
+    {
+      "id": "step.find-weight",
+      "type": "fill-number",
+      "prompt": "The input $x$ is $4$, the weight $w$ is $1$, and the bias $b$ is $2$. The right answer $t$ is $3$. The loss is $f = (wx + b - t)^2$. What is $\\frac{\\partial f}{\\partial w}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 24,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $2$ times the error.",
+            "misconception": "You may have forgotten the inside.",
+            "hint": "How much does the error change when $w$ grows by $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the loss.",
+            "misconception": "You may have worked out the squared error.",
+            "hint": "How high is not the same as how steep."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the error times the input.",
+            "misconception": "You may have forgotten the $2$ of the square.",
+            "hint": "What is the slope of a square?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for the weight.",
+        "misconception": "First find the error.",
+        "hint": "The error is $1 \\cdot 4 + 2 - 3 = 3$. Then multiply: $2$, the error, the input."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "at": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 24,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The prediction is $6$, so the error is $3$. The slope is $2 \\cdot 3 \\cdot 4 = 24$. The prediction is too large, so a larger weight makes the loss worse."
+    },
+    {
+      "id": "step.bias",
+      "type": "story",
+      "prompt": "The slope for the bias",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "Now only $b$ changes. The outside is the same as before. But the inside has the slope $1$: when $b$ grows by $1$, the error grows by $1$.",
+        "So the slope for the bias is $2$ times the error."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial b} = 2(wx + b - t)"
+    },
+    {
+      "id": "step.find-bias",
+      "type": "fill-number",
+      "prompt": "The input $x$ is $4$, the weight $w$ is $2$, and the bias $b$ is $1$. The right answer $t$ is $13$. The loss is $f = (wx + b - t)^2$. What is $\\frac{\\partial f}{\\partial b}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -8,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -32,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-32$ is the slope for the weight.",
+            "misconception": "You may have multiplied by the input.",
+            "hint": "How much does the error change when $b$ grows by $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The prediction is too small, so the error is below zero.",
+            "misconception": "You may have taken the prediction away from the right answer.",
+            "hint": "The error is prediction minus right answer."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-4$ is the error.",
+            "misconception": "You may have forgotten the $2$ of the square.",
+            "hint": "What is the slope of a square?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is the loss.",
+            "misconception": "You may have worked out the squared error.",
+            "hint": "How high is not the same as how steep."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for the bias.",
+        "misconception": "First find the error.",
+        "hint": "The error is $2 \\cdot 4 + 1 - 13$. The slope is $2$ times the error."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 13,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "b",
+        "at": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": -8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The prediction is $9$, so the error is $-4$. The slope for the bias is $2 \\cdot (-4) = -8$. A larger bias lowers the loss."
+    },
+    {
+      "id": "step.two-facts",
+      "type": "story",
+      "prompt": "What the slope tells",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the inputs 0, 1 and 10, and a list with the slopes for the weight: 0, 6 and 60.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "input $x$",
+            "rows": [
+              [
+                0,
+                1,
+                10
+              ]
+            ]
+          },
+          {
+            "label": "slope for $w$",
+            "rows": [
+              [
+                0,
+                6,
+                60
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Look at the slope for a weight again: $2$ times the error, times the input. Say the error is $3$.",
+        "A large input makes the slope large: this weight had a strong influence on the prediction.",
+        "An input of $0$ makes the slope $0$. The weight had no influence, so changing it does not help here."
+      ]
+    },
+    {
+      "id": "step.input-zero",
+      "type": "mcq",
+      "prompt": "The input $x$ is $0$, and the error is $5$. The loss is $(wx + b - t)^2$. Which slopes are $0$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "both",
+          "label": "Both: for the weight and for the bias",
+          "correct": false,
+          "feedback": {
+            "explanation": "The bias is added, whatever the input is.",
+            "misconception": "You may have thought that an input of $0$ stops everything.",
+            "hint": "Does the prediction change when $b$ grows?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Only the one for the weight",
+          "correct": true
+        },
+        {
+          "id": "bias",
+          "label": "Only the one for the bias",
+          "correct": false,
+          "feedback": {
+            "explanation": "The input stands beside the weight, not beside the bias.",
+            "misconception": "You may have swapped the two.",
+            "hint": "What is $w$ multiplied by?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "None, because there is an error",
+          "correct": false,
+          "feedback": {
+            "explanation": "There is an error, but this weight had no part in it.",
+            "misconception": "You may have thought that an error always changes every weight.",
+            "hint": "What is $w \\cdot 0$, whatever $w$ is?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which of two numbers has an influence when the input is zero."
+      },
+      "whyCorrect": "For the weight, $2 \\cdot 5$ is multiplied by the input $0$. For the bias, the slope is $2 \\cdot 5 = 10$."
+    },
+    {
+      "id": "step.several",
+      "type": "story",
+      "prompt": "Several weights",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the inputs 2, minus 3 and 0, and a list with the slopes for their weights: 16, minus 24 and 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "inputs",
+            "rows": [
+              [
+                2,
+                -3,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "slopes",
+            "rows": [
+              [
+                16,
+                -24,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A model with several inputs has one weight for each of them. The error is the same for all weights. Only the last factor differs: each weight has its own input.",
+        "So the program works out $2$ times the error once. Then it multiplies it by each input.",
+        "In the picture the error is $4$. So each input is multiplied by $8$."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial w_i} = 2 \\cdot \\text{error} \\cdot x_i"
+    },
+    {
+      "id": "step.second-of-two",
+      "type": "fill-number",
+      "prompt": "A model has two inputs, $x_1 = 4$ and $x_2 = -5$. Its prediction is $7$, and the right answer is $10$. The loss is the squared error. What is the slope for the weight $w_2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 30,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The error is prediction minus right answer. It is below zero here.",
+            "misconception": "You may have taken the prediction away from the right answer.",
+            "hint": "What is $7 - 10$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-24$ is the slope for the first weight.",
+            "misconception": "You may have used the wrong input.",
+            "hint": "Which input belongs to $w_2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is the error times the input.",
+            "misconception": "You may have forgotten the $2$ of the square.",
+            "hint": "What is the slope of a square?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $2$ times the error.",
+            "misconception": "You may have forgotten the input.",
+            "hint": "What is $w_2$ multiplied by?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for this weight.",
+        "misconception": "Find the error first. Then use the right input.",
+        "hint": "The error is $7 - 10 = -3$. Multiply: $2$, the error, the input $-5$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": -5,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 30,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The error is $7 - 10 = -3$. The slope is $2 \\cdot (-3) \\cdot (-5) = 30$. This input is below zero, so a larger weight would make the prediction even smaller."
+    }
+  ]
+}
