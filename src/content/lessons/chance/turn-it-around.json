@@ -1,0 +1,968 @@
+{
+  "id": "lesson.turn-it-around",
+  "unitId": "unit.chance",
+  "nodeId": "node.turn-it-around",
+  "metadata": {
+    "title": "Turn it around",
+    "summary": "From “given spam” to “given the word”: Bayes’ rule.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.word-after-word"
+  ],
+  "objectives": [
+    {
+      "id": "objective.turn-it-around-1",
+      "statement": "Find $P(A \\mid B)$ when you know $P(B \\mid A)$"
+    },
+    {
+      "id": "objective.turn-it-around-2",
+      "statement": "Say why you also need to know how common A is"
+    },
+    {
+      "id": "objective.turn-it-around-3",
+      "statement": "Use Bayes’ rule with numbers"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.given",
+    "symbol.plus"
+  ],
+  "aiApplications": [
+    {
+      "title": "Sorting spam",
+      "explanation": "A filter counts words in emails that people have sorted. Bayes’ rule turns the counts into the chance that a new email is spam. Simple filters treat the words as independent. That is not quite true, but it often works well enough.",
+      "example": "If $8$ of $10$ spam emails and $12$ of $90$ good emails have the word “prize”, an email with this word is spam with the chance $0.4$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.turn-it-around"
+  ],
+  "rules": [
+    {
+      "latex": "P(A \\mid B) = \\frac{P(A) \\cdot P(B \\mid A)}{P(B)}",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "left": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    {
+                      "op": "var",
+                      "name": "y"
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "var",
+                  "name": "n"
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "right": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    {
+                      "op": "var",
+                      "name": "y"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "var",
+                  "name": "z"
+                }
+              ]
+            },
+            "right": {
+              "op": "var",
+              "name": "n"
+            }
+          }
+        },
+        "expected": {
+          "op": "div",
+          "left": {
+            "op": "var",
+            "name": "x"
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "x"
+              },
+              {
+                "op": "var",
+                "name": "z"
+              }
+            ]
+          }
+        },
+        "positive": [
+          "x",
+          "y",
+          "z",
+          "n"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.emails",
+      "type": "story",
+      "prompt": "How sure is the sign?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 100 emails. Row 1, spam, is marked: 8 with the word prize, 2 without it. Row 2, good emails: 12 with it, 78 without it.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "prize, no prize",
+            "rows": [
+              [
+                8,
+                2
+              ],
+              [
+                12,
+                78
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "Spam is email that nobody asked for. Here are $100$ emails. Row $1$ is spam, row $2$ is good email. In column $1$ stand the emails with the word “prize”, in column $2$ the others.",
+        "Of the $10$ spam emails, $8$ have the word. So the chance of “prize”, given spam, is $0.8$.",
+        "Now a new email has the word “prize”. Is it spam with the chance $0.8$? What do you think?"
+      ],
+      "latex": "P(\\text{prize} \\mid \\text{spam}) = \\frac{8}{10}"
+    },
+    {
+      "id": "step.other-group",
+      "type": "story",
+      "prompt": "Now another group counts",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 100 emails. Column 1, with the word prize, is marked: 8 spam emails and 12 good ones. Column 2, without it: 2 and 78.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "prize, no prize",
+            "rows": [
+              [
+                8,
+                2
+              ],
+              [
+                12,
+                78
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "column": 1
+        }
+      },
+      "body": [
+        "We know that the word is there. So only column $1$ counts: $8 + 12 = 20$ emails. Only $8$ of them are spam.",
+        "The chance is $0.4$, not $0.8$. Few good emails have the word, but there are many more good emails than spam."
+      ],
+      "latex": "P(\\text{spam} \\mid \\text{prize}) = \\frac{8}{20}"
+    },
+    {
+      "id": "step.alarm",
+      "type": "fill-number",
+      "prompt": "A test looks for an illness in $100$ people. Row $1$: ill. Row $2$: healthy. Column $1$: the test gives an alarm. Column $2$: no alarm. What is $P(\\text{ill} \\mid \\text{alarm})$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 100 people. Row 1, ill: 9 and 1. Row 2, healthy: 27 and 63.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "alarm, no alarm",
+            "rows": [
+              [
+                9,
+                1
+              ],
+              [
+                27,
+                63
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 25,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.9$ is $9$ out of the $10$ ill people.",
+            "misconception": "You may have mixed up the two sides of the line.",
+            "hint": "What do we know here: the illness, or the alarm?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.09$ is $9$ out of all $100$ people.",
+            "misconception": "You may have counted people without an alarm too.",
+            "hint": "We know that there was an alarm. Which column counts?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.36$ is the chance of an alarm.",
+            "misconception": "You may have found the right group, and stopped there.",
+            "hint": "How many people in this group are ill?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.3$ is $27$ out of the $90$ healthy people.",
+            "misconception": "You may have looked at row $2$.",
+            "hint": "We know that there was an alarm. Which column counts?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the share of ill people among the alarms.",
+        "misconception": "It is easy to look at the wrong group.",
+        "hint": "Only column $1$ counts. How many people are that? How many of them are ill?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 27,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 25,
+          "den": 100
+        }
+      },
+      "whyCorrect": "Only the alarms count: $9 + 27 = 36$ people. $9$ of them are ill, and $\\frac{9}{36}$ is $0.25$."
+    },
+    {
+      "id": "step.two-ways",
+      "type": "story",
+      "prompt": "Two ways to the same place",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78. The 8 at the top left is marked: spam, and with the word.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "prize, no prize",
+            "rows": [
+              [
+                8,
+                2
+              ],
+              [
+                12,
+                78
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "body": [
+        "Often there is no table, only chances. The rule for “both” helps. You can begin with A, or with B.",
+        "Begin with spam: $0.1 \\cdot 0.8 = 0.08$. Begin with the word: $0.2 \\cdot 0.4 = 0.08$. Both ways lead to the same $8$ of $100$ emails.",
+        "With letters: $P(A) \\cdot P(B \\mid A)$ is the same number as $P(B) \\cdot P(A \\mid B)$."
+      ],
+      "latex": "0.1 \\cdot 0.8 = 0.2 \\cdot 0.4"
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "Bayes’ rule",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "prize, no prize",
+            "rows": [
+              [
+                8,
+                2
+              ],
+              [
+                12,
+                78
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Divide both sides by $P(B)$. This works when $P(B)$ is not zero. Now $P(A \\mid B)$ stands alone.",
+        "This is Bayes’ rule. It turns a condition around: from “B given A” to “A given B”.",
+        "Read it aloud: P of A given B equals P of A times P of B given A, over P of B."
+      ],
+      "latex": "P(A \\mid B) = \\frac{P(A) \\cdot P(B \\mid A)}{P(B)}"
+    },
+    {
+      "id": "step.before-after",
+      "type": "story",
+      "prompt": "Before and after",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for the chance of spam. Before you see the word: 0.1. After you see it: 0.4.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "before",
+            "probability": 0.1
+          },
+          {
+            "label": "after",
+            "probability": 0.4
+          }
+        ]
+      },
+      "body": [
+        "Put in the numbers for the emails. $10$ of $100$ are spam: $P(\\text{spam}) = 0.1$. Of all $100$, $20$ have the word: $P(\\text{prize}) = 0.2$. Given spam, the word has the chance $0.8$.",
+        "Before you read the email, the chance of spam was $0.1$. After you see the word, it is $0.4$. What you see changes the chance."
+      ],
+      "latex": "\\frac{0.1 \\cdot 0.8}{0.2} = 0.4"
+    },
+    {
+      "id": "step.late",
+      "type": "fill-number",
+      "prompt": "A train is late on some days: $P(\\text{late}) = 0.2$. When it is late, there is often snow: $P(\\text{snow} \\mid \\text{late}) = 0.4$. Snow falls on few days: $P(\\text{snow}) = 0.1$. Today there is snow. What is $P(\\text{late} \\mid \\text{snow})$?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Late: 0.2. Snow, given late: 0.4. Snow: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "late",
+            "probability": 0.2
+          },
+          {
+            "label": "snow, given late",
+            "probability": 0.4
+          },
+          {
+            "label": "snow",
+            "probability": 0.1
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.08$ is the chance of both: late, and snow.",
+            "misconception": "You may have stopped after multiplying.",
+            "hint": "We know that there is snow. By which chance do you still divide?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.4$ is the chance of snow, given late.",
+            "misconception": "You may have mixed up the two sides of the line.",
+            "hint": "What do we know today: the snow, or the late train?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.2$ is the chance of a late train on any day.",
+            "misconception": "You may have left out the snow.",
+            "hint": "What do we know today?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.04$ is $0.1 \\cdot 0.4$.",
+            "misconception": "You may have taken the wrong chance in front.",
+            "hint": "Which event do you want to know about? Its chance comes first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of a late train, given snow.",
+        "misconception": "It is easy to put a number in the wrong place.",
+        "hint": "A is “late” and B is “snow”. Put the three numbers into Bayes’ rule."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.2 \\cdot 0.4$ is $0.08$: late, and snow. Divide by the chance of snow: $\\frac{0.08}{0.1}$ is $0.8$."
+    },
+    {
+      "id": "step.fever",
+      "type": "spot-error",
+      "prompt": "$P(\\text{ill}) = 0.1$, $P(\\text{fever} \\mid \\text{ill}) = 0.6$ and $P(\\text{fever}) = 0.15$. Somebody works out $P(\\text{ill} \\mid \\text{fever})$. Which row has the mistake?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Ill: 0.1. Fever, given ill: 0.6. Fever: 0.15.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "ill",
+            "probability": 0.1
+          },
+          {
+            "label": "fever, given ill",
+            "probability": 0.6
+          },
+          {
+            "label": "fever",
+            "probability": 0.15
+          }
+        ]
+      },
+      "lines": [
+        {
+          "id": "both",
+          "latex": "P(\\text{ill}, \\text{fever}) = 0.1 \\cdot 0.6",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 10
+                  },
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 6,
+              "den": 100
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: first ill, then fever given ill.",
+            "misconception": "You may have expected the chance $0.15$ here.",
+            "hint": "What do the two chances in this row say?"
+          }
+        },
+        {
+          "id": "product",
+          "latex": "0.1 \\cdot 0.6 = 0.06",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 10
+                  },
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 6,
+              "den": 100
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: six hundredths.",
+            "misconception": "You may have expected $0.6$. But a tenth of $0.6$ is smaller.",
+            "hint": "Look at what the last row divides by."
+          }
+        },
+        {
+          "id": "divide",
+          "latex": "P(\\text{ill} \\mid \\text{fever}) = \\frac{0.06}{0.6}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 6,
+                "den": 100
+              },
+              "right": {
+                "op": "rat",
+                "num": 6,
+                "den": 10
+              }
+            },
+            "expected": {
+              "op": "div",
+              "left": {
+                "op": "div",
+                "left": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 10
+                    },
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "rat",
+                "num": 15,
+                "den": 100
+              }
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "P(\\text{ill} \\mid \\text{fever}) = \\frac{0.06}{0.15}",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 100
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 15,
+                  "den": 100
+                }
+              },
+              "expected": {
+                "op": "div",
+                "left": {
+                  "op": "div",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 10
+                      },
+                      {
+                        "op": "rat",
+                        "num": 6,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 15,
+                  "den": 100
+                }
+              }
+            }
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "We know that there is fever. So divide by the chance of fever, $0.15$. The result is $0.4$."
+    },
+    {
+      "id": "step.filter",
+      "type": "story",
+      "prompt": "A simple spam filter",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "prize, no prize",
+            "rows": [
+              [
+                8,
+                2
+              ],
+              [
+                12,
+                78
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Early spam filters worked with this rule. People had sorted many emails. The filter counted how often each word stands in spam, and how often in good email.",
+        "For a new email, it turned the chances around: from the words to the chance of spam. Many words together say more than one word."
+      ]
+    },
+    {
+      "id": "step.marked",
+      "type": "mcq",
+      "prompt": "A program marks spam. It marks $9$ of $10$ spam emails. Now it has marked an email. What is the chance that this email is spam?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "$0.9$, because it marks $9$ of $10$ spam emails",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the chance of a mark, given spam. The question is about spam, given a mark.",
+            "misconception": "You may have mixed up the two sides of the line.",
+            "hint": "Which emails can have a mark? Only spam?"
+          }
+        },
+        {
+          "id": "sure",
+          "label": "$1$, because the email is marked",
+          "correct": false,
+          "feedback": {
+            "explanation": "Good emails can be marked too, by mistake.",
+            "misconception": "You may have thought that the program is always right.",
+            "hint": "Which emails can have a mark? Only spam?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Not clear, because good emails can be marked too",
+          "correct": true
+        },
+        {
+          "id": "small",
+          "label": "$0.1$, because it misses $1$ of $10$ spam emails",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the chance of no mark, given spam.",
+            "misconception": "You may have looked for the part that is left over.",
+            "hint": "What do we know about this email?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which facts are missing. No number can be calculated."
+      },
+      "whyCorrect": "The number $0.9$ is about spam, not about marked emails. We also need to know how common spam is, and how often a good email gets a mark."
+    },
+    {
+      "id": "step.no-news",
+      "type": "mcq",
+      "prompt": "A and B can both happen, and they are independent: $P(B \\mid A) = P(B)$. What does Bayes’ rule give for $P(A \\mid B)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "one",
+          "label": "$1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then A would be sure as soon as B happens.",
+            "misconception": "You may have divided $P(B)$ by $P(B)$, and forgotten $P(A)$.",
+            "hint": "What still stands in front?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$P(A)$",
+          "value": {
+            "op": "var",
+            "name": "a"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "label": "$P(B)$",
+          "value": {
+            "op": "var",
+            "name": "b"
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$P(B)$ stands above and below the fraction bar, so it does not stay.",
+            "misconception": "You may have mixed up what cancels.",
+            "hint": "Put $P(B)$ in the place of $P(B \\mid A)$. What can you divide away?"
+          }
+        },
+        {
+          "id": "both",
+          "label": "$P(A) \\cdot P(B)$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "a"
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the chance of both together.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "What stands below the fraction bar in Bayes’ rule?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "a"
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            },
+            "right": {
+              "op": "var",
+              "name": "b"
+            }
+          },
+          "expected": {
+            "op": "var",
+            "name": "a"
+          },
+          "positive": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "whyCorrect": "$P(B)$ stands above and below the fraction bar. It goes away, and $P(A)$ is left. B tells nothing about A."
+    }
+  ]
+}

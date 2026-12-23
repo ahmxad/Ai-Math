@@ -109,6 +109,7 @@ earlier levels.
 | `both-happen` | Independent events: multiply the chances |  | Drawing several times |
 | `when-we-know` | Chance when something is known | $\mid$ | The next word, given the text |
 | `word-after-word` | Not independent: multiply each chance, given what came before | $\prod$ | The chance of a sentence |
+| `turn-it-around` | Bayes’ rule: from $P(B \mid A)$ to $P(A \mid B)$ | | A spam filter |
 | `drawing` | Drawing from a distribution | $\sim$ | Why answers differ each time |
 | `balance-point` | The mean of data | $\mu$ | Centring data |
 | `what-to-expect` | The mean of a distribution | $\mathbb{E}$ | Average loss |
