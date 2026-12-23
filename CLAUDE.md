@@ -24,6 +24,10 @@ Current stage and next steps: [PLAN.md](PLAN.md).
 `npm run check` must pass before every commit; `npm run test:e2e` before every hand-off.
 All scripts are in `package.json`.
 
+A `SessionStart` hook puts the Node.js version from `.nvmrc` on your `PATH`. If `node -v` still shows
+an older one, prefix commands with
+`PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH"`. Do not ask the user to.
+
 ## A. Solid 2.x only
 
 Your training data is mostly Solid 1.x and React. Both are wrong here. Check the installed
