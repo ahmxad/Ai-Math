@@ -16,7 +16,8 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **One owner.** The user closed the separate agents. One session owns every folder and starts its own
   short-lived reviewers. `REQUESTS.md`, `PLAN-app.md` and `PLAN-lessons.md` had no reader left: open
   requests moved to [STATE.md](STATE.md), decisions moved here.
-- **The phone test no longer blocks.** The user asked for all stages to continue without waiting.
+- **The phone test no longer blocks.** The user asked for all stages to continue without waiting
+  (no longer so, see "Each level needs approval" below).
   Their feedback takes priority whenever it comes. Nobody may claim that the phone test happened
   before the user says so.
 - **`npm run check` runs its parts side by side.** They are independent. It took 73 s in a row and takes
@@ -65,7 +66,9 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Heavy work runs on a phone over USB** (`scripts/remote-run.sh`). It gets a copy without `.git`, so nothing can be
   committed there. The run uses a terminal (`ssh -tt`), because only then do its processes end when the laptop side
   stops. There are two locks: one here for the whole run, one there for a run that lost its connection.
-- **Wrong methods are tried by a script and by a person's list** (`npm run check:methods`). The script alone cannot
+- **Wrong methods are tried by a script and by a list that a fresh AI teacher writes** (`npm run check:methods`). The script alone cannot
   see how a learner reads a picture or guesses by looks. Reviewers alone miss slips: the first run
   found questions that two rounds of review had passed. An exception needs a written reason, so that it can be judged.
 - **18 Lean claims are enough until level 4** (the user's decision). Levels 2 and 3 are proved by SymPy alone.
+- **Each level needs approval** (the user's decision, 2026-12-23). After the report of a stage or level the session stops
+  and waits. It had started level 3 without asking.

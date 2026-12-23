@@ -11,15 +11,16 @@ A box is ticked only after the work was checked.
 
 ## Stages
 
-- [x] **0. Recover the state.** Baseline recorded, one owner, one set of documents.
-- [ ] **1. Fix the pilot.** Every confirmed finding, each with a test. Phone test guide.
-- [ ] **2. Lock the standard.** `docs/LESSON-STANDARD.md`, gate tools, contracts version 1.
+- [x] **0. Recover the state.** Baseline recorded, one owner, one set of documents. Merge `032d0bd`.
+- [x] **1. Fix the pilot.** Every confirmed finding, each with a test. Phone test guide. Merge `c70e8d1`.
+- [x] **2. Lock the standard.** `docs/LESSON-STANDARD.md`, gate tools, contracts version 1. Merge `a43ac80`.
 - [ ] **3. Build the course.** Curriculum map first, then one level at a time through the gate:
-  - [ ] 0 Numbers, negatives, fractions, powers
-  - [ ] 1 Variables, functions, graphs, logs
-  - [ ] 2 Vectors, dot product, matrices
+  - [x] 0 Numbers, negatives, fractions, powers. Merge `143b454`, gate closed in merge `a4f0a0a`.
+  - [x] 1 Variables, functions, graphs, logs. Merge `5449086`, gate closed in merge `f2a5946`.
+  - [x] 2 Vectors, dot product, matrices. Merge `ecac17e`, gate closed in merge `a4f0a0a`.
   - [ ] 3 Probability, mean, variance, distributions
   - [ ] 4 Derivatives, chain rule, gradients
+  - [ ] Textbook: write one sample chapter, then wait for the user's approval.
   - [ ] 5 Gradient descent, softmax, cross-entropy
   - [ ] 6 Attention and a mini transformer
   - [ ] 7 Reading research paper notation

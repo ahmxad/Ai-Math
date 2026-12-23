@@ -6,8 +6,9 @@ subagent produces. The user talks only to this session.
 ## Branches
 
 - One branch per stage or level, in the original checkout: `stage-1`, `level-0`. No worktrees.
-- Merge into local `main` with `git merge --no-ff` when `npm run check` and `npm run test:e2e` pass on
-  the branch. Never squash. Then run both again only if `main` had moved.
+- Merge into local `main` with `git merge --no-ff` when the full `npm run check` and `npm run test:e2e`
+  pass on the phone (on the laptop if it is not connected) and `npm run verify:lean` on the laptop, all on the branch. Before a commit, only the relevant
+  checks. Never squash. Then run both again only if `main` had moved.
 - Never delete a branch or worktree with unmerged or uncommitted work without asking.
 
 ## Subagents
@@ -22,7 +23,7 @@ subagent produces. The user talks only to this session.
 
 ## Heavy jobs
 
-They run on the phone, except Lean: see "Where things run" in [STATE.md](STATE.md).
+They run on the phone if it is connected, except Lean: see Commands in [CLAUDE.md](../CLAUDE.md) and "Where things run" in [STATE.md](STATE.md).
 
 Lean, a build and a browser suite are heavy. `npm run check` runs its own parts side by side; do not
 start a second heavy job beside it. The browser tests use fixed ports, so only one suite runs at a
@@ -37,3 +38,4 @@ After three failed attempts, stop repeating. Find the root cause, or record the 
 
 Update [STATE.md](STATE.md) when the stage, the next action or a known problem changed. After each
 stage and level, report to the user: what works, what was verified, what is weak, and the commit.
+Then stop: the next stage or level starts only when the user approves it.

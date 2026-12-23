@@ -6,14 +6,15 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0, 1 and 2 are finished, passed the whole gate and are merged. Level 3 is **not started**.
-- **Branch:** all finished work is in `main`. Start the next level with `git switch -c level-3 main`.
+- **Stage:** 3, build the course. Levels 0, 1 and 2 are merged and passed the whole gate. Level 3 is **approved** and
+  in work on the branch `level-3`.
 - **Next action:** level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
   need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
-  then merge into local `main` and report. Then levels 4 to 7, then Stages 4 and 5 of [PLAN.md](../PLAN.md).
+  then merge into local `main`, report, and stop. Levels 4 to 7 and Stages 4 and 5 of [PLAN.md](../PLAN.md) each
+  need approval.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
-- **Work that is not in `main`:** only the branch `authoring-tools`, with the scripts that write the lessons from a
+- **Work that is not in `main`:** `level-3` (see above) and the branch `authoring-tools`, with the scripts that write the lessons from a
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first.
@@ -33,14 +34,15 @@ without `.git`.
 | Phone | full check without Lean, builds, browser tests, screenshots | `npm run remote -- <command>` |
 | Laptop | editing, Git, Lean, small tests for the file that changed | `npm run verify:lean`, `npx vitest run <file>` |
 
-- Before a commit: `npm run remote -- npm run check -- --skip=verify:lean`, and beside it `npm run verify:lean` here.
-  Before a merge also `npm run remote -- npm run test:e2e`. Lean is not installed on the phone, so its part of the
+- Before a commit: the checks that are relevant to the change. Before a merge into `main`:
+  `npm run remote -- npm run check -- --skip=verify:lean`, `npm run remote -- npm run test:e2e`, and
+  `npm run verify:lean` here. Lean is not installed on the phone, so its part of the
   check must pass on the laptop: no check is skipped.
 - `scripts/remote-run.sh` copies the working tree, installs dependencies when a lockfile changed, runs one command
   at a time, and returns its exit code. `test-results/` and `reports/` come back. Write screenshots to
   `reports/<name>`. The host is in `.env.remote`, which Git ignores: `REMOTE_HOST`, and `REMOTE_ADB_PORT` for USB.
-- Exit code 255 with "UNREACHABLE" means that nothing ran. Then tell the user, go on with writing, and run the
-  missed checks before merging.
+- Exit code 255 with "UNREACHABLE" means that nothing ran. Then follow the rule for a missing
+  phone under Commands in [CLAUDE.md](../CLAUDE.md).
 - Three Playwright workers (`playwright.config.ts`). Four were fine for one run. After many runs in a row the phone's
   skin reached 39 °C, where it starts to slow down, and a page once did not answer for 3 seconds. If that comes back,
   let it cool down or use two: `npx playwright test --workers=2`.
@@ -81,7 +83,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   on the pilot: the solver matched all 16 answers, the beginner found no High, the examiner found no Critical
   and two High problems. Both are fixed.
 
-- **Level 0, Numbers.** 25 lessons, each through the gate. Lessons 14 to 25 took two rounds: the first found one
+- **Level 0, Numbers.** 25 lessons. Lessons 14 to 25 took two rounds: the first found one
   Critical and three High problems, the second one Critical (a subtitle without its condition). All are fixed.
   In the last round the solver matched every answer. The last corrections were checked by SymPy, by the
   validator and by reading, not by another reviewer.
@@ -106,8 +108,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: some number lines beside a question say nothing about it, and symbol help sometimes
     names a meaning that comes later.
 
-- **Level 2, Vectors and matrices.** 20 lessons with 101 questions, each through the whole gate, and their summaries in
-  the Book.
+- **Level 2, Vectors and matrices.** 20 lessons with 101 questions, and their summaries in the Book.
   - Checks: `npm run check` on the phone: 8 of 8 with 243 tests, 354 answers proved by SymPy and 3921 wrong methods tried on
     322 questions of all levels. Lean on the laptop: 18 rules. `npm run test:e2e` on the phone: 114 of 114, 3.5 minutes.
   - Solver: fresh ones answered all 100 questions of the first version, and later every question that changed, in five
@@ -124,6 +125,17 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: labels of arrows can cover a number on an axis; the graph paper of `distance` in
     `corner-to-corner` has two steps in one box; some number lines beside a question say nothing about it;
     `which-shapes-fit`, step 9, has three small ideas on one screen.
+
+- **Gates of levels 0 and 2, closed afterwards on the branch `gates-0-2`.** 11 questions had changed after their last review.
+  - Round one: a fresh solver matched all 11 answers. A fresh examiner found one High problem (`same-way-or-not`, step 7:
+    the scores stood in another order than the rows) and six Low ones. All seven are fixed.
+  - Round two, for the six changed questions and one story step: a fresh solver matched all 6, a fresh examiner found three
+    Low ones. They are left on purpose: an unclear "it" in `after-the-point` step 6, a loose sentence in
+    `how-often-it-fits` step 7, and a slip in `matching-score` step 8 that also fits another film.
+  - New: every review is saved in [reviews](reviews/README.md), and `npm run check:reviews` is row 7 of the gate. The first
+    two records were filled in afterwards, from the sheets of the earlier reviewers. The home screen has the AI notice.
+  - `npm run check` on the phone: 9 of 9 with 245 tests. `npm run test:e2e` on the phone: 114 of 114, 3.1 minutes. Lean on
+    the laptop: 18 rules.
 
 ## Known problems
 
