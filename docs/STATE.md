@@ -7,7 +7,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 ## Now
 
 - **Stage:** 3, build the course.
-- **Branch:** `level-0`.
+- **Branch:** `level-1`, from `main` after level 0.
 - **Next action:** level 1, Functions, of [CURRICULUM.md](CURRICULUM.md), on a new branch `level-1`. Level 0 passed
   its gate. The pilot lessons `arrows-and-matching` and `slope-of-a-curve` stay on the map until levels 2 and 4
   replace them; remove `PILOT_LESSONS` from `scripts/validate-content.ts` then.
