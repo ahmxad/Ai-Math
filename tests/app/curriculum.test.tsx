@@ -49,11 +49,8 @@ function problems(step: LessonStep): string[] {
   return found;
 }
 
-test('the app can show every step of every lesson', () => {
-  const found = curriculum.lessons.flatMap(({ id, steps }) =>
-    steps.flatMap(step => problems(step).map(problem => `${id} ${step.id}: ${problem}`)),
-  );
-  expect(found).toEqual([]);
+test.each(curriculum.lessons.map(lesson => [lesson.id, lesson] as const))('the app can show every step of %s', (_, { steps }) => {
+  expect(steps.flatMap(step => problems(step).map(problem => `${step.id}: ${problem}`))).toEqual([]);
 });
 
 test('the check notices a slider that moves nothing and a picture that cannot be drawn', () => {

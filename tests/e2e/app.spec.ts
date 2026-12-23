@@ -15,6 +15,8 @@ test('the home page fits a phone and its navigation can be tapped', async ({ pag
 
 test('text is drawn with the bundled font', async ({ page }) => {
   await page.goto('/');
+  // The app reads saved progress before it draws, and `fonts.ready` is already true while there is no text.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family);
