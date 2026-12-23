@@ -28,6 +28,30 @@ when the longer sections are written. Add a line when a lesson leaves something 
 | A chain of machines | The sign ∘ for a chain; undoing a chain in the reverse order, as a bridge to the chain rule |
 | Review | A page that shows all graphs of this level side by side |
 
+## Level 2, Vectors and matrices
+
+| Section | Needs more depth |
+|---|---|
+| Arrow and list | An arrow that does not start at zero; "vector", "embedding" and "feature" in papers |
+| One of many | Counting from 0 in programs and from 1 in papers; x_i for an entry and x^(i) for an example |
+| Trip after trip | Why adding a position works at all; other ways to bring in the place of a word |
+| Longer and shorter | All lists that can be made from two vectors (span), and why some directions add nothing new |
+| Add them all | Rules for sums: taking a factor out, splitting a sum; a sum inside a sum; the sign for a product |
+| The matching score | Why the rule u · v = ‖u‖ ‖v‖ cos holds; what a single place of a word vector means, and what not |
+| Same way or not | Why a score of zero means a square corner; many directions at square corners in long lists, and why random long vectors are nearly at one |
+| Corner to corner | A proof of a² + b² = c² by moving four triangles in a square; why it goes on with a third direction |
+| Length | Other lengths (the sum of the sizes, the largest entry); vectors of length 1; regularisation |
+| Direction only | Angles in degrees and where cosine comes from; when to use the dot product, and when cosine |
+| A table of numbers | Tables with three or more directions (tensors) |
+| Shape | Stretching a small table to a larger shape (broadcasting), which programs do and mathematics does not |
+| Row, then column | Special tables: all zeros, ones on the diagonal; the identity matrix I |
+| Rows meet a vector | A matrix as a mix of its columns; what it does to a picture: turning, stretching, flattening |
+| Rows meet columns | Multiplying entry by entry (⊙) next to the matrix product; the cost of a product |
+| Which shapes fit? | Undoing a matrix (inverse); why two layers without a bend are one layer |
+| Turn the table | (AB)ᵀ = BᵀAᵀ; the outer product u vᵀ; several heads of attention |
+| What belongs to it | "All numbers with this property" in curly brackets; both, either, and the empty set |
+| Where numbers live | Intervals such as [0, 1] and (0, 1); a function written f: ℝⁿ → ℝᵐ |
+
 ## Level 0, Numbers
 
 Written before this rule and longer already. Nothing noted.
