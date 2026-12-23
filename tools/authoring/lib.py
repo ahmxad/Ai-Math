@@ -59,7 +59,7 @@ def symbol(slug,latex,name,spoken,meaning,ex,usage,related=(),found=None):
     d={'id':'symbol.'+slug,'latex':latex,**({'foundIn':found} if found else {}),'name':name,'spokenAs':spoken,'plainMeaning':meaning,'example':{'latex':ex[0],'explanation':ex[1]},'aiUsage':usage,'relatedSymbolIds':['symbol.'+r for r in related]}
     save(f'src/content/glossary/{slug}.json',d)
 TOKEN=re.compile(r'\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S')  # as tokens in src/services/text.ts
-def tokens(f): return TOKEN.findall(f.replace('\\times 10^','\\tentimes^'))
+def tokens(f): return TOKEN.findall(f.replace('\\times 10^','\\tentimes^').replace('\\sigma^2','\\variance'))
 def shown(o,key=''):
     if isinstance(o,str):
         if key=='latex': return [o]
@@ -67,9 +67,13 @@ def shown(o,key=''):
     if isinstance(o,dict): return [x for k,v in o.items() for x in shown(v,k)]
     if isinstance(o,list): return [x for v in o for x in shown(v,key)]
     return []
-NOPOW=re.compile(r'(\\sum_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)')  # as NO_POWER in src/services/text.ts
+NOPOW=re.compile(r'(\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)')  # as NO_POWER in src/services/text.ts
+EVENTS=re.compile(r'P\([^()]*\)'); NOSYM=re.compile(r'\\text\{[^{}]*\}|(?<=\\mathbb\{E\})\[')  # as NO_SYMBOL in src/services/text.ts
+def clean(f):
+    f=EVENTS.sub(lambda m:re.sub('[AB]',' ',m[0]),f); f=re.sub(r'(\\mathbb\{E\}_\{[^{}]*\})\[',r'\1 ',f)
+    return NOPOW.sub(lambda m:(m[1] or '')+' ',NOSYM.sub(' ',f))
 def used_symbols(o):
-    fs=[' '+' '.join(tokens(NOPOW.sub(lambda m:(m[1] or '')+' ',f)))+' ' for f in shown(o)]; out=[]
+    fs=[' '+' '.join(tokens(clean(f)))+' ' for f in shown(o)]; out=[]
     for p in sorted(glob.glob('src/content/glossary/*.json')):
         g=json.load(open(p))
         for piece in g.get('foundIn',[g['latex']]):
