@@ -82,7 +82,7 @@ reviewer, the examiner of the [gate](LESSON-STANDARD.md#the-gate), compares them
 ```
 
 `contentIds` holds lesson, step, section or symbol ids from `src/content`. Choose a claim for Lean when
-a lesson states it as a general rule and later lessons build on it. The 18 claims are enough for now: new
+a lesson states it as a general rule and later lessons build on it. The 24 claims are enough for now: new
 ones come only in levels 4 to 6. Then:
 
 1. add the theorem to the module for its subject in `formal/AiMath/`, with a doc comment;

@@ -79,7 +79,7 @@ export async function validateContent(contentDir: string, strict = false): Promi
   const files = loadFiles(contentDir, problems);
   problems.push(...(await checkShapes(files)));
   // The checks below trust the contract types, so they only run on well-shaped content.
-  if (problems.length === 0) problems.push(...checkMeaning(files, strict));
+  if (problems.length === 0) problems.push(...checkMeaning(files));
   if (strict) {
     for (const [, type] of FILE_TYPES) {
       if (!files.some(file => file.type === type)) {
@@ -162,9 +162,7 @@ async function checkShapes(files: readonly ContentFile[]): Promise<string[]> {
   }
 }
 
-export const PILOT_LESSONS: ReadonlySet<string> = new Set(['lesson.slope-of-a-curve']);
-
-function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] {
+function checkMeaning(files: readonly ContentFile[]): string[] {
   const problems: string[] = [];
   const report = (file: string, at: string, message: string) =>
     problems.push(`${file}#${at}: ${message}`);
@@ -299,8 +297,6 @@ function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] 
     const listed = new Set([data.introducesSymbolId, ...data.usesSymbolIds]);
     const shown = new Set([...formulasIn(data, '')].flatMap(({ latex }) => symbolsIn(latex ?? '', entries)));
     for (const { id } of shown) if (!listed.has(id)) report(file, '/usesSymbolIds', `shows "${id}" but does not list it`);
-    // shortcut: the last pilot lesson uses symbols of later levels. Remove this when level 4 replaces it.
-    if (PILOT_LESSONS.has(data.id) && !strict) continue;
     data.usesSymbolIds.forEach((id, i) => {
       const teacher = taughtBy.get(id);
       if (!teacher || !ancestors(data.nodeId).has(teacher)) {

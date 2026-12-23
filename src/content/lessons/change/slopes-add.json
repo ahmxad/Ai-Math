@@ -1,0 +1,1325 @@
+{
+  "id": "lesson.slopes-add",
+  "unitId": "unit.change",
+  "nodeId": "node.slopes-add",
+  "metadata": {
+    "title": "Slopes add up",
+    "summary": "The slope of a sum is the sum of the slopes.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.moved-and-stretched"
+  ],
+  "objectives": [
+    {
+      "id": "objective.slopes-add-1",
+      "statement": "Find the derivative of a sum"
+    },
+    {
+      "id": "objective.slopes-add-2",
+      "statement": "Say why you may not do the same with a product"
+    },
+    {
+      "id": "objective.slopes-add-3",
+      "statement": "Find the slope of a mean loss"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.derivative",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Many examples, one slope",
+      "explanation": "In training, the program looks at a group of examples at once. It works out the slope for each example, and uses the mean of these slopes.",
+      "example": "The slopes $7$, $-4$ and $3$ give the mean $2$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.slopes-add"
+  ],
+  "rules": [
+    {
+      "latex": "y = x^2 + 3x, \\quad \\frac{dy}{dx} = 2x + 3",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "variable": "x",
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "latex": "y = 4x - x^2, \\quad \\frac{dy}{dx} = 4 - 2x",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "variable": "x",
+        "expected": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.two-climbs",
+      "type": "story",
+      "prompt": "Two climbs at once",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with three graphs. A line climbs 1 for each step. A valley curve starts flat at 0 and gets steeper. The third graph is their sum.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 8
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "div",
+                  "left": {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "both together"
+          },
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            },
+            "label": "$\\frac{x^2}{4}$"
+          },
+          {
+            "expression": {
+              "op": "var",
+              "name": "x"
+            },
+            "label": "$x$"
+          }
+        ]
+      },
+      "body": [
+        "Two taps fill one tub. One raises the water by $2$ in a minute, the other one by $3$. Together they raise it by $5$.",
+        "It is the same with graphs. The height of the sum is one height plus the other. So in a small step, the climb of the sum is one climb plus the other."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "One slope plus the other",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "Find the slope of each part, then add. This holds for all functions that have a slope.",
+        "Here $x^2$ gives $2x$, and $3x$ gives $3$."
+      ],
+      "latex": "y = x^2 + 3x, \\quad \\frac{dy}{dx} = 2x + 3"
+    },
+    {
+      "id": "step.at-five",
+      "type": "fill-number",
+      "prompt": "Let $f(x) = x^2 + 4x$. What is $f'(5)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 14,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 45,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$45$ is the height at this place.",
+            "misconception": "You may have put $5$ into $f$ instead of its derivative.",
+            "hint": "Find the derivative first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the slope of $x^2$ alone.",
+            "misconception": "You may have lost the second part.",
+            "hint": "What is the slope of $4x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ is $10 + 20$.",
+            "misconception": "You may have put $5$ into $4x$.",
+            "hint": "The slope of $4x$ is the same everywhere. How large is it?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at $5$.",
+        "misconception": "Take the two parts one after the other.",
+        "hint": "$x^2$ gives $2x$, and $4x$ gives $4$. Add them, then put in $5$."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 14,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The derivative is $2x + 4$. At $5$ this is $10 + 4 = 14$."
+    },
+    {
+      "id": "step.minus",
+      "type": "story",
+      "prompt": "With a minus",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve like a hill. It starts at 0, 0, has its top at 2 and 4 and comes back to 4, 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -1,
+          "max": 5
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            },
+            "label": "$4x - x^2$"
+          }
+        ]
+      },
+      "body": [
+        "A minus works in the same way: take the second slope away from the first one.",
+        "Here $4x$ pulls up with the slope $4$, and $-x^2$ pulls down more and more. At $x = 2$ both are equally strong. There is the top of the hill."
+      ],
+      "latex": "y = 4x - x^2, \\quad \\frac{dy}{dx} = 4 - 2x"
+    },
+    {
+      "id": "step.three-parts",
+      "type": "mcq",
+      "prompt": "Which one is the derivative of $x^3 - 2x^2 + 5$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "kept",
+          "label": "$3x^2 - 4x + 5$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The slope of a fixed number is $0$.",
+            "misconception": "You may have kept the $5$.",
+            "hint": "How much does $5$ change when $x$ grows?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$3x^2 - 4x$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "plus",
+          "label": "$3x^2 + 4x$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A minus stood in front of $2x^2$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "Does this part pull up or down?"
+          }
+        },
+        {
+          "id": "factor",
+          "label": "$3x^2 - 2x$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$x^2$ alone gives $2x$. But here it is taken twice.",
+            "misconception": "You may have lost one of the two factors.",
+            "hint": "What is $2 \\cdot 2x$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "derivative",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          },
+          "variable": "x",
+          "expected": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "whyCorrect": "$x^3$ gives $3x^2$. $2x^2$ gives $4x$, and the minus stays. $5$ gives $0$."
+    },
+    {
+      "id": "step.wrong-part",
+      "type": "spot-error",
+      "prompt": "Somebody works out the derivatives of four functions. Which row is false?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "cubic",
+          "latex": "y = 4x^3 - 1, \\quad \\frac{dy}{dx} = 12x^2",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            "variable": "x",
+            "expected": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 12,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $4 \\cdot 3x^2$ is $12x^2$, and the $1$ disappears.",
+            "misconception": "You may have expected the $-1$ to stay.",
+            "hint": "What is the slope of a fixed number?"
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "y = 7x - 3x^2, \\quad \\frac{dy}{dx} = 7 - 3x",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            },
+            "variable": "x",
+            "expected": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "y = 7x - 3x^2, \\quad \\frac{dy}{dx} = 7 - 6x",
+            "check": {
+              "kind": "derivative",
+              "expression": {
+                "op": "sub",
+                "left": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 7,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              },
+              "variable": "x",
+              "expected": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 7,
+                  "den": 1
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "two-lines",
+          "latex": "y = 9x + x, \\quad \\frac{dy}{dx} = 10",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 9,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "variable": "x",
+            "expected": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $9 + 1$ is $10$.",
+            "misconception": "You may have forgotten that $x$ alone has the slope $1$.",
+            "hint": "How much does $9x + x$ grow when $x$ grows by $1$?"
+          }
+        },
+        {
+          "id": "fourth",
+          "latex": "y = x^4 - x, \\quad \\frac{dy}{dx} = 4x^3 - 1",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "variable": "x",
+            "expected": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $x$ alone has the slope $1$, and it is taken away.",
+            "misconception": "You may have expected an $x$ at the end.",
+            "hint": "Find the slope of each part."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "The slope of $x^2$ is $2x$. The factor $3$ stays: $3 \\cdot 2x = 6x$."
+    },
+    {
+      "id": "step.not-products",
+      "type": "story",
+      "prompt": "Not for products",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with the curve of x cubed, right of 0. It starts flat and gets steep.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "label": "$x \\cdot x^2$"
+          }
+        ]
+      },
+      "body": [
+        "Do not do the same with times. Take $x \\cdot x^2$. The slopes of the two parts are $1$ and $2x$. Their product is $2x$.",
+        "But $x \\cdot x^2$ is $x^3$, and you know its slope: $3x^2$. That is something else.",
+        "For products there is another rule. It comes later in this level."
+      ]
+    },
+    {
+      "id": "step.which-adds",
+      "type": "mcq",
+      "prompt": "For which function do you find the derivative by adding two derivatives?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "product",
+          "label": "$x^2 \\cdot 2^x$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here two functions are multiplied.",
+            "misconception": "You may have looked only for two parts.",
+            "hint": "Which sign stands between the two parts?"
+          }
+        },
+        {
+          "id": "chain",
+          "label": "$2^{x^2}$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here one function goes into the other.",
+            "misconception": "You may have looked only for two parts.",
+            "hint": "Is anything added here?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$x^2 + 2^x$",
+          "correct": true
+        },
+        {
+          "id": "top",
+          "label": "$2^{x + 2}$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The plus stands on top, inside the power. $2^{x + 2}$ is the same as $2^x \\cdot 4$.",
+            "misconception": "You may have seen a plus and stopped looking.",
+            "hint": "Are two whole functions added, or only two numbers on top?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks where a plus stands between two whole functions. Nothing is calculated."
+      },
+      "whyCorrect": "$x^2$ and $2^x$ are two whole functions with a plus between them. So their slopes are added."
+    },
+    {
+      "id": "step.many-losses",
+      "type": "story",
+      "prompt": "Many losses, one mean",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three examples and their slopes at the present weight. Example 1: 5. Example 2: minus 1. Example 3: 8.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "slopes",
+            "rows": [
+              [
+                5,
+                -1,
+                8
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A model learns from many examples. Each example has its own loss. The program lowers the mean of all these losses.",
+        "A mean is a sum, divided by a fixed number. So its slope is the mean of all slopes. Here it is $\\frac{5 - 1 + 8}{3} = 4$.",
+        "Each example pulls on the weight. Training follows the mean of all pulls."
+      ]
+    },
+    {
+      "id": "step.mean-slope",
+      "type": "fill-number",
+      "prompt": "For three examples, the losses have the slopes $7$, $-4$ and $3$ at the present weight. The program uses the mean of the three losses. What is its slope?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the sum of the three slopes.",
+            "misconception": "You may have stopped too early.",
+            "hint": "A mean is a sum divided by what?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "This is the mean of $7$, $4$ and $3$.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "One example pulls in the other direction."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is one of the three slopes.",
+            "misconception": "You may have picked the number in the middle.",
+            "hint": "Every example counts. Add them first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope of the mean loss.",
+        "misconception": "Do with the slopes what is done with the losses.",
+        "hint": "Add the three slopes, then divide by $3$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": -4,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The mean of the losses has the mean of the slopes: $\\frac{7 - 4 + 3}{3} = \\frac{6}{3} = 2$."
+    }
+  ]
+}

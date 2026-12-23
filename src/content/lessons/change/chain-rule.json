@@ -1,0 +1,1657 @@
+{
+  "id": "lesson.chain-rule",
+  "unitId": "unit.change",
+  "nodeId": "node.chain-rule",
+  "metadata": {
+    "title": "The chain rule",
+    "summary": "The rule for one function inside another one.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.slopes-multiply"
+  ],
+  "objectives": [
+    {
+      "id": "objective.chain-rule-1",
+      "statement": "Read $f'(g(x)) \\cdot g'(x)$"
+    },
+    {
+      "id": "objective.chain-rule-2",
+      "statement": "Find the derivative of $(3x + 1)^2$ and of $e^{3x}$"
+    },
+    {
+      "id": "objective.chain-rule-3",
+      "statement": "Find the slope of a squared error for a weight"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.derivative",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "One weight and a squared error",
+      "explanation": "A model multiplies its input by one weight, and the loss is the squared error. The chain rule gives the slope for the weight: twice the error, times the input.",
+      "example": "Input $4$, weight $3$, right answer $15$: the error is $-3$, and the slope is $-24$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.chain-rule"
+  ],
+  "rules": [
+    {
+      "latex": "\\frac{dy}{dx} = 2(3x + 1) \\cdot 3 = 6(3x + 1)",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "latex": "y = e^{3x}, \\quad \\frac{dy}{dx} = 3e^{3x}",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          }
+        },
+        "variable": "x",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "exp",
+              "arg": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "latex": "\\frac{dy}{dx} = \\frac{1}{x^2 + 1} \\cdot 2x = \\frac{2x}{x^2 + 1}",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "variable": "x",
+        "expected": {
+          "op": "div",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "latex": "\\frac{dy}{dw} = 2(3w - 7) \\cdot 3",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "w"
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "w"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.inside",
+      "type": "story",
+      "prompt": "Inside and outside",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two rules. 1 goes in. The first rule makes 3x + 1 and gives 4. The second rule makes x squared and gives 16.",
+        "interactive": true,
+        "variable": "x",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$3x + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$x^2$",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "Look at $(3x + 1)^2$. First you work out the bracket. Then you square the result.",
+        "So it is a chain. We call $3x + 1$ the inside, and the square the outside."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "The rule in signs",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "Take $y = f(g(x))$: $g$ is the inside, $f$ is the outside. You multiply two slopes. One belongs to the outside $f$, at the number that goes into it: $g(x)$. The other one belongs to the inside $g$.",
+        "Read the right side aloud: f prime of g of x, times g prime of x.",
+        "This is called the chain rule. It holds when $g$ has a slope at $x$, and $f$ has one at $g(x)$."
+      ],
+      "latex": "\\frac{dy}{dx} = f'(g(x)) \\cdot g'(x)"
+    },
+    {
+      "id": "step.bracket",
+      "type": "story",
+      "prompt": "A bracket with a square",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two rules. 1 goes in. The first rule makes 3x + 1 and gives 4. The second rule makes x squared and gives 16.",
+        "interactive": false,
+        "variable": "x",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$3x + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$x^2$",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "Take $y = (3x + 1)^2$. The outside is a square. Its slope is $2$ times what goes in: $2(3x + 1)$. Leave the bracket as it is.",
+        "The inside $3x + 1$ has the slope $3$. Multiply both.",
+        "At $x = 1$ the slope is $6 \\cdot 4 = 24$."
+      ],
+      "latex": "\\frac{dy}{dx} = 2(3x + 1) \\cdot 3 = 6(3x + 1)"
+    },
+    {
+      "id": "step.cube-bracket",
+      "type": "fill-number",
+      "prompt": "Let $y = (2x + 1)^3$. What is the slope at $x = 2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 400
+        },
+        "tick": 100,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 150,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 125,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$125$ is the height at this place.",
+            "misconception": "You may have worked out $y$ itself.",
+            "hint": "You need two slopes: outside and inside."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 75,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$75$ is $3 \\cdot 5^2$, the slope of the outside.",
+            "misconception": "You may have forgotten the slope of the inside.",
+            "hint": "How steep is $2x + 1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the slope of the outside was taken at $2$.",
+            "misconception": "You may have put $x = 2$ into $3x^2$.",
+            "hint": "Which number goes into the outside function?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$100$ is $2 \\cdot 5^2 \\cdot 2$.",
+            "misconception": "You may have used the rule for a square.",
+            "hint": "Which number comes down for a power of $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 250,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$250$ is $5^3 \\cdot 2$.",
+            "misconception": "You may have left the outside as it was.",
+            "hint": "What is the derivative of a third power?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at $2$.",
+        "misconception": "Two slopes are multiplied: outside and inside.",
+        "hint": "The outside gives $3(2x + 1)^2$, the inside gives $2$."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 150,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The derivative is $3(2x + 1)^2 \\cdot 2$. At $2$ the bracket is $5$. So it is $3 \\cdot 25 \\cdot 2 = 150$."
+    },
+    {
+      "id": "step.fourth",
+      "type": "mcq",
+      "prompt": "Which one is the derivative of $(5x - 2)^4$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "no-inside",
+          "label": "$4(5x - 2)^3$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 5,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "One slope is missing.",
+            "misconception": "You may have forgotten the inside.",
+            "hint": "How steep is $5x - 2$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$20(5x - 2)^3$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 20,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 5,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "inside-changed",
+          "label": "$4 \\cdot 5^3$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The outside needs the number that goes in: $5x - 2$.",
+            "misconception": "You may have put the slope of the inside into the outside.",
+            "hint": "Leave the bracket as it is. Then multiply by the slope of the inside."
+          }
+        },
+        {
+          "id": "kept-top",
+          "label": "$20(5x - 2)^4$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 20,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 5,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "On top the number gets smaller by $1$.",
+            "misconception": "You may have left the number on top as it was.",
+            "hint": "What is the derivative of $x^4$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "derivative",
+          "expression": {
+            "op": "pow",
+            "base": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "variable": "x",
+          "expected": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 20,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 5,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The outside gives $4(5x - 2)^3$, and the inside gives $5$. $4 \\cdot 5$ is $20$."
+    },
+    {
+      "id": "step.exp",
+      "type": "story",
+      "prompt": "$e$ with something on top",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with two curves. Both pass through 0 and 1. One of them climbs much faster.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$e^x$"
+          },
+          {
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            "label": "$e^{3x}$"
+          }
+        ]
+      },
+      "body": [
+        "In $e^{3x}$ the outside is $e$ to the power of something. It is its own slope, so it stays as it is. The inside $3x$ gives the factor $3$.",
+        "In the same way, $e^{-x}$ has the slope $-e^{-x}$. This curve falls."
+      ],
+      "latex": "y = e^{3x}, \\quad \\frac{dy}{dx} = 3e^{3x}"
+    },
+    {
+      "id": "step.exp-minus",
+      "type": "fill-number",
+      "prompt": "Let $y = 5e^{-2x} + 3x$. What is the slope at $x = 0$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -20,
+          "max": 20
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the height at this place.",
+            "misconception": "You may have worked out $y$ instead of its slope.",
+            "hint": "What is the slope of the inside, $-2x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The first part falls.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "What is the slope of $-2x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-10$ is the slope of the first part.",
+            "misconception": "You may have forgotten the $3x$.",
+            "hint": "What does $3x$ bring?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is $-2 + 3$.",
+            "misconception": "You may have lost the factor $5$.",
+            "hint": "A factor in front stays."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$e^0$ is $1$, not $0$.",
+            "misconception": "You may have thought that the first part is $0$ here.",
+            "hint": "What is $e^0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The inside $-2x$ has a slope too.",
+            "misconception": "You may have forgotten the chain rule.",
+            "hint": "What is the slope of $-2x$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at $0$.",
+        "misconception": "There are two parts. The first one needs the chain rule.",
+        "hint": "The derivative is $5 \\cdot (-2) \\cdot e^{-2x} + 3$. What is $e^0$?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -2,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The derivative is $-10e^{-2x} + 3$. At $0$ the power of $e$ is $1$. So the slope is $-10 + 3 = -7$."
+    },
+    {
+      "id": "step.log",
+      "type": "story",
+      "prompt": "The log of something",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve that has its lowest place at 0, 0 and climbs slowly on both sides.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": -1,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            },
+            "label": "$\\log(x^2 + 1)$"
+          }
+        ]
+      },
+      "body": [
+        "Take $y = \\log(x^2 + 1)$. The outside is a log. Its slope is one divided by what goes in. The inside $x^2 + 1$ has the slope $2x$. Multiply both.",
+        "What goes in must be above zero. $x^2 + 1$ always is."
+      ],
+      "latex": "\\frac{dy}{dx} = \\frac{1}{x^2 + 1} \\cdot 2x = \\frac{2x}{x^2 + 1}"
+    },
+    {
+      "id": "step.wrong-row",
+      "type": "spot-error",
+      "prompt": "Somebody uses the chain rule four times. Which row is false? Here $x$ is above zero.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "log",
+          "latex": "y = \\log(5x), \\quad \\frac{dy}{dx} = \\frac{1}{x}",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            "variable": "x",
+            "expected": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $\\frac{1}{5x} \\cdot 5$ is $\\frac{1}{x}$.",
+            "misconception": "You may have expected a $5$ in the result.",
+            "hint": "The outside gives $\\frac{1}{5x}$. What does the inside give?"
+          }
+        },
+        {
+          "id": "exp",
+          "latex": "y = e^{4x}, \\quad \\frac{dy}{dx} = 4e^{4x}",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            "variable": "x",
+            "expected": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 4,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: the outside stays, the inside gives $4$.",
+            "misconception": "You may have used the rule for powers and expected $4x - 1$ on top.",
+            "hint": "Does the $x$ stand below or on top?"
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "y = \\log(3x + 2), \\quad \\frac{dy}{dx} = \\frac{1}{3x + 2}",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 3,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              }
+            },
+            "variable": "x",
+            "expected": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 3,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              }
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "y = \\log(3x + 2), \\quad \\frac{dy}{dx} = \\frac{3}{3x + 2}",
+            "check": {
+              "kind": "derivative",
+              "expression": {
+                "op": "log",
+                "arg": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 3,
+                          "den": 1
+                        },
+                        {
+                          "op": "var",
+                          "name": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                }
+              },
+              "variable": "x",
+              "expected": {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "right": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 3,
+                          "den": 1
+                        },
+                        {
+                          "op": "var",
+                          "name": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "minus",
+          "latex": "y = e^{7 - x}, \\quad \\frac{dy}{dx} = -e^{7 - x}",
+          "check": {
+            "kind": "derivative",
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 7,
+                  "den": 1
+                },
+                "right": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "variable": "x",
+            "expected": {
+              "op": "neg",
+              "arg": {
+                "op": "exp",
+                "arg": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "var",
+                    "name": "x"
+                  }
+                }
+              }
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: the inside $7 - x$ has the slope $-1$.",
+            "misconception": "You may have wondered where the minus comes from.",
+            "hint": "How does $7 - x$ change when $x$ grows by $1$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "The inside $3x + 2$ has the slope $3$. This factor is missing. So the slope is $\\frac{1}{3x + 2} \\cdot 3$."
+    },
+    {
+      "id": "step.error",
+      "type": "story",
+      "prompt": "The error of a prediction",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A valley curve with its lowest place a little to the right of 2. Right means the weight w. A ball sits at 3, 4. The tangent there climbs 12 for one step.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": 3,
+        "x": {
+          "min": -1,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 20
+        }
+      },
+      "body": [
+        "A model multiplies its input $3$ by the weight $w$. So it predicts $3w$. The right answer is $7$, and the loss is $y = (3w - 7)^2$.",
+        "The outside is a square. The inside has the slope $3$, and this $3$ is the input.",
+        "At $w = 3$ the error is $2$, and the slope is $2 \\cdot 2 \\cdot 3 = 12$."
+      ],
+      "latex": "\\frac{dy}{dw} = 2(3w - 7) \\cdot 3"
+    },
+    {
+      "id": "step.weight",
+      "type": "fill-number",
+      "prompt": "A model with one weight $w$ predicts $4w$. The right answer is $15$, so the loss is $(4w - 15)^2$. What is the slope of the loss at $w = 3$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 80 to 80, with a number at every twentieth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -80,
+          "max": 80
+        },
+        "tick": 20,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -24,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $2 \\cdot (-3)$, the slope of the outside.",
+            "misconception": "You may have forgotten the inside.",
+            "hint": "How much does $4w - 15$ change when $w$ grows by $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The prediction $12$ is too small. So the error is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "What is $4 \\cdot 3 - 15$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the loss itself.",
+            "misconception": "You may have worked out the squared error.",
+            "hint": "How high is not the same as how steep."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-12$ is $-3 \\cdot 4$.",
+            "misconception": "You may have forgotten the $2$ that comes down.",
+            "hint": "What is the slope of a square?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -72,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-72$ is $2 \\cdot (-3) \\cdot 12$.",
+            "misconception": "You may have multiplied by the prediction.",
+            "hint": "The last factor is the slope of the inside, $4w - 15$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-18$ is $2 \\cdot (-3) \\cdot 3$.",
+            "misconception": "You may have multiplied by the weight itself.",
+            "hint": "How much does $4w - 15$ change when $w$ grows by $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope of the loss.",
+        "misconception": "First find the error at $w = 3$.",
+        "hint": "The error is $12 - 15 = -3$. The outside is a square. What is its slope? What is the slope of the inside?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "w"
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 15,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "at": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": -24,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The error is $4 \\cdot 3 - 15 = -3$. The slope is $2 \\cdot (-3) \\cdot 4 = -24$. It is below zero, so a slightly larger weight lowers the loss."
+    }
+  ]
+}

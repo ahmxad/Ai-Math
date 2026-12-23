@@ -1,0 +1,1463 @@
+{
+  "id": "lesson.review-change",
+  "unitId": "unit.change",
+  "nodeId": "node.review-change",
+  "metadata": {
+    "title": "Mixed review: change",
+    "summary": "Ten questions, most of them about slopes.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.all-slopes-zero"
+  ],
+  "objectives": [
+    {
+      "id": "objective.review-change-1",
+      "statement": "Choose the right rule for a derivative"
+    },
+    {
+      "id": "objective.review-change-2",
+      "statement": "Work with a chain, with several inputs and with the gradient"
+    },
+    {
+      "id": "objective.review-change-3",
+      "statement": "Read the notation of slopes in papers"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.derivative",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.gradient",
+    "symbol.index",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.partial",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y",
+    "symbol.z-score"
+  ],
+  "aiApplications": [
+    {
+      "title": "Reading a training rule",
+      "explanation": "Papers write training with slopes and gradients. You can now read what they stand for, and work them out for a small network.",
+      "example": "$\\frac{\\partial f}{\\partial w_1}$ says how the loss $f$ reacts when only the weight $w_1$ changes."
+    }
+  ],
+  "bookSectionIds": [
+    "section.review-change"
+  ],
+  "steps": [
+    {
+      "id": "step.between",
+      "type": "fill-number",
+      "prompt": "What is the slope of the curve $y = x^3$ between $x = 1$ and $x = 3$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 13,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 26,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$26$ is the climb.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How many steps to the right are these $26$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is $\\frac{27}{3}$.",
+            "misconception": "You may have used only the second point.",
+            "hint": "How high is the curve at $x = 1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ is the slope of $x^3$ at $3$ minus the slope at $1$.",
+            "misconception": "You may have used the derivative.",
+            "hint": "Here two points are given. Find both heights."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope between these two points.",
+        "misconception": "Climb divided by steps to the right.",
+        "hint": "The heights are $1$ and $27$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            }
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 13,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The curve climbs from $1$ to $27$, so $26$. It takes $2$ steps for that. $\\frac{26}{2}$ is $13$."
+    },
+    {
+      "id": "step.derivative",
+      "type": "mcq",
+      "prompt": "Which one is the derivative of $2x^5 - 3x + 8$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "kept",
+          "label": "$10x^4 - 3x$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-3x$ is a straight line. Its slope is one number.",
+            "misconception": "You may have kept the $x$.",
+            "hint": "How much does $-3x$ change for one step?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$10x^4 - 3$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "eight",
+          "label": "$10x^4 + 5$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The $8$ is a fixed number. Its slope is $0$.",
+            "misconception": "You may have added $-3 + 8$.",
+            "hint": "What does a fixed number do to a slope?"
+          }
+        },
+        {
+          "id": "top",
+          "label": "$10x^5 - 3$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "On top the number gets smaller by $1$.",
+            "misconception": "You may have done only half of the rule.",
+            "hint": "What is the derivative of $x^5$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "derivative",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 5,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            ]
+          },
+          "variable": "x",
+          "expected": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "$2 \\cdot 5x^4$ is $10x^4$. $-3x$ has the slope $-3$. The $8$ disappears."
+    },
+    {
+      "id": "step.neuron",
+      "type": "fill-number",
+      "prompt": "A neuron with ReLU has the inputs $[5, -2]$, the weights $[2, 3]$ and the bias $5$. First it takes the dot product, then it adds the bias. Then ReLU cuts off below zero. What comes out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the dot product.",
+            "misconception": "You may have forgotten the bias.",
+            "hint": "What comes after the dot product?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 21,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$21$ is $10 + 6 + 5$.",
+            "misconception": "You may have dropped the minus sign of the input.",
+            "hint": "What is $3 \\cdot (-2)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "ReLU gives $0$ only for numbers below zero.",
+            "misconception": "You may have thought that ReLU always gives $0$.",
+            "hint": "What goes into ReLU here?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the output of the neuron.",
+        "misconception": "There are three things to do, one after the other.",
+        "hint": "The dot product is $10 - 6$. Add the bias. Then ReLU."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "max",
+          "args": [
+            {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": -2,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The dot product is $10 - 6 = 4$. With the bias it is $4 + 5 = 9$. That is above zero, so ReLU lets it pass."
+    },
+    {
+      "id": "step.chain",
+      "type": "fill-number",
+      "prompt": "Let $y = (x^2 - 11)^4$. What is $\\frac{dy}{dx}$ at $x = 3$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 200 to 200, with a number at every hundredth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -200,
+          "max": 200
+        },
+        "tick": 100,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -192,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 192,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The bracket is $9 - 11$, and that is below zero.",
+            "misconception": "You may have lost a minus sign.",
+            "hint": "What is $(-2) \\cdot (-2) \\cdot (-2)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -32,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-32$ is the slope of the outside only.",
+            "misconception": "You may have forgotten the inside.",
+            "hint": "How steep is $x^2 - 11$ at $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -26,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-26$ is $-32 + 6$.",
+            "misconception": "You may have added the two slopes.",
+            "hint": "What do you do with the two slopes of a chain?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is $y$ itself.",
+            "misconception": "You may have worked out the height.",
+            "hint": "You need two slopes."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 96,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$96$ is $(-2)^4 \\cdot 6$.",
+            "misconception": "You may have left the outside as it was.",
+            "hint": "What is the derivative of a fourth power?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 648,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the outside got the number $3$.",
+            "misconception": "You may have put $x = 3$ into $4x^3$.",
+            "hint": "Which number goes into the outside function?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -48,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "One factor is missing. It should be $4 \\cdot (-2)^3 \\cdot 6$.",
+            "misconception": "You may have lost the $4$ that comes down, or the power of the bracket.",
+            "hint": "What is the derivative of a fourth power?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -144,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$(-2)^3$ is not $-2 \\cdot 3$.",
+            "misconception": "You may have multiplied by the power.",
+            "hint": "What is $(-2) \\cdot (-2) \\cdot (-2)$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at $3$.",
+        "misconception": "Outside and inside: multiply two slopes.",
+        "hint": "The bracket is $9 - 11 = -2$. The outside gives $4 \\cdot (-2)^3$. What does the inside give?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "rat",
+              "num": 11,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": -192,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The bracket is $-2$, so the outside gives $4 \\cdot (-2)^3 = -32$. The inside has the slope $2 \\cdot 3 = 6$. Together: $-192$."
+    },
+    {
+      "id": "step.sorts",
+      "type": "match-pairs",
+      "prompt": "Match each function with its derivative. Here $x$ is above zero.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "exp",
+          "left": "$e^{2x}$",
+          "right": "$2e^{2x}$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "log",
+          "left": "$2\\log x$",
+          "right": "$\\frac{2}{x}$",
+          "leftValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "rightValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          }
+        },
+        {
+          "id": "inside",
+          "left": "$\\log(2x)$",
+          "right": "$\\frac{1}{x}$",
+          "leftValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "rightValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          }
+        },
+        {
+          "id": "factor",
+          "left": "$2e^x$",
+          "right": "$2e^x$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "exp",
+          "rightPairId": "factor",
+          "feedback": {
+            "explanation": "Here the $2$ stands on top, beside the $x$.",
+            "misconception": "You may have treated it like a factor in front.",
+            "hint": "What is the inside, and what is its slope?"
+          }
+        },
+        {
+          "leftPairId": "inside",
+          "rightPairId": "log",
+          "feedback": {
+            "explanation": "Here the $2$ stands inside the log.",
+            "misconception": "You may have treated it like a factor in front.",
+            "hint": "$\\log(2x)$ is $\\log 2 + \\log x$."
+          }
+        },
+        {
+          "leftPairId": "factor",
+          "rightPairId": "exp",
+          "feedback": {
+            "explanation": "Here the $2$ is only a factor in front.",
+            "misconception": "You may have used the chain rule.",
+            "hint": "What goes into $e$: $x$ or $2x$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That does not fit.",
+        "misconception": "Look where the $2$ stands.",
+        "hint": "In front it is a factor. Inside it belongs to the chain rule."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "A factor in front stays. Inside, the chain rule brings the slope of $2x$. For $\\log(2x)$ that is $\\frac{1}{2x} \\cdot 2 = \\frac{1}{x}$."
+    },
+    {
+      "id": "step.expected",
+      "type": "fill-number",
+      "prompt": "A weight is changed by a random number: by $5$ with the chance $0.2$, and by $-3$ with the chance $0.8$. What is the expected change?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -14,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 34,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "The second change is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "What is $0.8 \\cdot (-3)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the mean of $5$ and $-3$. It is also the first part alone.",
+            "misconception": "You may have treated both changes as equally likely, or forgotten the second one.",
+            "hint": "The second change comes four times as often."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is $5 - 3$.",
+            "misconception": "You may have forgotten the chances.",
+            "hint": "Weigh each change with its chance."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected change.",
+        "misconception": "Multiply each change by its chance, and add up.",
+        "hint": "$0.2 \\cdot 5$ is one part. What is the other one?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                },
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 5
+        }
+      },
+      "whyCorrect": "$0.2 \\cdot 5$ is $1$, and $0.8 \\cdot (-3)$ is $-2.4$. Together that is $-1.4$."
+    },
+    {
+      "id": "step.partial",
+      "type": "fill-number",
+      "prompt": "Let $f(x, y) = x^2 y + y^2$. What is $\\frac{\\partial f}{\\partial y}$ at $x = 3$, $y = 5$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 19,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ is the slope for $x$.",
+            "misconception": "You may have changed the wrong letter.",
+            "hint": "Which letter stands below the fraction bar?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the slope of $y^2$.",
+            "misconception": "You may have lost the first part.",
+            "hint": "What is $x^2$ here: a letter that changes or a factor?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 70,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$70$ is $f$ itself.",
+            "misconception": "You may have worked out the result instead of a slope.",
+            "hint": "Find the slope first. Treat $x$ like a fixed number."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not this slope.",
+        "misconception": "Only $y$ changes. $x^2$ is a fixed factor.",
+        "hint": "The slope is $x^2 + 2y$."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "var",
+                  "name": "y"
+                }
+              ]
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "y"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "variable": "y",
+        "at": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 19,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$x^2$ is a factor in front of $y$, so it brings $9$. $y^2$ brings $2 \\cdot 5 = 10$. Together: $19$."
+    },
+    {
+      "id": "step.wrong-way",
+      "type": "mcq",
+      "prompt": "The gradient of a loss is $[-3, 2]$. A program changes the weights by a small move. Which move makes the loss larger?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "against",
+          "label": "$[0.3, -0.2]$",
+          "value": {
+            "op": "rat",
+            "num": -13,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This goes exactly against the gradient, so the loss falls.",
+            "misconception": "You may have looked for the best move.",
+            "hint": "The question asks for the move that makes it worse."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[0.1, 0.4]$",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "correct": true
+        },
+        {
+          "id": "first",
+          "label": "$[0.5, 0.6]$",
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-3 \\cdot 0.5 + 2 \\cdot 0.6$ is $-0.3$: the loss falls.",
+            "misconception": "You may have thought that the largest move always wins.",
+            "hint": "Work out the dot product with the gradient."
+          }
+        },
+        {
+          "id": "second",
+          "label": "$[0.1, 0.1]$",
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-0.3 + 0.2$ is $-0.1$: the loss falls a little.",
+            "misconception": "You may have thought that equal steps cancel each other.",
+            "hint": "Both weights count. Work out the dot product."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 10
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 5
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          }
+        }
+      },
+      "whyCorrect": "The dot product with the gradient is $-0.3 + 0.8 = 0.5$. It is above zero, so the loss grows. The other three are below zero."
+    },
+    {
+      "id": "step.paper",
+      "type": "mcq",
+      "prompt": "A paper says: “At this place $\\nabla f = [0, 0]$.” Here $f$ is a loss with two weights. What follows?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "loss-zero",
+          "label": "The loss is $0$, so the model is perfect.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The slopes are $0$, not the loss.",
+            "misconception": "You may have mixed up how high and how steep.",
+            "hint": "Can a valley lie high up?"
+          }
+        },
+        {
+          "id": "weights",
+          "label": "Both weights are $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The gradient holds slopes, not weights.",
+            "misconception": "You may have read the list as the list of weights.",
+            "hint": "What stands in the entries of a gradient?"
+          }
+        },
+        {
+          "id": "best",
+          "label": "No other weights give a smaller loss.",
+          "correct": false,
+          "feedback": {
+            "explanation": "There may be a deeper valley, or this may be a saddle.",
+            "misconception": "You may have thought that a zero gradient always means the lowest place.",
+            "hint": "Which kinds of places have a zero gradient?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Tiny moves hardly change the loss.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a zero gradient says and what it does not say."
+      },
+      "whyCorrect": "All slopes are $0$, so the loss is flat right here. It may be a valley, a top or a saddle."
+    },
+    {
+      "id": "step.back",
+      "type": "fill-number",
+      "prompt": "A network works out $a = w_1 x$, then $z = w_2 a$, and the loss $f$. Here $x = 4$, $w_1 = 0.5$ and $w_2 = -3$. On the way back, $\\frac{\\partial f}{\\partial z}$ is $2$. What is $\\frac{\\partial f}{\\partial w_1}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -24,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the slope for $w_2$.",
+            "misconception": "You may have stopped in the second layer.",
+            "hint": "The change of $w_1$ goes through both layers."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is the slope for $a$.",
+            "misconception": "You may have stopped one step too early.",
+            "hint": "What is $w_1$ multiplied by?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $2 \\cdot 4$.",
+            "misconception": "You may have skipped the second layer.",
+            "hint": "What does the second layer do with a change of $a$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ is $2 \\cdot (-3) \\cdot 0.5$.",
+            "misconception": "You may have multiplied by the weight $w_1$ itself.",
+            "hint": "The weight changes. What is it multiplied by?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for $w_1$.",
+        "misconception": "Walk back through the second layer, then through the first one.",
+        "hint": "Multiply $2$ by $w_2$, then by $x$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -24,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Back through the second layer: $2 \\cdot (-3) = -6$. In the first layer, $w_1$ is multiplied by $x$: $-6 \\cdot 4 = -24$."
+    }
+  ]
+}

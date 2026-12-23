@@ -1,0 +1,1008 @@
+{
+  "id": "lesson.slope-of-the-log",
+  "unitId": "unit.change",
+  "nodeId": "node.slope-of-the-log",
+  "metadata": {
+    "title": "The slope of the log",
+    "summary": "For $\\log x$ the slope is one divided by the place.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.its-own-slope"
+  ],
+  "objectives": [
+    {
+      "id": "objective.slope-of-the-log-1",
+      "statement": "Find the slope of $\\log x$ at a place"
+    },
+    {
+      "id": "objective.slope-of-the-log-2",
+      "statement": "Find the derivative of $-3\\log x$"
+    },
+    {
+      "id": "objective.slope-of-the-log-3",
+      "statement": "Say why a loss reacts strongly to a tiny chance"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Why bad guesses are corrected strongly",
+      "explanation": "The loss of a chatbot is minus the log of the chance that it gave the real next word. The slope of this loss is $-\\frac{1}{p}$. The smaller the chance was, the stronger the pull.",
+      "example": "For the chance $0.5$ the slope is $-2$. For $0.04$ it is $-25$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.slope-of-the-log"
+  ],
+  "rules": [
+    {
+      "latex": "f(x) = \\log x, \\quad f'(x) = \\frac{1}{x}",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "variable": "x",
+        "expected": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    },
+    {
+      "latex": "\\log(3x) = \\log 3 + \\log x",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          ]
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.graph",
+      "type": "story",
+      "prompt": "Steep first, then flat",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The curve of log x, right of the upright axis. A ball sits at 1, 0. The tangent there climbs 1 for one step to the right.",
+        "interactive": true,
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": -3,
+          "max": 3
+        }
+      },
+      "body": [
+        "This is the curve of $\\log x$, with the base $e$ as in AI papers. It starts far below and climbs quickly. Further right it gets flatter and flatter.",
+        "Move the ball and compare the place with the slope."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "One divided by the place",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for log x. The upper row has the places 0.5, 1, 2 and 4. The lower row has the slopes 2, 1, 0.5 and 0.25.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "place $x$",
+            "rows": [
+              [
+                0.5,
+                1,
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "slope",
+            "rows": [
+              [
+                2,
+                1,
+                0.5,
+                0.25
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "At $2$ the slope is one half. At $4$ it is one quarter. So the slope is $\\frac{1}{x}$.",
+        "This holds for every $x$ above zero. For other numbers there is no log."
+      ],
+      "latex": "f(x) = \\log x, \\quad f'(x) = \\frac{1}{x}"
+    },
+    {
+      "id": "step.at-one-fifth",
+      "type": "fill-number",
+      "prompt": "What is the slope of $\\log x$ at $x = 0.2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$0.2$ is the place.",
+            "misconception": "You may have named the place instead of the slope.",
+            "hint": "What is $1$ divided by $0.2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "This curve climbs everywhere.",
+            "misconception": "You may have mixed up its height and its slope: the height is below zero here.",
+            "hint": "Is $1$ divided by $0.2$ above or below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$0.5$ is the slope at $x = 2$.",
+            "misconception": "You may have overlooked the point.",
+            "hint": "How often does $0.2$ fit into $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at this place.",
+        "misconception": "The slope is one divided by the place.",
+        "hint": "How often does $0.2$ fit into $1$?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 1,
+          "den": 5
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\frac{1}{0.2}$ is $5$, because $0.2$ fits $5$ times into $1$. So close to $0$ the curve is steep."
+    },
+    {
+      "id": "step.mirror",
+      "type": "story",
+      "prompt": "Where the rule comes from",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with two curves and two straight lines. e to the power of x climbs steeply. Its tangent at the height 4 climbs 4 for one step to the right. log x is the mirror image. Its tangent at the place 4 climbs 1 for four steps to the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$e^x$"
+          },
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\log x$"
+          },
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "sub",
+                      "left": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "right": {
+                        "op": "log",
+                        "arg": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "label": "tangent, height 4"
+          },
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "div",
+                  "left": {
+                    "op": "sub",
+                    "left": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "label": "tangent, place 4"
+          }
+        ]
+      },
+      "body": [
+        "$\\log x$ undoes $e^x$. So right and up swap their places. The two curves are mirror images.",
+        "Where $e^x$ has the height $4$, its tangent climbs $4$ for one step to the right. Swap both directions: at the place $4$, the tangent of the log climbs $1$ for $4$ steps to the right. That is the slope $\\frac{1}{4}$."
+      ]
+    },
+    {
+      "id": "step.steepest",
+      "type": "mcq",
+      "prompt": "At which of these places is the curve of $\\log x$ the steepest?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "ten",
+          "label": "at $x = 10$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "There the slope is only $0.1$.",
+            "misconception": "You may have thought: the higher, the steeper. That is true for $e^x$.",
+            "hint": "What is $1$ divided by $10$?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "at $x = 1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "There the slope is $1$. Another place has a larger one.",
+            "misconception": "You may have chosen the place where the log is $0$.",
+            "hint": "What is $1$ divided by a number below $1$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "at $x = 0.1$",
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "half",
+          "label": "at $x = 0.5$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "There the slope is $2$. Another place has a larger one.",
+            "misconception": "You may have thought that all places below $1$ are the same.",
+            "hint": "How often does each number fit into $1$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "The slope is one divided by the place. The smallest place gives the largest slope: $\\frac{1}{0.1} = 10$."
+    },
+    {
+      "id": "step.with-factor",
+      "type": "fill-number",
+      "prompt": "Let $f(x) = 12\\log x + x^2$. What is $f'(4)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 11,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 33,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$\\frac{33}{4}$ is $\\frac{1}{4} + 8$.",
+            "misconception": "You may have lost the factor $12$.",
+            "hint": "What happens to a factor in front of a function?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the slope of the first part.",
+            "misconception": "You may have lost the second part.",
+            "hint": "What is the slope of $x^2$ at $4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$19$ is $3 + 16$.",
+            "misconception": "You may have used the height of $x^2$ instead of its slope.",
+            "hint": "What is the derivative of $x^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 56,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$56$ is $48 + 8$.",
+            "misconception": "You may have multiplied by $4$ instead of dividing.",
+            "hint": "The slope of $\\log x$ is $\\frac{1}{x}$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at $4$.",
+        "misconception": "Find the derivative of both parts, then add.",
+        "hint": "The derivative is $12 \\cdot \\frac{1}{x} + 2x$. Put $4$ in the place of $x$."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 12,
+                  "den": 1
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "x"
+                  }
+                }
+              ]
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 11,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The derivative is $\\frac{12}{x} + 2x$. At $4$ this is $3 + 8 = 11$."
+    },
+    {
+      "id": "step.factor-inside",
+      "type": "story",
+      "prompt": "A factor inside the log",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with two curves of the same form. One lies a bit more than 1 step higher than the other one everywhere.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": -3,
+          "max": 3
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\log x$"
+          },
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            },
+            "label": "$\\log(3x)$"
+          }
+        ]
+      },
+      "body": [
+        "You know that $\\log(3x)$ is $\\log 3 + \\log x$, for $x$ above zero. The part $\\log 3$ is a fixed number.",
+        "A fixed number changes no slope. So $\\log(3x)$ has the slope $\\frac{1}{x}$ too. The curve is only moved up."
+      ],
+      "latex": "\\log(3x) = \\log 3 + \\log x"
+    },
+    {
+      "id": "step.pairs",
+      "type": "match-pairs",
+      "prompt": "Match each function with its derivative. Here $x$ is above zero.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "plain",
+          "left": "$\\log(8x)$",
+          "right": "$\\frac{1}{x}$",
+          "leftValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "rightValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          }
+        },
+        {
+          "id": "outside",
+          "left": "$8\\log x$",
+          "right": "$\\frac{8}{x}$",
+          "leftValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "rightValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            },
+            "right": {
+              "op": "var",
+              "name": "x"
+            }
+          }
+        },
+        {
+          "id": "minus",
+          "left": "$-\\log x$",
+          "right": "$-\\frac{1}{x}$",
+          "leftValue": {
+            "op": "neg",
+            "arg": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          },
+          "rightValue": {
+            "op": "neg",
+            "arg": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          }
+        },
+        {
+          "id": "fixed",
+          "left": "$\\log 8$",
+          "right": "$0$",
+          "leftValue": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "plain",
+          "rightPairId": "outside",
+          "feedback": {
+            "explanation": "Here the $8$ stands inside the log.",
+            "misconception": "You may have treated it like a factor in front.",
+            "hint": "Split it: $\\log(8x)$ is $\\log 8 + \\log x$."
+          }
+        },
+        {
+          "leftPairId": "fixed",
+          "rightPairId": "plain",
+          "feedback": {
+            "explanation": "There is no $x$ in $\\log 8$. It is a fixed number.",
+            "misconception": "You may have seen a log and used the rule.",
+            "hint": "How much does a fixed number change?"
+          }
+        },
+        {
+          "leftPairId": "fixed",
+          "rightPairId": "outside",
+          "feedback": {
+            "explanation": "There is no $x$ in $\\log 8$. It is a fixed number.",
+            "misconception": "You may have looked only for the $8$.",
+            "hint": "How much does a fixed number change?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That does not fit.",
+        "misconception": "Look where the $8$ stands: in front of the log or inside it.",
+        "hint": "A factor in front stays. A factor inside only moves the curve up."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "A factor in front stays. Inside the log it only moves the curve. And $\\log 8$ alone never changes."
+    },
+    {
+      "id": "step.loss",
+      "type": "story",
+      "prompt": "The slope of the loss",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve between 0 and 1. Close to 0 it is very high and falls steeply. Then it gets flatter and reaches the height 0 at 1.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "label": "$-\\log p$"
+          }
+        ]
+      },
+      "body": [
+        "A chatbot gives the real next word the chance $p$. The loss is $-\\log p$. Its slope is $-\\frac{1}{p}$, for $p$ above zero.",
+        "It is below zero: a larger chance for the real word gives a smaller loss.",
+        "If $p$ was tiny, the slope is very far from zero. So training corrects a bad guess strongly."
+      ],
+      "latex": "-\\frac{1}{0.5} = -2, \\quad -\\frac{1}{0.01} = -100"
+    },
+    {
+      "id": "step.bad-guess",
+      "type": "fill-number",
+      "prompt": "A chatbot gave the real next word only the chance $0.04$. The loss is $-\\log p$. What is its slope at $p = 0.04$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -25,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A larger chance makes the loss smaller. So the slope is below zero.",
+            "misconception": "You may have lost the minus in front of the log.",
+            "hint": "What happens to a factor $-1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 25
+          },
+          "feedback": {
+            "explanation": "$-0.04$ is minus the chance.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "How often does $0.04$ fit into $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$0.04$ is four hundredths, not four tenths.",
+            "misconception": "You may have put the point in the wrong place.",
+            "hint": "How often does $0.04$ fit into $1.00$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope of the loss.",
+        "misconception": "The slope of $-\\log p$ is $-\\frac{1}{p}$.",
+        "hint": "How often does $0.04$ fit into $1$?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "neg",
+          "arg": {
+            "op": "log",
+            "arg": {
+              "op": "var",
+              "name": "p"
+            }
+          }
+        },
+        "variable": "p",
+        "at": {
+          "op": "rat",
+          "num": 1,
+          "den": 25
+        },
+        "expected": {
+          "op": "rat",
+          "num": -25,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$0.04$ fits $25$ times into $1$. With the minus in front, the slope is $-25$. This guess was bad, so the correction is strong."
+    }
+  ]
+}

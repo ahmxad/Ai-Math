@@ -63,7 +63,11 @@ test('progress saved by version 0 is kept and brought up to date', async ({ page
     schemaVersion: 0, createdAt: instant, updatedAt: instant, xp: 0, level: 1, coins: 0,
     streak: { currentDays: 0, longestDays: 0, lastActiveDate: null, freezesOwned: 0, frozenDates: [] },
     boosters: [], badges: {}, claimedChests: {}, attempts: [], reviews: [], migrations: [],
-    nodes: { [lessons[0]!.nodeId]: { status: 'completed', ...node } },
+    nodes: {
+      [lessons[0]!.nodeId]: { status: 'completed', ...node },
+      // Three lessons of level 4 replaced this one.
+      'node.slope-of-a-curve': { status: 'completed', ...node },
+    },
   };
   /** Writes when given a record, and returns what is saved. */
   const saved = (record?: unknown) =>
@@ -83,7 +87,7 @@ test('progress saved by version 0 is kept and brought up to date', async ({ page
     );
   await saved({ id: 'learner', schemaVersion: 0, progress });
   await page.reload();
-  await expect(page.getByText(`1 of ${lessons.length} lessons finished`)).toBeVisible();
+  await expect(page.getByText(`4 of ${lessons.length} lessons finished`)).toBeVisible();
 
   // The next answer writes the new version, with the old progress still in it.
   const second = lessons[1]!;
@@ -92,6 +96,7 @@ test('progress saved by version 0 is kept and brought up to date', async ({ page
     await playStep(page, step, false);
     if (step.type !== 'story') break;
   }
-  await expect.poll(async () => (await saved()).schemaVersion).toBe(1);
-  expect(Object.keys((await saved()).progress.nodes)).toEqual([lessons[0]!.nodeId, second.nodeId]);
+  await expect.poll(async () => (await saved()).schemaVersion).toBe(2);
+  const nodes = ['node.slope-between', 'node.slope-at-a-place', 'node.derivative', lessons[0]!.nodeId, second.nodeId];
+  expect(Object.keys((await saved()).progress.nodes).sort()).toEqual(nodes.sort());
 });

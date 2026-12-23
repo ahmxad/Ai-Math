@@ -1,0 +1,728 @@
+{
+  "id": "lesson.backwards",
+  "unitId": "unit.change",
+  "nodeId": "node.backwards",
+  "metadata": {
+    "title": "From the end to the start",
+    "summary": "Two layers, and all slopes in one walk back.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.both-factors-move"
+  ],
+  "objectives": [
+    {
+      "id": "objective.backwards-1",
+      "statement": "Work out the numbers of two layers forwards"
+    },
+    {
+      "id": "objective.backwards-2",
+      "statement": "Work out the slopes from the end to the start"
+    },
+    {
+      "id": "objective.backwards-3",
+      "statement": "Say why the way back saves so much work"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.partial",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.w",
+    "symbol.x",
+    "symbol.z-score"
+  ],
+  "aiApplications": [
+    {
+      "title": "Backpropagation",
+      "explanation": "All common programs for AI train neural networks this way. Forward: work out the prediction and keep the numbers. Backward: walk from the loss to the first layer, and collect the slopes.",
+      "example": "For a neuron with the input $0.5$ and the arriving slope $-3$, the slope for the weight is $-1.5$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.backwards"
+  ],
+  "steps": [
+    {
+      "id": "step.forward",
+      "type": "story",
+      "prompt": "The way forward",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two rules. The input 3 goes in. The first rule makes 2 times x and gives 6. The second rule makes 5 times x and gives 30.",
+        "interactive": true,
+        "variable": "x",
+        "input": 3,
+        "machines": [
+          {
+            "label": "layer 1: $2x$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "label": "layer 2: $5x$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Here is a tiny network with two layers and one weight in each. The first weight $w_1$ is $2$, the second weight $w_2$ is $5$. The input $x$ is $3$.",
+        "Layer $1$ gives $a = w_1 x = 6$. Layer $2$ gives the prediction $z = w_2 a = 30$.",
+        "The right answer is $28$. So the error is $2$, and the loss is $f = 2^2 = 4$."
+      ]
+    },
+    {
+      "id": "step.question",
+      "type": "story",
+      "prompt": "Two weights, two questions",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the numbers of the way forward: x is 3, a is 6, z is 30, f is 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x, a, z, f$",
+            "rows": [
+              [
+                3,
+                6,
+                30,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Training needs two slopes: how does the loss react to $w_2$, and how does it react to $w_1$?",
+        "$w_2$ is near the end. $w_1$ is further away: its change goes through layer $2$ as well.",
+        "The trick is to start at the end, at the loss. Then walk back, one step at a time. Keep all the numbers from the way forward, you will need them."
+      ]
+    },
+    {
+      "id": "step.last-step",
+      "type": "story",
+      "prompt": "Start at the loss",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the numbers of the way forward: x is 3, a is 6, z is 30, f is 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x, a, z, f$",
+            "rows": [
+              [
+                3,
+                6,
+                30,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "First: how does the loss react to the prediction $z$? The loss is a square, so the slope is $2$ times the error: $2 \\cdot 2 = 4$.",
+        "Every slope that comes next uses this number."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial z} = 2 \\cdot 2 = 4"
+    },
+    {
+      "id": "step.layer-two",
+      "type": "story",
+      "prompt": "Back through layer 2",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two rows. Upper row, the numbers a and z: 6 and 30. Lower row, the slopes of the loss f for a and for z: 20 and 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$a, z$",
+            "rows": [
+              [
+                6,
+                30
+              ]
+            ]
+          },
+          {
+            "label": "slope of $f$",
+            "rows": [
+              [
+                20,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The prediction is $z = w_2 a$. Two things can change it: the weight $w_2$ and the number $a$.",
+        "The slope of $w_2 a$ for the weight is $a$. So multiply $4$ by $6$. This is for training.",
+        "The slope of $w_2 a$ for $a$ is $w_2$. So multiply $4$ by $5$. We carry this result on to layer $1$."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial w_2} = 24, \\quad \\frac{\\partial f}{\\partial a} = 4 \\cdot 5 = 20"
+    },
+    {
+      "id": "step.second-weight",
+      "type": "fill-number",
+      "prompt": "A new network: $a = w_1 x$ and $z = w_2 a$. Here $x = 2$, $w_1 = 4$ and $w_2 = 3$. The right answer is $25$, and the loss $f$ is the squared error. What is $\\frac{\\partial f}{\\partial w_2}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -16,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2$ is $2$ times the error.",
+            "misconception": "You may have stopped after the first step back.",
+            "hint": "What is $w_2$ multiplied by?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The prediction is too small, so the error is below zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "The error is prediction minus right answer."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is the slope for $a$.",
+            "misconception": "You may have multiplied by the weight.",
+            "hint": "For the weight you need the number that goes into its layer."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-8$ is the error times $a$.",
+            "misconception": "You may have forgotten the $2$ of the square.",
+            "hint": "What is the slope of a square?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for $w_2$.",
+        "misconception": "First go forward and find $a$, $z$ and the error.",
+        "hint": "$a = 8$, $z = 24$, and the error is $-1$. Now start at the end."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "w"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 25,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "at": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": -16,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Forward: $a = 8$, $z = 24$, error $-1$. Back: $\\frac{\\partial f}{\\partial z} = -2$. For $w_2$ multiply by $a$: $-2 \\cdot 8 = -16$."
+    },
+    {
+      "id": "step.layer-one",
+      "type": "story",
+      "prompt": "Back through layer 1",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two rows. Upper row, the numbers a and z: 6 and 30. Lower row, the slopes of the loss f for a and for z: 20 and 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$a, z$",
+            "rows": [
+              [
+                6,
+                30
+              ]
+            ]
+          },
+          {
+            "label": "slope of $f$",
+            "rows": [
+              [
+                20,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Back to the first network, with $x = 3$. Now comes layer $1$: $a = w_1 x$. The slope $20$ arrives from layer $2$. For the weight, multiply it by the input $x$.",
+        "Done. We found both slopes, and nothing was worked out twice."
+      ],
+      "latex": "\\frac{\\partial f}{\\partial w_1} = 20 \\cdot 3 = 60"
+    },
+    {
+      "id": "step.first-weight",
+      "type": "fill-number",
+      "prompt": "The network of the question before: $a = w_1 x$ and $z = w_2 a$, with $x = 2$, $w_1 = 4$ and $w_2 = 3$. The right answer is $25$. So $\\frac{\\partial f}{\\partial z}$ is $-2$. What is $\\frac{\\partial f}{\\partial w_1}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -12,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is the slope for $a$.",
+            "misconception": "You may have stopped one step too early.",
+            "hint": "What is $w_1$ multiplied by?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-4$ is $-2 \\cdot 2$.",
+            "misconception": "You may have skipped layer $2$.",
+            "hint": "The change of $w_1$ goes through both layers."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -48,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-48$ is $-2 \\cdot 3 \\cdot 8$.",
+            "misconception": "You may have used $a$ instead of the input.",
+            "hint": "Which number goes into layer $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-24$ is $-2 \\cdot 3 \\cdot 4$.",
+            "misconception": "You may have multiplied by the weight itself.",
+            "hint": "The weight changes. What is it multiplied by?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for $w_1$.",
+        "misconception": "Walk back through layer $2$, then through layer $1$.",
+        "hint": "Through layer $2$: multiply by $w_2$. In layer $1$: multiply by $x$."
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 25,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "at": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": -12,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Back through layer $2$: $-2 \\cdot 3 = -6$. That is the slope for $a$. In layer $1$, multiply by the input: $-6 \\cdot 2 = -12$."
+    },
+    {
+      "id": "step.saves",
+      "type": "story",
+      "prompt": "Why backwards?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three rows, for a model with 2, with 100 and with 1000 weights. One weight at a time, it takes 2, 100 and 1000 walks forward. On the way back it takes 1 walk each time.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "weights",
+            "rows": [
+              [
+                2,
+                100,
+                1000
+              ]
+            ]
+          },
+          {
+            "label": "one by one",
+            "rows": [
+              [
+                2,
+                100,
+                1000
+              ]
+            ]
+          },
+          {
+            "label": "way back",
+            "rows": [
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "You could change one weight a little, go all the way forward, and see what the loss does. Then the same for the next weight. For a billion weights, that is a billion walks forward.",
+        "On the way back, all slopes come out in one walk. It takes about as much work as a few walks forward.",
+        "This method is called backpropagation. Without it, training a large model would take far too long."
+      ]
+    },
+    {
+      "id": "step.reuse",
+      "type": "mcq",
+      "prompt": "On the way back you find $\\frac{\\partial f}{\\partial a}$, the slope for the number between the layers. Why do you keep it?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "change",
+          "label": "Training uses it to change the number $a$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$a$ is not a weight. It is worked out from the input each time.",
+            "misconception": "You may have thought that every slope belongs to something that training changes.",
+            "hint": "Which numbers of the network does training change?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The weights of layers closer to the input need it.",
+          "correct": true
+        },
+        {
+          "id": "check",
+          "label": "It shows whether the prediction is right.",
+          "correct": false,
+          "feedback": {
+            "explanation": "For this you compare the prediction with the right answer.",
+            "misconception": "You may have mixed up the slope and the error.",
+            "hint": "Whose change goes through $a$ on its way to the loss?"
+          }
+        },
+        {
+          "id": "second",
+          "label": "The weight $w_2$ in the next layer needs it.",
+          "correct": false,
+          "feedback": {
+            "explanation": "For $w_2$ you need the number $a$ itself, not the slope for $a$.",
+            "misconception": "You may have mixed up these two, or the order of the layers.",
+            "hint": "Whose change goes through $a$ on its way to the loss?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks why a result in between is kept. Nothing is calculated."
+      },
+      "whyCorrect": "A change of an earlier weight goes through $a$. For $w_1$, you multiply this number by the input $x$. Weights still closer to the input need it too, so it is worked out only once."
+    },
+    {
+      "id": "step.meet",
+      "type": "story",
+      "prompt": "Where paths meet, add",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the slopes that arrive at a from two sides: 5 and minus 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "arrives at $a$",
+            "rows": [
+              [
+                5,
+                -2
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "In a real network, the number $a$ goes on to many neurons. On the way back, a slope arrives from each of them.",
+        "You know what to do: these are several paths, so add. Here $5 + (-2) = 3$ goes on to the layer before."
+      ]
+    },
+    {
+      "id": "step.one-step-back",
+      "type": "fill-number",
+      "prompt": "In a large network, one neuron works out $a = w x$ with $x = 0.5$ and $w = 4$. On the way back, the slope $-3$ arrives at $a$. What is the slope of the loss for $w$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-12$ is $-3 \\cdot 4$. This goes on to $x$.",
+            "misconception": "You may have multiplied by the weight.",
+            "hint": "For the weight: what is it multiplied by?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "A minus arrives, and the input is above zero.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "What is $-3 \\cdot 0.5$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $-3 \\cdot 4 \\cdot 0.5$.",
+            "misconception": "You may have multiplied by both numbers.",
+            "hint": "Only one of them stands beside the weight."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$-2.5$ is $-3 + 0.5$.",
+            "misconception": "You may have added.",
+            "hint": "Along one path, slopes are multiplied."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for $w$.",
+        "misconception": "You need only this one step. The rest of the network is already in the $-3$.",
+        "hint": "Multiply what arrives by the slope of $wx$ for the weight."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": -3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -3,
+          "den": 2
+        }
+      },
+      "whyCorrect": "For the weight, the slope of $wx$ is the input $0.5$. So it is $-3 \\cdot 0.5 = -1.5$. The rest of the network does not matter any more."
+    }
+  ]
+}

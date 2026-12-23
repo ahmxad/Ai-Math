@@ -6,9 +6,9 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0 to 3 are merged and passed the whole gate.
-- **Next action:** build level 4 on the branch `level-4`. The user approved it on 2026-12-23, and wants a report and a
-  stop after it. Levels 5 to 7 and Stages 4 and 5 of [PLAN.md](../PLAN.md) are **not approved** yet.
+- **Stage:** 3, build the course. Levels 0 to 4 are merged and passed the whole gate.
+- **Next action:** wait for the user. Level 4 is reported; level 5 (gradient descent, softmax, cross-entropy), levels 6 and 7
+  and Stages 4 and 5 of [PLAN.md](../PLAN.md) are **not approved** yet. The plan wants a sample chapter of the textbook first.
 - **Feedback comes first:** the user tests three lessons on a phone. Their findings go before everything else.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
@@ -16,8 +16,6 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first.
-- **Pilot lesson:** `slope-of-a-curve` stays on the map until level 4 replaces it. Remove `PILOT_LESSONS` from
-  `scripts/validate-content.ts` then. Level 2 has replaced the other one, `arrows-and-matching`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
@@ -150,6 +148,23 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: adding or multiplying the only given numbers answers `spreads-add` step 4, `drawing` step 5 and
     `word-after-word` step 12; in `chance` step 12 the right option is the only careful one; the general feedback of some number questions stands after "An easy mix-up:" but names none.
 
+- **Level 4, Change.** 22 lessons with 106 questions, their summaries in the Book, and six new Lean rules (24 now). It replaces
+  the pilot lesson `slope-of-a-curve`: progress has schema version 2, and whoever finished the old lesson has finished the three new lessons that
+  teach the same: `slope-between`, `slope-at-a-place` and `derivative`.
+  - On the phone: `npm run check` without Lean: 9 of 9 with 287 tests, 529 answers proved by SymPy, 6833 wrong methods tried on
+    the 509 questions of all levels. `npm run test:e2e`: 150 of 150 in 4.6 minutes. Lean on the laptop: 24 rules.
+  - Solver: fresh ones answered all 106 questions, and later every question that changed, in six rounds. Every answer matched.
+  - Beginner: a first one read all 22 lessons, and a second, fresh one read all 22 again after the corrections: no High problem, 7 Medium
+    and 19 Low, all fixed. No beginner read the wording that changed after that; solver and examiner did.
+  - Examiner: six rounds. No Critical and no High finding after the first corrections. All Medium ones are fixed. Every question was read by a
+    solver and an examiner in the form it has now: `npm run check:reviews`.
+  - Wrong methods: fresh teachers listed them for all 106 questions. Numbers that a wrong method could reach were changed; where that
+    is not possible, the reason stands in `gate/wrong-methods`.
+  - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed question again.
+  - Left on purpose, all Low: two slips together still reach the answer in `long-chains` step 10; `its-own-slope` step 7 is close
+    to the step before it; the feedback for -48 in `review-change` step 4 shows the whole
+    calculation; option B and the last explanation of `backwards` step 9 could be more exact.
+
 ## Known problems
 
 - Bayes' rule is not taught. `when-we-know` shows only that the two directions of a condition differ. Levels 4 to 6 do not need it.
@@ -167,13 +182,6 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.
-- The pilot lesson `slope-of-a-curve` has not passed the gate: it is too long and uses symbols that no lesson teaches.
-  Its open Medium findings, to solve when level 4 splits it:
-  - `flat-place` prints the slope live, so sliding finds the answer without understanding.
-  - `wrong-slope` can be solved by picking the odd one out.
-  - No question asks for the slope of a road that goes down.
-  - Curves up to height 25 are not drawn with one box for one step.
-  - The general rules it states are not listed in `rules`.
 
 ## Findings of the two reviews
 

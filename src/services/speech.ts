@@ -19,6 +19,9 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\ge': 'is greater than or equal to',
   "'": 'prime',
   '\\Delta': 'the change in',
+  '\\to': 'goes to',
+  '\\partial': 'partial',
+  '\\nabla': 'the gradient of',
   '\\max': 'the larger of',
   '\\cos': 'the cosine of',
   '\\dots': 'and so on',
@@ -36,7 +39,7 @@ const PARTS = ['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 
 
 const TOKEN = /\\text\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|\d+(?:\.\d+)?|\S/g;
 /** Commands that `read` handles itself, because what follows belongs to them. */
-const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\prod', '\\mathbb', '\\mathcal', '\\begin', '\\end', '\\{', '\\}']);
+const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\prod', '\\lim', '\\mathbb', '\\mathcal', '\\begin', '\\end', '\\{', '\\}']);
 /** Letters that name a vector: the dot between two of them is the dot product. */
 const VECTORS = new Set(['u', 'v']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
@@ -55,7 +58,7 @@ function fraction(top: string, bottom: string): string {
   if (name && Number.isInteger(part) && part > 0 && part < whole) {
     return `${NUMBERS[part]} ${part === 1 ? name : `${name}s`}`;
   }
-  return top.startsWith('d ') && bottom.startsWith('d ') ? `${top}, ${bottom}` : `${top} over ${bottom}`;
+  return /^(d|partial) /.test(top) && /^(d|partial) /.test(bottom) ? `${top}, ${bottom}` : `${top} over ${bottom}`;
 }
 
 function power(exponent: string): string {
@@ -102,7 +105,7 @@ export function speak(latex: string): string {
         isAfterVector = true;
       } else if (token === '(') {
         const opening = at - 1;
-        const isInput = FUNCTIONS.has(tokens[opening - 1] ?? '');
+        const isInput = FUNCTIONS.has(tokens[tokens[opening - 1] === "'" ? opening - 2 : opening - 1] ?? '');
         const inner = read(tokens.length, ')');
         at++;
         if (isInput) words.push('of');
@@ -176,6 +179,14 @@ export function speak(latex: string): string {
           const limit = argument();
           // A single letter below names what is counted, without a start.
           words.push(/^[a-z]$/.test(limit) && sign === '_' ? 'over' : word, limit);
+        }
+        words.push('of');
+        isAfterValue = false;
+      } else if (token === '\\lim') {
+        words.push('the limit');
+        if (tokens[at] === '_') {
+          at++;
+          words.push(`, as ${argument()},`);
         }
         words.push('of');
         isAfterValue = false;

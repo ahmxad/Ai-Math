@@ -56,9 +56,9 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Each lesson is a file of its own**, fetched when it is opened. Only titles are part of the app. The service
   worker stores all of them on the first visit, so offline use does not change. `fetch` is used instead of
   `import()`, because a browser may remember a failed `import()` and never try again.
-- **The course has 144 short lessons**, not about 70, because a lesson may bring only one new symbol. A fresh
+- **The course has 152 short lessons**, not about 70, because a lesson may bring only one new symbol. A fresh
   review of the map found rules that were used but never taught, such as calculating with decimals.
-- **Not every lesson is played in the browser tests.** Playing 144 lessons by touch would take far too long. A
+- **Not every lesson is played in the browser tests.** Playing them all by touch would take far too long. A
   sample that contains every unit, kind of step, picture and way of typing is played with all wrong answers. Every
   step of every lesson is still opened at 320 px. The sample is chosen by `tests/e2e/play.ts`, so new kinds join it.
 - **Dividing by a decimal is a lesson of its own** (`how-often-it-fits`). Together with multiplying it was too much.
@@ -70,9 +70,18 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   see how a learner reads a picture or guesses by looks. Reviewers alone miss slips: the first run
   found questions that two rounds of review had passed. An exception needs a written reason, so that it can be judged.
 - **18 Lean claims are enough until level 4** (the user's decision). Levels 2 and 3 are proved by SymPy alone.
+  Level 4 adds six: sum, fixed factor, product, e to the x, log, and the steepest direction.
 - **Each level needs approval** (the user's decision, 2026-12-23). After the report of a stage or level the session stops
   and waits. It had started level 3 without asking.
 - **The variance is one symbol.** The decoder reads `\sigma^2` as one sign, so that a learner who asks for the variance is
   not sent to the power. The words inside a formula, the events in `P(A, B)` and the bracket after an E are skipped, because
   they only look like the number e, a matrix and a list.
 - **Dots in a list are layout, not a symbol.** `\dots` has no entry of its own; the lesson that first uses it says "and so on".
+- **Level 4 has 22 lessons, not 14.** The user asked to cover everything that levels 5 and 6 need, and not to squeeze it.
+  The limit, a factor, chains of three steps, the slope for a weight, the product rule, the direction of the gradient
+  and functions with several inputs got lessons of their own.
+- **Whoever finished `slope-of-a-curve` has finished three lessons now:** `slope-between`, `slope-at-a-place` and `derivative`,
+  which teach what it taught. Progress version 2 does this. The attempts and answers stay in the record. A lesson that
+  was only started is not carried over, because its steps do not exist any more.
+- **ReLU at 0, the sigmoid and softmax wait for level 5.** Level 4 gives only the rules that their slopes are made of.
+- **The prediction of a small network is called z in level 4**, because p is a chance and y the output of any function.

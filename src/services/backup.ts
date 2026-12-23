@@ -130,6 +130,14 @@ type Failure = Extract<ProgressImportResult, { ok: false }>;
 const MIGRATIONS: Readonly<Record<number, (old: Fields) => Fields>> = {
   // Version 1 made the draft final without changing a field.
   0: old => old,
+  // Level 4 split one lesson into three. Whoever finished it has finished these. The attempts stay as they were.
+  1: old => {
+    if (!isObject(old.nodes)) return old;
+    const { 'node.slope-of-a-curve': finished, ...nodes } = old.nodes;
+    if (!isObject(finished) || finished.status !== 'completed') return old;
+    const parts = ['node.slope-between', 'node.slope-at-a-place', 'node.derivative'];
+    return { ...old, nodes: { ...Object.fromEntries(parts.map(id => [id, finished])), ...nodes } };
+  },
 };
 
 /** Brings progress of any known version up to date, and checks every field of the result. */

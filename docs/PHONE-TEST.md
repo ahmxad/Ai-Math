@@ -21,7 +21,7 @@ Do the lessons as a learner would. Give a wrong answer on purpose now and then.
    your finger all the way?
 2. **Arrow** (“An arrow is a list”, first step). Drag the tip. Then scroll the page with your finger beside the arrow.
    Do both work?
-3. **Zoom** (“How steep is it right here?”, step 6). Move the slider. Is it clear that the curve becomes straight?
+3. **Zoom** (“How steep is it right here?”, step 2; it was step 6 in the version of 2026-12-23). Move the slider. Is it clear that the curve becomes straight?
 4. **Reading.** Is any sentence hard to understand, too long, or strange? Note its step number, such as
    "lesson 2, step 8".
 5. **Buttons.** Did you ever tap the wrong thing, or tap twice because nothing seemed to happen?

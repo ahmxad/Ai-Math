@@ -117,7 +117,7 @@ Three layers, none of which replaces another:
 
 1. **SymPy** proves every calculable answer (`npm run verify:answers`).
 2. **Lean 4** proves the general rules listed in `formal/claims.json` (`npm run verify:lean`).
-   18 rules are enough for now: add new ones only in levels 4 to 6.
+   24 rules are enough for now: add new ones only in levels 5 and 6.
    Never call a statement formally verified unless it is in that list and the check passes.
 3. **Fresh AI reviewers** check wording, assumptions and pictures, and the user gives human feedback.
    Never say that a human reviewed something unless the user did.

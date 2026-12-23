@@ -168,6 +168,9 @@ export function describe(visual: VisualSpec, values: Values): string {
     case 'function-graph': {
       const x = values[visual.variable] ?? 0;
       const [first] = visual.functions;
+      const moved = Object.keys(values);
+      // A slider that moves only another curve: the height of the first one stays and says nothing.
+      if (first && moved.length > 0 && ![visual.variable, ...variablesIn(first.expression)].some(id => moved.includes(id))) return '';
       return first ? `At $${visual.variable} = ${formatNumber(x)}$ the height is $${height(first.expression, visual.variable, x)}$` : '';
     }
     case 'coordinate-plane':

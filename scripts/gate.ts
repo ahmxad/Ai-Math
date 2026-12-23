@@ -22,7 +22,6 @@ import type { Lesson, LessonStep, MistakeFeedback, SymbolEntry } from '../src/co
 import { gradeMcq, gradeNumber, gradePair, gradeSlider, gradeSpotError, gradeTapBuild } from '../src/services/grading.ts';
 import { evaluate, parseNumber } from '../src/services/math.ts';
 import { shuffle } from '../src/services/shuffle.ts';
-import { PILOT_LESSONS } from './validate-content.ts';
 
 const letter = (index: number) => String.fromCharCode(65 + index);
 const REVIEWS = 'docs/reviews';
@@ -320,10 +319,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       .filter(name => name.endsWith('.json'))
       .sort()
       .map(name => JSON.parse(readFileSync(join(REVIEWS, name), 'utf8')) as Review);
-    const checked = lessons.filter(({ id }) => !PILOT_LESSONS.has(id));
-    const open = unreviewed(checked, reviews);
+    const open = unreviewed(lessons, reviews);
     for (const problem of open) console.error(problem);
-    const total = checked.flatMap(({ steps }) => steps.filter(isQuestion)).length;
+    const total = lessons.flatMap(({ steps }) => steps.filter(isQuestion)).length;
     console.log(`${reviews.length} reviews, ${total} questions, ${open.length} missing reviews`);
     if (open.length > 0) process.exitCode = 1;
   } else {

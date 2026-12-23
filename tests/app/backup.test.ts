@@ -59,8 +59,36 @@ test('a backup of version 0 is brought up to date without losing anything', () =
   expect(importProgress(JSON.stringify(old), later)).toEqual({
     ok: true,
     migratedFrom: 0,
-    progress: { ...learned, migrations: [{ fromVersion: 0, toVersion: 1, migratedAt: later.toISOString() }] },
+    progress: {
+      ...learned,
+      migrations: [
+        { fromVersion: 0, toVersion: 1, migratedAt: later.toISOString() },
+        { fromVersion: 1, toVersion: 2, migratedAt: later.toISOString() },
+      ],
+    },
   });
+});
+
+test('whoever finished the lesson that was split has finished the lessons that replace it', () => {
+  const migrate = (nodes: object) => {
+    const file = JSON.parse(exportProgress(learned, now));
+    file.progress.schemaVersion = 1;
+    file.progress.nodes = nodes;
+    const result = importProgress(JSON.stringify(file), now);
+    if (!result.ok) throw new Error(result.detail);
+    expect(result.progress.attempts).toEqual(learned.attempts);
+    return result.progress.nodes;
+  };
+  const finished = learned.nodes['node.adding'];
+  const started = { ...finished, status: 'in-progress', completedAt: null };
+  expect(migrate({ 'node.adding': finished, 'node.slope-of-a-curve': finished })).toEqual({
+    'node.adding': finished,
+    'node.slope-between': finished,
+    'node.slope-at-a-place': finished,
+    'node.derivative': finished,
+  });
+  expect(migrate({ 'node.slope-of-a-curve': started })).toEqual({ 'node.slope-of-a-curve': started });
+  expect(migrate({ 'node.adding': finished })).toEqual({ 'node.adding': finished });
 });
 
 test('a version that never existed is refused', () => {

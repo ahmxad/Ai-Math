@@ -1,0 +1,783 @@
+{
+  "id": "lesson.all-slopes-zero",
+  "unitId": "unit.change",
+  "nodeId": "node.all-slopes-zero",
+  "metadata": {
+    "title": "All slopes zero",
+    "summary": "The lowest place of a function with several inputs.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.lowest-place"
+  ],
+  "objectives": [
+    {
+      "id": "objective.all-slopes-zero-1",
+      "statement": "Find the place where the gradient is zero"
+    },
+    {
+      "id": "objective.all-slopes-zero-2",
+      "statement": "Say what a saddle is"
+    },
+    {
+      "id": "objective.all-slopes-zero-3",
+      "statement": "Say why one slope of zero is not enough"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.equals",
+    "symbol.function",
+    "symbol.gradient",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.vector",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "What training looks for",
+      "explanation": "Training looks for weights where the loss is low and the gradient is close to zero. In a model with many weights such a place can be a valley, a flat area or a saddle.",
+      "example": "With the squared error, a model that can only predict one fixed number learns the mean of the right answers."
+    }
+  ],
+  "bookSectionIds": [
+    "section.all-slopes-zero"
+  ],
+  "steps": [
+    {
+      "id": "step.bowl",
+      "type": "story",
+      "prompt": "A bowl of numbers",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with five rows and five columns, like a map of heights. The middle entry is 0. Its neighbours are 1. Further out the numbers grow up to 8 in the corners.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "heights",
+            "rows": [
+              [
+                8,
+                5,
+                4,
+                5,
+                8
+              ],
+              [
+                5,
+                2,
+                1,
+                2,
+                5
+              ],
+              [
+                4,
+                1,
+                0,
+                1,
+                4
+              ],
+              [
+                5,
+                2,
+                1,
+                2,
+                5
+              ],
+              [
+                8,
+                5,
+                4,
+                5,
+                8
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 3,
+          "column": 3
+        }
+      },
+      "body": [
+        "The table shows the heights of $f(x, y) = x^2 + y^2$. The middle is the place $x = 0$, $y = 0$.",
+        "From the middle you go up in every direction. So the middle is the lowest place."
+      ]
+    },
+    {
+      "id": "step.zero-gradient",
+      "type": "story",
+      "prompt": "Every slope must be zero",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with five rows and five columns, like a map of heights. The middle entry is 0. Its neighbours are 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "heights",
+            "rows": [
+              [
+                8,
+                5,
+                4,
+                5,
+                8
+              ],
+              [
+                5,
+                2,
+                1,
+                2,
+                5
+              ],
+              [
+                4,
+                1,
+                0,
+                1,
+                4
+              ],
+              [
+                5,
+                2,
+                1,
+                2,
+                5
+              ],
+              [
+                8,
+                5,
+                4,
+                5,
+                8
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 3,
+          "column": 3
+        }
+      },
+      "body": [
+        "At the lowest place, no small move may lead down. So the slope for $x$ must be $0$, and the slope for $y$ too. As before, this is for functions without corners.",
+        "In short: the gradient is the zero vector.",
+        "For two inputs that gives two equations."
+      ],
+      "latex": "\\nabla f = [2x, 2y] = [0, 0]"
+    },
+    {
+      "id": "step.example",
+      "type": "story",
+      "prompt": "Find the place",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "Take $f(x, y) = x^2 - 4x + y^2$. The slope for $x$ is $2x - 4$. It is $0$ when $x$ is $2$. The slope for $y$ is $2y$. It is $0$ when $y$ is $0$.",
+        "So the only place with a zero gradient is $x = 2$, $y = 0$. Both parts, $x^2 - 4x$ and $y^2$, are valleys like $x^2$, each with one lowest place. So this is the lowest place of all."
+      ],
+      "latex": "\\nabla f = [2x - 4, 2y]"
+    },
+    {
+      "id": "step.find-y",
+      "type": "fill-number",
+      "prompt": "The function $f(x, y) = x^2 - 2x + y^2 + 6y$ has one lowest place. What is $y$ there?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the value of $x$ there.",
+            "misconception": "You may have solved the equation for $x$.",
+            "hint": "Which part of $f$ has a $y$ in it?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $y = 3$ the slope for $y$ is $12$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "Solve $2y + 6 = 0$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $y = -6$ the slope for $y$ is $-6$.",
+            "misconception": "You may have forgotten the $2$ in front of $y$.",
+            "hint": "The slope of $y^2$ is $2y$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The slope for $y$ is not $0$ there.",
+        "misconception": "Look only at the parts with $y$.",
+        "hint": "The slope for $y$ is $2y + 6$. When is it $0$?"
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "y"
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "variable": "y",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "The slope for $y$ is $2y + 6$. It is $0$ when $y$ is $-3$. For $x$ the slope is $2x - 2$, and that gives $x = 1$."
+    },
+    {
+      "id": "step.one-is-not-enough",
+      "type": "story",
+      "prompt": "One zero is not enough",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Graph paper with one arrow from 0, 0. The gradient goes 3 straight up and not to the side.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 0,
+            "y": 3,
+            "label": "$\\nabla f$"
+          }
+        ]
+      },
+      "body": [
+        "Say the gradient is $[0, 3]$. For $x$ the slope is $0$: a small step right or left changes almost nothing.",
+        "But the slope for $y$ is $3$. So with a smaller $y$ you still go down. This is not the lowest place."
+      ]
+    },
+    {
+      "id": "step.still-down",
+      "type": "mcq",
+      "prompt": "At your place the gradient is $[0, -2]$. Which small move surely leads down?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "Make $y$ a little larger",
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "minus-y",
+          "label": "Make $y$ a little smaller",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The slope for $y$ is below zero. So a smaller $y$ brings you up.",
+            "misconception": "You may have read the minus as “go down”.",
+            "hint": "Slope below zero: what happens when $y$ grows?"
+          }
+        },
+        {
+          "id": "along-x",
+          "label": "Make $x$ a little larger",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "For $x$ the slope is $0$: almost nothing changes.",
+            "misconception": "You may have mixed up the two entries.",
+            "hint": "Which entry is not zero?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "None: this is already the lowest place",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "There is still a slope that is not $0$.",
+            "misconception": "You may have looked only at the first entry.",
+            "hint": "At the lowest place both entries must be $0$."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "The slope for $y$ is $-2$. So when $y$ grows a little, the function gets smaller."
+    },
+    {
+      "id": "step.saddle",
+      "type": "story",
+      "prompt": "The saddle",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with five rows and five columns, like a map of heights. The middle entry is 0. To the left and right the numbers grow to 1 and 4. Up and down they fall to minus 1 and minus 4.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "heights",
+            "rows": [
+              [
+                0,
+                -3,
+                -4,
+                -3,
+                0
+              ],
+              [
+                3,
+                0,
+                -1,
+                0,
+                3
+              ],
+              [
+                4,
+                1,
+                0,
+                1,
+                4
+              ],
+              [
+                3,
+                0,
+                -1,
+                0,
+                3
+              ],
+              [
+                0,
+                -3,
+                -4,
+                -3,
+                0
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 3,
+          "column": 3
+        }
+      },
+      "body": [
+        "This table belongs to $f(x, y) = x^2 - y^2$. In the middle both slopes are $0$.",
+        "From the middle to the right or left, the numbers grow. From the middle straight up or down the table, they fall. It has the shape of a saddle on a horse.",
+        "So the gradient is zero, but this is not a lowest place. A place like this, up in one direction and down in another, is called a saddle point."
+      ]
+    },
+    {
+      "id": "step.which-kind",
+      "type": "mcq",
+      "prompt": "For $f(x, y) = 5 - x^2 - y^2$ the gradient is zero at $x = 0$, $y = 0$. What kind of place is it?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "bottom",
+          "label": "A lowest place, because the gradient is zero",
+          "correct": false,
+          "feedback": {
+            "explanation": "A zero gradient alone does not say that.",
+            "misconception": "You may have thought that zero always means the bottom.",
+            "hint": "What is $f$ at $x = 1$, $y = 0$? Is it more or less than $5$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "A top: every small move leads down",
+          "correct": true
+        },
+        {
+          "id": "saddle",
+          "label": "A saddle: up in one direction, down in the other",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both $x^2$ and $y^2$ are taken away here.",
+            "misconception": "You may have seen a minus and thought of $x^2 - y^2$.",
+            "hint": "What happens when only $x$ changes? And when only $y$ changes?"
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "No special place: the height is $5$, not $0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The height does not matter. The slopes do.",
+            "misconception": "You may have mixed up how high and how steep.",
+            "hint": "What happens to $5 - x^2 - y^2$ when you walk away from $0$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the kind of a place where all slopes are zero."
+      },
+      "whyCorrect": "$x^2$ and $y^2$ are never below zero, and both are taken away from $5$. So every move away from the middle makes the result smaller."
+    },
+    {
+      "id": "step.big-models",
+      "type": "story",
+      "prompt": "What this means for large models",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with five rows and five columns, like a map of heights. In the middle is a saddle: up to both sides, down in the other direction.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "heights",
+            "rows": [
+              [
+                0,
+                -3,
+                -4,
+                -3,
+                0
+              ],
+              [
+                3,
+                0,
+                -1,
+                0,
+                3
+              ],
+              [
+                4,
+                1,
+                0,
+                1,
+                4
+              ],
+              [
+                3,
+                0,
+                -1,
+                0,
+                3
+              ],
+              [
+                0,
+                -3,
+                -4,
+                -3,
+                0
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 3,
+          "column": 3
+        }
+      },
+      "body": [
+        "A large model has billions of weights. At a lowest place, the loss may not go down in any one of these directions. In a saddle, at least one direction still goes down.",
+        "Studies of large networks suggest that many places with a small gradient are saddles or flat areas.",
+        "Training rarely finds the very lowest place. That is fine: a place with a low loss is good enough."
+      ]
+    },
+    {
+      "id": "step.best-bias",
+      "type": "fill-number",
+      "prompt": "A model always predicts the same number $b$, whatever the input is. For three examples the right answers are $1$, $2$ and $9$. The loss is $f(b) = (b - 1)^2 + (b - 2)^2 + (b - 9)^2$. Which $b$ gives the smallest loss?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is $1 + 2 + 9$.",
+            "misconception": "You may have forgotten that each square brings a $2b$.",
+            "hint": "The slope is $6b - 24$. When is it $0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ lies in the middle between $1$ and $9$.",
+            "misconception": "You may have left out the answer $2$.",
+            "hint": "All three examples count."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the answer in the middle.",
+            "misconception": "You may have made only one example perfect.",
+            "hint": "The answer $9$ is far away, so its square pulls hard."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $0$ all predictions are too small.",
+            "misconception": "You may have looked for a loss of $0$.",
+            "hint": "For which $b$ do all pulls cancel?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The slope of the loss is not $0$ there.",
+        "misconception": "Find the slope of each square. Then add them.",
+        "hint": "The slopes are $2(b - 1)$, $2(b - 2)$ and $2(b - 9)$. When is their sum $0$?"
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "var",
+                    "name": "b"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "var",
+                    "name": "b"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "var",
+                    "name": "b"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "variable": "b",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "The slope is $2(b - 1) + 2(b - 2) + 2(b - 9)$. That is $6b - 24$, and it is $0$ when $b$ is $4$. This is the mean of $1$, $2$ and $9$: all errors pull, and the pulls cancel."
+    }
+  ]
+}

@@ -1,0 +1,720 @@
+{
+  "id": "lesson.its-own-slope",
+  "unitId": "unit.change",
+  "nodeId": "node.its-own-slope",
+  "metadata": {
+    "title": "Its own slope",
+    "summary": "The curve of $e^x$ is always as steep as it is high.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.slopes-add"
+  ],
+  "objectives": [
+    {
+      "id": "objective.its-own-slope-1",
+      "statement": "Find the derivative of $e^x$ and of $4e^x$"
+    },
+    {
+      "id": "objective.its-own-slope-2",
+      "statement": "Say what is special about $e$"
+    },
+    {
+      "id": "objective.its-own-slope-3",
+      "statement": "Say why this saves work in AI"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.function",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "One result, used twice",
+      "explanation": "Many formulas in AI contain $e^x$. Its slope is the same number again. So training can reuse a result that it already has.",
+      "example": "For the score $2$, both $e^x$ and its slope are about $7.39$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.its-own-slope"
+  ],
+  "rules": [
+    {
+      "latex": "f(x) = e^x, \\quad f'(x) = e^x",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "variable": "x",
+        "expected": {
+          "op": "exp",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.two-power",
+      "type": "story",
+      "prompt": "The slope of $2^x$",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for the function 2 to the power of x, at the places 0, 1, 2 and 3. Heights: 1, 2, 4 and 8. Slopes, rounded: 0.69, 1.39, 2.77 and 5.55.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "height, slope",
+            "rows": [
+              [
+                1,
+                2,
+                4,
+                8
+              ],
+              [
+                0.69,
+                1.39,
+                2.77,
+                5.55
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Look at $2^x$ at the places $0$, $1$, $2$ and $3$. The upper row shows the heights, the lower row the slopes, rounded.",
+        "With each step the height doubles, and so does the slope. The slope is always about $0.69$ times the height. ($0.69$ is rounded too.)"
+      ]
+    },
+    {
+      "id": "step.perfect",
+      "type": "story",
+      "prompt": "A base without a strange factor",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The curve of e to the power of x. A ball sits at 0, 1. The tangent there climbs 1 for one step to the right.",
+        "interactive": true,
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "variable": "x",
+        "at": 0,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "body": [
+        "For the base $3$ the factor is about $1.10$. Somewhere between $2$ and $3$ lies a base for which it is exactly $1$. This base is $e$, about $2.718$.",
+        "So for $e^x$ the slope at each place is the height. Move the ball. Go one step to the right: the tangent climbs exactly as much as the ball is high."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "The simplest rule",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The curve of e to the power of x. A ball sits at 0, 1. The tangent there climbs 1 for one step to the right.",
+        "interactive": false,
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "variable": "x",
+        "at": 0,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "body": [
+        "$e^x$ is its own derivative. This holds for every $x$.",
+        "Here we do not show why such a base exists. But once you know the number $e$, you can use the rule."
+      ],
+      "latex": "f(x) = e^x, \\quad f'(x) = e^x"
+    },
+    {
+      "id": "step.at-zero",
+      "type": "fill-number",
+      "prompt": "Let $f(x) = 4e^x + x$. What is $f'(0)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the slope of $4e^x$ alone.",
+            "misconception": "You may have lost the second part, or worked out the height.",
+            "hint": "What is the slope of $x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the slope of $x$ alone.",
+            "misconception": "You may have thought that $e^0$ is $0$.",
+            "hint": "Any number except $0$ to the power of $0$ is $1$. So what is $4e^0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ is the place, not the slope.",
+            "misconception": "You may have thought that everything is $0$ there.",
+            "hint": "What is $e^0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at $0$.",
+        "misconception": "There are two parts. Take one after the other.",
+        "hint": "The derivative is $4e^x + 1$. What is $e^0$?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "x"
+                  }
+                }
+              ]
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        },
+        "variable": "x",
+        "at": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The $4$ stays as a factor, and $x$ has the slope $1$. So the derivative is $4e^x + 1$. $e^0$ is $1$, so this is $4 + 1 = 5$."
+    },
+    {
+      "id": "step.which-derivative",
+      "type": "mcq",
+      "prompt": "Which one is the derivative of $e^x + x^2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "power",
+          "label": "$x e^{x - 1} + 2x$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "sub",
+                      "left": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "In $e^x$ the $x$ stands on top. The rule for powers does not fit here.",
+            "misconception": "You may have brought the $x$ down.",
+            "hint": "What is the slope of $e^x$ at each place?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$e^x + 2x$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "lost",
+          "label": "$2x$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$e^x$ is not a fixed number. It changes with $x$.",
+            "misconception": "You may have thought that $e^x$ disappears, because $e$ is a fixed number.",
+            "hint": "Is the curve of $e^x$ level?"
+          }
+        },
+        {
+          "id": "both",
+          "label": "$e^x + x^2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Only $e^x$ is its own derivative.",
+            "misconception": "You may have left both parts as they are.",
+            "hint": "What is the slope of $x^2$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "derivative",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "variable": "x",
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$e^x$ stays $e^x$, and $x^2$ gives $2x$. The slopes of a sum are added."
+    },
+    {
+      "id": "step.growth",
+      "type": "story",
+      "prompt": "The more, the faster",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The curve of e to the power of x. A ball sits at 1, on a height of about 2.7. The tangent there climbs about 2.7 for one step to the right.",
+        "interactive": false,
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "body": [
+        "Slope equal to height means: the higher the curve already is, the faster it grows.",
+        "$e^x$ is never zero or below. So its slope is never zero or below either."
+      ]
+    },
+    {
+      "id": "step.everywhere",
+      "type": "mcq",
+      "prompt": "What is true for the curve of $e^x$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "It is equally steep everywhere.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then it would be a straight line.",
+            "misconception": "You may have read “its own slope” as “always the same slope”.",
+            "hint": "Is it as steep at $x = -2$ as at $x = 2$?"
+          }
+        },
+        {
+          "id": "flat",
+          "label": "Far left it falls a little, then it climbs.",
+          "correct": false,
+          "feedback": {
+            "explanation": "It gets very flat there, but it still climbs.",
+            "misconception": "You may have mixed up a small slope and a slope below zero.",
+            "hint": "Can $e^x$ ever be below zero? The slope is the same number."
+          }
+        },
+        {
+          "id": "right",
+          "label": "It climbs, also far left.",
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "Its slope is $0$ at $x = 0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "At $x = 0$ the height is $e^0 = 1$, and so is the slope.",
+            "misconception": "You may have thought of $x^2$, which is flat at $0$.",
+            "hint": "How high is the curve at $0$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what it means that the slope and the height are the same number."
+      },
+      "whyCorrect": "Slope and height are the same number at each place. The height $e^x$ is always above zero, so the slope is too. Far left it is tiny, but the curve still climbs."
+    },
+    {
+      "id": "step.scores",
+      "type": "story",
+      "prompt": "Why AI likes it",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two rows for the scores 2, 0 and minus 1. The upper row has e to the power of each score: 7.39, 1 and 0.37. The lower row has the slopes: again 7.39, 1 and 0.37.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$e$ to the score",
+            "rows": [
+              [
+                7.39,
+                1,
+                0.37
+              ]
+            ]
+          },
+          {
+            "label": "slope",
+            "rows": [
+              [
+                7.39,
+                1,
+                0.37
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A chatbot takes $e$ to the power of each score, to get numbers above zero.",
+        "In training, it also needs the slopes of these numbers. They are there already: each slope is the number itself. The program keeps the result and uses it twice."
+      ]
+    },
+    {
+      "id": "step.use-again",
+      "type": "fill-number",
+      "prompt": "For a score $x = 2$, a program has already worked out $e^x \\approx 7.39$. Now it needs the slope of $10e^x + 5x$ at this place. How large is it? Work with $7.39$.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 789,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 739,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$73.9$ is the slope of the first part.",
+            "misconception": "You may have lost the second part.",
+            "hint": "What is the slope of $5x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 839,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$83.9$ is the height at this place.",
+            "misconception": "You may have worked out $5 \\cdot 2$ for the second part.",
+            "hint": "The slope of $5x$ is the same everywhere."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1239,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$12.39$ is $7.39 + 5$.",
+            "misconception": "You may have lost the factor $10$.",
+            "hint": "What happens to a factor in front of a function?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at this place.",
+        "misconception": "You do not have to work out any power.",
+        "hint": "The slope of $10e^x$ is $10e^x$. The slope of $5x$ is $5$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 739,
+                  "den": 100
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 789,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The slope of $10e^x$ is $10e^x$, about $73.9$. The slope of $5x$ is $5$. Together that is about $78.9$."
+    }
+  ]
+}
