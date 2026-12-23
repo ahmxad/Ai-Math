@@ -111,7 +111,7 @@ export function toLatex(expr: Expr): string {
     case 'abs':
       return `|${toLatex(expr.arg)}|`;
     case 'log':
-      return `${expr.base ? `\\log_{${toLatex(expr.base)}}` : '\\ln'}(${toLatex(expr.arg)})`;
+      return `${expr.base ? `\\log_{${toLatex(expr.base)}}` : '\\log'}(${toLatex(expr.arg)})`;
     case 'max':
     case 'min':
       return `\\${expr.op}(${expr.args.map(toLatex).join(', ')})`;
