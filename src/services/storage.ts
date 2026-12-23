@@ -1,10 +1,12 @@
 import { Dexie, type EntityTable } from 'dexie';
 import { PROGRESS_SCHEMA_VERSION, type LearnerProgress } from '../contracts/progress.ts';
+import { upgradeProgress } from './backup.ts';
 import { newProgress } from './progress.ts';
 
 interface SavedProgress {
   readonly id: 'learner';
   readonly schemaVersion: number;
+  /** In the shape of its own `schemaVersion`, which an older app may have written. */
   readonly progress: LearnerProgress;
 }
 
@@ -14,10 +16,10 @@ db.version(1).stores({ progress: 'id' });
 /** Data from a newer app version must be left alone, never overwritten. */
 function read(saved: SavedProgress | undefined): LearnerProgress {
   if (!saved) return newProgress(new Date());
-  if (saved.schemaVersion !== PROGRESS_SCHEMA_VERSION) {
-    throw new Error(`Saved progress has version ${saved.schemaVersion}, this app reads ${PROGRESS_SCHEMA_VERSION}`);
-  }
-  return saved.progress;
+  if (saved.schemaVersion === PROGRESS_SCHEMA_VERSION) return saved.progress;
+  const upgraded = upgradeProgress({ ...saved.progress }, new Date());
+  if (!upgraded.ok) throw new Error(upgraded.detail);
+  return upgraded.progress;
 }
 
 export const loadProgress = async (): Promise<LearnerProgress> => read(await db.progress.get('learner'));

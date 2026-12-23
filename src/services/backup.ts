@@ -123,25 +123,56 @@ export function exportProgress(progress: LearnerProgress, now: Date): string {
   return JSON.stringify(file, null, 2);
 }
 
+type Fields = Record<string, unknown>;
+type Failure = Extract<ProgressImportResult, { ok: false }>;
+
+/** Each entry turns the version of its key into the next one. Never change one that was released. */
+const MIGRATIONS: Readonly<Record<number, (old: Fields) => Fields>> = {
+  // Version 1 made the draft final without changing a field.
+  0: old => old,
+};
+
+/** Brings progress of any known version up to date, and checks every field of the result. */
+export function upgradeProgress(saved: Fields, now: Date): ProgressImportResult {
+  const fail = (reason: Failure['reason'], detail: string): Failure => ({ ok: false, reason, detail });
+  const from = saved.schemaVersion;
+  if (typeof from === 'number' && from > PROGRESS_SCHEMA_VERSION) {
+    return fail('newer-version', 'This backup was made by a newer version of the app. Update the app and try again.');
+  }
+  let progress = saved;
+  for (let version = from as number; version < PROGRESS_SCHEMA_VERSION; version++) {
+    const migrate = MIGRATIONS[version];
+    if (!migrate) break; // Not a version that ever existed: the check below says so.
+    const record: MigrationRecord = { fromVersion: version, toVersion: version + 1, migratedAt: now.toISOString() };
+    const old = migrate(progress);
+    const migrations = Array.isArray(old.migrations) ? [...old.migrations, record] : old.migrations;
+    progress = { ...old, schemaVersion: version + 1, migrations };
+  }
+  const problem = checkProgress(progress, 'progress');
+  if (problem) return fail('invalid-data', `This backup is damaged and was not used (${problem}).`);
+  // Every field was checked above.
+  return {
+    ok: true,
+    progress: progress as unknown as LearnerProgress,
+    migratedFrom: progress === saved ? null : (from as number),
+  };
+}
+
 /** Reads a backup. The file may come from anywhere, so every field is checked. */
-export function importProgress(source: string): ProgressImportResult {
-  const fail = (reason: Extract<ProgressImportResult, { ok: false }>['reason'], detail: string) =>
-    ({ ok: false, reason, detail }) as const;
+export function importProgress(source: string, now: Date): ProgressImportResult {
+  const fail = (reason: Failure['reason']): Failure => ({
+    ok: false,
+    reason,
+    detail: 'This file is not an AI Math Quest backup.',
+  });
   let file: unknown;
   try {
     file = JSON.parse(source);
   } catch {
-    return fail('not-json', 'This file is not an AI Math Quest backup.');
+    return fail('not-json');
   }
   if (!isObject(file) || file.format !== 'ai-math-quest-progress' || !isObject(file.progress)) {
-    return fail('wrong-format', 'This file is not an AI Math Quest backup.');
+    return fail('wrong-format');
   }
-  const version = file.progress.schemaVersion;
-  if (typeof version === 'number' && version > PROGRESS_SCHEMA_VERSION) {
-    return fail('newer-version', 'This backup was made by a newer version of the app. Update the app and try again.');
-  }
-  const problem = checkProgress(file.progress, 'progress');
-  if (problem) return fail('invalid-data', `This backup is damaged and was not used (${problem}).`);
-  // Every field was checked above.
-  return { ok: true, progress: file.progress as unknown as LearnerProgress, migratedFrom: null };
+  return upgradeProgress(file.progress, now);
 }

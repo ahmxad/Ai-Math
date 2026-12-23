@@ -38,3 +38,14 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   show a few reading steps again. That is a useful reminder, not a loss.
 - **The browser tests have their own Vite cache** (`VITE_CACHE_DIR`). Vite allows one dev server for each
   cache, and `npm run dev` may be running.
+
+## Stage 2, 2026-12-23
+
+- **One standard.** `PEDAGOGY.md` became part of [LESSON-STANDARD.md](LESSON-STANDARD.md), so that no rule is
+  written down twice.
+- **Version 1 of both contracts.** The app was never released, but a browser that tried it may hold
+  progress of version 0. It is migrated, and the old data is only replaced by the next successful save.
+- **The solver's sheet is compared by a program**, with the same grading code as the app. The session only
+  looks at differences.
+- **Symbols must be taught before they are used.** Validation enforces it in strict mode, because the pilot
+  lessons use symbols that no lesson teaches. It becomes a normal check when level 0 replaces them.

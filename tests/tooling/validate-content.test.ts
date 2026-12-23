@@ -31,6 +31,7 @@ test('accepts valid content, also in strict mode', async () => {
 });
 
 const LESSON = 'lessons/adding.json';
+const ONE_PLUS_TWO = JSON.parse(readFileSync(join(VALID, LESSON), 'utf8')).steps[3].verification.check;
 const CONCEPTUAL = { kind: 'conceptual', rationale: 'Fixture.' };
 
 test.concurrent.each<[name: string, file: string, pointer: string, value: unknown, expected: RegExp]>([
@@ -76,6 +77,9 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
   ['calculable lines marked conceptual', LESSON, 'steps/7/verification', CONCEPTUAL, /#\/steps\/7: is calculable/],
   ['choice without a value', LESSON, 'steps/1/choices/1/value', undefined, /every choice needs a `value`/],
   ['line without a check', LESSON, 'steps/7/lines/0/check', undefined, /every line and the correction need a `check`/],
+  ['build mistake without a check', LESSON, 'steps/3/mistakes/0/check', undefined, /every mistake needs a `check`, or null/],
+  ['symbol that is not listed', LESSON, 'introducesSymbolId', null, /shows "symbol\.plus" but does not list it/],
+  ['rule that no step shows', LESSON, 'rules', [{ latex: 'a + b = b + a', check: ONE_PLUS_TWO }], /no step shows "a \+ b = b \+ a"/],
   ['unknown token in the answer', LESSON, 'steps/3/answers/0', ['three'], /token "three" does not exist/],
   // Shape, from the TypeScript contracts
   ['step without a visual', LESSON, 'steps/0/visual', undefined, /does not match Lesson/],
@@ -88,6 +92,20 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
 test.concurrent('two correct choices are rejected', async () => {
   const correct = { id: 'b', label: '$3$', value: { op: 'rat', num: 3, den: 1 }, correct: true };
   expect((await problemsAfter(LESSON, 'steps/1/choices/1', correct)).join('\n')).toMatch(/exactly one choice/);
+});
+
+test.concurrent('strict mode rejects a symbol that no earlier lesson teaches', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'content-'));
+  try {
+    cpSync(VALID, dir, { recursive: true });
+    const file = join(dir, LESSON);
+    const lesson = JSON.parse(readFileSync(file, 'utf8'));
+    writeFileSync(file, JSON.stringify({ ...lesson, introducesSymbolId: null, usesSymbolIds: ['symbol.plus'] }));
+    expect((await validateContent(dir)).problems).toEqual([]);
+    expect((await validateContent(dir, true)).problems.join('\n')).toMatch(/no lesson before this one teaches "symbol\.plus"/);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
 });
 
 test('the command reports invalid content and fails', () => {

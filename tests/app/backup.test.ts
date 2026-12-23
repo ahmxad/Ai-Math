@@ -21,26 +21,26 @@ const learned: LearnerProgress = {
 };
 
 test('a backup restores exactly what was saved', () => {
-  expect(importProgress(exportProgress(learned, now))).toEqual({ ok: true, progress: learned, migratedFrom: null });
+  expect(importProgress(exportProgress(learned, now), now)).toEqual({ ok: true, progress: learned, migratedFrom: null });
 });
 
 test('files that are not backups are refused', () => {
-  expect(importProgress('hello')).toMatchObject({ ok: false, reason: 'not-json' });
+  expect(importProgress('hello', now)).toMatchObject({ ok: false, reason: 'not-json' });
   for (const source of ['[]', 'null', '{}', '{"format":"other","progress":{}}']) {
-    expect(importProgress(source), source).toMatchObject({ ok: false, reason: 'wrong-format' });
+    expect(importProgress(source, now), source).toMatchObject({ ok: false, reason: 'wrong-format' });
   }
 });
 
 test('a backup from a newer app is refused, not guessed at', () => {
   const newer = exportProgress({ ...learned, schemaVersion: 99 } as unknown as LearnerProgress, now);
-  expect(importProgress(newer)).toMatchObject({ ok: false, reason: 'newer-version' });
+  expect(importProgress(newer, now)).toMatchObject({ ok: false, reason: 'newer-version' });
 });
 
 test('damaged data is refused, and the message says where the damage is', () => {
   const damage = (change: (progress: any) => void) => { // any: the point is to break the type
     const file = JSON.parse(exportProgress(learned, now));
     change(file.progress);
-    const result = importProgress(JSON.stringify(file));
+    const result = importProgress(JSON.stringify(file), now);
     return result.ok ? 'accepted' : result.detail;
   };
   expect(damage(progress => delete progress.nodes)).toContain('progress.nodes');
@@ -49,4 +49,24 @@ test('damaged data is refused, and the message says where the damage is', () => 
   expect(damage(progress => (progress.attempts[0].startedAt = 'yesterday'))).toContain('attempts[0].startedAt');
   expect(damage(progress => (progress.reviews[0].subject = { kind: 'cat' }))).toContain('reviews[0].subject.kind');
   expect(damage(progress => (progress.xp = -1))).toContain('progress.xp');
+});
+
+test('a backup of version 0 is brought up to date without losing anything', () => {
+  const later = new Date('2026-12-24T08:00:00.000Z');
+  const old = JSON.parse(exportProgress(learned, now));
+  old.contractVersion = 0;
+  old.progress.schemaVersion = 0;
+  expect(importProgress(JSON.stringify(old), later)).toEqual({
+    ok: true,
+    migratedFrom: 0,
+    progress: { ...learned, migrations: [{ fromVersion: 0, toVersion: 1, migratedAt: later.toISOString() }] },
+  });
+});
+
+test('a version that never existed is refused', () => {
+  for (const schemaVersion of [-1, 0.5, '0', null]) {
+    const file = JSON.parse(exportProgress(learned, now));
+    file.progress.schemaVersion = schemaVersion;
+    expect(importProgress(JSON.stringify(file), now), String(schemaVersion)).toMatchObject({ ok: false, reason: 'invalid-data' });
+  }
 });

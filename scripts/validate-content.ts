@@ -27,6 +27,7 @@ import type {
   SymbolEntry,
   Unit,
 } from '../src/contracts/curriculum.ts';
+import { symbolsIn } from '../src/services/text.ts';
 import { unspokenCommands } from '../src/services/speech.ts';
 
 const REPO = resolve(import.meta.dirname, '..');
@@ -77,7 +78,7 @@ export async function validateContent(contentDir: string, strict = false): Promi
   const files = loadFiles(contentDir, problems);
   problems.push(...(await checkShapes(files)));
   // The checks below trust the contract types, so they only run on well-shaped content.
-  if (problems.length === 0) problems.push(...checkMeaning(files));
+  if (problems.length === 0) problems.push(...checkMeaning(files, strict));
   if (strict) {
     for (const [, type] of FILE_TYPES) {
       if (!files.some(file => file.type === type)) {
@@ -160,7 +161,7 @@ async function checkShapes(files: readonly ContentFile[]): Promise<string[]> {
   }
 }
 
-function checkMeaning(files: readonly ContentFile[]): string[] {
+function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] {
   const problems: string[] = [];
   const report = (file: string, at: string, message: string) =>
     problems.push(`${file}#${at}: ${message}`);
@@ -285,6 +286,29 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
       if (declared.has(id) && !ancestors(data.nodeId).has(id)) {
         report(file, `/prerequisiteLessonIds/${i}`, `"${id}" does not come before this lesson on the map`);
       }
+    });
+  }
+
+  // --- symbols: listed by the lesson that shows them, and taught before
+  const entries = symbols.map(({ data }) => data);
+  const taughtBy = new Map(lessons.map(({ data }) => [data.introducesSymbolId, data.id]));
+  for (const { file, data } of lessons) {
+    const listed = new Set([data.introducesSymbolId, ...data.usesSymbolIds]);
+    const shown = new Set([...formulasIn(data, '')].flatMap(({ latex }) => symbolsIn(latex ?? '', entries)));
+    for (const { id } of shown) if (!listed.has(id)) report(file, '/usesSymbolIds', `shows "${id}" but does not list it`);
+    // shortcut: only strict while the pilot lessons use symbols that no lesson teaches, always once level 0 is done.
+    if (!strict) continue;
+    data.usesSymbolIds.forEach((id, i) => {
+      const teacher = taughtBy.get(id);
+      if (!teacher || !ancestors(data.nodeId).has(teacher)) {
+        report(file, `/usesSymbolIds/${i}`, `no lesson before this one teaches "${id}"`);
+      }
+    });
+  }
+  for (const { file, data } of lessons) {
+    const shown = [...formulasIn(data.steps, '')].map(({ latex }) => latex);
+    data.rules?.forEach((rule, i) => {
+      if (!shown.includes(rule.latex)) report(file, `/rules/${i}`, `no step shows "${rule.latex}"`);
     });
   }
 
@@ -475,6 +499,9 @@ function stepProblems(step: LessonStep): string[] {
       const accepted = new Set(step.answers.map(order => order.join('\n')));
       if (step.mistakes.some(mistake => accepted.has(mistake.order.join('\n')))) {
         problems.push('an accepted answer is also listed as a mistake');
+      }
+      if (step.verification.kind === 'machine' && step.mistakes.some(mistake => mistake.check === undefined)) {
+        problems.push('every mistake needs a `check`, or null when it says nothing, when verification is "machine"');
       }
       if (step.verification.kind === 'conceptual' && isCalculation(step.answers[0].map(id => labels.get(id)).join(' '))) {
         problems.push(needsMachineCheck);

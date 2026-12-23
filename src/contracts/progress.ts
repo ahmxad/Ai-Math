@@ -1,5 +1,5 @@
 /**
- * Learner progress contracts, DRAFT version 0.
+ * Learner progress contracts, version 1.
  *
  * Plain JSON, stored locally. This describes what is saved, not game rules: how much XP
  * a lesson gives or when a level is reached is decided elsewhere. There is deliberately
@@ -15,8 +15,8 @@ import type {
   SymbolId,
 } from './curriculum.ts';
 
-/** Bump on every incompatible change to `LearnerProgress`, together with a migration. */
-export const PROGRESS_SCHEMA_VERSION = 0;
+/** Bump on every incompatible change to `LearnerProgress`, together with a migration in `backup.ts`. */
+export const PROGRESS_SCHEMA_VERSION = 1;
 
 /** UTC instant, for example `2026-01-31T09:30:00.000Z`. */
 export type IsoDateTime = string;

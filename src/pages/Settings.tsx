@@ -93,7 +93,7 @@ function Backup() {
     const file = input.files?.[0];
     if (!file) return;
     setRestored(false);
-    setFound(importProgress(await file.text()));
+    setFound(importProgress(await file.text(), new Date()));
     // So that choosing the same file again is noticed.
     input.value = '';
   };

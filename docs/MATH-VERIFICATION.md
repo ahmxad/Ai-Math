@@ -54,6 +54,11 @@ Solving x + 2 = 5:
 }
 ```
 
+Every formula with variables is also tried at random numbers, the same ones in every run. That is a second
+opinion which does not trust SymPy's algebra.
+
+A lesson lists each general rule that it states in `rules`, with a check. Its `latex` must appear in a step.
+
 ## What is tied together
 
 A correct check is worthless if the lesson shows something else, so the verifier also proves that:
@@ -61,6 +66,8 @@ A correct check is worthless if the lesson shows something else, so the verifier
 - **fill-number**: `answer` is the proven result, and no listed mistake is;
 - **mcq**: the correct choice has the proven value and no other choice does;
 - **match-pairs**: each left side equals its own right side and no other;
+- **tap-build**: the statement is true, and each listed mistake is false. A mistake that says nothing, such
+  as "+ 1 =", has `check: null`. Compare by hand that the pieces say what the check says;
 - **slider-lab**: every target is the proven result, the sliders can reach it and every listed
   mistake, and no mistake is a right answer;
 - **spot-error**: the marked line is false, its correction is true, and so are all others.
