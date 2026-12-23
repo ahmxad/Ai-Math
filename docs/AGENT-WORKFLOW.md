@@ -6,8 +6,9 @@ subagent produces. The user talks only to this session.
 ## Branches
 
 - One branch per stage or level, in the original checkout: `stage-1`, `level-0`. No worktrees.
-- Merge into local `main` with `git merge --no-ff` when `npm run check` and `npm run test:e2e` pass on
-  the branch. Never squash. Then run both again only if `main` had moved.
+- Merge into local `main` with `git merge --no-ff` when the full `npm run check` and `npm run test:e2e`
+  pass on the phone and `npm run verify:lean` on the laptop, all on the branch. Before a commit, only the relevant
+  checks. Never squash. Then run both again only if `main` had moved.
 - Never delete a branch or worktree with unmerged or uncommitted work without asking.
 
 ## Subagents

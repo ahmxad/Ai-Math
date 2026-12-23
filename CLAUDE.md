@@ -22,8 +22,9 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 ## Commands
 
 `npm run setup` prepares a checkout and is required once in every new worktree.
-`npm run check` must pass before every commit; `npm run test:e2e` before every
-merge into `main`. Heavy commands run on the phone: `npm run remote -- <command>`. What runs where is
+Before every commit, run the checks that are relevant to the change. Before every merge into
+`main`, the full `npm run check` and `npm run test:e2e` must pass on the phone, and
+`npm run verify:lean` on the laptop, because the phone has no Lean. Heavy commands run on the phone: `npm run remote -- <command>`. What runs where is
 in [docs/STATE.md](docs/STATE.md).
 All scripts are in `package.json`.
 
@@ -109,10 +110,14 @@ Three layers, none of which replaces another:
 2. **Lean 4** proves the general rules listed in `formal/claims.json` (`npm run verify:lean`).
    18 rules are enough for now: add new ones only in levels 4 to 6.
    Never call a statement formally verified unless it is in that list and the check passes.
-3. **A person** reviews wording, assumptions and pictures. No tool can.
+3. **Fresh AI reviewers** check wording, assumptions and pictures, and the user gives human feedback.
+   Never say that a human reviewed something unless the user did.
 
 Store mathematics as typed expression trees, exact and rational, never as code or floats.
 A question marked `conceptual` must have nothing to calculate.
+
+All lessons, examples, questions and pictures are original. Never copy or closely paraphrase a book,
+course or website. State in the app that it was made with AI assistance.
 
 ## D. Offline first
 
@@ -166,7 +171,9 @@ branches, merging into local `main`, tests and builds, fixing defects, editing a
 
 **Never without explicit approval:** starting the next stage or level, pushing, deploying, changing GitHub settings, deleting user
 files, deleting a branch or worktree with unmerged or uncommitted work, rewriting history (amend,
-rebase, squash, `reset --hard`, force-push), `clean -fd`, or `sudo`.
+rebase, squash, `reset --hard`, force-push), or `clean -fd`.
+
+**`sudo`** is allowed only inside the phone's Linux VM, never on the laptop.
 
 ## H. Commits
 

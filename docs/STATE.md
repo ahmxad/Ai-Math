@@ -6,10 +6,12 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0, 1 and 2 are finished, passed the whole gate and are merged. Level 3 is **not approved**.
+- **Stage:** 3, build the course. Levels 0, 1 and 2 are merged. Level 1 passed the whole gate. Levels 0 and 2 have
+  a few questions that changed after their last review: [PLAN.md](../PLAN.md) lists them. Level 3 is **not approved**.
 - **Branch:** all finished work is in `main`. The branch `level-3` is paused: it has one commit,
   a chart of chances, and no lessons. Spoken notation of chance (`speech.ts`, `text.ts` and their tests) is not committed yet.
-- **Next action:** none until the user approves level 3 and says what happens to its branch. Then: level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
+- **Next action:** close the gates of levels 0 and 2 with a fresh solver and examiner for the questions listed in
+  [PLAN.md](../PLAN.md). Level 3 starts only after that, and only when the user approves it and says what happens to its branch. Then: level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
   need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
   then merge into local `main`, report, and stop. Levels 4 to 7 and Stages 4 and 5 of [PLAN.md](../PLAN.md) each
   need approval too.
@@ -35,8 +37,9 @@ without `.git`.
 | Phone | full check without Lean, builds, browser tests, screenshots | `npm run remote -- <command>` |
 | Laptop | editing, Git, Lean, small tests for the file that changed | `npm run verify:lean`, `npx vitest run <file>` |
 
-- Before a commit: `npm run remote -- npm run check -- --skip=verify:lean`, and beside it `npm run verify:lean` here.
-  Before a merge also `npm run remote -- npm run test:e2e`. Lean is not installed on the phone, so its part of the
+- Before a commit: the checks that are relevant to the change. Before a merge into `main`:
+  `npm run remote -- npm run check -- --skip=verify:lean`, `npm run remote -- npm run test:e2e`, and
+  `npm run verify:lean` here. Lean is not installed on the phone, so its part of the
   check must pass on the laptop: no check is skipped.
 - `scripts/remote-run.sh` copies the working tree, installs dependencies when a lockfile changed, runs one command
   at a time, and returns its exit code. `test-results/` and `reports/` come back. Write screenshots to
@@ -83,7 +86,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   on the pilot: the solver matched all 16 answers, the beginner found no High, the examiner found no Critical
   and two High problems. Both are fixed.
 
-- **Level 0, Numbers.** 25 lessons, each through the gate. Lessons 14 to 25 took two rounds: the first found one
+- **Level 0, Numbers.** 25 lessons. Gate still open for the questions listed in [PLAN.md](../PLAN.md). Lessons 14 to 25 took two rounds: the first found one
   Critical and three High problems, the second one Critical (a subtitle without its condition). All are fixed.
   In the last round the solver matched every answer. The last corrections were checked by SymPy, by the
   validator and by reading, not by another reviewer.
@@ -108,8 +111,8 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: some number lines beside a question say nothing about it, and symbol help sometimes
     names a meaning that comes later.
 
-- **Level 2, Vectors and matrices.** 20 lessons with 101 questions, each through the whole gate, and their summaries in
-  the Book.
+- **Level 2, Vectors and matrices.** 20 lessons with 101 questions, and their summaries in the Book. Gate still
+  open for the questions listed in [PLAN.md](../PLAN.md).
   - Checks: `npm run check` on the phone: 8 of 8 with 243 tests, 354 answers proved by SymPy and 3921 wrong methods tried on
     322 questions of all levels. Lean on the laptop: 18 rules. `npm run test:e2e` on the phone: 114 of 114, 3.5 minutes.
   - Solver: fresh ones answered all 100 questions of the first version, and later every question that changed, in five
