@@ -194,7 +194,7 @@
         "For the weight, multiply $4$ by $a$: $4 \\cdot 6 = 24$. This is for training.",
         "For $a$, multiply $4$ by the weight $w_2$. We carry this result on to layer $1$."
       ],
-      "latex": "\\frac{\\partial f}{\\partial a} = 4 \\cdot 5 = 20"
+      "latex": "\\frac{\\partial f}{\\partial w_2} = 24, \\quad \\frac{\\partial f}{\\partial a} = 4 \\cdot 5 = 20"
     },
     {
       "id": "step.second-weight",
@@ -357,7 +357,7 @@
         ]
       },
       "body": [
-        "Back to the first network, with $x = 3$. Now comes layer $1$: $a = w_1 x$. The slope $20$ arrives from behind. For the weight, multiply it by the input $x$.",
+        "Back to the first network, with $x = 3$. Now comes layer $1$: $a = w_1 x$. The slope $20$ arrives from layer $2$. For the weight, multiply it by the input $x$.",
         "Done. We found both slopes, and nothing was worked out twice."
       ],
       "latex": "\\frac{\\partial f}{\\partial w_1} = 20 \\cdot 3 = 60"
@@ -523,7 +523,7 @@
       "body": [
         "You could change one weight a little, go all the way forward, and see what the loss does. Then the same for the next weight. For a billion weights, that is a billion walks forward.",
         "On the way back, all slopes come out in one walk. It takes about as much work as a few walks forward.",
-        "This method is called backpropagation. Without it, no large model could be trained."
+        "This method is called backpropagation. Without it, training a large model would take far too long."
       ]
     },
     {
@@ -554,7 +554,7 @@
         },
         {
           "id": "right",
-          "label": "Every weight in front of $a$ needs it.",
+          "label": "Every weight in an earlier layer, such as $w_1$, needs it.",
           "correct": true
         },
         {
@@ -569,7 +569,7 @@
         },
         {
           "id": "second",
-          "label": "It is needed for the weight $w_2$ behind $a$.",
+          "label": "The weight $w_2$ in the next layer needs it.",
           "correct": false,
           "feedback": {
             "explanation": "The way of $w_2$ to the loss does not go through $a$.",

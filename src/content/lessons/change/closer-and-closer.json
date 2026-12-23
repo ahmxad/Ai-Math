@@ -474,7 +474,7 @@
       "prompt": "With a letter",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Graph paper with a square in two parts. The large square has the sides 1 and 1. A small strip lies to its right and one above it. Together they form a slightly larger square.",
+        "altText": "Graph paper with a square in four parts: a large square with the sides 1 and 1, a thin strip to its right, a thin strip above it, and a tiny square in the corner.",
         "interactive": false,
         "x": {
           "min": 0,
@@ -530,7 +530,7 @@
       },
       "body": [
         "Is it really $2$? Leave $h$ as a letter. Then you see all distances at once.",
-        "The second height is $(1 + h)^2$. Open the brackets, and you get $1 + 2h + h^2$. The picture shows these parts: a square of $1$, two strips of $h$, and a tiny corner of $h^2$.",
+        "The second height is $(1 + h)^2$, so $(1 + h) \\cdot 1 + (1 + h) \\cdot h$. That is $1 + h + h + h^2$. The picture shows these parts: a square of $1$, two strips of $h$, and a tiny corner of $h^2$.",
         "Take away the first height, $1$. The climb is $2h + h^2$."
       ],
       "latex": "(1 + h)^2 - 1 = 2h + h^2"
@@ -564,7 +564,7 @@
         ]
       },
       "body": [
-        "Divide the climb by the distance $h$. Each part has an $h$ in it, so each part gets simpler.",
+        "Divide the climb by the distance $h$. $\\frac{2h}{h}$ is $2$, and $\\frac{h^2}{h}$ is $h$.",
         "The slope between the two points is $2 + h$. Compare it with the table: for $h = 0.1$ it is $2.1$.",
         "When $h$ shrinks, only the $2$ remains."
       ],
@@ -603,50 +603,26 @@
       "latex": "\\lim_{h \\to 0} (2 + h) = 2"
     },
     {
-      "id": "step.limit-of-square",
+      "id": "step.limit-of-climb",
       "type": "fill-number",
-      "prompt": "What is $\\lim_{h \\to 0} (3 + h)^2$?",
+      "prompt": "What is $\\lim_{h \\to 0} \\frac{(5 + h)^2 - 25}{h}$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
         "interactive": false,
         "range": {
-          "min": 0,
+          "min": -20,
           "max": 20
         },
-        "tick": 2,
+        "tick": 10,
         "marks": []
       },
       "answer": {
         "op": "rat",
-        "num": 9,
+        "num": 10,
         "den": 1
       },
       "mistakes": [
-        {
-          "value": {
-            "op": "rat",
-            "num": 3,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$3$ is what stands in the brackets at the end.",
-            "misconception": "You may have forgotten the square.",
-            "hint": "What comes close to $3$? And what is done with it?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 6,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$6$ is $3 \\cdot 2$.",
-            "misconception": "You may have multiplied by the small $2$.",
-            "hint": "$3^2$ means $3 \\cdot 3$."
-          }
-        },
         {
           "value": {
             "op": "rat",
@@ -654,34 +630,60 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Only $h$ comes close to $0$.",
-            "misconception": "You may have thought that the whole result goes to $0$.",
-            "hint": "What do you get for $h = 0.001$, roughly?"
+            "explanation": "The top comes close to $0$, but so does the number below.",
+            "misconception": "You may have put $0$ in the place of $h$ on top.",
+            "hint": "Open the brackets and divide by $h$ first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25$ is what $(5 + h)^2$ comes close to.",
+            "misconception": "You may have looked only at the square.",
+            "hint": "Here $25$ is taken away, and then you divide by $h$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The strip of $5h$ comes twice.",
+            "misconception": "You may have opened the brackets with only one strip.",
+            "hint": "What is $(5 + h) \\cdot (5 + h)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is the result for $h = 1$.",
+            "misconception": "You may have put $1$ in the place of $h$.",
+            "hint": "What happens to the result when $h$ shrinks?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the number it comes close to.",
-        "misconception": "Try a small number for $h$.",
-        "hint": "For $h = 0.001$ it is $3.001^2$. Which whole number is close?"
+        "misconception": "Do the same as with $1 + h$: open the brackets, take away, divide.",
+        "hint": "On top $10h + h^2$ is left. Divide it by $h$, then let $h$ shrink."
       },
       "check": {
-        "kind": "substitution",
+        "kind": "derivative",
         "expression": {
           "op": "pow",
           "base": {
-            "op": "add",
-            "args": [
-              {
-                "op": "rat",
-                "num": 3,
-                "den": 1
-              },
-              {
-                "op": "var",
-                "name": "h"
-              }
-            ]
+            "op": "var",
+            "name": "x"
           },
           "exponent": {
             "op": "rat",
@@ -689,20 +691,19 @@
             "den": 1
           }
         },
+        "variable": "x",
         "at": {
-          "h": {
-            "op": "rat",
-            "num": 0,
-            "den": 1
-          }
+          "op": "rat",
+          "num": 5,
+          "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": 9,
+          "num": 10,
           "den": 1
         }
       },
-      "whyCorrect": "When $h$ shrinks, $3 + h$ comes closer and closer to $3$. So its square comes closer and closer to $9$."
+      "whyCorrect": "$(5 + h)^2$ is $25 + 10h + h^2$. Without the $25$, and divided by $h$, that is $10 + h$. When $h$ shrinks, only the $10$ remains."
     },
     {
       "id": "step.never-zero",
@@ -1130,7 +1131,7 @@
         },
         {
           "id": "right",
-          "label": "Which number do the results come close to when $h$ comes close to $0$?",
+          "label": "Where do the results go when $h$ comes close to $0$?",
           "correct": true
         },
         {
@@ -1228,7 +1229,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.01$ fits $7$ times into $0.07$.",
+            "explanation": "This result is too small.",
             "misconception": "You may have put the point in the wrong place.",
             "hint": "Multiply both by $100$. What is left to divide?"
           }

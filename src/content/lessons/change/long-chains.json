@@ -38,13 +38,14 @@
     "symbol.minus",
     "symbol.plus",
     "symbol.power",
+    "symbol.w",
     "symbol.x",
     "symbol.y"
   ],
   "aiApplications": [
     {
       "title": "Why deep networks were hard to train",
-      "explanation": "In a deep network, the slope for an early weight is a product of many slopes. If most of them are small, almost nothing is left. Papers call this vanishing gradients.",
+      "explanation": "In a deep network, the slope for an early weight is a product of many slopes. If most of them are small, almost nothing is left. Papers call this vanishing gradients. Gradient is their word for all these slopes, and a later lesson explains it.",
       "example": "Ten layers with the slope $0.5$ leave about $0.001$."
     }
   ],
@@ -300,8 +301,8 @@
           },
           "feedback": {
             "explanation": "$-27$ is the output $y$.",
-            "misconception": "You may have worked out the numbers, but not the slopes.",
-            "hint": "That was the first round. Now find three slopes."
+            "misconception": "You may have worked out only the numbers, or forgotten the first slope.",
+            "hint": "The chain has three steps. Find three slopes."
           }
         }
       ],
@@ -357,7 +358,7 @@
     {
       "id": "step.build",
       "type": "tap-build",
-      "prompt": "A number $x$ leads to $a$, $a$ leads to $b$, and $b$ leads to $y$. Which three slopes do you multiply to get $\\frac{dy}{dx}$? Any order is fine.",
+      "prompt": "A weight $w$ leads to $u$, $u$ leads to $v$, and $v$ leads to $f$. Which three slopes do you multiply to get $\\frac{df}{dw}$? Any order is fine.",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 5 to 5 without any dots.",
@@ -372,23 +373,23 @@
       "tokens": [
         {
           "id": "yb",
-          "label": "$\\frac{dy}{db}$"
+          "label": "$\\frac{df}{dv}$"
         },
         {
           "id": "ba",
-          "label": "$\\frac{db}{da}$"
+          "label": "$\\frac{dv}{du}$"
         },
         {
           "id": "ax",
-          "label": "$\\frac{da}{dx}$"
+          "label": "$\\frac{du}{dw}$"
         },
         {
           "id": "ya",
-          "label": "$\\frac{dy}{da}$"
+          "label": "$\\frac{df}{du}$"
         },
         {
           "id": "bx",
-          "label": "$\\frac{db}{dx}$"
+          "label": "$\\frac{dv}{dw}$"
         }
       ],
       "answers": [
@@ -431,9 +432,9 @@
             "ax"
           ],
           "feedback": {
-            "explanation": "The step from $a$ to $b$ would count twice.",
+            "explanation": "The step from $u$ to $v$ would count twice.",
             "misconception": "You may have thought that every factor may skip a letter.",
-            "hint": "Start at $x$. Which letter comes next, and which one after that?"
+            "hint": "Start at $w$. Which letter comes next, and which one after that?"
           }
         },
         {
@@ -443,22 +444,22 @@
             "bx"
           ],
           "feedback": {
-            "explanation": "The step from $a$ to $b$ would count twice.",
+            "explanation": "The step from $u$ to $v$ would count twice.",
             "misconception": "You may have looked only at the first and the last letter.",
-            "hint": "Start at $x$. Which letter comes next, and which one after that?"
+            "hint": "Start at $w$. Which letter comes next, and which one after that?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "These slopes do not lead from $x$ to $y$ in single steps.",
+        "explanation": "These slopes do not lead from $w$ to $f$ in single steps.",
         "misconception": "Each step of the chain needs exactly one slope.",
-        "hint": "From $x$ to $a$, from $a$ to $b$, from $b$ to $y$."
+        "hint": "From $w$ to $u$, from $u$ to $v$, from $v$ to $f$."
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks which slopes belong to the single steps of a chain. Nothing is calculated."
       },
-      "whyCorrect": "Each step has one slope: from $x$ to $a$, from $a$ to $b$, and from $b$ to $y$."
+      "whyCorrect": "Each step has one slope: from $w$ to $u$, from $u$ to $v$, and from $v$ to $f$."
     },
     {
       "id": "step.share",
@@ -518,9 +519,9 @@
       "latex": "\\frac{dy}{dx} = \\frac{1}{1 + e^x} \\cdot 1 \\cdot e^x = \\frac{e^x}{1 + e^x}"
     },
     {
-      "id": "step.share-at-zero",
+      "id": "step.share-of-eight",
       "type": "fill-number",
-      "prompt": "Let $y = \\log(3 + e^x)$. What is the slope at $x = 0$?",
+      "prompt": "Let $y = \\log(5 + e^x)$. At one place, $e^x$ is $3$. What is the slope of $y$ there?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1 without any dots.",
@@ -534,18 +535,42 @@
       },
       "answer": {
         "op": "rat",
-        "num": 1,
-        "den": 4
+        "num": 3,
+        "den": 8
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
             "num": 1,
+            "den": 8
+          },
+          "feedback": {
+            "explanation": "$\\frac{1}{8}$ is the slope of the log only.",
+            "misconception": "You may have forgotten the inside.",
+            "hint": "What is the slope of $e^x$ at a place where $e^x$ is $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "The whole bracket goes into the log, not only the $5$.",
+            "misconception": "You may have divided by $5$.",
+            "hint": "What is $5 + e^x$ here?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the slope of $e^x$ at $0$.",
+            "explanation": "$3$ is the slope of $e^x$.",
             "misconception": "You may have used only the first step.",
             "hint": "What does the log make of it?"
           }
@@ -553,32 +578,20 @@
         {
           "value": {
             "op": "rat",
-            "num": 1,
-            "den": 3
-          },
-          "feedback": {
-            "explanation": "$3 + e^0$ is not $3$.",
-            "misconception": "You may have thought that $e^0$ is $0$.",
-            "hint": "What is $e^0$?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 4,
+            "num": 8,
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is what goes into the log.",
-            "misconception": "You may have forgotten to divide.",
+            "explanation": "$8$ is what goes into the log.",
+            "misconception": "You may have worked out a number, but no slope.",
             "hint": "What is the slope of a log?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $0$.",
+        "explanation": "That is not the slope at this place.",
         "misconception": "First the numbers: what goes into the log?",
-        "hint": "$e^0 = 1$, and $3 + 1 = 4$. The slope of the log there is one divided by $4$."
+        "hint": "$5 + 3 = 8$ goes into the log. So its slope is $\\frac{1}{8}$. What is the slope of $e^x$?"
       },
       "check": {
         "kind": "derivative",
@@ -589,7 +602,7 @@
             "args": [
               {
                 "op": "rat",
-                "num": 3,
+                "num": 5,
                 "den": 1
               },
               {
@@ -604,17 +617,20 @@
         },
         "variable": "x",
         "at": {
-          "op": "rat",
-          "num": 0,
-          "den": 1
+          "op": "log",
+          "arg": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
         },
         "expected": {
           "op": "rat",
-          "num": 1,
-          "den": 4
+          "num": 3,
+          "den": 8
         }
       },
-      "whyCorrect": "The slope is $\\frac{e^x}{3 + e^x}$. At $0$ this is $\\frac{1}{3 + 1} = \\frac{1}{4}$."
+      "whyCorrect": "The log gets $8$, so its slope is $\\frac{1}{8}$. The slope of $e^x$ is $e^x$, so $3$. Together: $\\frac{3}{8}$."
     },
     {
       "id": "step.log-sum",
@@ -848,7 +864,7 @@
         "interactive": false,
         "variable": "x",
         "x": {
-          "min": 0,
+          "min": -1,
           "max": 10
         },
         "y": {
@@ -886,13 +902,13 @@
       "prompt": "A network has $3$ layers, each with the slope $0.2$. After them comes the loss, with the slope $10$. What is the slope of the whole chain?",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
         "interactive": false,
         "range": {
           "min": 0,
-          "max": 1
+          "max": 20
         },
-        "tick": 1,
+        "tick": 2,
         "marks": []
       },
       "answer": {

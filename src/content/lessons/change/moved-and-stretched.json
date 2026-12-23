@@ -42,8 +42,8 @@
   "aiApplications": [
     {
       "title": "Scaling a loss",
-      "explanation": "Programs often multiply a loss by a number, for example to give one goal more weight than another. Then all slopes of this loss are multiplied too, and it pulls more strongly on the weights.",
-      "example": "A loss with the slope $20$ is multiplied by $\\frac{3}{4}$. Its slope is then $15$."
+      "explanation": "Programs often multiply a loss by a number, for example to make one goal count less than another. Then all its slopes are multiplied by the same number.",
+      "example": "A loss with the slope $20$ is multiplied by $\\frac{3}{4}$. Its slope is then $15$, so it pulls less strongly on the weights."
     }
   ],
   "bookSectionIds": [
@@ -297,7 +297,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is $12 + 7$.",
+            "explanation": "The $7$ is still in your result.",
             "misconception": "You may have kept the $7$.",
             "hint": "Does the $7$ change how steep the curve is?"
           }
@@ -452,7 +452,7 @@
         "marks": []
       },
       "body": [
-        "This holds for every function $g$ and every fixed number $c$. The factor $c$ stays in front of the derivative.",
+        "This holds for every function $g$ that has a slope, and for every fixed number $c$. The factor $c$ stays in front of the derivative.",
         "It also holds for fractions: $\\frac{x^2}{2}$ is one half of $x^2$. So its slope is one half of $2x$, and that is $x$."
       ],
       "latex": "f(x) = c \\cdot g(x), \\quad f'(x) = c \\cdot g'(x)"
@@ -778,16 +778,32 @@
       },
       "pairs": [
         {
-          "id": "half",
-          "left": "$\\frac{x^2}{2}$",
-          "right": "$x$",
+          "id": "third",
+          "left": "$\\frac{x^3}{3}$",
+          "right": "$x^2$",
           "leftValue": {
-            "op": "var",
-            "name": "x"
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
           },
           "rightValue": {
-            "op": "var",
-            "name": "x"
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
           }
         },
         {
@@ -874,12 +890,12 @@
           }
         },
         {
-          "leftPairId": "half",
+          "leftPairId": "third",
           "rightPairId": "four",
           "feedback": {
-            "explanation": "Here the slope is halved, not made larger.",
-            "misconception": "You may have multiplied by the number below.",
-            "hint": "What is one half of $2x$?"
+            "explanation": "Here the slope of $x^3$ is divided by $3$.",
+            "misconception": "You may have looked for any answer with an $x$.",
+            "hint": "What is one third of $3x^2$?"
           }
         }
       ],
@@ -891,7 +907,7 @@
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "Half of $2x$ is $x$. $8$ never changes. $4 \\cdot 2x$ is $8x$, and the $1$ disappears. $8x$ climbs $8$ for each step."
+      "whyCorrect": "One third of $3x^2$ is $x^2$. $8$ never changes. $4 \\cdot 2x$ is $8x$, and the $1$ disappears. $8x$ climbs $8$ for each step."
     },
     {
       "id": "step.scaled-loss",
@@ -984,7 +1000,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $15 + 1$.",
+            "explanation": "The $1$ is still in your result.",
             "misconception": "You may have added the $1$ to the slope.",
             "hint": "What does adding a fixed number do to a slope?"
           }
@@ -996,7 +1012,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The new loss is less high, so it is also less steep.",
+            "explanation": "The factor $\\frac{3}{4}$ makes every climb smaller. So the slope gets smaller too.",
             "misconception": "You may have thought that a factor changes nothing.",
             "hint": "How large is $\\frac{3}{4}$ of the old slope?"
           }

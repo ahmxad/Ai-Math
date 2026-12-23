@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.gradient-3",
-      "statement": "Say how long the gradient of a model is"
+      "statement": "Say how many entries the gradient of a model has"
     }
   ],
   "introducesSymbolId": "symbol.gradient",
@@ -44,7 +44,7 @@
   "aiApplications": [
     {
       "title": "The gradient of the loss",
-      "explanation": "For a model, the gradient of the loss is a list that is as long as the list of its weights. It says for every weight how the loss reacts to a small change.",
+      "explanation": "For a model, the gradient of the loss is a list with one entry for each weight. It says for every weight how the loss reacts to a small change.",
       "example": "The gradient $[5, -2]$ and the changes $[0.1, 0.3]$ change the loss by about $-0.1$."
     }
   ],
@@ -58,8 +58,8 @@
       "prompt": "Two slopes at one place",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Graph paper with an arrow from 0, 0. It goes 4 to the right and 3 up. Its tip can be moved.",
-        "interactive": true,
+        "altText": "Graph paper with an arrow from 0, 0. It goes 4 to the right and 3 up.",
+        "interactive": false,
         "x": {
           "min": -5,
           "max": 5
@@ -525,32 +525,32 @@
     {
       "id": "step.second-entry",
       "type": "fill-number",
-      "prompt": "Let $f(x, y) = x y^2$. What is the second entry of $\\nabla f$ at the place $x = 3$, $y = 2$?",
+      "prompt": "Let $f(x, y) = x y^2$. What is the second entry of $\\nabla f$ at the place $x = 3$, $y = 4$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
         "interactive": false,
         "range": {
-          "min": -20,
-          "max": 20
+          "min": 0,
+          "max": 60
         },
         "tick": 10,
         "marks": []
       },
       "answer": {
         "op": "rat",
-        "num": 12,
+        "num": 24,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 4,
+            "num": 16,
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the first entry.",
+            "explanation": "$16$ is the first entry.",
             "misconception": "You may have changed $x$ instead of $y$.",
             "hint": "The second entry is for the second input."
           }
@@ -558,11 +558,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 6,
+            "num": 12,
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $3 \\cdot 2$.",
+            "explanation": "$12$ is $3 \\cdot 4$.",
             "misconception": "You may have forgotten the $2$ that comes down.",
             "hint": "What is the slope of $y^2$?"
           }
@@ -570,13 +570,13 @@
         {
           "value": {
             "op": "rat",
-            "num": 18,
+            "num": 48,
             "den": 1
           },
           "feedback": {
-            "explanation": "$18$ is $2 \\cdot 3^2$, with $x$ and $y$ swapped.",
-            "misconception": "You may have mixed up the two letters.",
-            "hint": "Which letter has the square?"
+            "explanation": "$48$ is $f$ itself.",
+            "misconception": "You may have put in the numbers, but not found a slope.",
+            "hint": "Find the slope first. Treat $x$ like a fixed number."
           }
         }
       ],
@@ -612,16 +612,16 @@
         "variable": "y",
         "at": {
           "op": "rat",
-          "num": 2,
+          "num": 4,
           "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": 12,
+          "num": 24,
           "den": 1
         }
       },
-      "whyCorrect": "Only $y$ changes, and $x$ stays as a factor: $x \\cdot 2y$. At this place it is $3 \\cdot 4 = 12$."
+      "whyCorrect": "Only $y$ changes, and $x$ stays as a factor: $x \\cdot 2y$. At this place it is $3 \\cdot 8 = 24$."
     },
     {
       "id": "step.small-move",
@@ -662,7 +662,7 @@
     {
       "id": "step.both-change",
       "type": "fill-number",
-      "prompt": "At one place, the gradient of a loss is $[5, -2]$. The first weight grows by $0.1$, the second one by $0.3$. By about how much does the loss change?",
+      "prompt": "At one place, the gradient of a loss is $[5, -2]$. The first weight grows by $0.1$, the second one by $0.3$. By about how much does the loss change? Write a minus if it gets smaller.",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 5 to 5 without any dots.",
@@ -805,7 +805,7 @@
       },
       "body": [
         "The loss of a model depends on all its weights. So its gradient has one entry for each weight. Nobody can draw an arrow with a billion entries, but the calculation is the same.",
-        "The gradient is always as long as the list of weights. So each weight has its own slope beside it."
+        "The gradient has as many entries as the model has weights. So each weight has its own slope."
       ]
     },
     {

@@ -44,7 +44,7 @@
     {
       "title": "One slope for each weight",
       "explanation": "Training needs to know for each weight: how does the loss react if only this weight changes? These are partial derivatives. A model with a billion weights has a billion of them.",
-      "example": "In a neuron, the slope for a weight is the input that it is multiplied by."
+      "example": "For the sum that a neuron works out, the slope for a weight is its input. For the loss, more factors follow."
     }
   ],
   "bookSectionIds": [
@@ -277,7 +277,7 @@
     {
       "id": "step.in-the-table",
       "type": "fill-number",
-      "prompt": "The table shows a function $f(x, y)$. From left to right $x$ is $1$, $2$, $3$. From top to bottom $y$ is $1$, $2$, $3$. Start at $x = 2$ and $y = 1$. Now only $y$ grows by $1$. By how much does the result change?",
+      "prompt": "The table shows a function $f(x, y)$. From left to right $x$ is $1$, $2$, $3$. From top to bottom $y$ is $1$, $2$, $3$. Start at $x = 2$ and $y = 1$. Now only $y$ grows by $1$. By how much does the result change? Write a minus if it gets smaller.",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A table with three rows and three columns. Row 1: 8, 3, 9. Row 2: 4, 1, 6. Row 3: 7, 5, 2.",
@@ -410,9 +410,9 @@
       "latex": "\\frac{\\partial f}{\\partial x} = 2xy, \\quad \\frac{\\partial f}{\\partial y} = x^2"
     },
     {
-      "id": "step.x-squared-y",
+      "id": "step.x-cubed-y",
       "type": "fill-number",
-      "prompt": "Let $f(x, y) = x^2 y$. What is $\\frac{\\partial f}{\\partial x}$ at $x = 3$ and $y = 5$?",
+      "prompt": "Let $f(x, y) = x^3 y$. What is $\\frac{\\partial f}{\\partial x}$ at $x = 2$ and $y = 5$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
@@ -426,18 +426,18 @@
       },
       "answer": {
         "op": "rat",
-        "num": 30,
+        "num": 60,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 45,
+            "num": 40,
             "den": 1
           },
           "feedback": {
-            "explanation": "$45$ is the result of $f$ at this place.",
+            "explanation": "$40$ is the result of $f$ at this place.",
             "misconception": "You may have worked out $f$ instead of its slope.",
             "hint": "Find the slope first. Treat $y$ like a fixed number."
           }
@@ -445,11 +445,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 9,
+            "num": 8,
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is the slope in the other direction.",
+            "explanation": "$8$ is the slope in the other direction.",
             "misconception": "You may have changed $y$ instead of $x$.",
             "hint": "Which letter stands below the line?"
           }
@@ -457,20 +457,32 @@
         {
           "value": {
             "op": "rat",
-            "num": 6,
+            "num": 12,
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $2 \\cdot 3$.",
+            "explanation": "$12$ is $3 \\cdot 2^2$.",
             "misconception": "You may have lost the $y$.",
             "hint": "A factor stays in front. How large is $y$ here?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is $2^2 \\cdot 5$.",
+            "misconception": "You may have forgotten the $3$ that comes down.",
+            "hint": "What is the derivative of $x^3$?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not this slope.",
         "misconception": "Only $x$ changes. $y$ is a factor.",
-        "hint": "The slope is $2xy$. Put in both numbers."
+        "hint": "The slope is $3x^2 y$. Put in both numbers."
       },
       "check": {
         "kind": "derivative",
@@ -485,7 +497,7 @@
               },
               "exponent": {
                 "op": "rat",
-                "num": 2,
+                "num": 3,
                 "den": 1
               }
             },
@@ -499,16 +511,16 @@
         "variable": "x",
         "at": {
           "op": "rat",
-          "num": 3,
+          "num": 2,
           "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": 30,
+          "num": 60,
           "den": 1
         }
       },
-      "whyCorrect": "$y$ is a fixed factor, so the slope is $2x \\cdot y$. At this place it is $2 \\cdot 3 \\cdot 5 = 30$."
+      "whyCorrect": "$y$ is a fixed factor, so the slope is $3x^2 \\cdot y$. At this place it is $3 \\cdot 4 \\cdot 5 = 60$."
     },
     {
       "id": "step.for-y",
@@ -733,7 +745,7 @@
         ]
       },
       "body": [
-        "A neuron with two inputs works out $y = w_1 x_1 + w_2 x_2 + b$. In training, the inputs are given, and the weights change.",
+        "A neuron with two inputs works out $y = w_1 x_1 + w_2 x_2 + b$. Here $y$ is the output. In training, the inputs are given, and the weights change.",
         "Change only $w_1$. Then all the other parts are fixed numbers, and the slope is $x_1$. So the slope for a weight is the input that it is multiplied by.",
         "A real model has billions of weights. It is always the same question: what if only this one changes?"
       ],
@@ -759,6 +771,7 @@
         "num": -21,
         "den": 1
       },
+      "notation": "decimal",
       "mistakes": [
         {
           "value": {

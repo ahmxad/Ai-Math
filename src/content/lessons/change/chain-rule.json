@@ -46,7 +46,7 @@
     {
       "title": "One weight and a squared error",
       "explanation": "A model predicts a number, and the loss is the squared error. The chain rule gives the slope for the weight: twice the error, times the input.",
-      "example": "Input $4$, weight $2$, right answer $9$: the error is $-1$, and the slope is $-8$."
+      "example": "Input $4$, weight $1$, right answer $9$: the error is $-5$, and the slope is $-40$."
     }
   ],
   "bookSectionIds": [
@@ -249,7 +249,7 @@
       }
     },
     {
-      "latex": "\\frac{dy}{dw} = 2(3w - 6) \\cdot 3",
+      "latex": "\\frac{dy}{dw} = 2(3w - 7) \\cdot 3",
       "check": {
         "kind": "derivative",
         "expression": {
@@ -272,7 +272,7 @@
             },
             "right": {
               "op": "rat",
-              "num": 6,
+              "num": 7,
               "den": 1
             }
           },
@@ -309,7 +309,7 @@
               },
               "right": {
                 "op": "rat",
-                "num": 6,
+                "num": 7,
                 "den": 1
               }
             },
@@ -400,9 +400,9 @@
         "marks": []
       },
       "body": [
-        "You multiply two slopes. One belongs to the outside $f$, at the number that goes into it: $g(x)$. The other one belongs to the inside $g$.",
+        "Take $y = f(g(x))$: $g$ is the inside, $f$ is the outside. You multiply two slopes. One belongs to the outside $f$, at the number that goes into it: $g(x)$. The other one belongs to the inside $g$.",
         "Read the right side aloud: f prime of g of x, times g prime of x.",
-        "This is called the chain rule. It holds wherever both functions have a slope."
+        "This is called the chain rule. It holds when $g$ has a slope at $x$, and $f$ has one at $g(x)$."
       ],
       "latex": "\\frac{dy}{dx} = f'(g(x)) \\cdot g'(x)"
     },
@@ -471,32 +471,44 @@
     {
       "id": "step.cube-bracket",
       "type": "fill-number",
-      "prompt": "Let $y = (2x + 1)^3$. What is the slope at $x = 1$?",
+      "prompt": "Let $y = (2x + 1)^3$. What is the slope at $x = 2$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
         "interactive": false,
         "range": {
           "min": 0,
-          "max": 60
+          "max": 400
         },
-        "tick": 10,
+        "tick": 100,
         "marks": []
       },
       "answer": {
         "op": "rat",
-        "num": 54,
+        "num": 150,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 27,
+            "num": 125,
             "den": 1
           },
           "feedback": {
-            "explanation": "$27$ is $3 \\cdot 3^2$, the slope of the outside.",
+            "explanation": "$125$ is the height at this place.",
+            "misconception": "You may have worked out $y$ itself.",
+            "hint": "You need two slopes: outside and inside."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 75,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$75$ is $3 \\cdot 5^2$, the slope of the outside.",
             "misconception": "You may have forgotten the slope of the inside.",
             "hint": "How steep is $2x + 1$?"
           }
@@ -504,30 +516,42 @@
         {
           "value": {
             "op": "rat",
-            "num": 6,
+            "num": 24,
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the slope of the outside was taken at $1$.",
-            "misconception": "You may have put $x = 1$ into $3x^2$.",
+            "explanation": "Here the slope of the outside was taken at $2$.",
+            "misconception": "You may have put $x = 2$ into $3x^2$.",
             "hint": "Which number goes into the outside function?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 36,
+            "num": 100,
             "den": 1
           },
           "feedback": {
-            "explanation": "$36$ is $2 \\cdot 3^2 \\cdot 2$.",
+            "explanation": "$100$ is $2 \\cdot 5^2 \\cdot 2$.",
             "misconception": "You may have used the rule for a square.",
             "hint": "Which number comes down for a power of $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 250,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$250$ is $5^3 \\cdot 2$.",
+            "misconception": "You may have left the outside as it was.",
+            "hint": "What is the derivative of a third power?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $1$.",
+        "explanation": "That is not the slope at $2$.",
         "misconception": "Two slopes are multiplied: outside and inside.",
         "hint": "The outside gives $3(2x + 1)^2$, the inside gives $2$."
       },
@@ -568,16 +592,16 @@
         "variable": "x",
         "at": {
           "op": "rat",
-          "num": 1,
+          "num": 2,
           "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": 54,
+          "num": 150,
           "den": 1
         }
       },
-      "whyCorrect": "The derivative is $3(2x + 1)^2 \\cdot 2$. At $1$ the bracket is $3$. So it is $3 \\cdot 9 \\cdot 2 = 54$."
+      "whyCorrect": "The derivative is $3(2x + 1)^2 \\cdot 2$. At $2$ the bracket is $5$. So it is $3 \\cdot 25 \\cdot 2 = 150$."
     },
     {
       "id": "step.fourth",
@@ -1099,32 +1123,22 @@
       "lines": [
         {
           "id": "square",
-          "latex": "y = (4x + 1)^2, \\; \\frac{dy}{dx} = 8(4x + 1)",
+          "latex": "y = (4x)^2, \\quad \\frac{dy}{dx} = 8 \\cdot 4x",
           "check": {
             "kind": "derivative",
             "expression": {
               "op": "pow",
               "base": {
-                "op": "add",
+                "op": "mul",
                 "args": [
                   {
-                    "op": "mul",
-                    "args": [
-                      {
-                        "op": "rat",
-                        "num": 4,
-                        "den": 1
-                      },
-                      {
-                        "op": "var",
-                        "name": "x"
-                      }
-                    ]
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
                   },
                   {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 1
+                    "op": "var",
+                    "name": "x"
                   }
                 ]
               },
@@ -1144,28 +1158,13 @@
                   "den": 1
                 },
                 {
-                  "op": "add",
-                  "args": [
-                    {
-                      "op": "mul",
-                      "args": [
-                        {
-                          "op": "rat",
-                          "num": 4,
-                          "den": 1
-                        },
-                        {
-                          "op": "var",
-                          "name": "x"
-                        }
-                      ]
-                    },
-                    {
-                      "op": "rat",
-                      "num": 1,
-                      "den": 1
-                    }
-                  ]
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
                 }
               ]
             }
@@ -1174,7 +1173,7 @@
           "feedback": {
             "explanation": "This row is true: $2 \\cdot 4$ is $8$.",
             "misconception": "You may have expected a $2$ in front.",
-            "hint": "The outside gives $2$ times the bracket. What does the inside give?"
+            "hint": "The outside gives $2 \\cdot 4x$. What does the inside give?"
           }
         },
         {
@@ -1371,12 +1370,12 @@
         },
         {
           "id": "minus",
-          "latex": "y = (7 - x)^2, \\; \\frac{dy}{dx} = -2(7 - x)",
+          "latex": "y = e^{7 - x}, \\quad \\frac{dy}{dx} = -e^{7 - x}",
           "check": {
             "kind": "derivative",
             "expression": {
-              "op": "pow",
-              "base": {
+              "op": "exp",
+              "arg": {
                 "op": "sub",
                 "left": {
                   "op": "rat",
@@ -1387,23 +1386,14 @@
                   "op": "var",
                   "name": "x"
                 }
-              },
-              "exponent": {
-                "op": "rat",
-                "num": 2,
-                "den": 1
               }
             },
             "variable": "x",
             "expected": {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": -2,
-                  "den": 1
-                },
-                {
+              "op": "neg",
+              "arg": {
+                "op": "exp",
+                "arg": {
                   "op": "sub",
                   "left": {
                     "op": "rat",
@@ -1415,7 +1405,7 @@
                     "name": "x"
                   }
                 }
-              ]
+              }
             }
           },
           "isError": false,
@@ -1437,7 +1427,7 @@
       "prompt": "The error of a prediction",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "A valley curve with its lowest place at 2. Right means the weight w. A ball sits at 3, 9. The tangent there climbs 18 for one step.",
+        "altText": "A valley curve with its lowest place a little to the right of 2. Right means the weight w. A ball sits at 3, 4. The tangent there climbs 12 for one step.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -1459,7 +1449,7 @@
             },
             "right": {
               "op": "rat",
-              "num": 6,
+              "num": 7,
               "den": 1
             }
           },
@@ -1481,41 +1471,41 @@
         }
       },
       "body": [
-        "A model with one weight $w$ predicts $3w$. The right answer is $6$. So the squared error is $y = (3w - 6)^2$.",
-        "The outside is a square, and the inside has the slope $3$. That is the input of the model.",
-        "At $w = 3$ the error is $3$, and the slope is $2 \\cdot 3 \\cdot 3 = 18$."
+        "A model multiplies its input $3$ by the weight $w$. So it predicts $3w$. The right answer is $7$, and the squared error is $y = (3w - 7)^2$.",
+        "The outside is a square. The inside has the slope $3$, and this $3$ is the input.",
+        "At $w = 3$ the error is $2$, and the slope is $2 \\cdot 2 \\cdot 3 = 12$."
       ],
-      "latex": "\\frac{dy}{dw} = 2(3w - 6) \\cdot 3"
+      "latex": "\\frac{dy}{dw} = 2(3w - 7) \\cdot 3"
     },
     {
       "id": "step.weight",
       "type": "fill-number",
-      "prompt": "A model with one weight $w$ predicts $4w$. The right answer is $9$, so the loss is $(4w - 9)^2$. What is the slope of the loss at $w = 2$?",
+      "prompt": "A model with one weight $w$ predicts $4w$. The right answer is $9$, so the loss is $(4w - 9)^2$. What is the slope of the loss at $w = 1$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
         "interactive": false,
         "range": {
-          "min": -20,
-          "max": 20
+          "min": -40,
+          "max": 40
         },
         "tick": 10,
         "marks": []
       },
       "answer": {
         "op": "rat",
-        "num": -8,
+        "num": -40,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": -2,
+            "num": -10,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is $2 \\cdot (-1)$, the slope of the outside.",
+            "explanation": "$-10$ is $2 \\cdot (-5)$, the slope of the outside.",
             "misconception": "You may have forgotten the inside.",
             "hint": "How much does $4w - 9$ change when $w$ grows by $1$?"
           }
@@ -1523,23 +1513,23 @@
         {
           "value": {
             "op": "rat",
-            "num": 8,
+            "num": 40,
             "den": 1
           },
           "feedback": {
-            "explanation": "The prediction $8$ is too small. A larger weight makes the loss smaller.",
+            "explanation": "The prediction $4$ is too small. A larger weight makes the loss smaller.",
             "misconception": "You may have dropped the minus sign.",
-            "hint": "What is $4 \\cdot 2 - 9$?"
+            "hint": "What is $4 \\cdot 1 - 9$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 1,
+            "num": 25,
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the loss itself.",
+            "explanation": "$25$ is the loss itself.",
             "misconception": "You may have worked out the squared error.",
             "hint": "How high is not the same as how steep."
           }
@@ -1547,11 +1537,11 @@
         {
           "value": {
             "op": "rat",
-            "num": -4,
+            "num": -20,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-4$ is $-1 \\cdot 4$.",
+            "explanation": "$-20$ is $-5 \\cdot 4$.",
             "misconception": "You may have forgotten the $2$ that comes down.",
             "hint": "What is the slope of a square?"
           }
@@ -1559,8 +1549,8 @@
       ],
       "fallbackFeedback": {
         "explanation": "That is not the slope of the loss.",
-        "misconception": "First find the error at $w = 2$.",
-        "hint": "The error is $8 - 9 = -1$. Then the slope is $2 \\cdot (-1) \\cdot 4$."
+        "misconception": "First find the error at $w = 1$.",
+        "hint": "The error is $4 - 9 = -5$. Then multiply: $2$, the error, the slope of the inside."
       },
       "check": {
         "kind": "derivative",
@@ -1597,16 +1587,16 @@
         "variable": "w",
         "at": {
           "op": "rat",
-          "num": 2,
+          "num": 1,
           "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": -8,
+          "num": -40,
           "den": 1
         }
       },
-      "whyCorrect": "The error is $4 \\cdot 2 - 9 = -1$. The slope is $2 \\cdot (-1) \\cdot 4 = -8$. It is below zero, so a larger weight lowers the loss."
+      "whyCorrect": "The error is $4 \\cdot 1 - 9 = -5$. The slope is $2 \\cdot (-5) \\cdot 4 = -40$. It is below zero, so a larger weight lowers the loss."
     }
   ]
 }

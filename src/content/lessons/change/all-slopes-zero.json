@@ -41,7 +41,7 @@
     {
       "title": "What training looks for",
       "explanation": "Training looks for weights where the loss is low and the gradient is close to zero. In a model with many weights such a place can be a valley, a flat area or a saddle.",
-      "example": "A model that can only predict one fixed number learns the mean of the right answers."
+      "example": "With the squared error, a model that can only predict one fixed number learns the mean of the right answers."
     }
   ],
   "bookSectionIds": [
@@ -164,7 +164,7 @@
         }
       },
       "body": [
-        "At the lowest place, no small move may lead down. So the slope for $x$ must be $0$, and the slope for $y$ too.",
+        "At the lowest place, no small move may lead down. So the slope for $x$ must be $0$, and the slope for $y$ too. As before, this is for functions without corners.",
         "In short: the gradient is the zero vector.",
         "For two inputs that gives two equations."
       ],
@@ -187,7 +187,7 @@
       },
       "body": [
         "Take $f(x, y) = x^2 - 4x + y^2$. The slope for $x$ is $2x - 4$. It is $0$ when $x$ is $2$. The slope for $y$ is $2y$. It is $0$ when $y$ is $0$.",
-        "So the lowest place is $x = 2$, $y = 0$. No other place has a zero gradient."
+        "So the only place with a zero gradient is $x = 2$, $y = 0$. Is it a valley? On both sides of it the function climbs, for $x$ and for $y$. So it is the lowest place."
       ],
       "latex": "\\nabla f = [2x - 4, 2y]"
     },
@@ -343,7 +343,7 @@
       "choices": [
         {
           "id": "right",
-          "label": "One small step in $y$, upwards",
+          "label": "Make $y$ a little larger",
           "value": {
             "op": "rat",
             "num": -2,
@@ -353,7 +353,7 @@
         },
         {
           "id": "minus-y",
-          "label": "One small step in $y$, downwards",
+          "label": "Make $y$ a little smaller",
           "value": {
             "op": "rat",
             "num": 2,
@@ -368,7 +368,7 @@
         },
         {
           "id": "along-x",
-          "label": "One small step in $x$, to the right",
+          "label": "Make $x$ a little larger",
           "value": {
             "op": "rat",
             "num": 0,
@@ -610,7 +610,7 @@
         }
       },
       "body": [
-        "A large model has billions of weights. For a lowest place, the loss would have to go up in every one of these directions. In a saddle, at least one direction still goes down.",
+        "A large model has billions of weights. At a lowest place, the loss may not go down in any one of these directions. In a saddle, at least one direction still goes down.",
         "Studies of large networks suggest that many places with a small gradient are saddles or flat areas.",
         "Training rarely finds the very lowest place. That is fine: a place with a low loss is good enough."
       ]
@@ -618,7 +618,7 @@
     {
       "id": "step.best-bias",
       "type": "fill-number",
-      "prompt": "A model always predicts the same number $b$, whatever the input is. For two examples the right answers are $1$ and $7$. The loss is $f(b) = (b - 1)^2 + (b - 7)^2$. Which $b$ gives the smallest loss?",
+      "prompt": "A model always predicts the same number $b$, whatever the input is. For three examples the right answers are $1$, $2$ and $9$. The loss is $f(b) = (b - 1)^2 + (b - 2)^2 + (b - 9)^2$. Which $b$ gives the smallest loss?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -639,37 +639,37 @@
         {
           "value": {
             "op": "rat",
-            "num": 8,
+            "num": 12,
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $1 + 7$.",
-            "misconception": "You may have forgotten that both squares bring a $2b$.",
-            "hint": "The slope is $2(b - 1) + 2(b - 7)$. When is it $0$?"
+            "explanation": "$12$ is $1 + 2 + 9$.",
+            "misconception": "You may have forgotten that each square brings a $2b$.",
+            "hint": "The slope is $6b - 24$. When is it $0$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 1,
+            "num": 5,
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the first error is $0$, but the second one is $-6$.",
+            "explanation": "$5$ lies in the middle between $1$ and $9$.",
+            "misconception": "You may have left out the answer $2$.",
+            "hint": "All three examples count."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the answer in the middle.",
             "misconception": "You may have made only one example perfect.",
-            "hint": "Both examples count."
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 3,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$3$ is half of the distance between the two answers.",
-            "misconception": "You may have forgotten to start at $1$.",
-            "hint": "Which number lies as far from $1$ as from $7$?"
+            "hint": "The answer $9$ is far away, so its square pulls hard."
           }
         },
         {
@@ -679,16 +679,16 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $0$ both predictions are too small.",
+            "explanation": "At $0$ all predictions are too small.",
             "misconception": "You may have looked for a loss of $0$.",
-            "hint": "For which $b$ do both pulls cancel?"
+            "hint": "For which $b$ do all pulls cancel?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "The slope of the loss is not $0$ there.",
         "misconception": "Find the slope of each square. Then add them.",
-        "hint": "The slope is $2(b - 1) + 2(b - 7)$. When is it $0$?"
+        "hint": "The slopes are $2(b - 1)$, $2(b - 2)$ and $2(b - 9)$. When is their sum $0$?"
       },
       "check": {
         "kind": "equation",
@@ -733,7 +733,29 @@
                   },
                   "right": {
                     "op": "rat",
-                    "num": 7,
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "var",
+                    "name": "b"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 9,
                     "den": 1
                   }
                 }
@@ -755,7 +777,7 @@
           }
         ]
       },
-      "whyCorrect": "The slope is $2(b - 1) + 2(b - 7) = 4b - 16$. It is $0$ when $b$ is $4$. That is the mean of $1$ and $7$: both errors pull equally strongly."
+      "whyCorrect": "The slope is $2(b - 1) + 2(b - 2) + 2(b - 9)$. That is $6b - 24$, and it is $0$ when $b$ is $4$. This is the mean of $1$, $2$ and $9$: all errors pull, and the pulls cancel."
     }
   ]
 }
