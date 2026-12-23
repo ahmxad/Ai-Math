@@ -8,7 +8,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 - **Stage:** 3, build the course.
 - **Branch:** `level-0`.
-- **Next action:** finish the review of [CURRICULUM.md](CURRICULUM.md), load lessons per level, then write level 0.
+- **Next action:** write level 0 of [CURRICULUM.md](CURRICULUM.md), which had a fresh review, and take it through the gate.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 
 ## Done
@@ -38,7 +38,6 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 ## Known problems
 
 - iPhone, Safari, a real Android phone, Firefox and real screen readers are **untested**.
-- The first download holds every lesson. Load them per level before the course grows.
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.

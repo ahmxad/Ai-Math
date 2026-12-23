@@ -49,3 +49,11 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   looks at differences.
 - **Symbols must be taught before they are used.** Validation enforces it in strict mode, because the pilot
   lessons use symbols that no lesson teaches. It becomes a normal check when level 0 replaces them.
+
+## Stage 3, from 2026-12-23
+
+- **Each lesson is a file of its own**, fetched when it is opened. Only titles are part of the app. The service
+  worker stores all of them on the first visit, so offline use does not change. `fetch` is used instead of
+  `import()`, because a browser may remember a failed `import()` and never try again.
+- **The course has 143 short lessons**, not about 70, because a lesson may bring only one new symbol. A fresh
+  review of the map found rules that were used but never taught, such as calculating with decimals.

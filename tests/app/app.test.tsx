@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
-import { fixtureCurriculum, renderApp, text } from './render-app.tsx';
+import { fixtureLessons, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
 const buttons = () => [...document.querySelectorAll('main li a')].map(link => link.firstChild?.textContent);
@@ -18,7 +18,7 @@ test('home lists the lessons in map order, and all of them can be opened', () =>
 });
 
 test('home shows what is finished and what was started', () => {
-  const [adding, dots] = fixtureCurriculum.lessons;
+  const [adding, dots] = fixtureLessons;
   const finished = finishLesson(newProgress(now), adding!, now);
   renderApp('/', recordAnswer(finished, dots!, { stepId: 'step.dot', correct: true, tries: 1 }, now));
   expect(document.body.textContent).toContain('1 of 3 lessons finished');

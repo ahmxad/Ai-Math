@@ -2,14 +2,14 @@ import { flush } from 'solid-js';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { LessonStepType } from '../../src/contracts/curriculum.ts';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
-import { click, fixtureCurriculum, renderApp, text } from './render-app.tsx';
+import { click, fixtureCurriculum, fixtureLessons, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
 // Each look at the clock is a second later, so no tap counts as the second half of a double tap.
 let clock = 0;
 beforeEach(() => void vi.spyOn(performance, 'now').mockImplementation(() => (clock += 1000)));
 afterEach(() => void vi.restoreAllMocks());
-const lesson = fixtureCurriculum.lessons[0]!;
+const lesson = fixtureLessons[0]!;
 const status = () => [...document.querySelectorAll('main [role=status]')].at(-1)?.textContent;
 const mainButton = () => document.querySelector<HTMLButtonElement>('footer .button:last-of-type')!;
 const next = () => {
@@ -209,4 +209,18 @@ test('a finished lesson starts again at the first step', () => {
 test('an unknown lesson leads back to the lessons', () => {
   renderApp('/lesson/none');
   expect(text('h1')).toBe('This page does not exist');
+});
+
+test('a lesson that cannot be loaded says so, and can be tried again', async () => {
+  let isOnline = false;
+  const loadLesson = async () => {
+    if (!isOnline) throw new Error('offline');
+    return lesson;
+  };
+  renderApp('/lesson/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
+  expect(document.body.textContent).toContain('Opening the lesson');
+  await expect.poll(() => text('h1')).toBe('This lesson is not on your device yet');
+  isOnline = true;
+  click('Try again');
+  await expect.poll(() => text('h1')).toBe('Fixture prompt.');
 });

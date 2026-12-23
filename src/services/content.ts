@@ -1,25 +1,33 @@
-import type { CurriculumManifest, Lesson, SymbolEntry, Unit } from '../contracts/curriculum.ts';
+import type { CurriculumManifest, Lesson, LessonId, SymbolEntry, Unit } from '../contracts/curriculum.ts';
+
+/** What the app knows about every lesson without loading it. */
+export type LessonInfo = Pick<Lesson, 'id' | 'unitId' | 'nodeId' | 'metadata'>;
 
 export interface CurriculumUnit {
   readonly unit: Unit;
-  readonly lessons: readonly Lesson[];
+  readonly lessons: readonly LessonInfo[];
 }
 
 export interface Curriculum {
   /** Units that have lessons, in teaching order. */
   readonly units: readonly CurriculumUnit[];
   /** All lessons, in map order. */
-  readonly lessons: readonly Lesson[];
+  readonly lessons: readonly LessonInfo[];
   readonly symbols: readonly SymbolEntry[];
+  /** Rejects when the lesson cannot be read, for example on a first visit that lost the network. */
+  readonly loadLesson: (id: LessonId) => Lesson | Promise<Lesson>;
 }
 
 /** Builds the curriculum from its files, keyed by path. `npm run validate:content` checked their shape. */
-export function buildCurriculum(files: Readonly<Record<string, unknown>>): Curriculum {
+export function buildCurriculum(
+  files: Readonly<Record<string, unknown>>,
+  loadLesson: Curriculum['loadLesson'],
+): Curriculum {
   const entries = Object.entries(files);
   const folder = (name: string) => entries.filter(([path]) => path.includes(`/${name}/`)).map(([, file]) => file);
 
   const manifest = entries.find(([path]) => path.endsWith('/manifest.json'))?.[1] as CurriculumManifest | undefined;
-  const lessonsById = new Map((folder('lessons') as Lesson[]).map(lesson => [lesson.id, lesson]));
+  const lessonsById = new Map((folder('lessons') as LessonInfo[]).map(lesson => [lesson.id, lesson]));
   const unitsById = new Map((folder('units') as Unit[]).map(unit => [unit.id, unit]));
 
   const lessons = (manifest?.nodes ?? []).flatMap(({ content }) =>
@@ -30,10 +38,30 @@ export function buildCurriculum(files: Readonly<Record<string, unknown>>): Curri
     const own = lessons.filter(({ unitId }) => unitId === id);
     return unit && own.length > 0 ? [{ unit, lessons: own }] : [];
   });
-  return { units, lessons, symbols: folder('glossary') as SymbolEntry[] };
+  return { units, lessons, symbols: folder('glossary') as SymbolEntry[], loadLesson };
 }
 
-// shortcut: every lesson is in the first download, load them per unit once the curriculum grows.
+// Only these fields of a lesson are part of the app. The rest is a file of its own, read when it is opened.
+const ids = import.meta.glob<LessonId>('../content/lessons/**/*.json', { eager: true, import: 'id' });
+const unitIds = import.meta.glob<Lesson['unitId']>('../content/lessons/**/*.json', { eager: true, import: 'unitId' });
+const nodeIds = import.meta.glob<Lesson['nodeId']>('../content/lessons/**/*.json', { eager: true, import: 'nodeId' });
+const metadata = import.meta.glob<Lesson['metadata']>('../content/lessons/**/*.json', { eager: true, import: 'metadata' });
+const urls = import.meta.glob<string>('../content/lessons/**/*.json', { eager: true, query: '?url', import: 'default' });
+
+const infos = Object.keys(ids).map((path): [string, LessonInfo] => [
+  path,
+  { id: ids[path]!, unitId: unitIds[path]!, nodeId: nodeIds[path]!, metadata: metadata[path]! },
+]);
+
 export const curriculum = buildCurriculum(
-  import.meta.glob('../content/**/*.json', { eager: true, import: 'default' }),
+  {
+    ...import.meta.glob(['../content/{units,glossary}/**/*.json', '../content/manifest.json'], { eager: true, import: 'default' }),
+    ...Object.fromEntries(infos),
+  },
+  async id => {
+    const path = infos.find(([, info]) => info.id === id)?.[0];
+    const answer = await fetch(urls[path ?? ''] ?? '');
+    if (!answer.ok) throw new Error(`${id} could not be loaded: ${answer.status}`);
+    return answer.json();
+  },
 );
