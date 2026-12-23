@@ -57,6 +57,8 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\sigma^2 = 4', 'sigma squared equals 4'],
     ['\\frac{x - \\mu}{\\sigma}', 'x minus mu over sigma'],
     ['\\mathbb{E}[x] = 3', 'the expected value of x equals 3'],
+    ['\\mathbb{E}_{x \\sim p}[f(x)]', 'the expected value, where x is drawn from p, of f of x'],
+    ['P(x_i \\mid x_1, \\dots, x_{i-1})', 'P of x sub i given x sub 1, and so on, x sub i minus 1'],
     ['x \\sim \\mathcal{N}(0, 1)', 'x is drawn from the normal distribution with mean 0 and variance 1'],
     ['\\mathcal{N}(\\mu, \\sigma^2)', 'the normal distribution with mean mu and variance sigma squared'],
   ];

@@ -15,8 +15,8 @@ export function parseText(source: string): TextPart[] {
 export const renderLatex = (latex: string, displayMode = false) =>
   katex.renderToString(latex, { displayMode, throwOnError: false, output: 'html' });
 
-/** A table and a power of ten are one token each: neither "bmatrix" nor "10" says anything alone. */
-const tokens = (latex: string) => latex.replaceAll('\\times 10^', '\\tentimes^').match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
+/** A table, a power of ten and the variance are one token each: "bmatrix", "10" or the sigma alone say something else. */
+const tokens = (latex: string) => latex.replaceAll('\\times 10^', '\\tentimes^').replaceAll('\\sigma^2', '\\variance').match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
 
 /** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. */
 const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)/g;

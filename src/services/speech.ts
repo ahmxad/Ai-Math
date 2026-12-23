@@ -107,7 +107,8 @@ export function speak(latex: string): string {
         at++;
         if (isInput) words.push('of');
         if (['\\max', '\\cos', 'P', 'p'].includes(tokens[opening - 1] ?? '')) {
-          value(inner.replace(',', ' and'));
+          // A list with dots reads well with its commas.
+          value(inner.includes(NAMES['\\dots']!) ? inner : inner.replace(',', ' and'));
           continue;
         }
         if (inner.includes(', ')) {
@@ -148,8 +149,14 @@ export function speak(latex: string): string {
         words.push(`with mean ${mean} and variance ${variance}`);
       } else if (token === '\\mathbb') {
         const letter = argument();
-        if (letter === 'E' && tokens[at] === '[') {
-          words.push('the expected value of');
+        if (letter === 'E' && ['[', '_'].includes(tokens[at]!)) {
+          words.push('the expected value');
+          // Below the E stands where the numbers come from.
+          if (tokens[at] === '_') {
+            at++;
+            words.push(`, where ${argument()},`);
+          }
+          words.push('of');
           at++;
           value(read(tokens.length, ']'));
           at++;

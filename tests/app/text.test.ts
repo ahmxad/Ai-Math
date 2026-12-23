@@ -38,3 +38,11 @@ test('only a real power is called a power', () => {
   expect(['x^2', '\\sum_{i=1}^{3} x_i^2', 'A^{\\top} + e^x'].map(isPower)).toEqual([true, true, true]);
   expect(['\\sum_{i=1}^{3} x_i', '\\prod_{i=1}^{3} x_i', '\\sum_i^n x_i', 'A^{\\top}', '\\mathbb{R}^{2 \\times 3}'].map(isPower)).toEqual([false, false, false, false, false]);
 });
+
+test('the variance is one symbol, and holds neither the standard deviation nor a power', () => {
+  const symbols = ['\\sigma^2', '\\sigma', '^'].map(latex => ({ latex }) as unknown as SymbolEntry);
+  const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
+  expect(found('\\sigma^2 = 4')).toEqual(['\\sigma^2']);
+  expect(found('\\sigma = \\sqrt{\\sigma^2}')).toEqual(['\\sigma^2', '\\sigma']);
+  expect(found('\\mu + 2 \\sigma')).toEqual(['\\sigma']);
+});
