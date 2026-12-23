@@ -22,6 +22,8 @@ export interface Handle {
   readonly x: number;
   readonly y: number;
   readonly onMove?: (x: number, y: number) => void;
+  /** Marks a place that the learner cannot move, so it is not amber. */
+  readonly isStill?: boolean;
   /** The picture draws its own amber mark, such as the head of an arrow. */
   readonly hasOwnMark?: boolean;
 }
@@ -33,12 +35,43 @@ export function tickStep({ min, max }: AxisRange): number {
   return [1, 2, 5, 10].map(factor => factor * power).find(step => step >= rough - 1e-9)!;
 }
 
+/**
+ * Beginners count boxes to see how steep something is, so a box is one whole step wherever that fits.
+ * Half steps on only one of the two axes would make every slope look wrong.
+ */
 const ticks = (range: AxisRange) => {
-  const step = tickStep(range);
+  const step = range.max - range.min >= 2 ? Math.max(1, tickStep(range)) : tickStep(range);
   const first = Math.ceil(range.min / step - 1e-9);
   const last = Math.floor(range.max / step + 1e-9);
   return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
 };
+
+/**
+ * Where a finger can take hold of a picture. An HTML element, because browsers ignore `touch-action`
+ * on parts of an SVG and would scroll the page instead. It is always 48 pixels wide, however small
+ * the picture is. Keyboards and screen readers use the slider or buttons under the picture.
+ */
+export function DragHandle(props: {
+  /** Position inside the picture, in percent. */
+  readonly left: number;
+  readonly top: number;
+  readonly onDrag: (event: PointerEvent) => void;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      class="absolute size-12 -translate-1/2 cursor-grab touch-none rounded-full active:cursor-grabbing"
+      style={{ left: `${props.left}%`, top: `${props.top}%` }}
+      onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
+      onPointerMove={event => event.currentTarget.hasPointerCapture(event.pointerId) && props.onDrag(event)}
+    />
+  );
+}
+
+/** Keeps a picture of this shape low enough that the question under it can be seen on a short screen. */
+export const fitScreen = (width: number, height: number) => ({
+  'max-width': `calc(max(11rem, 34svh) * ${(width / height).toFixed(3)})`,
+});
 
 interface PlaneProps {
   readonly x: AxisRange;
@@ -48,6 +81,8 @@ interface PlaneProps {
   readonly equalUnits?: boolean;
   readonly labels?: readonly PlaneLabel[];
   readonly handle?: Handle;
+  /** A close-up: without axes and numbers, which would only show long decimals. */
+  readonly isCloseUp?: boolean;
   /** Drawn inside the axes, clipped to them. */
   readonly children: (scale: Scale) => JSX.Element;
 }
@@ -67,8 +102,13 @@ export function Plane(props: PlaneProps) {
   const zeroX = () => scale.x(Math.min(props.x.max, Math.max(props.x.min, 0)));
   const zeroY = () => scale.y(Math.min(props.y.max, Math.max(props.y.min, 0)));
 
-  const drag = (event: PointerEvent & { currentTarget: SVGElement }) => {
-    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+  /** The zero stands just below its line, where the number of the next tick down can be. */
+  const touchesZero = (tick: number) => tick < 0 && scale.y(tick) - zeroY() < 26;
+  /** A label of the picture is more important than the number of a grid line behind it. */
+  const isCovered = (x: number, y: number) =>
+    props.labels?.some(label => Math.abs(scale.x(label.x) - x) < 26 && Math.abs(scale.y(label.y) - y) < 15) ?? false;
+
+  const drag = (event: PointerEvent) => {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
     props.handle?.onMove?.(
       props.x.min + (at.x - PAD) / unitX(),
@@ -77,7 +117,7 @@ export function Plane(props: PlaneProps) {
   };
 
   return (
-    <div class="relative select-none">
+    <div class="relative mx-auto select-none" style={fitScreen(WIDTH, height())}>
       <svg ref={svg} viewBox={`0 0 ${WIDTH} ${height()}`} class="w-full" role="img" aria-label={props.altText}>
         <defs>
           <clipPath id={clip}>
@@ -92,45 +132,41 @@ export function Plane(props: PlaneProps) {
             {tick => <line y1={scale.y(tick)} y2={scale.y(tick)} x1={PAD} x2={WIDTH - PAD} />}
           </For>
         </g>
-        <g stroke="var(--color-edge)" stroke-width="1.5">
-          <line x1={PAD} x2={WIDTH - PAD} y1={zeroY()} y2={zeroY()} />
-          <line x1={zeroX()} x2={zeroX()} y1={PAD} y2={height() - PAD} />
-        </g>
+        <Show when={!props.isCloseUp}>
+          <g stroke="var(--color-edge)" stroke-width="1.5">
+            <line x1={PAD} x2={WIDTH - PAD} y1={zeroY()} y2={zeroY()} />
+            <line x1={zeroX()} x2={zeroX()} y1={PAD} y2={height() - PAD} />
+          </g>
+        </Show>
         <g clip-path={`url(#${clip})`}>{props.children(scale)}</g>
-        <g class="tick">
-          <For each={ticks(props.x).filter(tick => tick !== 0)}>
-            {tick => (
-              <text x={scale.x(tick)} y={zeroY() + 14} text-anchor="middle">
-                {formatNumber(tick)}
-              </text>
-            )}
-          </For>
-          <For each={ticks(props.y).filter(tick => tick !== 0)}>
-            {tick => (
-              <text x={zeroX() - 5} y={scale.y(tick) + 4} text-anchor="end">
-                {formatNumber(tick)}
-              </text>
-            )}
-          </For>
-          <text x={zeroX() - 5} y={zeroY() + 14} text-anchor="end">
-            0
-          </text>
-        </g>
+        <Show when={!props.isCloseUp}>
+          <g class="tick">
+            <For each={ticks(props.x).filter(tick => tick !== 0 && !isCovered(scale.x(tick), zeroY() + 10))}>
+              {tick => (
+                <text x={scale.x(tick)} y={zeroY() + 14} text-anchor="middle">
+                  {formatNumber(tick)}
+                </text>
+              )}
+            </For>
+            <For each={ticks(props.y).filter(tick => tick !== 0 && !touchesZero(tick) && !isCovered(zeroX() - 10, scale.y(tick)))}>
+              {tick => (
+                <text x={zeroX() - 5} y={scale.y(tick) + 4} text-anchor="end">
+                  {formatNumber(tick)}
+                </text>
+              )}
+            </For>
+            <text x={zeroX() - 5} y={zeroY() + 14} text-anchor="end">
+              0
+            </text>
+          </g>
+        </Show>
         <Show when={props.handle}>
           {handle => (
             <g transform={`translate(${scale.x(handle().x)} ${scale.y(handle().y)})`}>
               <Show when={!handle().hasOwnMark}>
-                <Ball />
-              </Show>
-              <Show when={handle().onMove}>
-                {/* Only this circle takes the finger, so the page still scrolls everywhere else. */}
-                <circle
-                  r="26"
-                  fill="transparent"
-                  class="cursor-grab touch-none active:cursor-grabbing"
-                  onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
-                  onPointerMove={drag}
-                />
+                <Show when={!handle().isStill} fallback={<circle r="7" fill="var(--color-series-1)" />}>
+                  <Ball />
+                </Show>
               </Show>
             </g>
           )}
@@ -150,6 +186,11 @@ export function Plane(props: PlaneProps) {
           </span>
         )}
       </For>
+      <Show when={props.handle?.onMove && props.handle}>
+        {handle => (
+          <DragHandle left={(scale.x(handle().x) / WIDTH) * 100} top={(scale.y(handle().y) / height()) * 100} onDrag={drag} />
+        )}
+      </Show>
     </div>
   );
 }

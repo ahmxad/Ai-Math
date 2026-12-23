@@ -12,6 +12,7 @@ import { fixtureCurriculum } from './render-app.tsx';
 const DRAWN: readonly VisualSpec['kind'][] = [
   'number-line',
   'arithmetic-groups',
+  'fraction',
   'equation-balance',
   'coordinate-plane',
   'vector-plane',

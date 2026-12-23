@@ -1,5 +1,5 @@
 import type { AxisRange, Expr, VisualSpec } from '../contracts/curriculum.ts';
-import { evaluate, formatNumber, slopeAt, variablesIn, type Values } from './math.ts';
+import { evaluate, formatFraction, formatNumber, slopeAt, variablesIn, type Values } from './math.ts';
 
 export type VisualOf<K extends VisualSpec['kind']> = Extract<VisualSpec, { kind: K }>;
 
@@ -57,6 +57,10 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
         step: 1,
         initial: count,
       }));
+    case 'fraction': {
+      const [{ numerator, denominator }] = visual.bars;
+      return [{ id: 'numerator', label: 'Parts', min: 0, max: denominator, step: 1, initial: numerator }];
+    }
     case 'equation-balance':
       return [{ id: visual.variable, label: `$${visual.variable}$`, min: 0, max: 10, step: 1, initial: 0 }];
     case 'function-graph':
@@ -68,7 +72,7 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
     case 'derivative-tangent':
       return [alongX(visual.variable, visual.x, visual.at)];
     case 'gradient-descent':
-      return [{ id: 'steps', label: 'Steps taken', min: 0, max: visual.steps, step: 1, initial: 0 }];
+      return [{ id: 'steps', label: 'Moves made', min: 0, max: visual.steps, step: 1, initial: 0 }];
     default:
       return [];
   }
@@ -81,7 +85,7 @@ export function controllableIds(visual: VisualSpec): string[] {
     case 'function-graph':
       return [...new Set([...ids, ...visual.functions.flatMap(({ expression }) => variablesIn(expression))])];
     case 'derivative-tangent':
-      return [...new Set([...ids, ...variablesIn(visual.expression)])];
+      return [...new Set([...ids, ...variablesIn(visual.expression), 'zoom'])];
     case 'gradient-descent':
       return [...ids, 'start', 'learning-rate'];
     default:
@@ -110,8 +114,15 @@ export function describe(visual: VisualSpec, values: Values): string {
   const height = (expression: Expr, variable: string, x: number) =>
     formatNumber(evaluate(expression, { ...values, [variable]: x }));
   switch (visual.kind) {
-    case 'number-line':
-      return `Now at $${formatNumber(values.value ?? visual.marks[0]?.value ?? 0)}$`;
+    case 'number-line': {
+      const value = values.value ?? visual.marks[0]?.value ?? 0;
+      const written = visual.numbers === 'fractions' ? formatFraction(value, Math.round(1 / visual.tick)) : formatNumber(value);
+      return `Now at $${written}$`;
+    }
+    case 'fraction': {
+      const [{ numerator, denominator }] = visual.bars;
+      return `${values.numerator ?? numerator} of ${denominator} equal parts`;
+    }
     case 'arithmetic-groups': {
       const counts = visual.groups.map((count, index) => values[`group-${index + 1}`] ?? count);
       const total = counts.reduce((sum, count) => sum + count, 0);
@@ -139,6 +150,7 @@ export function describe(visual: VisualSpec, values: Values): string {
     }
     case 'derivative-tangent': {
       const x = values[visual.variable] ?? visual.at;
+      if (values.zoom !== undefined) return values.zoom > 1 ? `$${values.zoom}$ times closer` : 'The whole curve';
       const slope = slopeAt(visual.expression, visual.variable, x, values);
       return `At $${visual.variable} = ${formatNumber(x)}$ the slope is $${formatNumber(slope)}$`;
     }
@@ -146,7 +158,7 @@ export function describe(visual: VisualSpec, values: Values): string {
       const path = descentPath(visual, values);
       const x = path.at(-1)!;
       const taken = path.length - 1;
-      return `After ${taken} ${taken === 1 ? 'step' : 'steps'}: $${visual.variable} = ${formatNumber(x)}$, height $${height(visual.expression, visual.variable, x)}$`;
+      return `After ${taken} ${taken === 1 ? 'move' : 'moves'}: $${visual.variable} = ${formatNumber(x)}$, height $${height(visual.expression, visual.variable, x)}$`;
     }
     default:
       return '';

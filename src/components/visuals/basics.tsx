@@ -1,11 +1,11 @@
 /** The first pictures a beginner meets: groups of things, the number line and the balance. */
 import { For, Repeat, Show } from 'solid-js';
-import { evaluate, formatNumber, toLatex, type Values } from '../../services/math.ts';
+import { evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
 import type { VisualOf } from '../../services/visuals.ts';
 import { RichText } from '../RichText.tsx';
-import { Ball, tickStep } from './Plane.tsx';
+import { Ball, DragHandle, fitScreen, tickStep } from './Plane.tsx';
 
-interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'equation-balance'> {
+interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance'> {
   readonly visual: VisualOf<K>;
   readonly values: Values;
   readonly onMove?: (values: Values) => void;
@@ -27,21 +27,23 @@ export function NumberLine(props: BasicProps<'number-line'>) {
     return Math.abs(value / every - Math.round(value / every)) < 1e-9;
   };
   const value = (index: number) => (index === 0 ? props.values.value : undefined) ?? props.visual.marks[index]!.value;
-  const drag = (event: PointerEvent & { currentTarget: SVGElement }) => {
-    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+  /** Fractions are taller than the digits of a whole number. */
+  const hasFractions = () => props.visual.numbers === 'fractions';
+  const height = () => (hasFractions() ? 100 : 84);
+  const drag = (event: PointerEvent) => {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
     props.onMove?.({ value: props.visual.range.min + (at.x - LINE.pad) / unit() });
   };
   return (
     <div class="relative select-none">
-      <svg ref={svg} viewBox={`0 0 ${LINE.width} 84`} class="w-full" role="img" aria-label={props.visual.altText}>
+      <svg ref={svg} viewBox={`0 0 ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
         <line x1={LINE.pad - 12} x2={LINE.width - LINE.pad + 12} y1={LINE.y} y2={LINE.y} stroke="var(--color-edge)" stroke-width="2.5" stroke-linecap="round" />
         <g class="tick">
           <For each={ticks()}>
             {tick => (
               <>
                 <line x1={x(tick)} x2={x(tick)} y1={LINE.y - 6} y2={LINE.y + 6} stroke="var(--color-edge)" stroke-width="2" />
-                <Show when={isNumbered(tick)}>
+                <Show when={isNumbered(tick) && !hasFractions()}>
                   <text x={x(tick)} y={LINE.y + 24} text-anchor="middle">
                     {formatNumber(tick)}
                   </text>
@@ -56,13 +58,6 @@ export function NumberLine(props: BasicProps<'number-line'>) {
             <g transform={`translate(${x(value(index))} ${LINE.y})`}>
               <Show when={props.onMove && index === 0} fallback={<circle r="7" fill="var(--color-series-1)" />}>
                 <Ball />
-                <circle
-                  r="26"
-                  fill="transparent"
-                  class="cursor-grab touch-none active:cursor-grabbing"
-                  onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
-                  onPointerMove={drag}
-                />
               </Show>
             </g>
           )}
@@ -74,14 +69,61 @@ export function NumberLine(props: BasicProps<'number-line'>) {
             {label => (
               <span
                 aria-hidden="true"
-                class="pointer-events-none absolute top-[18%] -translate-1/2 text-base whitespace-nowrap"
-                style={{ left: `${(x(value(index())) / LINE.width) * 100}%` }}
+                class="pointer-events-none absolute -translate-1/2 text-base whitespace-nowrap"
+                style={{ left: `${(x(value(index())) / LINE.width) * 100}%`, top: `${(15 / height()) * 100}%` }}
               >
                 <RichText text={label()} />
               </span>
             )}
           </Show>
         )}
+      </For>
+      <Show when={hasFractions()}>
+        <For each={ticks()}>
+          {tick => (
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -translate-1/2 text-base text-muted"
+              style={{ left: `${(x(tick) / LINE.width) * 100}%`, top: `${(80 / height()) * 100}%` }}
+            >
+              <RichText text={`$${formatFraction(tick, Math.round(1 / props.visual.tick))}$`} />
+            </span>
+          )}
+        </For>
+      </Show>
+      <Show when={props.onMove && props.visual.marks.length > 0}>
+        <DragHandle left={(x(value(0)) / LINE.width) * 100} top={(LINE.y / height()) * 100} onDrag={drag} />
+      </Show>
+    </div>
+  );
+}
+
+/** Bars of the same length, cut into equal parts. The filled parts are the fraction. */
+export function FractionBars(props: BasicProps<'fraction'>) {
+  return (
+    <div role="img" aria-label={props.visual.altText} class="grid gap-3 py-2">
+      <For each={props.visual.bars}>
+        {(bar, index) => {
+          const filled = () => (index() === 0 ? props.values.numerator : undefined) ?? bar.numerator;
+          return (
+            <div class="flex items-center gap-3">
+              <div class="flex h-14 flex-1 overflow-hidden rounded-xl border-2 border-edge">
+                <Repeat count={bar.denominator}>
+                  {part => (
+                    <span class={['flex-1 border-edge', { 'border-l-2': part > 0, 'bg-series-1': part < filled() }]} />
+                  )}
+                </Repeat>
+              </div>
+              <Show when={bar.label}>
+                {label => (
+                  <span class="min-w-8 text-center text-xl">
+                    <RichText text={label()} />
+                  </span>
+                )}
+              </Show>
+            </div>
+          );
+        }}
       </For>
     </div>
   );
@@ -110,7 +152,10 @@ export function ArithmeticGroups(props: BasicProps<'arithmetic-groups'>) {
             <Show when={index > 0 && SIGN[props.visual.operation]}>
               {sign => <span class="text-3xl text-muted">{sign()}</span>}
             </Show>
-            <span class="grid min-h-12 min-w-12 grid-cols-[repeat(5,auto)] content-center justify-center gap-1.5 rounded-xl border border-line p-3">
+            <span
+              class="grid min-h-12 min-w-12 content-center justify-center gap-1.5 rounded-xl border border-line p-3"
+              style={{ 'grid-template-columns': `repeat(${Math.max(1, Math.min(5, count()))}, auto)` }}
+            >
               <Repeat count={count()}>
                 {dot => (
                   <span
@@ -140,7 +185,7 @@ export function EquationBalance(props: BasicProps<'equation-balance'>) {
     return `translate(${150 + direction * 95 * Math.cos(angle)} ${34 + direction * 95 * Math.sin(angle)})`;
   };
   return (
-    <div>
+    <div class="mx-auto" style={fitScreen(300, 112)}>
       <svg viewBox="0 0 300 112" class="w-full" role="img" aria-label={props.visual.altText}>
         <path d="M150 34L138 106H162Z" fill="var(--color-line)" />
         <g stroke="var(--color-edge)" stroke-width="5" stroke-linecap="round">

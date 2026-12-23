@@ -3,6 +3,12 @@ import { DEV, OBSERVE } from 'solid-js';
 
 if (!DEV || !OBSERVE) throw new Error('Tests must run against the development build of Solid');
 
+// jsdom has no layout, so nothing is ever outside the visible part.
+globalThis.IntersectionObserver = class {
+  observe() {}
+  disconnect() {}
+} as unknown as typeof IntersectionObserver; // The app uses only these two methods.
+
 const capture = OBSERVE.diagnostics.capture();
 
 /** Fails if Solid reported a warning or error since the last call. Runs after every app test. */

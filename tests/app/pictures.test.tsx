@@ -19,19 +19,21 @@ const axes = { x: { min: -4, max: 4 }, y: { min: -4, max: 16 } };
 /** Each picture, the button to press, and what the picture must say afterwards. */
 const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'number-line', range: { min: 0, max: 5 }, tick: 1, marks: [{ value: 3 }] }, 'Position: more', 'Now at 4'],
-  [{ ...base, kind: 'arithmetic-groups', operation: 'add', groups: [2, 3] }, 'Group 2: less', '2+2=4'],
+  [{ ...base, kind: 'arithmetic-groups', operation: 'add', groups: [2, 3] }, 'Group 2: less', '2 plus 2 equals 4'],
+  [{ ...base, kind: 'number-line', range: { min: 0, max: 1 }, tick: 0.25, numbers: 'fractions', marks: [{ value: 0.5 }] }, 'Position: more', 'Now at three quarters'],
+  [{ ...base, kind: 'fraction', bars: [{ numerator: 1, denominator: 4 }] }, 'Parts: more', '2 of 4 equal parts'],
   [{ ...base, kind: 'equation-balance', variable: 'x', left: { op: 'add', args: [x, two] }, right: two }, 'x: more', 'Left 3, right 2. The left side is heavier.'],
   [{ ...base, kind: 'coordinate-plane', ...axes, points: [{ x: 1, y: 2 }] }, 'Left and right: less', '0 right, 2 up'],
   [{ ...base, kind: 'vector-plane', ...axes, vectors: [{ x: 1, y: 2, label: 'a' }] }, 'Up and down: more', '1 right, 3 up'],
-  [{ ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] }, 'x: more', 'At x=0.5 the height is 0.25'],
-  [{ ...base, kind: 'derivative-tangent', ...axes, variable: 'x', at: 1, expression: square }, 'x: more', 'At x=1.5 the slope is 3'],
-  [{ ...base, kind: 'gradient-descent', x: axes.x, variable: 'x', start: 4, learningRate: 0.25, steps: 3, expression: square }, 'Steps taken: more', 'After 1 step: x=2, height 4'],
+  [{ ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] }, 'x: more', 'At x equals 0.5 the height is 0.25'],
+  [{ ...base, kind: 'derivative-tangent', ...axes, variable: 'x', at: 1, expression: square }, 'x: more', 'At x equals 1.5 the slope is 3'],
+  [{ ...base, kind: 'gradient-descent', x: axes.x, variable: 'x', start: 4, learningRate: 0.25, steps: 3, expression: square }, 'Moves made: more', 'After 1 move: x equals 2, height 4'],
 ];
 
-/** Text as a reader sees it, without the hidden MathML copy of each formula. */
-const visibleText = (element: Element) => {
+/** What a screen reader says. */
+const spokenText = (element: Element) => {
   const copy = element.cloneNode(true) as Element;
-  copy.querySelectorAll('.sr-only').forEach(node => node.remove());
+  copy.querySelectorAll('[aria-hidden=true]').forEach(node => node.remove());
   return copy.textContent.replaceAll(' ', ' ').trim();
 };
 
@@ -40,7 +42,21 @@ test.each(PICTURES)('%s can be moved without dragging, and says what it shows', 
   expect(document.querySelector('[role=img]')?.getAttribute('aria-label')).toBe('What the picture shows');
   document.querySelector<HTMLElement>(`[aria-label="${button}"]`)!.click();
   flush();
-  expect(visibleText(document.querySelector('[role=status]')!)).toBe(expected);
+  expect(spokenText(document.querySelector('[role=status]')!)).toBe(expected);
+});
+
+test('an arrow can start where another one ends', () => {
+  const vectors = [
+    { x: 1, y: 2, label: 'a' },
+    { x: 3, y: 1, label: 'b', from: { x: 1, y: 2 } },
+  ];
+  const visual = { ...base, interactive: false, kind: 'vector-plane', x: { min: 0, max: 5 }, y: { min: 0, max: 5 }, vectors } as const;
+  dispose = render(() => <Picture visual={visual} />, document.body);
+  const [first, second] = [...document.querySelectorAll('polygon')].map(head => head.getAttribute('points')!.split(' ')[0]!);
+  const start = [...document.querySelectorAll('line[stroke-width="4"]')][1]!;
+  expect(`${start.getAttribute('x1')},${start.getAttribute('y1')}`).toBe(first);
+  // One unit is 264 / 5 = 52.8 wide: the second arrow ends at 4 right, 3 up.
+  expect(second!.split(',').map(Number)[0]).toBeCloseTo(18 + 4 * 52.8);
 });
 
 test('a picture that is not interactive has no controls and gives nothing away', () => {

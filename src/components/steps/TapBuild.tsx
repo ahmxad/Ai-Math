@@ -22,10 +22,11 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
       {...props}
       question={{
         attempt,
+        whyCorrect: props.step.whyCorrect,
         canCheck: order().length > 0,
         onCheck: () => attempt.submit(gradeTapBuild(props.step, order())),
         onReveal: () => setOrder(props.step.answers[0]),
-        waiting: 'Tap the pieces in order',
+        waiting: 'Tap the pieces',
       }}
     >
       <div
@@ -52,6 +53,7 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
               // A used piece keeps its place, so nothing jumps and the keyboard focus is not lost.
               <button
                 type="button"
+                value={token.id}
                 class="token aria-pressed:opacity-30"
                 aria-pressed={order().includes(token.id) ? 'true' : 'false'}
                 onClick={() => toggle(token.id)}

@@ -20,6 +20,7 @@ const SERIES = [
   { stroke: 'var(--color-series-1)', 'stroke-dasharray': 'none' },
   { stroke: 'var(--color-series-2)', 'stroke-dasharray': '9 5' },
   { stroke: 'var(--color-series-3)', 'stroke-dasharray': '2 5' },
+  { stroke: 'var(--color-series-4)', 'stroke-dasharray': '12 4 2 4' },
 ] as const;
 const series = (index: number) => SERIES[index % SERIES.length]!;
 
@@ -56,15 +57,31 @@ export function CoordinatePlane(props: PictureProps<'coordinate-plane'>) {
       y={props.visual.y}
       altText={props.visual.altText}
       equalUnits
-      labels={points().flatMap(({ x, y, label }) => (label ? [{ x, y: y + offset(props.visual.x), text: label }] : []))}
+      labels={points().flatMap(({ x, y, label }, index) => {
+        // A line that climbs away from the point would run through a label above it.
+        const isBelow = props.visual.joined && (points()[index + 1]?.y ?? y) > y;
+        return label ? [{ x, y: y + (isBelow ? -1 : 1) * offset(props.visual.x), text: label }] : [];
+      })}
       handle={
         props.onMove && points()[0] && { ...points()[0]!, onMove: (x, y) => props.onMove?.({ x, y }) }
       }
     >
       {scale => (
-        <For each={points()} keyed={false}>
-          {point => <circle cx={scale.x(point().x)} cy={scale.y(point().y)} r="6" fill="var(--color-series-1)" />}
-        </For>
+        <>
+          <Show when={props.visual.joined}>
+            <polyline
+              points={points()
+                .map(({ x, y }) => `${scale.x(x)},${scale.y(y)}`)
+                .join(' ')}
+              fill="none"
+              stroke="var(--color-series-1)"
+              stroke-width="3"
+            />
+          </Show>
+          <For each={points()} keyed={false}>
+            {point => <circle cx={scale.x(point().x)} cy={scale.y(point().y)} r="6" fill="var(--color-series-1)" />}
+          </For>
+        </>
       )}
     </Plane>
   );
@@ -73,17 +90,46 @@ export function CoordinatePlane(props: PictureProps<'coordinate-plane'>) {
 /** How far a label sits from its mark, in units of the axis. */
 const offset = ({ min, max }: AxisRange) => (max - min) * 0.09;
 
+type DrawnVector = VisualOf<'vector-plane'>['vectors'][number];
+
 export function VectorPlane(props: PictureProps<'vector-plane'>) {
   const vectors = createMemo(() =>
     props.visual.vectors.map((vector, index) =>
       index === 0 ? { ...vector, x: props.values.x ?? vector.x, y: props.values.y ?? vector.y } : vector,
     ),
   );
-  /** Just past the tip, in the direction of the arrow. */
-  const label = ({ x, y, label: text }: { x: number; y: number; label: string }) => {
+  const tip = ({ x, y, from }: DrawnVector) => ({ x: x + (from?.x ?? 0), y: y + (from?.y ?? 0) });
+  /** The middle of all arrows, to put labels on the outside of a chain. */
+  const centre = () => {
+    const tips = vectors().map(tip);
+    return {
+      x: tips.reduce((sum, { x }) => sum + x, 0) / (tips.length + 1),
+      y: tips.reduce((sum, { y }) => sum + y, 0) / (tips.length + 1),
+    };
+  };
+  /**
+   * Just past the tip, in the direction of the arrow. In a chain, where tips meet, beside the middle
+   * of the arrow instead.
+   */
+  const label = (vector: DrawnVector) => {
+    const { x, y, label: text } = vector;
     const length = Math.hypot(x, y) || 1;
     const gap = offset(props.visual.x) * 1.2;
-    return { x: x + (x / length) * gap, y: y + (y / length || 1) * gap, text };
+    const end = tip(vector);
+    // A longer arrow the same way would run through a label past the tip, so that one goes beside it.
+    const isOnLonger = vectors().some(other => other.x * y === other.y * x && other.x * x + other.y * y > length ** 2 + 1e-9);
+    if (isOnLonger) return { x: x + (y / length) * gap, y: y - (x / length) * gap, text };
+    if (!vectors().some(({ from }) => from)) return { x: x + (x / length) * gap, y: y + (y / length || 1) * gap, text };
+    const middle = { x: end.x - x / 2, y: end.y - y / 2 };
+    const isLeft = (middle.x - centre().x) * -y + (middle.y - centre().y) * x >= 0;
+    const side = (isLeft ? 1 : -1) * gap;
+    return { x: middle.x + (-y / length) * side, y: middle.y + (x / length) * side, text };
+  };
+  const handle = () => {
+    const [first] = vectors();
+    if (!props.onMove || !first) return undefined;
+    const { x: startX, y: startY } = first.from ?? { x: 0, y: 0 };
+    return { ...tip(first), hasOwnMark: true, onMove: (x: number, y: number) => props.onMove?.({ x: x - startX, y: y - startY }) };
   };
   return (
     <Plane
@@ -92,16 +138,14 @@ export function VectorPlane(props: PictureProps<'vector-plane'>) {
       altText={props.visual.altText}
       equalUnits
       labels={vectors().map(label)}
-      handle={
-        props.onMove && vectors()[0] && { ...vectors()[0]!, hasOwnMark: true, onMove: (x, y) => props.onMove?.({ x, y }) }
-      }
+      handle={handle()}
     >
       {scale => (
         <For each={vectors()} keyed={false}>
           {(vector, index) => (
             <Arrow
-              from={[scale.x(0), scale.y(0)]}
-              to={[scale.x(vector().x), scale.y(vector().y)]}
+              from={[scale.x(vector().from?.x ?? 0), scale.y(vector().from?.y ?? 0)]}
+              to={[scale.x(tip(vector()).x), scale.y(tip(vector()).y)]}
               isMovable={Boolean(props.onMove) && index === 0}
               index={index}
             />
@@ -214,37 +258,60 @@ export function DerivativeTangent(props: PictureProps<'derivative-tangent'>) {
   const f = (x: number) => at(props.visual.expression, props.visual.variable, props.values)(x);
   const x = () => props.values[props.visual.variable] ?? props.visual.at;
   const slope = createMemo(() => slopeAt(props.visual.expression, props.visual.variable, x(), props.values));
-  /** The triangle: one unit to the right, then up or down by the slope. */
-  const labels = () =>
-    props.onMove
-      ? [
-          { x: x() + 0.5, y: f(x()) - Math.sign(slope() || 1) * offset(props.visual.y), text: '$1$' },
-          { x: x() + 1 + offset(props.visual.x), y: f(x()) + slope() / 2, text: `$${formatNumber(slope())}$` },
-        ].filter(label => label.x < props.visual.x.max && label.y < props.visual.y.max && label.y > props.visual.y.min)
-      : [];
+  /** The triangle starts at the ball, or ends there when the picture has no room on the right. */
+  const left = () => (x() + 1 > props.visual.x.max ? x() - 1 : x());
+  const onLine = (at: number) => f(x()) + slope() * (at - x());
+  const inside = (value: number, range: AxisRange) =>
+    Math.min(range.max - offset(range) / 2, Math.max(range.min + offset(range) / 2, value));
+  /** The two sides of the triangle: one unit to the right, then up or down by the slope. */
+  const labels = () => {
+    if (!props.onMove || isZoomable()) return [];
+    const isRoomRight = left() + 1 + offset(props.visual.x) < props.visual.x.max;
+    return [
+      { x: left() + 0.5, y: onLine(left()) - Math.sign(slope() || 1) * offset(props.visual.y), text: '$1$' },
+      {
+        x: left() + 1 + (isRoomRight ? 1 : -1) * offset(props.visual.x) * 0.9,
+        y: onLine(left()) + slope() * (isRoomRight ? 0.5 : 0.25),
+        text: `$${formatNumber(slope())}$`,
+      },
+    ].map(label => ({ ...label, x: inside(label.x, props.visual.x), y: inside(label.y, props.visual.y) }));
+  };
+  /** How many times closer than the whole picture. The ball stays where it is on the screen. */
+  const zoom = () => props.values.zoom ?? 1;
+  const isZoomable = () => props.values.zoom !== undefined;
+  const closer = ({ min, max }: AxisRange, centre: number): AxisRange => ({
+    min: centre - (centre - min) / zoom(),
+    max: centre + (max - centre) / zoom(),
+  });
+  const xRange = () => closer(props.visual.x, x());
   return (
     <Plane
-      x={props.visual.x}
-      y={props.visual.y}
+      x={xRange()}
+      y={closer(props.visual.y, f(x()))}
       altText={props.visual.altText}
       labels={labels()}
+      isCloseUp={zoom() > 1}
       handle={{
         x: x(),
         y: f(x()),
-        onMove: props.onMove && (moved => props.onMove?.({ [props.visual.variable]: moved })),
+        isStill: !props.onMove || isZoomable(),
+        onMove:
+          !isZoomable() && props.onMove
+            ? moved => props.onMove?.({ [props.visual.variable]: moved })
+            : undefined,
       }}
     >
       {scale => (
         <>
-          <path d={curve(f, props.visual.x, scale)} fill="none" stroke-width="3" {...series(0)} />
+          <path d={curve(f, xRange(), scale)} fill="none" stroke-width="3" {...series(0)} />
           <path
-            d={curve(at => f(x()) + slope() * (at - x()), props.visual.x, scale)}
+            d={curve(onLine, xRange(), scale)}
             fill="none"
             stroke-width="2.5"
             stroke={series(1).stroke}
           />
           <path
-            d={`M${scale.x(x())} ${scale.y(f(x()))}H${scale.x(x() + 1)}V${scale.y(f(x()) + slope())}`}
+            d={isZoomable() ? '' : `M${scale.x(left())} ${scale.y(onLine(left()))}H${scale.x(left() + 1)}V${scale.y(onLine(left() + 1))}`}
             fill="none"
             stroke="var(--color-muted)"
             stroke-width="2"

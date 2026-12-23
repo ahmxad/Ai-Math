@@ -4,15 +4,14 @@ import type {
   McqStep,
   MistakeFeedback,
   Rational,
-  SliderLabStep,
+  SliderGoal,
   SpotErrorStep,
   TapBuildStep,
 } from '../contracts/curriculum.ts';
-import { evaluate } from './math.ts';
+import { evaluate, type Values } from './math.ts';
 
-/** `note` is something worth saying about a right answer, such as the corrected line. */
 export type Grade =
-  | { readonly correct: true; readonly note?: string }
+  | { readonly correct: true }
   | { readonly correct: false; readonly feedback: MistakeFeedback };
 
 const RIGHT: Grade = { correct: true };
@@ -51,12 +50,19 @@ export function gradeNumber(step: FillNumberStep, value: number): Grade {
   return wrong(known?.feedback ?? step.fallbackFeedback);
 }
 
-export function gradeSlider(goal: NonNullable<SliderLabStep['goal']>, value: number): Grade {
-  return isClose(value, evaluate(goal.target), goal.tolerance) ? RIGHT : wrong(goal.fallbackFeedback);
+export function gradeSlider(goal: SliderGoal, values: Values): Grade {
+  const at = (id: string) => values[id] ?? NaN;
+  if (goal.targets.every(({ parameterId, target, tolerance }) => isClose(at(parameterId), evaluate(target), tolerance))) {
+    return RIGHT;
+  }
+  const known = goal.mistakes.find(mistake =>
+    Object.entries(mistake.values).every(([id, value]) => isClose(at(id), evaluate(value))),
+  );
+  return wrong(known?.feedback ?? goal.fallbackFeedback);
 }
 
 export function gradeSpotError(step: SpotErrorStep, lineId: string): Grade {
   const line = step.lines.find(({ id }) => id === lineId);
   if (!line) throw new Error(`${step.id} has no line ${lineId}`);
-  return line.isError ? { correct: true, note: line.correction } : wrong(line.feedback);
+  return line.isError ? RIGHT : wrong(line.feedback);
 }

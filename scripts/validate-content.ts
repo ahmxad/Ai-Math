@@ -27,6 +27,7 @@ import type {
   SymbolEntry,
   Unit,
 } from '../src/contracts/curriculum.ts';
+import { unspokenCommands } from '../src/services/speech.ts';
 
 const REPO = resolve(import.meta.dirname, '..');
 
@@ -342,6 +343,9 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
         report(path, at, `invalid LaTeX "${latex}": ${(error as Error).message}`);
         continue;
       }
+      for (const command of unspokenCommands(latex)) {
+        report(path, at, `"${command}" has no spoken form, add it to src/services/speech.ts`);
+      }
       if (type === 'SymbolEntry') continue;
       for (const command of commandsIn(latex)) {
         if (!decoded.has(command)) report(path, at, `symbol "\\${command}" has no Symbol Decoder entry`);
@@ -496,16 +500,19 @@ function stepProblems(step: LessonStep): string[] {
     }
     case 'slider-lab':
       uniqueIds(step.parameters, 'parameter');
-      if (step.goal && !step.parameters.some(parameter => parameter.id === step.goal?.parameterId)) {
-        problems.push(`goal parameter "${step.goal.parameterId}" does not exist`);
+      for (const id of [
+        ...(step.goal?.targets.map(target => target.parameterId) ?? []),
+        ...(step.goal?.mistakes.flatMap(mistake => Object.keys(mistake.values)) ?? []),
+      ]) {
+        if (!step.parameters.some(parameter => parameter.id === id)) problems.push(`goal parameter "${id}" does not exist`);
       }
       break;
     case 'spot-error':
       uniqueIds(step.lines, 'line');
       if (step.lines.filter(line => line.isError).length !== 1) problems.push('exactly one line must be the error');
       if (step.verification.kind === 'lines') {
-        if (step.lines.some(line => line.check === undefined)) {
-          problems.push('every line needs a `check` when verification is "lines"');
+        if (step.lines.some(line => line.check === undefined || (line.isError && line.corrected.check === undefined))) {
+          problems.push('every line and the correction need a `check` when verification is "lines"');
         }
       } else if (step.lines.some(line => isCalculation(line.latex))) {
         problems.push(needsMachineCheck);

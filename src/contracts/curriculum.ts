@@ -118,6 +118,13 @@ interface VisualBase {
   readonly interactive: boolean;
 }
 
+/** One whole, cut into `denominator` equal parts, of which the first `numerator` are filled. */
+export interface FractionBar {
+  readonly numerator: number;
+  readonly denominator: number;
+  readonly label?: string;
+}
+
 /** Data for a reusable renderer. Numbers here position drawings; they are not answers. */
 export type VisualSpec = VisualBase &
   (
@@ -126,6 +133,8 @@ export type VisualSpec = VisualBase &
         readonly range: AxisRange;
         readonly tick: number;
         readonly marks: readonly { readonly value: number; readonly label?: string }[];
+        /** How ticks between whole numbers are written. Decimals when absent. */
+        readonly numbers?: 'fractions';
       }
     | {
         readonly kind: 'arithmetic-groups';
@@ -133,10 +142,9 @@ export type VisualSpec = VisualBase &
         readonly groups: readonly number[];
       }
     | {
+        /** Equally long bars below each other, so that equal fractions are equally long. */
         readonly kind: 'fraction';
-        readonly shape: 'bar' | 'circle';
-        readonly numerator: number;
-        readonly denominator: number;
+        readonly bars: readonly [FractionBar, ...FractionBar[]];
       }
     | {
         readonly kind: 'equation-balance';
@@ -160,15 +168,20 @@ export type VisualSpec = VisualBase &
           readonly y: number;
           readonly label?: string;
         }[];
+        /** Joins the points with straight lines, in their order. */
+        readonly joined?: boolean;
       }
     | {
         readonly kind: 'vector-plane';
         readonly x: AxisRange;
         readonly y: AxisRange;
+        /** `x` and `y` are the numbers of the vector, wherever the arrow starts. */
         readonly vectors: readonly {
           readonly x: number;
           readonly y: number;
           readonly label: string;
+          /** Where the arrow starts. Zero when absent. */
+          readonly from?: { readonly x: number; readonly y: number };
         }[];
       }
     | {
@@ -216,6 +229,11 @@ interface StepBase {
   readonly visual: VisualSpec;
 }
 
+/** Every question says why its answer is right, after a right answer and after showing it. */
+interface QuestionBase extends StepBase {
+  readonly whyCorrect: string;
+}
+
 /** Explanation without a question. */
 export interface StoryStep extends StepBase {
   readonly type: 'story';
@@ -232,14 +250,14 @@ export type McqChoice = { readonly id: string; readonly label: string; readonly 
   | { readonly correct: false; readonly feedback: MistakeFeedback }
 );
 
-export interface McqStep extends StepBase {
+export interface McqStep extends QuestionBase {
   readonly type: 'mcq';
   readonly choices: readonly [McqChoice, McqChoice, ...McqChoice[]];
   readonly verification: Verification;
 }
 
 /** The learner taps tokens into order, for example to build an equation. */
-export interface TapBuildStep extends StepBase {
+export interface TapBuildStep extends QuestionBase {
   readonly type: 'tap-build';
   readonly tokens: readonly { readonly id: string; readonly label: string }[];
   /** Every accepted order of token ids. */
@@ -261,7 +279,7 @@ export interface MatchPair {
   readonly rightValue?: Expr;
 }
 
-export interface MatchPairsStep extends StepBase {
+export interface MatchPairsStep extends QuestionBase {
   readonly type: 'match-pairs';
   readonly pairs: readonly [MatchPair, MatchPair, ...MatchPair[]];
   readonly mistakes: readonly {
@@ -276,11 +294,13 @@ export interface MatchPairsStep extends StepBase {
     | { readonly kind: 'conceptual'; readonly rationale: string };
 }
 
-export interface FillNumberStep extends StepBase {
+export interface FillNumberStep extends QuestionBase {
   readonly type: 'fill-number';
   readonly answer: Expr;
   /** Largest accepted distance from `answer`, for rounded answers. Exact when absent. */
   readonly tolerance?: Rational;
+  /** How the learner writes a number that is not whole, and how the answer is shown. */
+  readonly notation?: 'decimal';
   readonly mistakes: readonly { readonly value: Expr; readonly feedback: MistakeFeedback }[];
   readonly fallbackFeedback: MistakeFeedback;
   readonly check: AnswerCheck;
@@ -295,33 +315,50 @@ export interface SliderParameter {
   readonly initial: Rational;
 }
 
+export interface SliderTarget {
+  readonly parameterId: string;
+  readonly target: Expr;
+  readonly tolerance?: Rational;
+  readonly check: AnswerCheck;
+}
+
+export interface SliderGoal {
+  /** All of them must be reached together. */
+  readonly targets: readonly [SliderTarget, ...SliderTarget[]];
+  /** Wrong positions with their own feedback. Parameters that are not named may be anywhere. */
+  readonly mistakes: readonly {
+    readonly values: Readonly<Record<string, Expr>>;
+    readonly feedback: MistakeFeedback;
+  }[];
+  readonly fallbackFeedback: MistakeFeedback;
+  readonly whyCorrect: string;
+}
+
 export interface SliderLabStep extends StepBase {
   readonly type: 'slider-lab';
   readonly parameters: readonly [SliderParameter, ...SliderParameter[]];
   /** `null` means free exploration with no right answer. */
-  readonly goal: {
-    readonly parameterId: string;
-    readonly target: Expr;
-    readonly tolerance?: Rational;
-    readonly fallbackFeedback: MistakeFeedback;
-    readonly check: AnswerCheck;
-  } | null;
+  readonly goal: SliderGoal | null;
 }
 
 /**
  * One line of a worked solution. With `verification: 'lines'` each line carries a
- * `check`: the verifier proves the wrong line false and every other line true.
+ * `check`: the verifier proves the wrong line false, and its correction and every other
+ * line true.
  */
 export type SpotErrorLine = {
   readonly id: string;
   readonly latex: string;
   readonly check?: AnswerCheck;
 } & (
-  | { readonly isError: true; readonly correction: string }
+  | {
+      readonly isError: true;
+      readonly corrected: { readonly latex: string; readonly check?: AnswerCheck };
+    }
   | { readonly isError: false; readonly feedback: MistakeFeedback }
 );
 
-export interface SpotErrorStep extends StepBase {
+export interface SpotErrorStep extends QuestionBase {
   readonly type: 'spot-error';
   readonly lines: readonly [SpotErrorLine, SpotErrorLine, ...SpotErrorLine[]];
   readonly verification:

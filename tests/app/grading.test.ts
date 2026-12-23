@@ -58,13 +58,21 @@ test('fill-number: exact by default, within the tolerance when there is one', ()
   expect(gradeNumber(third, 0.3).correct).toBe(false);
 });
 
-test('slider-lab: the target passes', () => {
-  const { goal } = step('slider-lab');
-  expect(gradeSlider(goal!, 3).correct).toBe(true);
-  expect(gradeSlider(goal!, 4).correct).toBe(false);
+test('slider-lab: all targets must be reached together, and known wrong positions have their own feedback', () => {
+  const goal = step('slider-lab').goal!;
+  const [target] = goal.targets;
+  const two = {
+    ...goal,
+    targets: [target, { ...target, parameterId: 'y' }],
+    mistakes: [{ values: { x: { op: 'rat', num: 1, den: 1 } }, feedback: specific }],
+    fallbackFeedback: fallback,
+  } as const;
+  expect(gradeSlider(two, { x: 3, y: 3 }).correct).toBe(true);
+  expect(gradeSlider(two, { x: 3, y: 4 })).toEqual({ correct: false, feedback: fallback });
+  expect(gradeSlider(two, { x: 1, y: 3 })).toEqual({ correct: false, feedback: specific });
 });
 
-test('spot-error: the wrong line passes and shows the correction', () => {
-  expect(gradeSpotError(step('spot-error'), 'two')).toEqual({ correct: true, note: '$2 + 2 = 4$' });
+test('spot-error: only the wrong line passes', () => {
+  expect(gradeSpotError(step('spot-error'), 'two').correct).toBe(true);
   expect(gradeSpotError(step('spot-error'), 'one').correct).toBe(false);
 });

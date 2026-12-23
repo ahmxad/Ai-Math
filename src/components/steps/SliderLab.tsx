@@ -28,21 +28,29 @@ export function SliderLab(props: StepProps<SliderLabStep>) {
           visual={props.step.visual}
           parameters={parameters()}
           values={values()}
-          onChange={next => !(props.step.goal && attempt.isOver()) && setMoved(next)}
+          onChange={next => {
+            if (props.step.goal && attempt.isOver()) return;
+            setMoved(next);
+            // What was said about the old position no longer fits.
+            attempt.clear();
+          }}
         />
       }
       question={
         props.step.goal
           ? {
               attempt,
+              whyCorrect: props.step.goal.whyCorrect,
               canCheck: true,
               onCheck: () => {
                 const { goal } = props.step;
-                if (goal) attempt.submit(gradeSlider(goal, values()[goal.parameterId] ?? NaN));
+                if (goal) attempt.submit(gradeSlider(goal, values()));
               },
               onReveal: () => {
                 const { goal } = props.step;
-                if (goal) setMoved({ ...values(), [goal.parameterId]: evaluate(goal.target) });
+                if (!goal) return;
+                const reached = goal.targets.map(({ parameterId, target }) => [parameterId, evaluate(target)]);
+                setMoved({ ...values(), ...Object.fromEntries(reached) });
               },
             }
           : undefined

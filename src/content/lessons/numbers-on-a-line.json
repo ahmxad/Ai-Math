@@ -133,38 +133,87 @@
         }
       ],
       "goal": {
-        "parameterId": "value",
-        "target": {
-          "op": "rat",
-          "num": -4,
-          "den": 1
-        },
+        "targets": [
+          {
+            "parameterId": "value",
+            "target": {
+              "op": "rat",
+              "num": -4,
+              "den": 1
+            },
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": -4,
+                "den": 1
+              }
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "values": {
+              "value": {
+                "op": "rat",
+                "num": -3,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "$-3$ is only $4$ steps to the left of $1$.",
+              "misconception": "You may have counted the starting place as the first step.",
+              "hint": "Go back to $1$. The first move takes you to $0$, and that is one step."
+            }
+          },
+          {
+            "values": {
+              "value": {
+                "op": "rat",
+                "num": -5,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "$-5$ is $6$ steps to the left of $1$.",
+              "misconception": "You may have gone to the number with a $5$ in it, instead of going $5$ steps.",
+              "hint": "Go back to $1$ and count $5$ moves to the left. You do not start at zero."
+            }
+          },
+          {
+            "values": {
+              "value": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "The ball is still at $1$, where it started.",
+              "misconception": "Nothing has moved yet.",
+              "hint": "Colder means left. Move the ball one step for each of the $5$ degrees."
+            }
+          }
+        ],
         "fallbackFeedback": {
           "explanation": "The ball is not $5$ steps to the left of $1$.",
           "misconception": "It is easy to count the starting place as the first step, or to go to $5$ instead of going $5$ steps.",
           "hint": "Put the ball back on $1$. Move one step to the left for each degree, and count the moves, not the places."
         },
-        "check": {
-          "kind": "numeric",
-          "expression": {
-            "op": "sub",
-            "left": {
-              "op": "rat",
-              "num": 1,
-              "den": 1
-            },
-            "right": {
-              "op": "rat",
-              "num": 5,
-              "den": 1
-            }
-          },
-          "expected": {
-            "op": "rat",
-            "num": -4,
-            "den": 1
-          }
-        }
+        "whyCorrect": "One step left of $1$ is $0$. The other $4$ steps go on to the left of zero, so you stop at $-4$."
       }
     },
     {
@@ -192,7 +241,7 @@
         ]
       },
       "body": [
-        "You started at $1$, went $5$ steps left, and stopped at $-4$. The line below says exactly that.",
+        "You started at $1$, went $5$ steps left, and stopped at $-4$. The maths sentence below says exactly that.",
         "Between two numbers, $-$ means “go left” and $+$ means “go right”. The sign $=$ means that both sides are the same number.",
         "Read it aloud: one minus five equals negative four."
       ],
@@ -300,7 +349,8 @@
           "num": 4,
           "den": 1
         }
-      }
+      },
+      "whyCorrect": "Two steps bring you from $-2$ to $0$. Then $4$ of the $6$ steps are left, so you stop at $4$."
     },
     {
       "id": "step.coldest",
@@ -389,26 +439,28 @@
             "den": 1
           }
         }
-      }
+      },
+      "whyCorrect": "$-5$ is five steps below zero, further left than the other two. Further left always means smaller, and here it means colder."
     },
     {
       "id": "step.equal-parts",
       "type": "story",
       "prompt": "Cut one whole into equal parts",
       "visual": {
-        "kind": "arithmetic-groups",
-        "altText": "A chocolate bar drawn as 4 equal pieces. One is crossed out because it was eaten, and 3 are left.",
+        "kind": "fraction",
+        "altText": "A chocolate bar cut into 4 equal pieces. 3 pieces are filled. The last one is empty because it was eaten.",
         "interactive": false,
-        "operation": "subtract",
-        "groups": [
-          4,
-          1
+        "bars": [
+          {
+            "numerator": 3,
+            "denominator": 4
+          }
         ]
       },
       "body": [
-        "A chocolate bar has $4$ equal pieces. You eat one. Now $3$ of the $4$ pieces are left.",
-        "We write that with a fraction bar. The bottom number says how many equal parts make one whole. The top number says how many parts there are.",
-        "Say “three quarters”."
+        "A chocolate bar has $4$ equal pieces. You eat one. Now you have $3$ of the $4$ pieces.",
+        "The short line between the two numbers below is called the fraction bar. The bottom number says how many equal parts make one whole. The top number says how many of those parts you have.",
+        "A number written like this is a fraction. Say “three quarters”."
       ],
       "latex": "\\frac{3}{4}"
     },
@@ -418,32 +470,24 @@
       "prompt": "A fraction has a place too",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 0 to 1, cut into 4 equal parts. Dots mark one quarter, two quarters and three quarters, from left to right.",
-        "interactive": false,
+        "altText": "A line from 0 to 1, cut into 4 equal parts. The places are 0, one quarter, two quarters, three quarters and 1. A ball sits on 0.",
+        "interactive": true,
         "range": {
           "min": 0,
           "max": 1
         },
-        "tick": 1,
+        "tick": 0.25,
+        "numbers": "fractions",
         "marks": [
           {
-            "value": 0.25,
-            "label": "$\\frac{1}{4}$"
-          },
-          {
-            "value": 0.5,
-            "label": "$\\frac{2}{4}$"
-          },
-          {
-            "value": 0.75,
-            "label": "$\\frac{3}{4}$"
+            "value": 0
           }
         ]
       },
       "body": [
-        "Cut the step from $0$ to $1$ into $4$ equal parts. Walk $3$ of them, and you stand at $\\frac{3}{4}$.",
+        "The step from $0$ to $1$ is cut into $4$ equal parts. Move the ball $3$ parts to the right, and it stands at $\\frac{3}{4}$.",
         "So a fraction is one number, not two. This one lives between $0$ and $1$.",
-        "Walk all $4$ parts and you have the whole step: you are at $1$."
+        "Move all $4$ parts and you have the whole step: you are at $1$."
       ]
     },
     {
@@ -610,25 +654,33 @@
       },
       "verification": {
         "kind": "pairs"
-      }
+      },
+      "whyCorrect": "The bottom number is how many equal parts the whole has. The top number is how many of them you have. With $4$ of $4$ parts you have the whole thing, and that is $1$."
     },
     {
       "id": "step.same-place",
       "type": "story",
       "prompt": "Two names for one place",
       "visual": {
-        "kind": "arithmetic-groups",
-        "altText": "A chocolate bar with 4 equal pieces, split into two halves of 2 pieces each.",
+        "kind": "fraction",
+        "altText": "Two bars of the same length. The first is cut into 2 equal parts and 1 is filled. The second is cut into 4 equal parts and 2 are filled. The filled parts are equally long.",
         "interactive": false,
-        "operation": "divide",
-        "groups": [
-          2,
-          2
+        "bars": [
+          {
+            "numerator": 1,
+            "denominator": 2,
+            "label": "$\\frac{1}{2}$"
+          },
+          {
+            "numerator": 2,
+            "denominator": 4,
+            "label": "$\\frac{2}{4}$"
+          }
         ]
       },
       "body": [
-        "Break the bar in the middle. One half of it is $2$ of the $4$ pieces.",
-        "So $\\frac{2}{4}$ and $\\frac{1}{2}$ are the same amount. They are two names for one place on the line.",
+        "Both bars are equally long. One has $1$ of $2$ parts filled, the other $2$ of $4$. The filled parts are equally long too.",
+        "So $\\frac{1}{2}$ and $\\frac{2}{4}$ are the same amount. They are two names for one place on the line.",
         "This always works. Cut every part into $2$ smaller parts, or into $3$, or more. You have more parts, but each one is smaller, and the place stays the same."
       ],
       "latex": "\\frac{1}{2} = \\frac{2}{4}"
@@ -638,12 +690,14 @@
       "type": "fill-number",
       "prompt": "This bar has $8$ equal pieces. How many pieces are $\\frac{1}{2}$ of the bar?",
       "visual": {
-        "kind": "arithmetic-groups",
-        "altText": "8 equal pieces, drawn as a row of 5 dots and a row of 3 dots.",
+        "kind": "fraction",
+        "altText": "A bar cut into 8 equal pieces. None of them is filled.",
         "interactive": false,
-        "operation": "count",
-        "groups": [
-          8
+        "bars": [
+          {
+            "numerator": 0,
+            "denominator": 8
+          }
         ]
       },
       "answer": {
@@ -721,7 +775,8 @@
             "den": 1
           }
         ]
-      }
+      },
+      "whyCorrect": "Two equal groups of $4$ make $8$, so one half of this bar is $4$ pieces. That is a third name for the same place: $\\frac{4}{8}$, $\\frac{2}{4}$ and $\\frac{1}{2}$."
     },
     {
       "id": "step.why-ai",
@@ -748,7 +803,7 @@
         ]
       },
       "body": [
-        "Half of $8$ pieces is $4$, because $4$ and $4$ make $8$. Whole, negative or fraction: every number you met today has its own place on one line.",
+        "Whole, negative or fraction: every number has its own place on one line. $-\\frac{1}{2}$ is half a step left of zero.",
         "Inside an AI, each piece of information gets a number called a weight. It says how much that information counts.",
         "A weight right of zero lets it count for an answer. A weight left of zero lets it count against. Near zero it hardly counts at all."
       ]

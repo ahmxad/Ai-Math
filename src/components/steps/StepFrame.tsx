@@ -1,6 +1,7 @@
-import { createEffect, onSettled, Show, useContext } from 'solid-js';
+import { createEffect, createSignal, onSettled, Show, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { LessonStep, MistakeFeedback } from '../../contracts/curriculum.ts';
+import { scrollBehavior } from '../../services/motion.ts';
 import type { StepResult } from '../../services/progress.ts';
 import { formulasIn, symbolsIn } from '../../services/text.ts';
 import type { Attempt } from '../../state/attempt.ts';
@@ -20,6 +21,8 @@ export interface StepProps<S extends LessonStep> {
 
 interface Question {
   readonly attempt: Attempt;
+  /** Shown after a right answer and after showing the answer. */
+  readonly whyCorrect: string;
   readonly canCheck: boolean;
   readonly onCheck: () => void;
   /** Puts the right answer on the screen. */
@@ -38,6 +41,8 @@ interface StepFrameProps extends StepProps<LessonStep> {
 
 /** After this many wrong tries, the learner may look at the answer. */
 const TRIES_BEFORE_ANSWER = 2;
+/** Milliseconds in which a second tap still belongs to the tap on "Check". */
+const DOUBLE_TAP = 400;
 
 /** The layout and the flow shared by all steps: prompt, picture, answer, feedback, next. */
 export function StepFrame(props: StepFrameProps) {
@@ -45,12 +50,35 @@ export function StepFrame(props: StepFrameProps) {
   const isOver = () => props.question?.attempt.isOver() ?? true;
   const used = () => symbolsIn(formulasIn(props.step).join(' '), symbols);
   let heading!: HTMLHeadingElement;
-  onSettled(() => heading.focus());
+  let button!: HTMLButtonElement;
+  let end!: HTMLDivElement;
+  let overSince = -Infinity;
+  const [hasMore, setMore] = createSignal(false);
+  onSettled(() => {
+    heading.focus();
+    // The bar at the bottom covers the page, so what is behind it does not count as visible.
+    const observer = new IntersectionObserver(
+      ([entry]) => setMore(!entry!.isIntersecting && entry!.boundingClientRect.top > 0),
+      { rootMargin: `0px 0px -${button.parentElement!.offsetHeight}px` },
+    );
+    observer.observe(end);
+    return () => observer.disconnect();
+  });
+  createEffect(
+    () => props.question !== undefined && isOver(),
+    isAnswered => {
+      if (!isAnswered) return;
+      overSince = performance.now();
+      // The control with the focus can be gone now, such as the number field.
+      if (!document.activeElement || document.activeElement === document.body) button.focus({ preventScroll: true });
+    },
+  );
 
   const next = () => {
     const { question } = props;
     if (!question) return props.onDone(null);
     if (!isOver()) return question.onCheck();
+    if (performance.now() - overSince < DOUBLE_TAP) return;
     const tries = question.attempt.tries();
     props.onDone({ stepId: props.step.id, correct: tries === 1 && !question.attempt.isRevealed(), tries });
   };
@@ -67,6 +95,7 @@ export function StepFrame(props: StepFrameProps) {
           {question => (
             <Feedback
               attempt={question().attempt}
+              whyCorrect={question().whyCorrect}
               onReveal={() => {
                 question().onReveal();
                 question().attempt.reveal();
@@ -79,6 +108,7 @@ export function StepFrame(props: StepFrameProps) {
             <SymbolChips symbols={used()} />
           </div>
         </Show>
+        <div ref={end} />
       </main>
       <footer class="sticky bottom-0 flex gap-3 border-t border-line bg-ground px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <Show when={props.onBack}>
@@ -86,29 +116,35 @@ export function StepFrame(props: StepFrameProps) {
             <Icon name="back" />
           </button>
         </Show>
-        <button type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
+        <button ref={button} type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
           {isOver() ? 'Continue' : ((!props.question?.canCheck && props.question?.waiting) || 'Check')}
         </button>
+        <Show when={hasMore()}>
+          <button
+            type="button"
+            class="icon-button size-13 bg-primary-soft text-primary"
+            aria-label="More below"
+            onClick={() => window.scrollBy({ top: window.innerHeight / 2, behavior: scrollBehavior() })}
+          >
+            <Icon name="down" />
+          </button>
+        </Show>
       </footer>
     </>
   );
 }
 
-function Feedback(props: { readonly attempt: Attempt; readonly onReveal: () => void }) {
+function Feedback(props: { readonly attempt: Attempt; readonly whyCorrect: string; readonly onReveal: () => void }) {
   let panel!: HTMLDivElement;
   const wrong = (): MistakeFeedback | undefined => {
     const grade = props.attempt.grade();
     return grade && !grade.correct ? grade.feedback : undefined;
   };
-  const note = () => {
-    const grade = props.attempt.grade();
-    return grade?.correct ? grade.note : undefined;
-  };
   // The panel can start below the visible part of a small screen.
   createEffect(
     () => props.attempt.grade() !== null || props.attempt.isRevealed(),
     isShown => {
-      if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+      if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
     },
   );
   return (
@@ -118,20 +154,19 @@ function Feedback(props: { readonly attempt: Attempt; readonly onReveal: () => v
           <p class="flex items-center gap-2 text-xl font-bold text-right-ink">
             <Icon name="check" /> That’s right
           </p>
-          <Show when={note()}>
-            {text => (
-              <p class="mt-2">
-                It should be: <RichText text={text()} />
-              </p>
-            )}
-          </Show>
+          <p class="mt-2">
+            <RichText text={props.whyCorrect} />
+          </p>
         </div>
       </Show>
       <Show when={props.attempt.isRevealed()}>
-        <p class="mt-5 rounded-card bg-primary-soft p-5">
-          The answer is shown above. Take your time with it, then carry on. You can practise this lesson again whenever you
-          like.
-        </p>
+        <div class="mt-5 rounded-card bg-primary-soft p-5">
+          <p class="text-xl font-bold">Here is why</p>
+          <p class="mt-2">
+            <RichText text={props.whyCorrect} />
+          </p>
+          <p class="mt-3 text-base">The answer is shown above. You can practise this lesson again whenever you like.</p>
+        </div>
       </Show>
       <Show when={wrong()}>
         {feedback => (
