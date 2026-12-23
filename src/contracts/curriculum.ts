@@ -175,6 +175,8 @@ export type VisualSpec = VisualBase &
         readonly variable: string;
         readonly x: AxisRange;
         readonly y: AxisRange;
+        /** Fills the space between the first function and the axis, from `min` to `max`. */
+        readonly area?: AxisRange;
       }
     | {
         readonly kind: 'coordinate-plane';

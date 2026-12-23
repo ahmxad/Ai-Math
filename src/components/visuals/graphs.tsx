@@ -238,16 +238,27 @@ export function FunctionGraph(props: PictureProps<'function-graph'>) {
         }
       >
         {scale => (
-          <For each={props.visual.functions}>
-            {({ expression }, index) => (
-              <path
-                d={curve(at(expression, props.visual.variable, props.values), props.visual.x, scale)}
-                fill="none"
-                stroke-width="3"
-                {...series(index())}
-              />
-            )}
-          </For>
+          <>
+            <Show when={props.visual.area}>
+              {area => (
+                <path
+                  d={`${curve(at(first().expression, props.visual.variable, props.values), area(), scale)}L${scale.x(area().max)} ${scale.y(0)}L${scale.x(area().min)} ${scale.y(0)}Z`}
+                  fill="var(--color-series-1)"
+                  opacity="0.35"
+                />
+              )}
+            </Show>
+            <For each={props.visual.functions}>
+              {({ expression }, index) => (
+                <path
+                  d={curve(at(expression, props.visual.variable, props.values), props.visual.x, scale)}
+                  fill="none"
+                  stroke-width="3"
+                  {...series(index())}
+                />
+              )}
+            </For>
+          </>
         )}
       </Plane>
       <ul class="mt-2 flex flex-wrap justify-center gap-x-5 text-base" aria-hidden="true">

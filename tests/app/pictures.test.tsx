@@ -87,6 +87,24 @@ test('a bar is as long as its chance, and an unknown one stays empty', () => {
   expect(chart.lastElementChild!.textContent).toBe('?');
 });
 
+test('an area is closed along the axis, below its own part of the curve', () => {
+  const graph = { kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] } as const;
+  const paths = (visual: object) => {
+    dispose = render(() => <Picture visual={{ ...base, interactive: false, ...graph, ...visual }} />, document.body);
+    const found = [...document.querySelectorAll('[role=img] path, svg path')].map(path => path.getAttribute('d')!);
+    dispose();
+    return found;
+  };
+  expect(paths({}).filter(d => d.endsWith('Z'))).toHaveLength(0);
+  const [area] = paths({ area: { min: 0, max: 2 } }).filter(d => d.endsWith('Z'));
+  const points = [...area!.matchAll(/([\d.]+) ([\d.]+)/g)].map(([, x, y]) => [Number(x), Number(y)]);
+  const [corner, start] = points.slice(-2);
+  // Both corners lie on the axis, below the two ends of the curve.
+  expect(corner![1]).toBe(start![1]);
+  expect(corner![0]).toBeCloseTo(points.at(-3)![0]!, 0);
+  expect(start![0]).toBeCloseTo(points[0]![0]!, 0);
+});
+
 test('a picture that is not interactive has no controls and gives nothing away', () => {
   dispose = render(() => <Picture visual={{ ...PICTURES[6]![0], interactive: false }} />, document.body);
   expect(document.querySelector('[role=img]')).not.toBeNull();
