@@ -12,6 +12,10 @@ namespace AiMath
 theorem square_of_sum (a b : ℝ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
   ring
 
+/-- Multiplying the top and the bottom of a fraction by the same `c ≠ 0` keeps its value. -/
+theorem fraction_same_value (a b c : ℝ) (_hb : b ≠ 0) (hc : c ≠ 0) : (c * a) / (c * b) = a / b :=
+  mul_div_mul_left a b hc
+
 /-- `ax + b = 0` has exactly one solution when `a ≠ 0`. -/
 theorem linear_equation (a b x : ℝ) (ha : a ≠ 0) : a * x + b = 0 ↔ x = -b / a := by
   rw [eq_div_iff ha]
