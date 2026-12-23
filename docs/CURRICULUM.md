@@ -115,7 +115,7 @@ earlier levels.
 | `spread` | Variance: the mean squared distance from the mean | $\sigma^2$ | How different the numbers in a layer are |
 | `spreads-add` | Add independent numbers, and their variances add |  | Why scores spread wider with more entries |
 | `typical-distance` | Standard deviation: the root of the variance | $\sigma$ | The usual size of a difference |
-| `same-scale` | Rescaling to mean 0 and standard deviation 1 |  | Layer norm |
+| `same-scale` | Rescaling to mean 0 and standard deviation 1 | $z$ | Layer norm |
 | `bell` | The normal distribution. For numbers on a line, chance is an area under the curve | $\mathcal{N}$ | Starting weights, noise |
 | `surprise` | $-\log p$: rare is surprising | | The loss of one word |
 | `review-chance` | Mixed review | | |

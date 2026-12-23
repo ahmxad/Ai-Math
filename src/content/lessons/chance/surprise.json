@@ -170,7 +170,7 @@
         ]
       },
       "body": [
-        "You know this curve from the loss of a chatbot: minus the log of a chance.",
+        "You know this curve from the loss of a chatbot: minus the log of a chance. Read it aloud: minus the log of p of x.",
         "It fits exactly. At the chance $1$ its height is $0$. Towards $0$ it grows without end. So we call this number the surprise of the outcome. Papers also call it information."
       ],
       "latex": "-\\log p(x)"
@@ -465,8 +465,8 @@
         ]
       },
       "body": [
-        "Two independent things happen. Their chances are multiplied: $0.5 \\cdot 0.1$ is $0.05$.",
-        "The log turns times into plus. So the surprises are added: about $0.7$ and $2.3$ make $3$. That feels right: two separate news items surprise you by the sum of both."
+        "Two independent things happen: A with the chance $0.5$ and B with $0.1$. Their chances are multiplied: $0.05$.",
+        "The log turns times into plus. So the surprises are added: about $0.7$ and $2.3$ make $3$. That feels right: two separate news items surprise you by the sum of both. Both chances must be above $0$."
       ],
       "latex": "-\\log (ab) = (-\\log a) + (-\\log b)"
     },
@@ -667,33 +667,34 @@
           "correct": true
         },
         {
-          "id": "two",
-          "label": "It grows by $2$.",
+          "id": "whole",
+          "label": "It grows by $-\\log 0.1$.",
           "value": {
-            "op": "add",
-            "args": [
-              {
-                "op": "neg",
+            "op": "sub",
+            "left": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
                 "arg": {
-                  "op": "log",
-                  "arg": {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 5
-                  }
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
                 }
-              },
-              {
-                "op": "rat",
-                "num": 2,
-                "den": 1
               }
-            ]
+            },
+            "right": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              }
+            }
           },
           "correct": false,
           "feedback": {
-            "explanation": "The chance is divided by $2$, but the surprise is a log.",
-            "misconception": "You may have forgotten the log.",
+            "explanation": "$-\\log 0.1$ is the whole new surprise, not how much it grew.",
+            "misconception": "You may have forgotten the old surprise.",
             "hint": "What does the log make of “divided by $2$”?"
           }
         },
@@ -796,7 +797,7 @@
         ]
       },
       "body": [
-        "Now you know what the loss of a chatbot measures. For each real next word, it is the surprise of the model.",
+        "Say a small model has only these three words to choose from. Now you know what its loss measures. For each real next word, it is the surprise of the model.",
         "If “blue” comes, the loss is about $0.36$. If “falling” comes, it is about $2.3$. Training makes real texts less surprising for the model.",
         "Of course a model feels nothing. “Surprise” is only a name for this number."
       ],

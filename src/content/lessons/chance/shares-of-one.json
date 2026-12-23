@@ -41,7 +41,7 @@
   "aiApplications": [
     {
       "title": "A share for every word",
-      "explanation": "The last part of a chatbot turns its scores into a distribution over all words that it knows. No share is below $0$, and together they make $1$.",
+      "explanation": "The last part of a chatbot turns its scores into a distribution over all words on its list. No share is below $0$, and together they make $1$.",
       "example": "A model with $50000$ words gives $50000$ shares for each new word of its answer."
     }
   ],
@@ -355,7 +355,7 @@
         },
         {
           "id": "right",
-          "label": "$[0.7, 0.3, 0]$",
+          "label": "$[0.7, 0, 0.3]$",
           "value": {
             "op": "add",
             "args": [
@@ -371,16 +371,16 @@
                 "op": "abs",
                 "arg": {
                   "op": "rat",
-                  "num": 3,
-                  "den": 10
+                  "num": 0,
+                  "den": 1
                 }
               },
               {
                 "op": "abs",
                 "arg": {
                   "op": "rat",
-                  "num": 0,
-                  "den": 1
+                  "num": 3,
+                  "den": 10
                 }
               }
             ]
@@ -407,16 +407,16 @@
                 "op": "abs",
                 "arg": {
                   "op": "rat",
-                  "num": 3,
-                  "den": 10
+                  "num": 0,
+                  "den": 1
                 }
               },
               {
                 "op": "abs",
                 "arg": {
                   "op": "rat",
-                  "num": 0,
-                  "den": 1
+                  "num": 3,
+                  "den": 10
                 }
               }
             ]
@@ -428,7 +428,7 @@
           }
         }
       },
-      "whyCorrect": "No number is below $0$, and $0.7 + 0.3 + 0$ is $1$. A chance of $0$ is allowed: this outcome does not happen."
+      "whyCorrect": "No number is below $0$, and $0.7 + 0 + 0.3$ is $1$. A chance of $0$ is allowed: this outcome does not happen."
     },
     {
       "id": "step.small-p",
@@ -456,7 +456,7 @@
       "body": [
         "The chance of one outcome is written with a small $p$. Read it aloud: p of milk equals zero point three.",
         "In general it is $p(x)$. The $x$ stands for any of the outcomes, here for a drink. So $p$ is a function: an outcome goes in, its chance comes out.",
-        "Papers do not agree on small $p$ and large $P$. Both mean a chance."
+        "Papers do not agree on small $p$ and large $P$. Here both mean a chance."
       ],
       "latex": "p(\\text{milk}) = 0.3"
     },
@@ -514,7 +514,7 @@
       },
       "body": [
         "How likely is it that a guest takes tea or juice? Add the two shares.",
-        "You may add because the outcomes exclude each other: nobody takes both. If both could happen together, as with rain and wind, the sum would count these cases twice."
+        "You may add because the outcomes exclude each other: nobody takes both. Rain and wind can come together. There, a sum would count the days with both twice."
       ],
       "latex": "0.5 + 0.2 = 0.7"
     },
@@ -655,7 +655,7 @@
     {
       "id": "step.untrained",
       "type": "fill-number",
-      "prompt": "Before training, a model knows nothing. It gives each of its $50$ words the same chance. What is $p(x)$ for each word?",
+      "prompt": "Say a model is not trained yet, and gives each of its $50$ words the same chance. What is $p(x)$ for each word?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1 without any dots.",
@@ -763,7 +763,7 @@
         ]
       },
       "body": [
-        "A chatbot knows many thousands of words and parts of words. Each gets a share of the same $1$. Most shares are tiny.",
+        "A chatbot has a list of many thousands of words and parts of words. Each gets a share of the same $1$. Most shares are tiny.",
         "So if one share grows, the others together must shrink. Training moves the shares towards the words that really come."
       ]
     },

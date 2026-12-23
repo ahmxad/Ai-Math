@@ -58,7 +58,7 @@
       "visual": {
         "kind": "probability-chart",
         "altText": "Seven bars for the number of heads in six throws. 0: 0.016. 1: 0.094. 2: 0.234. 3: 0.313. 4: 0.234. 5: 0.094. 6: 0.016.",
-        "interactive": true,
+        "interactive": false,
         "outcomes": [
           {
             "label": "0",
@@ -196,7 +196,7 @@
                 ]
               }
             },
-            "label": "$\\mathcal{N}(0, 1)$"
+            "label": "bell curve"
           }
         ]
       },
@@ -306,7 +306,7 @@
                 ]
               }
             },
-            "label": "$\\mathcal{N}(0, 1)$"
+            "label": "bell curve"
           }
         ],
         "area": {
@@ -421,7 +421,7 @@
                 ]
               }
             },
-            "label": "$\\mathcal{N}(0, 1)$"
+            "label": "bell curve"
           }
         ],
         "area": {
@@ -604,7 +604,7 @@
                 ]
               }
             },
-            "label": "$\\mathcal{N}(0, 1)$"
+            "label": "bell curve"
           }
         ],
         "area": {
@@ -816,7 +816,7 @@
     {
       "id": "step.read-sigma",
       "type": "fill-number",
-      "prompt": "Let $x \\sim \\mathcal{N}(9, 4)$. What is the standard deviation?",
+      "prompt": "Let $x \\sim \\mathcal{N}(4, 9)$. What is the standard deviation?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -830,18 +830,18 @@
       },
       "answer": {
         "op": "rat",
-        "num": 2,
+        "num": 3,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 4,
+            "num": 9,
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the variance.",
+            "explanation": "$9$ is the variance.",
             "misconception": "You may have read the second number as $\\sigma$.",
             "hint": "What do you do with a variance to get $\\sigma$?"
           }
@@ -849,11 +849,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 3,
+            "num": 2,
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the root of $9$. But $9$ is the mean.",
+            "explanation": "$2$ is the root of $4$. But $4$ is the mean.",
             "misconception": "You may have taken the first number.",
             "hint": "Which of the two numbers is the variance?"
           }
@@ -861,13 +861,13 @@
         {
           "value": {
             "op": "rat",
-            "num": 16,
+            "num": 81,
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $4$ squared.",
+            "explanation": "$81$ is $9$ squared.",
             "misconception": "You may have squared instead of taking the root.",
-            "hint": "Which number times itself is $4$?"
+            "hint": "Which number times itself is $9$?"
           }
         }
       ],
@@ -882,17 +882,131 @@
           "op": "sqrt",
           "arg": {
             "op": "rat",
-            "num": 4,
+            "num": 9,
             "den": 1
           }
         },
         "expected": {
           "op": "rat",
-          "num": 2,
+          "num": 3,
           "den": 1
         }
       },
-      "whyCorrect": "The second number is the variance, $4$. Its root is $2$."
+      "whyCorrect": "The second number is the variance, $9$. Its root is $3$."
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "68 and 95",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A bell curve, highest above 0. The area under the curve from minus 2 to 2 is filled. Only small ends on both sides are left.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 1)$"
+          }
+        ],
+        "area": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "For every normal distribution the same shares hold. About $68$% of the numbers lie within one $\\sigma$ of the mean. About $95$% lie within two $\\sigma$.",
+        "More than three $\\sigma$ away lie only about $3$ of $1000$ numbers. For other distributions the shares can be different."
+      ]
     },
     {
       "id": "step.which-curve",
@@ -900,12 +1014,12 @@
       "prompt": "Which curve belongs to $\\mathcal{N}(0, 4)$?",
       "visual": {
         "kind": "function-graph",
-        "altText": "Three bell curves. A is highest above 0 and almost touches the axis at minus 3 and at 3. B is highest above 0, lower than A, and almost touches the axis at minus 6 and at 6. C has the form of A, but it is highest above 4.",
+        "altText": "Four bell curves. A is highest above 0 and almost touches the axis at minus 3 and at 3. B is highest above 0, lower than A, and almost touches the axis at minus 6 and at 6. C has the form of A, but it is highest above 4. D is highest above 0. It is the lowest one, and it almost touches the axis at minus 12 and at 12.",
         "interactive": false,
         "variable": "x",
         "x": {
-          "min": -6,
-          "max": 6
+          "min": -12,
+          "max": 12
         },
         "y": {
           "min": 0,
@@ -1166,60 +1280,7 @@
               }
             },
             "label": "C"
-          }
-        ]
-      },
-      "choices": [
-        {
-          "id": "a",
-          "label": "A",
-          "correct": false,
-          "feedback": {
-            "explanation": "A has the right middle, but it is narrow: its variance is $1$.",
-            "misconception": "You may have looked only at the mean.",
-            "hint": "Does a larger variance make the bell wider or narrower?"
-          }
-        },
-        {
-          "id": "right",
-          "label": "B",
-          "correct": true
-        },
-        {
-          "id": "c",
-          "label": "C",
-          "correct": false,
-          "feedback": {
-            "explanation": "C has its middle at $4$.",
-            "misconception": "You may have mixed up the two numbers.",
-            "hint": "Which number says where the middle is?"
-          }
-        }
-      ],
-      "verification": {
-        "kind": "conceptual",
-        "rationale": "A picture is read with the meaning of the two numbers. Nothing is calculated."
-      },
-      "whyCorrect": "The mean is $0$, so the middle lies above $0$. The variance is $4$, more than $1$, so the bell is wide. It is also lower, because the whole area must stay $1$."
-    },
-    {
-      "id": "step.rule",
-      "type": "story",
-      "prompt": "68 and 95",
-      "visual": {
-        "kind": "function-graph",
-        "altText": "A bell curve, highest above 0. The area under the curve from minus 2 to 2 is filled. Only small ends on both sides are left.",
-        "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -4,
-          "max": 4
-        },
-        "y": {
-          "min": 0,
-          "max": 0.6
-        },
-        "functions": [
+          },
           {
             "expression": {
               "op": "div",
@@ -1261,7 +1322,7 @@
                           "op": "pow",
                           "base": {
                             "op": "rat",
-                            "num": 1,
+                            "num": 4,
                             "den": 1
                           },
                           "exponent": {
@@ -1280,7 +1341,7 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 1,
+                    "num": 4,
                     "den": 1
                   },
                   {
@@ -1303,18 +1364,97 @@
                 ]
               }
             },
-            "label": "$\\mathcal{N}(0, 1)$"
+            "label": "D"
           }
-        ],
-        "area": {
-          "min": -2,
-          "max": 2
+        ]
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": "A",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A has the right middle, but it is narrow: its variance is $1$.",
+            "misconception": "You may have looked only at the mean.",
+            "hint": "What is $\\sigma$ here? How far do three of them reach?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "B",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "C has its middle at $4$.",
+            "misconception": "You may have mixed up the two numbers.",
+            "hint": "Which number says where the middle is?"
+          }
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "D almost ends at $12$, so three $\\sigma$ are $12$. Its $\\sigma$ is $4$.",
+            "misconception": "You may have read the second number as $\\sigma$.",
+            "hint": "Is the second number $\\sigma$ or $\\sigma^2$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "sqrt",
+                "arg": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          }
         }
       },
-      "body": [
-        "For every normal distribution the same shares hold. About $68$% of the numbers lie within one $\\sigma$ of the mean. About $95$% lie within two $\\sigma$.",
-        "More than three $\\sigma$ away lie only about $3$ of $1000$ numbers. For other distributions the shares can be different."
-      ]
+      "whyCorrect": "The mean is $0$, and $\\sigma$ is the root of $4$, so $2$. Almost all numbers lie within three $\\sigma$ of the mean: between $-6$ and $6$. That is B."
     },
     {
       "id": "step.limit",
@@ -1322,7 +1462,7 @@
       "prompt": "Let $x \\sim \\mathcal{N}(100, 25)$. About $95$% of the numbers lie in a piece with the mean in its middle. Where does this piece end on the right?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 60 to 160, with a number at every tenth step. A dot labelled mu sits on 100.",
+        "altText": "A number line from 60 to 160, with a mark at every tenth step and a number at every twentieth. A dot labelled mu sits on 100.",
         "interactive": false,
         "range": {
           "min": 60,
