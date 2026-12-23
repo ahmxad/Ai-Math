@@ -65,8 +65,8 @@ for, not as a rule. Check the peer range on every update.
   `vite-plugin-pwa` 1.1.0. Check again when Workbox updates.
 - **npm 11** does not run the install script of `esbuild` (used by `tsx`) and says so. `tsx` works
   without it, so the script is not approved.
-- **KaTeX** also bundles WOFF and TTF fonts. Only WOFF2 is precached. The app agent later replaces
-  them with a self-hosted WOFF2 subset of the glyphs the curriculum uses.
+- **KaTeX** also bundles WOFF and TTF fonts. Only WOFF2 is precached, about 300 kB for
+  all fonts, so a subset of the glyphs in use is not worth the build step yet.
 - **Playwright** officially supports Debian and Ubuntu, not Fedora. An update may need system
   packages. Do not use `--with-deps`, which expects apt.
 - Safari has not been tested.
