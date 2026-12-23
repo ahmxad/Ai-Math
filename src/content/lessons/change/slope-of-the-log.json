@@ -291,16 +291,16 @@
       "prompt": "Where the rule comes from",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two curves. e to the power of x climbs faster and faster. log x climbs more and more slowly. Each one is the mirror image of the other.",
+        "altText": "Graph paper with two curves and two straight lines. e to the power of x climbs steeply. Its tangent at the height 4 climbs 4 for one step to the right. log x is the mirror image. Its tangent at the place 4 climbs 1 for four steps to the right.",
         "interactive": false,
         "variable": "x",
         "x": {
-          "min": -3,
-          "max": 3
+          "min": -1,
+          "max": 6
         },
         "y": {
-          "min": -3,
-          "max": 3
+          "min": -1,
+          "max": 6
         },
         "functions": [
           {
@@ -322,6 +322,80 @@
               }
             },
             "label": "$\\log x$"
+          },
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "sub",
+                      "left": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "right": {
+                        "op": "log",
+                        "arg": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "label": "tangent, height 4"
+          },
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "div",
+                  "left": {
+                    "op": "sub",
+                    "left": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "label": "tangent, place 4"
           }
         ]
       },
@@ -459,7 +533,7 @@
     {
       "id": "step.with-factor",
       "type": "fill-number",
-      "prompt": "Let $f(x) = 6\\log x + x^2$. What is $f'(2)$?",
+      "prompt": "Let $f(x) = 6\\log x + x^2$. What is $f'(3)$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -473,18 +547,18 @@
       },
       "answer": {
         "op": "rat",
-        "num": 7,
+        "num": 8,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 9,
-            "den": 2
+            "num": 19,
+            "den": 3
           },
           "feedback": {
-            "explanation": "$4.5$ is $\\frac{1}{2} + 4$.",
+            "explanation": "$\\frac{19}{3}$ is $\\frac{1}{3} + 6$.",
             "misconception": "You may have lost the factor $6$.",
             "hint": "What happens to a factor in front of a function?"
           }
@@ -492,32 +566,44 @@
         {
           "value": {
             "op": "rat",
-            "num": 3,
+            "num": 2,
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the slope of the first part.",
+            "explanation": "$2$ is the slope of the first part.",
             "misconception": "You may have lost the second part.",
-            "hint": "What is the slope of $x^2$ at $2$?"
+            "hint": "What is the slope of $x^2$ at $3$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 16,
+            "num": 11,
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $12 + 4$.",
-            "misconception": "You may have multiplied by $2$ instead of dividing.",
+            "explanation": "$11$ is $2 + 9$.",
+            "misconception": "You may have used the height of $x^2$ instead of its slope.",
+            "hint": "What is the derivative of $x^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ is $18 + 6$.",
+            "misconception": "You may have multiplied by $3$ instead of dividing.",
             "hint": "The slope of $\\log x$ is $\\frac{1}{x}$."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $2$.",
+        "explanation": "That is not the slope at $3$.",
         "misconception": "Find the derivative of both parts, then add.",
-        "hint": "The derivative is $6 \\cdot \\frac{1}{x} + 2x$. Put $2$ in the place of $x$."
+        "hint": "The derivative is $6 \\cdot \\frac{1}{x} + 2x$. Put $3$ in the place of $x$."
       },
       "check": {
         "kind": "derivative",
@@ -558,16 +644,16 @@
         "variable": "x",
         "at": {
           "op": "rat",
-          "num": 2,
+          "num": 3,
           "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": 7,
+          "num": 8,
           "den": 1
         }
       },
-      "whyCorrect": "The derivative is $\\frac{6}{x} + 2x$. At $2$ this is $3 + 4 = 7$."
+      "whyCorrect": "The derivative is $\\frac{6}{x} + 2x$. At $3$ this is $2 + 6 = 8$."
     },
     {
       "id": "step.factor-inside",

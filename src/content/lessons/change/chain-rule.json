@@ -936,7 +936,7 @@
     {
       "id": "step.exp-minus",
       "type": "fill-number",
-      "prompt": "Let $y = 5e^{-2x}$. What is the slope at $x = 0$?",
+      "prompt": "Let $y = 5e^{-2x} + 3x$. What is the slope at $x = 0$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
@@ -950,7 +950,7 @@
       },
       "answer": {
         "op": "rat",
-        "num": -10,
+        "num": -7,
         "den": 1
       },
       "mistakes": [
@@ -969,11 +969,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 10,
+            "num": 13,
             "den": 1
           },
           "feedback": {
-            "explanation": "This curve falls.",
+            "explanation": "The first part falls.",
             "misconception": "You may have dropped the minus sign.",
             "hint": "What is the slope of $-2x$?"
           }
@@ -981,11 +981,23 @@
         {
           "value": {
             "op": "rat",
-            "num": -2,
+            "num": -10,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is the slope of the inside.",
+            "explanation": "$-10$ is the slope of the first part.",
+            "misconception": "You may have forgotten the $3x$.",
+            "hint": "What does $3x$ bring?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is $-2 + 3$.",
             "misconception": "You may have lost the factor $5$.",
             "hint": "A factor in front stays."
           }
@@ -993,47 +1005,78 @@
         {
           "value": {
             "op": "rat",
-            "num": 0,
+            "num": 3,
             "den": 1
           },
           "feedback": {
             "explanation": "$e^0$ is $1$, not $0$.",
-            "misconception": "You may have thought that the power is $0$.",
-            "hint": "Any number except $0$ to the power of $0$ is ..."
+            "misconception": "You may have thought that the first part is $0$ here.",
+            "hint": "What is $e^0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The inside $-2x$ has a slope too.",
+            "misconception": "You may have forgotten the chain rule.",
+            "hint": "What is the slope of $-2x$?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the slope at $0$.",
-        "misconception": "There are three factors: the one in front, the outside and the inside.",
-        "hint": "The derivative is $5 \\cdot (-2) \\cdot e^{-2x}$. What is $e^0$?"
+        "misconception": "There are two parts. The first one needs the chain rule.",
+        "hint": "The derivative is $5 \\cdot (-2) \\cdot e^{-2x} + 3$. What is $e^0$?"
       },
       "check": {
         "kind": "derivative",
         "expression": {
-          "op": "mul",
+          "op": "add",
           "args": [
             {
-              "op": "rat",
-              "num": 5,
-              "den": 1
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -2,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             {
-              "op": "exp",
-              "arg": {
-                "op": "mul",
-                "args": [
-                  {
-                    "op": "rat",
-                    "num": -2,
-                    "den": 1
-                  },
-                  {
-                    "op": "var",
-                    "name": "x"
-                  }
-                ]
-              }
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
             }
           ]
         },
@@ -1045,11 +1088,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": -10,
+          "num": -7,
           "den": 1
         }
       },
-      "whyCorrect": "The derivative is $5 \\cdot (-2)e^{-2x}$. At $0$ the power of $e$ is $1$. So the slope is $-10$."
+      "whyCorrect": "The derivative is $-10e^{-2x} + 3$. At $0$ the power of $e$ is $1$. So the slope is $-10 + 3 = -7$."
     },
     {
       "id": "step.log",
@@ -1108,7 +1151,7 @@
     {
       "id": "step.wrong-row",
       "type": "spot-error",
-      "prompt": "Somebody uses the chain rule four times. Which row is false? In the row with the log, $3x + 2$ is above zero.",
+      "prompt": "Somebody uses the chain rule four times. Which row is false? Here $x$ is above zero.",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 5 to 5 without any dots.",
@@ -1123,7 +1166,7 @@
       "lines": [
         {
           "id": "square",
-          "latex": "y = (4x)^2, \\quad \\frac{dy}{dx} = 8 \\cdot 4x",
+          "latex": "y = (4x)^2, \\quad \\frac{dy}{dx} = 32x",
           "check": {
             "kind": "derivative",
             "expression": {
@@ -1154,12 +1197,7 @@
               "args": [
                 {
                   "op": "rat",
-                  "num": 8,
-                  "den": 1
-                },
-                {
-                  "op": "rat",
-                  "num": 4,
+                  "num": 32,
                   "den": 1
                 },
                 {
@@ -1171,8 +1209,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $2 \\cdot 4$ is $8$.",
-            "misconception": "You may have expected a $2$ in front.",
+            "explanation": "This row is true: $2 \\cdot 4x \\cdot 4$ is $32x$.",
+            "misconception": "You may have expected $8x$.",
             "hint": "The outside gives $2 \\cdot 4x$. What does the inside give?"
           }
         },
@@ -1471,7 +1509,7 @@
         }
       },
       "body": [
-        "A model multiplies its input $3$ by the weight $w$. So it predicts $3w$. The right answer is $7$, and the squared error is $y = (3w - 7)^2$.",
+        "A model multiplies its input $3$ by the weight $w$. So it predicts $3w$. The right answer is $7$, and the loss is $y = (3w - 7)^2$.",
         "The outside is a square. The inside has the slope $3$, and this $3$ is the input.",
         "At $w = 3$ the error is $2$, and the slope is $2 \\cdot 2 \\cdot 3 = 12$."
       ],
@@ -1483,13 +1521,13 @@
       "prompt": "A model with one weight $w$ predicts $4w$. The right answer is $9$, so the loss is $(4w - 9)^2$. What is the slope of the loss at $w = 1$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "altText": "A number line from minus 60 to 60, with a number at every twentieth step. There are no dots.",
         "interactive": false,
         "range": {
-          "min": -40,
-          "max": 40
+          "min": -60,
+          "max": 60
         },
-        "tick": 10,
+        "tick": 20,
         "marks": []
       },
       "answer": {

@@ -196,7 +196,7 @@
       },
       "body": [
         "The width grows by a tiny bit. Then a thin strip appears on the right, as high as the rectangle. The height grows by a tiny bit. Then a thin strip appears on top, as wide as the rectangle.",
-        "There is also a tiny corner where both strips meet. It is so small that it disappears in the limit.",
+        "There is also a tiny corner where both strips meet. It is tiny in both directions, like $h^2$. Divided by $h$, it still shrinks to $0$. The strips stay.",
         "So the growth has two parts, one for each side."
       ]
     },
@@ -261,7 +261,7 @@
         "joined": true
       },
       "body": [
-        "Let $y = a \\cdot b$, where $a$ and $b$ both depend on $x$. The slope of $a$ is multiplied by $b$. The slope of $b$ is multiplied by $a$. Add both.",
+        "Let $y = a \\cdot b$, where $a$ and $b$ both depend on $x$ and have a slope. The slope of $a$ is multiplied by $b$. The slope of $b$ is multiplied by $a$. Add both.",
         "It is the same as two paths: $x$ reaches $y$ through $a$, and also through $b$."
       ],
       "latex": "\\frac{dy}{dx} = \\frac{da}{dx} \\cdot b + a \\cdot \\frac{db}{dx}"
@@ -520,30 +520,53 @@
           }
         },
         {
-          "id": "sum",
-          "label": "$1 + e^x$",
+          "id": "power",
+          "label": "$e^x + x \\cdot x e^{x - 1}$",
           "value": {
             "op": "add",
             "args": [
-              {
-                "op": "rat",
-                "num": 1,
-                "den": 1
-              },
               {
                 "op": "exp",
                 "arg": {
                   "op": "var",
                   "name": "x"
                 }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "sub",
+                      "left": {
+                        "op": "var",
+                        "name": "x"
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  }
+                ]
               }
             ]
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the slope of $x + e^x$.",
-            "misconception": "You may have used the rule for a sum.",
-            "hint": "Here $x$ and $e^x$ are multiplied."
+            "explanation": "In $e^x$ the $x$ stands on top.",
+            "misconception": "You may have used the rule for powers.",
+            "hint": "What is the slope of $e^x$?"
           }
         }
       ],
@@ -603,24 +626,36 @@
     {
       "id": "step.at-zero",
       "type": "fill-number",
-      "prompt": "Let $f(x) = (2x + 3) \\cdot e^x$. What is $f'(0)$?",
+      "prompt": "Let $f(x) = (3x + 4) \\cdot e^{2x}$. What is $f'(0)$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
         "interactive": false,
         "range": {
-          "min": -10,
-          "max": 10
+          "min": 0,
+          "max": 20
         },
         "tick": 2,
         "marks": []
       },
       "answer": {
         "op": "rat",
-        "num": 5,
+        "num": 11,
         "den": 1
       },
       "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the height at this place.",
+            "misconception": "You may have put $0$ into $f$ instead of its derivative.",
+            "hint": "Find the two parts of the derivative first."
+          }
+        },
         {
           "value": {
             "op": "rat",
@@ -628,19 +663,31 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is only the second part. It is also the height at this place.",
-            "misconception": "You may have forgotten that $2x + 3$ grows too.",
-            "hint": "What is the slope of $2x + 3$?"
+            "explanation": "$3$ is only the first part.",
+            "misconception": "You may have forgotten that $e^{2x}$ changes too.",
+            "hint": "What does the slope of $e^{2x}$ bring?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 2,
+            "num": 8,
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $2 \\cdot 1$, the product of the slopes.",
+            "explanation": "$8$ is only the second part.",
+            "misconception": "You may have forgotten that $3x + 4$ grows too.",
+            "hint": "What is the slope of $3x + 4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $3 \\cdot 2$, the product of the slopes.",
             "misconception": "You may have multiplied the slopes.",
             "hint": "Each slope is multiplied by the other factor."
           }
@@ -652,28 +699,40 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is $2 \\cdot 3 + 1 \\cdot 1$.",
-            "misconception": "You may have multiplied each factor by its own slope.",
-            "hint": "Each slope is multiplied by the other factor."
+            "explanation": "Here the slope of $e^{2x}$ was taken as $1$.",
+            "misconception": "You may have forgotten the inside, $2x$.",
+            "hint": "What does the chain rule say about $e^{2x}$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 0,
+            "num": 5,
             "den": 1
           },
           "feedback": {
-            "explanation": "$e^0$ is $1$, not $0$.",
-            "misconception": "You may have thought that everything is $0$ at this place.",
-            "hint": "What is $e^0$?"
+            "explanation": "$5$ is $3 + 2$.",
+            "misconception": "You may have used the rule for a sum.",
+            "hint": "Here the two functions are multiplied."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is $3 \\cdot 4 + 2 \\cdot 1$.",
+            "misconception": "You may have multiplied each factor by its own slope.",
+            "hint": "Each slope is multiplied by the other factor."
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the slope at $0$.",
-        "misconception": "Find the two parts first.",
-        "hint": "The derivative is $2e^x + (2x + 3) \\cdot e^x$. Put in $0$."
+        "misconception": "Find the slope of each factor first. For $e^{2x}$ you need the chain rule.",
+        "hint": "The derivative is $3 \\cdot e^{2x} + (3x + 4) \\cdot 2e^{2x}$. Put in $0$."
       },
       "check": {
         "kind": "derivative",
@@ -688,7 +747,7 @@
                   "args": [
                     {
                       "op": "rat",
-                      "num": 2,
+                      "num": 3,
                       "den": 1
                     },
                     {
@@ -699,7 +758,7 @@
                 },
                 {
                   "op": "rat",
-                  "num": 3,
+                  "num": 4,
                   "den": 1
                 }
               ]
@@ -707,8 +766,18 @@
             {
               "op": "exp",
               "arg": {
-                "op": "var",
-                "name": "x"
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
               }
             }
           ]
@@ -721,11 +790,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 5,
+          "num": 11,
           "den": 1
         }
       },
-      "whyCorrect": "The derivative is $2 \\cdot e^x + (2x + 3) \\cdot e^x$. At $0$ the power of $e$ is $1$. So it is $2 + 3 = 5$."
+      "whyCorrect": "The slopes are $3$ and $2e^{2x}$. So the derivative is $3 \\cdot e^{2x} + (3x + 4) \\cdot 2e^{2x}$. At $0$ the power of $e$ is $1$. So it is $3 + 4 \\cdot 2 = 11$."
     },
     {
       "id": "step.fixed",
