@@ -37,3 +37,4 @@ After three failed attempts, stop repeating. Find the root cause, or record the 
 
 Update [STATE.md](STATE.md) when the stage, the next action or a known problem changed. After each
 stage and level, report to the user: what works, what was verified, what is weak, and the commit.
+Then stop: the next stage or level starts only when the user approves it.

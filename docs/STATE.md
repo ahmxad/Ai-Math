@@ -6,21 +6,23 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0, 1 and 2 are finished, passed the whole gate and are merged. Level 3 is **not started**.
-- **Branch:** all finished work is in `main`. Start the next level with `git switch -c level-3 main`.
-- **Next action:** level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
+- **Stage:** 3, build the course. Levels 0, 1 and 2 are finished, passed the whole gate and are merged. Level 3 is **not approved**.
+- **Branch:** all finished work is in `main`. The branch `level-3` is paused: it has one commit,
+  a chart of chances, and no lessons. Spoken notation of chance (`speech.ts`, `text.ts` and their tests) is not committed yet.
+- **Next action:** none until the user approves level 3 and says what happens to its branch. Then: level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
   need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
-  then merge into local `main` and report. Then levels 4 to 7, then Stages 4 and 5 of [PLAN.md](../PLAN.md).
+  then merge into local `main`, report, and stop. Levels 4 to 7 and Stages 4 and 5 of [PLAN.md](../PLAN.md) each
+  need approval too.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
-- **Work that is not in `main`:** only the branch `authoring-tools`, with the scripts that write the lessons from a
+- **Work that is not in `main`:** `level-3` (see above) and the branch `authoring-tools`, with the scripts that write the lessons from a
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first.
 - **Pilot lesson:** `slope-of-a-curve` stays on the map until level 4 replaces it. Remove `PILOT_LESSONS` from
   `scripts/validate-content.ts` then. Level 2 has replaced the other one, `arrows-and-matching`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
-- **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
+- **Not approved:** level 3, pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
 ### Where things run
 

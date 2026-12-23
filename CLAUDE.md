@@ -139,8 +139,9 @@ A question marked `conceptual` must have nothing to calculate.
 
 ## F. Stages
 
-The stages are in [PLAN.md](PLAN.md). Work through them without waiting for the user, on one branch
-per stage or level, and merge into local `main` only when all checks pass. Never start a level
+The stages are in [PLAN.md](PLAN.md). Work on one branch per stage or level, and merge into local `main`
+only when all checks pass. After the report of a stage or level, **stop and wait**: start the next one, also its
+branch or preparations, only when the user approves it. Inside an approved one, do not wait. Never start a level
 while the one before it fails the lesson gate: a level is finished only when every row of the gate in
 [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md) is done for every lesson. Feedback from the user takes priority over everything.
 
@@ -163,7 +164,7 @@ are not obvious in `docs/DECISIONS.md`.
 **Allowed without asking:** safe terminal commands, project-local dependencies, local commits and
 branches, merging into local `main`, tests and builds, fixing defects, editing any file in the repo.
 
-**Never without explicit approval:** pushing, deploying, changing GitHub settings, deleting user
+**Never without explicit approval:** starting the next stage or level, pushing, deploying, changing GitHub settings, deleting user
 files, deleting a branch or worktree with unmerged or uncommitted work, rewriting history (amend,
 rebase, squash, `reset --hard`, force-push), `clean -fd`, or `sudo`.
 
@@ -184,3 +185,4 @@ Small, focused and working. One commit is one coherent change that is easy to re
 Update `docs/STATE.md` after every commit that changes the stage, the next action or a known problem.
 After each stage and level, send a short report: what works now, what was verified and with which
 result, what is still weak, and the commit hash. The report of a level has a table of the gate rows with the evidence.
+End it by asking whether to start the next one, then stop.
