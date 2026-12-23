@@ -311,10 +311,10 @@
     {
       "id": "step.falls",
       "type": "mcq",
-      "prompt": "The shares are $a$: $0.4$, $b$: $0.2$, $c$: $0.3$, $d$: $0.1$, in this order. The random number is $0.8$. Which outcome is drawn?",
+      "prompt": "The shares are $a$: $0.4$, $b$: $0.35$, $c$: $0.2$, $d$: $0.05$, in this order. The random number is $0.8$. Which outcome is drawn?",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Four bars. a: 0.4. b: 0.2. c: 0.3. d: 0.1.",
+        "altText": "Four bars. a: 0.4. b: 0.35. c: 0.2. d: 0.05.",
         "interactive": false,
         "outcomes": [
           {
@@ -323,15 +323,15 @@
           },
           {
             "label": "$b$",
-            "probability": 0.2
+            "probability": 0.35
           },
           {
             "label": "$c$",
-            "probability": 0.3
+            "probability": 0.2
           },
           {
             "label": "$d$",
-            "probability": 0.1
+            "probability": 0.05
           }
         ]
       },
@@ -339,6 +339,37 @@
         {
           "id": "a",
           "label": "$a$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 5
+                }
+              }
+            ]
+          },
           "correct": false,
           "feedback": {
             "explanation": "$a$ ends at $0.4$.",
@@ -349,34 +380,263 @@
         {
           "id": "b",
           "label": "$b$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 5
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 4
+                }
+              }
+            ]
+          },
           "correct": false,
           "feedback": {
-            "explanation": "$b$ goes from $0.4$ to $0.6$.",
-            "misconception": "You may have taken the part after $a$ without looking for its end.",
-            "hint": "Where does the part of $b$ end?"
+            "explanation": "$b$ goes from $0.4$ to $0.75$.",
+            "misconception": "You may have taken the end nearest to $0.8$. But $0.8$ lies after it.",
+            "hint": "Which part starts where $b$ ends?"
           }
         },
         {
           "id": "right",
           "label": "$c$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 4
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 19,
+                  "den": 20
+                }
+              }
+            ]
+          },
           "correct": true
         },
         {
           "id": "d",
           "label": "$d$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 19,
+                  "den": 20
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              }
+            ]
+          },
           "correct": false,
           "feedback": {
-            "explanation": "$d$ starts only at $0.9$.",
+            "explanation": "$d$ starts only at $0.95$.",
             "misconception": "You may have cut the line into four equal parts. But the shares are not equal.",
             "hint": "Put the shares one after the other. Where does each part end?"
           }
         }
       ],
       "verification": {
-        "kind": "conceptual",
-        "rationale": "The outcome is a name, found by looking up in which part a place lies."
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 5
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 5
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 4
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 19,
+                      "den": 20
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 19,
+                      "den": 20
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 5
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": -1,
+            "den": 20
+          }
+        }
       },
-      "whyCorrect": "$a$ ends at $0.4$, and $b$ ends at $0.4 + 0.2 = 0.6$. Then $c$ goes on to $0.6 + 0.3 = 0.9$. The number $0.8$ falls into this part."
+      "whyCorrect": "$a$ ends at $0.4$, and $b$ ends at $0.4 + 0.35 = 0.75$. Then $c$ goes on to $0.75 + 0.2 = 0.95$. The number $0.8$ falls into this part."
     },
     {
       "id": "step.answers",
