@@ -23,10 +23,19 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 `npm run setup` prepares a checkout and is required once in every new worktree.
 Before every commit, run the checks that are relevant to the change. Before every merge into
-`main`, the full `npm run check` and `npm run test:e2e` must pass on the phone, and
-`npm run verify:lean` on the laptop, because the phone has no Lean. Heavy commands run on the phone: `npm run remote -- <command>`. What runs where is
-in [docs/STATE.md](docs/STATE.md).
+`main`, the full `npm run check` and `npm run test:e2e` must pass on the phone (on the
+laptop if it is not connected, see below), and `npm run verify:lean` on the laptop, because the phone
+has no Lean. What runs where is in [docs/STATE.md](docs/STATE.md).
 All scripts are in `package.json`.
+
+Before a build, full check or browser test, see whether the phone answers (`ssh pixel true`). If not,
+run `adb forward tcp:8022 tcp:8022` and try once more.
+
+- Connected: run it on the phone with `npm run remote -- <command>`.
+- Not connected: tell the user once, then run it on the laptop with one Playwright worker and nothing
+  else heavy at the same time.
+- Lean always runs on the laptop.
+- Never skip a check because the phone is missing. In reports, say which machine ran each check.
 
 A `SessionStart` hook puts the Node.js version from `.nvmrc` on your `PATH`. If `node -v` still shows
 an older one, prefix commands with

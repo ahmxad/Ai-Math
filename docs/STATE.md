@@ -44,8 +44,8 @@ without `.git`.
 - `scripts/remote-run.sh` copies the working tree, installs dependencies when a lockfile changed, runs one command
   at a time, and returns its exit code. `test-results/` and `reports/` come back. Write screenshots to
   `reports/<name>`. The host is in `.env.remote`, which Git ignores: `REMOTE_HOST`, and `REMOTE_ADB_PORT` for USB.
-- Exit code 255 with "UNREACHABLE" means that nothing ran. Then tell the user, go on with writing, and run the
-  missed checks before merging.
+- Exit code 255 with "UNREACHABLE" means that nothing ran. Then follow the rule for a missing
+  phone under Commands in [CLAUDE.md](../CLAUDE.md).
 - Three Playwright workers (`playwright.config.ts`). Four were fine for one run. After many runs in a row the phone's
   skin reached 39 °C, where it starts to slow down, and a page once did not answer for 3 seconds. If that comes back,
   let it cool down or use two: `npx playwright test --workers=2`.
