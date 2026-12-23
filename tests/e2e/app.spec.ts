@@ -1,36 +1,22 @@
 import { expect, test } from './test.ts';
 
-test('the smoke screen works on a phone', async ({ page }) => {
+test('the home page fits a phone', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'AI Math Quest' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The maths behind AI, from zero');
 
-  const status = page.getByRole('status');
-  const button = page.getByRole('button', { name: 'Try the next x' });
-  await expect(status).toHaveText('0 + 2 = 2');
-  await button.tap();
-  await button.tap();
-  await button.focus();
-  await page.keyboard.press('Enter');
-  await expect(status).toHaveText('3 + 2 = 5, so x is 3');
-
-  const box = await button.boundingBox();
-  expect(box?.height).toBeGreaterThanOrEqual(44);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
 });
 
-test('the formula is drawn with the bundled KaTeX font', async ({ page }) => {
+test('text is drawn with the bundled font', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.katex-html')).toBeVisible();
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family);
   });
-  expect(loaded.map(family => family.replaceAll('"', ''))).toEqual(
-    expect.arrayContaining(['KaTeX_Main', 'KaTeX_Math']),
-  );
+  expect(loaded.join()).toContain('Figtree Variable');
 });
 
 test('Dexie stores and reads data in this browser', async ({ page }) => {

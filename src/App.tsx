@@ -1,27 +1,37 @@
-import { createSignal } from 'solid-js';
-import katex from 'katex';
+import { createRouter, type RouterHistory } from '@solidjs/router';
+import { Shell } from './components/Shell.tsx';
+import { Home } from './pages/Home.tsx';
+import { NotFound } from './pages/NotFound.tsx';
+import type { Curriculum } from './services/content.ts';
+import { CurriculumContext } from './state/curriculum.ts';
+import { ProgressContext, type ProgressState } from './state/progress.ts';
 
-const equation = katex.renderToString('x + 2 = 5', { displayMode: true });
+interface AppProps {
+  readonly curriculum: Curriculum;
+  readonly progress: ProgressState;
+}
 
-/** Phase 0 smoke screen: proves Solid, Tailwind and KaTeX work together. Replaced in the pilot. */
-export default function App() {
-  const [value, setValue] = createSignal(0);
-  return (
-    <main class="flex min-h-dvh flex-col items-center justify-center gap-6 bg-white p-6 text-center text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <h1 class="text-3xl font-bold">AI Math Quest</h1>
-      {/* KaTeX output of the constant above, not user input. */}
-      <div innerHTML={equation} />
-      <p role="status">
-        {value()} + 2 = {value() + 2}
-        {value() === 3 ? ', so x is 3' : ''}
-      </p>
-      <button
-        type="button"
-        class="min-h-12 rounded-xl bg-indigo-700 px-6 font-semibold text-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
-        onClick={() => setValue(previous => (previous + 1) % 6)}
-      >
-        Try the next x
-      </button>
-    </main>
+/** `history` is only passed by tests; the app uses the browser's own. */
+export function createApp(history?: RouterHistory) {
+  const Router = createRouter({
+    base: import.meta.env.BASE_URL,
+    ...(history && { history }),
+    routes: [
+      {
+        path: '/',
+        component: Shell,
+        children: [
+          { path: '/', component: Home },
+          { path: '*404', component: NotFound },
+        ],
+      },
+    ],
+  });
+  return (props: AppProps) => (
+    <CurriculumContext value={props.curriculum}>
+      <ProgressContext value={props.progress}>
+        <Router />
+      </ProgressContext>
+    </CurriculumContext>
   );
 }

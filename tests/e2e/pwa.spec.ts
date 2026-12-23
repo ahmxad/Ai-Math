@@ -15,10 +15,10 @@ test('an installed app opens and works without a network', async ({ page, contex
 
   // A fresh page and an address that is not a file: only the service worker can answer.
   const offline = await context.newPage();
-  await offline.goto('/some/lesson');
-  await expect(offline.getByRole('heading', { name: 'AI Math Quest' })).toBeVisible();
-  await offline.getByRole('button', { name: 'Try the next x' }).tap();
-  await expect(offline.getByRole('status')).toHaveText('1 + 2 = 3');
+  await offline.goto('/some/page');
+  await expect(offline.getByRole('heading', { level: 1 })).toHaveText('This page does not exist');
+  await offline.getByRole('link', { name: 'Go to the lessons' }).tap();
+  await expect(offline.getByRole('heading', { level: 1 })).toHaveText('The maths behind AI, from zero');
   const fonts = await offline.evaluate(async () => {
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').length;

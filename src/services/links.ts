@@ -1,0 +1,12 @@
+import type { Lesson } from '../contracts/curriculum.ts';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** `lesson.what-is-adding` has the address `/lesson/what-is-adding`. */
+export const lessonSlug = (lesson: Lesson) => lesson.id.slice('lesson.'.length);
+
+/** Full addresses inside the app, whatever path it is served from. */
+export const links = {
+  home: `${base}/`,
+  lesson: (lesson: Lesson) => `${base}/lesson/${lessonSlug(lesson)}`,
+};
