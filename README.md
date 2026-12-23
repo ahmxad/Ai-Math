@@ -33,6 +33,8 @@ npm run dev                       # http://localhost:5173
 | `npm run check:solid` | rejects Solid 1.x code |
 | `npm test` | unit and tooling tests |
 | `npm run validate:content` | curriculum structure, references and formulas |
+| `npm run check:methods` | no wrong method gives the right answer |
+| `npm run check:reviews` | no question changed after its last review |
 | `npm run verify:answers` | proves the answer keys with SymPy |
 | `npm run verify:lean` | checks the formal proofs |
 | `npm run test:e2e` | builds, then tests in Chromium, including offline |
