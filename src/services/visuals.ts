@@ -1,0 +1,154 @@
+import type { AxisRange, Expr, VisualSpec } from '../contracts/curriculum.ts';
+import { evaluate, formatNumber, slopeAt, variablesIn, type Values } from './math.ts';
+
+export type VisualOf<K extends VisualSpec['kind']> = Extract<VisualSpec, { kind: K }>;
+
+/** Something in a picture that the learner can change with a slider, the buttons or by dragging. */
+export interface Parameter {
+  readonly id: string;
+  readonly label: string;
+  readonly min: number;
+  readonly max: number;
+  readonly step: number;
+  readonly initial: number;
+}
+
+/** Keeps a dragged or stepped value on the slider's own steps. */
+export function snap(value: number, { min, max, step }: Parameter): number {
+  const snapped = min + Math.round((value - min) / step) * step;
+  return Number(Math.min(max, Math.max(min, snapped)).toFixed(9));
+}
+
+const alongX = (id: string, { min, max }: AxisRange, initial: number): Parameter => ({
+  id,
+  label: `$${id}$`,
+  min,
+  max,
+  step: max - min > 10 ? 1 : 0.5,
+  initial,
+});
+
+const point = (x: AxisRange, y: AxisRange, first?: { readonly x: number; readonly y: number }): Parameter[] =>
+  first
+    ? [
+        { id: 'x', label: 'Left and right', ...x, step: 1, initial: first.x },
+        { id: 'y', label: 'Up and down', ...y, step: 1, initial: first.y },
+      ]
+    : [];
+
+/**
+ * What a learner can move in an `interactive` picture. In a slider lab, the parameter ids of the
+ * step choose from `controllableIds` instead, and the step sets their range.
+ */
+export function visualParameters(visual: VisualSpec): Parameter[] {
+  switch (visual.kind) {
+    case 'number-line': {
+      const [mark] = visual.marks;
+      return mark
+        ? [{ id: 'value', label: mark.label ?? 'Position', ...visual.range, step: visual.tick, initial: mark.value }]
+        : [];
+    }
+    case 'arithmetic-groups':
+      return visual.groups.map((count, index) => ({
+        id: `group-${index + 1}`,
+        label: `Group ${index + 1}`,
+        min: 0,
+        max: Math.max(10, count),
+        step: 1,
+        initial: count,
+      }));
+    case 'equation-balance':
+      return [{ id: visual.variable, label: `$${visual.variable}$`, min: 0, max: 10, step: 1, initial: 0 }];
+    case 'function-graph':
+      return [alongX(visual.variable, visual.x, Math.max(0, visual.x.min))];
+    case 'coordinate-plane':
+      return point(visual.x, visual.y, visual.points[0]);
+    case 'vector-plane':
+      return point(visual.x, visual.y, visual.vectors[0]);
+    case 'derivative-tangent':
+      return [alongX(visual.variable, visual.x, visual.at)];
+    case 'gradient-descent':
+      return [{ id: 'steps', label: 'Steps taken', min: 0, max: visual.steps, step: 1, initial: 0 }];
+    default:
+      return [];
+  }
+}
+
+/** Every parameter id that moves something in this picture. */
+export function controllableIds(visual: VisualSpec): string[] {
+  const ids = visualParameters(visual).map(({ id }) => id);
+  switch (visual.kind) {
+    case 'function-graph':
+      return [...new Set([...ids, ...visual.functions.flatMap(({ expression }) => variablesIn(expression))])];
+    case 'derivative-tangent':
+      return [...new Set([...ids, ...variablesIn(visual.expression)])];
+    case 'gradient-descent':
+      return [...ids, 'start', 'learning-rate'];
+    default:
+      return ids;
+  }
+}
+
+/** Positions of the ball, from the start to the last step taken. */
+export function descentPath(visual: VisualOf<'gradient-descent'>, values: Values): number[] {
+  const path = [values.start ?? visual.start];
+  const rate = values['learning-rate'] ?? visual.learningRate;
+  for (let step = 0; step < (values.steps ?? visual.steps); step++) {
+    const x = path.at(-1)!;
+    path.push(x - rate * slopeAt(visual.expression, visual.variable, x));
+  }
+  return path;
+}
+
+const OPERATOR = { count: '', add: '+', subtract: '-', multiply: '\\times', divide: '\\div' } as const;
+
+const along = (value: number, ahead: string, behind: string) =>
+  `$${formatNumber(Math.abs(value))}$ ${value < 0 ? behind : ahead}`;
+
+/** What the picture shows right now, in words. This is also what a screen reader hears. */
+export function describe(visual: VisualSpec, values: Values): string {
+  const height = (expression: Expr, variable: string, x: number) =>
+    formatNumber(evaluate(expression, { ...values, [variable]: x }));
+  switch (visual.kind) {
+    case 'number-line':
+      return `Now at $${formatNumber(values.value ?? visual.marks[0]?.value ?? 0)}$`;
+    case 'arithmetic-groups': {
+      const counts = visual.groups.map((count, index) => values[`group-${index + 1}`] ?? count);
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      if (visual.operation === 'count') return `There are $${total}$`;
+      if (visual.operation === 'multiply' || visual.operation === 'divide') return `$${total}$ altogether`;
+      const result = visual.operation === 'subtract' ? counts.reduce((left, count) => left - count) : total;
+      return `$${counts.join(` ${OPERATOR[visual.operation]} `)} = ${result}$`;
+    }
+    case 'equation-balance': {
+      const x = values[visual.variable] ?? 0;
+      const left = evaluate(visual.left, { [visual.variable]: x });
+      const right = evaluate(visual.right, { [visual.variable]: x });
+      const verdict = Math.abs(left - right) < 1e-9 ? 'Balanced' : `The ${left > right ? 'left' : 'right'} side is heavier`;
+      return `Left $${formatNumber(left)}$, right $${formatNumber(right)}$. ${verdict}.`;
+    }
+    case 'function-graph': {
+      const x = values[visual.variable] ?? 0;
+      const [first] = visual.functions;
+      return first ? `At $${visual.variable} = ${formatNumber(x)}$ the height is $${height(first.expression, visual.variable, x)}$` : '';
+    }
+    case 'coordinate-plane':
+    case 'vector-plane': {
+      const first = visual.kind === 'vector-plane' ? visual.vectors[0] : visual.points[0];
+      return `${along(values.x ?? first?.x ?? 0, 'right', 'left')}, ${along(values.y ?? first?.y ?? 0, 'up', 'down')}`;
+    }
+    case 'derivative-tangent': {
+      const x = values[visual.variable] ?? visual.at;
+      const slope = slopeAt(visual.expression, visual.variable, x, values);
+      return `At $${visual.variable} = ${formatNumber(x)}$ the slope is $${formatNumber(slope)}$`;
+    }
+    case 'gradient-descent': {
+      const path = descentPath(visual, values);
+      const x = path.at(-1)!;
+      const taken = path.length - 1;
+      return `After ${taken} ${taken === 1 ? 'step' : 'steps'}: $${visual.variable} = ${formatNumber(x)}$, height $${height(visual.expression, visual.variable, x)}$`;
+    }
+    default:
+      return '';
+  }
+}

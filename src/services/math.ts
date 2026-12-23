@@ -63,3 +63,50 @@ export function parseNumber(text: string): number | null {
   const value = top! / bottom!;
   return Number.isFinite(value) ? value : null;
 }
+
+const LEVEL: Partial<Record<Expr['op'], number>> = { add: 1, sub: 1, neg: 1, mul: 2, pow: 3 };
+
+/** LaTeX for showing an expression that the learner changes. */
+export function toLatex(expr: Expr): string {
+  /** Puts brackets around anything that binds less tightly than `level`. */
+  const inner = (part: Expr, level: number) => {
+    const isNegative = part.op === 'rat' && part.num < 0;
+    return (LEVEL[part.op] ?? 9) < level || isNegative ? `(${toLatex(part)})` : toLatex(part);
+  };
+  switch (expr.op) {
+    case 'rat':
+      return expr.den === 1 ? `${expr.num}` : `${expr.num < 0 ? '-' : ''}\\frac{${Math.abs(expr.num)}}{${expr.den}}`;
+    case 'var':
+      return expr.name;
+    case 'const':
+      return expr.name === 'pi' ? '\\pi' : 'e';
+    case 'add':
+      return expr.args.map((arg, index) => inner(arg, index === 0 ? 0 : 1)).join(' + ');
+    case 'sub':
+      return `${toLatex(expr.left)} - ${inner(expr.right, 2)}`;
+    case 'neg':
+      return `-${inner(expr.arg, 2)}`;
+    case 'mul': {
+      const parts = expr.args.map(arg => inner(arg, 2));
+      const [first, second] = expr.args;
+      // A number in front of a letter is written without a sign: 2x.
+      const isCoefficient = parts.length === 2 && first.op === 'rat' && (second.op === 'var' || second.op === 'pow');
+      return parts.join(isCoefficient ? '' : ' \\times ');
+    }
+    case 'div':
+      return `\\frac{${toLatex(expr.left)}}{${toLatex(expr.right)}}`;
+    case 'pow':
+      return `${inner(expr.base, 4)}^{${toLatex(expr.exponent)}}`;
+    case 'sqrt':
+      return `\\sqrt{${toLatex(expr.arg)}}`;
+    case 'abs':
+      return `|${toLatex(expr.arg)}|`;
+    case 'log':
+      return `${expr.base ? `\\log_{${toLatex(expr.base)}}` : '\\ln'}(${toLatex(expr.arg)})`;
+    case 'max':
+    case 'min':
+      return `\\${expr.op}(${expr.args.map(toLatex).join(', ')})`;
+    default:
+      return `\\${expr.op}(${toLatex(expr.arg)})`;
+  }
+}

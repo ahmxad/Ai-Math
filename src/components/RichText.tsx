@@ -1,11 +1,26 @@
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
 import { parseText, renderLatex } from '../services/text.ts';
 
 /** Text from the curriculum, with its inline formulas. */
 export function RichText(props: { readonly text: string }) {
   return (
-    <For each={parseText(props.text)}>
-      {part => ('latex' in part ? <span innerHTML={renderLatex(part.latex)} /> : part.text)}
+    <For each={parseText(props.text)} keyed={false}>
+      {part => {
+        const latex = () => {
+          const value = part();
+          return 'latex' in value ? value.latex : null;
+        };
+        const text = () => {
+          const value = part();
+          return 'text' in value ? value.text : null;
+        };
+        return (
+          <Show when={latex()} fallback={text()}>
+            {/* As one block, a formula moves to the next line whole instead of breaking in the middle. */}
+            {formula => <span class="inline-block" innerHTML={renderLatex(formula())} />}
+          </Show>
+        );
+      }}
     </For>
   );
 }
