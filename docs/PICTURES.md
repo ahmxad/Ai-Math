@@ -22,6 +22,7 @@ lesson and fails when a lesson uses something the app cannot show.
 | `function-graph` | the `variable`: a point on the first function | At x = 2 the height is 4 | Up to three functions. |
 | `derivative-tangent` | the `variable`: where the line touches | At x = 1 the slope is 2 | Shows one unit to the right and the slope as a dotted triangle. A slider lab with the parameter `zoom` moves closer to the point instead. |
 | `gradient-descent` | `steps`: from 0 to `steps` | After 2 moves: x = 1, height 1 | The height range comes from the curve. |
+| `function-machine` | the `variable`: what goes in, from -5 to 5 | 3 goes in, then 4, and 8 comes out | One row for each machine: in on the left, out on the right. The output of a row goes into the next. |
 
 `arithmetic-groups` draws dots in rows of five. `add` shows the groups with a plus between them.
 `subtract` crosses out dots of the first group: `[7, 2]` is seven dots with two crossed out.
@@ -61,4 +62,5 @@ A letter without a parameter has no value, and the curve cannot be drawn.
 
 `npm run build` and then `npm run screenshots -- <folder> [lesson-slug ...]` photographs every step at
 390 px in the light and the dark theme. Give each axis at most ten whole steps, so that one box is one
-step and a slope looks as steep as it is.
+step and a slope looks as steep as it is. A graph
+gets equal units only when its height range is 0.55 to 1.3 times its width range, so prefer square ranges.

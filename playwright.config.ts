@@ -14,7 +14,7 @@ export default defineConfig({
   forbidOnly: true,
   // Every test has its own browser context, so tests of one file can run side by side too.
   fullyParallel: true,
-  workers: 4,
+  workers: 3,
   reporter: 'list',
   use: { ...devices['Pixel 7'], trace: 'retain-on-failure' },
   projects: [

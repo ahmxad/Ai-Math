@@ -1,0 +1,1028 @@
+{
+  "id": "lesson.times-becomes-plus",
+  "unitId": "unit.functions",
+  "nodeId": "node.times-becomes-plus",
+  "metadata": {
+    "title": "Times becomes plus",
+    "summary": "The log turns a multiplication into a sum.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.natural-log"
+  ],
+  "objectives": [
+    {
+      "id": "objective.times-becomes-plus-1",
+      "statement": "Use $\\log(ab) = \\log a + \\log b$"
+    },
+    {
+      "id": "objective.times-becomes-plus-2",
+      "statement": "Bring a power down in front of the log"
+    },
+    {
+      "id": "objective.times-becomes-plus-3",
+      "statement": "Say why programs add logs instead of multiplying chances"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power"
+  ],
+  "aiApplications": [
+    {
+      "title": "Adding instead of multiplying",
+      "explanation": "The chance of a whole text is a product of many small chances. Programs add the logs instead, so that nothing is rounded to zero.",
+      "example": "For $400$ words with the chance $0.1$ each, the product is $10^{-400}$. The sum of the logs is about $-921$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.times-becomes-plus"
+  ],
+  "rules": [
+    {
+      "latex": "\\log(ab) = \\log a + \\log b",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "a"
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "a"
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "b"
+              }
+            }
+          ]
+        },
+        "positive": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "latex": "\\log a^n = n \\log a",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "a"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "n"
+            }
+          }
+        },
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "var",
+              "name": "n"
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "a"
+              }
+            }
+          ]
+        },
+        "positive": [
+          "a"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.tops",
+      "type": "story",
+      "prompt": "Add the numbers on top",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots labelled log base 2 of 4, of 8 and of 32 sit on 2, on 3 and on 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2,
+            "label": "$\\log_2 4$"
+          },
+          {
+            "value": 3,
+            "label": "$\\log_2 8$"
+          },
+          {
+            "value": 5,
+            "label": "$\\log_2 32$"
+          }
+        ]
+      },
+      "body": [
+        "$4$ is $2^2$ and $8$ is $2^3$. Multiply them, and the numbers on top are added: $2^5$, which is $32$.",
+        "The log is the number on top. So the log of the product is the sum of the two logs: $2 + 3 = 5$."
+      ],
+      "latex": "\\log_2 (4 \\cdot 8) = \\log_2 4 + \\log_2 8"
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "The rule",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots labelled log base 2 of 4, of 8 and of 32 sit on 2, on 3 and on 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2,
+            "label": "$\\log_2 4$"
+          },
+          {
+            "value": 3,
+            "label": "$\\log_2 8$"
+          },
+          {
+            "value": 5,
+            "label": "$\\log_2 32$"
+          }
+        ]
+      },
+      "body": [
+        "This holds for every base, and for all numbers $a$ and $b$ above zero. The picture shows it for $4$ and $8$.",
+        "Read it aloud: the log of a times b equals log a plus log b."
+      ],
+      "latex": "\\log(ab) = \\log a + \\log b"
+    },
+    {
+      "id": "step.three-and-five",
+      "type": "fill-number",
+      "prompt": "You know that $\\log_2 a = 3$ and $\\log_2 b = 5$. What is $\\log_2 (ab)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is $3 \\cdot 5$.",
+            "misconception": "You may have multiplied the logs.",
+            "hint": "$a$ is $2^3$ and $b$ is $2^5$. What stands on top after multiplying?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 256,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$256$ is $ab$ itself.",
+            "misconception": "You may have stopped before taking the log.",
+            "hint": "Which power of $2$ is $ab$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is $5 - 3$.",
+            "misconception": "You may have taken one away from the other.",
+            "hint": "$a$ is $2^3$ and $b$ is $2^5$. What stands on top after multiplying?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the log of the product.",
+        "misconception": "It is easy to use the same sign on both sides.",
+        "hint": "$a$ is $2^3$ and $b$ is $2^5$. What stands on top after multiplying?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "base": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Times becomes plus: $3 + 5 = 8$. Check: $2^3 \\cdot 2^5 = 2^8$."
+    },
+    {
+      "id": "step.two-and-five",
+      "type": "mcq",
+      "prompt": "Which one is the same as $\\log 2 + \\log 5$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "ten",
+          "label": "$\\log 10$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "seven",
+          "label": "$\\log 7$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$7$ is $2 + 5$. But a sum of logs belongs to a multiplication.",
+            "misconception": "You may have added the numbers inside.",
+            "hint": "Which calculation turns into a plus when you take the log?"
+          }
+        },
+        {
+          "id": "fraction",
+          "label": "$\\log \\frac{2}{5}$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 2,
+              "den": 5
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This one is below zero, but both logs in the sum are above zero.",
+            "misconception": "You may have divided.",
+            "hint": "Which calculation turns into a plus when you take the log?"
+          }
+        },
+        {
+          "id": "product",
+          "label": "$\\log 2 \\cdot \\log 5$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the logs are multiplied, not the numbers inside.",
+            "misconception": "You may have put the times sign in the wrong place.",
+            "hint": "The two numbers inside are multiplied. Then you take one log."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "A sum of logs is the log of the product: $2 \\cdot 5 = 10$."
+    },
+    {
+      "id": "step.no-sum",
+      "type": "story",
+      "prompt": "No rule for a sum inside",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. A dot labelled together sits on 3 and a dot labelled apart sits on 4.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 3,
+            "label": "together"
+          },
+          {
+            "value": 4,
+            "label": "apart"
+          }
+        ]
+      },
+      "body": [
+        "What about the log of $a + b$? There is no short rule for it.",
+        "Look at $\\log_2 (4 + 4)$. That is the log of $8$, which is $3$. But $\\log_2 4 + \\log_2 4$ is $4$."
+      ],
+      "latex": "\\log_2 (4 + 4) = 3"
+    },
+    {
+      "id": "step.power",
+      "type": "story",
+      "prompt": "A power comes down",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Three groups of dots with plus signs between them. Each group has 2 dots.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          2,
+          2,
+          2
+        ]
+      },
+      "body": [
+        "A power is a repeated multiplication. So its log is a repeated sum: $\\log_2 4^3$ is $\\log_2 4 + \\log_2 4 + \\log_2 4$. In the picture, that is $2 + 2 + 2$.",
+        "In short, the number on top comes down in front. The power belongs to the $a$, not to the log. This holds for every number $n$, as long as $a$ is above zero."
+      ],
+      "latex": "\\log a^n = n \\log a"
+    },
+    {
+      "id": "step.pairs",
+      "type": "match-pairs",
+      "prompt": "Match what is the same.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "twelve",
+          "left": "$\\log 3 + \\log 4$",
+          "right": "$\\log 12$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 12,
+              "den": 1
+            }
+          }
+        },
+        {
+          "id": "twenty-five",
+          "left": "$2 \\log 5$",
+          "right": "$\\log 25$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 25,
+              "den": 1
+            }
+          }
+        },
+        {
+          "id": "six",
+          "left": "$\\log 6 + \\log 1$",
+          "right": "$\\log 6$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          }
+        },
+        {
+          "id": "ten",
+          "left": "$\\log 5 + \\log 2$",
+          "right": "$\\log 10$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "twenty-five",
+          "rightPairId": "ten",
+          "feedback": {
+            "explanation": "A number in front of the log becomes a power, not a factor.",
+            "misconception": "You may have multiplied $2$ by $5$.",
+            "hint": "What is $\\log 5 + \\log 5$?"
+          }
+        },
+        {
+          "leftPairId": "ten",
+          "rightPairId": "twenty-five",
+          "feedback": {
+            "explanation": "$25$ is $5 \\cdot 5$.",
+            "misconception": "You may have used the $2$ as a power.",
+            "hint": "Which two numbers are multiplied here?"
+          }
+        },
+        {
+          "leftPairId": "six",
+          "rightPairId": "twelve",
+          "feedback": {
+            "explanation": "$6 \\cdot 1$ is not $12$.",
+            "misconception": "You may have multiplied by $2$.",
+            "hint": "What does multiplying by $1$ change?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "These two are not the same.",
+        "misconception": "A plus between two logs is easy to misread.",
+        "hint": "A sum of logs belongs to a multiplication. Which one?"
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "$3 \\cdot 4 = 12$, $5^2 = 25$, $6 \\cdot 1 = 6$ and $5 \\cdot 2 = 10$. The log of $1$ is $0$, so it adds nothing."
+    },
+    {
+      "id": "step.false-row",
+      "type": "spot-error",
+      "prompt": "One row is false. Which one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "six",
+          "latex": "\\log 6 = \\log 2 + \\log 3",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $2 \\cdot 3$ is $6$.",
+            "misconception": "You may have looked for a sum that gives $6$.",
+            "hint": "For each row: which numbers are multiplied?"
+          }
+        },
+        {
+          "id": "eight",
+          "latex": "\\log 8 = 3 \\log 2",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $8$ is $2^3$.",
+            "misconception": "You may have expected $\\log 6$, because $3 \\cdot 2$ is $6$.",
+            "hint": "A number in front of the log is a power inside."
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "\\log 9 = \\log 4 + \\log 5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\log 20 = \\log 4 + \\log 5",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 20,
+                  "den": 1
+                }
+              },
+              "expected": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "fifteen",
+          "latex": "\\log 15 = \\log 3 + \\log 5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 15,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $3 \\cdot 5$ is $15$.",
+            "misconception": "You may have looked for a sum that gives $15$.",
+            "hint": "For each row: which numbers are multiplied?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "$9$ is $4 + 5$, but a sum of logs belongs to a multiplication. $4 \\cdot 5$ is $20$."
+    },
+    {
+      "id": "step.tiny",
+      "type": "story",
+      "prompt": "Too small for a computer",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 1000 to 0, with a number at every two hundredth step. A dot sits a little to the right of minus 1000, at minus 921.",
+        "interactive": false,
+        "range": {
+          "min": -1000,
+          "max": 0
+        },
+        "tick": 200,
+        "marks": [
+          {
+            "value": -921
+          }
+        ]
+      },
+      "body": [
+        "Say each word of a text has the chance $0.1$: one time in ten. Two such words in a row come one time in a hundred. So the chances are multiplied.",
+        "With $400$ words you get $10^{-400}$. Most programs round such a tiny number to zero.",
+        "With logs they add instead. $400$ times $\\log 0.1$ is about $-921$. That is no problem for a computer."
+      ],
+      "latex": "\\log 0.1^{400} = 400 \\log 0.1"
+    },
+    {
+      "id": "step.three-words",
+      "type": "fill-number",
+      "prompt": "Three words have the chance $0.5$ each. The chances are multiplied. What is the log of the result? Calculate with $-0.69$ for $\\log 0.5$.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -207,
+        "den": 100
+      },
+      "notation": "decimal",
+      "tolerance": {
+        "op": "rat",
+        "num": 1,
+        "den": 100
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 207,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "A number between $0$ and $1$ has a log below zero.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "Is the result of $0.5 \\cdot 0.5 \\cdot 0.5$ above or below $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -69,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "This is the log for one word.",
+            "misconception": "You may have used only one word.",
+            "hint": "There are three words. What do their logs do?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -69,
+            "den": 50
+          },
+          "feedback": {
+            "explanation": "This is the log for two words.",
+            "misconception": "You may have added one time too few.",
+            "hint": "How many words are there?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the log of the three chances multiplied.",
+        "misconception": "It is easy to multiply where you should add.",
+        "hint": "Times becomes plus. Add the log of each word."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -69,
+              "den": 100
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -207,
+          "den": 100
+        }
+      },
+      "whyCorrect": "Add the log three times: $3 \\cdot (-0.69) = -2.07$."
+    }
+  ]
+}

@@ -1,0 +1,938 @@
+{
+  "id": "lesson.weight-and-bias",
+  "unitId": "unit.functions",
+  "nodeId": "node.weight-and-bias",
+  "metadata": {
+    "title": "Weight and bias",
+    "summary": "Two numbers decide where a line runs.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.how-steep"
+  ],
+  "objectives": [
+    {
+      "id": "objective.weight-and-bias-1",
+      "statement": "Say what the weight and the bias do"
+    },
+    {
+      "id": "objective.weight-and-bias-2",
+      "statement": "Work out $wx + b$"
+    },
+    {
+      "id": "objective.weight-and-bias-3",
+      "statement": "Work out a neuron with two inputs"
+    }
+  ],
+  "introducesSymbolId": "symbol.w",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "One artificial neuron",
+      "explanation": "A neuron multiplies each input by its weight, adds the results and adds a bias. An AI model is built from a huge number of such small calculations.",
+      "example": "With the inputs $3$ and $1$, the weights $2$ and $4$ and the bias $1$, the neuron works out $6 + 4 + 1 = 11$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.weight-and-bias"
+  ],
+  "steps": [
+    {
+      "id": "step.names",
+      "type": "story",
+      "prompt": "Two names from AI",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a straight line. It goes through the point 0, 1 and climbs 2 steps with each step to the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$y = 2x + 1$"
+          }
+        ]
+      },
+      "body": [
+        "You know the slope and the start height of a line. In AI they have other names.",
+        "The slope is called the weight, $w$. The start height is called the bias, $b$. Here $w$ is $2$ and $b$ is $1$.",
+        "Read it aloud: y equals w x plus b."
+      ],
+      "latex": "y = wx + b"
+    },
+    {
+      "id": "step.try",
+      "type": "slider-lab",
+      "prompt": "Change both numbers. Which one turns the line? Which one moves it up and down?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a straight line through 0, 0. It climbs 1 step with each step to the right. Its weight and its bias can be changed.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            },
+            "label": "$y = wx + b$"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "w",
+          "label": "$w$",
+          "min": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "b",
+          "label": "$b$",
+          "min": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.through",
+      "type": "slider-lab",
+      "prompt": "Make the line go through the points $(0, -1)$ and $(1, 2)$.",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a straight line through 0, 0. It climbs 1 step with each step to the right. Its weight and its bias can be changed.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            },
+            "label": "$y = wx + b$"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "w",
+          "label": "$w$",
+          "min": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "b",
+          "label": "$b$",
+          "min": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      ],
+      "goal": {
+        "targets": [
+          {
+            "parameterId": "w",
+            "target": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "div",
+                "left": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  }
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            }
+          },
+          {
+            "parameterId": "b",
+            "target": {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            },
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  ]
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              }
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "values": {
+              "w": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              "b": {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "At $1$ this line has the height $1$, not $2$.",
+              "misconception": "You may have used the height $2$ as the slope.",
+              "hint": "How far is it from the height $-1$ up to the height $2$?"
+            }
+          },
+          {
+            "values": {
+              "w": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              "b": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "At $0$ this line has the height $1$, not $-1$.",
+              "misconception": "You may have overlooked the minus sign.",
+              "hint": "What is the height of the first point?"
+            }
+          },
+          {
+            "values": {
+              "w": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "b": {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "At $1$ this line has the height $0$, not $2$.",
+              "misconception": "You may have set only the bias.",
+              "hint": "How far is it from the height $-1$ up to the height $2$?"
+            }
+          }
+        ],
+        "fallbackFeedback": {
+          "explanation": "This line misses at least one of the two points.",
+          "misconception": "Two numbers at once are hard to find by trying.",
+          "hint": "The first point has $0$ for $x$, so it shows the bias. Set $b$ first."
+        },
+        "whyCorrect": "The first point shows the bias, $-1$. From there the line must climb $3$ in one step, up to $2$. So the weight is $3$."
+      }
+    },
+    {
+      "id": "step.weight",
+      "type": "story",
+      "prompt": "What the weight says",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with three straight lines through 0, 0. One climbs 2 steps with each step to the right, one is flat, and one falls 1 step with each step.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$w = 2$"
+          },
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$w = 0$"
+          },
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$w = -1$"
+          }
+        ]
+      },
+      "body": [
+        "A weight far from zero lets the input count strongly. With the weight $0$ the input does not count at all.",
+        "With a weight below zero, a larger input makes the output smaller."
+      ]
+    },
+    {
+      "id": "step.work-out",
+      "type": "fill-number",
+      "prompt": "What is $wx + b$ when $x$ is $3$, $w$ is $-2$ and $b$ is $4$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-14$ is $-2 \\cdot (3 + 4)$.",
+            "misconception": "You may have added first.",
+            "hint": "Which comes first here, times or plus?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $2 \\cdot 3 + 4$.",
+            "misconception": "You may have lost the minus sign of the weight.",
+            "hint": "What is $-2 \\cdot 3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is $3 - 2 + 4$.",
+            "misconception": "You may have added all three numbers.",
+            "hint": "$wx$ means $w$ times $x$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $wx + b$ for these numbers.",
+        "misconception": "Three letters at once are easy to mix up.",
+        "hint": "First multiply weight and input. Then add the bias."
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "w"
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "var",
+              "name": "b"
+            }
+          ]
+        },
+        "at": {
+          "x": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "w": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "b": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Weight times input is $-2 \\cdot 3 = -6$. Then add the bias: $-6 + 4 = -2$."
+    },
+    {
+      "id": "step.bias",
+      "type": "story",
+      "prompt": "What the bias says",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with two straight lines side by side. Both climb 1 step with each step to the right. One goes through 0, 0 and the other through 0, 3.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "var",
+              "name": "x"
+            },
+            "label": "$b = 0$"
+          },
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$b = 3$"
+          }
+        ]
+      },
+      "body": [
+        "The bias is added at the end, whatever the input is. So it moves the whole line up or down.",
+        "In everyday English, “bias” means an unfair view. Here it is only the name of a number."
+      ]
+    },
+    {
+      "id": "step.every-output",
+      "type": "mcq",
+      "prompt": "You want every output to grow by the same amount, whatever the input is. What do you change?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "bias",
+          "label": "Make the bias larger",
+          "correct": true
+        },
+        {
+          "id": "weight",
+          "label": "Make the weight larger",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the outputs of large inputs grow more. For the input zero, nothing changes.",
+            "misconception": "You may have thought that a larger weight lifts the whole line.",
+            "hint": "Which of the two numbers is not multiplied by the input?"
+          }
+        },
+        {
+          "id": "both",
+          "label": "Make both of them larger",
+          "correct": false,
+          "feedback": {
+            "explanation": "The larger weight changes each output by another amount.",
+            "misconception": "You may have thought that both numbers do the same.",
+            "hint": "Which of the two numbers is not multiplied by the input?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Nothing to calculate: the learner decides which number acts on every output alike."
+      },
+      "whyCorrect": "The bias is added at the end and is not multiplied by the input. So every output grows by the same amount."
+    },
+    {
+      "id": "step.neuron",
+      "type": "story",
+      "prompt": "A neuron",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Three groups of dots with plus signs between them. They have 6 dots, 4 dots and 1 dot.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          6,
+          4,
+          1
+        ]
+      },
+      "body": [
+        "An artificial neuron is named after the cells of the brain. It can have many inputs, each with its own weight. It multiplies, adds everything up, and adds one bias.",
+        "Say the inputs are $3$ and $1$, the weights are $2$ and $4$, and the bias is $1$. The result is $6 + 4 + 1$.",
+        "Usually one more step follows. You will meet it soon."
+      ],
+      "latex": "2 \\cdot 3 + 4 \\cdot 1 + 1 = 11"
+    },
+    {
+      "id": "step.two-inputs",
+      "type": "fill-number",
+      "prompt": "A neuron has the inputs $2$ and $5$. Their weights are $3$ and $-1$, and the bias is $2$. What is the result?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is $6 - 5$, without the bias.",
+            "misconception": "You may have forgotten the bias.",
+            "hint": "What is still added at the end?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$13$ is $6 + 5 + 2$.",
+            "misconception": "You may have lost the minus sign of the second weight.",
+            "hint": "What is $-1 \\cdot 5$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is $3 \\cdot 5 - 1 \\cdot 2 + 2$.",
+            "misconception": "You may have swapped the inputs.",
+            "hint": "The first weight belongs to the first input."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what this neuron gives.",
+        "misconception": "Five numbers at once are easy to mix up.",
+        "hint": "Multiply each input by its own weight. Add both results, then the bias."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$3 \\cdot 2 = 6$ and $-1 \\cdot 5 = -5$. Then $6 - 5 + 2 = 3$."
+    },
+    {
+      "id": "step.learning",
+      "type": "story",
+      "prompt": "What learning changes",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with two straight lines. The line called before climbs 1 step for every two steps to the right. The line called after climbs 2 steps with each step to the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "before"
+          },
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "after"
+          }
+        ]
+      },
+      "body": [
+        "In “AI training”, a program changes the weights and the biases a little, again and again. It keeps going until the outputs fit the examples well.",
+        "So learning means finding good numbers. How it finds them is the subject of a later level."
+      ]
+    }
+  ]
+}

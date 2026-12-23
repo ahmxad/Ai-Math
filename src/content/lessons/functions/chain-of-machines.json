@@ -1,0 +1,1024 @@
+{
+  "id": "lesson.chain-of-machines",
+  "unitId": "unit.functions",
+  "nodeId": "node.chain-of-machines",
+  "metadata": {
+    "title": "A chain of machines",
+    "summary": "What comes out of one function goes into the next.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.divide-becomes-minus"
+  ],
+  "objectives": [
+    {
+      "id": "objective.chain-of-machines-1",
+      "statement": "Work out $f(g(3))$"
+    },
+    {
+      "id": "objective.chain-of-machines-2",
+      "statement": "Say why the order matters"
+    },
+    {
+      "id": "objective.chain-of-machines-3",
+      "statement": "Say what a layer of a network is"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.function",
+    "symbol.max",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Layers are a chain",
+      "explanation": "A deep network is a chain of functions. The formula $f(g(x))$ in a paper often means: first the layer $g$, then the layer $f$.",
+      "example": "A chatbot may have dozens of layers in a row. The text goes through all of them before the next word is chosen."
+    }
+  ],
+  "bookSectionIds": [
+    "section.chain-of-machines"
+  ],
+  "steps": [
+    {
+      "id": "step.two-machines",
+      "type": "story",
+      "prompt": "One after the other",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two machines in a row. The first adds 1, the second takes two times the number. The number 3 goes in, 4 stands between them, and 8 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 3,
+        "machines": [
+          {
+            "label": "$x + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$2x$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "The output of the first machine is the input of the second one. Change the first number.",
+        "The $x$ on each machine means: whatever goes into this machine."
+      ]
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "How to write a chain",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two machines in a row. The first is called g and adds 1. The second is called f and takes two times the number. The number 3 goes in, 4 stands between them, and 8 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 3,
+        "machines": [
+          {
+            "label": "$g$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$f$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Call the first machine $g$ and the second one $f$. The input goes into $g$ first. Then $g(x)$ goes into $f$.",
+        "So the function closest to $x$ works first, although $f$ stands in front.",
+        "Read it aloud: f of g of x."
+      ],
+      "latex": "f(g(x))"
+    },
+    {
+      "id": "step.inside-first",
+      "type": "fill-number",
+      "prompt": "Let $g(x) = x + 2$ and $f(x) = 3x$. What is $f(g(4))$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 18,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is $g(f(4))$.",
+            "misconception": "You may have used $f$ first, because it stands in front.",
+            "hint": "Which function is closest to the $4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is only $g(4)$.",
+            "misconception": "You may have stopped after the first function.",
+            "hint": "Now this number goes into $f$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is only $f(4)$.",
+            "misconception": "You may have left out $g$.",
+            "hint": "What does $g$ do with the $4$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what comes out at the end.",
+        "misconception": "The order is easy to mix up.",
+        "hint": "Work from the inside to the outside. What is $g(4)$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 18,
+          "den": 1
+        }
+      },
+      "whyCorrect": "From the inside: $g(4) = 6$. Then $f(6) = 3 \\cdot 6 = 18$."
+    },
+    {
+      "id": "step.order",
+      "type": "story",
+      "prompt": "The order matters",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two machines in a row, in the other order. The first is called f and takes two times the number. The second is called g and adds 1. The number 3 goes in, 6 stands between them, and 7 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 3,
+        "machines": [
+          {
+            "label": "$f$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "label": "$g$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Now $f$ comes first. For the input $3$ you get $7$, not $8$.",
+        "First socks, then shoes is not the same as first shoes, then socks. So always ask: which one is closest to $x$?"
+      ],
+      "latex": "g(f(3)) = 7, \\quad f(g(3)) = 8"
+    },
+    {
+      "id": "step.orders",
+      "type": "match-pairs",
+      "prompt": "Let $f(x) = x^2$ and $g(x) = x + 1$. Match each row with its result.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "fg",
+          "left": "$f(g(3))$",
+          "right": "$16$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          }
+        },
+        {
+          "id": "gf",
+          "left": "$g(f(3))$",
+          "right": "$10$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        },
+        {
+          "id": "f",
+          "left": "$f(3)$",
+          "right": "$9$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          }
+        },
+        {
+          "id": "gg",
+          "left": "$g(g(3))$",
+          "right": "$5$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "fg",
+          "rightPairId": "gf",
+          "feedback": {
+            "explanation": "This is what you get if you square first.",
+            "misconception": "You may have started with the function in front.",
+            "hint": "Which function is closest to the $3$?"
+          }
+        },
+        {
+          "leftPairId": "gf",
+          "rightPairId": "fg",
+          "feedback": {
+            "explanation": "This is what you get if you add first.",
+            "misconception": "You may have started with the function in front.",
+            "hint": "Which function is closest to the $3$?"
+          }
+        },
+        {
+          "leftPairId": "gg",
+          "rightPairId": "fg",
+          "feedback": {
+            "explanation": "Here $g$ is used twice, and nothing is squared.",
+            "misconception": "You may have overlooked that both letters are the same.",
+            "hint": "What is $g(3)$? Put it into $g$ again."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "Something else comes out here.",
+        "misconception": "Two short names are easy to mix up.",
+        "hint": "Work from the inside to the outside, one function at a time."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "From the inside: $4^2 = 16$, then $9 + 1 = 10$, then $3^2 = 9$, then $4 + 1 = 5$."
+    },
+    {
+      "id": "step.one-formula",
+      "type": "story",
+      "prompt": "One formula for the chain",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "One machine with the rule 2 times, open bracket, x plus 1, close bracket. The number 3 goes in, and 8 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 3,
+        "machines": [
+          {
+            "label": "$2(x + 1)$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Take $g(x) = x + 1$ and $f(x) = 2x$ again. Put all of $g(x)$ in the place of $x$ in $f$, with brackets around it.",
+        "You get $2(x + 1)$. Open the brackets: $2x + 2$. So the chain is one new function."
+      ],
+      "latex": "f(g(x)) = 2(x + 1) = 2x + 2"
+    },
+    {
+      "id": "step.square-of-three-x",
+      "type": "mcq",
+      "prompt": "Let $g(x) = 3x$ and $f(x) = x^2$. Which formula is $f(g(x))$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "nine",
+          "label": "$9x^2$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "three",
+          "label": "$3x^2$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is $g(f(x))$: first the square, then times three.",
+            "misconception": "You may have forgotten the brackets around $3x$.",
+            "hint": "All of $3x$ is squared. Put in $1$ for $x$ and compare."
+          }
+        },
+        {
+          "id": "six",
+          "label": "$6x^2$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$3 \\cdot 3$ is not $6$.",
+            "misconception": "You may have doubled the $3$ instead of squaring it.",
+            "hint": "Put in $1$ for $x$ and compare."
+          }
+        },
+        {
+          "id": "plus",
+          "label": "$x^2 + 3x$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the two outputs are added.",
+            "misconception": "You may have put both functions side by side.",
+            "hint": "The output of $g$ goes into $f$. What does $f$ do with it?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "pow",
+            "base": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "All of $3x$ goes into $f$ and is squared: $3x \\cdot 3x = 9x^2$."
+    },
+    {
+      "id": "step.layers",
+      "type": "story",
+      "prompt": "Layers",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Three machines in a row, called layer 1, layer 2 and layer 3. The first adds 1, the second takes two times the number, the third takes 3 away. The number 2 goes in. Then come 3 and 6, and 3 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 2,
+        "machines": [
+          {
+            "label": "layer 1",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "layer 2",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "label": "layer 3",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "x"
+              },
+              "right": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "A neural network is a chain of functions. Each function in it is called a layer. In many layers, a lot of neurons work side by side. What one layer gives is the input of the next.",
+        "A network with many layers is called deep. That is where the name “deep learning” comes from.",
+        "Real layers do not pass on one number, but thousands."
+      ]
+    },
+    {
+      "id": "step.small-network",
+      "type": "fill-number",
+      "prompt": "A small network has two layers. The first works out $g(x) = 6 - 2x$. The second is ReLU, $f(x) = \\max(0, x)$. The input is $4$. What comes out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 0,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2$ is what the first layer gives.",
+            "misconception": "You may have stopped before the second layer.",
+            "hint": "What does ReLU do with a number below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The first layer gives $-2$, not $2$.",
+            "misconception": "You may have dropped the minus sign, as an absolute value does.",
+            "hint": "What is the larger of $0$ and $-2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is $(6 - 2) \\cdot 4$.",
+            "misconception": "You may have taken away first.",
+            "hint": "Which comes first here, times or minus?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what this network gives.",
+        "misconception": "There are two layers, and the order matters.",
+        "hint": "What does the first layer give for $4$? Put it into the second."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "max",
+          "args": [
+            {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The first layer gives $6 - 2 \\cdot 4 = -2$. That is below zero, so ReLU gives $0$."
+    },
+    {
+      "id": "step.three-layers",
+      "type": "fill-number",
+      "prompt": "Three layers follow each other. The first adds $4$. The second multiplies by $-2$. The third adds $1$. The input is $-1$. What comes out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $6 + 1$.",
+            "misconception": "You may have lost the minus sign of the second layer.",
+            "hint": "What is $-2 \\cdot 3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is $3 + 1$.",
+            "misconception": "You may have left out the second layer.",
+            "hint": "What does the second layer give for $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-8$ is $(3 + 1) \\cdot (-2)$.",
+            "misconception": "You may have used the third layer too early.",
+            "hint": "Which layer comes last?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is $(-1 - 4) \\cdot (-2) + 1$.",
+            "misconception": "You may have started in the wrong direction.",
+            "hint": "From $-1$, add $4$. Where do you stop?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what comes out at the end.",
+        "misconception": "Three calculations in a row are easy to mix up.",
+        "hint": "Write down the number after each layer."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -1,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "After the first layer: $3$. After the second: $-6$. After the third: $-6 + 1 = -5$."
+    }
+  ]
+}

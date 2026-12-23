@@ -6,21 +6,20 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Level 0 is finished and merged. Level 1 is **not started**.
-- **Branch:** all finished work is in `main`. `level-1` exists for the next level and holds nothing that is not
-  in `main`: bring it up to date first with `git switch level-1 && git merge main`.
-- **Next action:** level 1, Functions: 20 lessons, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add
-  only the pictures they need, write lessons, book sections and symbols, take each lesson through the gate in
-  [LESSON-STANDARD.md](LESSON-STANDARD.md), then merge into local `main` and report. Then levels 2 to 7, then
-  Stages 4 and 5 of [PLAN.md](../PLAN.md).
+- **Stage:** 3, build the course. Levels 0 and 1 are finished and merged. Level 2 is **not started**.
+- **Branch:** all finished work is in `main`. Start the next level with `git switch -c level-2 main`.
+- **Next action:** level 2, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
+  need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
+  then merge into local `main` and report. Then levels 3 to 7, then Stages 4 and 5 of [PLAN.md](../PLAN.md).
+- **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
+  need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
 - **Work that is not in `main`:** only the branch `authoring-tools`, with the scripts that write the lessons from a
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first.
 - **Pilot lessons:** `arrows-and-matching` and `slope-of-a-curve` stay on the map until levels 2 and 4 replace
   them. Remove `PILOT_LESSONS` from `scripts/validate-content.ts` then.
-- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); which phone they
-  have; and whether boss battles may become optional in `validate:content:strict`, which fails without them.
+- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
 ### Where things run
@@ -42,7 +41,9 @@ without `.git`.
   `reports/<name>`. The host is in `.env.remote`, which Git ignores: `REMOTE_HOST`, and `REMOTE_ADB_PORT` for USB.
 - Exit code 255 with "UNREACHABLE" means that nothing ran. Then tell the user, go on with writing, and run the
   missed checks before merging.
-- Four Playwright workers. If memory runs out or the phone gets hot, use fewer: `npx playwright test --workers=2`.
+- Three Playwright workers (`playwright.config.ts`). Four were fine for one run. After many runs in a row the phone's
+  skin reached 39 °C, where it starts to slow down, and a page once did not answer for 3 seconds. If that comes back,
+  let it cool down or use two: `npx playwright test --workers=2`.
 - Node.js: Claude's sessions use 24.24.0, through the hook in `.claude/settings.json`. The user's own terminal finds
   `/usr/bin/node`, version 22, which is too old for this project.
 
@@ -54,7 +55,7 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 | Lean | 87 s, beside the rest | not installed |
 | `npm run test:e2e` | 66 of 66: 199 s | 66 of 66: 109 s |
 
-With 4 workers the phone kept 3 GB of memory free, its skin stayed at 33 °C, and it did not slow down.
+That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
 
 ## Done
 
@@ -85,7 +86,17 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   In the last round the solver matched every answer. The last corrections were checked by SymPy, by the
   validator and by reading, not by another reviewer.
 
+- **Level 1, Functions.** 20 lessons, each through the gate, and the Book screen.
+  `npm run check`: 7 of 7 on the phone with 207 tests, and Lean on the laptop. `npm run test:e2e`: 95 of 95 on the phone, 3.8 minutes. Two rounds with fresh reviewers:
+  the solvers matched all 101 answers, then all 35 of the changed lessons. The first round found no Critical and
+  one High problem (`machine`: a wrong method gave the right answer); the second one neither. All High and Medium
+  findings are fixed, and most Low ones. The corrections after the second round were checked by SymPy, by the
+  validator and in screenshots, not by another reviewer. Five more general rules are proved in Lean, 18 in all.
+
 ## Known problems
+
+- Level 1, open Low findings: some graphs skip the number −1 beside the axis, because it would touch the zero; in
+  `distance-from-zero` the dot on 10 has no number below it.
 
 - A browser test can fail with `ERR_NETWORK_CHANGED` when the computer changes its network meanwhile. Run it again.
 

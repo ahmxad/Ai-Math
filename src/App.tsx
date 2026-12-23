@@ -1,5 +1,6 @@
 import { createRouter, type RouterHistory } from '@solidjs/router';
 import { Shell } from './components/Shell.tsx';
+import { Book } from './pages/Book.tsx';
 import { Home } from './pages/Home.tsx';
 import { LessonPage } from './pages/LessonPage.tsx';
 import { NotFound } from './pages/NotFound.tsx';
@@ -26,6 +27,7 @@ export function createApp(history?: RouterHistory) {
         component: Shell,
         children: [
           { path: '/', component: Home },
+          { path: '/book', component: Book },
           { path: '/symbols', component: Symbols },
           { path: '/settings', component: Settings },
           { path: '*404', component: NotFound },

@@ -1,0 +1,753 @@
+{
+  "id": "lesson.cut-off",
+  "unitId": "unit.functions",
+  "nodeId": "node.cut-off",
+  "metadata": {
+    "title": "Cut off below zero",
+    "summary": "The larger of two numbers, and a line with a bend.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.distance-from-zero"
+  ],
+  "objectives": [
+    {
+      "id": "objective.cut-off-1",
+      "statement": "Work out $\\max(a, b)$"
+    },
+    {
+      "id": "objective.cut-off-2",
+      "statement": "Describe the graph of $\\max(0, x)$"
+    },
+    {
+      "id": "objective.cut-off-3",
+      "statement": "Work out a neuron with ReLU"
+    }
+  ],
+  "introducesSymbolId": "symbol.max",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.function",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "ReLU",
+      "explanation": "ReLU cuts off everything below zero. It is simple and fast, and many AI models for pictures use it. Newer chatbots often use smoother functions with a similar shape.",
+      "example": "A neuron works out $-2$. After ReLU, $0$ is passed on. If it works out $7$, then $7$ is passed on."
+    }
+  ],
+  "bookSectionIds": [
+    "section.cut-off"
+  ],
+  "steps": [
+    {
+      "id": "step.larger",
+      "type": "story",
+      "prompt": "The larger of two",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 2 and on 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2
+          },
+          {
+            "value": 5
+          }
+        ]
+      },
+      "body": [
+        "Two friends offer you a price for your bike: $2$ or $5$. You take the larger one.",
+        "The short word for this is max. It is a function with two inputs.",
+        "Read it aloud: the larger of two and five equals five."
+      ],
+      "latex": "\\max(2, 5) = 5"
+    },
+    {
+      "id": "step.below",
+      "type": "story",
+      "prompt": "Below zero too",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. Dots sit on minus 4 and on minus 1.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -4
+          },
+          {
+            "value": -1
+          }
+        ]
+      },
+      "body": [
+        "The larger number is always the one further right. So here it is $-1$, not $-4$.",
+        "If both numbers are the same, the result is that number."
+      ],
+      "latex": "\\max(-4, -1) = -1"
+    },
+    {
+      "id": "step.zero",
+      "type": "story",
+      "prompt": "One of the two is zero",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "A machine with the rule: the larger of 0 and x. The number 4 goes in on the left, and 4 comes out on the right.",
+        "interactive": true,
+        "variable": "x",
+        "input": 4,
+        "machines": [
+          {
+            "label": "$\\max(0, x)$",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Now one of the two numbers is always $0$. Try inputs below zero, and above zero.",
+        "An input above zero comes out as it is. Everything below zero becomes $0$: it is cut off."
+      ],
+      "latex": "f(x) = \\max(0, x)"
+    },
+    {
+      "id": "step.results",
+      "type": "match-pairs",
+      "prompt": "Match each row with its result.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "cut",
+          "left": "$\\max(0, -3)$",
+          "right": "$0$",
+          "leftValue": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": -3,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        },
+        {
+          "id": "kept",
+          "left": "$\\max(0, 3)$",
+          "right": "$3$",
+          "leftValue": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        {
+          "id": "both-below",
+          "left": "$\\max(-3, -5)$",
+          "right": "$-3$",
+          "leftValue": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": -3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": -5,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          }
+        },
+        {
+          "id": "both-above",
+          "left": "$\\max(3, 5)$",
+          "right": "$5$",
+          "leftValue": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "cut",
+          "rightPairId": "both-below",
+          "feedback": {
+            "explanation": "$-3$ is smaller than $0$.",
+            "misconception": "You may have taken the number without looking at the zero.",
+            "hint": "Which of the two is further right?"
+          }
+        },
+        {
+          "leftPairId": "cut",
+          "rightPairId": "kept",
+          "feedback": {
+            "explanation": "$3$ is not in the brackets, only $-3$.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "Which of the two is further right?"
+          }
+        },
+        {
+          "leftPairId": "both-below",
+          "rightPairId": "cut",
+          "feedback": {
+            "explanation": "There is no zero in these brackets.",
+            "misconception": "You may have thought that zero is always one of the two.",
+            "hint": "Take only the numbers in the brackets. Which one is further right?"
+          }
+        },
+        {
+          "leftPairId": "both-above",
+          "rightPairId": "kept",
+          "feedback": {
+            "explanation": "$3$ is the smaller one here.",
+            "misconception": "You may have taken the first number.",
+            "hint": "Which of the two is further right?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This is not the larger of the two numbers.",
+        "misconception": "Below zero it is easy to pick the wrong one.",
+        "hint": "Which of the two numbers is further right on the line?"
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "Take the number further right: $0$ is right of $-3$, $3$ is right of $0$, $-3$ is right of $-5$, and $5$ is right of $3$."
+    },
+    {
+      "id": "step.bend",
+      "type": "story",
+      "prompt": "A line with a bend",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a graph made of two straight parts. Up to 0 it is flat at the height 0. From there it climbs 1 step with each step to the right. A ball sits at 0, 0.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -2,
+          "max": 6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$y = \\max(0, x)$"
+          }
+        ]
+      },
+      "body": [
+        "Left of zero the graph is flat. Right of zero it climbs with the slope $1$. At $0$ it has a bend.",
+        "So one bend is enough to make a graph that is no straight line."
+      ],
+      "latex": "y = \\max(0, x)"
+    },
+    {
+      "id": "step.slope-left",
+      "type": "mcq",
+      "prompt": "How much does $\\max(0, x)$ change when $x$ goes from $-3$ to $-2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "none",
+          "label": "By $0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "By $1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is how much $x$ changes.",
+            "misconception": "You may have thought of the part above zero.",
+            "hint": "What comes out for $-3$? And for $-2$?"
+          }
+        },
+        {
+          "id": "minus-one",
+          "label": "By $-1$",
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the output would fall.",
+            "misconception": "You may have thought that below zero everything is negative.",
+            "hint": "What comes out for $-3$? And for $-2$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "For both inputs, $0$ comes out. So nothing changes: this part of the graph is flat."
+    },
+    {
+      "id": "step.relu",
+      "type": "story",
+      "prompt": "The bend in a neuron",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a graph made of two straight parts. Up to 0 it is flat at the height 0. From there it climbs 1 step with each step to the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -2,
+          "max": 6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$y = \\max(0, x)$"
+          }
+        ]
+      },
+      "body": [
+        "In AI this function is called ReLU. A neuron first works out weight times input, plus bias. Then ReLU cuts off what is below zero. Say it like “ray-loo”.",
+        "Read it aloud: the larger of zero and w x plus b."
+      ],
+      "latex": "\\max(0, wx + b)"
+    },
+    {
+      "id": "step.neuron-off",
+      "type": "fill-number",
+      "prompt": "A neuron with ReLU has the weight $-3$ and the bias $4$. The input is $2$. What comes out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 0,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2$ is what you get before ReLU.",
+            "misconception": "You may have forgotten the last step.",
+            "hint": "Is this number above zero? What does ReLU do with it?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $3 \\cdot 2 + 4$.",
+            "misconception": "You may have lost the minus sign of the weight.",
+            "hint": "What is $-3 \\cdot 2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "ReLU does not turn a number around.",
+            "misconception": "You may have taken the absolute value.",
+            "hint": "Which is larger, $0$ or $-2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what this neuron gives.",
+        "misconception": "There are three steps here.",
+        "hint": "Weight times input, plus bias. Then take the larger of $0$ and this number."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "max",
+          "args": [
+            {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$-3 \\cdot 2 + 4$ is $-2$. That is below zero, so ReLU makes it $0$."
+    },
+    {
+      "id": "step.neuron-on",
+      "type": "fill-number",
+      "prompt": "Another neuron with ReLU has the weight $2$ and the bias $-1$. The input is $4$. What comes out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ comes out only if the number before ReLU is zero or below.",
+            "misconception": "You may have thought that the minus sign always leads to zero.",
+            "hint": "Work out $2 \\cdot 4 - 1$ first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is $2 \\cdot 4 + 1$.",
+            "misconception": "You may have lost the minus sign of the bias.",
+            "hint": "The bias is $-1$. What does adding it do?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $2 \\cdot (4 - 1)$.",
+            "misconception": "You may have added the bias first.",
+            "hint": "Which comes first here, times or plus?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what this neuron gives.",
+        "misconception": "There are three steps here.",
+        "hint": "Weight times input, plus bias. Then take the larger of $0$ and this number."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "max",
+          "args": [
+            {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$2 \\cdot 4 - 1$ is $7$. That is above zero, so ReLU leaves it as it is."
+    },
+    {
+      "id": "step.many-bends",
+      "type": "story",
+      "prompt": "Many bends make a curve",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Four dots on graph paper, joined by straight lines. They sit at 0, 0, at 2, 1, at 4, 4 and at 6, 10. Each line is steeper than the one before.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 10
+          }
+        ],
+        "joined": true
+      },
+      "body": [
+        "Without a bend, a neuron can only draw a straight line. Many things in the world are not straight.",
+        "Many neurons together make a graph with many bends. With enough of them, it can follow almost any curve closely."
+      ]
+    }
+  ]
+}

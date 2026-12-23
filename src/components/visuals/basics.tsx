@@ -1,11 +1,12 @@
 /** The first pictures a beginner meets: groups of things, the number line and the balance. */
 import { For, Repeat, Show } from 'solid-js';
 import { decimalsFor, evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
-import type { VisualOf } from '../../services/visuals.ts';
+import { machineOutputs, type VisualOf } from '../../services/visuals.ts';
+import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
 import { Ball, DragHandle, fitScreen, tickStep } from './Plane.tsx';
 
-interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance'> {
+interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance' | 'function-machine'> {
   readonly visual: VisualOf<K>;
   readonly values: Values;
   readonly onMove?: (values: Values) => void;
@@ -33,14 +34,28 @@ export function NumberLine(props: BasicProps<'number-line'>) {
   const value = (index: number) => (index === 0 ? props.values.value : undefined) ?? props.visual.marks[index]!.value;
   /** Fractions are taller than the digits of a whole number. */
   const hasFractions = () => props.visual.numbers === 'fractions';
-  const height = () => (hasFractions() ? 100 : 84);
+  /** Labels that would touch the one before them move up into a second row. */
+  const isRaised = () => {
+    const raised = props.visual.marks.map(() => false);
+    let previous: { end: number; raised: boolean } | undefined;
+    const order = props.visual.marks.map((mark, index) => ({ index, label: mark.label, at: x(value(index)) }));
+    for (const { index, label, at } of order.sort((a, b) => a.at - b.at)) {
+      if (!label) continue;
+      const half = (label.replace(/\\(frac)?|[$_{}\s]/g, '').length * 9) / 2;
+      raised[index] = previous !== undefined && !previous.raised && at - half < previous.end;
+      previous = { end: at + half, raised: raised[index] };
+    }
+    return raised;
+  };
+  const lift = () => (isRaised().includes(true) ? 22 : 0);
+  const height = () => (hasFractions() ? 100 : 84) + lift();
   const drag = (event: PointerEvent) => {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
     props.onMove?.({ value: props.visual.range.min + (at.x - LINE.pad) / unit() });
   };
   return (
     <div class="relative select-none">
-      <svg ref={svg} viewBox={`0 0 ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
+      <svg ref={svg} viewBox={`0 ${-lift()} ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
         <line x1={LINE.pad - 12} x2={LINE.width - LINE.pad + 12} y1={LINE.y} y2={LINE.y} stroke="var(--color-edge)" stroke-width="2.5" stroke-linecap="round" />
         <g class="tick">
           <For each={ticks()}>
@@ -74,7 +89,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
               <span
                 aria-hidden="true"
                 class="pointer-events-none absolute -translate-1/2 text-base whitespace-nowrap"
-                style={{ left: `${(x(value(index())) / LINE.width) * 100}%`, top: `${(15 / height()) * 100}%` }}
+                style={{ left: `${(x(value(index())) / LINE.width) * 100}%`, top: `${((15 + (isRaised()[index()] ? 0 : lift())) / height()) * 100}%` }}
               >
                 <RichText text={label()} />
               </span>
@@ -88,7 +103,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
             <span
               aria-hidden="true"
               class="pointer-events-none absolute -translate-1/2 text-base text-muted"
-              style={{ left: `${(x(tick) / LINE.width) * 100}%`, top: `${(80 / height()) * 100}%` }}
+              style={{ left: `${(x(tick) / LINE.width) * 100}%`, top: `${((80 + lift()) / height()) * 100}%` }}
             >
               <RichText text={`$${formatFraction(tick, Math.round(1 / props.visual.tick))}$`} />
             </span>
@@ -96,7 +111,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
         </For>
       </Show>
       <Show when={props.onMove && props.visual.marks.length > 0}>
-        <DragHandle left={(x(value(0)) / LINE.width) * 100} top={(LINE.y / height()) * 100} onDrag={drag} />
+        <DragHandle left={(x(value(0)) / LINE.width) * 100} top={((LINE.y + lift()) / height()) * 100} onDrag={drag} />
       </Show>
     </div>
   );
@@ -209,6 +224,36 @@ export function EquationBalance(props: BasicProps<'equation-balance'>) {
         <RichText text={`$${toLatex(props.visual.left)}$`} />
         <RichText text={`$${toLatex(props.visual.right)}$`} />
       </div>
+    </div>
+  );
+}
+
+/** One row for each machine: a number goes in, the rule is in the middle, a number comes out. */
+export function FunctionMachines(props: BasicProps<'function-machine'>) {
+  const input = () => props.values[props.visual.variable] ?? props.visual.input;
+  /** The input, and then what comes out of each machine. */
+  const numbers = () => [input(), ...machineOutputs(props.visual, props.values)].map(value => formatNumber(value));
+  return (
+    <div
+      role="img"
+      aria-label={props.visual.altText}
+      class="grid grid-cols-[minmax(3rem,auto)_auto_1fr_auto_minmax(3rem,auto)] items-center gap-x-1 gap-y-3 py-1 text-center text-xl"
+    >
+      <For each={props.visual.machines}>
+        {(machine, index) => (
+          <>
+            <span class={['rounded-full border-3 px-1 tabular-nums', index() === 0 ? 'border-ball' : 'border-transparent']}>
+              {numbers()[index()]}
+            </span>
+            <Icon name="right" />
+            <span class="grid min-h-12 items-center rounded-xl bg-primary-soft px-2 whitespace-nowrap">
+              <RichText text={machine.label} />
+            </span>
+            <Icon name="right" />
+            <span class="tabular-nums">{numbers()[index() + 1]}</span>
+          </>
+        )}
+      </For>
     </div>
   );
 }

@@ -1,0 +1,753 @@
+{
+  "id": "lesson.distance-from-zero",
+  "unitId": "unit.functions",
+  "nodeId": "node.distance-from-zero",
+  "metadata": {
+    "title": "How far from zero?",
+    "summary": "The absolute value is a distance, without the direction.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.curves"
+  ],
+  "objectives": [
+    {
+      "id": "objective.distance-from-zero-1",
+      "statement": "Read and work out $\\lvert x \\rvert$"
+    },
+    {
+      "id": "objective.distance-from-zero-2",
+      "statement": "Find the distance between two numbers"
+    },
+    {
+      "id": "objective.distance-from-zero-3",
+      "statement": "Measure how wrong predictions are on average"
+    }
+  ],
+  "introducesSymbolId": "symbol.absolute",
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "How wrong, in either direction",
+      "explanation": "The average of the absolute errors tells how far predictions are from the right answers. Papers call it the mean absolute error.",
+      "example": "The errors $-5$, $2$ and $5$ give the average $4$. So the predictions are off by $4$ on average."
+    }
+  ],
+  "bookSectionIds": [
+    "section.distance-from-zero"
+  ],
+  "rules": [
+    {
+      "latex": "\\lvert a - b \\rvert = \\lvert b - a \\rvert",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "abs",
+          "arg": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "a"
+            },
+            "right": {
+              "op": "var",
+              "name": "b"
+            }
+          }
+        },
+        "expected": {
+          "op": "abs",
+          "arg": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "b"
+            },
+            "right": {
+              "op": "var",
+              "name": "a"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.both-three",
+      "type": "story",
+      "prompt": "Three steps away",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. Dots sit on minus 3 and on 3.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -3
+          },
+          {
+            "value": 3
+          }
+        ]
+      },
+      "body": [
+        "$3$ is three steps away from zero. $-3$ is three steps away too, on the other side.",
+        "Sometimes only the distance counts, not the side. A distance is never below zero."
+      ]
+    },
+    {
+      "id": "step.lines",
+      "type": "story",
+      "prompt": "Two lines for a distance",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. A dot sits on minus 3.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -3
+          }
+        ]
+      },
+      "body": [
+        "Two upright lines ask: how far is this number from zero? It is called the absolute value.",
+        "Read it aloud: the absolute value of negative three equals three.",
+        "For $3$ it is also $3$, and for $0$ it is $0$."
+      ],
+      "latex": "\\lvert -3 \\rvert = 3"
+    },
+    {
+      "id": "step.largest",
+      "type": "mcq",
+      "prompt": "Which of these is the largest?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "minus-six",
+          "label": "$\\lvert -6 \\rvert$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "four",
+          "label": "$\\lvert 4 \\rvert$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is $4$. Another one is larger.",
+            "misconception": "You may have thought that $\\lvert -6 \\rvert$ is below zero.",
+            "hint": "How far is each number from zero?"
+          }
+        },
+        {
+          "id": "five",
+          "label": "$-5$",
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-5$ is below zero. There are no lines around it.",
+            "misconception": "You may have read it as a distance.",
+            "hint": "Which of them are distances, and which is not?"
+          }
+        },
+        {
+          "id": "zero",
+          "label": "$\\lvert 0 \\rvert$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Zero is not away from zero at all.",
+            "misconception": "You may have thought that the other ones are below zero.",
+            "hint": "How far is each number from zero?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": -6,
+                  "den": 1
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              {
+                "op": "rat",
+                "num": -5,
+                "den": 1
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "abs",
+            "arg": {
+              "op": "rat",
+              "num": -6,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "$-6$ is six steps away from zero, so its absolute value is $6$."
+    },
+    {
+      "id": "step.between",
+      "type": "story",
+      "prompt": "The distance between two numbers",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 2 and on 6.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2
+          },
+          {
+            "value": 6
+          }
+        ]
+      },
+      "body": [
+        "How far apart are $2$ and $6$? Take one away from the other, then drop the direction.",
+        "$2 - 6$ is $-4$, and $6 - 2$ is $4$. Both have the absolute value $4$. So the order does not matter.",
+        "Work out what stands between the lines first."
+      ],
+      "latex": "\\lvert a - b \\rvert = \\lvert b - a \\rvert"
+    },
+    {
+      "id": "step.three-and-four",
+      "type": "fill-number",
+      "prompt": "What is $\\lvert -3 - 4 \\rvert$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is $4 - 3$.",
+            "misconception": "You may have lost the minus sign of $-3$.",
+            "hint": "Start at $-3$ and go $4$ steps to the left."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "An absolute value is never below zero.",
+            "misconception": "You may have stopped before the last step.",
+            "hint": "How far is this number from zero?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the absolute value of $-3 - 4$.",
+        "misconception": "There are two steps here, and it is easy to mix them up.",
+        "hint": "Work out $-3 - 4$ first. Then drop the direction."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "abs",
+          "arg": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": -3,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$-3 - 4$ is $-7$, and $-7$ is seven steps away from zero."
+    },
+    {
+      "id": "step.graph",
+      "type": "story",
+      "prompt": "A graph with a corner",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a graph like the letter V. It falls 1 step with each step up to the point 0, 0. From there it climbs 1 step with each step. A ball sits at 0, 0.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -2,
+          "max": 6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "abs",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = \\lvert x \\rvert$"
+          }
+        ]
+      },
+      "body": [
+        "The graph of the absolute value is made of two straight parts. They meet at $0$, in a corner.",
+        "On the left the slope is $-1$, on the right it is $1$. The graph never goes below zero."
+      ],
+      "latex": "y = \\lvert x \\rvert"
+    },
+    {
+      "id": "step.false-row",
+      "type": "spot-error",
+      "prompt": "One row is false. Which one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "minus-two",
+          "latex": "\\lvert -2 \\rvert = 2",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "abs",
+              "arg": {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $-2$ is two steps away from zero.",
+            "misconception": "You may have expected a minus sign.",
+            "hint": "Work out what stands between the lines first."
+          }
+        },
+        {
+          "id": "difference",
+          "latex": "\\lvert 3 - 5 \\rvert = 2",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "abs",
+              "arg": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $3 - 5$ is $-2$, two steps away from zero.",
+            "misconception": "You may have expected a minus sign.",
+            "hint": "Work out what stands between the lines first."
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "\\lvert -4 + 1 \\rvert = 5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "abs",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\lvert -4 + 1 \\rvert = 3",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "abs",
+                "arg": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -4,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  ]
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "sum",
+          "latex": "\\lvert -4 \\rvert + \\lvert 1 \\rvert = 5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "abs",
+                  "arg": {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "abs",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: here each number has its own lines.",
+            "misconception": "You may have thought that it must be the same as the row before.",
+            "hint": "Work out both distances first. Then add them."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "First work out what stands between the lines: $-4 + 1$ is $-3$. Its distance from zero is $3$."
+    },
+    {
+      "id": "step.cancel",
+      "type": "story",
+      "prompt": "Errors that cancel",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. Dots sit on minus 4, on 1 and on 3.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -4
+          },
+          {
+            "value": 1
+          },
+          {
+            "value": 3
+          }
+        ]
+      },
+      "body": [
+        "A program made three predictions. Its errors are $-4$, $1$ and $3$. Their sum is $0$, so the average is $0$ too. That looks perfect, but every prediction was wrong.",
+        "Use the absolute values instead. Now nothing cancels: $4 + 1 + 3 = 8$. Divided by $3$ this is about $2.7$."
+      ],
+      "latex": "-4 + 1 + 3 = 0"
+    },
+    {
+      "id": "step.average-error",
+      "type": "fill-number",
+      "prompt": "The errors of three predictions are $-5$, $2$ and $5$. What is the average of their absolute values?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "Here $-5$ and $5$ cancelled each other.",
+            "misconception": "You may have added the errors as they are.",
+            "hint": "Take the absolute value of each error first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the sum of the three absolute values.",
+            "misconception": "You may have forgotten the last step of an average.",
+            "hint": "How many predictions are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "$8$ is what you get if you take $2$ away.",
+            "misconception": "You may have turned the wrong sign around.",
+            "hint": "Which of the three errors is below zero?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the average of the three distances.",
+        "misconception": "There are several steps here.",
+        "hint": "Take the three absolute values, add them, and divide by $3$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": -5,
+                  "den": 1
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The absolute values are $5$, $2$ and $5$. Their sum is $12$, and $\\frac{12}{3}$ is $4$."
+    },
+    {
+      "id": "step.two-ways",
+      "type": "story",
+      "prompt": "Absolute or squared?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. A dot labelled absolute sits on 10 and a dot labelled squared sits on 100.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 10,
+            "label": "absolute"
+          },
+          {
+            "value": 100,
+            "label": "squared"
+          }
+        ]
+      },
+      "body": [
+        "You now know two ways to measure an error. Take the error $10$. Its absolute value is $10$, but its square is $100$.",
+        "So with squares, one very large error counts a lot. With absolute values, it counts less. People choose what fits their data."
+      ]
+    }
+  ]
+}

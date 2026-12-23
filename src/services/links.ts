@@ -8,6 +8,7 @@ export const lessonSlug = (lesson: Pick<Lesson, 'id'>) => lesson.id.slice('lesso
 /** Full addresses inside the app, whatever path it is served from. */
 export const links = {
   home: `${base}/`,
+  book: `${base}/book`,
   symbols: `${base}/symbols`,
   settings: `${base}/settings`,
   lesson: (lesson: Pick<Lesson, 'id'>) => `${base}/lesson/${lessonSlug(lesson)}`,

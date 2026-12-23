@@ -77,7 +77,7 @@ interface PlaneProps {
   readonly x: AxisRange;
   readonly y: AxisRange;
   readonly altText: string;
-  /** Same length for one unit in both directions, so that angles and lengths look true. */
+  /** One unit is always equally long in both directions. Otherwise only when the two ranges are alike. */
   readonly equalUnits?: boolean;
   readonly labels?: readonly PlaneLabel[];
   readonly handle?: Handle;
@@ -93,7 +93,11 @@ export function Plane(props: PlaneProps) {
   let svg!: SVGSVGElement;
 
   const unitX = () => (WIDTH - 2 * PAD) / (props.x.max - props.x.min);
-  const height = () => (props.equalUnits ? unitX() * (props.y.max - props.y.min) + 2 * PAD : 230);
+  const height = () => {
+    const ratio = (props.y.max - props.y.min) / (props.x.max - props.x.min);
+    // Equal units let a slope look as steep as it is. A picture much taller than wide would be too small to read.
+    return props.equalUnits || (ratio > 0.55 && ratio < 1.3) ? unitX() * (props.y.max - props.y.min) + 2 * PAD : 230;
+  };
   const unitY = () => (height() - 2 * PAD) / (props.y.max - props.y.min);
   const scale: Scale = {
     x: value => PAD + (value - props.x.min) * unitX(),

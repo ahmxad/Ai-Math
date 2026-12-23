@@ -1,0 +1,617 @@
+{
+  "id": "lesson.machine",
+  "unitId": "unit.functions",
+  "nodeId": "node.machine",
+  "metadata": {
+    "title": "A machine for numbers",
+    "summary": "A function gives exactly one output for each input.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.two-directions"
+  ],
+  "objectives": [
+    {
+      "id": "objective.machine-1",
+      "statement": "Say what a function is"
+    },
+    {
+      "id": "objective.machine-2",
+      "statement": "Read $f(x)$ and work out $f(3)$"
+    },
+    {
+      "id": "objective.machine-3",
+      "statement": "Tell the input from the output"
+    }
+  ],
+  "introducesSymbolId": "symbol.function",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "A model is one big function",
+      "explanation": "In AI papers, $f$ is often the whole model, and $x$ is what goes in. The output can be one score or a list of scores.",
+      "example": "A chatbot has a function that gives a score to every possible next word. Then a program picks one, often partly by chance. That is why answers can differ."
+    }
+  ],
+  "bookSectionIds": [
+    "section.machine"
+  ],
+  "steps": [
+    {
+      "id": "step.in-and-out",
+      "type": "story",
+      "prompt": "A number goes in, a number comes out",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "A machine with the rule x + 3. The number 2 goes in on the left, and 5 comes out on the right.",
+        "interactive": true,
+        "variable": "x",
+        "input": 2,
+        "machines": [
+          {
+            "label": "$x + 3$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "This machine adds $3$ to every number. Change the number on the left and watch the right.",
+        "What goes in is the input. What comes out is the output."
+      ]
+    },
+    {
+      "id": "step.one-output",
+      "type": "story",
+      "prompt": "Always the same output",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "A machine with the rule x + 3. The number 4 goes in on the left, and 7 comes out on the right.",
+        "interactive": true,
+        "variable": "x",
+        "input": 4,
+        "machines": [
+          {
+            "label": "$x + 3$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Put in $4$ today and $4$ tomorrow: the output is $7$ both times.",
+        "A rule that gives exactly one output for each input is called a function. A function need not be about numbers. From a word to its first letter is a function too."
+      ]
+    },
+    {
+      "id": "step.not-a-function",
+      "type": "mcq",
+      "prompt": "Which rule is not a function?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "year",
+          "label": "From a year to the person born in it",
+          "correct": true
+        },
+        {
+          "id": "person",
+          "label": "From a person to the year of birth",
+          "correct": false,
+          "feedback": {
+            "explanation": "Every person was born in exactly one year.",
+            "misconception": "You may have thought of many people with the same year. That is allowed.",
+            "hint": "For one input, can there be more than one output?"
+          }
+        },
+        {
+          "id": "double",
+          "label": "From a number to its double",
+          "correct": false,
+          "feedback": {
+            "explanation": "Every number has exactly one double.",
+            "misconception": "You may have thought that a function must be more complicated.",
+            "hint": "For one input, can there be more than one output?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Nothing to calculate: the learner applies the definition, exactly one output for each input, to three rules in words."
+      },
+      "whyCorrect": "Many people were born in the same year. So one input has many outputs, and that is not allowed."
+    },
+    {
+      "id": "step.name",
+      "type": "story",
+      "prompt": "A name for the machine",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "A machine called f with the rule x + 3. The number 4 goes in on the left, and 7 comes out on the right.",
+        "interactive": true,
+        "variable": "x",
+        "input": 4,
+        "machines": [
+          {
+            "label": "$f$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Functions get names, most often $f$. In the brackets stands what goes in. $f(x)$ is what comes out.",
+        "Read it aloud: f of x equals x plus three. The brackets do not mean times here."
+      ],
+      "latex": "f(x) = x + 3"
+    },
+    {
+      "id": "step.put-in",
+      "type": "story",
+      "prompt": "Put in a number",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. A dot labelled in sits on 4 and a dot labelled out sits on 9.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 4,
+            "label": "in"
+          },
+          {
+            "value": 9,
+            "label": "out"
+          }
+        ]
+      },
+      "body": [
+        "Here is another function. What is $f(4)$? Put $4$ in the place of $x$, everywhere in the rule.",
+        "$2 \\cdot 4$ is $8$, and $8 + 1$ is $9$. So the output is $9$."
+      ],
+      "latex": "f(x) = 2x + 1, \\quad f(4) = 9"
+    },
+    {
+      "id": "step.f-of-three",
+      "type": "fill-number",
+      "prompt": "A function has the rule $f(x) = 5x - 2$. What is $f(3)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 13,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 51,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$51$ is $53 - 2$.",
+            "misconception": "You may have written $3$ next to $5$, without the dot.",
+            "hint": "$5x$ means $5$ times $x$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is $5 \\cdot (3 - 2)$.",
+            "misconception": "You may have taken away first.",
+            "hint": "Which comes first here, times or minus?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "With the output $3$, the input would be $1$.",
+            "misconception": "You may have read $3$ as the output.",
+            "hint": "The number in the brackets goes in."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what comes out for the input $3$.",
+        "misconception": "The new way of writing is easy to misread.",
+        "hint": "Put $3$ in the place of $x$ in $5x - 2$."
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "at": {
+          "x": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 13,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The input is $3$. So $f(3) = 5 \\cdot 3 - 2$. That is $15 - 2 = 13$."
+    },
+    {
+      "id": "step.f-of-minus-two",
+      "type": "fill-number",
+      "prompt": "Now $f(x) = x^2 - x$. What is $f(-2)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is $4 - 2$.",
+            "misconception": "You may have lost one minus sign.",
+            "hint": "Write the second part with brackets: $- (-2)$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2$ is $-4 + 2$.",
+            "misconception": "You may have made the square negative.",
+            "hint": "What is $-2$ times $-2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $-4 - 2$.",
+            "misconception": "You may have lost the brackets around $-2$.",
+            "hint": "What is $-2$ times $-2$? And what is $-(-2)$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what comes out for the input $-2$.",
+        "misconception": "The letter stands in two places, and the input is below zero.",
+        "hint": "Write $(-2)^2 - (-2)$ and go on step by step."
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "var",
+            "name": "x"
+          }
+        },
+        "at": {
+          "x": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$(-2)^2$ is $4$, and taking away $-2$ adds $2$. So $f(-2) = 4 + 2 = 6$."
+    },
+    {
+      "id": "step.two-inputs",
+      "type": "story",
+      "prompt": "Two inputs, one output",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. Dots labelled in sit on minus 2 and on 2. A dot labelled out sits on 4.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -2,
+            "label": "in"
+          },
+          {
+            "value": 2,
+            "label": "in"
+          },
+          {
+            "value": 4,
+            "label": "out"
+          }
+        ]
+      },
+      "body": [
+        "Two inputs may give the same output. Here $-2$ and $2$ both give $4$.",
+        "That is fine. Each input still has exactly one output."
+      ],
+      "latex": "f(x) = x^2, \\quad f(-2) = f(2) = 4"
+    },
+    {
+      "id": "step.which-input",
+      "type": "fill-number",
+      "prompt": "A function has the rule $f(x) = 4x - 3$. For which input is the output $9$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 33,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$33$ is $f(9)$. The question asks for the output $9$.",
+            "misconception": "You may have mixed up input and output.",
+            "hint": "Solve $4x - 3 = 9$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is $4x$, not $x$.",
+            "misconception": "You may have stopped after the first move.",
+            "hint": "Four $x$ are $12$. What is one $x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "With this input the output is $21$, not $9$.",
+            "misconception": "You may have taken $3$ away from $9$.",
+            "hint": "What undoes “minus $3$”?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this input, the output is not $9$.",
+        "misconception": "Here the output is known and the input is not.",
+        "hint": "Solve $4x - 3 = 9$."
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "sub",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "name": "x"
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "right": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        },
+        "variable": "x",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "The equation is $4x - 3 = 9$. Add $3$, then divide by $4$: $x$ is $3$. Check: $f(3) = 12 - 3 = 9$."
+    },
+    {
+      "id": "step.model",
+      "type": "story",
+      "prompt": "A model is a function",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "A machine called model with the rule 2x + 1. The number 3 goes in on the left, and 7 comes out on the right.",
+        "interactive": true,
+        "variable": "x",
+        "input": 3,
+        "machines": [
+          {
+            "label": "model",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "A trained AI is called a model. A model is a function, but a huge one: it has millions or billions of numbers inside.",
+        "A photo goes in, as a long list of numbers. A score for “cat” comes out. The same photo gives the same score.",
+        "This small machine is only a toy."
+      ]
+    }
+  ]
+}

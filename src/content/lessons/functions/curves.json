@@ -1,0 +1,765 @@
+{
+  "id": "lesson.curves",
+  "unitId": "unit.functions",
+  "nodeId": "node.curves",
+  "metadata": {
+    "title": "A curve with a valley",
+    "summary": "The graph of $x^2$ is a curve. Its lowest place is at zero.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.weight-and-bias"
+  ],
+  "objectives": [
+    {
+      "id": "objective.curves-1",
+      "statement": "Describe the graph of $x^2$"
+    },
+    {
+      "id": "objective.curves-2",
+      "statement": "Find the lowest place of a curve such as $(x - 2)^2$"
+    },
+    {
+      "id": "objective.curves-3",
+      "statement": "Work out a squared error"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.function",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Squared errors",
+      "explanation": "To measure how wrong a prediction is, many programs square the error. Too high and too low count the same, and large errors count much more.",
+      "example": "The errors $2$ and $-2$ both give $4$. An error of $10$ gives $100$. Training looks for weights that make such numbers small on average."
+    }
+  ],
+  "bookSectionIds": [
+    "section.curves"
+  ],
+  "rules": [
+    {
+      "latex": "(-x)^2 = x^2",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "neg",
+            "arg": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.square-graph",
+      "type": "story",
+      "prompt": "Not every graph is straight",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve. It comes down from the left, touches the point 0, 0 and climbs again to the right. A ball sits at 0, 0.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          }
+        ]
+      },
+      "body": [
+        "Here the output is the input times itself. Move the ball and watch the height.",
+        "At $1$ the height is $1$, at $2$ it is $4$, at $3$ it is $9$. This is no straight line."
+      ],
+      "latex": "f(x) = x^2"
+    },
+    {
+      "id": "step.valley",
+      "type": "story",
+      "prompt": "A valley at zero",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve. It comes down from the left, touches the point 0, 0 and climbs again to the right. At minus 2 and at 2 it has the height 4.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          }
+        ]
+      },
+      "body": [
+        "The lowest place is at $0$. We call it a valley.",
+        "Both sides look the same, because $-2$ and $2$ have the same square. This holds for every number.",
+        "A number times itself is never below zero. So the curve never goes below the axis."
+      ],
+      "latex": "(-x)^2 = x^2"
+    },
+    {
+      "id": "step.not-an-output",
+      "type": "mcq",
+      "prompt": "The rule is $f(x) = x^2$. Which number can never come out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "minus",
+          "label": "$-4$",
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The input $0$ gives $0 \\cdot 0 = 0$.",
+            "misconception": "You may have thought that a square is always above zero.",
+            "hint": "Which sign can a number times itself never have?"
+          }
+        },
+        {
+          "id": "five",
+          "label": "$5$",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The input $\\sqrt{5}$ gives $5$.",
+            "misconception": "You may have thought only of whole numbers as inputs.",
+            "hint": "Which sign can a number times itself never have?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "rat",
+                "num": -4,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "A number times itself is zero or above zero. So $-4$ never comes out."
+    },
+    {
+      "id": "step.steeper",
+      "type": "story",
+      "prompt": "Steeper and steeper",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Four dots on graph paper, joined by lines. They sit at 0, 0, at 1, 1, at 2, 4 and at 3, 9.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 9
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 9
+          }
+        ],
+        "joined": true
+      },
+      "body": [
+        "A straight line climbs by the same amount with every step. The curve of $x^2$ does not. The picture joins four of its points.",
+        "From $0$ to $1$ it climbs $1$. From $1$ to $2$ it climbs $3$. From $2$ to $3$ it climbs $5$.",
+        "So a curve has no single slope. Level 4 is about that."
+      ]
+    },
+    {
+      "id": "step.climb",
+      "type": "fill-number",
+      "prompt": "How much does $x^2$ climb from $x = 3$ to $x = 4$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the step to the right, or its square.",
+            "misconception": "You may have squared only the step.",
+            "hint": "How high is the curve at $3$? And at $4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is the height at $4$.",
+            "misconception": "You may have forgotten the height at $3$.",
+            "hint": "Where does the climb begin?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is $4 \\cdot 2 - 3 \\cdot 2$.",
+            "misconception": "You may have doubled the numbers instead of squaring them.",
+            "hint": "What is $4 \\cdot 4$? And $3 \\cdot 3$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the climb between these two places.",
+        "misconception": "Height and climb are easy to mix up.",
+        "hint": "Find both heights. Then take the first away from the second."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The heights are $9$ and $16$. The climb is $16 - 9 = 7$."
+    },
+    {
+      "id": "step.moved",
+      "type": "story",
+      "prompt": "Move the valley",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve. It comes down from the left, touches the axis at 2 and climbs again to the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -3,
+          "max": 7
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = (x - 2)^2$"
+          }
+        ]
+      },
+      "body": [
+        "Where is the valley of this curve? The square is smallest when it is $0$. That happens when the bracket is $0$.",
+        "$x - 2$ is $0$ when $x$ is $2$. So the valley is at $2$, not at $-2$."
+      ],
+      "latex": "y = (x - 2)^2"
+    },
+    {
+      "id": "step.find-valley",
+      "type": "fill-number",
+      "prompt": "At which $x$ is the valley of $y = (x + 3)^2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $3$ the height is $6 \\cdot 6 = 36$.",
+            "misconception": "You may have taken the number from the bracket as it is.",
+            "hint": "For which $x$ is the bracket zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $0$ the height is $3 \\cdot 3 = 9$.",
+            "misconception": "You may have thought of the curve $x^2$.",
+            "hint": "For which $x$ is the bracket zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "At $9$ the height is $12 \\cdot 12 = 144$.",
+            "misconception": "You may have squared the $3$.",
+            "hint": "For which $x$ is the bracket zero?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The curve is lower at another place.",
+        "misconception": "The sign in the bracket points the other way.",
+        "hint": "For which $x$ is $x + 3$ zero?"
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "add",
+          "args": [
+            {
+              "op": "var",
+              "name": "x"
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "variable": "x",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "$x + 3$ is zero when $x$ is $-3$. There the square is $0$, and it can never be less."
+    },
+    {
+      "id": "step.second",
+      "type": "fill-number",
+      "prompt": "The equation $x^2 = 16$ is true for two numbers. One of them is $4$. What is the other one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8 \\cdot 8$ is $64$.",
+            "misconception": "You may have divided $16$ by $2$.",
+            "hint": "Which other place on the curve is just as high?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-16$ times itself is $256$.",
+            "misconception": "You may have put a minus in front of $16$.",
+            "hint": "Which other place on the curve is just as high?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0 \\cdot 0$ is $0$.",
+            "misconception": "You may have thought of the valley.",
+            "hint": "Which other place on the curve is just as high?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This number times itself is not $16$.",
+        "misconception": "The left side of the curve is easy to forget.",
+        "hint": "Which other place on the curve is just as high?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "neg",
+          "arg": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 16,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$-4 \\cdot (-4)$ is $16$ too. The curve has the height $16$ on both sides of the valley."
+    },
+    {
+      "id": "step.error",
+      "type": "story",
+      "prompt": "Squared errors",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Three dots on graph paper, joined by lines. They sit at 1, 1, at 2, 4 and at 3, 9.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 9
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 9
+          }
+        ],
+        "joined": true
+      },
+      "body": [
+        "A program predicts $5$, but the right answer is $3$. The error is $5 - 3 = 2$. Its square is $4$.",
+        "If it predicts $1$, the error is $-2$. The square is $4$ too. So too high and too low count the same.",
+        "In the picture, right is the error and up is its square. Large errors count much more: an error of $3$ already gives $9$."
+      ],
+      "latex": "(5 - 3)^2 = 4"
+    },
+    {
+      "id": "step.squared-error",
+      "type": "fill-number",
+      "prompt": "A program predicts $4$. The right answer is $9$. What is the squared error?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 50, with a number at every fifth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 50
+        },
+        "tick": 5,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 25,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is how far apart the two numbers are.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "Take the error times itself."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A square is never below zero.",
+            "misconception": "You may have squared $5$ and kept the minus sign.",
+            "hint": "The whole error is squared: $(-5) \\cdot (-5)$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 65,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$65$ is $81 - 16$.",
+            "misconception": "You may have squared both numbers first.",
+            "hint": "Work out the bracket first: $4 - 9$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the square of the error.",
+        "misconception": "There are two steps here, and the order matters.",
+        "hint": "First the error: $4 - 9$. Then square it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 25,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The error is $4 - 9 = -5$. Its square is $(-5) \\cdot (-5) = 25$."
+    }
+  ]
+}

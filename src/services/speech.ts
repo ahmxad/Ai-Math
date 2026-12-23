@@ -18,6 +18,8 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\le': 'is less than or equal to',
   '\\ge': 'is greater than or equal to',
   "'": 'prime',
+  '\\Delta': 'the change in',
+  '\\max': 'the larger of',
 };
 
 const NUMBERS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -25,7 +27,9 @@ const PARTS = ['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 
 
 const TOKEN = /\\text\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|\d+(?:\.\d+)?|\S/g;
 /** Commands that `read` handles itself, because what follows belongs to them. */
-const STRUCTURES = new Set(['\\frac', '\\sqrt']);
+const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert']);
+/** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
+const FUNCTIONS = new Set(['f', 'g']);
 
 const isKnown = (token: string) => !token.startsWith('\\') || token.startsWith('\\text') || token in NAMES || STRUCTURES.has(token);
 
@@ -83,10 +87,21 @@ export function speak(latex: string): string {
         at++;
         isAfterVector = true;
       } else if (token === '(') {
+        const opening = at - 1;
+        const isInput = FUNCTIONS.has(tokens[opening - 1] ?? '');
         const inner = read(tokens.length, ')');
         at++;
+        if (isInput) words.push('of');
+        if (tokens[opening - 1] === '\\max') {
+          value(inner.replace(',', ' and'));
+          continue;
+        }
+        if (inner.includes(', ')) {
+          value(`the point ${inner}`);
+          continue;
+        }
         // Brackets around a single number only keep two signs apart.
-        value(/^(negative )?[\d.]+$/.test(inner) ? inner : `, open bracket, ${inner}, close bracket`);
+        value(/^(negative )?([\d.]+|[a-z])$/.test(inner) ? inner : `, open bracket, ${inner}, close bracket`);
       } else if (token === '-' || token === '−') {
         words.push(isAfterValue ? 'minus' : 'negative');
         isAfterValue = false;
@@ -94,7 +109,15 @@ export function speak(latex: string): string {
         const top = argument();
         value(fraction(top, argument()));
       } else if (token === '\\sqrt') value(`the square root of ${argument()}`);
-      else if (token === '^') words.push(power(argument()));
+      else if (token === '\\lvert') {
+        value(`the absolute value of ${read(tokens.length, '\\rvert')}`);
+        at++;
+      } else if (token === '\\log') {
+        const hasBase = tokens[at] === '_';
+        if (hasBase) at++;
+        words.push(hasBase ? `log base ${argument()} of` : 'log of');
+        isAfterValue = false;
+      } else if (token === '^') words.push(power(argument()));
       else if (token === '_') words.push(`sub ${argument()}`);
       else if (token === '\\cdot' && wasAfterVector && tokens[at] === '[') {
         words.push('dot');

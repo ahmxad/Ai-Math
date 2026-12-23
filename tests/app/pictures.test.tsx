@@ -29,6 +29,8 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] }, 'x: more', 'At x equals 0.5 the height is 0.25'],
   [{ ...base, kind: 'derivative-tangent', ...axes, variable: 'x', at: 1, expression: square }, 'x: more', 'At x equals 1.5 the slope is 3'],
   [{ ...base, kind: 'gradient-descent', x: axes.x, variable: 'x', start: 4, learningRate: 0.25, steps: 3, expression: square }, 'Moves made: more', 'After 1 move: x equals 2, height 4'],
+  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }] }, 'Input: more', '3 goes in, and 5 comes out'],
+  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }, { label: '$f$', expression: square }] }, 'Input: less', '1 goes in, then 3, and 9 comes out'],
 ];
 
 /** What a screen reader says. */
@@ -69,4 +71,16 @@ test('a picture that is not interactive has no controls and gives nothing away',
 test('a picture that cannot be drawn yet shows its description instead', () => {
   dispose = render(() => <Picture visual={{ ...base, kind: 'neural-network', layers: [2, 1] }} />, document.body);
   expect(document.body.textContent).toBe('What the picture shows');
+});
+
+test('labels on a number line that would touch are put in two rows', () => {
+  const marks = [{ value: 1, label: 'together' }, { value: 2, label: 'apart' }, { value: 8, label: 'far' }];
+  dispose = render(
+    () => <Picture visual={{ ...base, kind: 'number-line', range: { min: 0, max: 10 }, tick: 1, marks }} />,
+    document.body,
+  );
+  const tops = [...document.querySelectorAll<HTMLElement>('span[aria-hidden].absolute')].map(label => label.style.top);
+  expect(new Set(tops).size).toBe(2);
+  expect(tops[0]).toBe(tops[2]);
+  expect(tops[0]).not.toBe(tops[1]);
 });

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! Rules of algebra, exponents and logarithms. -/
 
@@ -29,5 +29,26 @@ theorem exp_of_sum (a b : ℝ) : Real.exp (a + b) = Real.exp a * Real.exp b :=
 theorem log_of_product (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     Real.log (a * b) = Real.log a + Real.log b :=
   Real.log_mul ha.ne' hb.ne'
+
+/-- `a (b + c) = ab + ac` -/
+theorem open_brackets (a b c : ℝ) : a * (b + c) = a * b + a * c :=
+  mul_add a b c
+
+/-- `|a - b| = |b - a|` -/
+theorem distance_comm (a b : ℝ) : |a - b| = |b - a| :=
+  abs_sub_comm a b
+
+/-- `log (a / b) = log a - log b` for positive `a` and `b`. -/
+theorem log_of_quotient (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
+    Real.log (a / b) = Real.log a - Real.log b :=
+  Real.log_div ha.ne' hb.ne'
+
+/-- `log aⁿ = n log a` for positive `a` and every real `n`. -/
+theorem log_of_power (a n : ℝ) (ha : 0 < a) : Real.log (a ^ n) = n * Real.log a :=
+  Real.log_rpow ha n
+
+/-- `log eˣ = x` for every `x`, and `e^(log x) = x` for positive `x`. -/
+theorem log_undoes_exp (x : ℝ) : Real.log (Real.exp x) = x ∧ (0 < x → Real.exp (Real.log x) = x) :=
+  ⟨Real.log_exp x, Real.exp_log⟩
 
 end AiMath

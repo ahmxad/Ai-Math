@@ -125,6 +125,12 @@ export interface FractionBar {
   readonly label?: string;
 }
 
+/** One rule in a row of them. `label` is written on it, and may contain `$...$`. */
+export interface FunctionMachine {
+  readonly label: string;
+  readonly expression: Expr;
+}
+
 /** Data for a reusable renderer. Numbers here position drawings; they are not answers. */
 export type VisualSpec = VisualBase &
   (
@@ -211,6 +217,13 @@ export type VisualSpec = VisualBase &
         readonly learningRate: number;
         readonly steps: number;
         readonly x: AxisRange;
+      }
+    | {
+        /** Rules in a row: what comes out of one goes into the next. */
+        readonly kind: 'function-machine';
+        readonly variable: string;
+        readonly input: number;
+        readonly machines: readonly [FunctionMachine, ...FunctionMachine[]];
       }
     | { readonly kind: 'neural-network'; readonly layers: readonly number[] }
     | {

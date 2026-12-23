@@ -79,7 +79,8 @@ const LEVEL: Partial<Record<Expr['op'], number>> = { add: 1, sub: 1, neg: 1, mul
 export function toLatex(expr: Expr): string {
   /** Puts brackets around anything that binds less tightly than `level`. */
   const inner = (part: Expr, level: number) => {
-    const isNegative = part.op === 'rat' && part.num < 0;
+    const first = part.op === 'mul' ? part.args[0] : part;
+    const isNegative = first.op === 'rat' && first.num < 0;
     return (LEVEL[part.op] ?? 9) < level || isNegative ? `(${toLatex(part)})` : toLatex(part);
   };
   switch (expr.op) {
@@ -90,17 +91,19 @@ export function toLatex(expr: Expr): string {
     case 'const':
       return expr.name === 'pi' ? '\\pi' : 'e';
     case 'add':
-      return expr.args.map((arg, index) => inner(arg, index === 0 ? 0 : 1)).join(' + ');
+      return expr.args.map((arg, index) => (index === 0 ? toLatex(arg) : inner(arg, 1))).join(' + ');
     case 'sub':
       return `${toLatex(expr.left)} - ${inner(expr.right, 2)}`;
     case 'neg':
       return `-${inner(expr.arg, 2)}`;
     case 'mul': {
-      const parts = expr.args.map(arg => inner(arg, 2));
+      // A minus needs brackets only when something stands before it.
+      const parts = expr.args.map((arg, index) => (index === 0 && arg.op === 'rat' ? toLatex(arg) : inner(arg, 2)));
       const [first, second] = expr.args;
-      // A number in front of a letter is written without a sign: 2x.
-      const isCoefficient = parts.length === 2 && first.op === 'rat' && (second.op === 'var' || second.op === 'pow');
-      return parts.join(isCoefficient ? '' : ' \\times ');
+      // A number in front of a letter or a bracket is written without a sign: 2x, 3(x - 2).
+      const isCoefficient =
+        parts.length === 2 && first.op === 'rat' && ['var', 'pow', 'add', 'sub'].includes(second.op);
+      return parts.join(isCoefficient ? '' : ' \\cdot ');
     }
     case 'div':
       return `\\frac{${toLatex(expr.left)}}{${toLatex(expr.right)}}`;
@@ -111,7 +114,7 @@ export function toLatex(expr: Expr): string {
     case 'abs':
       return `|${toLatex(expr.arg)}|`;
     case 'log':
-      return `${expr.base ? `\\log_{${toLatex(expr.base)}}` : '\\ln'}(${toLatex(expr.arg)})`;
+      return `${expr.base ? `\\log_{${toLatex(expr.base)}}` : '\\log'}(${toLatex(expr.arg)})`;
     case 'max':
     case 'min':
       return `\\${expr.op}(${expr.args.map(toLatex).join(', ')})`;
