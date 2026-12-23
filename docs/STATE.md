@@ -153,7 +153,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   teach the same: `slope-between`, `slope-at-a-place` and `derivative`.
   - On the phone: `npm run check` without Lean: 9 of 9 with 287 tests, 529 answers proved by SymPy, 6833 wrong methods tried on
     the 509 questions of all levels. `npm run test:e2e`: 150 of 150 in 4.6 minutes. Lean on the laptop: 24 rules.
-  - Solver: fresh ones answered all 106 questions, and later every question that changed, in six rounds. Every answer matched.
+  - Solver: fresh ones answered all 106 questions, and later every question that changed, in five rounds. Every answer matched.
   - Beginner: a first one read all 22 lessons, and a second, fresh one read all 22 again after the corrections: no High problem, 7 Medium
     and 19 Low, all fixed. No beginner read the wording that changed after that; solver and examiner did.
   - Examiner: six rounds. No Critical and no High finding after the first corrections. All Medium ones are fixed. Every question was read by a
