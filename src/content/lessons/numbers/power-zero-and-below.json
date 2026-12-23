@@ -39,11 +39,94 @@
     {
       "title": "Tiny learning rates",
       "explanation": "The learning rate says how much of each planned change is used. In papers it is often written as a power of ten, such as $10^{-4}$.",
-      "example": "With $10^{-4}$, only one ten-thousandth of the planned change is used in each round."
+      "example": "With $10^{-4}$, only $0.0001$ of the planned change is used in each round."
     }
   ],
   "bookSectionIds": [
     "section.power-zero-and-below"
+  ],
+  "rules": [
+    {
+      "latex": "\\frac{2^3}{2^3} = 2^0 = 1",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "a"
+            }
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "a"
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    },
+    {
+      "latex": "2^{-2} = \\frac{1}{2^2} = \\frac{1}{4}",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "neg",
+            "arg": {
+              "op": "var",
+              "name": "a"
+            }
+          }
+        },
+        "expected": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "a"
+            }
+          }
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    }
   ],
   "steps": [
     {
@@ -99,7 +182,7 @@
         ]
       },
       "body": [
-        "$\\frac{2^3}{2^3}$ is $\\frac{8}{8} = 1$. With the shortcut you take the small numbers away: $3 - 3 = 0$. So $2^0$ must be $1$.",
+        "$\\frac{2^3}{2^3}$ is $\\frac{8}{8} = 1$. With the shortcut you take one small number from the other: $3 - 3 = 0$. So $2^0$ must be $1$.",
         "This works for every number except $0$, because you cannot divide by zero."
       ],
       "latex": "\\frac{2^3}{2^3} = 2^0 = 1"
@@ -110,7 +193,7 @@
       "prompt": "What is $5^0$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -221,7 +304,7 @@
       },
       "body": [
         "Keep dividing by $2$. After $2^0 = 1$ comes $2^{-1} = \\frac{1}{2}$, and then $2^{-2} = \\frac{1}{4}$.",
-        "The minus on top does not make the result negative. It makes it small: one divided by the power."
+        "The minus on top does not make the result negative. It means: one divided by the same power without the minus. The large number must not be $0$."
       ],
       "latex": "2^{-2} = \\frac{1}{2^2} = \\frac{1}{4}"
     },
@@ -231,7 +314,7 @@
       "prompt": "What is $3^{-2}$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no marks.",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
         "interactive": false,
         "range": {
           "min": -10,
@@ -278,7 +361,7 @@
           "feedback": {
             "explanation": "$-6$ is $3 \\cdot (-2)$.",
             "misconception": "You may have multiplied by the small number.",
-            "hint": "A minus on top means: one divided by the power."
+            "hint": "A minus on top means: one divided by the same power without the minus."
           }
         },
         {
@@ -359,7 +442,7 @@
       "prompt": "Write $10^{-3}$ as a decimal.",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 0 to 1 without any marks.",
+        "altText": "A line from 0 to 1 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -466,7 +549,7 @@
       "prompt": "Match each power with its result.",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no marks.",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -603,7 +686,7 @@
           "feedback": {
             "explanation": "$4$ is $4^1$, without the minus.",
             "misconception": "You may have left out the minus sign.",
-            "hint": "A minus on top means: one divided by the power."
+            "hint": "A minus on top means: one divided by the same power without the minus."
           }
         },
         {

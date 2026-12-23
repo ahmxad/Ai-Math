@@ -161,6 +161,8 @@ async function checkShapes(files: readonly ContentFile[]): Promise<string[]> {
   }
 }
 
+const PILOT_LESSONS: ReadonlySet<string> = new Set(['lesson.arrows-and-matching', 'lesson.slope-of-a-curve']);
+
 function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] {
   const problems: string[] = [];
   const report = (file: string, at: string, message: string) =>
@@ -296,8 +298,8 @@ function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] 
     const listed = new Set([data.introducesSymbolId, ...data.usesSymbolIds]);
     const shown = new Set([...formulasIn(data, '')].flatMap(({ latex }) => symbolsIn(latex ?? '', entries)));
     for (const { id } of shown) if (!listed.has(id)) report(file, '/usesSymbolIds', `shows "${id}" but does not list it`);
-    // shortcut: only strict while the pilot lessons use symbols that no lesson teaches, always once level 0 is done.
-    if (!strict) continue;
+    // shortcut: the two pilot lessons use symbols of later levels. Remove this when levels 2 and 4 replace them.
+    if (PILOT_LESSONS.has(data.id) && !strict) continue;
     data.usesSymbolIds.forEach((id, i) => {
       const teacher = taughtBy.get(id);
       if (!teacher || !ancestors(data.nodeId).has(teacher)) {

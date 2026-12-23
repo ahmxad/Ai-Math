@@ -37,12 +37,122 @@
   "aiApplications": [
     {
       "title": "Why an AI cannot use a list",
-      "explanation": "The number of possible sentences grows by a factor with each word. So an AI must work out the next word instead of looking it up.",
-      "example": "With $1000$ words there are $10^{30}$ rows of ten words. No computer can store that many."
+      "explanation": "The number of possible sentences is multiplied again with each word. So a chatbot must work out the next word instead of looking up whole sentences.",
+      "example": "With $1000$ words there are $10^{30}$ ways to write ten words, one after the other. No computer can store that many."
     }
   ],
   "bookSectionIds": [
     "section.power-moves"
+  ],
+  "rules": [
+    {
+      "latex": "2^3 \\cdot 2^2 = (2 \\cdot 2 \\cdot 2) \\cdot (2 \\cdot 2) = 2^5",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "var",
+                "name": "a"
+              }
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "var",
+                "name": "b"
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a"
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          }
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    },
+    {
+      "latex": "\\frac{2^5}{2^2} = 2^3",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "a"
+            }
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "b"
+            }
+          }
+        },
+        "expected": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "a"
+            },
+            "right": {
+              "op": "var",
+              "name": "b"
+            }
+          }
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    }
   ],
   "steps": [
     {
@@ -71,7 +181,7 @@
       "prompt": "Which power is the same as $3^2 \\cdot 3^4$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -257,7 +367,7 @@
       },
       "body": [
         "Now divide. Each $2$ at the bottom undoes one $2$ on top. Five on top and two at the bottom leave three.",
-        "So when you divide, take the small numbers away from each other: $5 - 2 = 3$."
+        "So take the bottom small number away from the top one: $5 - 2 = 3$. The large number must not be $0$, because you cannot divide by zero."
       ],
       "latex": "\\frac{2^5}{2^2} = 2^3"
     },
@@ -267,7 +377,7 @@
       "prompt": "Which small number is missing? $\\frac{7^6}{7^2} = 7^{?}$",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -373,7 +483,7 @@
       },
       "body": [
         "$2^2 + 2^3$ is a sum. Work out both powers: $4 + 8 = 12$. But the shortcut would give $2^5 = 32$.",
-        "The shortcut also needs the same large number. In $2^3 \\cdot 5^2$ you cannot join anything: $8 \\cdot 25 = 200$."
+        "The shortcut also needs the same large number. In $2^3 \\cdot 5^2$ you cannot add the small numbers. Work out both powers: $8 \\cdot 25 = 200$."
       ],
       "latex": "2^2 + 2^3 = 4 + 8 = 12"
     },
@@ -383,7 +493,7 @@
       "prompt": "One row is false. Which one?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -675,19 +785,19 @@
         ]
       },
       "body": [
-        "Think of a small language with $1000$ words. That is $10^3$. How many rows of two words are there? For each first word, there are $1000$ second words: $10^3 \\cdot 10^3 = 10^6$, a million.",
+        "Think of a small language with $1000$ words. That is $10^3$. How many ways are there to write two words, one after the other? The same word may come twice. For each first word, there are $1000$ second words: $10^3 \\cdot 10^3 = 10^6$, a million.",
         "The line counts the zeros: with every new word, three more are added. No computer can store all long sentences in a list.",
-        "So an AI does not look sentences up. It works out which word may come next."
+        "So a chatbot does not pick its sentences from a list. It works out which word may come next."
       ],
       "latex": "10^3 \\cdot 10^3 = 10^6"
     },
     {
-      "id": "step.three-words",
+      "id": "step.four-words",
       "type": "fill-number",
-      "prompt": "A language has $100$ words, that is $10^2$. There are $10^{?}$ different rows of three words. Which small number is missing?",
+      "prompt": "A language has $100$ words, that is $10^2$. There are $10^{?}$ ways to write four words, one after the other. The same word may come twice. Which small number is missing?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -698,20 +808,32 @@
       },
       "answer": {
         "op": "rat",
-        "num": 6,
+        "num": 8,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 8,
+            "num": 16,
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $2 \\cdot 2 \\cdot 2$.",
+            "explanation": "$16$ is $2 \\cdot 2 \\cdot 2 \\cdot 2$.",
             "misconception": "You may have multiplied the small numbers.",
-            "hint": "Write three powers of ten, one for each word. Then join them."
+            "hint": "Write four powers of ten, one for each word. Then join them."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10^6$ is the number of ways to write three words.",
+            "misconception": "You may have added $2$ and $4$.",
+            "hint": "Write four powers of ten, one for each word. Then join them."
           }
         },
         {
@@ -721,28 +843,16 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10^4$ is the number of rows with two words.",
+            "explanation": "$10^4$ is the number of ways to write two words.",
             "misconception": "You may have joined only two powers.",
-            "hint": "There are three places, and each has $10^2$ possible words."
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 5,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$5$ is $2 + 3$.",
-            "misconception": "You may have added the number of words to the small number.",
-            "hint": "Write three powers of ten, one for each word. Then join them."
+            "hint": "There are four places, and each has $10^2$ possible words."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the small number of $10^2 \\cdot 10^2 \\cdot 10^2$.",
+        "explanation": "That is not the small number of $10^2 \\cdot 10^2 \\cdot 10^2 \\cdot 10^2$.",
         "misconception": "In a word problem it is easy to pick the wrong calculation.",
-        "hint": "Each of the three places has $10^2$ possible words. Multiply, and join the powers."
+        "hint": "Each of the four places has $10^2$ possible words. Multiply, and join the powers."
       },
       "check": {
         "kind": "numeric",
@@ -763,16 +873,21 @@
               "op": "rat",
               "num": 2,
               "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
             }
           ]
         },
         "expected": {
           "op": "rat",
-          "num": 6,
+          "num": 8,
           "den": 1
         }
       },
-      "whyCorrect": "$10^2 \\cdot 10^2 \\cdot 10^2 = 10^6$, because $2 + 2 + 2 = 6$. That is a million rows."
+      "whyCorrect": "$10^2$ is used four times, once for each place. $2 + 2 + 2 + 2 = 8$, so there are $10^8$ ways: a hundred million."
     }
   ]
 }

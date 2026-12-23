@@ -17,7 +17,7 @@
     },
     {
       "id": "objective.root-2",
-      "statement": "Say between which whole numbers a root lies"
+      "statement": "Find the whole number that is closest to a root"
     },
     {
       "id": "objective.root-3",
@@ -46,11 +46,41 @@
   "bookSectionIds": [
     "section.root"
   ],
+  "rules": [
+    {
+      "latex": "\\sqrt{16} = 4",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "var",
+          "name": "x"
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    }
+  ],
   "steps": [
     {
       "id": "step.side",
       "type": "story",
-      "prompt": "How long is the side?",
+      "prompt": "How many dots on one side?",
       "visual": {
         "kind": "coordinate-plane",
         "altText": "Sixteen dots in 4 rows with 4 dots in each row. They make a square.",
@@ -132,7 +162,7 @@
       },
       "body": [
         "Sixteen dots make a square. How many dots are on one side? $4$, because $4 \\cdot 4 = 16$.",
-        "This question has a sign: $\\sqrt{\\ }$. It is called a square root. It undoes squaring.",
+        "This question has a sign: $\\sqrt{\\ }$. It is called a square root. For numbers that are not below zero, it undoes squaring.",
         "Read it aloud: the square root of sixteen equals four."
       ],
       "latex": "\\sqrt{16} = 4"
@@ -143,7 +173,7 @@
       "prompt": "What is $\\sqrt{25}$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -177,7 +207,7 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "Half of $25$, twice, makes $25$ when you add. But here you multiply.",
+            "explanation": "$12.5 + 12.5$ is $25$. But here you multiply, and $12.5 \\cdot 12.5$ is far more.",
             "misconception": "You may have divided by $2$.",
             "hint": "Which number times itself gives $25$?"
           }
@@ -196,7 +226,7 @@
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This number times itself is not $25$.",
+        "explanation": "That is not the square root of $25$.",
         "misconception": "The sign is new, and it is easy to read it as another calculation.",
         "hint": "Try small numbers: $3 \\cdot 3$, $4 \\cdot 4$, and so on."
       },
@@ -241,7 +271,7 @@
         ]
       },
       "body": [
-        "$3 \\cdot 3$ is $9$. But $(-3) \\cdot (-3)$ is $9$ too. The sign $\\sqrt{\\ }$ always means the one that is not below zero.",
+        "$3 \\cdot 3$ is $9$. But $(-3) \\cdot (-3)$ is $9$ too. The sign $\\sqrt{\\ }$ always means the one that is not below zero. So if you square $-3$ and take the root, you get $3$.",
         "And $\\sqrt{-9}$? No number on our line fits: a number times itself is never below zero."
       ],
       "latex": "\\sqrt{9} = 3"
@@ -252,7 +282,7 @@
       "prompt": "Which square root does not exist on the number line?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -316,7 +346,7 @@
       },
       "body": [
         "Which number times itself is $2$? $1 \\cdot 1$ is too small, and $2 \\cdot 2$ is too large. So it lies between $1$ and $2$.",
-        "$1.4 \\cdot 1.4 = 1.96$ is close. The digits never end, so a calculator gives a rounded number."
+        "$1.4 \\cdot 1.4 = 1.96$ is close. The digits never end. A calculator shows $1.41421…$, and we round it."
       ],
       "latex": "\\sqrt{2} \\approx 1.41"
     },
@@ -326,7 +356,7 @@
       "prompt": "Which whole number is closest to $\\sqrt{50}$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -387,7 +417,7 @@
           "correct": false,
           "feedback": {
             "explanation": "$10 \\cdot 10$ is $100$, twice as much as $50$.",
-            "misconception": "You may have thought that half of $100$ belongs to $10$.",
+            "misconception": "You may have thought of $\\sqrt{100}$.",
             "hint": "Multiply each choice by itself. Which result is closest to $50$?"
           }
         }
@@ -479,7 +509,7 @@
       "prompt": "What is $\\sqrt{6^2 + 8^2}$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no marks.",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -574,7 +604,7 @@
       "prompt": "Match each root with its value.",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -622,7 +652,25 @@
         },
         {
           "id": "small",
-          "left": "$\\sqrt{0.25}$",
+          "left": "$\\sqrt{0.01}$",
+          "right": "$0.1$",
+          "leftValue": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 100
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          }
+        },
+        {
+          "id": "quarter",
+          "left": "$\\sqrt{\\frac{1}{4}}$",
           "right": "$0.5$",
           "leftValue": {
             "op": "sqrt",
@@ -637,39 +685,21 @@
             "num": 1,
             "den": 2
           }
-        },
-        {
-          "id": "quarter",
-          "left": "$\\sqrt{\\frac{1}{16}}$",
-          "right": "$\\frac{1}{4}$",
-          "leftValue": {
-            "op": "sqrt",
-            "arg": {
-              "op": "rat",
-              "num": 1,
-              "den": 16
-            }
-          },
-          "rightValue": {
-            "op": "rat",
-            "num": 1,
-            "den": 4
-          }
         }
       ],
       "mistakes": [
         {
           "leftPairId": "small",
-          "rightPairId": "quarter",
+          "rightPairId": "hundred",
           "feedback": {
-            "explanation": "$\\frac{1}{4} \\cdot \\frac{1}{4}$ is $\\frac{1}{16}$, not $0.25$.",
-            "misconception": "You may have noticed that $0.25$ is $\\frac{1}{4}$. But you need its root.",
-            "hint": "Which number times itself gives $0.25$?"
+            "explanation": "$10 \\cdot 10$ is $100$, not $0.01$.",
+            "misconception": "You may have overlooked the point.",
+            "hint": "Tenths times tenths are hundredths. Which number fits?"
           }
         },
         {
           "leftPairId": "one",
-          "rightPairId": "small",
+          "rightPairId": "quarter",
           "feedback": {
             "explanation": "$0.5 \\cdot 0.5$ is $0.25$.",
             "misconception": "You may have divided $1$ by $2$.",
@@ -685,7 +715,7 @@
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "Check each one by squaring: $0.5 \\cdot 0.5 = 0.25$ and $\\frac{1}{4} \\cdot \\frac{1}{4} = \\frac{1}{16}$. Between $0$ and $1$, the root is larger than the number."
+      "whyCorrect": "Check each one by squaring: $0.1 \\cdot 0.1 = 0.01$, and $0.5 \\cdot 0.5$ is $0.25$, or $\\frac{1}{4}$. Between $0$ and $1$, the root is larger than the number."
     },
     {
       "id": "step.attention",
@@ -712,7 +742,7 @@
         ]
       },
       "body": [
-        "A chatbot describes each word with a list of numbers. From two lists it works out a score. Longer lists tend to give scores that are further from zero.",
+        "A chatbot describes each word with a list of numbers. One part of it, called attention, works out a score from two lists. Longer lists tend to give scores that are further from zero.",
         "To balance this, the score is divided by the square root of the length of the list. Say the list has $64$ numbers and the score is $24$."
       ],
       "latex": "\\frac{24}{\\sqrt{64}} = \\frac{24}{8} = 3"

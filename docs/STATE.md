@@ -8,19 +8,9 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 - **Stage:** 3, build the course.
 - **Branch:** `level-0`.
-- **Next action:** finish level 0. All 24 lessons are written in `src/content/lessons/numbers/`. In this order:
-  1. Gate for lessons 14 to 24 (`after-the-point` to `review-numbers`): solver, beginner and examiner. None of
-     the three has seen them. Lessons 1 to 13 had their review and the findings are applied, but the corrected
-     texts of 7 to 13 were not reviewed again.
-  2. Look at all 24 lessons in the dark theme, and at `powers`, `power-moves`, `root` and `at-most` in light
-     after their last picture changes.
-  3. Repair the browser tests, which **do not run at the moment**: `tests/e2e/play.ts` reads `lessons/<slug>.json`
-     but the lessons are now in `lessons/numbers/`, `type()` cannot enter decimals, and `lesson.spec.ts` names
-     the removed `numbers-on-a-line`, `step.coldest` and "three quarters". Playing every lesson twice will also
-     be too slow for 143 lessons: play a sample by touch, and check the 320 px fit of all steps in a faster way.
-  4. In `scripts/validate-content.ts`, make "taught before" a normal check. Only `symbol.vector`, `symbol.x` and
-     `symbol.y` in the two pilot lessons still fail it.
-  5. `npm run check`, `npm run test:e2e`, merge with `--no-ff`, report. Then level 1.
+- **Next action:** level 1, Functions, of [CURRICULUM.md](CURRICULUM.md), on a new branch `level-1`. Level 0 passed
+  its gate. The pilot lessons `arrows-and-matching` and `slope-of-a-curve` stay on the map until levels 2 and 4
+  replace them; remove `PILOT_LESSONS` from `scripts/validate-content.ts` then.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 
 ## Done
@@ -47,7 +37,14 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   on the pilot: the solver matched all 16 answers, the beginner found no High, the examiner found no Critical
   and two High problems. Both are fixed.
 
+- **Level 0, Numbers.** 25 lessons, each through the gate. Lessons 14 to 25 took two rounds: the first found one
+  Critical and three High problems, the second one Critical (a subtitle without its condition). All are fixed.
+  In the last round the solver matched every answer. The last corrections were checked by SymPy, by the
+  validator and by reading, not by another reviewer.
+
 ## Known problems
+
+- A browser test can fail with `ERR_NETWORK_CHANGED` when the computer changes its network meanwhile. Run it again.
 
 - `/tmp` has a quota and was full once ("Unknown system error -122"). Tests then fail for no reason of their
   own. Run them with `TMPDIR=$PWD/node_modules/.tmp-check`.

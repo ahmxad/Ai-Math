@@ -405,7 +405,7 @@ export interface LessonMetadata {
 
 /** A general rule that the lesson states. SymPy proves it and also tries it on random numbers. */
 export interface GeneralRule {
-  /** Exactly as a step shows it. */
+  /** Exactly as a step shows it. Before letters are taught, this is an example of the rule in numbers. */
   readonly latex: string;
   readonly check: AnswerCheck;
 }

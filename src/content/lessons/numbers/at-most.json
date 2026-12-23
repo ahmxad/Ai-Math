@@ -77,7 +77,7 @@
         ]
       },
       "body": [
-        "A lift takes at most $5$ people. So $4$ people may use it, and $5$ may use it too. Only $6$ are too many.",
+        "A lift takes at most $5$ people. So $4$ people may use it, and $5$ may use it too. With $6$ or more, there are too many.",
         "The dots show how many people are allowed."
       ]
     },
@@ -116,7 +116,7 @@
       "prompt": "One row is false. Which one?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5. There are no marks.",
+        "altText": "A number line from minus 5 to 5. There are no dots.",
         "interactive": false,
         "range": {
           "min": -5,
@@ -335,12 +335,187 @@
       "latex": "3 \\ge 2, \\quad 2 \\ge 2"
     },
     {
+      "id": "step.false-at-least",
+      "type": "spot-error",
+      "prompt": "One row is false. Which one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "wrong",
+          "latex": "-5 \\ge -3",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": -5,
+              "den": 1
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "-3 \\ge -5",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": -5,
+                    "den": 1
+                  }
+                ]
+              },
+              "expected": {
+                "op": "rat",
+                "num": -3,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "same",
+          "latex": "4 \\ge 4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: both sides are the same, and that is allowed.",
+            "misconception": "You may have read the sign as “is greater than”.",
+            "hint": "What does the small line below the sign add?"
+          }
+        },
+        {
+          "id": "zero",
+          "latex": "0 \\ge -2",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $0$ is right of $-2$.",
+            "misconception": "You may think that $0$ is the smallest number.",
+            "hint": "Find both on the line. Which one is further right?"
+          }
+        },
+        {
+          "id": "sides",
+          "latex": "2 \\ge -2",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $2$ is right of $-2$.",
+            "misconception": "You may have thought that both are the same.",
+            "hint": "Find both on the line. Which one is further right?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "$-5$ is further left than $-3$, so it is less. It is not greater, and they are not the same."
+    },
+    {
       "id": "step.words",
       "type": "match-pairs",
       "prompt": "Think of whole numbers only. Match the words with what they allow.",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any marks.",
+        "altText": "A number line from 0 to 10 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -353,22 +528,22 @@
         {
           "id": "at-most",
           "left": "At most five",
-          "right": "Five fits, six does not"
+          "right": "Five is allowed, six is not"
         },
         {
           "id": "less",
           "left": "Less than five",
-          "right": "Four fits, five does not"
+          "right": "Four is allowed, five is not"
         },
         {
           "id": "at-least",
           "left": "At least five",
-          "right": "Five fits, four does not"
+          "right": "Five is allowed, four is not"
         },
         {
           "id": "greater",
           "left": "Greater than five",
-          "right": "Six fits, five does not"
+          "right": "Six is allowed, five is not"
         }
       ],
       "mistakes": [
@@ -533,7 +708,7 @@
             },
             "feedback": {
               "explanation": "$-3$ is lower than $-2$, so it is too cold.",
-              "misconception": "You may have read “at least” as a limit from above.",
+              "misconception": "You may have gone one step past the limit.",
               "hint": "Which side of $-2$ is warmer?"
             }
           },
@@ -547,7 +722,7 @@
             },
             "feedback": {
               "explanation": "$-5$ is lower than $-2$, so it is too cold.",
-              "misconception": "You may have taken the lowest place on the line.",
+              "misconception": "You may have read “at least” as a limit from above.",
               "hint": "Which places are allowed? They start at the limit."
             }
           },
@@ -594,8 +769,8 @@
         ]
       },
       "body": [
-        "Two signs in one row give two limits. Read it from the middle: $0.3$ is at least $0$ and at most $1$.",
-        "A share is always between $0$ and $1$. Nothing is $0$, and the whole is $1$."
+        "Two signs in one row give two limits. The left one says: $0$ is less than $0.3$, or the same. In other words, $0.3$ is at least $0$. The right one says: $0.3$ is at most $1$.",
+        "A share is always between $0$ and $1$. A share of $0$ means no part at all. A share of $1$ is the whole."
       ],
       "latex": "0 \\le 0.3 \\le 1"
     },
@@ -605,7 +780,7 @@
       "prompt": "Which of these numbers cannot be a share of one whole?",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 0 to 2 without any marks.",
+        "altText": "A line from 0 to 2 without any dots.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -707,7 +882,7 @@
           }
         }
       },
-      "whyCorrect": "A share must satisfy $0 \\le$ share and share $\\le 1$. $1.2$ is more than the whole."
+      "whyCorrect": "A share is at least $0$ and at most $1$. But $1.2$ is more than the whole."
     },
     {
       "id": "step.clip",
@@ -735,9 +910,9 @@
       },
       "body": [
         "While an AI learns, a change is sometimes far too large. That can spoil what it has learned.",
-        "So many programs set limits, for example from $-1$ to $1$. A change of $0.4$ stays as it is. A change of $4$ becomes $1$, the closest number that is allowed."
+        "That is why many programs set limits, for example from $-1$ to $1$. A change of $0.4$ stays as it is. The change in the picture, $4$, is too large. It becomes $1$, the closest number that is allowed."
       ],
-      "latex": "-1 \\le 0.4 \\le 1"
+      "latex": "-1 \\le 1 \\le 1"
     },
     {
       "id": "step.clip-minus",
