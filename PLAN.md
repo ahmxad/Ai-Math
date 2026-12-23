@@ -26,7 +26,8 @@ A box is ticked only after the work was checked.
   - [ ] 7 Reading research paper notation
 - [ ] **4. Complete the app.** Map, book, decoder, progress, placement test, spaced review, XP, light
   streak, badges, export and import, iPhone guide.
-- [ ] **5. Release check.** Fresh audits, GitHub Pages workflow and README prepared, not pushed.
+- [ ] **5. New design.** The whole interface, by the user. Notes for it: [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md).
+- [ ] **6. Release check.** Fresh audits, GitHub Pages workflow and README prepared, not pushed.
 
 Coins, chests, boosters and boss battles wait until every level has passed.
 

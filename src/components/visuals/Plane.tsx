@@ -62,6 +62,7 @@ export function DragHandle(props: {
   return (
     <div
       aria-hidden="true"
+      data-testid="drag-handle"
       class="absolute size-12 -translate-1/2 cursor-grab touch-none rounded-full active:cursor-grabbing"
       style={{ left: `${props.left}%`, top: `${props.top}%` }}
       onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
@@ -137,7 +138,7 @@ export function Plane(props: PlaneProps) {
           </For>
         </g>
         <Show when={!props.isCloseUp}>
-          <g stroke="var(--color-edge)" stroke-width="1.5">
+          <g stroke="var(--color-edge)" stroke-width="var(--stroke-axis)">
             <line x1={PAD} x2={WIDTH - PAD} y1={zeroY()} y2={zeroY()} />
             <line x1={zeroX()} x2={zeroX()} y1={PAD} y2={height() - PAD} />
           </g>
@@ -154,12 +155,12 @@ export function Plane(props: PlaneProps) {
             </For>
             <For each={ticks(props.y).filter(tick => tick !== 0 && !isCovered(zeroX() - 10, scale.y(tick)))}>
               {tick => (
-                <text x={zeroX() - 5} y={scale.y(tick) + 5} text-anchor="end">
+                <text data-testid="height-number" x={zeroX() - 5} y={scale.y(tick) + 5} text-anchor="end">
                   {formatNumber(tick)}
                 </text>
               )}
             </For>
-            <text x={zeroX() - 5} y={zeroY() + NUMBER_DROP} text-anchor="end">
+            <text data-testid="height-number" x={zeroX() - 5} y={zeroY() + NUMBER_DROP} text-anchor="end">
               0
             </text>
           </g>
@@ -201,5 +202,5 @@ export function Plane(props: PlaneProps) {
 
 /** The amber ball: in every picture, the thing that moves. */
 export const Ball = () => (
-  <circle r="9" fill="var(--color-ball)" stroke="var(--color-ball-edge)" stroke-width="2" />
+  <circle r="9" fill="var(--color-ball)" stroke="var(--color-ball-edge)" stroke-width="var(--stroke-help)" />
 );

@@ -1,5 +1,7 @@
 # Pictures
 
+Everything a picture looks like comes from the tokens in `src/styles/index.css`, see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
+
 How the app draws each `VisualSpec`, for whoever writes lessons. A test plays every step of every
 lesson and fails when a lesson uses something the app cannot show.
 

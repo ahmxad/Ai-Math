@@ -46,7 +46,7 @@ function problems(step: LessonStep): string[] {
   );
   flush();
   if (!root.querySelector('h1')?.textContent) found.push('nothing is shown');
-  if (root.querySelector('.katex-error')) found.push('a formula cannot be drawn');
+  if (root.querySelector('[title^=ParseError]')) found.push('a formula cannot be drawn');
   if (/NaN|undefined|Infinity/.test(root.innerHTML)) found.push('a value is missing in the picture');
   dispose();
   root.remove();

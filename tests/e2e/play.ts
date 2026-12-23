@@ -45,7 +45,7 @@ export const sample: readonly Lesson[] = (() => {
   return chosen;
 })();
 
-export const mainButton = (page: Page) => page.locator('footer .button').last();
+export const mainButton = (page: Page) => page.getByTestId('main-button');
 export const openLesson = (page: Page, lesson: Lesson) => page.goto(`/lesson/${lesson.id.replace('lesson.', '')}`);
 
 /** One thing a learner can enter, and what the app should then say. */

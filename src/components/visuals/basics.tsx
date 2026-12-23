@@ -56,12 +56,12 @@ export function NumberLine(props: BasicProps<'number-line'>) {
   return (
     <div class="relative select-none">
       <svg ref={svg} viewBox={`0 ${-lift()} ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
-        <line x1={LINE.pad - 12} x2={LINE.width - LINE.pad + 12} y1={LINE.y} y2={LINE.y} stroke="var(--color-edge)" stroke-width="2.5" stroke-linecap="round" />
+        <line x1={LINE.pad - 12} x2={LINE.width - LINE.pad + 12} y1={LINE.y} y2={LINE.y} stroke="var(--color-edge)" stroke-width="var(--stroke-main)" stroke-linecap="round" />
         <g class="tick">
           <For each={ticks()}>
             {tick => (
               <>
-                <line x1={x(tick)} x2={x(tick)} y1={LINE.y - 6} y2={LINE.y + 6} stroke="var(--color-edge)" stroke-width="2" />
+                <line x1={x(tick)} x2={x(tick)} y1={LINE.y - 6} y2={LINE.y + 6} stroke="var(--color-edge)" stroke-width="var(--stroke-help)" />
                 <Show when={isNumbered(tick) && !hasFractions()}>
                   <text x={x(tick)} y={LINE.y + 24} text-anchor="middle">
                     {written(tick)}
@@ -88,6 +88,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
             {label => (
               <span
                 aria-hidden="true"
+                data-testid="mark-label"
                 class="pointer-events-none absolute -translate-1/2 text-base whitespace-nowrap"
                 style={{ left: `${(x(value(index())) / LINE.width) * 100}%`, top: `${((15 + (isRaised()[index()] ? 0 : lift())) / height()) * 100}%` }}
               >
@@ -130,7 +131,7 @@ export function ProbabilityChart(props: BasicProps<'probability-chart'>) {
                 <RichText text={outcome.label} />
               </span>
               <span class={['h-8 overflow-hidden rounded-lg border-2', isChosen() ? 'border-ink' : 'border-edge']}>
-                <span class="block h-full bg-series-1" style={{ width: `${(outcome.probability ?? 0) * 100}%` }} />
+                <span data-testid="bar-fill" class="block h-full bg-series-1" style={{ width: `${(outcome.probability ?? 0) * 100}%` }} />
               </span>
               <span class={['min-w-10', { 'font-bold': isChosen() }]}>
                 <RichText text={chance(outcome.probability)} />
@@ -233,14 +234,14 @@ export function EquationBalance(props: BasicProps<'equation-balance'>) {
     <div class="mx-auto" style={fitScreen(300, 112)}>
       <svg viewBox="0 0 300 112" class="w-full" role="img" aria-label={props.visual.altText}>
         <path d="M150 34L138 106H162Z" fill="var(--color-line)" />
-        <g stroke="var(--color-edge)" stroke-width="5" stroke-linecap="round">
+        <g stroke="var(--color-edge)" stroke-width="var(--stroke-beam)" stroke-linecap="round">
           <line x1="55" x2="245" y1="34" y2="34" class="transition-transform" transform={`rotate(${tilt()} 150 34)`} />
         </g>
         <circle cx="150" cy="34" r="6" fill="var(--color-edge)" />
         <For each={[-1, 1] as const}>
           {direction => (
             <g transform={pan(direction)}>
-              <path d="M0 0L-30 40M0 0L30 40" stroke="var(--color-edge)" stroke-width="1.5" />
+              <path d="M0 0L-30 40M0 0L30 40" stroke="var(--color-edge)" stroke-width="var(--stroke-axis)" />
               <path d="M-38 40H38Q30 56 0 56T-38 40Z" fill={direction < 0 ? 'var(--color-series-1)' : 'var(--color-series-2)'} />
             </g>
           )}

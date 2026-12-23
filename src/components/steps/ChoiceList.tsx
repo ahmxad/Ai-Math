@@ -27,7 +27,10 @@ export function ChoiceList<T extends Option>(props: {
     <div role="radiogroup" aria-label={props.label} class="grid grid-cols-1 gap-3">
       <For each={props.options}>
         {option => (
-          <label class={['choice', { [props.answerIsMistake ? 'choice-mistake' : 'choice-answer']: isShown(option), 'choice-tried': isTried(option) }]}>
+          <label
+            data-testid={isShown(option) ? (props.answerIsMistake ? 'the-mistake' : 'right-answer') : undefined}
+            class={['choice', { [props.answerIsMistake ? 'choice-mistake' : 'choice-answer']: isShown(option), 'choice-tried': isTried(option) }]}
+          >
             <input
               type="radio"
               class="choice-dot"

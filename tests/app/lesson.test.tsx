@@ -11,7 +11,7 @@ beforeEach(() => void vi.spyOn(performance, 'now').mockImplementation(() => (clo
 afterEach(() => void vi.restoreAllMocks());
 const lesson = fixtureLessons[0]!;
 const status = () => [...document.querySelectorAll('main [role=status]')].at(-1)?.textContent;
-const mainButton = () => document.querySelector<HTMLButtonElement>('footer .button:last-of-type')!;
+const mainButton = () => document.querySelector<HTMLButtonElement>('[data-testid=main-button]')!;
 const next = () => {
   mainButton().click();
   flush();
@@ -37,7 +37,7 @@ test('story: shows the text, the formula and the symbols in it', () => {
   openStep('story');
   expect(document.title).toBe('Fixture adding · AI Math Quest');
   expect(text('main')).toContain('a price of $5.');
-  expect(document.querySelector('main .katex-display')).not.toBeNull();
+  expect(document.querySelector('main [data-testid=formula-block]')).not.toBeNull();
   expect(text('main ul button')).toContain('plus sign');
   expect(document.activeElement?.tagName).toBe('H1');
   next();
@@ -67,7 +67,7 @@ test('the answer is offered after two wrong tries, and using it is not counted a
   expect(status()).not.toContain('Show me the answer');
   next();
   click('Show me the answer');
-  expect(document.querySelector('.choice-answer')?.textContent).toContain('3');
+  expect(document.querySelector('[data-testid=right-answer]')?.textContent).toContain('3');
   expect(status()).toContain('Two jumps from one end at three.');
   next();
   expect(progress().attempts[0]?.answers.at(-1)).toEqual({ stepId: 'step.mcq', correct: false, tries: 2 });
@@ -142,10 +142,10 @@ test('spot-error: the right line shows its correction, and the lesson ends', () 
   const { progress } = openStep('spot-error');
   choose('2+2=5');
   next();
-  const line = document.querySelector('.choice-mistake')!;
+  const line = document.querySelector('[data-testid=the-mistake]')!;
   expect(line.textContent).toContain('This is the mistake');
   expect(line.textContent).toContain('2 plus 2 equals 4');
-  expect(document.querySelector('.choice-answer')).toBeNull();
+  expect(document.querySelector('[data-testid=right-answer]')).toBeNull();
   expect(status()).toContain('Two and two make four.');
   next();
   expect(text('h1')).toBe('Lesson finished');
@@ -205,7 +205,7 @@ test('the learner can go back, and practise a finished lesson again from the sta
 
 test('a finished lesson starts again at the first step', () => {
   renderApp('/lesson/adding', finishLesson(newProgress(now), lesson, now));
-  expect(document.querySelector('main .katex-display')).not.toBeNull();
+  expect(document.querySelector('main [data-testid=formula-block]')).not.toBeNull();
 });
 
 test('an unknown lesson leads back to the lessons', () => {

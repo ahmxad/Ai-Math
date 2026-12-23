@@ -116,7 +116,7 @@ export function StepFrame(props: StepFrameProps) {
             <Icon name="back" />
           </button>
         </Show>
-        <button ref={button} type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
+        <button ref={button} data-testid="main-button" type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
           {isOver() ? 'Continue' : ((!props.question?.canCheck && props.question?.waiting) || 'Check')}
         </button>
         <Show when={hasMore()}>

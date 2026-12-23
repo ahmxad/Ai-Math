@@ -32,7 +32,7 @@ export function RichText(props: { readonly text: string }) {
         <Show when={part().latex} fallback={part().text}>
           {formula => (
             // As one block, a formula moves to the next line whole. It breaks, after a sign, only if a line is too short for it.
-            <span class="relative inline-block">
+            <span class="relative inline-block" data-testid="formula">
               {part().before}
               <span class="sr-only">{speak(formula())}</span>
               <span aria-hidden="true" innerHTML={renderLatex(formula())} />
@@ -48,7 +48,7 @@ export function RichText(props: { readonly text: string }) {
 /** A formula on its own line. Long ones scroll sideways instead of widening the page. */
 export function Formula(props: { readonly latex: string }) {
   return (
-    <div class="relative overflow-x-auto overflow-y-hidden py-1 text-xl">
+    <div class="relative overflow-x-auto overflow-y-hidden py-1 text-xl" data-testid="formula-block">
       <span class="sr-only">{speak(props.latex)}</span>
       <div aria-hidden="true" innerHTML={renderLatex(props.latex, true)} />
     </div>

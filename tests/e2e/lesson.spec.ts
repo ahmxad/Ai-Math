@@ -55,7 +55,7 @@ test('the part to drag is at least 44 pixels wide on the narrowest phone', async
   await page.setViewportSize({ width: 320, height: 568 });
   for (const slug of ['steps-to-the-right', 'arrow-and-list']) {
     await page.goto(`/lesson/${slug}`);
-    const handle = (await page.locator('.cursor-grab').first().boundingBox())!;
+    const handle = (await page.getByTestId('drag-handle').first().boundingBox())!;
     expect(Math.min(handle.width, handle.height)).toBeGreaterThanOrEqual(44);
   }
 });
@@ -74,7 +74,7 @@ test('answers and formulas have spoken names', async ({ page }) => {
 
 test('formulas are drawn with the bundled KaTeX fonts', async ({ page }) => {
   await page.goto('/symbols');
-  await expect(page.locator('.katex').first()).toBeVisible();
+  await expect(page.getByTestId('formula').first()).toBeVisible();
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family);

@@ -62,7 +62,7 @@ test('an arrow can start where another one ends', () => {
   const visual = { ...base, interactive: false, kind: 'vector-plane', x: { min: 0, max: 5 }, y: { min: 0, max: 5 }, vectors } as const;
   dispose = render(() => <Picture visual={visual} />, document.body);
   const [first, second] = [...document.querySelectorAll('polygon')].map(head => head.getAttribute('points')!.split(' ')[0]!);
-  const start = [...document.querySelectorAll('line[stroke-width="4"]')][1]!;
+  const start = [...document.querySelectorAll('[data-testid=arrow-shaft]')][1]!;
   expect(`${start.getAttribute('x1')},${start.getAttribute('y1')}`).toBe(first);
   // One unit is 264 / 5 = 52.8 wide: the second arrow ends at 4 right, 3 up.
   expect(second!.split(',').map(Number)[0]).toBeCloseTo(18 + 4 * 52.8);
@@ -74,7 +74,7 @@ test('an arrow under a shorter one is drawn first and wide, and an opposite one 
   dispose = render(() => <Picture visual={visual} />, document.body);
   const heads = [...document.querySelectorAll('polygon')];
   const widths = heads.map(head => head.previousElementSibling!.getAttribute('stroke-width'));
-  expect(widths).toEqual(['12', '4', '4']);
+  expect(widths).toEqual(['covered', 'arrow', 'arrow'].map(name => `var(--stroke-${name})`));
   // The colour still follows the order in the lesson.
   expect(heads.map(head => head.getAttribute('fill'))).toEqual([2, 1, 3].map(n => `var(--color-series-${n})`));
 });
@@ -83,7 +83,7 @@ test('a bar is as long as its chance, and an unknown one stays empty', () => {
   const outcomes = [{ label: 'rain', probability: 0.3 }, { label: 'sun', probability: null }] as const;
   dispose = render(() => <Picture visual={{ ...base, interactive: false, kind: 'probability-chart', outcomes }} />, document.body);
   const chart = document.querySelector('[role=img]')!;
-  expect([...chart.querySelectorAll<HTMLElement>('.bg-series-1')].map(bar => bar.style.width)).toEqual(['30%', '0%']);
+  expect([...chart.querySelectorAll<HTMLElement>('[data-testid=bar-fill]')].map(bar => bar.style.width)).toEqual(['30%', '0%']);
   expect(chart.lastElementChild!.textContent).toBe('?');
 });
 
@@ -122,7 +122,7 @@ test('labels on a number line that would touch are put in two rows', () => {
     () => <Picture visual={{ ...base, kind: 'number-line', range: { min: 0, max: 10 }, tick: 1, marks }} />,
     document.body,
   );
-  const tops = [...document.querySelectorAll<HTMLElement>('span[aria-hidden].absolute')].map(label => label.style.top);
+  const tops = [...document.querySelectorAll<HTMLElement>('[data-testid=mark-label]')].map(label => label.style.top);
   expect(new Set(tops).size).toBe(2);
   expect(tops[0]).toBe(tops[2]);
   expect(tops[0]).not.toBe(tops[1]);
@@ -131,7 +131,7 @@ test('labels on a number line that would touch are put in two rows', () => {
 test('a graph numbers the first line below zero, also when it is close to the zero', () => {
   const visual = { ...base, interactive: false, kind: 'coordinate-plane', x: { min: -3, max: 3 }, y: { min: -1, max: 9 }, points: [] } as const;
   dispose = render(() => <Picture visual={visual} />, document.body);
-  const written = [...document.querySelectorAll('.tick text[text-anchor=end]')].map(number => [number.textContent, Number(number.getAttribute('y'))] as const);
+  const written = [...document.querySelectorAll('[data-testid=height-number]')].map(number => [number.textContent, Number(number.getAttribute('y'))] as const);
   const below = written.find(([text]) => text === '−1');
   const zero = written.find(([text]) => text === '0');
   // The digits are less than 10 pixels high.

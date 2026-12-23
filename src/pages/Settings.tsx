@@ -20,7 +20,7 @@ export function Settings() {
   return (
     <>
       <Title page="Settings" />
-      <h1 class="text-[2rem]">Settings</h1>
+      <h1 class="text-title">Settings</h1>
       <Appearance />
       <Backup />
       <section class="mt-8">

@@ -17,7 +17,7 @@ export function Home() {
   return (
     <>
       <Title />
-      <h1 class="text-[2rem]">The maths behind AI, from zero</h1>
+      <h1 class="text-title">The maths behind AI, from zero</h1>
       <p class="mt-2 text-muted">Short lessons with pictures you can move. No maths needed to start.</p>
       <p class="mt-2 text-base text-muted">
         This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
