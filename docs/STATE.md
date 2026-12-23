@@ -6,15 +6,12 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0, 1 and 2 are merged. Level 1 passed the whole gate. Levels 0 and 2 have
-  a few questions that changed after their last review: [PLAN.md](../PLAN.md) lists them. Level 3 is **not approved**.
-- **Branch:** all finished work is in `main`. The branch `level-3` is paused: it has one commit,
-  a chart of chances, and no lessons. Spoken notation of chance (`speech.ts`, `text.ts` and their tests) is not committed yet.
-- **Next action:** close the gates of levels 0 and 2 with a fresh solver and examiner for the questions listed in
-  [PLAN.md](../PLAN.md). Level 3 starts only after that, and only when the user approves it and says what happens to its branch. Then: level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
+- **Stage:** 3, build the course. Levels 0, 1 and 2 are merged and passed the whole gate. Level 3 is **approved** and
+  in work on the branch `level-3`.
+- **Next action:** level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
   need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
   then merge into local `main`, report, and stop. Levels 4 to 7 and Stages 4 and 5 of [PLAN.md](../PLAN.md) each
-  need approval too.
+  need approval.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
 - **Work that is not in `main`:** `level-3` (see above) and the branch `authoring-tools`, with the scripts that write the lessons from a
@@ -24,7 +21,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Pilot lesson:** `slope-of-a-curve` stays on the map until level 4 replaces it. Remove `PILOT_LESSONS` from
   `scripts/validate-content.ts` then. Level 2 has replaced the other one, `arrows-and-matching`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
-- **Not approved:** level 3, pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
+- **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
 ### Where things run
 
@@ -86,7 +83,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   on the pilot: the solver matched all 16 answers, the beginner found no High, the examiner found no Critical
   and two High problems. Both are fixed.
 
-- **Level 0, Numbers.** 25 lessons. Gate still open for the questions listed in [PLAN.md](../PLAN.md). Lessons 14 to 25 took two rounds: the first found one
+- **Level 0, Numbers.** 25 lessons. Lessons 14 to 25 took two rounds: the first found one
   Critical and three High problems, the second one Critical (a subtitle without its condition). All are fixed.
   In the last round the solver matched every answer. The last corrections were checked by SymPy, by the
   validator and by reading, not by another reviewer.
@@ -111,8 +108,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: some number lines beside a question say nothing about it, and symbol help sometimes
     names a meaning that comes later.
 
-- **Level 2, Vectors and matrices.** 20 lessons with 101 questions, and their summaries in the Book. Gate still
-  open for the questions listed in [PLAN.md](../PLAN.md).
+- **Level 2, Vectors and matrices.** 20 lessons with 101 questions, and their summaries in the Book.
   - Checks: `npm run check` on the phone: 8 of 8 with 243 tests, 354 answers proved by SymPy and 3921 wrong methods tried on
     322 questions of all levels. Lean on the laptop: 18 rules. `npm run test:e2e` on the phone: 114 of 114, 3.5 minutes.
   - Solver: fresh ones answered all 100 questions of the first version, and later every question that changed, in five
@@ -129,6 +125,17 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: labels of arrows can cover a number on an axis; the graph paper of `distance` in
     `corner-to-corner` has two steps in one box; some number lines beside a question say nothing about it;
     `which-shapes-fit`, step 9, has three small ideas on one screen.
+
+- **Gates of levels 0 and 2, closed afterwards on the branch `gates-0-2`.** 11 questions had changed after their last review.
+  - Round one: a fresh solver matched all 11 answers. A fresh examiner found one High problem (`same-way-or-not`, step 7:
+    the scores stood in another order than the rows) and six Low ones. All seven are fixed.
+  - Round two, for the six changed questions and one story step: a fresh solver matched all 6, a fresh examiner found three
+    Low ones. They are left on purpose: an unclear "it" in `after-the-point` step 6, a loose sentence in
+    `how-often-it-fits` step 7, and a slip in `matching-score` step 8 that also fits another film.
+  - New: every review is saved in [reviews](reviews/README.md), and `npm run check:reviews` is row 7 of the gate. The first
+    two records were filled in afterwards, from the sheets of the earlier reviewers. The home screen has the AI notice.
+  - `npm run check` on the phone: 9 of 9 with 245 tests. `npm run test:e2e` on the phone: 114 of 114, 3.1 minutes. Lean on
+    the laptop: 18 rules.
 
 ## Known problems
 

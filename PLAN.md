@@ -15,13 +15,9 @@ A box is ticked only after the work was checked.
 - [x] **1. Fix the pilot.** Every confirmed finding, each with a test. Phone test guide. Merge `c70e8d1`.
 - [x] **2. Lock the standard.** `docs/LESSON-STANDARD.md`, gate tools, contracts version 1. Merge `a43ac80`.
 - [ ] **3. Build the course.** Curriculum map first, then one level at a time through the gate:
-  - [ ] 0 Numbers, negatives, fractions, powers. Merged in `143b454`, gate still open. Missing: a fresh solver and
-    examiner for the questions changed after their last review: `how-often-it-fits` steps 3, 5, 6, 8 and 10,
-    `after-the-point` steps 6 and 8, `decimal-sums` step 5.
+  - [x] 0 Numbers, negatives, fractions, powers. Merge `143b454`, gate closed in merge `a4f0a0a`.
   - [x] 1 Variables, functions, graphs, logs. Merge `5449086`, gate closed in merge `f2a5946`.
-  - [ ] 2 Vectors, dot product, matrices. Merged in `ecac17e`, gate still open. Missing: a fresh solver and examiner
-    for the questions changed after their last review: `same-way-or-not` step 7, `direction-only` step 6,
-    `matching-score` step 8.
+  - [x] 2 Vectors, dot product, matrices. Merge `ecac17e`, gate closed in merge `a4f0a0a`.
   - [ ] 3 Probability, mean, variance, distributions
   - [ ] 4 Derivatives, chain rule, gradients
   - [ ] Textbook: write one sample chapter, then wait for the user's approval.
