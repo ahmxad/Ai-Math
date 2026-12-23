@@ -24,6 +24,7 @@ Versions in `package.json` are exact, and `npm ls` reports no invalid or missing
 | `dexie` | 4.4.7 | | |
 | `katex` | 0.19.1 | | brings its own types |
 | `ts-fsrs` | 6.0.1 | **>=24** | |
+| `@fontsource-variable/figtree` | 5.3.1 | | none; font files and CSS only, OFL-1.1 |
 
 Runtime tools: Node.js 24.24.0 (LTS) with npm 11.21.3, Python 3.15.3, SymPy 1.14.0 with mpmath 1.3.0,
 Lean 4.37.1 with Mathlib v4.37.1.
@@ -47,6 +48,12 @@ for, not as a rule. Check the peer range on every update.
 | Dexie works | `tests/e2e/app.spec.ts`, on Chromium's real IndexedDB |
 | FSRS cards fit the progress contract | `tests/app/stack.test.tsx`, a JSON round trip |
 | Playwright's Chromium runs on Fedora 45 | the browser tests; no system package was missing |
+
+## Why each addition
+
+- **`@fontsource-variable/figtree`** (2026-12-23): the text font, bundled so that no request leaves the
+  device. One file covers all weights. Atkinson Hyperlegible Next was tried first and rejected: its zero
+  is always slashed, which a beginner can mistake for another symbol.
 
 ## Known limitations
 

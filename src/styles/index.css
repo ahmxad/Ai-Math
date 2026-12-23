@@ -1,4 +1,128 @@
 /* Scan only this app's own sources, never .claude/worktrees or build output. */
 @import 'tailwindcss' source(none);
+@import '@fontsource-variable/figtree/wght.css';
 @source '../../index.html';
 @source '../**/*.{ts,tsx}';
+
+/* `data-theme` is set only when the learner overrides the system setting. */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+
+  --color-ground: light-dark(#f3f4fa, #12141f);
+  --color-surface: light-dark(#ffffff, #1b2030);
+  --color-ink: light-dark(#1b1d33, #eceef7);
+  --color-muted: light-dark(#565a75, #a9aec6);
+  /* Decoration and dividers. Controls use `edge`, which has 3:1 contrast. */
+  --color-line: light-dark(#dfe1ee, #30364a);
+  --color-edge: light-dark(#83879f, #727893);
+
+  --color-primary: light-dark(#323f9e, #a9b8ff);
+  --color-on-primary: light-dark(#ffffff, #151a3a);
+  --color-primary-soft: light-dark(#e8ebfb, #262d4d);
+
+  --color-right-ink: light-dark(#0b6843, #7ddcae);
+  --color-right-soft: light-dark(#e2f5ea, #15352a);
+  --color-hint-ink: light-dark(#7d4600, #f7c877);
+  --color-hint-soft: light-dark(#fdf1dc, #38290f);
+
+  /* Pictures. Amber always marks the thing the learner can move. */
+  --color-ball: #fbbf24;
+  --color-ball-edge: light-dark(#7d4600, #12141f);
+  --color-series-1: light-dark(#257de0, #5c9df5);
+  --color-series-2: light-dark(#d9541a, #e8702f);
+  --color-series-3: #00a888;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    /* Keeps focused controls clear of the bars at the top and bottom. */
+    scroll-padding-block: 5rem 7rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.25;
+    font-weight: 680;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  /* Headings receive focus from code, to move screen readers along. They are not controls. */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding-inline: 1.5rem;
+    font-weight: 650;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    transition: scale 120ms;
+  }
+  .button:active:not(:disabled) {
+    scale: 0.98;
+  }
+  .button:disabled {
+    background: var(--color-line);
+    color: var(--color-muted);
+  }
+  .button-quiet {
+    background: transparent;
+    color: var(--color-primary);
+    box-shadow: inset 0 0 0 1.5px var(--color-edge);
+  }
+  .icon-button {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--color-ink);
+  }
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+}
