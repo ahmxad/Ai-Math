@@ -74,3 +74,29 @@ when the longer sections are written. Add a line when a lesson leaves something 
 ## Level 0, Numbers
 
 Written before this rule and longer already. Nothing noted.
+
+## Level 4, Change
+
+| Section | Needs more depth |
+|---|---|
+| The slope between two points | The name "difference quotient" |
+| The slope at one place | Left and right slopes at a corner; what programs do with ReLU at 0 |
+| The limit | Limits as x grows without end; a limit that does not exist; errors of tiny h in a computer |
+| The derivative | Second derivatives: how the slope itself changes |
+| The power rule | Any number on top, also roots; why it holds for whole numbers below zero |
+| A number added, a factor | Losses with weights in front of their parts |
+| The slope of a sum | Batches: the mean over a few examples as an estimate of the full mean |
+| The slope of e to the x | Why a base with this property exists; the slope of 2^x is log 2 times 2^x |
+| The slope of the log | log of the size of x, for x below zero |
+| Slopes multiply | Activation functions and their slopes side by side |
+| The chain rule | The quotient rule, as chain rule and product rule together |
+| Long chains | Shortcuts around layers (residual connections) and why they help the slopes |
+| Partial derivatives | The matrix of all partial derivatives for several outputs (Jacobian) |
+| The slope for a weight | The same with a matrix of weights: error times input, as an outer product |
+| Two paths | The chain rule as a product of matrices |
+| The product rule | Products of three and more factors |
+| Backpropagation | How programs build the graph of a calculation; memory for the way forward |
+| The gradient | Level lines on a map; the gradient of functions such as v · v |
+| The steepest way | Why the dot product decides the steepness (the proof in words); other ways to measure a step |
+| The lowest place | Convex functions, where each local minimum is the global one |
+| All slopes zero | Second derivatives in several directions (Hessian): how to tell a saddle from a valley |
