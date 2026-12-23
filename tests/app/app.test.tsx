@@ -17,6 +17,12 @@ test('home lists the lessons in map order, and all of them can be opened', () =>
   expect(document.querySelector('main li a')?.getAttribute('href')).toBe('/lesson/adding');
 });
 
+test('home says how the course was made, and does not claim that people checked it', () => {
+  renderApp('/');
+  expect(document.querySelector('main')!.textContent).toContain('made with AI assistance');
+  expect(document.querySelector('main')!.textContent).toContain('mistakes are possible');
+});
+
 test('home shows what is finished and what was started', () => {
   const [adding, dots] = fixtureLessons;
   const finished = finishLesson(newProgress(now), adding!, now);
