@@ -135,18 +135,45 @@ A question marked `conceptual` must have nothing to calculate.
 
 ## F. Stages
 
-- **Phase 0**: foundation and draft contracts, version 0.
-- **Phase 1**: one session builds three real lessons on `main`. It may change the contracts and
-  shared tooling.
+- **Phase 0**: foundation and draft contracts, version 0. Baseline commit `2fa3850`.
+- **Phase 1**: Claude B alone builds three real lessons on `main`, and may change the contracts and
+  shared tooling. Claude C audits and Claude A inspects, both read-only.
 - **Approval gate**: the user tries the lessons on a phone. Stop until they explicitly approve.
-- **Phase 2**: contracts are frozen at version 1, then two worktree agents start.
+  Never claim or imply that this test happened when it did not.
+- **Phase 2**: contracts are frozen at version 1, then Claude creates two worktrees, `app` and
+  `lessons`, and integrates their work.
 
 From version 1 on, agents treat these as read-only: `src/contracts/**`, `scripts/**`, `docs/**`,
-`formal/**`, `tests/fixtures/**`, `tests/tooling/**`, `tests/setup-solid.ts`, `tests/e2e/test.ts`,
-`.claude/**`, `CLAUDE.md`, `PLAN.md` and every root configuration file. Who owns what, and how to
-request a shared change, is in [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md).
+`formal/**`, `tests/fixtures/**`, `tests/tooling/**`, `tests/setup-solid.ts`, `tests/e2e/**`,
+`.claude/**`, `CLAUDE.md`, `PLAN.md` and every root configuration file. The steps, the roles, who
+owns what and how to request a shared change are in [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md).
 
-## G. Git
+## G. Who does what
 
-Commit locally with a clear message. Never push, deploy, force-push, `reset --hard` or
-`clean -fd`. Never commit changes you did not make.
+Claude runs all routine operations: Node.js, setup, tests, builds, Git, branches, worktrees and
+integration. Never ask the user to run a command you can safely run yourself. Ask only for real
+decisions, such as trying the lessons on a phone and approving contracts.
+
+**Allowed without asking:** safe terminal commands, project-local dependencies, local commits,
+branches and worktrees, tests and builds, fixing defects, integrating agent branches locally.
+
+**Never without explicit approval:** pushing, deploying, changing GitHub settings, deleting user
+files, rewriting history (amend, rebase, squash, `reset --hard`, force-push), `clean -fd`, `sudo`,
+changing contracts once they are frozen, or skipping the pilot approval.
+
+## H. Commits
+
+Small, focused and working. One commit is one coherent change that is easy to read and revert.
+
+- Build and test in increments. Never put a whole milestone in one commit, and never split a change
+  only to raise the count.
+- Include a feature's tests in its commit. Keep unrelated changes apart.
+- Run the relevant checks before every commit. Never commit a broken state.
+- Use conventional messages: `feat: add interactive fraction visualization`.
+- Stage files by name and read the staged diff. Never commit changes you did not make.
+- Afterwards, check `git status` and `git show --stat`, and note the hash for the report.
+
+## I. Reporting
+
+After each milestone, report: what works, each commit hash, the checks you ran with their actual
+results, known issues, changed files, branch and working tree status, and the next milestone.

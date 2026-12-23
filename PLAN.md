@@ -38,7 +38,7 @@ A box is ticked only after the work was checked. Rules: [CLAUDE.md](CLAUDE.md). 
 
 ## Phase 1: Integrated pilot
 
-One session on `main`. Contracts are version 0 and may change.
+Claude B builds on `main`, Claude C audits, Claude A inspects. Contracts are version 0 and may change.
 
 - [ ] Three genuine lessons created.
 - [ ] One foundational mathematics lesson.
@@ -51,7 +51,10 @@ One session on `main`. Contracts are version 0 and may change.
 - [ ] Beginner teaching quality reviewed.
 - [ ] Mobile layouts reviewed.
 - [ ] Screenshots inspected.
-- [ ] User has tested the app.
+- [ ] Independent QA audit by Claude C finished.
+- [ ] Confirmed findings fixed and rechecked by Claude C.
+- [ ] Final inspection by Claude A passed.
+- [ ] User has tested the app on a phone.
 - [ ] User has approved the pilot.
 - [ ] Contracts revised and promoted to version 1.
 
@@ -64,6 +67,8 @@ Starts only after the user has approved the pilot and version 1.
 - [ ] Lessons worktree created.
 - [ ] Agent boundaries confirmed.
 - [ ] Both agents use the same baseline.
+- [ ] Setup and checks pass in both worktrees.
+- [ ] First milestone of each agent integrated into main.
 
 ## Later
 

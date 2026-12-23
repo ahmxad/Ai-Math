@@ -1,48 +1,89 @@
 # Agent workflow
 
-## First: the integrated pilot (Phase 1)
+Claude carries out every step here, including all Git and terminal work. The user decides at the
+approval gate. Rules for commits and permissions are in [CLAUDE.md](../CLAUDE.md), sections G to I.
 
-One Claude Code session works in the original checkout on `main`. It may change the draft
-contracts and the shared tooling. It builds three genuine lessons:
+## Phase 1: the pilot
 
-- one for absolute beginners, from the foundations;
-- one on linear algebra;
-- one on calculus.
+Everything happens in the original checkout on `main`. No worktrees yet.
 
-Each needs interactive visuals, simple explanations, formulas, exercises, feedback on mistakes, a
-real AI connection, and progress that is saved.
+| Role | May write | Job |
+|---|---|---|
+| Claude B | yes | builds the pilot |
+| Claude C | no | independent QA audit |
+| Claude A | no | final inspection |
 
-Then: run `npm run check` and `npm run test:e2e`, look at screenshots at phone sizes, let the user
-try it on a phone, and **stop for explicit approval**. Only after approval, set
-`CONTRACT_VERSION` to 1 and commit to local `main`.
+Claude B builds three genuine lessons, one each from the foundations (for absolute beginners), linear
+algebra and calculus. It may change the draft contracts and shared tooling. Each lesson needs interactive
+visuals, simple explanations, formulas, exercises, feedback on mistakes, a real AI connection, and
+progress that is saved.
 
-## Second: two parallel agents (Phase 2)
+1. B builds in increments, with a small commit after each verified feature.
+2. B runs `npm run check` and `npm run test:e2e`, and looks at screenshots at phone sizes.
+3. C audits the finished work and reports findings. It changes no files.
+4. B fixes confirmed findings in separate, focused commits.
+5. C rechecks the corrections. Repeat 4 and 5 until nothing is open.
+6. A inspects the completed pilot independently.
+7. The user gets the results and tries the lessons on a phone. **Stop for explicit approval.**
 
-Start both from the original checkout, never from inside a worktree:
+B must not write while C or A is working in the same checkout: an audit is only valid for the commit
+it looked at. Each report names that commit.
 
-```sh
-cd /home/ahmad/Desktop/projects/Ai-Math
-git switch main
-git log --oneline -5        # the approved version 1 commit must be here
-claude --worktree app
-claude --worktree lessons   # in a second terminal, from the same directory
-```
+After approval, B sets `CONTRACT_VERSION` to 1 and commits to local `main`.
 
-`.claude/settings.json` sets `worktree.baseRef` to `head`, so worktrees start from local `HEAD`
-with its unpushed commits, not from the remote. This needs Claude Code 2.1.133 or newer.
+## Phase 2: two parallel agents
 
-Each agent first:
+### Before starting
 
-1. checks its branch with `git status`;
-2. checks the baseline: `git merge-base --is-ancestor <approved commit> HEAD && echo ok`;
-3. reads `CLAUDE.md` and the documents it points to;
-4. runs `npm run setup`;
-5. prepares Lean, see [FORMAL-VERIFICATION.md](FORMAL-VERIFICATION.md#in-a-worktree);
-6. runs `npm run check`, which must pass before any change.
+All of these must be true: the lessons passed QA, Claude A approved, the user tested the app and
+explicitly approved, contracts are version 1, and it is all committed on local `main`.
 
-Every worktree has its own `node_modules` and `.venv`. Never symlink them between worktrees. The
-two agents must not run `npm run test:e2e` at the same time: its servers use fixed ports, and the
-second run stops with an error.
+### Creating the worktrees
+
+Claude does this from the original checkout, never from inside a worktree.
+
+1. Check that `main` is checked out and clean, and note the approved commit.
+2. Check free disk space with `df -h .`. Each worktree needs its own `formal/.lake` of about 8 GB,
+   which costs almost nothing when copied on Btrfs, see
+   [FORMAL-VERIFICATION.md](FORMAL-VERIFICATION.md#in-a-worktree).
+3. Create both with Claude Code, one session each: `claude --worktree app` and
+   `claude --worktree lessons`. `.claude/settings.json` sets `worktree.baseRef` to `head`, so they start
+   from local `HEAD` and not from an outdated `origin/main`.
+4. In each worktree, check the baseline before any work: `git merge-base <approved commit> HEAD` must
+   print the approved commit, and `git log -1` must show that same commit.
+5. In each worktree, run `npm run setup`, copy the Lean cache, and run `npm run check`.
+
+If the environment cannot start a separate agent session, say exactly what is missing and offer the
+safest alternative that works. Never say an agent was started when it was not.
+
+Every worktree has its own `node_modules` and `.venv`. Never symlink them between worktrees. Do not
+run `npm run test:e2e` in two worktrees at once: its servers use fixed ports, and the second run stops
+with an error.
+
+### Working
+
+Each agent reads `CLAUDE.md` and the documents it points to, stays in its own folders and commits in
+small steps on its own branch. Neither merges into `main`, pushes or deploys.
+
+- **App agent**: one commit per coherent feature. Keeps `PLAN-app.md` current.
+- **Lessons agent**: one commit per coherent piece of curriculum, preferably one level per milestone.
+  Runs `npm run validate:content`, `npm run verify:answers` and `npm run verify:lean`. Keeps
+  `PLAN-lessons.md` current and writes shared requests in `REQUESTS.md`.
+
+### Integrating
+
+After each agent milestone, the main session, one branch at a time:
+
+1. reads the agent's commits and the complete diff against `main`;
+2. checks that every changed file belongs to that agent;
+3. runs the relevant checks on the branch;
+4. merges approved changes from `main` into the branch first, if it is behind;
+5. merges the branch into `main` with `git merge --no-ff`, never squashing;
+6. runs the full `npm run check` and `npm run test:e2e` on `main`;
+7. tells both agents the new baseline commit, which they merge before continuing.
+
+If the check fails after merging, fix the cause in a new commit before the next integration. Read
+both sides of every conflict: never resolve one by discarding an agent's work.
 
 ## Ownership
 
@@ -68,5 +109,5 @@ Worktrees are separate directories: the other agent does not see your files.
 3. The main session reviews it with the user and makes the change on `main`.
 4. Both agents merge `main` before relying on it.
 
-Never work around a missing shared change by editing the file anyway, and never settle a merge
-conflict by discarding the other agent's work. Neither agent pushes or deploys.
+Contracts are frozen at version 1: changing them also needs the user's approval. Never work around a
+missing shared change by editing the file anyway.
