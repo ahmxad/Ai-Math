@@ -86,7 +86,8 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   In the last round the solver matched every answer. The last corrections were checked by SymPy, by the
   validator and by reading, not by another reviewer.
 
-- **Level 1, Functions.** 20 lessons, each through the gate, and the Book screen. Two rounds with fresh reviewers:
+- **Level 1, Functions.** 20 lessons, each through the gate, and the Book screen.
+  `npm run check`: 7 of 7 on the phone with 207 tests, and Lean on the laptop. `npm run test:e2e`: 95 of 95 on the phone, 3.8 minutes. Two rounds with fresh reviewers:
   the solvers matched all 101 answers, then all 35 of the changed lessons. The first round found no Critical and
   one High problem (`machine`: a wrong method gave the right answer); the second one neither. All High and Medium
   findings are fixed, and most Low ones. The corrections after the second round were checked by SymPy, by the
