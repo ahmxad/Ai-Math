@@ -1,0 +1,754 @@
+{
+  "id": "lesson.chance",
+  "unitId": "unit.chance",
+  "nodeId": "node.chance",
+  "metadata": {
+    "title": "How likely is it?",
+    "summary": "A chance is a number from 0 to 1.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.review-vectors"
+  ],
+  "objectives": [
+    {
+      "id": "objective.chance-1",
+      "statement": "Say with a number how likely something is"
+    },
+    {
+      "id": "objective.chance-2",
+      "statement": "Change percent into a decimal"
+    },
+    {
+      "id": "objective.chance-3",
+      "statement": "Find the chance that something does not happen"
+    }
+  ],
+  "introducesSymbolId": "symbol.chance",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus"
+  ],
+  "aiApplications": [
+    {
+      "title": "A chance for the next word",
+      "explanation": "A chatbot does not write one word directly. First it works out a chance for every word that it knows.",
+      "example": "After “The sky is”, the word “blue” may get $0.7$ and “falling” may get $0.1$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.chance"
+  ],
+  "steps": [
+    {
+      "id": "step.line",
+      "type": "story",
+      "prompt": "From never to always",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1. Three places have names: 0 is never, one half is half of the time, 1 is always.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0,
+            "label": "never"
+          },
+          {
+            "value": 0.5,
+            "label": "half the time"
+          },
+          {
+            "value": 1,
+            "label": "always"
+          }
+        ]
+      },
+      "body": [
+        "Will it rain tomorrow? Nobody can be sure. But we can say how likely it is, with one number.",
+        "$0$ means: it does not happen. $1$ means: it surely happens. In between, a larger number means more likely.",
+        "This number is the chance. Papers call it the probability."
+      ]
+    },
+    {
+      "id": "step.bag",
+      "type": "story",
+      "prompt": "Count the balls",
+      "visual": {
+        "kind": "fraction",
+        "altText": "A bar with 10 equal parts. 3 parts are filled. They stand for the blue balls.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 3,
+            "denominator": 10,
+            "label": "blue"
+          }
+        ]
+      },
+      "body": [
+        "A bag holds $10$ balls, and $3$ of them are blue. You take one without looking. Each ball is equally likely.",
+        "Then the chance of blue is $3$ out of $10$.",
+        "Do this again and again, and put the ball back each time. Then about $3$ of every $10$ balls are blue."
+      ],
+      "latex": "\\frac{3}{10} = 0.3"
+    },
+    {
+      "id": "step.two-colours",
+      "type": "mcq",
+      "prompt": "A bag holds $2$ blue balls and $6$ orange balls. You take one without looking. What is the chance of blue?",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus between them: 2 blue balls and 6 orange balls.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          2,
+          6
+        ]
+      },
+      "choices": [
+        {
+          "id": "against",
+          "label": "$\\frac{2}{6}$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 6
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This compares blue with orange.",
+            "misconception": "You may have forgotten the blue balls at the bottom.",
+            "hint": "How many balls are in the bag altogether?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\frac{2}{8}$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 8
+          },
+          "correct": true
+        },
+        {
+          "id": "half",
+          "label": "$\\frac{1}{2}$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That would need as many blue balls as orange ones.",
+            "misconception": "You may have thought: two colours, so half and half.",
+            "hint": "Is each colour equally likely, or each ball?"
+          }
+        },
+        {
+          "id": "orange",
+          "label": "$\\frac{6}{8}$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 8
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the chance of orange.",
+            "misconception": "You may have counted the other colour.",
+            "hint": "How many balls are blue?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            "right": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 2,
+            "den": 8
+          }
+        }
+      },
+      "whyCorrect": "There are $8$ balls, and $2$ of them are blue. $\\frac{2}{8}$ is one quarter, or $0.25$."
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "Write it with a P",
+      "visual": {
+        "kind": "fraction",
+        "altText": "A bar with 10 equal parts. 3 parts are filled. They stand for the blue balls.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 3,
+            "denominator": 10,
+            "label": "blue"
+          }
+        ]
+      },
+      "body": [
+        "A large $P$ stands for the chance. In the brackets stands what may happen.",
+        "Read it aloud: P of blue equals zero point three. It is not a multiplication. $P$ is a function: something goes in, and its chance comes out."
+      ],
+      "latex": "P(\\text{blue}) = 0.3"
+    },
+    {
+      "id": "step.percent",
+      "type": "story",
+      "prompt": "Out of a hundred",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length. The first has 3 of 10 parts filled. The second has 30 of 100 parts filled. The filled parts are equally long.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 3,
+            "denominator": 10,
+            "label": "0.3"
+          },
+          {
+            "numerator": 30,
+            "denominator": 100,
+            "label": "30%"
+          }
+        ]
+      },
+      "body": [
+        "In daily life people say $30$ percent, or $30$%. Percent means: out of a hundred.",
+        "So $30$% is $\\frac{30}{100}$, the same number as $0.3$. And $100$% is the number $1$."
+      ],
+      "latex": "\\frac{30}{100} = 0.3"
+    },
+    {
+      "id": "step.seven-percent",
+      "type": "fill-number",
+      "prompt": "A machine breaks down in a year with a chance of $7$%. Which number from $0$ to $1$ is this?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.7$ is $70$%.",
+            "misconception": "You may have put the $7$ in the first place after the point.",
+            "hint": "The first place counts tenths. Where are the hundredths?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A chance is never above $1$.",
+            "misconception": "You may have left out “out of a hundred”.",
+            "hint": "What is $7$ out of $100$, as a decimal?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.007$ is less than one percent.",
+            "misconception": "You may have moved one place too far.",
+            "hint": "The second place after the point counts hundredths."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $7$ out of $100$.",
+        "misconception": "The place of the point is easy to miss here.",
+        "hint": "Write it as a fraction with $100$ at the bottom first."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$7$% is $\\frac{7}{100}$: no tenths and seven hundredths, so $0.07$."
+    },
+    {
+      "id": "step.not",
+      "type": "story",
+      "prompt": "What is left",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. Rain: 0.3. No rain: 0.7.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "rain",
+            "probability": 0.3
+          },
+          {
+            "label": "no rain",
+            "probability": 0.7
+          }
+        ]
+      },
+      "body": [
+        "Either it rains, or it does not. One of the two surely happens. So both chances together make $1$.",
+        "That gives you the chance of “not”: take the chance away from $1$."
+      ],
+      "latex": "P(\\text{no rain}) = 1 - 0.3 = 0.7"
+    },
+    {
+      "id": "step.spam",
+      "type": "fill-number",
+      "prompt": "A program says: this mail is spam, with the chance $0.92$. What is the chance that it is not spam?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. Spam: 0.92. Not spam: a question mark and no bar.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "spam",
+            "probability": 0.92
+          },
+          {
+            "label": "not spam",
+            "probability": null
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.92 + 0.18$ is $1.1$, more than $1$.",
+            "misconception": "You may have carried one tenth too much.",
+            "hint": "How many hundredths are missing from $92$ to $100$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.92 + 0.8$ is much more than $1$.",
+            "misconception": "You may have lost a zero.",
+            "hint": "How many hundredths are missing from $92$ to $100$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 92,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "This is the chance of spam.",
+            "misconception": "You may have overlooked the “not”.",
+            "hint": "Both chances together make $1$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this number, both chances together are not $1$.",
+        "misconception": "The second place after the point is easy to mix up.",
+        "hint": "Count in hundredths: from $92$ to $100$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 23,
+            "den": 25
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 100
+        }
+      },
+      "whyCorrect": "Both chances make $1$ together. $1 - 0.92$ is $0.08$."
+    },
+    {
+      "id": "step.can-be",
+      "type": "mcq",
+      "prompt": "Which of these numbers can be a chance?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 2 to 2 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -2,
+          "max": 2
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "above",
+          "label": "$1.3$",
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$1$ already means: it surely happens.",
+            "misconception": "You may have thought that a chance can be more than sure.",
+            "hint": "Between which two numbers does every chance lie?"
+          }
+        },
+        {
+          "id": "below",
+          "label": "$-0.5$",
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 2
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Less often than never is not possible.",
+            "misconception": "You may have thought of a minus as “unlikely”.",
+            "hint": "Which number means “never”?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$0.004$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 250
+          },
+          "correct": true
+        },
+        {
+          "id": "large",
+          "label": "$25$",
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This may be meant as $25$ percent. But then the number is $0.25$.",
+            "misconception": "You may have thought of percent.",
+            "hint": "Between which two numbers does every chance lie?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 250
+                  },
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 1,
+            "den": 250
+          }
+        }
+      },
+      "whyCorrect": "A chance lies between $0$ and $1$. $0.004$ is small, but possible: $4$ times out of $1000$."
+    },
+    {
+      "id": "step.next-word",
+      "type": "story",
+      "prompt": "The next word",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars for the word after “The sky is”. Blue: 0.7. Clear: 0.2. Falling: 0.1.",
+        "interactive": true,
+        "outcomes": [
+          {
+            "label": "blue",
+            "probability": 0.7
+          },
+          {
+            "label": "clear",
+            "probability": 0.2
+          },
+          {
+            "label": "falling",
+            "probability": 0.1
+          }
+        ]
+      },
+      "body": [
+        "A chatbot reads “The sky is”. For each word it works out the chance that this word comes next. These numbers are made up.",
+        "$0.7$ for “blue” means: after such a text, “blue” should come in about $7$ of $10$ cases."
+      ]
+    },
+    {
+      "id": "step.rainy-days",
+      "type": "fill-number",
+      "prompt": "On $200$ days, a weather app said: rain with a chance of $30$%. The app is good. On about how many of these days did it rain?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 200, with a number at every twentieth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 200
+        },
+        "tick": 20,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 60,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ would be right for $100$ days.",
+            "misconception": "You may have taken the percent as a number of days.",
+            "hint": "How many hundreds are in $200$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 140,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$140$ is the number of dry days.",
+            "misconception": "You may have counted the days without rain.",
+            "hint": "Take $30$ out of each hundred."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "This is half of the days.",
+            "misconception": "You may have thought: it rains or not, so half and half.",
+            "hint": "Take $30$ out of each hundred."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $30$ out of each hundred.",
+        "misconception": "Percent means “out of a hundred”, but there are more days.",
+        "hint": "How many rainy days are in the first hundred? And in both?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 10
+            },
+            {
+              "op": "rat",
+              "num": 200,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 60,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$30$ of each hundred days, and there are two hundreds: $0.3 \\cdot 200 = 60$. In real life it will be close to $60$, not exactly."
+    },
+    {
+      "id": "step.one-day",
+      "type": "mcq",
+      "prompt": "The app said: rain with a chance of $10$%. Then it rained. What does this say about the app?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1. A dot labelled rain sits on 0.1.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0.1,
+            "label": "rain"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "no-rain",
+          "label": "It was wrong, because it promised a dry day.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$10$% is no promise. $1$ of $10$ such days has rain.",
+            "misconception": "You may have read a small chance as “never”.",
+            "hint": "Which number would mean “never”?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "One day is not enough to judge it.",
+          "correct": true
+        },
+        {
+          "id": "hundred",
+          "label": "It was wrong, because $100$% was the true chance.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Before the rain, nobody could be sure.",
+            "misconception": "You may have looked back from the end.",
+            "hint": "What could the app know in the morning?"
+          }
+        },
+        {
+          "id": "always",
+          "label": "It was right, because it rained.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The rain alone does not show that. $90$% would fit it even better.",
+            "misconception": "You may have thought that a forecast with a chance is always right.",
+            "hint": "On how many days must you compare?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Nothing is calculated: the question is what one single case can show about a chance."
+      },
+      "whyCorrect": "Rain on $1$ of $10$ such days fits a chance of $10$%. To judge the app, look at many such days and count."
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "id": "lesson.shares-of-one",
+  "unitId": "unit.chance",
+  "nodeId": "node.shares-of-one",
+  "metadata": {
+    "title": "Shares of one",
+    "summary": "All chances together make exactly 1.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.chance"
+  ],
+  "objectives": [
+    {
+      "id": "objective.shares-of-one-1",
+      "statement": "Say when a list of chances is a distribution"
+    },
+    {
+      "id": "objective.shares-of-one-2",
+      "statement": "Find a missing chance"
+    },
+    {
+      "id": "objective.shares-of-one-3",
+      "statement": "Read $p(x)$ and $\\sum_x p(x) = 1$"
+    }
+  ],
+  "introducesSymbolId": "symbol.distribution",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "A share for every word",
+      "explanation": "The last part of a chatbot turns its scores into a distribution over all words that it knows. No share is below $0$, and together they make $1$.",
+      "example": "A model with $50000$ words gives $50000$ shares for each new word of its answer."
+    }
+  ],
+  "bookSectionIds": [
+    "section.shares-of-one"
+  ],
+  "steps": [
+    {
+      "id": "step.cafe",
+      "type": "story",
+      "prompt": "One drink for each guest",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
+        "interactive": true,
+        "outcomes": [
+          {
+            "label": "tea",
+            "probability": 0.5
+          },
+          {
+            "label": "milk",
+            "probability": 0.3
+          },
+          {
+            "label": "juice",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "In a small café, each guest takes exactly one drink: tea, milk or juice. The bars show how likely each one is.",
+        "A guest surely takes one of the three. So the three chances share the whole $1$."
+      ],
+      "latex": "0.5 + 0.3 + 0.2 = 1"
+    },
+    {
+      "id": "step.two-rules",
+      "type": "story",
+      "prompt": "A distribution",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "tea",
+            "probability": 0.5
+          },
+          {
+            "label": "milk",
+            "probability": 0.3
+          },
+          {
+            "label": "juice",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "Things that can happen are called outcomes. Here there are three, and exactly one of them happens.",
+        "A list with the chance of each outcome is called a distribution. It follows two rules. No chance is below $0$. All chances together make exactly $1$."
+      ]
+    },
+    {
+      "id": "step.missing",
+      "type": "fill-number",
+      "prompt": "The four chances form a distribution. What is the chance of “bus”?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Four bars. Walk: 0.35. Bike: 0.25. Bus: a question mark and no bar. Car: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "walk",
+            "probability": 0.35
+          },
+          {
+            "label": "bike",
+            "probability": 0.25
+          },
+          {
+            "label": "bus",
+            "probability": null
+          },
+          {
+            "label": "car",
+            "probability": 0.1
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.7$ is the sum of the other three.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How much is missing up to $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "With $0.4$ the sum is $1.1$.",
+            "misconception": "You may have left out the car.",
+            "hint": "Add up all three known chances first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "Four outcomes do not always have equal chances.",
+            "misconception": "You may have divided $1$ by $4$.",
+            "hint": "Add up the three known chances first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this number, the four chances do not make $1$.",
+        "misconception": "Hundredths are easy to add in the wrong place.",
+        "hint": "Add up the three known chances. How much is missing up to $1$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 7,
+                "den": 20
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 4
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The other three make $0.35 + 0.25 + 0.1 = 0.7$. Up to $1$, $0.3$ is missing."
+    },
+    {
+      "id": "step.which-list",
+      "type": "mcq",
+      "prompt": "Which list can be a distribution?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 1 to 2 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -1,
+          "max": 2
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "over",
+          "label": "$[0.5, 0.4, 0.2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 5
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The sum is $1.1$.",
+            "misconception": "You may have looked only for numbers between $0$ and $1$.",
+            "hint": "Add up the three numbers."
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$[0.6, 0.6, -0.2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 5
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 5
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 5
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The sum is $1$, but one number is below $0$.",
+            "misconception": "You may have checked only the sum.",
+            "hint": "Can something happen less often than never?"
+          }
+        },
+        {
+          "id": "under",
+          "label": "$[0.3, 0.3, 0.3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The sum is $0.9$.",
+            "misconception": "You may have thought that equal shares always fit.",
+            "hint": "Add up the three numbers."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[0.7, 0.3, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 7,
+                  "den": 10
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 7,
+                  "den": 10
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                }
+              },
+              {
+                "op": "abs",
+                "arg": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "No number is below $0$, and $0.7 + 0.3 + 0$ is $1$. A chance of $0$ is allowed: this outcome does not happen."
+    },
+    {
+      "id": "step.small-p",
+      "type": "story",
+      "prompt": "A small p",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "tea",
+            "probability": 0.5
+          },
+          {
+            "label": "milk",
+            "probability": 0.3
+          },
+          {
+            "label": "juice",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "The chance of one outcome is written with a small $p$. Read it aloud: p of milk equals zero point three.",
+        "In general it is $p(x)$. The $x$ stands for any of the outcomes. So $p$ is a function: an outcome goes in, its chance comes out.",
+        "Papers do not agree on small $p$ and large $P$. Both mean a chance."
+      ],
+      "latex": "p(\\text{milk}) = 0.3"
+    },
+    {
+      "id": "step.sum",
+      "type": "story",
+      "prompt": "The rule in one line",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "tea",
+            "probability": 0.5
+          },
+          {
+            "label": "milk",
+            "probability": 0.3
+          },
+          {
+            "label": "juice",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "You know the sign for a sum. With only $x$ below it, it means: take every outcome once.",
+        "So this line says: all chances of a distribution together make one. Read it aloud: the sum over x of p of x equals one."
+      ],
+      "latex": "\\sum_x p(x) = 1"
+    },
+    {
+      "id": "step.or",
+      "type": "story",
+      "prompt": "One or the other",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "tea",
+            "probability": 0.5
+          },
+          {
+            "label": "milk",
+            "probability": 0.3
+          },
+          {
+            "label": "juice",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "How likely is it that a guest takes tea or juice? Add the two shares.",
+        "You may add because the outcomes exclude each other: nobody takes both. If both could happen together, the sum would count these cases twice."
+      ],
+      "latex": "0.5 + 0.2 = 0.7"
+    },
+    {
+      "id": "step.cat-or-fish",
+      "type": "fill-number",
+      "prompt": "A program looks at a photo and names one animal. What is the chance that it says “cat” or “fish”?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Four bars. Dog: 0.35. Cat: 0.3. Bird: 0.2. Fish: 0.15.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "dog",
+            "probability": 0.35
+          },
+          {
+            "label": "cat",
+            "probability": 0.3
+          },
+          {
+            "label": "bird",
+            "probability": 0.2
+          },
+          {
+            "label": "fish",
+            "probability": 0.15
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 45,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 45,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.045$ is $0.3 \\cdot 0.15$.",
+            "misconception": "You may have multiplied.",
+            "hint": "The two outcomes are two shares of the same $1$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 55,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.55$ is the chance of the other two.",
+            "misconception": "You may have added “dog” and “bird”.",
+            "hint": "Which two bars does the question name?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.18$ is $0.15 + 0.03$.",
+            "misconception": "You may have put $0.3$ in the wrong place.",
+            "hint": "Write $0.3$ as $0.30$ first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the two shares together.",
+        "misconception": "Tenths and hundredths are easy to mix up.",
+        "hint": "Write $0.3$ as $0.30$. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 10
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 20
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 45,
+          "den": 100
+        }
+      },
+      "whyCorrect": "The program says only one animal, so the shares are added: $0.30 + 0.15 = 0.45$."
+    },
+    {
+      "id": "step.equal",
+      "type": "story",
+      "prompt": "Equal shares",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Four bars of the same length, each 0.25. They are labelled 1 to 4.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "1",
+            "probability": 0.25
+          },
+          {
+            "label": "2",
+            "probability": 0.25
+          },
+          {
+            "label": "3",
+            "probability": 0.25
+          },
+          {
+            "label": "4",
+            "probability": 0.25
+          }
+        ]
+      },
+      "body": [
+        "Sometimes no outcome is more likely than another. Then every outcome gets the same share.",
+        "With $n$ outcomes, each has the chance $1$ divided by $n$. Here $n$ is $4$."
+      ],
+      "latex": "p(x) = \\frac{1}{n}"
+    },
+    {
+      "id": "step.untrained",
+      "type": "fill-number",
+      "prompt": "Before training, a model knows nothing. It gives each of its $50$ words the same chance. What is $p(x)$ for each word?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "With $0.5$ for each, two words would already make $1$.",
+            "misconception": "You may have written $50$ percent.",
+            "hint": "Share $1$ equally among $50$ words."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$50 \\cdot 0.2$ is $10$, not $1$.",
+            "misconception": "You may have lost a zero.",
+            "hint": "How many hundredths does each of $50$ words get?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 50,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A chance is never above $1$.",
+            "misconception": "You may have written down the number of words.",
+            "hint": "Share $1$ equally among them."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "Check it: $50$ times this number must be $1$.",
+        "misconception": "The place of the point is easy to miss.",
+        "hint": "$1$ is $100$ hundredths. Share them among $50$ words."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 50,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$\\frac{1}{50}$ is $\\frac{2}{100}$, so $0.02$. Check it: $50 \\cdot 0.02 = 1$."
+    },
+    {
+      "id": "step.words",
+      "type": "story",
+      "prompt": "One share for every word",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars for the word after “The sky is”. Blue: 0.7. Clear: 0.2. All other words together: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "blue",
+            "probability": 0.7
+          },
+          {
+            "label": "clear",
+            "probability": 0.2
+          },
+          {
+            "label": "all others",
+            "probability": 0.1
+          }
+        ]
+      },
+      "body": [
+        "A chatbot knows many thousands of words and parts of words. Each gets a share of the same $1$. Most shares are tiny.",
+        "So if one share grows, the others together must shrink. Training moves the shares towards the words that really come."
+      ]
+    },
+    {
+      "id": "step.must-fall",
+      "type": "mcq",
+      "prompt": "Four words have the chances $0.3$, $0.3$, $0.2$ and $0.2$. Training raises the first one to $0.45$. What is now true for the other three?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Four bars before training: 0.3, 0.3, 0.2 and 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "word 1",
+            "probability": 0.3
+          },
+          {
+            "label": "word 2",
+            "probability": 0.3
+          },
+          {
+            "label": "word 3",
+            "probability": 0.2
+          },
+          {
+            "label": "word 4",
+            "probability": 0.2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "Together they still have $0.7$.",
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then all four would have $1.15$.",
+            "misconception": "You may have changed only the first word.",
+            "hint": "What must all four make together?"
+          }
+        },
+        {
+          "id": "added",
+          "label": "Together they have $0.15$.",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 20
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.15$ is what the first word has gained.",
+            "misconception": "You may have stopped too early.",
+            "hint": "What must all four make together?"
+          }
+        },
+        {
+          "id": "each",
+          "label": "Each of them has $0.55$.",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 11,
+                "den": 20
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Three times $0.55$ is more than $1$.",
+            "misconception": "You may have given the whole rest to each word.",
+            "hint": "The rest belongs to all three together."
+          }
+        },
+        {
+          "id": "right",
+          "label": "Together they have $0.55$.",
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 20
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 9,
+              "den": 20
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 11,
+            "den": 20
+          }
+        }
+      },
+      "whyCorrect": "All four must make $1$. The first one has $0.45$, so $0.55$ is left for the other three together. How they share it is still open."
+    }
+  ]
+}

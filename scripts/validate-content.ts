@@ -50,7 +50,7 @@ const LAYOUT_COMMANDS = new Set(
   (
     'frac dfrac tfrac text textbf mathrm mathbf mathit mathbb mathcal boldsymbol operatorname ' +
     'left right big Big bigg Bigg begin end quad qquad displaystyle textstyle phantom hspace ' +
-    'underbrace overbrace color textcolor'
+    'underbrace overbrace color textcolor dots'
   ).split(' '),
 );
 

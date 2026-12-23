@@ -1,0 +1,1540 @@
+{
+  "id": "lesson.bell",
+  "unitId": "unit.chance",
+  "nodeId": "node.bell",
+  "metadata": {
+    "title": "The bell curve",
+    "summary": "Most numbers near the mean, few far away.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.same-scale"
+  ],
+  "objectives": [
+    {
+      "id": "objective.bell-1",
+      "statement": "Read $x \\sim \\mathcal{N}(\\mu, \\sigma^2)$"
+    },
+    {
+      "id": "objective.bell-2",
+      "statement": "Read chances as areas under a curve"
+    },
+    {
+      "id": "objective.bell-3",
+      "statement": "Say how many numbers lie within two standard deviations"
+    }
+  ],
+  "introducesSymbolId": "symbol.normal",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.deviation",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.drawn",
+    "symbol.equals",
+    "symbol.mean",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.variance",
+    "symbol.w",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Random numbers with a plan",
+      "explanation": "Starting weights are often drawn from a normal distribution around zero. Many picture generators start from pure noise of this kind, and remove it move by move.",
+      "example": "With $w \\sim \\mathcal{N}(0, 0.01)$, $\\sigma$ is $0.1$. So about $95$% of the weights lie between $-0.2$ and $0.2$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.bell"
+  ],
+  "steps": [
+    {
+      "id": "step.coins",
+      "type": "story",
+      "prompt": "Six coins",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Seven bars for the number of heads in six throws. 0: 0.016. 1: 0.094. 2: 0.234. 3: 0.313. 4: 0.234. 5: 0.094. 6: 0.016.",
+        "interactive": true,
+        "outcomes": [
+          {
+            "label": "0",
+            "probability": 0.015625
+          },
+          {
+            "label": "1",
+            "probability": 0.09375
+          },
+          {
+            "label": "2",
+            "probability": 0.234375
+          },
+          {
+            "label": "3",
+            "probability": 0.3125
+          },
+          {
+            "label": "4",
+            "probability": 0.234375
+          },
+          {
+            "label": "5",
+            "probability": 0.09375
+          },
+          {
+            "label": "6",
+            "probability": 0.015625
+          }
+        ]
+      },
+      "body": [
+        "Throw six coins and count the heads. Three heads come most often. Zero or six heads are rare.",
+        "The bars grow towards the middle and shrink again. This form appears whenever many small independent things add up, and none of them is much larger than the others."
+      ]
+    },
+    {
+      "id": "step.curve",
+      "type": "story",
+      "prompt": "A smooth curve",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve like a bell. It is highest above 0 and falls on both sides in the same way. At minus 3 and at 3 it almost touches the axis.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 1)$"
+          }
+        ]
+      },
+      "body": [
+        "With more and more coins, the bars get finer. Moved and stretched to the same scale, their tops come close to a smooth curve. It is called the bell curve.",
+        "The distribution with this curve is the normal distribution. It is for numbers on a line, such as $0.37$ or $-1.2$, not only for whole numbers."
+      ]
+    },
+    {
+      "id": "step.area",
+      "type": "story",
+      "prompt": "A chance is an area",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A bell curve, highest above 0. The area under the curve from 0 to 1 is filled.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 1)$"
+          }
+        ],
+        "area": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "body": [
+        "On a line there are endlessly many places. So here a chance does not belong to one place. It belongs to a piece of the line.",
+        "The chance that $x$ falls between $0$ and $1$ is the filled area under the curve. Here it is about $0.34$.",
+        "The whole area under the curve is $1$: some number surely comes."
+      ]
+    },
+    {
+      "id": "step.both-sides",
+      "type": "fill-number",
+      "prompt": "The filled area from $0$ to $1$ is about $0.34$. The curve looks the same on both sides of $0$. What is the chance of a number between $-1$ and $1$?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A bell curve, highest above 0. The area under the curve from 0 to 1 is filled.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 1)$"
+          }
+        ],
+        "area": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "answer": {
+        "op": "rat",
+        "num": 68,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 34,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.34$ is only the right half.",
+            "misconception": "You may have overlooked the left side.",
+            "hint": "How large is the area from $-1$ to $0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the area under the whole curve.",
+            "misconception": "You may have thought of all numbers.",
+            "hint": "The curve goes on to the left of $-1$ and to the right of $1$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 66,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.66$ is $1 - 0.34$: everything outside the filled piece.",
+            "misconception": "You may have taken the opposite.",
+            "hint": "How large is the area from $-1$ to $0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the area from $-1$ to $1$.",
+        "misconception": "The left side looks like the right side.",
+        "hint": "Add the area from $-1$ to $0$ to the filled one."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 17,
+              "den": 50
+            },
+            {
+              "op": "rat",
+              "num": 17,
+              "den": 50
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 68,
+          "den": 100
+        }
+      },
+      "whyCorrect": "The left piece is as large as the right one. $0.34 + 0.34$ is $0.68$."
+    },
+    {
+      "id": "step.height",
+      "type": "story",
+      "prompt": "The height is not the chance",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A bell curve, highest above 0. A very thin piece at 1 is filled, from 1 to 1.05.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 1)$"
+          }
+        ],
+        "area": {
+          "min": 1,
+          "max": 1.05
+        }
+      },
+      "body": [
+        "What is the chance of exactly $1$, with endlessly many zeros after the point? One single place has no width. So its area is $0$.",
+        "Therefore we always ask for a piece of the line. The height of the curve only says where numbers lie more densely. Papers call this curve a density, and write it $p(x)$ as well."
+      ]
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "Two numbers make a bell",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two bell curves. The first is highest above 0. The second has the same form, but it is highest above 2.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 1)$"
+          },
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(2, 1)$"
+          }
+        ]
+      },
+      "body": [
+        "A curly N stands for the normal distribution. The first number in the brackets is the mean: there lies the middle of the bell. The second one is the variance: it makes the bell wide or narrow.",
+        "Read it aloud: x is drawn from the normal distribution with mean mu and variance sigma squared."
+      ],
+      "latex": "x \\sim \\mathcal{N}(\\mu, \\sigma^2)"
+    },
+    {
+      "id": "step.read-sigma",
+      "type": "fill-number",
+      "prompt": "Let $x \\sim \\mathcal{N}(9, 4)$. What is the standard deviation?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the variance.",
+            "misconception": "You may have read the second number as $\\sigma$.",
+            "hint": "What do you do with a variance to get $\\sigma$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the root of $9$. But $9$ is the mean.",
+            "misconception": "You may have taken the first number.",
+            "hint": "Which of the two numbers is the variance?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is $4$ squared.",
+            "misconception": "You may have squared instead of taking the root.",
+            "hint": "Which number times itself is $4$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the standard deviation.",
+        "misconception": "The two numbers have different jobs.",
+        "hint": "The second number is the variance. Take its root."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The second number is the variance, $4$. Its root is $2$."
+    },
+    {
+      "id": "step.which-curve",
+      "type": "mcq",
+      "prompt": "Which curve belongs to $\\mathcal{N}(0, 4)$?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Three bell curves. A is highest above 0, narrow and high. B is highest above 0, wide and low. C is highest above 4, narrow and high.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "A"
+          },
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "B"
+          },
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "C"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": "A",
+          "correct": false,
+          "feedback": {
+            "explanation": "A has the right middle, but it is narrow: its variance is $1$.",
+            "misconception": "You may have looked only at the mean.",
+            "hint": "Does a larger variance make the bell wider or narrower?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "B",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "correct": false,
+          "feedback": {
+            "explanation": "C has its middle at $4$.",
+            "misconception": "You may have mixed up the two numbers.",
+            "hint": "Which number says where the middle is?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "A picture is read with the meaning of the two numbers. Nothing is calculated."
+      },
+      "whyCorrect": "The mean is $0$, so the middle lies above $0$. The variance is $4$, more than $1$, so the bell is wide. It is also lower, because the whole area must stay $1$."
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "68 and 95",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A bell curve, highest above 0. The area under the curve from minus 2 to 2 is filled. Only small ends on both sides are left.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 1)$"
+          }
+        ],
+        "area": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "For every normal distribution the same shares hold. About $68$% of the numbers lie within one $\\sigma$ of the mean. About $95$% lie within two $\\sigma$.",
+        "More than three $\\sigma$ away lie only about $3$ of $1000$ numbers. For other distributions the shares can be different."
+      ]
+    },
+    {
+      "id": "step.limit",
+      "type": "fill-number",
+      "prompt": "Let $x \\sim \\mathcal{N}(100, 25)$. About $95$% of the numbers lie between $90$ and which number?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 60 to 160, with a number at every tenth step. A dot labelled mu sits on 100 and a dot labelled lower end sits on 90.",
+        "interactive": false,
+        "range": {
+          "min": 60,
+          "max": 160
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 90,
+            "label": "lower end"
+          },
+          {
+            "value": 100,
+            "label": "$\\mu$"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 110,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 105,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$105$ is one $\\sigma$ above the mean.",
+            "misconception": "You may have thought of $68$%.",
+            "hint": "How many $\\sigma$ belong to $95$%?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 150,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$150$ is $100 + 2 \\cdot 25$.",
+            "misconception": "You may have used the variance as $\\sigma$.",
+            "hint": "What is the root of $25$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 125,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$125$ is $100 + 25$.",
+            "misconception": "You may have added the variance.",
+            "hint": "What is the root of $25$? And how many of them do you need?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not two standard deviations above the mean.",
+        "misconception": "The second number is the variance.",
+        "hint": "$\\sigma$ is the root of $25$. Go two of them to the right of $100$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 100,
+              "den": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "sqrt",
+                  "arg": {
+                    "op": "rat",
+                    "num": 25,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 110,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\sigma$ is $5$, and $95$% belongs to two of them on each side: $100 - 10 = 90$ and $100 + 10 = 110$."
+    },
+    {
+      "id": "step.weights",
+      "type": "story",
+      "prompt": "Starting weights and noise",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A narrow bell curve, highest above 0. Almost all of it lies between minus 1 and 1.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -3,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 1.2
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "x"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 2
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 2
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 0.25)$"
+          }
+        ]
+      },
+      "body": [
+        "Before training, a model needs numbers for its weights. Often they are drawn from a normal distribution with the mean $0$ and a small variance.",
+        "Many programs that make pictures use it too. In training, they get photos with random numbers from a normal distribution added. This is called noise. They learn to find out what was added."
+      ]
+    }
+  ]
+}

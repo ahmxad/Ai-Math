@@ -1,0 +1,782 @@
+{
+  "id": "lesson.word-after-word",
+  "unitId": "unit.chance",
+  "nodeId": "node.word-after-word",
+  "metadata": {
+    "title": "Word after word",
+    "summary": "The chance of a sentence is a long product.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.when-we-know"
+  ],
+  "objectives": [
+    {
+      "id": "objective.word-after-word-1",
+      "statement": "Work out the chance of both when two things are not independent"
+    },
+    {
+      "id": "objective.word-after-word-2",
+      "statement": "Read a product with $\\prod$"
+    },
+    {
+      "id": "objective.word-after-word-3",
+      "statement": "Read the formula for the chance of a text"
+    }
+  ],
+  "introducesSymbolId": "symbol.product",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.given",
+    "symbol.index",
+    "symbol.log",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "The chance of a text",
+      "explanation": "A language model gives a chance to every word, given the words before it. The product of all these chances is the chance of the text. Training makes real texts more likely.",
+      "example": "“I like tea” with the chances $0.2$, $0.1$ and $0.05$ has the chance $0.001$. Its log is about $-6.9$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.word-after-word"
+  ],
+  "rules": [
+    {
+      "latex": "\\log \\prod_{i=1}^{n} x_i = \\sum_{i=1}^{n} \\log x_i",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "a"
+              },
+              {
+                "op": "var",
+                "name": "b"
+              },
+              {
+                "op": "var",
+                "name": "c"
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "a"
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "b"
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "c"
+              }
+            }
+          ]
+        },
+        "positive": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.days-again",
+      "type": "story",
+      "prompt": "Both, but not independent",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 20 days. Row 1 is marked, for mornings with clouds: 6 days with rain, 4 dry days. Row 2 is for clear mornings: 1 and 9.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "rain, dry",
+            "rows": [
+              [
+                6,
+                4
+              ],
+              [
+                1,
+                9
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "The table from the last lesson: row $1$ is for mornings with clouds, column $1$ is for rain. Clouds and rain are not independent.",
+        "$10$ of $20$ mornings had clouds: $0.5$. On $6$ of these $10$ days it rained: $0.6$.",
+        "Clouds and rain together came on $6$ of $20$ days: $0.3$. That is $0.5$ times $0.6$."
+      ],
+      "latex": "0.5 \\cdot 0.6 = 0.3"
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "First A, then B given A",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1. A dot labelled clouds sits on 0.5. A dot labelled both sits on 0.3.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0.5,
+            "label": "clouds"
+          },
+          {
+            "value": 0.3,
+            "label": "both"
+          }
+        ]
+      },
+      "body": [
+        "To get the chance of both, go one after the other. First take the chance of $A$. Then multiply by the chance of $B$, given $A$.",
+        "This works for all $A$ that can happen at all. If $A$ and $B$ are independent, the second part is $P(B)$ again."
+      ],
+      "latex": "P(A, B) = P(A) \\cdot P(B \\mid A)"
+    },
+    {
+      "id": "step.two-blue",
+      "type": "fill-number",
+      "prompt": "A bag holds $3$ blue and $2$ orange balls. You take one ball and keep it. Then you take another one. What is the chance that both are blue?",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus between them: 3 blue balls and 2 orange balls.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          3,
+          2
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.36$ is $0.6 \\cdot 0.6$. Then the first ball would go back into the bag.",
+            "misconception": "You may have used the same chance twice.",
+            "hint": "How many balls are left after the first one? How many are blue?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.6$ is the chance for the first ball.",
+            "misconception": "You may have stopped too early.",
+            "hint": "What is in the bag for the second ball?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.5$ is the chance for the second ball, when the first one was blue.",
+            "misconception": "You may have looked only at the second ball.",
+            "hint": "Multiply it by the chance for the first ball."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of two blue balls.",
+        "misconception": "The bag changes after the first ball.",
+        "hint": "Two chances are multiplied. What is in the bag each time?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 5
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 4
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 10
+        }
+      },
+      "whyCorrect": "First $3$ of $5$ balls are blue: $0.6$. Then $2$ of the $4$ balls left are blue: $0.5$. $0.6 \\cdot 0.5$ is $0.3$."
+    },
+    {
+      "id": "step.sentence",
+      "type": "story",
+      "prompt": "A short text",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list x with three chances: 0.2, 0.1 and 0.05.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                0.2,
+                0.1,
+                0.05
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A chatbot writes “I like tea”. Say it starts with “I” with the chance $0.2$. After “I”, “like” gets $0.1$. After “I like”, “tea” gets $0.05$.",
+        "Each chance is given the words before. So you may multiply all three. The whole text has the chance $0.001$."
+      ],
+      "latex": "0.2 \\cdot 0.1 \\cdot 0.05 = 0.001"
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "One sign for a long product",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list x with three chances: 0.2, 0.1 and 0.05.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                0.2,
+                0.1,
+                0.05
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "For a sum of many numbers you know $\\sum$. For a product of many numbers there is a large Greek P: $\\prod$.",
+        "It works the same way. The counting letter starts below and stops above. But here the results are multiplied.",
+        "Read it aloud: the product from i equals one to three of x i."
+      ],
+      "latex": "\\prod_{i=1}^{3} x_i = x_1 \\cdot x_2 \\cdot x_3"
+    },
+    {
+      "id": "step.product",
+      "type": "fill-number",
+      "prompt": "The list is $x = [2, 5, -3]$. What is $\\prod_{i=1}^{3} x_i$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list x with the numbers 2, 5 and minus 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                2,
+                5,
+                -3
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -30,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is $2 + 5 - 3$.",
+            "misconception": "You may have read the sign as a sum.",
+            "hint": "This sign asks for a product."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The sign is wrong.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "One of the three numbers is below zero. What does that do to a product?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $2 \\cdot 5$.",
+            "misconception": "You may have stopped one number too early.",
+            "hint": "The $3$ above the sign says how far to go."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the product of the three numbers.",
+        "misconception": "The sign looks like the sum sign, but it means times.",
+        "hint": "Work out $2 \\cdot 5$. Then multiply by the last number."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -3,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -30,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$2 \\cdot 5$ is $10$, and $10 \\cdot (-3)$ is $-30$."
+    },
+    {
+      "id": "step.one-more",
+      "type": "mcq",
+      "prompt": "A text gets one more word. What can happen to the chance of the whole text?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "grow",
+          "label": "It grows, because the text is longer.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the longer text would be more likely than its own beginning.",
+            "misconception": "You may have thought that more words mean more chance.",
+            "hint": "By which kind of number do you multiply?"
+          }
+        },
+        {
+          "id": "shrink",
+          "label": "It gets smaller, or it stays the same.",
+          "correct": true
+        },
+        {
+          "id": "added",
+          "label": "The chance of the new word is added.",
+          "correct": false,
+          "feedback": {
+            "explanation": "For words that come one after the other, chances are multiplied.",
+            "misconception": "You may have mixed up “or” and “and”.",
+            "hint": "The text and the new word must both come."
+          }
+        },
+        {
+          "id": "same",
+          "label": "It never changes.",
+          "correct": false,
+          "feedback": {
+            "explanation": "It would stay only if the new word came surely.",
+            "misconception": "You may have thought that the beginning decides everything.",
+            "hint": "By which kind of number do you multiply?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what multiplying by a number from 0 to 1 does. No numbers are given."
+      },
+      "whyCorrect": "You multiply by a number from $0$ to $1$. That never makes the chance larger. It stays the same only if the new word is sure."
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "The chance of a text",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three words in a row: x 1 is I, x 2 is like, x 3 is tea. The table shows their chances: 0.2, 0.1 and 0.05.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "“I”, “like”, “tea”",
+            "rows": [
+              [
+                0.2,
+                0.1,
+                0.05
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "This is how papers write it. $x_i$ is word number $i$, and the text has $n$ words.",
+        "Behind the line stand all words before word $i$. The dots mean “and so on”. For the first word, nothing stands behind the line.",
+        "Read it aloud: the product, from i equals one to n, of P of x i given the words before."
+      ],
+      "latex": "\\prod_{i=1}^{n} P(x_i \\mid x_1, \\dots, x_{i-1})"
+    },
+    {
+      "id": "step.before",
+      "type": "mcq",
+      "prompt": "What does $x_1, \\dots, x_{i-1}$ mean in this formula for word number $i = 4$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Five words in a row with their places 1 to 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "place",
+            "rows": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "last",
+          "label": "Only word number three",
+          "correct": false,
+          "feedback": {
+            "explanation": "The formula starts with $x_1$, not with $x_{i-1}$.",
+            "misconception": "You may have looked only at the last part.",
+            "hint": "Where does the list start, and where does it end?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The first three words",
+          "correct": true
+        },
+        {
+          "id": "four",
+          "label": "The first four words",
+          "correct": false,
+          "feedback": {
+            "explanation": "Word four is the one whose chance we want.",
+            "misconception": "You may have overlooked the minus one.",
+            "hint": "What is $i - 1$ when $i$ is $4$?"
+          }
+        },
+        {
+          "id": "all",
+          "label": "All words except word four",
+          "correct": false,
+          "feedback": {
+            "explanation": "Words after place four are not known yet.",
+            "misconception": "You may have thought of the whole text.",
+            "hint": "Where does the list end?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "This asks how to read a list with dots and small letters. It is a notation, not a calculation."
+      },
+      "whyCorrect": "The list starts with $x_1$ and ends with $x_{4-1}$, so with $x_3$. These are the words that already stand there."
+    },
+    {
+      "id": "step.good-night",
+      "type": "fill-number",
+      "prompt": "A model starts a text with “good” with the chance $0.1$. $P(\\text{night} \\mid \\text{good})$ is $0.4$. In all texts together, $P(\\text{night})$ is $0.02$. What is the chance that its text starts with “good night”?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.002$ is $0.1 \\cdot 0.02$.",
+            "misconception": "You may have used the chance of “night” without what stands before it.",
+            "hint": "Which chance belongs to “night” after “good”?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.5$ is $0.1 + 0.4$.",
+            "misconception": "You may have added.",
+            "hint": "Both words must come, one after the other."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.4$ is the chance of the second word alone.",
+            "misconception": "You may have forgotten that “good” must come first.",
+            "hint": "Multiply by the chance of “good”."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of both words.",
+        "misconception": "One of the three numbers is not needed.",
+        "hint": "First “good”, then “night” given “good”."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 10
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 5
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 100
+        }
+      },
+      "whyCorrect": "First “good”: $0.1$. Then “night”, given “good”: $0.4$. $0.1 \\cdot 0.4$ is $0.04$. The number $0.02$ is not needed."
+    },
+    {
+      "id": "step.logs",
+      "type": "story",
+      "prompt": "Product inside, sum outside",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 8 to 0. A dot labelled log of the text sits on about minus 6.9.",
+        "interactive": false,
+        "range": {
+          "min": -8,
+          "max": 0
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -6.91,
+            "label": "log of the text"
+          }
+        ]
+      },
+      "body": [
+        "You know this rule: the log of a product is the sum of the logs. With the two signs it fits in one line.",
+        "It holds when all numbers are above zero. Programs use the right side, because long products become too small."
+      ],
+      "latex": "\\log \\prod_{i=1}^{n} x_i = \\sum_{i=1}^{n} \\log x_i"
+    },
+    {
+      "id": "step.sum-of-logs",
+      "type": "fill-number",
+      "prompt": "A text has three words. The logs of their chances are $-1$, $-2$ and $-0.5$. What is the log of the chance of the whole text?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -7,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-1$ is $-1 \\cdot (-2) \\cdot (-0.5)$.",
+            "misconception": "You may have multiplied the logs.",
+            "hint": "The chances are multiplied. What happens to their logs?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "The log of a chance is never above zero.",
+            "misconception": "You may have lost the minus signs.",
+            "hint": "On which side of zero are the three logs?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ is $-1 - 2$.",
+            "misconception": "You may have forgotten the third word.",
+            "hint": "There are three logs."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the log of the whole product.",
+        "misconception": "Chances are multiplied, but logs behave in another way.",
+        "hint": "A product inside the log becomes a sum outside."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -1,
+              "den": 2
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 2
+        }
+      },
+      "whyCorrect": "Times becomes plus: $-1 - 2 - 0.5 = -3.5$."
+    }
+  ]
+}

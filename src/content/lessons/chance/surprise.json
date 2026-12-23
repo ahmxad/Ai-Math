@@ -1,0 +1,873 @@
+{
+  "id": "lesson.surprise",
+  "unitId": "unit.chance",
+  "nodeId": "node.surprise",
+  "metadata": {
+    "title": "How surprising?",
+    "summary": "Minus the log of a chance measures surprise.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.bell"
+  ],
+  "objectives": [
+    {
+      "id": "objective.surprise-1",
+      "statement": "Work out the surprise $-\\log p(x)$"
+    },
+    {
+      "id": "objective.surprise-2",
+      "statement": "Say why surprises are added"
+    },
+    {
+      "id": "objective.surprise-3",
+      "statement": "Say what the loss of a chatbot has to do with surprise"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "The surprise of the real word",
+      "explanation": "When a chatbot is trained, its loss for a word is $-\\log$ of the chance that it gave to the real word. Training makes the mean of these numbers smaller.",
+      "example": "If the real word had the chance $0.7$, the loss is about $0.36$. With $0.1$ it is about $2.3$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.surprise"
+  ],
+  "steps": [
+    {
+      "id": "step.news",
+      "type": "story",
+      "prompt": "Is this news?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for a desert. Sun: 0.99. Rain: 0.01.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "sun",
+            "probability": 0.99
+          },
+          {
+            "label": "rain",
+            "probability": 0.01
+          }
+        ]
+      },
+      "body": [
+        "You live in a desert. “The sun shines today” does not surprise you. “It rains today” does. The rarer something is, the more it surprises.",
+        "We want a number for this. For something sure, it should be $0$. For something rare, it should be large."
+      ]
+    },
+    {
+      "id": "step.ball",
+      "type": "slider-lab",
+      "prompt": "This is the curve of $-\\log x$. Move the ball towards $0$, then to $1$. Does the height fit to a surprise?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 1 it reaches 0. A ball sits on the curve.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "label": "$-\\log x$"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "x",
+          "label": "chance $x$",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 20
+          },
+          "max": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 20
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.log",
+      "type": "story",
+      "prompt": "Minus the log",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 0.1 its height is about 2.3, at 0.5 about 0.7. At 1 it reaches 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "label": "$-\\log x$"
+          }
+        ]
+      },
+      "body": [
+        "You know this curve from the loss of a chatbot: minus the log of a chance.",
+        "It fits exactly. At the chance $1$ its height is $0$. Towards $0$ it grows without end. For outcomes with a chance, this number is the surprise. Papers also call it information."
+      ],
+      "latex": "-\\log p(x)"
+    },
+    {
+      "id": "step.pairs",
+      "type": "match-pairs",
+      "prompt": "Match each chance with its surprise.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "one",
+          "left": "$p(x) = 1$",
+          "right": "$0$",
+          "leftValue": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        },
+        {
+          "id": "e",
+          "left": "$p(x) = \\frac{1}{e}$",
+          "right": "$1$",
+          "leftValue": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                }
+              }
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "half",
+          "left": "$p(x) = \\frac{1}{2}$",
+          "right": "$\\log 2$",
+          "leftValue": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              }
+            }
+          },
+          "rightValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        {
+          "id": "e-three",
+          "left": "$p(x) = e^{-3}$",
+          "right": "$3$",
+          "leftValue": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                }
+              }
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "one",
+          "rightPairId": "e",
+          "feedback": {
+            "explanation": "$-\\log 1$ is $0$. Something sure does not surprise.",
+            "misconception": "You may have thought that the largest chance has the number $1$ as its surprise.",
+            "hint": "Which power of $e$ gives $1$?"
+          }
+        },
+        {
+          "leftPairId": "e",
+          "rightPairId": "one",
+          "feedback": {
+            "explanation": "$\\log \\frac{1}{e}$ is $-1$, not $0$.",
+            "misconception": "You may have thought of $\\log 1$.",
+            "hint": "Write $\\frac{1}{e}$ as a power of $e$."
+          }
+        },
+        {
+          "leftPairId": "half",
+          "rightPairId": "one",
+          "feedback": {
+            "explanation": "Only something sure has the surprise $0$.",
+            "misconception": "You may have thought that one half is neither rare nor sure, so $0$.",
+            "hint": "What is the log of one divided by $2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The surprise is another one here.",
+        "misconception": "Two minus signs are easy to mix up.",
+        "hint": "Write the chance as a power of $e$, or as one divided by a number. Then turn the sign of the log."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "$\\log 1$ is $0$. $\\frac{1}{e}$ is $e^{-1}$, and the minus of $-1$ is $1$. $-\\log \\frac{1}{2}$ is $\\log 2$. $-\\log e^{-3}$ is $3$."
+    },
+    {
+      "id": "step.from-surprise",
+      "type": "mcq",
+      "prompt": "An outcome has the surprise $4$. What was its chance?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "quarter",
+          "label": "$\\frac{1}{4}$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The surprise of $\\frac{1}{4}$ is $\\log 4$, about $1.4$.",
+            "misconception": "You may have turned the number upside down.",
+            "hint": "What undoes the log?"
+          }
+        },
+        {
+          "id": "minus-four",
+          "label": "$-4$",
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A chance is never below $0$.",
+            "misconception": "You may have undone only the minus.",
+            "hint": "$\\log p(x)$ is $-4$. What undoes the log?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$e^{-4}$",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": -4,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "plus",
+          "label": "$e^4$",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$e^4$ is about $55$, but a chance is at most $1$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "$-\\log p(x) = 4$. What is $\\log p(x)$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "equation",
+          "left": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "variable": "x",
+          "solutions": [
+            {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": -4,
+                "den": 1
+              }
+            }
+          ]
+        }
+      },
+      "whyCorrect": "$-\\log p(x) = 4$ means $\\log p(x) = -4$. So $p(x)$ is $e^{-4}$, about $0.018$."
+    },
+    {
+      "id": "step.add",
+      "type": "story",
+      "prompt": "Surprises add up",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5. Dots labelled A, B and both sit on 0.7, on 2.3 and on 3.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0.7,
+            "label": "A"
+          },
+          {
+            "value": 2.3,
+            "label": "B"
+          },
+          {
+            "value": 3,
+            "label": "both"
+          }
+        ]
+      },
+      "body": [
+        "Two independent things happen. Their chances are multiplied: $0.5 \\cdot 0.1$ is $0.05$.",
+        "The log turns times into plus. So the surprises are added: about $0.7$ and $2.3$ make $3$. That feels right: two separate news items surprise you by the sum of both."
+      ],
+      "latex": "-\\log (ab) = -\\log a - \\log b"
+    },
+    {
+      "id": "step.two-news",
+      "type": "fill-number",
+      "prompt": "Two independent things happen. One has the surprise $1.2$, the other $0.5$. What is the surprise of both together?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 17,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.6$ is $1.2 \\cdot 0.5$.",
+            "misconception": "You may have multiplied. That is right for the chances, not for the surprises.",
+            "hint": "What does the log do with a product?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.7$ is $1.2 - 0.5$.",
+            "misconception": "You may have taken one away from the other.",
+            "hint": "Can both together surprise less than one alone?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.2$ is the larger one of the two.",
+            "misconception": "You may have thought that only the larger surprise counts.",
+            "hint": "Can the second one bring nothing at all?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the surprise of both.",
+        "misconception": "Chances and surprises follow different rules.",
+        "hint": "The chances are multiplied. What happens to their logs?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 5
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 17,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The chances are multiplied, so the surprises are added: $1.2 + 0.5 = 1.7$."
+    },
+    {
+      "id": "step.tenth",
+      "type": "story",
+      "prompt": "Ten times as rare",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots labelled 0.1, 0.01 and 0.001 sit on about 2.3, on 4.6 and on 6.9.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2.3,
+            "label": "0.1"
+          },
+          {
+            "value": 4.6,
+            "label": "0.01"
+          },
+          {
+            "value": 6.9,
+            "label": "0.001"
+          }
+        ]
+      },
+      "body": [
+        "The surprise of the chance $0.1$ is about $2.3$. How large is it for $0.01$? That is $0.1 \\cdot 0.1$, so $2.3$ is added once more.",
+        "Each time something gets ten times as rare, the surprise grows by about $2.3$. It grows step by step, while the chances shrink fast."
+      ],
+      "latex": "-\\log 0.01 \\approx 4.6"
+    },
+    {
+      "id": "step.halved",
+      "type": "mcq",
+      "prompt": "A model gave the real word the chance $0.2$. After a bad training run it gives only $0.1$. What happens to the surprise?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "doubles",
+          "label": "It doubles.",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Twice $-\\log 0.2$ is about $3.2$, but $-\\log 0.1$ is about $2.3$.",
+            "misconception": "You may have thought: half the chance, twice the surprise.",
+            "hint": "What does the log make of “divided by $2$”?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "It grows by $\\log 2$.",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 5
+                  }
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "two",
+          "label": "It grows by $2$.",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 5
+                  }
+                }
+              },
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The chance is divided by $2$, but the surprise is a log.",
+            "misconception": "You may have forgotten the log.",
+            "hint": "What does the log make of “divided by $2$”?"
+          }
+        },
+        {
+          "id": "tenth",
+          "label": "It grows by $0.1$.",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 5
+                  }
+                }
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.1$ is how much the chance changed.",
+            "misconception": "You may have compared the chances, not their logs.",
+            "hint": "What does the log make of “divided by $2$”?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              }
+            }
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 5
+                  }
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$0.1$ is $\\frac{0.2}{2}$. The log turns “divided by” into minus: $\\log 0.1 = \\log 0.2 - \\log 2$. The minus in front turns it around, so the surprise grows by $\\log 2$, about $0.69$."
+    },
+    {
+      "id": "step.loss",
+      "type": "story",
+      "prompt": "The loss is a surprise",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars for the word after “The sky is”. Blue: 0.7. Clear: 0.2. Falling: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "blue",
+            "probability": 0.7
+          },
+          {
+            "label": "clear",
+            "probability": 0.2
+          },
+          {
+            "label": "falling",
+            "probability": 0.1
+          }
+        ]
+      },
+      "body": [
+        "Now you know what the loss of a chatbot measures. For each real next word, it is the surprise of the model.",
+        "If “blue” comes, the loss is about $0.36$. If “falling” comes, it is about $2.3$. Training makes real texts less surprising for the model.",
+        "Of course a model feels nothing. “Surprise” is only a name for this number."
+      ],
+      "latex": "-\\log 0.7 \\approx 0.36"
+    },
+    {
+      "id": "step.best",
+      "type": "mcq",
+      "prompt": "Model A has a mean loss of $2.1$ for each word of a text. Model B has $1.8$ for the same words. What does that say?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5. Dots labelled A and B sit on 2.1 and on 1.8.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2.1,
+            "label": "A"
+          },
+          {
+            "value": 1.8,
+            "label": "B"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": "A gave the real words larger chances on the whole.",
+          "correct": false,
+          "feedback": {
+            "explanation": "A larger surprise belongs to smaller chances.",
+            "misconception": "You may have thought that more is better.",
+            "hint": "What does a high chance do to the surprise?"
+          }
+        },
+        {
+          "id": "share",
+          "label": "B guessed the right word in more cases.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The loss looks at the chances of the real words. It does not count right guesses.",
+            "misconception": "You may have mixed up the loss with a number of hits.",
+            "hint": "What is measured for each word?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "B was less surprised by this text.",
+          "correct": true
+        },
+        {
+          "id": "every",
+          "label": "B gave every single word a larger chance.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the means are known. For some words A may be better.",
+            "misconception": "You may have read a mean as a rule for each word.",
+            "hint": "What does a mean say about a single word?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Two means are given. The question is what they mean, not how to calculate them."
+      },
+      "whyCorrect": "The mean loss is the mean surprise. B has the smaller one, so on the whole the real words fitted better to its chances."
+    }
+  ]
+}

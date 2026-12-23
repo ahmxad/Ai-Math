@@ -1,0 +1,627 @@
+{
+  "id": "lesson.when-we-know",
+  "unitId": "unit.chance",
+  "nodeId": "node.when-we-know",
+  "metadata": {
+    "title": "When we know something",
+    "summary": "What you know changes the chance.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.both-happen"
+  ],
+  "objectives": [
+    {
+      "id": "objective.when-we-know-1",
+      "statement": "Read $P(A \\mid B)$ and find it in a table"
+    },
+    {
+      "id": "objective.when-we-know-2",
+      "statement": "Tell $P(A \\mid B)$ from $P(B \\mid A)$"
+    },
+    {
+      "id": "objective.when-we-know-3",
+      "statement": "Say on what the chance of the next word depends"
+    }
+  ],
+  "introducesSymbolId": "symbol.given",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.plus"
+  ],
+  "aiApplications": [
+    {
+      "title": "The next word, given the text",
+      "explanation": "A language model works out the chance of each word, given all the text before it that it can hold. That is why a clearer question often gets a better answer.",
+      "example": "After “The cat drinks”, “milk” may get $0.6$. After “In the morning I drink”, it may get much less."
+    }
+  ],
+  "bookSectionIds": [
+    "section.when-we-know"
+  ],
+  "steps": [
+    {
+      "id": "step.days",
+      "type": "story",
+      "prompt": "Twenty days",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 20 days. Row 1 is for mornings with clouds: 6 days with rain, 4 dry days. Row 2 is for mornings with a clear sky: 1 day with rain, 9 dry days.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "rain, dry",
+            "rows": [
+              [
+                6,
+                4
+              ],
+              [
+                1,
+                9
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Somebody wrote down the weather of $20$ days. Row $1$: the morning had clouds. Row $2$: the morning was clear. Column $1$: it rained later. Column $2$: it stayed dry.",
+        "It rained on $6 + 1 = 7$ of the $20$ days. If you know nothing else, the chance of rain is $\\frac{7}{20}$, or $0.35$."
+      ]
+    },
+    {
+      "id": "step.clouds",
+      "type": "story",
+      "prompt": "Now you see clouds",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 20 days. Row 1 is marked, for mornings with clouds: 6 days with rain, 4 dry days. Row 2 is for mornings with a clear sky: 1 and 9.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "rain, dry",
+            "rows": [
+              [
+                6,
+                4
+              ],
+              [
+                1,
+                9
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "You look out of the window: clouds. Now the clear mornings do not matter any more. Only row $1$ counts.",
+        "There were $10$ mornings with clouds, and on $6$ of them it rained later. So now the chance is $0.6$.",
+        "The upright line means “given”. Behind it stands what you know. Read it aloud: P of rain given clouds."
+      ],
+      "latex": "P(\\text{rain} \\mid \\text{clouds}) = \\frac{6}{10}"
+    },
+    {
+      "id": "step.morning-tea",
+      "type": "fill-number",
+      "prompt": "A café counts its guests. Row $1$: morning. Row $2$: evening. Column $1$: tea. Column $2$: coffee. What is $P(\\text{tea} \\mid \\text{morning})$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table. Row 1, morning: 3 and 9. Row 2, evening: 5 and 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "tea, coffee",
+            "rows": [
+              [
+                3,
+                9
+              ],
+              [
+                5,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 25,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.15$ is $3$ out of all $20$ guests.",
+            "misconception": "You may have counted the evening too.",
+            "hint": "We know that it is morning. Which row counts?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 375,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.375$ is $3$ out of the $8$ guests with tea.",
+            "misconception": "You may have used the column instead of the row.",
+            "hint": "What stands behind the line? Only these guests count."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.4$ is the share of tea among all guests.",
+            "misconception": "You may have ignored what we know.",
+            "hint": "We know that it is morning. Which row counts?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 75,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.75$ is the share of coffee in the morning.",
+            "misconception": "You may have taken the wrong column.",
+            "hint": "Which column is for tea?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the share of tea in the morning.",
+        "misconception": "It is easy to count too many guests.",
+        "hint": "Only row $1$ counts. How many guests are that? How many of them take tea?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 25,
+          "den": 100
+        }
+      },
+      "whyCorrect": "Only the morning counts: $3 + 9 = 12$ guests. $3$ of them take tea, and $\\frac{3}{12}$ is $0.25$."
+    },
+    {
+      "id": "step.swap",
+      "type": "story",
+      "prompt": "The order matters",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 20 days. Column 1 is marked, for days with rain: 6 with clouds in the morning, 1 with a clear morning. Column 2: 4 and 9.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "rain, dry",
+            "rows": [
+              [
+                6,
+                4
+              ],
+              [
+                1,
+                9
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "column": 1
+        }
+      },
+      "body": [
+        "Turn the question around: it rained. How likely were clouds in the morning? Now only column $1$ counts.",
+        "There were $7$ days with rain, and $6$ of them began with clouds. That is about $0.86$.",
+        "So the two sides of the line are not the same. $P(\\text{rain} \\mid \\text{clouds})$ was $0.6$."
+      ],
+      "latex": "P(\\text{clouds} \\mid \\text{rain}) = \\frac{6}{7}"
+    },
+    {
+      "id": "step.cough",
+      "type": "mcq",
+      "prompt": "A doctor says: “Nine out of ten people with this illness have a cough.” Which chance is this?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for people with this illness. Cough: 0.9. No cough: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "cough",
+            "probability": 0.9
+          },
+          {
+            "label": "no cough",
+            "probability": 0.1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "swapped",
+          "label": "$P(\\text{ill} \\mid \\text{cough})$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This asks: of all people with a cough, how many are ill? Most of them may only have a cold.",
+            "misconception": "You may have mixed up the two sides of the line.",
+            "hint": "Which group does the doctor look at? This group stands behind the line."
+          }
+        },
+        {
+          "id": "both",
+          "label": "$P(\\text{ill}, \\text{cough})$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This counts people with both among all people.",
+            "misconception": "You may have read “with” as “and”.",
+            "hint": "Which group does the doctor look at?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$P(\\text{cough} \\mid \\text{ill})$",
+          "correct": true
+        },
+        {
+          "id": "alone",
+          "label": "$P(\\text{cough})$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This counts everybody, also healthy people.",
+            "misconception": "You may have left out what we know.",
+            "hint": "Which group does the doctor look at?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which side of the line each part belongs on. Nothing is calculated."
+      },
+      "whyCorrect": "The doctor looks only at people who are ill. So “ill” is what we know, and it stands behind the line."
+    },
+    {
+      "id": "step.no-news",
+      "type": "story",
+      "prompt": "When it changes nothing",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for 20 days. Row 1, days with rain: 4 and 4. Row 2, dry days: 6 and 6.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "heads, tails",
+            "rows": [
+              [
+                4,
+                4
+              ],
+              [
+                6,
+                6
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "On each day somebody also threw a coin. Row $1$ is for rain, row $2$ for dry days. The columns are heads and tails.",
+        "With rain, $4$ of $8$ throws show heads. Of all $20$ throws, $10$ do. Both are one half. The rain tells nothing about the coin.",
+        "This is what independent means: what you know does not change the chance."
+      ],
+      "latex": "P(\\text{heads} \\mid \\text{rain}) = P(\\text{heads})"
+    },
+    {
+      "id": "step.snow",
+      "type": "mcq",
+      "prompt": "$P(\\text{late})$ is $0.2$, and $P(\\text{late} \\mid \\text{snow})$ is $0.5$. What do you know about the train?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. Late on any day: 0.2. Late on a day with snow: 0.5.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "late",
+            "probability": 0.2
+          },
+          {
+            "label": "late, given snow",
+            "probability": 0.5
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "half-snow",
+          "label": "It snows on half of the days when it is late.",
+          "correct": false,
+          "feedback": {
+            "explanation": "This would be the chance of snow, given late.",
+            "misconception": "You may have mixed up the two sides of the line.",
+            "hint": "What do we know here: the snow, or the late train?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "With snow it is late more often than usual.",
+          "correct": true
+        },
+        {
+          "id": "nothing",
+          "label": "Snow and a late train are independent.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then both numbers would be equal.",
+            "misconception": "You may have thought that two chances always belong to two separate things.",
+            "hint": "Does the snow change the chance?"
+          }
+        },
+        {
+          "id": "never",
+          "label": "Without snow it is never late.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.2$ is for all days, but nothing here says “never”.",
+            "misconception": "You may have thought that snow is the only reason.",
+            "hint": "What does the second number say?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Two given numbers are compared and put into words. Nothing is calculated."
+      },
+      "whyCorrect": "On a day with snow the chance is $0.5$, and on any day it is $0.2$. So the snow makes a late train more likely."
+    },
+    {
+      "id": "step.text",
+      "type": "story",
+      "prompt": "The text before",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars for the word after “The cat drinks”. Milk: 0.6. Water: 0.3. Coffee: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "milk",
+            "probability": 0.6
+          },
+          {
+            "label": "water",
+            "probability": 0.3
+          },
+          {
+            "label": "coffee",
+            "probability": 0.1
+          }
+        ]
+      },
+      "body": [
+        "For a chatbot, the text before is what it knows. So the text stands behind the line, and the next word stands in front.",
+        "After “In the morning I drink”, the same three words get other chances. Perhaps “coffee” gets the largest share.",
+        "For each text the chances make $1$ together. It is a new distribution every time."
+      ],
+      "latex": "P(\\text{milk} \\mid \\text{The cat drinks}) = 0.6"
+    },
+    {
+      "id": "step.good-night",
+      "type": "fill-number",
+      "prompt": "We count in many texts which word comes next. Row $1$: after “good”. Row $2$: after “every”. Column $1$: “morning”. Column $2$: “night”. Column $3$: another word. What is $P(\\text{night} \\mid \\text{good})$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table. Row 1, after good: 12, 8 and 20. Row 2, after every: 6, 2 and 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "morning, night, other",
+            "rows": [
+              [
+                12,
+                8,
+                20
+              ],
+              [
+                6,
+                2,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.8$ is $8$ out of the $10$ times that “night” appears.",
+            "misconception": "You may have used the column instead of the row.",
+            "hint": "We know that “good” stands before. Which row counts?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.4$ is $8$ out of $20$.",
+            "misconception": "You may have forgotten a column.",
+            "hint": "How often does “good” appear altogether?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.16$ is $8$ out of all $50$ words.",
+            "misconception": "You may have counted both rows.",
+            "hint": "We know that “good” stands before. Which row counts?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the share of “night” after “good”.",
+        "misconception": "It is easy to count too much or too little.",
+        "hint": "Add up row $1$ first. Which part of it is “night”?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 20,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 10
+        }
+      },
+      "whyCorrect": "“good” appears $12 + 8 + 20 = 40$ times. After it, “night” comes $8$ times. $\\frac{8}{40}$ is $0.2$."
+    },
+    {
+      "id": "step.longer-text",
+      "type": "mcq",
+      "prompt": "You add a sentence to your question. What changes for the next word of the chatbot?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars for one text: 0.6, 0.3 and 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "milk",
+            "probability": 0.6
+          },
+          {
+            "label": "water",
+            "probability": 0.3
+          },
+          {
+            "label": "coffee",
+            "probability": 0.1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "sum",
+          "label": "The sum of all chances",
+          "correct": false,
+          "feedback": {
+            "explanation": "The sum of a distribution is always $1$.",
+            "misconception": "You may have thought that more text means more chance.",
+            "hint": "What do all chances of a distribution make together?"
+          }
+        },
+        {
+          "id": "weights",
+          "label": "The weights of the model",
+          "correct": false,
+          "feedback": {
+            "explanation": "The weights change in training, not when you ask.",
+            "misconception": "You may have thought that the model learns from your question.",
+            "hint": "What stands behind the line?"
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing, because the words stay the same",
+          "correct": false,
+          "feedback": {
+            "explanation": "The words stay the same, but their chances depend on the text.",
+            "misconception": "You may have overlooked what stands behind the line.",
+            "hint": "What does the chatbot know now?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "How the chances are shared out",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what depends on the text before. Nothing is calculated."
+      },
+      "whyCorrect": "The text before stands behind the line. With another text, the words share the whole $1$ in another way."
+    }
+  ]
+}
