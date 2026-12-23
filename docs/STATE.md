@@ -143,6 +143,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Beginner: a first one read all 15 lessons, and a second, fresh one read all 15 again after the corrections. Neither found
     a High problem. A third, fresh one read the 14 lessons that changed after that: no High one, 3 Medium and 12 Low, all fixed.
     Solver and examiner read the changed questions again, in four rounds, until only Low findings were left.
+    On the phone: 9 of 9 checks with 265 tests, and 132 of 132 browser tests in 3.9 minutes. Lean on the laptop: 18 rules.
   - Examiner: six rounds, no Critical and no High finding. All Medium ones are fixed. Every question was read by a solver and
     an examiner in the form it has now: `npm run check:reviews`.
   - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed step again.
