@@ -4,7 +4,7 @@ An app to refine your maths skills related to Ai.
 **AI Math Quest** takes a complete beginner from zero mathematics to reading AI research papers. It is
 a free web app that installs on a phone and works offline, without an account or a server.
 
-Status: the foundation is ready and there are no lessons yet. See [PLAN.md](PLAN.md).
+Status: in development, with three pilot lessons. See [docs/STATE.md](docs/STATE.md).
 
 ## Development
 
@@ -28,7 +28,7 @@ npm run dev                       # http://localhost:5173
 
 | Command | What it does |
 |---|---|
-| `npm run check` | everything below except the browser tests, then a production build |
+| `npm run check` | everything below except the browser tests, and a production build |
 | `npm run typecheck` | TypeScript |
 | `npm run check:solid` | rejects Solid 1.x code |
 | `npm test` | unit and tooling tests |

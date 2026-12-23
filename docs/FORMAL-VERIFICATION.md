@@ -89,8 +89,6 @@ a lesson states it as a general rule and later lessons build on it. Then:
 3. add the claim with its content ids;
 4. run `npm run verify:lean`.
 
-The curriculum agent does not edit `formal/`. It asks for claims and links in `REQUESTS.md`.
-
 ## Troubleshooting
 
 - **Lean is not installed**: install elan as above.

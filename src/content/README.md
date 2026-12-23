@@ -1,6 +1,6 @@
 # Curriculum content
 
-Plain JSON, one entity per file. There is no lesson here yet: Phase 1 writes the first three.
+Plain JSON, one entity per file.
 
 | Location | Type in `src/contracts/curriculum.ts` |
 |---|---|

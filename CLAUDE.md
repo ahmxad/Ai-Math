@@ -4,7 +4,8 @@ An offline-first, mobile-first PWA that takes a complete beginner from zero math
 reading AI research papers. It teaches only the mathematics AI needs. Free, no account, no
 backend, no analytics, no ads.
 
-Current stage and next steps: [PLAN.md](PLAN.md).
+Where the project is now and what to do next: [docs/STATE.md](docs/STATE.md). Stages: [PLAN.md](PLAN.md).
+Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Read before you work
 
@@ -15,13 +16,14 @@ Current stage and next steps: [PLAN.md](PLAN.md).
 | write or change content | [docs/PEDAGOGY.md](docs/PEDAGOGY.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
 | write an answer key | [docs/MATH-VERIFICATION.md](docs/MATH-VERIFICATION.md) |
 | state a general theorem | [docs/FORMAL-VERIFICATION.md](docs/FORMAL-VERIFICATION.md) |
-| start or merge an agent | [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md) |
+| start a subagent or merge a branch | [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md) |
 | change a dependency | [docs/dependency-compatibility.md](docs/dependency-compatibility.md) |
 
 ## Commands
 
 `npm run setup` prepares a checkout and is required once in every new worktree.
-`npm run check` must pass before every commit; `npm run test:e2e` before every hand-off.
+`npm run check` must pass before every commit; `npm run test:e2e` before every
+merge into `main`.
 All scripts are in `package.json`.
 
 A `SessionStart` hook puts the Node.js version from `.nvmrc` on your `PATH`. If `node -v` still shows
@@ -114,7 +116,7 @@ A question marked `conceptual` must have nothing to calculate.
 
 - After the first visit everything works without a network. No runtime request to any other host:
   no CDN, remote font, API or analytics. The browser tests fail on one.
-- KaTeX, its CSS and its fonts are bundled. The app agent later subsets the WOFF2 math fonts.
+- KaTeX, its CSS and its fonts are bundled. Only WOFF2 is stored for offline use.
 - IndexedDB (through Dexie) is the primary storage. Progress never leaves the device except as a
   JSON file the learner exports, and importing one must be possible too.
 - Every saved record carries a schema version, and every schema change ships a migration.
@@ -135,35 +137,32 @@ A question marked `conceptual` must have nothing to calculate.
 
 ## F. Stages
 
-- **Phase 0**: foundation and draft contracts, version 0. Baseline commit `2fa3850`.
-- **Phase 1**: on `main`, one writer at a time. Claude B builds the app, then Claude C writes three real
-  lessons, then B integrates them and Claude A inspects.
-- **Approval gate**: the user tries the lessons on a phone. Stop until they explicitly approve.
-  Never claim or imply that this test happened when it did not.
-- **Phase 2**: contracts are frozen at version 1, then Claude creates two worktrees, `app` and
-  `lessons`, and integrates their work.
+The stages are in [PLAN.md](PLAN.md). Work through them without waiting for the user, on one branch
+per stage or level, and merge into local `main` only when all checks pass. Never start a level
+while the one before it fails the lesson gate. Feedback from the user takes priority over everything.
 
-From version 1 on, agents treat these as read-only: `src/contracts/**`, `scripts/**`, `docs/**`,
-`formal/**`, `tests/fixtures/**`, `tests/tooling/**`, `tests/setup-solid.ts`, `tests/e2e/**`,
-`.claude/**`, `CLAUDE.md`, `PLAN.md` and every root configuration file. The steps, the roles, who
-owns what and how to request a shared change are in [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md).
+Never claim or imply that the user tested something on a phone when they did not.
+
+From contract version 1 on, a change to `src/contracts/progress.ts` ships a migration and its test.
+Released ids are never renamed.
 
 ## G. Who does what
 
-- **Claude A**: inspector and independent quality gate. Read-only, never builds or repairs.
-- **Claude B**: app UI, frontend engineering and application infrastructure.
-- **Claude C**: curriculum, lessons, mathematics, SymPy checks and Lean proofs.
+One session owns the whole project: app, lessons, mathematics, proofs, tools and documents. It starts
+its own subagents for review and rework, at most three at a time, and is responsible for everything
+they produce. The user talks only to this session. Details:
+[docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md).
 
-Claude runs all routine operations: Node.js, setup, tests, builds, Git, branches, worktrees and
-integration. Never ask the user to run a command you can safely run yourself. Ask only for real
-decisions, such as trying the lessons on a phone and approving contracts.
+Claude runs all routine operations: Node.js, setup, tests, builds, Git and branches. Never ask the
+user to run a command you can safely run yourself. Make sensible decisions and record the ones that
+are not obvious in `docs/DECISIONS.md`.
 
-**Allowed without asking:** safe terminal commands, project-local dependencies, local commits,
-branches and worktrees, tests and builds, fixing defects, integrating agent branches locally.
+**Allowed without asking:** safe terminal commands, project-local dependencies, local commits and
+branches, merging into local `main`, tests and builds, fixing defects, editing any file in the repo.
 
 **Never without explicit approval:** pushing, deploying, changing GitHub settings, deleting user
-files, rewriting history (amend, rebase, squash, `reset --hard`, force-push), `clean -fd`, `sudo`,
-changing contracts once they are frozen, or skipping the pilot approval.
+files, deleting a branch or worktree with unmerged or uncommitted work, rewriting history (amend,
+rebase, squash, `reset --hard`, force-push), `clean -fd`, or `sudo`.
 
 ## H. Commits
 
@@ -179,5 +178,6 @@ Small, focused and working. One commit is one coherent change that is easy to re
 
 ## I. Reporting
 
-After each milestone, report: what works, each commit hash, the checks you ran with their actual
-results, known issues, changed files, branch and working tree status, and the next milestone.
+Update `docs/STATE.md` after every commit that changes the stage, the next action or a known problem.
+After each stage and level, send a short report: what works now, what was verified and with which
+result, what is still weak, and the commit hash.
