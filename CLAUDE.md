@@ -23,7 +23,8 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 `npm run setup` prepares a checkout and is required once in every new worktree.
 `npm run check` must pass before every commit; `npm run test:e2e` before every
-merge into `main`.
+merge into `main`. Heavy commands run on the phone: `npm run remote -- <command>`. What runs where is
+in [docs/STATE.md](docs/STATE.md).
 All scripts are in `package.json`.
 
 A `SessionStart` hook puts the Node.js version from `.nvmrc` on your `PATH`. If `node -v` still shows

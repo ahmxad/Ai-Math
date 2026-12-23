@@ -22,6 +22,8 @@ subagent produces. The user talks only to this session.
 
 ## Heavy jobs
 
+They run on the phone, except Lean: see "Where things run" in [STATE.md](STATE.md).
+
 Lean, a build and a browser suite are heavy. `npm run check` runs its own parts side by side; do not
 start a second heavy job beside it. The browser tests use fixed ports, so only one suite runs at a
 time. Reviewers work from files and screenshots, not from their own browser.
