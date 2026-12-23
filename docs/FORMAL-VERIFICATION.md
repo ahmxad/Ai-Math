@@ -8,7 +8,7 @@ Node.js or Python environments.
 |---|---|
 | SymPy | the answer to one exercise, such as 3 + 4 = 7 |
 | Lean | a rule that holds in general, an identity, a derivation used in several lessons |
-| Neither | trivial arithmetic needs no Lean proof; wording and pictures need a person |
+| Neither | trivial arithmetic needs no Lean proof; fresh AI reviewers check wording and pictures |
 
 ## Installation
 
@@ -65,8 +65,8 @@ three files.
    `Classical.choice`, `Quot.sound`), so a hole hidden in a dependency is found too;
 6. every content id in the claims exists.
 
-It does **not** show that the Lean theorem says the same as the sentence in the lesson. A person must
-compare them, conditions included.
+It does **not** show that the Lean theorem says the same as the sentence in the lesson. A fresh AI
+reviewer, the examiner of the [gate](LESSON-STANDARD.md#the-gate), compares them, conditions included.
 
 ## Claims
 
@@ -82,7 +82,8 @@ compare them, conditions included.
 ```
 
 `contentIds` holds lesson, step, section or symbol ids from `src/content`. Choose a claim for Lean when
-a lesson states it as a general rule and later lessons build on it. Then:
+a lesson states it as a general rule and later lessons build on it. The 18 claims are enough for now: new
+ones come only in levels 4 to 6. Then:
 
 1. add the theorem to the module for its subject in `formal/AiMath/`, with a doc comment;
 2. prefer a theorem Mathlib already has, and import only the modules you need;

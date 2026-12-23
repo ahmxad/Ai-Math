@@ -19,6 +19,9 @@ export function Home() {
       <Title />
       <h1 class="text-[2rem]">The maths behind AI, from zero</h1>
       <p class="mt-2 text-muted">Short lessons with pictures you can move. No maths needed to start.</p>
+      <p class="mt-2 text-base text-muted">
+        This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
+      </p>
 
       <Show when={lessons.length > 0} fallback={<p class="card mt-8 p-5">There are no lessons in this version yet.</p>}>
         <div class="mt-5 flex items-center gap-4">

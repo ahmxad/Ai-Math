@@ -162,7 +162,7 @@ async function checkShapes(files: readonly ContentFile[]): Promise<string[]> {
   }
 }
 
-const PILOT_LESSONS: ReadonlySet<string> = new Set(['lesson.slope-of-a-curve']);
+export const PILOT_LESSONS: ReadonlySet<string> = new Set(['lesson.slope-of-a-curve']);
 
 function checkMeaning(files: readonly ContentFile[], strict: boolean): string[] {
   const problems: string[] = [];

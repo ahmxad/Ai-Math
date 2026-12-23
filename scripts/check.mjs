@@ -11,6 +11,7 @@ const ALL = [
   'test',
   'validate:content',
   'check:methods',
+  'check:reviews',
   'verify:answers',
   'verify:sympy',
   'verify:lean',
