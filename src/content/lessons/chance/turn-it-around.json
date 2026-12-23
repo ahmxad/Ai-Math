@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.turn-it-around-1",
-      "statement": "Find $P(A \\mid B)$ when you know $P(B \\mid A)$"
+      "statement": "Turn $P(B \\mid A)$ around to get $P(A \\mid B)$"
     },
     {
       "id": "objective.turn-it-around-2",
@@ -38,7 +38,7 @@
   "aiApplications": [
     {
       "title": "Sorting spam",
-      "explanation": "A filter counts words in emails that people have sorted. Bayes’ rule turns the counts into the chance that a new email is spam. Simple filters treat the words as independent. That is not quite true, but it often works well enough.",
+      "explanation": "A filter counts words in emails that people have sorted. Bayes’ rule turns the counts into the chance that a new email is spam. Simple filters treat the words as independent inside spam, and inside good email. That is not quite true, but it often works well enough.",
       "example": "If $8$ of $10$ spam emails and $12$ of $90$ good emails have the word “prize”, an email with this word is spam with the chance $0.4$."
     }
   ],
@@ -151,7 +151,7 @@
     {
       "id": "step.emails",
       "type": "story",
-      "prompt": "How sure is the sign?",
+      "prompt": "Is it spam?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A table for 100 emails. Row 1, spam, is marked: 8 with the word prize, 2 without it. Row 2, good emails: 12 with it, 78 without it.",
@@ -176,7 +176,7 @@
         }
       },
       "body": [
-        "Spam is email that nobody asked for. Here are $100$ emails. Row $1$ is spam, row $2$ is good email. In column $1$ stand the emails with the word “prize”, in column $2$ the others.",
+        "Spam is email that nobody asked for. Here are $100$ emails, with made-up numbers. Row $1$ is spam, row $2$ is good email. Column $1$ counts the emails with the word “prize”, column $2$ the others.",
         "Of the $10$ spam emails, $8$ have the word. So the chance of “prize”, given spam, is $0.8$.",
         "Now a new email has the word “prize”. Is it spam with the chance $0.8$? What do you think?"
       ],
@@ -211,7 +211,8 @@
       },
       "body": [
         "We know that the word is there. So only column $1$ counts: $8 + 12 = 20$ emails. Only $8$ of them are spam.",
-        "The chance is $0.4$, not $0.8$. Few good emails have the word, but there are many more good emails than spam."
+        "If the new email is like these, its chance to be spam is $0.4$, not $0.8$.",
+        "Only a small part of the good emails has the word. But there are so many good emails that this part is $12$, more than the $8$."
       ],
       "latex": "P(\\text{spam} \\mid \\text{prize}) = \\frac{8}{20}"
     },
@@ -339,7 +340,7 @@
       "prompt": "Two ways to the same place",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78. The 8 at the top left is marked: spam, and with the word.",
+        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78. The 8 at the top left is marked: spam, and with the word. Its row and its column are shaded.",
         "interactive": false,
         "matrices": [
           {
@@ -362,8 +363,8 @@
         }
       },
       "body": [
-        "Often there is no table, only chances. The rule for “both” helps. You can begin with A, or with B.",
-        "Begin with spam: $0.1 \\cdot 0.8 = 0.08$. Begin with the word: $0.2 \\cdot 0.4 = 0.08$. Both ways lead to the same $8$ of $100$ emails.",
+        "Often there is no table, only chances. The rule for “both” helps. You can begin with A, or with B. Both must be able to happen.",
+        "Say A is spam, and B is the word. $10$ of $100$ emails are spam: $0.1$. $20$ of $100$ have the word: $0.2$. Begin with A: $0.1 \\cdot 0.8 = 0.08$. Begin with B: $0.2 \\cdot 0.4 = 0.08$. Both lead to the same $8$ emails.",
         "With letters: $P(A) \\cdot P(B \\mid A)$ is the same number as $P(B) \\cdot P(A \\mid B)$."
       ],
       "latex": "0.1 \\cdot 0.8 = 0.2 \\cdot 0.4"
@@ -393,7 +394,7 @@
         ]
       },
       "body": [
-        "Divide both sides by $P(B)$. This works when $P(B)$ is not zero. Now $P(A \\mid B)$ stands alone.",
+        "You know that $P(B) \\cdot P(A \\mid B)$ equals $P(A) \\cdot P(B \\mid A)$. Divide both by $P(B)$, which must not be zero. Now $P(A \\mid B)$ stands alone.",
         "This is Bayes’ rule. It turns a condition around: from “B given A” to “A given B”.",
         "Read it aloud: P of A given B equals P of A times P of B given A, over P of B."
       ],
@@ -419,7 +420,7 @@
         ]
       },
       "body": [
-        "Put in the numbers for the emails. $10$ of $100$ are spam: $P(\\text{spam}) = 0.1$. Of all $100$, $20$ have the word: $P(\\text{prize}) = 0.2$. Given spam, the word has the chance $0.8$.",
+        "Put in the numbers for the emails: $P(\\text{spam}) = 0.1$, $P(\\text{prize}) = 0.2$, and $P(\\text{prize} \\mid \\text{spam}) = 0.8$.",
         "Before you read the email, the chance of spam was $0.1$. After you see the word, it is $0.4$. What you see changes the chance."
       ],
       "latex": "\\frac{0.1 \\cdot 0.8}{0.2} = 0.4"
@@ -427,41 +428,41 @@
     {
       "id": "step.late",
       "type": "fill-number",
-      "prompt": "A train is late on some days: $P(\\text{late}) = 0.2$. When it is late, there is often snow: $P(\\text{snow} \\mid \\text{late}) = 0.4$. Snow falls on few days: $P(\\text{snow}) = 0.1$. Today there is snow. What is $P(\\text{late} \\mid \\text{snow})$?",
+      "prompt": "A train is late on some days: $P(\\text{late}) = 0.3$. When it is late, there is often snow: $P(\\text{snow} \\mid \\text{late}) = 0.5$. On all days together, $P(\\text{snow}) = 0.2$. Today there is snow. What is $P(\\text{late} \\mid \\text{snow})$?",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Three bars. Late: 0.2. Snow, given late: 0.4. Snow: 0.1.",
+        "altText": "Three bars. Late: 0.3. Snow, given late: 0.5. Snow: 0.2.",
         "interactive": false,
         "outcomes": [
           {
             "label": "late",
-            "probability": 0.2
+            "probability": 0.3
           },
           {
             "label": "snow, given late",
-            "probability": 0.4
+            "probability": 0.5
           },
           {
             "label": "snow",
-            "probability": 0.1
+            "probability": 0.2
           }
         ]
       },
       "answer": {
         "op": "rat",
-        "num": 8,
-        "den": 10
+        "num": 75,
+        "den": 100
       },
       "notation": "decimal",
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 8,
+            "num": 15,
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.08$ is the chance of both: late, and snow.",
+            "explanation": "$0.15$ is the chance of both: late, and snow.",
             "misconception": "You may have stopped after multiplying.",
             "hint": "We know that there is snow. By which chance do you still divide?"
           }
@@ -469,11 +470,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 4,
+            "num": 5,
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.4$ is the chance of snow, given late.",
+            "explanation": "$0.5$ is the chance of snow, given late.",
             "misconception": "You may have mixed up the two sides of the line.",
             "hint": "What do we know today: the snow, or the late train?"
           }
@@ -481,11 +482,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 2,
+            "num": 3,
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.2$ is the chance of a late train on any day.",
+            "explanation": "$0.3$ is the chance of a late train on any day.",
             "misconception": "You may have left out the snow.",
             "hint": "What do we know today?"
           }
@@ -493,11 +494,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 4,
-            "den": 100
+            "num": 1,
+            "den": 10
           },
           "feedback": {
-            "explanation": "$0.04$ is $0.1 \\cdot 0.4$.",
+            "explanation": "$0.1$ is $0.2 \\cdot 0.5$.",
             "misconception": "You may have taken the wrong chance in front.",
             "hint": "Which event do you want to know about? Its chance comes first."
           }
@@ -519,12 +520,12 @@
               "args": [
                 {
                   "op": "rat",
-                  "num": 2,
+                  "num": 3,
                   "den": 10
                 },
                 {
                   "op": "rat",
-                  "num": 4,
+                  "num": 5,
                   "den": 1
                 }
               ]
@@ -537,22 +538,22 @@
           },
           "right": {
             "op": "rat",
-            "num": 1,
+            "num": 2,
             "den": 10
           }
         },
         "expected": {
           "op": "rat",
-          "num": 8,
-          "den": 10
+          "num": 75,
+          "den": 100
         }
       },
-      "whyCorrect": "$0.2 \\cdot 0.4$ is $0.08$: late, and snow. Divide by the chance of snow: $\\frac{0.08}{0.1}$ is $0.8$."
+      "whyCorrect": "$0.3 \\cdot 0.5$ is $0.15$: late, and snow. Divide by the chance of snow: $\\frac{0.15}{0.2}$ is $0.75$."
     },
     {
       "id": "step.fever",
       "type": "spot-error",
-      "prompt": "$P(\\text{ill}) = 0.1$, $P(\\text{fever} \\mid \\text{ill}) = 0.6$ and $P(\\text{fever}) = 0.15$. Somebody works out $P(\\text{ill} \\mid \\text{fever})$. Which row has the mistake?",
+      "prompt": "$P(\\text{ill}) = 0.1$, $P(\\text{fever} \\mid \\text{ill}) = 0.6$ and $P(\\text{fever}) = 0.15$. Somebody turns the condition around, and then turns it back to check. Which row has the mistake?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Ill: 0.1. Fever, given ill: 0.6. Fever: 0.15.",
@@ -575,7 +576,7 @@
       "lines": [
         {
           "id": "both",
-          "latex": "P(\\text{ill}, \\text{fever}) = 0.1 \\cdot 0.6",
+          "latex": "P(\\text{ill}, \\text{fever}) = 0.1 \\cdot 0.6 = 0.06",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -612,47 +613,6 @@
             "explanation": "This row is right: first ill, then fever given ill.",
             "misconception": "You may have expected the chance $0.15$ here.",
             "hint": "What do the two chances in this row say?"
-          }
-        },
-        {
-          "id": "product",
-          "latex": "0.1 \\cdot 0.6 = 0.06",
-          "check": {
-            "kind": "numeric",
-            "expression": {
-              "op": "div",
-              "left": {
-                "op": "mul",
-                "args": [
-                  {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 10
-                  },
-                  {
-                    "op": "rat",
-                    "num": 6,
-                    "den": 1
-                  }
-                ]
-              },
-              "right": {
-                "op": "rat",
-                "num": 10,
-                "den": 1
-              }
-            },
-            "expected": {
-              "op": "rat",
-              "num": 6,
-              "den": 100
-            }
-          },
-          "isError": false,
-          "feedback": {
-            "explanation": "This row is right: six hundredths.",
-            "misconception": "You may have expected $0.6$. But a tenth of $0.6$ is smaller.",
-            "hint": "Look at what the last row divides by."
           }
         },
         {
@@ -756,6 +716,37 @@
               }
             }
           }
+        },
+        {
+          "id": "back",
+          "latex": "P(\\text{fever} \\mid \\text{ill}) = \\frac{0.06}{0.1}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 6,
+                "den": 100
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 6,
+              "den": 10
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: $\\frac{0.06}{0.1}$ is $0.6$, as given.",
+            "misconception": "You may have thought that the fever must stand below.",
+            "hint": "What stands behind the line here? Its chance stands below the fraction bar."
+          }
         }
       ],
       "verification": {
@@ -788,14 +779,14 @@
         ]
       },
       "body": [
-        "Early spam filters worked with this rule. People had sorted many emails. The filter counted how often each word stands in spam, and how often in good email.",
+        "Many early spam filters worked with this rule. People had sorted many emails. The filter counted how often each word stands in spam, and how often in good email.",
         "For a new email, it turned the chances around: from the words to the chance of spam. Many words together say more than one word."
       ]
     },
     {
       "id": "step.marked",
       "type": "mcq",
-      "prompt": "A program marks spam. It marks $9$ of $10$ spam emails. Now it has marked an email. What is the chance that this email is spam?",
+      "prompt": "A program looks for spam. It marks $9$ of $10$ spam emails. Now it has marked a new email. What is the chance that this email is spam?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1 without any dots.",
@@ -815,7 +806,7 @@
           "feedback": {
             "explanation": "That is the chance of a mark, given spam. The question is about spam, given a mark.",
             "misconception": "You may have mixed up the two sides of the line.",
-            "hint": "Which emails can have a mark? Only spam?"
+            "hint": "What do we know here: that it is spam, or that it is marked?"
           }
         },
         {
@@ -823,14 +814,14 @@
           "label": "$1$, because the email is marked",
           "correct": false,
           "feedback": {
-            "explanation": "Good emails can be marked too, by mistake.",
+            "explanation": "A mark is a sign, not a proof. A program makes mistakes.",
             "misconception": "You may have thought that the program is always right.",
-            "hint": "Which emails can have a mark? Only spam?"
+            "hint": "In the first table, was each email with the word “prize” spam?"
           }
         },
         {
           "id": "right",
-          "label": "Not clear, because good emails can be marked too",
+          "label": "Not clear, because spam may be rare",
           "correct": true
         },
         {
@@ -848,7 +839,7 @@
         "kind": "conceptual",
         "rationale": "The question asks which facts are missing. No number can be calculated."
       },
-      "whyCorrect": "The number $0.9$ is about spam, not about marked emails. We also need to know how common spam is, and how often a good email gets a mark."
+      "whyCorrect": "The number $0.9$ is about spam, not about marked emails. If spam is rare, many marked emails may be good ones, marked by mistake. So we must also know how common spam is, and how often a good email gets a mark."
     },
     {
       "id": "step.no-news",
