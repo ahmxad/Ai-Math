@@ -1,4 +1,4 @@
-import type { AxisRange, Expr, VisualSpec } from '../contracts/curriculum.ts';
+import type { AxisRange, Expr, Matrix, VisualSpec } from '../contracts/curriculum.ts';
 import { decimalsFor, evaluate, formatFraction, formatNumber, slopeAt, variablesIn, type Values } from './math.ts';
 
 export type VisualOf<K extends VisualSpec['kind']> = Extract<VisualSpec, { kind: K }>;
@@ -76,6 +76,15 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
     case 'function-machine':
       // Further away, a power such as 2^x would be rounded to zero, which it never is.
       return [{ id: visual.variable, label: 'Input', min: -5, max: 5, step: 1, initial: visual.input }];
+    case 'matrix-grid': {
+      const [first, second] = visual.matrices;
+      const columns = (visual.product && second ? second : first).rows[0].length;
+      const choice = (id: 'row' | 'column', label: string, max: number): Parameter[] =>
+        max > 1 ? [{ id, label, min: 1, max, step: 1, initial: visual.selected?.[id] ?? 1 }] : [];
+      // A list has places. Rows and columns are words for tables.
+      const isList = !visual.product && (first.rows.length === 1 || columns === 1);
+      return [...choice('row', isList ? 'Place' : 'Row', first.rows.length), ...choice('column', isList ? 'Place' : 'Column', columns)];
+    }
     default:
       return [];
   }
@@ -101,6 +110,10 @@ export function machineOutputs(visual: VisualOf<'function-machine'>, values: Val
   let value = values[visual.variable] ?? visual.input;
   return visual.machines.map(({ expression }) => (value = evaluate(expression, { [visual.variable]: value })));
 }
+
+/** Every row of the first table meets every column of the second. */
+export const matrixProduct = (left: Matrix['rows'], right: Matrix['rows']): number[][] =>
+  left.map(row => right[0].map((_, column) => row.reduce((sum, entry, index) => sum + entry * right[index]![column]!, 0)));
 
 /** Positions of the ball, from the start to the last step taken. */
 export function descentPath(visual: VisualOf<'gradient-descent'>, values: Values): number[] {
@@ -154,8 +167,11 @@ export function describe(visual: VisualSpec, values: Values): string {
     }
     case 'coordinate-plane':
     case 'vector-plane': {
-      const first = visual.kind === 'vector-plane' ? visual.vectors[0] : visual.points[0];
-      return `${along(values.x ?? first?.x ?? 0, 'right', 'left')}, ${along(values.y ?? first?.y ?? 0, 'up', 'down')}`;
+      const [first, second] = visual.kind === 'vector-plane' ? visual.vectors : visual.points;
+      const x = values.x ?? first?.x ?? 0;
+      const y = values.y ?? first?.y ?? 0;
+      const place = `${along(x, 'right', 'left')}, ${along(y, 'up', 'down')}`;
+      return visual.kind === 'vector-plane' && visual.score && second ? `${place}. The score is $${formatNumber(x * second.x + y * second.y)}$.` : place;
     }
     case 'derivative-tangent': {
       const x = values[visual.variable] ?? visual.at;
@@ -173,6 +189,19 @@ export function describe(visual: VisualSpec, values: Values): string {
       const outputs = machineOutputs(visual, values).map(value => `$${formatNumber(value)}$`);
       const between = outputs.slice(0, -1).map(output => `, then ${output}`);
       return `$${formatNumber(values[visual.variable] ?? visual.input)}$ goes in${between.join('')}, and ${outputs.at(-1)} comes out`;
+    }
+    case 'matrix-grid': {
+      const [first, second] = visual.matrices;
+      const row = values.row ?? visual.selected?.row ?? 1;
+      const column = values.column ?? visual.selected?.column ?? 1;
+      const entries = first.rows[row - 1]!;
+      if (!visual.product || !second) {
+        const isList = first.rows.length === 1 || entries.length === 1;
+        return `${isList ? `Place ${row * column}` : `Row ${row}, column ${column}`}: $${formatNumber(entries[column - 1]!)}$`;
+      }
+      const written = (value: number) => (value < 0 ? `(${formatNumber(value)})` : formatNumber(value));
+      const parts = entries.map((entry, index) => `${written(entry)} \\cdot ${written(second.rows[index]![column - 1]!)}`);
+      return `$${parts.join(' + ')} = ${formatNumber(matrixProduct(first.rows, second.rows)[row - 1]![column - 1]!)}$`;
     }
     default:
       return '';

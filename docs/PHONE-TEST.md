@@ -1,7 +1,7 @@
 # Trying the pilot on a phone
 
 What only a person with a real phone can tell. Nobody has done this yet: the results so far come from
-an emulated phone in Chromium. It takes about 40 minutes for all three lessons, or 10 for one.
+an emulated phone in Chromium. A lesson takes about 10 minutes. The three named below are enough.
 
 ## Open the app
 
@@ -19,9 +19,9 @@ Do the lessons as a learner would. Give a wrong answer on purpose now and then.
 
 1. **Number line** (lesson 1, first step). Drag the ball with your finger from 3 to 9. Does it stay under
    your finger all the way?
-2. **Arrow** (lesson 2, first step). Drag the tip. Then scroll the page with your finger beside the arrow.
+2. **Arrow** (“An arrow is a list”, first step). Drag the tip. Then scroll the page with your finger beside the arrow.
    Do both work?
-3. **Zoom** (lesson 3, step 6). Move the slider. Is it clear that the curve becomes straight?
+3. **Zoom** (“How steep is it right here?”, step 6). Move the slider. Is it clear that the curve becomes straight?
 4. **Reading.** Is any sentence hard to understand, too long, or strange? Note its step number, such as
    "lesson 2, step 8".
 5. **Buttons.** Did you ever tap the wrong thing, or tap twice because nothing seemed to happen?
@@ -39,5 +39,5 @@ Do the lessons as a learner would. Give a wrong answer on purpose now and then.
 For each problem: lesson and step number, what you did, what happened, and the phone and browser. A
 screenshot helps. "I did not understand this" is as useful as a bug.
 
-The most important question is not about bugs: **after lesson 3, can you explain in your own words what
+The most important question is not about bugs: **after “How steep is it right here?”, can you explain in your own words what
 a slope is, and how an AI uses it?**

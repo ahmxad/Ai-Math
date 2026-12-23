@@ -20,6 +20,7 @@ const DRAWN: readonly VisualSpec['kind'][] = [
   'derivative-tangent',
   'gradient-descent',
   'function-machine',
+  'matrix-grid',
 ];
 
 /** What is wrong with a step, in words for the person who writes lessons. */

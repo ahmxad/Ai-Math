@@ -40,7 +40,7 @@ test('a ball on the number line follows the finger all the way', async ({ page }
 });
 
 test('the tip of an arrow follows the finger, and the page still scrolls beside it', async ({ page }) => {
-  await page.goto('/lesson/arrows-and-matching');
+  await page.goto('/lesson/arrow-and-list');
   const plane = (await page.locator('main svg[role=img]').boundingBox())!;
   const oneStep = (plane.width * 264) / 300 / 7;
   await slideFinger(page, '.cursor-grab', { x: oneStep, y: -2 * oneStep });
@@ -53,7 +53,7 @@ test('the tip of an arrow follows the finger, and the page still scrolls beside 
 
 test('the part to drag is at least 44 pixels wide on the narrowest phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  for (const slug of ['steps-to-the-right', 'arrows-and-matching']) {
+  for (const slug of ['steps-to-the-right', 'arrow-and-list']) {
     await page.goto(`/lesson/${slug}`);
     const handle = (await page.locator('.cursor-grab').first().boundingBox())!;
     expect(Math.min(handle.width, handle.height)).toBeGreaterThanOrEqual(44);

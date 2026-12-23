@@ -102,6 +102,8 @@ test('match-pairs: a wrong pair explains itself, and matched pairs are numbered'
     found.find(({ textContent }) => textContent === label)!.click();
     flush();
   };
+  // Words and formulas of one label stay together: a second box would become a column of its own.
+  expect([...document.querySelectorAll('[role="group"] button')].map(({ children }) => children.length)).toEqual([1, 1, 1, 1]);
   tap('First column', '1 + 1');
   tap('Second column', '3');
   expect(status()).toContain('Not yet');

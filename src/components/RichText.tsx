@@ -31,8 +31,8 @@ export function RichText(props: { readonly text: string }) {
       {part => (
         <Show when={part().latex} fallback={part().text}>
           {formula => (
-            // As one block, a formula moves to the next line whole instead of breaking in the middle.
-            <span class="relative inline-block whitespace-nowrap">
+            // As one block, a formula moves to the next line whole. It breaks, after a sign, only if a line is too short for it.
+            <span class="relative inline-block">
               {part().before}
               <span class="sr-only">{speak(formula())}</span>
               <span aria-hidden="true" innerHTML={renderLatex(formula())} />

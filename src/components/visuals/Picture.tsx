@@ -5,7 +5,7 @@ import { describe, snap, visualParameters, type Parameter, type VisualOf } from 
 import { speakText } from '../../services/speech.ts';
 import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
-import { ArithmeticGroups, EquationBalance, FractionBars, FunctionMachines, NumberLine } from './basics.tsx';
+import { ArithmeticGroups, EquationBalance, FractionBars, FunctionMachines, MatrixGrid, NumberLine } from './basics.tsx';
 import { CoordinatePlane, DerivativeTangent, FunctionGraph, GradientDescent, VectorPlane } from './graphs.tsx';
 
 interface DrawingProps {
@@ -49,6 +49,7 @@ function Drawing(props: DrawingProps) {
       <Match when={as('function-machine')}>
         {visual => <FunctionMachines visual={visual()} values={props.values} />}
       </Match>
+      <Match when={as('matrix-grid')}>{visual => <MatrixGrid visual={visual()} values={props.values} />}</Match>
     </Switch>
   );
 }

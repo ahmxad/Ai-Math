@@ -15,11 +15,15 @@ export function parseText(source: string): TextPart[] {
 export const renderLatex = (latex: string, displayMode = false) =>
   katex.renderToString(latex, { displayMode, throwOnError: false, output: 'html' });
 
-const tokens = (latex: string) => latex.match(/\\[a-zA-Z]+|\S/g) ?? [];
+/** A table and a power of ten are one token each: neither "bmatrix" nor "10" says anything alone. */
+const tokens = (latex: string) => latex.replaceAll('\\times 10^', '\\tentimes^').match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
+
+/** Above a sum sign, on a turned table and on the letter R, what stands high is no power. */
+const NO_POWER = /(?<=\\sum_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)/g;
 
 /** The symbols that appear in a formula, in the order given. */
 export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): SymbolEntry[] {
-  const formula = tokens(latex).join(' ');
+  const formula = tokens(latex.replace(NO_POWER, ' ')).join(' ');
   return symbols.filter(symbol =>
     (symbol.foundIn ?? [symbol.latex]).some(piece => ` ${formula} `.includes(` ${tokens(piece).join(' ')} `)),
   );

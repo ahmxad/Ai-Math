@@ -6,19 +6,19 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0 and 1 are finished, passed the whole gate and are merged. Level 2 is **not started**.
-- **Branch:** all finished work is in `main`. Start the next level with `git switch -c level-2 main`.
-- **Next action:** level 2, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
+- **Stage:** 3, build the course. Levels 0, 1 and 2 are finished, passed the whole gate and are merged. Level 3 is **not started**.
+- **Branch:** all finished work is in `main`. Start the next level with `git switch -c level-3 main`.
+- **Next action:** level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
   need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
-  then merge into local `main` and report. Then levels 3 to 7, then Stages 4 and 5 of [PLAN.md](../PLAN.md).
+  then merge into local `main` and report. Then levels 4 to 7, then Stages 4 and 5 of [PLAN.md](../PLAN.md).
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
 - **Work that is not in `main`:** only the branch `authoring-tools`, with the scripts that write the lessons from a
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first.
-- **Pilot lessons:** `arrows-and-matching` and `slope-of-a-curve` stay on the map until levels 2 and 4 replace
-  them. Remove `PILOT_LESSONS` from `scripts/validate-content.ts` then.
+- **Pilot lesson:** `slope-of-a-curve` stays on the map until level 4 replaces it. Remove `PILOT_LESSONS` from
+  `scripts/validate-content.ts` then. Level 2 has replaced the other one, `arrows-and-matching`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
@@ -106,6 +106,25 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: some number lines beside a question say nothing about it, and symbol help sometimes
     names a meaning that comes later.
 
+- **Level 2, Vectors and matrices.** 20 lessons with 101 questions, each through the whole gate, and their summaries in
+  the Book.
+  - Checks: `npm run check` on the phone: 8 of 8 with 243 tests, 354 answers proved by SymPy and 3921 wrong methods tried on
+    322 questions of all levels. Lean on the laptop: 18 rules. `npm run test:e2e` on the phone: 114 of 114, 3.5 minutes.
+  - Solver: fresh ones answered all 100 questions of the first version, and later every question that changed, in five
+    rounds. Every answer matched.
+  - Beginner: a first one read all 20 lessons, and a second, fresh one read all 20 again after the corrections. Neither
+    found a High problem. All Medium findings are fixed.
+  - Examiner: the first round found 3 Critical and 3 High problems, most of them claims about AI that were too strong.
+    All are fixed. Rounds two to four found no Critical and no High one. Round five read the last three questions and
+    found one High problem: a wrong sentence in the help for the sum sign, now in the words that reviewer proposed. The
+    small wording fixes after round five were not read by another reviewer.
+  - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed lesson again after the last
+    change.
+  - Wrong methods: `npm run check:methods` is green for every question. Fresh teachers wrote the lists.
+  - Left on purpose, all Low: labels of arrows can cover a number on an axis; the graph paper of `distance` in
+    `corner-to-corner` has two steps in one box; some number lines beside a question say nothing about it;
+    `which-shapes-fit`, step 9, has three small ideas on one screen.
+
 ## Known problems
 
 - Stopping a browser test run by hand can leave its server on the phone. The next run then ends at once with
@@ -120,14 +139,13 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.
-- The pilot lessons have not passed the gate: they are too long and use symbols that no lesson teaches. Their
-  open Medium findings, to solve when they are split:
-  - `flat-place` and `pattern` print the slope live, so sliding finds the answer without understanding.
-  - `match-parts` and `wrong-slope` can be solved by copying digits or by picking the odd one out.
-  - No question asks for a score of zero, or for the slope of a road that goes down.
-  - The score rises with the length of an arrow, which contradicts "a big score is a good match" said before.
+- The pilot lesson `slope-of-a-curve` has not passed the gate: it is too long and uses symbols that no lesson teaches.
+  Its open Medium findings, to solve when level 4 splits it:
+  - `flat-place` prints the slope live, so sliding finds the answer without understanding.
+  - `wrong-slope` can be solved by picking the odd one out.
+  - No question asks for the slope of a road that goes down.
   - Curves up to height 25 are not drawn with one box for one step.
-  - The general rules they state are not listed in `rules`.
+  - The general rules it states are not listed in `rules`.
 
 ## Findings of the two reviews
 

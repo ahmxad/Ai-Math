@@ -1,0 +1,1842 @@
+{
+  "id": "lesson.longer-and-shorter",
+  "unitId": "unit.vectors",
+  "nodeId": "node.longer-and-shorter",
+  "metadata": {
+    "title": "Longer and shorter",
+    "summary": "A number times a vector stretches the arrow, or turns it around.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.trip-after-trip"
+  ],
+  "objectives": [
+    {
+      "id": "objective.longer-and-shorter-1",
+      "statement": "Multiply a vector by a number"
+    },
+    {
+      "id": "objective.longer-and-shorter-2",
+      "statement": "Say what a number above one, between zero and one, and below zero does to an arrow"
+    },
+    {
+      "id": "objective.longer-and-shorter-3",
+      "statement": "Work out how training changes a list of weights"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "Small moves in training",
+      "explanation": "Again and again in training, a model adds a small number times a list to its weights. The small number sets how large each change is. It is called the learning rate.",
+      "example": "With $0.1$ a weight moves by a tenth of the listed change. With $0.001$ it moves by a thousandth."
+    }
+  ],
+  "bookSectionIds": [
+    "section.longer-and-shorter"
+  ],
+  "steps": [
+    {
+      "id": "step.twice",
+      "type": "story",
+      "prompt": "The same trip twice",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Two arrows. The first goes from zero 2 right and 1 up. The second starts at its tip and is the same: 2 right and 1 up. Together they end 4 right and 2 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": 1,
+            "label": "once"
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "label": "again",
+            "from": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "body": [
+        "Take the same trip twice: $2$ right and $1$ up, and then again $2$ right and $1$ up.",
+        "Together this is $4$ right and $2$ up. Both entries have doubled. The direction is still the same."
+      ]
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "A number times a list",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Two arrows from zero in the same direction. The short one goes 2 right and 1 up. The long one goes 4 right and 2 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": 1,
+            "label": "$v$"
+          },
+          {
+            "x": 4,
+            "y": 2,
+            "label": "$2v$"
+          }
+        ]
+      },
+      "body": [
+        "Write $2$ in front of the list. The number multiplies every entry.",
+        "With a letter we leave out the dot, as before: $2v$ is two times the vector $v$."
+      ],
+      "latex": "2 \\cdot [2, 1] = [4, 2]"
+    },
+    {
+      "id": "step.three-times",
+      "type": "mcq",
+      "prompt": "What is $3 \\cdot [-2, 4]$?",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow from zero, 2 steps left and 4 steps up.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": -2,
+            "y": 4,
+            "label": "$[-2, 4]$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$[-6, 12]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "only-first",
+          "label": "$[-6, 4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here only the first entry was multiplied.",
+            "misconception": "You may have stopped after the first entry.",
+            "hint": "The whole trip is taken three times. What happens to the way up?"
+          }
+        },
+        {
+          "id": "added",
+          "label": "$[1, 7]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$1$ is $-2 + 3$, and $7$ is $4 + 3$.",
+            "misconception": "You may have added $3$ to each entry.",
+            "hint": "Three times the same trip: how far left do you go?"
+          }
+        },
+        {
+          "id": "no-sign",
+          "label": "$[6, 12]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This arrow goes to the right.",
+            "misconception": "You may have dropped the minus sign.",
+            "hint": "Three times $2$ steps to the left: on which side are you?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -2,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 4,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "Multiply both entries by $3$: $3 \\cdot (-2)$ is $-6$, and $3 \\cdot 4$ is $12$."
+    },
+    {
+      "id": "step.shorter",
+      "type": "story",
+      "prompt": "Shorter, down to nothing",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Two arrows from zero in the same direction. The long one goes 4 right and 2 up. The short one goes 2 right and 1 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 4,
+            "y": 2,
+            "label": "$v$"
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "label": "$0.5v$"
+          }
+        ]
+      },
+      "body": [
+        "A number between $0$ and $1$ makes the arrow shorter. Half of $[4, 2]$ is $[2, 1]$.",
+        "Zero times a vector has only zeros as entries. No trip is left."
+      ],
+      "latex": "0.5 \\cdot [4, 2] = [2, 1]"
+    },
+    {
+      "id": "step.turn",
+      "type": "story",
+      "prompt": "A number below zero turns the arrow",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Two arrows from zero in opposite directions. v goes 3 right and 1 up. Minus v goes 3 left and 1 down.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 1,
+            "label": "$v$"
+          },
+          {
+            "x": -3,
+            "y": -1,
+            "label": "$-v$"
+          }
+        ]
+      },
+      "body": [
+        "Multiply by $-1$, and every entry changes its sign. The arrow is as long as before, but it points the opposite way.",
+        "Multiply by $-2$, and it turns around and gets twice as long: $[-6, -2]$."
+      ],
+      "latex": "-1 \\cdot [3, 1] = [-3, -1]"
+    },
+    {
+      "id": "step.results",
+      "type": "match-pairs",
+      "prompt": "Let $v = [2, -4]$. Match each product with its list.",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow from zero, 2 steps right and 4 steps down.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": -4,
+            "label": "$v$"
+          }
+        ]
+      },
+      "pairs": [
+        {
+          "id": "double",
+          "left": "$2v$",
+          "right": "$[4, -8]$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -4,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -8,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "minus",
+          "left": "$-v$",
+          "right": "$[-2, 4]$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -4,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "half",
+          "left": "$0.5v$",
+          "right": "$[1, -2]$",
+          "leftValue": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -4,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "minus-half",
+          "left": "$-0.5v$",
+          "right": "$[-1, 2]$",
+          "leftValue": {
+            "op": "div",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "var",
+                            "name": "t"
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": -4,
+                          "den": 1
+                        },
+                        {
+                          "op": "pow",
+                          "base": {
+                            "op": "var",
+                            "name": "t"
+                          },
+                          "exponent": {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "minus",
+          "rightPairId": "minus-half",
+          "feedback": {
+            "explanation": "$[-1, 2]$ is turned around, but it is also shorter.",
+            "misconception": "You may have looked only at the signs.",
+            "hint": "Does $-v$ change how long the arrow is?"
+          }
+        },
+        {
+          "leftPairId": "half",
+          "rightPairId": "minus-half",
+          "feedback": {
+            "explanation": "$[-1, 2]$ points the opposite way.",
+            "misconception": "You may have looked only at the size.",
+            "hint": "Is $0.5$ above or below zero?"
+          }
+        },
+        {
+          "leftPairId": "minus-half",
+          "rightPairId": "half",
+          "feedback": {
+            "explanation": "$[1, -2]$ points the same way as $v$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What does a number below zero do to the arrow?"
+          }
+        },
+        {
+          "leftPairId": "double",
+          "rightPairId": "minus",
+          "feedback": {
+            "explanation": "$[-2, 4]$ is as long as $v$.",
+            "misconception": "You may have mixed up twice and minus.",
+            "hint": "Two times $2$ is the first entry."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This is not the same list.",
+        "misconception": "Two things can change: the size and the direction.",
+        "hint": "Multiply the first entry, $2$, by the number in front."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "Every entry is multiplied by the number in front. $2$ doubles, $0.5$ halves, and a minus turns both signs around."
+    },
+    {
+      "id": "step.find-number",
+      "type": "fill-number",
+      "prompt": "A number times $[3, -2]$ is $[-12, 8]$. What is the number?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. Before: 3, minus 2. After: minus 12, 8.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "before",
+            "rows": [
+              [
+                3,
+                -2
+              ]
+            ]
+          },
+          {
+            "label": "after",
+            "rows": [
+              [
+                -12,
+                8
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4 \\cdot 3$ is $12$, not $-12$.",
+            "misconception": "You may have looked only at the size.",
+            "hint": "Does the arrow point the same way as before?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3 - 15$ is $-12$. But this does not work for the second entry.",
+            "misconception": "You may have looked for a number to add.",
+            "hint": "The same number multiplies both entries."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2 + 10$ is $8$. But this does not work for the first entry.",
+            "misconception": "You may have looked for a number to add.",
+            "hint": "The same number multiplies both entries."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This number does not give $[-12, 8]$.",
+        "misconception": "It has to work for both entries.",
+        "hint": "Three times which number is $-12$?"
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": -12,
+          "den": 1
+        },
+        "variable": "x",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "$-4 \\cdot 3$ is $-12$, and $-4 \\cdot (-2)$ is $8$. The same number works for both."
+    },
+    {
+      "id": "step.direction",
+      "type": "story",
+      "prompt": "All arrows on one line",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "Three arrows from zero on one straight line. v goes 1 right and 2 up. 2v goes 2 right and 4 up. Minus v goes 1 left and 2 down.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 1,
+            "y": 2,
+            "label": "$v$"
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "label": "$2v$"
+          },
+          {
+            "x": -1,
+            "y": -2,
+            "label": "$-v$"
+          }
+        ]
+      },
+      "body": [
+        "Take one vector and multiply it by all kinds of numbers. All these arrows lie on one straight line through zero.",
+        "With a number above zero, the direction stays exactly the same. Only the length changes. With a number below zero, the arrow points the opposite way."
+      ]
+    },
+    {
+      "id": "step.same-direction",
+      "type": "mcq",
+      "prompt": "Which vector points in exactly the same direction as $[2, 3]$?",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow from zero, 2 steps right and 3 steps up.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 2,
+            "y": 3,
+            "label": "$[2, 3]$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$[8, 12]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "sqrt",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "added",
+          "label": "$[5, 6]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "sqrt",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "No number times $[2, 3]$ gives $[5, 6]$. For $5$ it must be $2.5$, but $2.5 \\cdot 3$ is $7.5$.",
+            "misconception": "You may have added the same number to both entries.",
+            "hint": "Which number do you multiply by?"
+          }
+        },
+        {
+          "id": "opposite",
+          "label": "$[-4, -6]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": -4,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": -6,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "sqrt",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": -4,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": -6,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This arrow lies on the same line, but it points the opposite way.",
+            "misconception": "You may have looked only at the size of the numbers.",
+            "hint": "What does a minus sign do to a direction?"
+          }
+        },
+        {
+          "id": "swapped",
+          "label": "$[15, 10]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 15,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "sqrt",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 15,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This arrow goes further right than up.",
+            "misconception": "You may have thought that the order does not matter.",
+            "hint": "Does $[2, 3]$ go further right or further up?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "right": {
+              "op": "sqrt",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "expected": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 13,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "$4 \\cdot [2, 3]$ is $[8, 12]$. The number $4$ is above zero, so the direction stays the same."
+    },
+    {
+      "id": "step.update",
+      "type": "story",
+      "prompt": "How training changes weights",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The weights are 2 and 1. The change is 10 and minus 20.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "weights",
+            "rows": [
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "change",
+            "rows": [
+              [
+                10,
+                -20
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The weights of a model form a list. In training, a program works out a second list: how each weight should change.",
+        "It does not follow that list fully. It takes only a small part, such as $0.1$ of it, and adds this to the weights. Then it starts again.",
+        "Here $0.1 \\cdot [10, -20]$ is $[1, -2]$. This is added to the weights $[2, 1]$."
+      ],
+      "latex": "[2, 1] + 0.1 \\cdot [10, -20] = [3, -1]"
+    },
+    {
+      "id": "step.new-weight",
+      "type": "fill-number",
+      "prompt": "The weights are $[5, 1]$ and the change is $[20, -30]$. Add $0.1$ times the change to the weights. What is the new second weight?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The weights are 5 and 1. The change is 20 and minus 30.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "weights",
+            "rows": [
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "change",
+            "rows": [
+              [
+                20,
+                -30
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is $1 + 3$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What is $0.1 \\cdot (-30)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -29,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-29$ is $1 - 30$.",
+            "misconception": "You may have added the whole change.",
+            "hint": "Take only $0.1$ of the change first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is the new first weight.",
+            "misconception": "You may have looked at the first place.",
+            "hint": "Which numbers stand at the second place?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ is only the change.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Add this to the old weight."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new second weight.",
+        "misconception": "There are two things to do: first multiply, then add.",
+        "hint": "What is $0.1 \\cdot (-30)$? Add it to $1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": -30,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$0.1 \\cdot (-30)$ is $-3$. And $1 + (-3)$ is $-2$."
+    }
+  ]
+}

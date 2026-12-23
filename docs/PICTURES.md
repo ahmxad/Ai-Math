@@ -18,17 +18,24 @@ lesson and fails when a lesson uses something the app cannot show.
 | `arithmetic-groups` | `group-1`, `group-2`, …: the size of each group | 2 + 3 = 5 | See below. |
 | `equation-balance` | the `variable`, 0 to 10 | Left 3, right 5. The right side is heavier. | Drawn level when not interactive. |
 | `coordinate-plane` | `x`, `y`: the first point | 3 right, 2 up | Whole steps. `joined` draws lines between the points. |
-| `vector-plane` | `x`, `y`: the first arrow | 3 right, 2 up | Arrows start at zero, or at `from`. Up to four colours. The movable one shows its two numbers as a dotted path. |
+| `vector-plane` | `x`, `y`: the first arrow | 3 right, 2 up | Arrows start at zero, or at `from`. Up to four colours. The movable one shows its two numbers as a dotted path. An arrow that a shorter one covers is drawn wide. With `score: true` the sentence adds the dot product of the first two arrows. |
 | `function-graph` | the `variable`: a point on the first function | At x = 2 the height is 4 | Up to three functions. |
 | `derivative-tangent` | the `variable`: where the line touches | At x = 1 the slope is 2 | Shows one unit to the right and the slope as a dotted triangle. A slider lab with the parameter `zoom` moves closer to the point instead. |
 | `gradient-descent` | `steps`: from 0 to `steps` | After 2 moves: x = 1, height 1 | The height range comes from the curve. |
 | `function-machine` | the `variable`: what goes in, from -5 to 5 | 3 goes in, then 4, and 8 comes out | One row for each machine: in on the left, out on the right. The output of a row goes into the next. |
+| `matrix-grid` | `row`, `column`: what is chosen, counted from 1 | Row 2, column 1: 3 | See below. |
+
+`matrix-grid` draws one or more tables of numbers between square brackets. A vector is a table with one row or one
+column. A chosen row or column is tinted, and the entry where both meet has a ring. With `product: true` there are
+exactly two tables: the app multiplies them, draws the result behind them, and the sentence shows the calculation of
+the chosen entry. For a question, give `matrices` without `product`: then no result is drawn. Up to eight
+columns fit next to each other at 320 px.
 
 `arithmetic-groups` draws dots in rows of five. `add` shows the groups with a plus between them.
 `subtract` crosses out dots of the first group: `[7, 2]` is seven dots with two crossed out.
 `multiply` and `divide` show equal groups: `[3, 3]` is two groups of three.
 
-`matrix-grid`, `probability-chart`, `neural-network` and `attention` are not drawn yet.
+`probability-chart`, `neural-network` and `attention` are not drawn yet.
 
 ## Slider labs
 
