@@ -90,7 +90,7 @@ export type AnswerCheck =
 
 /**
  * How we know an answer key is right. `conceptual` is only for questions that have
- * nothing to calculate; `rationale` states why the key is correct, for human review.
+ * nothing to calculate; `rationale` states why the key is correct, for the reviewers.
  */
 export type Verification =
   | { readonly kind: 'machine'; readonly check: AnswerCheck }

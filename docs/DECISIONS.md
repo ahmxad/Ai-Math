@@ -66,7 +66,7 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Heavy work runs on a phone over USB** (`scripts/remote-run.sh`). It gets a copy without `.git`, so nothing can be
   committed there. The run uses a terminal (`ssh -tt`), because only then do its processes end when the laptop side
   stops. There are two locks: one here for the whole run, one there for a run that lost its connection.
-- **Wrong methods are tried by a script and by a person's list** (`npm run check:methods`). The script alone cannot
+- **Wrong methods are tried by a script and by a list that a fresh AI teacher writes** (`npm run check:methods`). The script alone cannot
   see how a learner reads a picture or guesses by looks. Reviewers alone miss slips: the first run
   found questions that two rounds of review had passed. An exception needs a written reason, so that it can be judged.
 - **18 Lean claims are enough until level 4** (the user's decision). Levels 2 and 3 are proved by SymPy alone.
