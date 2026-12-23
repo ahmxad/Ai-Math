@@ -27,6 +27,7 @@
   "introducesSymbolId": "symbol.max",
   "usesSymbolIds": [
     "symbol.brackets",
+    "symbol.decimal-point",
     "symbol.dot",
     "symbol.equals",
     "symbol.function",
@@ -497,7 +498,7 @@
     {
       "id": "step.neuron-off",
       "type": "fill-number",
-      "prompt": "A neuron with ReLU has the weight $-3$ and the bias $4$. The input is $2$. What comes out?",
+      "prompt": "A neuron with ReLU has the weight $0.5$ and the bias $-3$. The input is $4$. What comes out?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
@@ -518,25 +519,13 @@
         {
           "value": {
             "op": "rat",
-            "num": -2,
+            "num": -1,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is what you get before ReLU.",
-            "misconception": "You may have forgotten the last step.",
+            "explanation": "$-1$ is what you get before ReLU.",
+            "misconception": "You may have forgotten ReLU at the end.",
             "hint": "Is this number above zero? What does ReLU do with it?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 10,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$10$ is $3 \\cdot 2 + 4$.",
-            "misconception": "You may have lost the minus sign of the weight.",
-            "hint": "What is $-3 \\cdot 2$?"
           }
         },
         {
@@ -546,15 +535,27 @@
             "den": 1
           },
           "feedback": {
+            "explanation": "$2$ is $0.5 \\cdot 4$, without the bias.",
+            "misconception": "You may have forgotten the bias.",
+            "hint": "What is $2 - 3$? And what does ReLU do with it?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
             "explanation": "ReLU does not turn a number around.",
             "misconception": "You may have taken the absolute value.",
-            "hint": "Which is larger, $0$ or $-2$?"
+            "hint": "Which is larger, $0$ or $-1$?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not what this neuron gives.",
-        "misconception": "There are three steps here.",
+        "misconception": "There are several calculations here.",
         "hint": "Weight times input, plus bias. Then take the larger of $0$ and this number."
       },
       "check": {
@@ -568,29 +569,27 @@
               "den": 1
             },
             {
-              "op": "add",
-              "args": [
-                {
-                  "op": "mul",
-                  "args": [
-                    {
-                      "op": "rat",
-                      "num": -3,
-                      "den": 1
-                    },
-                    {
-                      "op": "rat",
-                      "num": 2,
-                      "den": 1
-                    }
-                  ]
-                },
-                {
-                  "op": "rat",
-                  "num": 4,
-                  "den": 1
-                }
-              ]
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 2
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
             }
           ]
         },
@@ -600,7 +599,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$-3 \\cdot 2 + 4$ is $-2$. That is below zero, so ReLU makes it $0$."
+      "whyCorrect": "$0.5 \\cdot 4 - 3$ is $-1$. That is below zero, so ReLU makes it $0$."
     },
     {
       "id": "step.neuron-on",

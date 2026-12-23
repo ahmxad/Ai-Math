@@ -563,24 +563,23 @@
         },
         {
           "id": "minus",
-          "label": "$7 - e$",
+          "label": "$-\\log 7$",
           "value": {
-            "op": "sub",
-            "left": {
-              "op": "rat",
-              "num": 7,
-              "den": 1
-            },
-            "right": {
-              "op": "const",
-              "name": "e"
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              }
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "This would undo $x$ plus $e$.",
-            "misconception": "You may have taken $e$ away from both sides.",
-            "hint": "Here $x$ stands on top. What undoes “$e$ to the power of”?"
+            "explanation": "With this number, $e^x$ is $\\frac{1}{7}$.",
+            "misconception": "You may have thought of the loss, which has a minus in front.",
+            "hint": "Must $x$ be above or below zero, so that $e^x$ is $7$?"
           }
         }
       ],
@@ -656,9 +655,9 @@
       "latex": "-\\log 0.1 \\approx 2.30"
     },
     {
-      "id": "step.best-model",
+      "id": "step.worst-model",
       "type": "mcq",
-      "prompt": "Three models guess the next word. The real word had the chance $0.3$ in model A, $0.05$ in model B and $0.6$ in model C. Which model has the smallest loss?",
+      "prompt": "Three models guess the next word. The real word had the chance $0.3$ in model A, $0.05$ in model B and $0.6$ in model C. Which model has the largest loss?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1. Dots labelled A, B and C sit on 0.3, on 0.05 and on 0.6.",
@@ -685,22 +684,6 @@
       },
       "choices": [
         {
-          "id": "c",
-          "label": "Model C",
-          "value": {
-            "op": "neg",
-            "arg": {
-              "op": "log",
-              "arg": {
-                "op": "rat",
-                "num": 3,
-                "den": 5
-              }
-            }
-          },
-          "correct": true
-        },
-        {
           "id": "b",
           "label": "Model B",
           "value": {
@@ -714,11 +697,27 @@
               }
             }
           },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "Model C",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 5
+              }
+            }
+          },
           "correct": false,
           "feedback": {
-            "explanation": "A tiny chance gives a large loss, here about $3$.",
-            "misconception": "You may have thought that a small chance means a small loss.",
-            "hint": "Which model came closest to saying “surely”?"
+            "explanation": "Its loss is only about $0.5$, because the real word had a large chance.",
+            "misconception": "You may have thought that a large chance means a large loss.",
+            "hint": "Which model was furthest from saying “surely”?"
           }
         },
         {
@@ -737,9 +736,9 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its loss is about $1.2$. Another model did better.",
+            "explanation": "Its loss is about $1.2$. Another model did worse.",
             "misconception": "You may have taken the model in the middle.",
-            "hint": "Which model came closest to saying “surely”?"
+            "hint": "Which model was furthest from saying “surely”?"
           }
         }
       ],
@@ -748,7 +747,7 @@
         "check": {
           "kind": "numeric",
           "expression": {
-            "op": "min",
+            "op": "max",
             "args": [
               {
                 "op": "neg",
@@ -791,14 +790,14 @@
               "op": "log",
               "arg": {
                 "op": "rat",
-                "num": 3,
-                "den": 5
+                "num": 1,
+                "den": 20
               }
             }
           }
         }
       },
-      "whyCorrect": "The larger the chance of the real word, the smaller the loss. $0.6$ is the largest chance."
+      "whyCorrect": "The smaller the chance of the real word, the larger the loss. $0.05$ is the smallest chance, and its loss is about $3$."
     },
     {
       "id": "step.minus",
