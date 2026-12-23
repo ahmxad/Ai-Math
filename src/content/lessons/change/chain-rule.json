@@ -46,7 +46,7 @@
     {
       "title": "One weight and a squared error",
       "explanation": "A model predicts a number, and the loss is the squared error. The chain rule gives the slope for the weight: twice the error, times the input.",
-      "example": "Input $4$, weight $1$, right answer $9$: the error is $-5$, and the slope is $-40$."
+      "example": "Input $4$, weight $2$, right answer $11$: the error is $-3$, and the slope is $-24$."
     }
   ],
   "bookSectionIds": [
@@ -1165,18 +1165,18 @@
       },
       "lines": [
         {
-          "id": "square",
-          "latex": "y = (4x)^2, \\quad \\frac{dy}{dx} = 32x",
+          "id": "log",
+          "latex": "y = \\log(5x), \\quad \\frac{dy}{dx} = \\frac{1}{x}",
           "check": {
             "kind": "derivative",
             "expression": {
-              "op": "pow",
-              "base": {
+              "op": "log",
+              "arg": {
                 "op": "mul",
                 "args": [
                   {
                     "op": "rat",
-                    "num": 4,
+                    "num": 5,
                     "den": 1
                   },
                   {
@@ -1184,34 +1184,27 @@
                     "name": "x"
                   }
                 ]
-              },
-              "exponent": {
-                "op": "rat",
-                "num": 2,
-                "den": 1
               }
             },
             "variable": "x",
             "expected": {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 32,
-                  "den": 1
-                },
-                {
-                  "op": "var",
-                  "name": "x"
-                }
-              ]
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "var",
+                "name": "x"
+              }
             }
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $2 \\cdot 4x \\cdot 4$ is $32x$.",
-            "misconception": "You may have expected $8x$.",
-            "hint": "The outside gives $2 \\cdot 4x$. What does the inside give?"
+            "explanation": "This row is true: $\\frac{1}{5x} \\cdot 5$ is $\\frac{1}{x}$.",
+            "misconception": "You may have expected a $5$ in the result.",
+            "hint": "The outside gives $\\frac{1}{5x}$. What does the inside give?"
           }
         },
         {
@@ -1268,7 +1261,7 @@
           "isError": false,
           "feedback": {
             "explanation": "This row is true: the outside stays, the inside gives $4$.",
-            "misconception": "You may have expected the $4$ to come down and get smaller by $1$.",
+            "misconception": "You may have used the rule for powers and expected $4x - 1$ on top.",
             "hint": "Does the $x$ stand below or on top?"
           }
         },
@@ -1518,7 +1511,7 @@
     {
       "id": "step.weight",
       "type": "fill-number",
-      "prompt": "A model with one weight $w$ predicts $4w$. The right answer is $9$, so the loss is $(4w - 9)^2$. What is the slope of the loss at $w = 1$?",
+      "prompt": "A model with one weight $w$ predicts $4w$. The right answer is $11$, so the loss is $(4w - 11)^2$. What is the slope of the loss at $w = 2$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 60 to 60, with a number at every twentieth step. There are no dots.",
@@ -1532,42 +1525,42 @@
       },
       "answer": {
         "op": "rat",
-        "num": -40,
+        "num": -24,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": -10,
+            "num": -6,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-10$ is $2 \\cdot (-5)$, the slope of the outside.",
+            "explanation": "$-6$ is $2 \\cdot (-3)$, the slope of the outside.",
             "misconception": "You may have forgotten the inside.",
-            "hint": "How much does $4w - 9$ change when $w$ grows by $1$?"
+            "hint": "How much does $4w - 11$ change when $w$ grows by $1$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 40,
+            "num": 24,
             "den": 1
           },
           "feedback": {
-            "explanation": "The prediction $4$ is too small. A larger weight makes the loss smaller.",
+            "explanation": "The prediction $8$ is too small. A larger weight makes the loss smaller.",
             "misconception": "You may have dropped the minus sign.",
-            "hint": "What is $4 \\cdot 1 - 9$?"
+            "hint": "What is $4 \\cdot 2 - 11$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 25,
+            "num": 9,
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ is the loss itself.",
+            "explanation": "$9$ is the loss itself.",
             "misconception": "You may have worked out the squared error.",
             "hint": "How high is not the same as how steep."
           }
@@ -1575,20 +1568,32 @@
         {
           "value": {
             "op": "rat",
-            "num": -20,
+            "num": -12,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-20$ is $-5 \\cdot 4$.",
+            "explanation": "$-12$ is $-3 \\cdot 4$.",
             "misconception": "You may have forgotten the $2$ that comes down.",
             "hint": "What is the slope of a square?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -48,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-48$ is $2 \\cdot (-3) \\cdot 8$.",
+            "misconception": "You may have multiplied by the prediction.",
+            "hint": "The last factor is the slope of the inside, $4w - 11$."
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the slope of the loss.",
-        "misconception": "First find the error at $w = 1$.",
-        "hint": "The error is $4 - 9 = -5$. Then multiply: $2$, the error, the slope of the inside."
+        "misconception": "First find the error at $w = 2$.",
+        "hint": "The error is $8 - 11 = -3$. Then multiply: $2$, the error, the slope of the inside."
       },
       "check": {
         "kind": "derivative",
@@ -1612,7 +1617,7 @@
             },
             "right": {
               "op": "rat",
-              "num": 9,
+              "num": 11,
               "den": 1
             }
           },
@@ -1625,16 +1630,16 @@
         "variable": "w",
         "at": {
           "op": "rat",
-          "num": 1,
+          "num": 2,
           "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": -40,
+          "num": -24,
           "den": 1
         }
       },
-      "whyCorrect": "The error is $4 \\cdot 1 - 9 = -5$. The slope is $2 \\cdot (-5) \\cdot 4 = -40$. It is below zero, so a larger weight lowers the loss."
+      "whyCorrect": "The error is $4 \\cdot 2 - 11 = -3$. The slope is $2 \\cdot (-3) \\cdot 4 = -24$. It is below zero, so a larger weight lowers the loss."
     }
   ]
 }

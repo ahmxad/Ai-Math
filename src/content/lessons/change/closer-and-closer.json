@@ -734,7 +734,7 @@
     {
       "id": "step.wrong-row",
       "type": "spot-error",
-      "prompt": "This is the slope of $y = x^2$ at $x = 3$, row by row. Look at each row on its own. Which one is false?",
+      "prompt": "Somebody works out the slope of $y = x^2$ at $x = 3$, row by row. In which row is the mistake?",
       "visual": {
         "kind": "derivative-tangent",
         "altText": "The valley curve with a ball at x = 3, high up on the right side. A steep straight line touches it there.",
@@ -1050,29 +1050,26 @@
         },
         {
           "id": "last",
-          "latex": "\\lim_{h \\to 0} (6 + h) = 6",
+          "latex": "\\lim_{h \\to 0} \\frac{6h + h^2}{h} = 6",
           "check": {
-            "kind": "substitution",
+            "kind": "derivative",
             "expression": {
-              "op": "add",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 6,
-                  "den": 1
-                },
-                {
-                  "op": "var",
-                  "name": "h"
-                }
-              ]
-            },
-            "at": {
-              "h": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
                 "op": "rat",
-                "num": 0,
+                "num": 2,
                 "den": 1
               }
+            },
+            "variable": "x",
+            "at": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
             },
             "expected": {
               "op": "rat",
@@ -1082,8 +1079,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: when $h$ shrinks, only the $6$ remains.",
-            "misconception": "You may have expected a $0$.",
+            "explanation": "This row is true: divided by $h$ it is $6 + h$, and when $h$ shrinks, only the $6$ remains.",
+            "misconception": "You may have expected a $0$, because $h$ goes to $0$.",
             "hint": "What is $6 + h$ for $h = 0.001$?"
           }
         }
@@ -1182,13 +1179,13 @@
       "prompt": "A weight is $4$, and the loss is $2$. With the weight $4.02$ the loss is $2.1$. About how large is the slope at $4$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
         "interactive": false,
         "range": {
           "min": 0,
-          "max": 10
+          "max": 20
         },
-        "tick": 1,
+        "tick": 2,
         "marks": []
       },
       "answer": {
@@ -1230,8 +1227,8 @@
           },
           "feedback": {
             "explanation": "This result is too small.",
-            "misconception": "You may have put the point in the wrong place.",
-            "hint": "Multiply both by $100$. What is left to divide?"
+            "misconception": "You may have divided the loss by the weight, or put the point in the wrong place.",
+            "hint": "Use the two changes, $0.1$ and $0.02$. Multiply both by $100$. What is left to divide?"
           }
         }
       ],
