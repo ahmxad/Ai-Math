@@ -12,7 +12,7 @@ Current stage and next steps: [PLAN.md](PLAN.md).
 |---|---|
 | write a component | `node_modules/solid-js/CHEATSHEET.md` and [docs/solid-2-migration.md](docs/solid-2-migration.md) |
 | fix a Solid diagnostic | `node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md` |
-| write or change content | [docs/PEDAGOGY.md](docs/PEDAGOGY.md), [src/content/README.md](src/content/README.md) |
+| write or change content | [docs/PEDAGOGY.md](docs/PEDAGOGY.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
 | write an answer key | [docs/MATH-VERIFICATION.md](docs/MATH-VERIFICATION.md) |
 | state a general theorem | [docs/FORMAL-VERIFICATION.md](docs/FORMAL-VERIFICATION.md) |
 | start or merge an agent | [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md) |
