@@ -73,6 +73,9 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
       return [alongX(visual.variable, visual.x, visual.at)];
     case 'gradient-descent':
       return [{ id: 'steps', label: 'Moves made', min: 0, max: visual.steps, step: 1, initial: 0 }];
+    case 'function-machine':
+      // Further away, a power such as 2^x would be rounded to zero, which it never is.
+      return [{ id: visual.variable, label: 'Input', min: -5, max: 5, step: 1, initial: visual.input }];
     default:
       return [];
   }
@@ -91,6 +94,12 @@ export function controllableIds(visual: VisualSpec): string[] {
     default:
       return ids;
   }
+}
+
+/** What comes out of each machine, in order. */
+export function machineOutputs(visual: VisualOf<'function-machine'>, values: Values): number[] {
+  let value = values[visual.variable] ?? visual.input;
+  return visual.machines.map(({ expression }) => (value = evaluate(expression, { [visual.variable]: value })));
 }
 
 /** Positions of the ball, from the start to the last step taken. */
@@ -159,6 +168,11 @@ export function describe(visual: VisualSpec, values: Values): string {
       const x = path.at(-1)!;
       const taken = path.length - 1;
       return `After ${taken} ${taken === 1 ? 'move' : 'moves'}: $${visual.variable} = ${formatNumber(x)}$, height $${height(visual.expression, visual.variable, x)}$`;
+    }
+    case 'function-machine': {
+      const outputs = machineOutputs(visual, values).map(value => `$${formatNumber(value)}$`);
+      const between = outputs.slice(0, -1).map(output => `, then ${output}`);
+      return `$${formatNumber(values[visual.variable] ?? visual.input)}$ goes in${between.join('')}, and ${outputs.at(-1)} comes out`;
     }
     default:
       return '';

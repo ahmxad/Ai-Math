@@ -29,6 +29,8 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] }, 'x: more', 'At x equals 0.5 the height is 0.25'],
   [{ ...base, kind: 'derivative-tangent', ...axes, variable: 'x', at: 1, expression: square }, 'x: more', 'At x equals 1.5 the slope is 3'],
   [{ ...base, kind: 'gradient-descent', x: axes.x, variable: 'x', start: 4, learningRate: 0.25, steps: 3, expression: square }, 'Moves made: more', 'After 1 move: x equals 2, height 4'],
+  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }] }, 'Input: more', '3 goes in, and 5 comes out'],
+  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }, { label: '$f$', expression: square }] }, 'Input: less', '1 goes in, then 3, and 9 comes out'],
 ];
 
 /** What a screen reader says. */

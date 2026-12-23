@@ -1,11 +1,12 @@
 /** The first pictures a beginner meets: groups of things, the number line and the balance. */
 import { For, Repeat, Show } from 'solid-js';
 import { decimalsFor, evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
-import type { VisualOf } from '../../services/visuals.ts';
+import { machineOutputs, type VisualOf } from '../../services/visuals.ts';
+import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
 import { Ball, DragHandle, fitScreen, tickStep } from './Plane.tsx';
 
-interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance'> {
+interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance' | 'function-machine'> {
   readonly visual: VisualOf<K>;
   readonly values: Values;
   readonly onMove?: (values: Values) => void;
@@ -209,6 +210,36 @@ export function EquationBalance(props: BasicProps<'equation-balance'>) {
         <RichText text={`$${toLatex(props.visual.left)}$`} />
         <RichText text={`$${toLatex(props.visual.right)}$`} />
       </div>
+    </div>
+  );
+}
+
+/** One row for each machine: a number goes in, the rule is in the middle, a number comes out. */
+export function FunctionMachines(props: BasicProps<'function-machine'>) {
+  const input = () => props.values[props.visual.variable] ?? props.visual.input;
+  /** The input, and then what comes out of each machine. */
+  const numbers = () => [input(), ...machineOutputs(props.visual, props.values)].map(value => formatNumber(value));
+  return (
+    <div
+      role="img"
+      aria-label={props.visual.altText}
+      class="grid grid-cols-[minmax(3rem,auto)_auto_1fr_auto_minmax(3rem,auto)] items-center gap-x-1 gap-y-3 py-1 text-center text-xl"
+    >
+      <For each={props.visual.machines}>
+        {(machine, index) => (
+          <>
+            <span class={['rounded-full border-3 px-1 tabular-nums', index() === 0 ? 'border-ball' : 'border-transparent']}>
+              {numbers()[index()]}
+            </span>
+            <Icon name="right" />
+            <span class="grid min-h-12 items-center rounded-xl bg-primary-soft px-2 whitespace-nowrap">
+              <RichText text={machine.label} />
+            </span>
+            <Icon name="right" />
+            <span class="tabular-nums">{numbers()[index() + 1]}</span>
+          </>
+        )}
+      </For>
     </div>
   );
 }
