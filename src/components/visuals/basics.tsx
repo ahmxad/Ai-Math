@@ -23,7 +23,10 @@ export function NumberLine(props: BasicProps<'number-line'>) {
   };
   /** Every tick is drawn, but only as many are numbered as fit. */
   const isNumbered = (value: number) => {
-    const every = Math.max(props.visual.tick, tickStep(props.visual.range));
+    let every = Math.max(props.visual.tick, tickStep(props.visual.range));
+    // With a gap that is too small, "-10 -8" reads like a calculation.
+    const widest = Math.max(...ticks().map(tick => formatNumber(tick).length)) * 7;
+    while (widest > every * unit() * 0.75) every *= 2;
     return Math.abs(value / every - Math.round(value / every)) < 1e-9;
   };
   const value = (index: number) => (index === 0 ? props.values.value : undefined) ?? props.visual.marks[index]!.value;
@@ -100,28 +103,28 @@ export function NumberLine(props: BasicProps<'number-line'>) {
 
 /** Bars of the same length, cut into equal parts. The filled parts are the fraction. */
 export function FractionBars(props: BasicProps<'fraction'>) {
+  const hasLabels = () => props.visual.bars.some(({ label }) => label);
   return (
-    <div role="img" aria-label={props.visual.altText} class="grid gap-3 py-2">
+    // One grid for all bars: a long label makes every bar shorter, not only its own.
+    <div role="img" aria-label={props.visual.altText} class={['grid items-center gap-3 py-2', { 'grid-cols-[1fr_auto]': hasLabels() }]}>
       <For each={props.visual.bars}>
         {(bar, index) => {
           const filled = () => (index() === 0 ? props.values.numerator : undefined) ?? bar.numerator;
           return (
-            <div class="flex items-center gap-3">
-              <div class="flex h-14 flex-1 overflow-hidden rounded-xl border-2 border-edge">
+            <>
+              <div class="flex h-14 overflow-hidden rounded-xl border-2 border-edge">
                 <Repeat count={bar.denominator}>
                   {part => (
                     <span class={['flex-1 border-edge', { 'border-l-2': part > 0, 'bg-series-1': part < filled() }]} />
                   )}
                 </Repeat>
               </div>
-              <Show when={bar.label}>
-                {label => (
-                  <span class="min-w-8 text-center text-xl">
-                    <RichText text={label()} />
-                  </span>
-                )}
+              <Show when={hasLabels()}>
+                <span class="min-w-8 text-center text-xl">
+                  <RichText text={bar.label ?? ''} />
+                </span>
               </Show>
-            </div>
+            </>
           );
         }}
       </For>
