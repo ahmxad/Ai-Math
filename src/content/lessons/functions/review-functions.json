@@ -44,8 +44,8 @@
   "aiApplications": [
     {
       "title": "The small parts of a neural network",
-      "explanation": "A network is a chain of functions. Weights and biases, ReLU, powers of $e$ and logs are its building blocks. You know all of them now.",
-      "example": "The inputs $4$ and $3$, the weights $-1$ and $2$, the bias $1$ and ReLU: this one neuron gives $3$. A network joins very many of them."
+      "explanation": "A network is a chain of functions. Weights, biases and ReLU are some of its building blocks. Powers of $e$ help to turn scores into chances, and logs measure the loss. More parts come in later levels.",
+      "example": "The inputs $4$ and $3$, the weights $-1$ and $2$, the bias $-3$ and ReLU: this one neuron gives $0$. A network joins very many of them."
     }
   ],
   "bookSectionIds": [
@@ -372,7 +372,7 @@
           }
         }
       },
-      "whyCorrect": "Open the brackets: $5x - 2x + 6$. Join the parts with $x$: $3x + 6$."
+      "whyCorrect": "The minus belongs to the $2$, so multiply each part by $-2$: $5x - 2x + 6$. Join the parts with $x$: $3x + 6$."
     },
     {
       "id": "step.solve",
@@ -689,7 +689,7 @@
     {
       "id": "step.neuron",
       "type": "fill-number",
-      "prompt": "A neuron with ReLU has the inputs $4$ and $3$. Their weights are $-1$ and $2$, and the bias is $1$. What comes out?",
+      "prompt": "A neuron with ReLU has the inputs $4$ and $3$. Their weights are $-1$ and $2$, and the bias is $-3$. What comes out?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
@@ -703,20 +703,20 @@
       },
       "answer": {
         "op": "rat",
-        "num": 3,
+        "num": 0,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 0,
+            "num": -1,
             "den": 1
           },
           "feedback": {
-            "explanation": "Before ReLU the number is above zero, so it is not cut off.",
-            "misconception": "You may have thought that the minus sign leads to zero.",
-            "hint": "What is $-1 \\cdot 4 + 2 \\cdot 3 + 1$?"
+            "explanation": "$-1$ is the number before ReLU.",
+            "misconception": "You may have forgotten ReLU.",
+            "hint": "What does ReLU do with a number below zero?"
           }
         },
         {
@@ -726,27 +726,51 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is the sum without the bias.",
-            "misconception": "You may have forgotten the bias.",
-            "hint": "What is still added before ReLU?"
+            "explanation": "Before ReLU the number is $-1$, not $2$.",
+            "misconception": "You may have forgotten the bias, or swapped the weights.",
+            "hint": "What is $-1 \\cdot 4 + 2 \\cdot 3$? What is still added?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 11,
+            "num": 7,
             "den": 1
           },
           "feedback": {
-            "explanation": "$11$ is $4 + 6 + 1$.",
+            "explanation": "$7$ is $4 + 6 - 3$.",
             "misconception": "You may have lost the minus sign of the first weight.",
             "hint": "What is $-1 \\cdot 4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is $-4 + 6 + 3$.",
+            "misconception": "You may have lost the minus sign of the bias.",
+            "hint": "What is $2 + (-3)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Before ReLU the number is $-1$, not $1$.",
+            "misconception": "You may have dropped the minus sign, as an absolute value does.",
+            "hint": "What is the larger of $0$ and $-1$?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not what this neuron gives.",
-        "misconception": "There are several steps here.",
+        "misconception": "There are several calculations here.",
         "hint": "Multiply each input by its weight, add both results and the bias. Then use ReLU."
       },
       "check": {
@@ -794,7 +818,7 @@
                 },
                 {
                   "op": "rat",
-                  "num": 1,
+                  "num": -3,
                   "den": 1
                 }
               ]
@@ -803,16 +827,16 @@
         },
         "expected": {
           "op": "rat",
-          "num": 3,
+          "num": 0,
           "den": 1
         }
       },
-      "whyCorrect": "$-4 + 6 + 1$ is $3$. That is above zero, so ReLU leaves it as it is."
+      "whyCorrect": "$-4 + 6 - 3$ is $-1$. That is below zero, so ReLU gives $0$."
     },
     {
       "id": "step.false-row",
       "type": "spot-error",
-      "prompt": "All letters stand for numbers above zero. One row is false. Which one?",
+      "prompt": "All letters stand for numbers above zero. One row does not hold for all of them. Which one?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -874,7 +898,7 @@
           "feedback": {
             "explanation": "This row is true: times becomes plus.",
             "misconception": "You may have expected a times sign on the right.",
-            "hint": "Try each row with base $2$, and with $4$ for both letters."
+            "hint": "Use base $2$ for every log and every power, and $4$ for both letters."
           }
         },
         {
@@ -1279,7 +1303,7 @@
     {
       "id": "step.chain",
       "type": "mcq",
-      "prompt": "Let $g(x) = x - 1$ and $f(x) = x^2$. For which input is $f(g(x)) = 0$?",
+      "prompt": "Let $g(x) = x - 2$ and $f(x) = x^2$. For which input is $f(g(x)) = 0$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 5 to 5 without any dots.",
@@ -1293,11 +1317,11 @@
       },
       "choices": [
         {
-          "id": "one",
-          "label": "$1$",
+          "id": "two",
+          "label": "$2$",
           "value": {
             "op": "rat",
-            "num": 1,
+            "num": 2,
             "den": 1
           },
           "correct": true
@@ -1312,38 +1336,38 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$g(0)$ is $-1$, and its square is $1$.",
+            "explanation": "$g(0)$ is $-2$, and its square is $4$.",
             "misconception": "You may have thought of the valley of $x^2$.",
             "hint": "What must $g(x)$ be, so that its square is $0$?"
           }
         },
         {
           "id": "minus",
-          "label": "$-1$",
+          "label": "$-2$",
           "value": {
             "op": "rat",
-            "num": -1,
+            "num": -2,
             "den": 1
           },
           "correct": false,
           "feedback": {
-            "explanation": "$g(-1)$ is $-2$, and its square is $4$.",
+            "explanation": "$g(-2)$ is $-4$, and its square is $16$.",
             "misconception": "You may have taken the number from $g$ as it is.",
             "hint": "What must $g(x)$ be, so that its square is $0$?"
           }
         },
         {
-          "id": "two",
-          "label": "$2$",
+          "id": "four",
+          "label": "$4$",
           "value": {
             "op": "rat",
-            "num": 2,
+            "num": 4,
             "den": 1
           },
           "correct": false,
           "feedback": {
-            "explanation": "$g(2)$ is $1$, and its square is $1$.",
-            "misconception": "You may have gone one step too far.",
+            "explanation": "$g(4)$ is $2$, and its square is $4$.",
+            "misconception": "You may have squared the $2$ from the rule.",
             "hint": "What must $g(x)$ be, so that its square is $0$?"
           }
         }
@@ -1362,7 +1386,7 @@
               },
               "right": {
                 "op": "rat",
-                "num": 1,
+                "num": 2,
                 "den": 1
               }
             },
@@ -1381,18 +1405,18 @@
           "solutions": [
             {
               "op": "rat",
-              "num": 1,
+              "num": 2,
               "den": 1
             }
           ]
         }
       },
-      "whyCorrect": "The square is $0$ only if $x - 1$ is $0$. That happens at $1$, where the curve $(x - 1)^2$ has its valley."
+      "whyCorrect": "The square is $0$ only if $x - 2$ is $0$. That happens at $2$, where the curve $(x - 2)^2$ has its valley."
     },
     {
       "id": "step.average",
       "type": "fill-number",
-      "prompt": "Two predictions are $7$ and $2$. The right answers are $4$ and $3$. What is the average of the squared errors?",
+      "prompt": "Two predictions are $7$ and $1$. The right answers are $4$ and $2$. What is the average of the squared errors?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -1498,12 +1522,12 @@
                   "op": "sub",
                   "left": {
                     "op": "rat",
-                    "num": 2,
+                    "num": 1,
                     "den": 1
                   },
                   "right": {
                     "op": "rat",
-                    "num": 3,
+                    "num": 2,
                     "den": 1
                   }
                 },

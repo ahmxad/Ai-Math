@@ -42,7 +42,7 @@
   ],
   "aiApplications": [
     {
-      "title": "From scores to positive numbers",
+      "title": "From scores to numbers above zero",
       "explanation": "A chatbot takes $e$ to the power of each score. This is the first half of softmax, the step that turns scores into chances.",
       "example": "The scores $2$, $0$ and $-1$ become about $7.4$, $1$ and $0.37$. All are above zero, and the best word is still first."
     }
@@ -130,8 +130,8 @@
         "interactive": true,
         "variable": "x",
         "x": {
-          "min": -4,
-          "max": 4
+          "min": -5,
+          "max": 5
         },
         "y": {
           "min": -1,
@@ -192,7 +192,7 @@
           "feedback": {
             "explanation": "Multiplying nothing does not give zero.",
             "misconception": "You may have multiplied $e$ by $0$.",
-            "hint": "What is $2^0$? The rule is the same for every base except zero."
+            "hint": "What is $2^0$? The rule is the same for every number except zero."
           }
         },
         {
@@ -204,14 +204,14 @@
           "feedback": {
             "explanation": "That is $e^1$.",
             "misconception": "You may have read the power as $1$.",
-            "hint": "What is $2^0$? The rule is the same for every base except zero."
+            "hint": "What is $2^0$? The rule is the same for every number except zero."
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not $e$ to the power of zero.",
         "misconception": "A letter as the base looks new, but the rules are the old ones.",
-        "hint": "What is $2^0$? The rule is the same for every base except zero."
+        "hint": "What is $2^0$? The rule is the same for every number except zero."
       },
       "check": {
         "kind": "numeric",
@@ -241,8 +241,8 @@
         "interactive": false,
         "variable": "x",
         "x": {
-          "min": -4,
-          "max": 4
+          "min": -5,
+          "max": 5
         },
         "y": {
           "min": -1,
@@ -336,7 +336,7 @@
           "feedback": {
             "explanation": "This is about $-7.4$. The minus stands in front.",
             "misconception": "You may have overlooked where the minus stands.",
-            "hint": "Which of them has the minus on top?"
+            "hint": "Is this number above or below zero? What does a minus on top do instead?"
           }
         },
         {
@@ -364,7 +364,7 @@
           "feedback": {
             "explanation": "This is $-2$ times $e$, about $-5.4$.",
             "misconception": "You may have read $-2$ as a power.",
-            "hint": "Which of them has the minus on top?"
+            "hint": "Is this number above or below zero? What does a minus on top do instead?"
           }
         }
       ],
@@ -441,19 +441,18 @@
       "type": "story",
       "prompt": "Joining powers",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus sign between them. The first group has 2 dots, the second has 3.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
+        "operation": "add",
+        "groups": [
+          2,
+          3
+        ]
       },
       "body": [
         "You know the rule from $2^3 \\cdot 2^2 = 2^5$: to multiply powers of the same number, add the numbers on top.",
-        "It holds for $e$ too. For example, $e^2 \\cdot e^3 = e^5$."
+        "It holds for $e$ too. For example, $e^2 \\cdot e^3 = e^5$. The dots show the numbers on top."
       ],
       "latex": "e^a \\cdot e^b = e^{a + b}"
     },
@@ -641,7 +640,7 @@
       "fallbackFeedback": {
         "explanation": "These two are not the same number.",
         "misconception": "The rules for times and for divided by are easy to mix up.",
-        "hint": "For times, add the numbers on top. For divided by, take the lower one away."
+        "hint": "For times, add the numbers on top. For divided by, take the second one away from the first."
       },
       "verification": {
         "kind": "pairs"
@@ -651,7 +650,7 @@
     {
       "id": "step.scores",
       "type": "story",
-      "prompt": "Scores become positive",
+      "prompt": "From scores to numbers above zero",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10. Dots labelled tea, milk and salt sit on 7.4, on 1 and on 0.37.",
@@ -677,9 +676,9 @@
         ]
       },
       "body": [
-        "A chatbot gives each possible next word a score. Say “tea” has $2$, “milk” has $0$ and “salt” has $-1$. A chance can never be below zero, but a score can.",
-        "So the program takes $e$ to the power of each score: about $7.4$, $1$ and $0.37$. Now all of them are above zero.",
-        "The order stays the same: a larger score gives a larger number."
+        "A chatbot gives each possible next word a score. Say “tea” has $2$, “milk” has $0$ and “salt” has $-1$.",
+        "What it needs is a chance for each word. A chance is a number from $0$ to $1$, never below zero. So the program first takes $e$ to the power of each score.",
+        "Now all numbers are above zero, and the order is the same. They are not chances yet: one more step follows in a later level."
       ],
       "latex": "e^2 \\approx 7.4, \\quad e^0 = 1, \\quad e^{-1} \\approx 0.37"
     },
@@ -796,8 +795,8 @@
     },
     {
       "id": "step.how-many-times",
-      "type": "fill-number",
-      "prompt": "One word has the score $2$, another has the score $0$. The program takes $e$ to the power of each score. How many times as large is the first result? Use $e^2 \\approx 7.4$ and give one place after the point.",
+      "type": "mcq",
+      "prompt": "One word has the score $3$, another has the score $1$. The program takes $e$ to the power of each score. How many times as large is the first result as the second?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -809,85 +808,103 @@
         "tick": 1,
         "marks": []
       },
-      "answer": {
-        "op": "rat",
-        "num": 37,
-        "den": 5
-      },
-      "notation": "decimal",
-      "mistakes": [
+      "choices": [
         {
+          "id": "square",
+          "label": "$e^2$ times",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "three",
+          "label": "$3$ times",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$3$ is one score divided by the other.",
+            "misconception": "You may have compared the scores, not the powers.",
+            "hint": "Divide $e^3$ by $e^1$. What happens to the numbers on top?"
+          }
+        },
+        {
+          "id": "two",
+          "label": "$2$ times",
           "value": {
             "op": "rat",
             "num": 2,
             "den": 1
           },
+          "correct": false,
           "feedback": {
             "explanation": "$2$ is how far apart the scores are.",
-            "misconception": "You may have compared the scores, not the powers.",
-            "hint": "What is $e^0$? Divide the first result by it."
+            "misconception": "You may have forgotten the $e$.",
+            "hint": "Divide $e^3$ by $e^1$. What happens to the numbers on top?"
           }
         },
         {
+          "id": "cube",
+          "label": "$e^3$ times",
           "value": {
-            "op": "rat",
-            "num": 32,
-            "den": 5
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
           },
+          "correct": false,
           "feedback": {
-            "explanation": "$6.4$ is $7.4 - 1$.",
-            "misconception": "You may have taken one away from the other.",
-            "hint": "“How many times as large” asks you to divide."
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 0,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "You cannot get zero here: both powers are above zero.",
-            "misconception": "You may have thought that $e^0$ is $0$.",
-            "hint": "What is $e^0$? Divide the first result by it."
+            "explanation": "$e^3$ is the first result itself.",
+            "misconception": "You may have forgotten the second word.",
+            "hint": "The second result is $e^1$. Divide by it."
           }
         }
       ],
-      "fallbackFeedback": {
-        "explanation": "That is not the first result divided by the second.",
-        "misconception": "There are two powers here, and one of them has a simple value.",
-        "hint": "What is $e^0$? Divide $7.4$ by it."
-      },
-      "check": {
-        "kind": "numeric",
-        "expression": {
-          "op": "div",
-          "left": {
-            "op": "rat",
-            "num": 37,
-            "den": 5
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            }
           },
-          "right": {
-            "op": "pow",
-            "base": {
+          "expected": {
+            "op": "exp",
+            "arg": {
               "op": "rat",
               "num": 2,
               "den": 1
-            },
-            "exponent": {
-              "op": "rat",
-              "num": 0,
-              "den": 1
             }
           }
-        },
-        "expected": {
-          "op": "rat",
-          "num": 37,
-          "den": 5
         }
       },
-      "whyCorrect": "$e^0$ is $1$. So the first result is about $\\frac{7.4}{1} = 7.4$ times as large."
+      "whyCorrect": "$\\frac{e^3}{e^1} = e^{3 - 1} = e^2$. That is about $7.4$ times."
     }
   ]
 }

@@ -40,7 +40,7 @@
     {
       "title": "Layers are a chain",
       "explanation": "A deep network is a chain of functions. The formula $f(g(x))$ in a paper often means: first the layer $g$, then the layer $f$.",
-      "example": "A chatbot may have dozens of blocks in a row, each made of a few layers. The text goes through all of them before a next word is chosen."
+      "example": "A chatbot may have dozens of layers in a row. The text goes through all of them before the next word is chosen."
     }
   ],
   "bookSectionIds": [
@@ -597,7 +597,7 @@
           "feedback": {
             "explanation": "This is $g(f(x))$: first the square, then times three.",
             "misconception": "You may have forgotten the brackets around $3x$.",
-            "hint": "All of $3x$ is squared. What is $3x$ times $3x$?"
+            "hint": "All of $3x$ is squared. Put in $1$ for $x$ and compare."
           }
         },
         {
@@ -629,7 +629,7 @@
           "feedback": {
             "explanation": "$3 \\cdot 3$ is not $6$.",
             "misconception": "You may have doubled the $3$ instead of squaring it.",
-            "hint": "What is $3x$ times $3x$?"
+            "hint": "Put in $1$ for $x$ and compare."
           }
         },
         {
@@ -789,7 +789,7 @@
         ]
       },
       "body": [
-        "A neural network is a chain of functions. Each function in it is called a layer. What one layer gives is the input of the next.",
+        "A neural network is a chain of functions. Each function in it is called a layer. In many layers, a lot of neurons work side by side. What one layer gives is the input of the next.",
         "A network with many layers is called deep. That is where the name “deep learning” comes from.",
         "Real layers do not pass on one number, but thousands."
       ]
@@ -797,7 +797,7 @@
     {
       "id": "step.small-network",
       "type": "fill-number",
-      "prompt": "A small network has two layers. The first works out $g(x) = 2x - 6$. The second is ReLU, $f(x) = \\max(0, x)$. The input is $5$. What comes out?",
+      "prompt": "A small network has two layers. The first works out $g(x) = 6 - 2x$. The second is ReLU, $f(x) = \\max(0, x)$. The input is $4$. What comes out?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
@@ -811,34 +811,10 @@
       },
       "answer": {
         "op": "rat",
-        "num": 4,
+        "num": 0,
         "den": 1
       },
       "mistakes": [
-        {
-          "value": {
-            "op": "rat",
-            "num": 0,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "ReLU gives $0$ only for numbers at or below zero.",
-            "misconception": "You may have thought that ReLU always cuts off.",
-            "hint": "What does the first layer give? Is it above zero?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 10,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$10$ is only $2 \\cdot 5$.",
-            "misconception": "You may have forgotten a part of the first layer.",
-            "hint": "What must still be taken away?"
-          }
-        },
         {
           "value": {
             "op": "rat",
@@ -846,7 +822,31 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is $2 \\cdot (5 - 6)$.",
+            "explanation": "$-2$ is what the first layer gives.",
+            "misconception": "You may have stopped before the second layer.",
+            "hint": "What does ReLU do with a number below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The first layer gives $-2$, not $2$.",
+            "misconception": "You may have dropped the minus sign, as an absolute value does.",
+            "hint": "What is the larger of $0$ and $-2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is $(6 - 2) \\cdot 4$.",
             "misconception": "You may have taken away first.",
             "hint": "Which comes first here, times or minus?"
           }
@@ -855,7 +855,7 @@
       "fallbackFeedback": {
         "explanation": "That is not what this network gives.",
         "misconception": "There are two layers, and the order matters.",
-        "hint": "What does the first layer give for $5$? Put it into the second."
+        "hint": "What does the first layer give for $4$? Put it into the second."
       },
       "check": {
         "kind": "numeric",
@@ -870,6 +870,11 @@
             {
               "op": "sub",
               "left": {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              "right": {
                 "op": "mul",
                 "args": [
                   {
@@ -879,31 +884,26 @@
                   },
                   {
                     "op": "rat",
-                    "num": 5,
+                    "num": 4,
                     "den": 1
                   }
                 ]
-              },
-              "right": {
-                "op": "rat",
-                "num": 6,
-                "den": 1
               }
             }
           ]
         },
         "expected": {
           "op": "rat",
-          "num": 4,
+          "num": 0,
           "den": 1
         }
       },
-      "whyCorrect": "The first layer gives $2 \\cdot 5 - 6 = 4$. That is above zero, so ReLU leaves it as it is."
+      "whyCorrect": "The first layer gives $6 - 2 \\cdot 4 = -2$. That is below zero, so ReLU gives $0$."
     },
     {
       "id": "step.three-layers",
       "type": "fill-number",
-      "prompt": "Three layers follow each other. The first adds $4$. The second multiplies by $-1$. The third squares. The input is $-1$. What comes out?",
+      "prompt": "Three layers follow each other. The first adds $4$. The second multiplies by $-2$. The third adds $1$. The input is $-1$. What comes out?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
@@ -917,42 +917,54 @@
       },
       "answer": {
         "op": "rat",
-        "num": 9,
+        "num": -5,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": -9,
+            "num": 7,
             "den": 1
           },
           "feedback": {
-            "explanation": "A square is never below zero.",
-            "misconception": "You may have used the second layer last.",
+            "explanation": "$7$ is $6 + 1$.",
+            "misconception": "You may have lost the minus sign of the second layer.",
+            "hint": "What is $-2 \\cdot 3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is $3 + 1$.",
+            "misconception": "You may have left out the second layer.",
+            "hint": "What does the second layer give for $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-8$ is $(3 + 1) \\cdot (-2)$.",
+            "misconception": "You may have used the third layer too early.",
             "hint": "Which layer comes last?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 3,
+            "num": 11,
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is what you get after the first layer.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Two more layers follow."
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 25,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$25$ is $(-1 - 4)^2$.",
+            "explanation": "$11$ is $(-1 - 4) \\cdot (-2) + 1$.",
             "misconception": "You may have started in the wrong direction.",
             "hint": "From $-1$, add $4$. Where do you stop?"
           }
@@ -960,51 +972,53 @@
       ],
       "fallbackFeedback": {
         "explanation": "That is not what comes out at the end.",
-        "misconception": "Three steps are easy to mix up.",
+        "misconception": "Three calculations in a row are easy to mix up.",
         "hint": "Write down the number after each layer."
       },
       "check": {
         "kind": "numeric",
         "expression": {
-          "op": "pow",
-          "base": {
-            "op": "mul",
-            "args": [
-              {
-                "op": "rat",
-                "num": -1,
-                "den": 1
-              },
-              {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "rat",
-                    "num": -1,
-                    "den": 1
-                  },
-                  {
-                    "op": "rat",
-                    "num": 4,
-                    "den": 1
-                  }
-                ]
-              }
-            ]
-          },
-          "exponent": {
-            "op": "rat",
-            "num": 2,
-            "den": 1
-          }
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -1,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          ]
         },
         "expected": {
           "op": "rat",
-          "num": 9,
+          "num": -5,
           "den": 1
         }
       },
-      "whyCorrect": "After the first layer: $3$. After the second: $-3$. After the third: $(-3) \\cdot (-3) = 9$."
+      "whyCorrect": "After the first layer: $3$. After the second: $-6$. After the third: $-6 + 1 = -5$."
     }
   ]
 }
