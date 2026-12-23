@@ -1,0 +1,778 @@
+{
+  "id": "lesson.power-moves",
+  "unitId": "unit.numbers",
+  "nodeId": "node.power-moves",
+  "metadata": {
+    "title": "Joining powers",
+    "summary": "When you multiply powers of the same number, the small numbers are added.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.powers"
+  ],
+  "objectives": [
+    {
+      "id": "objective.power-moves-1",
+      "statement": "Multiply powers of the same number"
+    },
+    {
+      "id": "objective.power-moves-2",
+      "statement": "Divide powers of the same number"
+    },
+    {
+      "id": "objective.power-moves-3",
+      "statement": "See when this shortcut does not work"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power"
+  ],
+  "aiApplications": [
+    {
+      "title": "Why an AI cannot use a list",
+      "explanation": "The number of possible sentences grows by a factor with each word. So an AI must work out the next word instead of looking it up.",
+      "example": "With $1000$ words there are $10^{30}$ rows of ten words. No computer can store that many."
+    }
+  ],
+  "bookSectionIds": [
+    "section.power-moves"
+  ],
+  "steps": [
+    {
+      "id": "step.join",
+      "type": "story",
+      "prompt": "Put two powers together",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus sign between them. The first group has 3 dots, the second has 2. Each dot stands for one 2 in the multiplication.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          3,
+          2
+        ]
+      },
+      "body": [
+        "$2^3$ uses the $2$ three times. $2^2$ uses it two times. Multiply both, and the $2$ is used five times.",
+        "In the picture, each dot is one $2$. So you only add the small numbers: $3 + 2 = 5$."
+      ],
+      "latex": "2^3 \\cdot 2^2 = (2 \\cdot 2 \\cdot 2) \\cdot (2 \\cdot 2) = 2^5"
+    },
+    {
+      "id": "step.three-powers",
+      "type": "mcq",
+      "prompt": "Which power is the same as $3^2 \\cdot 3^4$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "six",
+          "label": "$3^6$",
+          "value": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "eight",
+          "label": "$3^8$",
+          "value": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$3^8$ uses the $3$ eight times. That is more than two and four.",
+            "misconception": "You may have multiplied the small numbers.",
+            "hint": "Write both powers as long multiplications and count the threes."
+          }
+        },
+        {
+          "id": "nine-six",
+          "label": "$9^6$",
+          "value": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$9^6$ uses the number $9$. But here only threes are multiplied.",
+            "misconception": "You may have multiplied the large numbers too.",
+            "hint": "Write it as a long multiplication. Which number do you see again and again?"
+          }
+        },
+        {
+          "id": "nine-eight",
+          "label": "$9^8$",
+          "value": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here both numbers are too large.",
+            "misconception": "You may have multiplied everything you saw.",
+            "hint": "Write both powers as long multiplications and count the threes."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "The $3$ is used two times and then four more times. That is six times."
+    },
+    {
+      "id": "step.alone",
+      "type": "story",
+      "prompt": "A number without a small number",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus sign between them. The first group has 1 dot, the second has 3.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          1,
+          3
+        ]
+      },
+      "body": [
+        "A number alone is used once. So $5$ is the same as $5^1$.",
+        "Do not forget it when you add: $1 + 3 = 4$."
+      ],
+      "latex": "5 \\cdot 5^3 = 5^1 \\cdot 5^3 = 5^4"
+    },
+    {
+      "id": "step.divide",
+      "type": "story",
+      "prompt": "Dividing takes some away",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Five dots, and 2 of them are crossed out. Each dot stands for one 2 in the multiplication.",
+        "interactive": false,
+        "operation": "subtract",
+        "groups": [
+          5,
+          2
+        ]
+      },
+      "body": [
+        "Now divide. Each $2$ at the bottom undoes one $2$ on top. Five on top and two at the bottom leave three.",
+        "So when you divide, take the small numbers away from each other: $5 - 2 = 3$."
+      ],
+      "latex": "\\frac{2^5}{2^2} = 2^3"
+    },
+    {
+      "id": "step.missing-power",
+      "type": "fill-number",
+      "prompt": "Which small number is missing? $\\frac{7^6}{7^2} = 7^{?}$",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is $6$ divided by $2$.",
+            "misconception": "You may have divided the small numbers.",
+            "hint": "Six sevens stand on top. Two of them are undone. How many are left?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $6 + 2$. That belongs to a multiplication.",
+            "misconception": "You may have added.",
+            "hint": "Dividing undoes some of the sevens on top."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is $6 \\cdot 2$.",
+            "misconception": "You may have multiplied the small numbers.",
+            "hint": "Six sevens stand on top. Two of them are undone. How many are left?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of sevens that are left.",
+        "misconception": "There are several shortcuts, and they are easy to mix up.",
+        "hint": "Write the powers as long multiplications. Then undo one seven at a time."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Six sevens on top, and two of them are undone. Four are left."
+    },
+    {
+      "id": "step.not-plus",
+      "type": "story",
+      "prompt": "It does not work for plus",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 40, with a number at every fifth step. A dot labelled sum sits on 12. A dot labelled shortcut sits on 32.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 40
+        },
+        "tick": 5,
+        "marks": [
+          {
+            "value": 12,
+            "label": "sum"
+          },
+          {
+            "value": 32,
+            "label": "shortcut"
+          }
+        ]
+      },
+      "body": [
+        "$2^2 + 2^3$ is a sum. Work out both powers: $4 + 8 = 12$. But the shortcut would give $2^5 = 32$.",
+        "The shortcut also needs the same large number. In $2^3 \\cdot 5^2$ you cannot join anything: $8 \\cdot 25 = 200$."
+      ],
+      "latex": "2^2 + 2^3 = 4 + 8 = 12"
+    },
+    {
+      "id": "step.false-row",
+      "type": "spot-error",
+      "prompt": "One row is false. Which one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "single",
+          "latex": "2^4 \\cdot 2 = 2^5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: a single $2$ is used once.",
+            "misconception": "You may have thought that a $2$ without a small number does not count.",
+            "hint": "Write it as a long multiplication and count the twos."
+          }
+        },
+        {
+          "id": "sum",
+          "latex": "3^2 + 3^2 = 3^4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "expected": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "3^2 + 3^2 = 18",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              "expected": {
+                "op": "rat",
+                "num": 18,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "product",
+          "latex": "5^2 \\cdot 5^3 = 5^5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "expected": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: two fives and three fives are five fives.",
+            "misconception": "You may have expected $5^6$.",
+            "hint": "Write it as a long multiplication and count the fives."
+          }
+        },
+        {
+          "id": "quotient",
+          "latex": "\\frac{10^4}{10^3} = 10",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: one ten is left.",
+            "misconception": "You may have expected a small number in the result.",
+            "hint": "Four tens on top, and three of them are undone."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "This is a sum, not a multiplication: $9 + 9 = 18$. But $3^4$ is $81$."
+    },
+    {
+      "id": "step.sentences",
+      "type": "story",
+      "prompt": "Too many sentences to store",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 that counts zeros. Dots sit on 3 for one word, on 6 for two words and on 9 for three words.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 3,
+            "label": "1 word"
+          },
+          {
+            "value": 6,
+            "label": "2 words"
+          },
+          {
+            "value": 9,
+            "label": "3 words"
+          }
+        ]
+      },
+      "body": [
+        "Think of a small language with $1000$ words. That is $10^3$. How many rows of two words are there? For each first word, there are $1000$ second words: $10^3 \\cdot 10^3 = 10^6$, a million.",
+        "The line counts the zeros: with every new word, three more are added. No computer can store all long sentences in a list.",
+        "So an AI does not look sentences up. It works out which word may come next."
+      ],
+      "latex": "10^3 \\cdot 10^3 = 10^6"
+    },
+    {
+      "id": "step.three-words",
+      "type": "fill-number",
+      "prompt": "A language has $100$ words, that is $10^2$. There are $10^{?}$ different rows of three words. Which small number is missing?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $2 \\cdot 2 \\cdot 2$.",
+            "misconception": "You may have multiplied the small numbers.",
+            "hint": "Write three powers of ten, one for each word. Then join them."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10^4$ is the number of rows with two words.",
+            "misconception": "You may have joined only two powers.",
+            "hint": "There are three places, and each has $10^2$ possible words."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is $2 + 3$.",
+            "misconception": "You may have added the number of words to the small number.",
+            "hint": "Write three powers of ten, one for each word. Then join them."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the small number of $10^2 \\cdot 10^2 \\cdot 10^2$.",
+        "misconception": "In a word problem it is easy to pick the wrong calculation.",
+        "hint": "Each of the three places has $10^2$ possible words. Multiply, and join the powers."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$10^2 \\cdot 10^2 \\cdot 10^2 = 10^6$, because $2 + 2 + 2 = 6$. That is a million rows."
+    }
+  ]
+}

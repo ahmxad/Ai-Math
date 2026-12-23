@@ -1,0 +1,846 @@
+{
+  "id": "lesson.at-most",
+  "unitId": "unit.numbers",
+  "nodeId": "node.at-most",
+  "metadata": {
+    "title": "At most, at least",
+    "summary": "Limits that you may reach, but not cross.",
+    "estimatedMinutes": 6
+  },
+  "prerequisiteLessonIds": [
+    "lesson.root"
+  ],
+  "objectives": [
+    {
+      "id": "objective.at-most-1",
+      "statement": "Read $\\le$ and $\\ge$"
+    },
+    {
+      "id": "objective.at-most-2",
+      "statement": "Tell “less than” from “at most”"
+    },
+    {
+      "id": "objective.at-most-3",
+      "statement": "Keep a number between two limits"
+    }
+  ],
+  "introducesSymbolId": "symbol.at-most",
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.equals",
+    "symbol.less-than",
+    "symbol.minus"
+  ],
+  "aiApplications": [
+    {
+      "title": "Limits in AI programs",
+      "explanation": "A chatbot can read only a limited amount of text at once. Changes during learning often have limits too.",
+      "example": "If a chatbot can read at most $1000$ pieces of text, then $1000$ pieces are fine. With $1001$, something is left out."
+    }
+  ],
+  "bookSectionIds": [
+    "section.at-most"
+  ],
+  "steps": [
+    {
+      "id": "step.lift",
+      "type": "story",
+      "prompt": "At most five people",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 0, 1, 2, 3, 4 and 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0
+          },
+          {
+            "value": 1
+          },
+          {
+            "value": 2
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 4
+          },
+          {
+            "value": 5
+          }
+        ]
+      },
+      "body": [
+        "A lift takes at most $5$ people. So $4$ people may use it, and $5$ may use it too. Only $6$ are too many.",
+        "The dots show how many people are allowed."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "A sign for “or the same”",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 4 and on 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 4
+          },
+          {
+            "value": 5
+          }
+        ]
+      },
+      "body": [
+        "The sign $\\le$ says: is less than or equal to. It is $<$ with a piece of $=$ below it.",
+        "One of the two is enough. $4 \\le 5$ is true, because $4$ is less. $5 \\le 5$ is true, because both are the same.",
+        "But $5 < 5$ is false."
+      ],
+      "latex": "4 \\le 5, \\quad 5 \\le 5"
+    },
+    {
+      "id": "step.false-row",
+      "type": "spot-error",
+      "prompt": "One row is false. Which one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. There are no marks.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "same",
+          "latex": "3 \\le 3",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "min",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: both sides are the same, and that is allowed.",
+            "misconception": "You may have read the sign as “is less than”.",
+            "hint": "What does the small line below the sign add?"
+          }
+        },
+        {
+          "id": "across",
+          "latex": "-2 \\le 0",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "min",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $-2$ is left of $0$.",
+            "misconception": "You may have looked for two equal numbers.",
+            "hint": "One of two things is enough: less, or the same."
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "-1 \\le -4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "min",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -4,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "-4 \\le -1",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "min",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  }
+                ]
+              },
+              "expected": {
+                "op": "rat",
+                "num": -4,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "left",
+          "latex": "-5 \\le -4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "min",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -4,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": -5,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $-5$ is further left.",
+            "misconception": "You may have compared $5$ and $4$ without their signs.",
+            "hint": "Find both on the line. Which one is further left?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "$-1$ is further right than $-4$, so it is greater. It is not less, and they are not the same."
+    },
+    {
+      "id": "step.at-least",
+      "type": "story",
+      "prompt": "At least",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on every whole number from 2 to 10.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 4
+          },
+          {
+            "value": 5
+          },
+          {
+            "value": 6
+          },
+          {
+            "value": 7
+          },
+          {
+            "value": 8
+          },
+          {
+            "value": 9
+          },
+          {
+            "value": 10
+          }
+        ]
+      },
+      "body": [
+        "For a game you need at least $2$ people. So $2$ is enough, and more are fine.",
+        "The mirrored sign $\\ge$ says: is greater than or equal to. Read it aloud: three is greater than or equal to two."
+      ],
+      "latex": "3 \\ge 2, \\quad 2 \\ge 2"
+    },
+    {
+      "id": "step.words",
+      "type": "match-pairs",
+      "prompt": "Think of whole numbers only. Match the words with what they allow.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "at-most",
+          "left": "At most five",
+          "right": "Five fits, six does not"
+        },
+        {
+          "id": "less",
+          "left": "Less than five",
+          "right": "Four fits, five does not"
+        },
+        {
+          "id": "at-least",
+          "left": "At least five",
+          "right": "Five fits, four does not"
+        },
+        {
+          "id": "greater",
+          "left": "Greater than five",
+          "right": "Six fits, five does not"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "at-most",
+          "rightPairId": "less",
+          "feedback": {
+            "explanation": "“At most five” includes five itself.",
+            "misconception": "You may have read “at most” as “less than”.",
+            "hint": "May five people use a lift for at most five?"
+          }
+        },
+        {
+          "leftPairId": "less",
+          "rightPairId": "at-most",
+          "feedback": {
+            "explanation": "Five is not less than five.",
+            "misconception": "You may have read “less than” as “at most”.",
+            "hint": "Is a number less than itself?"
+          }
+        },
+        {
+          "leftPairId": "at-least",
+          "rightPairId": "at-most",
+          "feedback": {
+            "explanation": "“At least” is a limit from below. More is fine.",
+            "misconception": "You may have mixed up “at least” and “at most”.",
+            "hint": "You need at least five people for a game. Are six too many?"
+          }
+        },
+        {
+          "leftPairId": "at-most",
+          "rightPairId": "at-least",
+          "feedback": {
+            "explanation": "“At most” is a limit from above. Less is fine.",
+            "misconception": "You may have mixed up “at least” and “at most”.",
+            "hint": "A lift takes at most five people. May four use it?"
+          }
+        },
+        {
+          "leftPairId": "greater",
+          "rightPairId": "at-least",
+          "feedback": {
+            "explanation": "Five is not greater than five.",
+            "misconception": "You may have read “greater than” as “at least”.",
+            "hint": "Is a number greater than itself?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "These words allow something else.",
+        "misconception": "Whether the limit itself is allowed is easy to forget.",
+        "hint": "First ask: is five allowed? Then: may it be more, or less?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Nothing to calculate: the pairs test what the four phrases mean at the limit."
+      },
+      "whyCorrect": "“At most” and “at least” include the limit itself. “Less than” and “greater than” do not."
+    },
+    {
+      "id": "step.lowest",
+      "type": "slider-lab",
+      "prompt": "A plant needs a temperature of at least $-2$ degrees. Move the ball to the lowest temperature that is allowed.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. A ball sits on 3.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 3
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "value",
+          "label": "Temperature",
+          "min": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        }
+      ],
+      "goal": {
+        "targets": [
+          {
+            "parameterId": "value",
+            "target": {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            },
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": -5,
+                    "den": 1
+                  }
+                ]
+              },
+              "expected": {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              }
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "values": {
+              "value": {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "$-1$ is allowed, but one step lower is allowed too.",
+              "misconception": "You may have read “at least” as “greater than”.",
+              "hint": "Is the limit itself allowed?"
+            }
+          },
+          {
+            "values": {
+              "value": {
+                "op": "rat",
+                "num": -3,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "$-3$ is lower than $-2$, so it is too cold.",
+              "misconception": "You may have read “at least” as a limit from above.",
+              "hint": "Which side of $-2$ is warmer?"
+            }
+          },
+          {
+            "values": {
+              "value": {
+                "op": "rat",
+                "num": -5,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "$-5$ is lower than $-2$, so it is too cold.",
+              "misconception": "You may have taken the lowest place on the line.",
+              "hint": "Which places are allowed? They start at the limit."
+            }
+          },
+          {
+            "values": {
+              "value": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "$2$ is allowed, but it is not the lowest.",
+              "misconception": "You may have missed the minus sign.",
+              "hint": "Go on to the left until you reach the limit."
+            }
+          }
+        ],
+        "fallbackFeedback": {
+          "explanation": "Either it is too cold here, or a lower temperature is allowed too.",
+          "misconception": "There are two conditions, and it is easy to forget one.",
+          "hint": "Go left as far as you still may."
+        },
+        "whyCorrect": "At least $-2$ means: $-2$ or warmer. The limit itself is allowed, so it is the lowest."
+      }
+    },
+    {
+      "id": "step.between",
+      "type": "story",
+      "prompt": "Between two limits",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1, cut into 10 equal parts. A dot sits on 0.3.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.3
+          }
+        ]
+      },
+      "body": [
+        "Two signs in one row give two limits. Read it from the middle: $0.3$ is at least $0$ and at most $1$.",
+        "A share is always between $0$ and $1$. Nothing is $0$, and the whole is $1$."
+      ],
+      "latex": "0 \\le 0.3 \\le 1"
+    },
+    {
+      "id": "step.not-a-share",
+      "type": "mcq",
+      "prompt": "Which of these numbers cannot be a share of one whole?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 2 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 2
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "too-much",
+          "label": "$1.2$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 5
+          },
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A share can be $0$: that is nothing at all.",
+            "misconception": "You may have read the limits as “greater than” and “less than”.",
+            "hint": "Are the limits themselves allowed?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "$1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A share can be $1$: that is the whole.",
+            "misconception": "You may have read the limits as “greater than” and “less than”.",
+            "hint": "Are the limits themselves allowed?"
+          }
+        },
+        {
+          "id": "small",
+          "label": "$0.05$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 20
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.05$ is a small share, but it lies between $0$ and $1$.",
+            "misconception": "You may have thought that it is too small.",
+            "hint": "Find it on the line. Is it outside the limits?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 5
+              },
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 20
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 6,
+            "den": 5
+          }
+        }
+      },
+      "whyCorrect": "A share must satisfy $0 \\le$ share and share $\\le 1$. $1.2$ is more than the whole."
+    },
+    {
+      "id": "step.clip",
+      "type": "story",
+      "prompt": "A safety limit for learning",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. A dot labelled used sits on 1 and a dot labelled wanted sits on 4.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1,
+            "label": "used"
+          },
+          {
+            "value": 4,
+            "label": "wanted"
+          }
+        ]
+      },
+      "body": [
+        "While an AI learns, a change is sometimes far too large. That can spoil what it has learned.",
+        "So many programs set limits, for example from $-1$ to $1$. A change of $0.4$ stays as it is. A change of $4$ becomes $1$, the closest number that is allowed."
+      ],
+      "latex": "-1 \\le 0.4 \\le 1"
+    },
+    {
+      "id": "step.clip-minus",
+      "type": "fill-number",
+      "prompt": "A program keeps every change between $-1$ and $1$. One change is $-3$. Which number does the program use?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. A dot labelled wanted sits on minus 3.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -3,
+            "label": "wanted"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -1,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ is less than $-1$, so it is outside the limits.",
+            "misconception": "You may have thought that only large numbers above zero are cut.",
+            "hint": "Which limit is closest to $-3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is allowed, but it turns the change around.",
+            "misconception": "You may have forgotten the side of zero.",
+            "hint": "Which limit is closest to $-3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ is allowed, but there is a closer number.",
+            "misconception": "You may have thought that changes outside the limits are dropped.",
+            "hint": "Which allowed number is closest to $-3$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the closest allowed number.",
+        "misconception": "Limits below zero are easy to mix up.",
+        "hint": "Start at $-3$ and go right until you reach the first allowed number."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "max",
+          "args": [
+            {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -1,
+          "den": 1
+        }
+      },
+      "whyCorrect": "From $-3$, the first allowed number is the lower limit, $-1$."
+    }
+  ]
+}

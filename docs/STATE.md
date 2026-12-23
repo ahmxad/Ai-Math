@@ -8,7 +8,19 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 - **Stage:** 3, build the course.
 - **Branch:** `level-0`.
-- **Next action:** write level 0 of [CURRICULUM.md](CURRICULUM.md), which had a fresh review, and take it through the gate.
+- **Next action:** finish level 0. All 24 lessons are written in `src/content/lessons/numbers/`. In this order:
+  1. Gate for lessons 14 to 24 (`after-the-point` to `review-numbers`): solver, beginner and examiner. None of
+     the three has seen them. Lessons 1 to 13 had their review and the findings are applied, but the corrected
+     texts of 7 to 13 were not reviewed again.
+  2. Look at all 24 lessons in the dark theme, and at `powers`, `power-moves`, `root` and `at-most` in light
+     after their last picture changes.
+  3. Repair the browser tests, which **do not run at the moment**: `tests/e2e/play.ts` reads `lessons/<slug>.json`
+     but the lessons are now in `lessons/numbers/`, `type()` cannot enter decimals, and `lesson.spec.ts` names
+     the removed `numbers-on-a-line`, `step.coldest` and "three quarters". Playing every lesson twice will also
+     be too slow for 143 lessons: play a sample by touch, and check the 320 px fit of all steps in a faster way.
+  4. In `scripts/validate-content.ts`, make "taught before" a normal check. Only `symbol.vector`, `symbol.x` and
+     `symbol.y` in the two pilot lessons still fail it.
+  5. `npm run check`, `npm run test:e2e`, merge with `--no-ff`, report. Then level 1.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 
 ## Done
@@ -36,6 +48,9 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   and two High problems. Both are fixed.
 
 ## Known problems
+
+- `/tmp` has a quota and was full once ("Unknown system error -122"). Tests then fail for no reason of their
+  own. Run them with `TMPDIR=$PWD/node_modules/.tmp-check`.
 
 - iPhone, Safari, a real Android phone, Firefox and real screen readers are **untested**.
 

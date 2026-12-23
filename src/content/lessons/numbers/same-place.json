@@ -1,0 +1,580 @@
+{
+  "id": "lesson.same-place",
+  "unitId": "unit.numbers",
+  "nodeId": "node.same-place",
+  "metadata": {
+    "title": "Two names for one place",
+    "summary": "Different fractions can be the same number.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.equal-parts"
+  ],
+  "objectives": [
+    {
+      "id": "objective.same-place-1",
+      "statement": "See when two fractions are the same number"
+    },
+    {
+      "id": "objective.same-place-2",
+      "statement": "Write a fraction with more, smaller parts"
+    },
+    {
+      "id": "objective.same-place-3",
+      "statement": "Compare fractions by using equal parts"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.less-than",
+    "symbol.plus"
+  ],
+  "aiApplications": [
+    {
+      "title": "Comparing results",
+      "explanation": "A fair test gives two AI programs the same examples. When the numbers of examples differ, people compare shares, not counts.",
+      "example": "Program B was right $7$ times and program A only $3$ times. But A had only $4$ photos, and its share is larger."
+    }
+  ],
+  "bookSectionIds": [
+    "section.same-place"
+  ],
+  "steps": [
+    {
+      "id": "step.half",
+      "type": "story",
+      "prompt": "Two bars, equally long",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length. The first is cut into 2 equal parts and 1 is filled. The second is cut into 4 equal parts and 2 are filled. The filled parts are equally long.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 1,
+            "denominator": 2,
+            "label": "$\\frac{1}{2}$"
+          },
+          {
+            "numerator": 2,
+            "denominator": 4,
+            "label": "$\\frac{2}{4}$"
+          }
+        ]
+      },
+      "body": [
+        "One bar has $1$ of $2$ parts filled, the other $2$ of $4$. The filled parts are equally long.",
+        "So $\\frac{1}{2}$ and $\\frac{2}{4}$ are the same number. They are two names for one place on the line."
+      ],
+      "latex": "\\frac{1}{2} = \\frac{2}{4}"
+    },
+    {
+      "id": "step.cut",
+      "type": "story",
+      "prompt": "Cut every part into smaller parts",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length. The first has 2 of 3 parts filled, the second has 4 of 6 parts filled. The filled parts are equally long.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 2,
+            "denominator": 3,
+            "label": "$\\frac{2}{3}$"
+          },
+          {
+            "numerator": 4,
+            "denominator": 6,
+            "label": "$\\frac{4}{6}$"
+          }
+        ]
+      },
+      "body": [
+        "Take $\\frac{2}{3}$ and cut every part into two equal parts. Now the whole has $3 \\cdot 2 = 6$ parts, and $2 \\cdot 2 = 4$ of them are filled.",
+        "The filled part did not grow. So you may multiply the top and the bottom by the same number. It can be any whole number above zero."
+      ],
+      "latex": "\\frac{2}{3} = \\frac{2 \\cdot 2}{3 \\cdot 2} = \\frac{4}{6}"
+    },
+    {
+      "id": "step.thirds-ninths",
+      "type": "fill-number",
+      "prompt": "Which number is missing? $\\frac{2}{3} = \\frac{?}{9}$",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length. The first has 2 of 3 parts filled. The second is cut into 9 equal parts and none is filled.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 2,
+            "denominator": 3
+          },
+          {
+            "numerator": 0,
+            "denominator": 9
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$\\frac{2}{9}$ is much less than $\\frac{2}{3}$: the parts are smaller.",
+            "misconception": "You may have kept the top number.",
+            "hint": "Each of the three parts is cut again. Into how many smaller parts?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$\\frac{8}{9}$ is almost the whole bar.",
+            "misconception": "You may have added $6$ to both numbers, because $3 + 6 = 9$.",
+            "hint": "The parts are cut, not added. By which number was the bottom multiplied?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$\\frac{3}{9}$ is only one third.",
+            "misconception": "You may have stopped at the number that multiplies the bottom.",
+            "hint": "Now multiply the top by the same number."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this number the filled parts are not equally long.",
+        "misconception": "It is easy to look only at the bottom number.",
+        "hint": "How many of the nine small parts lie below the filled part?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 3
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Every third is cut into $3$ smaller parts, because $3 \\cdot 3 = 9$. So two thirds are $2 \\cdot 3 = 6$ ninths."
+    },
+    {
+      "id": "step.join",
+      "type": "story",
+      "prompt": "Join parts to make it simpler",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length. The first has 6 of 8 parts filled, the second has 3 of 4 parts filled. The filled parts are equally long.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 6,
+            "denominator": 8,
+            "label": "$\\frac{6}{8}$"
+          },
+          {
+            "numerator": 3,
+            "denominator": 4,
+            "label": "$\\frac{3}{4}$"
+          }
+        ]
+      },
+      "body": [
+        "It works in the other direction too. Join the eight parts in pairs. Then there are four larger parts, and three of them are filled. You may also join three at a time, or more, if all parts are used up.",
+        "People often write the fraction with the smallest whole numbers. It is easier to read."
+      ],
+      "latex": "\\frac{6}{8} = \\frac{3}{4}"
+    },
+    {
+      "id": "step.same-as",
+      "type": "mcq",
+      "prompt": "Which fraction is the same number as $\\frac{4}{10}$?",
+      "visual": {
+        "kind": "fraction",
+        "altText": "A bar cut into 10 equal parts. 4 are filled.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 4,
+            "denominator": 10
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "two-fifths",
+          "label": "$\\frac{2}{5}$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 5
+          },
+          "correct": true
+        },
+        {
+          "id": "two-eighths",
+          "label": "$\\frac{2}{8}$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 8
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\frac{2}{8}$ is one quarter, which is less than $\\frac{4}{10}$.",
+            "misconception": "You may have taken $2$ away from the top and the bottom.",
+            "hint": "Join the ten parts in pairs. How many pairs are there, and how many are filled?"
+          }
+        },
+        {
+          "id": "four-fifths",
+          "label": "$\\frac{4}{5}$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 5
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\frac{4}{5}$ is almost the whole bar.",
+            "misconception": "You may have changed only the bottom number.",
+            "hint": "When parts are joined in pairs, the filled parts are joined too."
+          }
+        },
+        {
+          "id": "six-tenths",
+          "label": "$\\frac{6}{10}$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\frac{6}{10}$ is the part that is not filled.",
+            "misconception": "You may have looked at the rest of the bar.",
+            "hint": "Start with the filled parts. Join them in pairs."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "expected": {
+            "op": "rat",
+            "num": 2,
+            "den": 5
+          }
+        }
+      },
+      "whyCorrect": "Joined in pairs, ten parts become five, and four filled parts become two. So $\\frac{4}{10} = \\frac{2}{5}$."
+    },
+    {
+      "id": "step.false-pair",
+      "type": "spot-error",
+      "prompt": "In one row, the two fractions are not the same number. Which one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "halves",
+          "latex": "\\frac{1}{2} = \\frac{3}{6}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            },
+            "expected": {
+              "op": "rat",
+              "num": 3,
+              "den": 6
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "Both are one half: three is half of six.",
+            "misconception": "You may have expected the numbers to look more alike.",
+            "hint": "Multiply the top and the bottom of $\\frac{1}{2}$ by the same number."
+          }
+        },
+        {
+          "id": "added",
+          "latex": "\\frac{3}{4} = \\frac{4}{5}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "rat",
+              "num": 3,
+              "den": 4
+            },
+            "expected": {
+              "op": "rat",
+              "num": 4,
+              "den": 5
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\frac{3}{4} = \\frac{6}{8}",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "rat",
+                "num": 3,
+                "den": 4
+              },
+              "expected": {
+                "op": "rat",
+                "num": 6,
+                "den": 8
+              }
+            }
+          }
+        },
+        {
+          "id": "fifths",
+          "latex": "\\frac{2}{5} = \\frac{4}{10}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "rat",
+              "num": 2,
+              "den": 5
+            },
+            "expected": {
+              "op": "rat",
+              "num": 4,
+              "den": 10
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "Here the top and the bottom are both multiplied by $2$.",
+            "misconception": "You may have expected the numbers to grow by the same amount.",
+            "hint": "What was the top multiplied by? And the bottom?"
+          }
+        },
+        {
+          "id": "wholes",
+          "latex": "\\frac{2}{2} = \\frac{5}{5}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "rat",
+              "num": 2,
+              "den": 2
+            },
+            "expected": {
+              "op": "rat",
+              "num": 5,
+              "den": 5
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "Both are one whole: all the parts are there.",
+            "misconception": "You may think that more parts always make more.",
+            "hint": "How much of the bar is filled in each?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "Here $1$ was added to the top and to the bottom. That changed the number. Cutting every part, or joining parts, keeps the place."
+    },
+    {
+      "id": "step.compare",
+      "type": "story",
+      "prompt": "Which is more?",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length, both cut into 12 equal parts. The first has 8 parts filled, the second has 9.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 8,
+            "denominator": 12,
+            "label": "$\\frac{2}{3}$"
+          },
+          {
+            "numerator": 9,
+            "denominator": 12,
+            "label": "$\\frac{3}{4}$"
+          }
+        ]
+      },
+      "body": [
+        "Is $\\frac{2}{3}$ or $\\frac{3}{4}$ more? Thirds and quarters are different parts, so you cannot count them together.",
+        "Cut both into twelfths. Twelve works for both, because $3 \\cdot 4 = 12$. Top and bottom times $4$: $\\frac{2}{3} = \\frac{8}{12}$. Top and bottom times $3$: $\\frac{3}{4} = \\frac{9}{12}$.",
+        "Now all parts are equal, and you can count. So $\\frac{3}{4}$ is more."
+      ],
+      "latex": "\\frac{8}{12} < \\frac{9}{12}"
+    },
+    {
+      "id": "step.largest",
+      "type": "mcq",
+      "prompt": "Which of these fractions is the largest?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "three-fifths",
+          "label": "$\\frac{3}{5}$",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 5
+          },
+          "correct": true
+        },
+        {
+          "id": "half",
+          "label": "$\\frac{1}{2}$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "In tenths, $\\frac{1}{2}$ is $\\frac{5}{10}$. One of the others is more.",
+            "misconception": "You may have looked for the smallest bottom number.",
+            "hint": "Write all three with ten equal parts."
+          }
+        },
+        {
+          "id": "four-tenths",
+          "label": "$\\frac{4}{10}$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\frac{4}{10}$ has the largest numbers, but tenths are small parts.",
+            "misconception": "You may have looked only at the top number.",
+            "hint": "Write all three with ten equal parts."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 5
+              },
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 10
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 3,
+            "den": 5
+          }
+        }
+      },
+      "whyCorrect": "In tenths they are $\\frac{6}{10}$, $\\frac{5}{10}$ and $\\frac{4}{10}$. Six parts are the most."
+    },
+    {
+      "id": "step.two-programs",
+      "type": "story",
+      "prompt": "A fair comparison",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length, both cut into 20 equal parts. Bar A has 15 parts filled, bar B has 14.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 15,
+            "denominator": 20,
+            "label": "A"
+          },
+          {
+            "numerator": 14,
+            "denominator": 20,
+            "label": "B"
+          }
+        ]
+      },
+      "body": [
+        "Two programs name what is in a photo. Program A was right for $3$ of $4$ photos, program B for $7$ of $10$. Which one has the larger share of right answers?",
+        "Twentieths work for both: $\\frac{3}{4} = \\frac{15}{20}$ and $\\frac{7}{10} = \\frac{14}{20}$. Program A has the larger share.",
+        "Four photos are a very small test, though. Real tests use thousands."
+      ]
+    }
+  ]
+}

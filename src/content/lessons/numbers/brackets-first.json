@@ -1,0 +1,819 @@
+{
+  "id": "lesson.brackets-first",
+  "unitId": "unit.numbers",
+  "nodeId": "node.brackets-first",
+  "metadata": {
+    "title": "What comes first?",
+    "summary": "Brackets, then times, then plus and minus. So everyone gets the same result.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.groups"
+  ],
+  "objectives": [
+    {
+      "id": "objective.brackets-first-1",
+      "statement": "Work out times before plus and minus"
+    },
+    {
+      "id": "objective.brackets-first-2",
+      "statement": "Work out brackets first"
+    },
+    {
+      "id": "objective.brackets-first-3",
+      "statement": "Work from left to right when only plus and minus are left"
+    }
+  ],
+  "introducesSymbolId": "symbol.brackets",
+  "usesSymbolIds": [
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus"
+  ],
+  "aiApplications": [
+    {
+      "title": "Weigh, then add up",
+      "explanation": "The most common calculation in an AI multiplies each input by its weight and then adds up the results.",
+      "example": "A film app multiplies what it stored about you by its weights. The sum is a score for how well a film may fit you."
+    }
+  ],
+  "bookSectionIds": [
+    "section.brackets-first"
+  ],
+  "steps": [
+    {
+      "id": "step.boxes",
+      "type": "story",
+      "prompt": "Two boxes and four more",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Three groups of dots with plus signs between them. The groups have 3, 3 and 4 dots.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          3,
+          3,
+          4
+        ]
+      },
+      "body": [
+        "You buy $2$ boxes with $3$ pens each, and $4$ single pens. How many pens is that?",
+        "First the boxes: $2 \\cdot 3 = 6$. Then the single pens: $6 + 4 = 10$."
+      ],
+      "latex": "2 \\cdot 3 + 4 = 10"
+    },
+    {
+      "id": "step.times-first",
+      "type": "story",
+      "prompt": "Times comes before plus",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Three groups of dots with plus signs between them. The groups have 4, 3 and 3 dots.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          4,
+          3,
+          3
+        ]
+      },
+      "body": [
+        "Now the single pens come first in the row. There are still $10$ pens.",
+        "Going from left to right, $4 + 2$ would give $6$, and $6 \\cdot 3 = 18$. That is wrong: there are not six boxes.",
+        "So everyone uses the same rule: first times, then plus and minus. The groups must be made before they are added."
+      ],
+      "latex": "4 + 2 \\cdot 3 = 10"
+    },
+    {
+      "id": "step.one-plus",
+      "type": "mcq",
+      "prompt": "What is $1 + 2 \\cdot 5$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "eleven",
+          "label": "$11$",
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "fifteen",
+          "label": "$15$",
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$15$ is three groups of five. But there are only two groups.",
+            "misconception": "You may have worked from left to right and added $1 + 2$ first.",
+            "hint": "Which part of the row is a group? Work that out first."
+          }
+        },
+        {
+          "id": "eight",
+          "label": "$8$",
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$8$ is all three numbers added.",
+            "misconception": "You may have read the times sign as a plus.",
+            "hint": "The times sign makes groups: two groups of five."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "First two groups of five: $2 \\cdot 5 = 10$. Then $1 + 10 = 11$."
+    },
+    {
+      "id": "step.brackets",
+      "type": "story",
+      "prompt": "Brackets say: this first",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Two equal groups of dots. Each group has 4 dots.",
+        "interactive": false,
+        "operation": "multiply",
+        "groups": [
+          4,
+          4
+        ]
+      },
+      "body": [
+        "Each of $2$ children gets $3$ apples and $1$ pear. Here the plus must come first: one child gets $3 + 1 = 4$ pieces. Then $2 \\cdot 4 = 8$.",
+        "The signs around $3 + 1$ are brackets. They say: work this out first, then use it as one number.",
+        "Read it aloud: two times, open bracket, three plus one, close bracket, equals eight."
+      ],
+      "latex": "2 \\cdot (3 + 1) = 8"
+    },
+    {
+      "id": "step.three-times",
+      "type": "fill-number",
+      "prompt": "What is $3 \\cdot (2 + 2)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 12,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $3 \\cdot 2 + 2$. There, only the first $2$ is taken three times.",
+            "misconception": "You may have multiplied first, as if there were no brackets.",
+            "hint": "Work out what stands between the brackets. Then take all of it three times."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is all three numbers added.",
+            "misconception": "You may have read the times sign as a plus.",
+            "hint": "What is between the brackets? Take three groups of that."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not three groups of $2 + 2$.",
+        "misconception": "It is easy to go from left to right and miss the brackets.",
+        "hint": "Cover everything but the brackets with your hand. What number is that?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 12,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Brackets first: $2 + 2 = 4$. Then three groups of four are $12$."
+    },
+    {
+      "id": "step.same-numbers",
+      "type": "match-pairs",
+      "prompt": "The numbers look alike, but the order of work differs. Match each row with its result.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "times-last",
+          "left": "$2 + 3 \\cdot 4$",
+          "right": "$14$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          }
+        },
+        {
+          "id": "bracket-left",
+          "left": "$(2 + 3) \\cdot 4$",
+          "right": "$20$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          }
+        },
+        {
+          "id": "times-start",
+          "left": "$3 \\cdot 2 + 4$",
+          "right": "$10$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        },
+        {
+          "id": "bracket-right",
+          "left": "$3 \\cdot (2 + 4)$",
+          "right": "$18$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "times-last",
+          "rightPairId": "bracket-left",
+          "feedback": {
+            "explanation": "$20$ is five groups of four. But here only the $3$ counts groups.",
+            "misconception": "You may have worked from left to right.",
+            "hint": "There are no brackets here, so times comes first."
+          }
+        },
+        {
+          "leftPairId": "bracket-left",
+          "rightPairId": "times-last",
+          "feedback": {
+            "explanation": "$14$ comes from $2 + 12$. But the brackets want something else first.",
+            "misconception": "You may have multiplied first, without looking at the brackets.",
+            "hint": "Work out $2 + 3$ first."
+          }
+        },
+        {
+          "leftPairId": "bracket-right",
+          "rightPairId": "times-start",
+          "feedback": {
+            "explanation": "$10$ is $3 \\cdot 2 + 4$. There, only the $2$ is taken three times.",
+            "misconception": "You may have multiplied first, as if there were no brackets.",
+            "hint": "Work out the brackets first. Then take all of it three times."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This row has another result.",
+        "misconception": "It is easy to mix up the order of work.",
+        "hint": "Ask in this order: are there brackets? Is there a times? Then plus."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "Brackets come first, then times, then plus. The same numbers give different results when the order of work changes."
+    },
+    {
+      "id": "step.left-to-right",
+      "type": "story",
+      "prompt": "Only plus and minus left?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. A dot labelled start sits on 10, a dot labelled first stop sits on 4, and a dot labelled end sits on 7.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 10,
+            "label": "start"
+          },
+          {
+            "value": 4,
+            "label": "first stop"
+          },
+          {
+            "value": 7,
+            "label": "end"
+          }
+        ]
+      },
+      "body": [
+        "Plus and minus are walks. Do them one after the other, from left to right.",
+        "Start at $10$. Six steps left bring you to $4$. Three steps right bring you to $7$."
+      ],
+      "latex": "10 - 6 + 3 = 7"
+    },
+    {
+      "id": "step.seven-two",
+      "type": "fill-number",
+      "prompt": "What is $7 - 2 + 1$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. A dot labelled start sits on 7.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 7,
+            "label": "start"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is $7 - 3$. Here you go two steps left, and then one step right.",
+            "misconception": "You may have added $2 + 1$ first.",
+            "hint": "Make the walks one after the other, starting on the left."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is only the first stop. One walk is still missing.",
+            "misconception": "You may have stopped after the first walk.",
+            "hint": "You are at $5$ now. What does $+ 1$ say?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is all three numbers added.",
+            "misconception": "You may have read the minus as a plus.",
+            "hint": "The first walk goes to the left."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not where the two walks end.",
+        "misconception": "One step too many or too few happens easily.",
+        "hint": "Start at $7$. Do the first walk and say the place aloud. Then do the second walk from there."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "From $7$ two steps left is $5$. From $5$ one step right is $6$."
+    },
+    {
+      "id": "step.worked",
+      "type": "spot-error",
+      "prompt": "Someone worked out $10 - 2 \\cdot (1 + 3)$, one row at a time. Which row is false?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "bracket",
+          "latex": "1 + 3 = 4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: the brackets come first.",
+            "misconception": "You may have expected to start at the left end.",
+            "hint": "Look for the row where the order of work is broken."
+          }
+        },
+        {
+          "id": "left-first",
+          "latex": "10 - 2 \\cdot 4 = 8 \\cdot 4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "10 - 2 \\cdot 4 = 10 - 8",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  ]
+                }
+              },
+              "expected": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "product",
+          "latex": "8 \\cdot 4 = 32",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 32,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "Eight groups of four really are $32$. The mistake came before this row.",
+            "misconception": "You may have looked for the row with the strange result.",
+            "hint": "A row is false when its two sides are not the same number."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "In $10 - 2 \\cdot 4$ the times comes first: $2 \\cdot 4 = 8$. Then $10 - 8 = 2$. The false row took $10 - 2$ first."
+    },
+    {
+      "id": "step.weigh-add",
+      "type": "story",
+      "prompt": "Weigh first, then add up",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus sign between them. The first group has 6 dots, the second has 4.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          6,
+          4
+        ]
+      },
+      "body": [
+        "A film app has two inputs about you: $2$ points for action films and $1$ point for old films. For each film it has weights. For this film they are $3$ and $4$.",
+        "Multiply each input by its weight, then add: $6 + 4 = 10$. Times comes first, so no brackets are needed.",
+        "The $10$ is the score of this film. A film with a larger score is shown first. These numbers are made up."
+      ],
+      "latex": "2 \\cdot 3 + 1 \\cdot 4 = 10"
+    }
+  ]
+}

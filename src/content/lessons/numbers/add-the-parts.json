@@ -1,0 +1,663 @@
+{
+  "id": "lesson.add-the-parts",
+  "unitId": "unit.numbers",
+  "nodeId": "node.add-the-parts",
+  "metadata": {
+    "title": "Adding and taking away fractions",
+    "summary": "Count the parts together, once they are equally large.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.same-place"
+  ],
+  "objectives": [
+    {
+      "id": "objective.add-the-parts-1",
+      "statement": "Add and take away fractions with equal parts"
+    },
+    {
+      "id": "objective.add-the-parts-2",
+      "statement": "Make equal parts first, when they are different"
+    },
+    {
+      "id": "objective.add-the-parts-3",
+      "statement": "Find the share that is missing from one whole"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus"
+  ],
+  "aiApplications": [
+    {
+      "title": "Shares that add up to one",
+      "explanation": "When an AI spreads its attention, the shares always add up to one whole. A list of possible next words works in the same way.",
+      "example": "A phone suggests the next word. Each word of its list gets a share, and all shares together are one whole."
+    }
+  ],
+  "bookSectionIds": [
+    "section.add-the-parts"
+  ],
+  "steps": [
+    {
+      "id": "step.same-parts",
+      "type": "story",
+      "prompt": "Counting equal parts",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Three bars of the same length, each cut into 5 equal parts. 1, 2 and 3 parts are filled.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 1,
+            "denominator": 5,
+            "label": "$\\frac{1}{5}$"
+          },
+          {
+            "numerator": 2,
+            "denominator": 5,
+            "label": "$\\frac{2}{5}$"
+          },
+          {
+            "numerator": 3,
+            "denominator": 5,
+            "label": "sum"
+          }
+        ]
+      },
+      "body": [
+        "One fifth and two fifths are three fifths. It is like counting apples.",
+        "Only the top numbers are added. The parts do not change their size, so the bottom number stays."
+      ],
+      "latex": "\\frac{1}{5} + \\frac{2}{5} = \\frac{3}{5}"
+    },
+    {
+      "id": "step.sevenths",
+      "type": "mcq",
+      "prompt": "What is $\\frac{2}{7} + \\frac{4}{7}$?",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length, each cut into 7 equal parts. In the first 2 parts are filled, in the second 4.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 2,
+            "denominator": 7
+          },
+          {
+            "numerator": 4,
+            "denominator": 7
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$\\frac{6}{7}$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 7
+          },
+          "correct": true
+        },
+        {
+          "id": "both-added",
+          "label": "$\\frac{6}{14}$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 14
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\frac{6}{14}$ is less than half a bar. But $\\frac{4}{7}$ alone is more than half.",
+            "misconception": "You may have added the bottom numbers too.",
+            "hint": "The parts are sevenths before and after. How many do you have?"
+          }
+        },
+        {
+          "id": "eight",
+          "label": "$\\frac{8}{7}$",
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 7
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\frac{8}{7}$ is more than a whole bar.",
+            "misconception": "You may have multiplied the top numbers.",
+            "hint": "Put the filled parts of both bars into one bar and count."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 7
+              },
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 7
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 6,
+            "den": 7
+          }
+        }
+      },
+      "whyCorrect": "Two sevenths and four sevenths are six sevenths. The size of the parts stays the same."
+    },
+    {
+      "id": "step.different",
+      "type": "story",
+      "prompt": "What if the parts are different?",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length, each cut into 4 equal parts. In the first 2 parts are filled, in the second 1.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 2,
+            "denominator": 4,
+            "label": "$\\frac{1}{2}$"
+          },
+          {
+            "numerator": 1,
+            "denominator": 4,
+            "label": "$\\frac{1}{4}$"
+          }
+        ]
+      },
+      "body": [
+        "One half and one quarter cannot be counted together yet. First cut the half into quarters: $\\frac{1}{2} = \\frac{2}{4}$.",
+        "Now all parts are quarters. Two and one make three."
+      ],
+      "latex": "\\frac{1}{2} + \\frac{1}{4} = \\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}"
+    },
+    {
+      "id": "step.third-sixth",
+      "type": "fill-number",
+      "prompt": "What is $\\frac{1}{3} + \\frac{1}{6}$? Write a fraction.",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length. The first has 1 of 3 parts filled. The second has 1 of 6 parts filled.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 1,
+            "denominator": 3
+          },
+          {
+            "numerator": 1,
+            "denominator": 6
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 6
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 9
+          },
+          "feedback": {
+            "explanation": "$\\frac{2}{9}$ is less than $\\frac{1}{3}$. But you added something.",
+            "misconception": "You may have added the top numbers and the bottom numbers.",
+            "hint": "Write $\\frac{1}{3}$ with sixths first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 6
+          },
+          "feedback": {
+            "explanation": "$\\frac{2}{6}$ is only $\\frac{1}{3}$. The other part is missing.",
+            "misconception": "You may have added $1 + 1$ without cutting the third.",
+            "hint": "How many sixths are in one third?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 9
+          },
+          "feedback": {
+            "explanation": "$\\frac{1}{9}$ is smaller than both parts.",
+            "misconception": "You may have added only the bottom numbers.",
+            "hint": "Write $\\frac{1}{3}$ with sixths first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the two parts together.",
+        "misconception": "Thirds and sixths cannot be counted together as they are.",
+        "hint": "Cut the third into sixths. Then count."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 3
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 6
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 6
+        }
+      },
+      "whyCorrect": "One third is $\\frac{2}{6}$. Two sixths and one sixth are $\\frac{3}{6}$, and that is one half."
+    },
+    {
+      "id": "step.take-away",
+      "type": "story",
+      "prompt": "Taking parts away from one whole",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length, each cut into 4 equal parts. In the first all 4 parts are filled, in the second 3.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 4,
+            "denominator": 4,
+            "label": "before"
+          },
+          {
+            "numerator": 3,
+            "denominator": 4,
+            "label": "after"
+          }
+        ]
+      },
+      "body": [
+        "How much is left when a quarter of a pizza is gone? Write the whole pizza as quarters: $1 = \\frac{4}{4}$.",
+        "Then take one part away. The parts are equal, so you can count again."
+      ],
+      "latex": "1 - \\frac{1}{4} = \\frac{4}{4} - \\frac{1}{4} = \\frac{3}{4}"
+    },
+    {
+      "id": "step.rest",
+      "type": "fill-number",
+      "prompt": "What is $1 - \\frac{2}{5}$? Write a fraction.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 5
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$\\frac{2}{5}$ is the part that goes away.",
+            "misconception": "You may have written the number from the question.",
+            "hint": "How many fifths does the whole have? How many are left?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "Then only one of the five parts would be left.",
+            "misconception": "You may have mixed up what is gone and what is left.",
+            "hint": "Write the whole as fifths first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what is left of the whole.",
+        "misconception": "The $1$ is one whole, not one part.",
+        "hint": "Write the $1$ as a fraction with a $5$ at the bottom."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 2,
+            "den": 5
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 5
+        }
+      },
+      "whyCorrect": "The whole is $\\frac{5}{5}$. Without two of the fifths, $\\frac{3}{5}$ are left."
+    },
+    {
+      "id": "step.both-cut",
+      "type": "story",
+      "prompt": "Sometimes both must be cut",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Two bars of the same length, each cut into 6 equal parts. In the first 3 parts are filled, in the second 2.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 3,
+            "denominator": 6,
+            "label": "$\\frac{1}{2}$"
+          },
+          {
+            "numerator": 2,
+            "denominator": 6,
+            "label": "$\\frac{1}{3}$"
+          }
+        ]
+      },
+      "body": [
+        "Halves do not fit into thirds. So cut both into smaller parts that fit into both.",
+        "Here sixths work, because $2 \\cdot 3 = 6$. Multiplying the two bottom numbers always gives parts that fit."
+      ],
+      "latex": "\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}"
+    },
+    {
+      "id": "step.worked",
+      "type": "spot-error",
+      "prompt": "Someone worked out $\\frac{1}{2} + \\frac{1}{5}$, one row at a time. Which row is wrong?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any marks.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "cut-half",
+          "latex": "\\frac{1}{2} = \\frac{5}{10}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            },
+            "expected": {
+              "op": "rat",
+              "num": 5,
+              "den": 10
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: five is half of ten.",
+            "misconception": "You may have expected the numbers to stay small.",
+            "hint": "Check that the top and the bottom were multiplied by the same number."
+          }
+        },
+        {
+          "id": "cut-fifth",
+          "latex": "\\frac{1}{5} = \\frac{2}{10}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "rat",
+              "num": 1,
+              "den": 5
+            },
+            "expected": {
+              "op": "rat",
+              "num": 2,
+              "den": 10
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: every fifth is cut into two tenths.",
+            "misconception": "You may have thought that the bigger numbers make a bigger fraction.",
+            "hint": "Check that the top and the bottom were multiplied by the same number."
+          }
+        },
+        {
+          "id": "sum",
+          "latex": "\\frac{5}{10} + \\frac{2}{10} = \\frac{7}{20}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 10
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 7,
+              "den": 20
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 10
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 10
+                  }
+                ]
+              },
+              "expected": {
+                "op": "rat",
+                "num": 7,
+                "den": 10
+              }
+            }
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "Five tenths and two tenths are seven tenths. The parts keep their size, so the bottom number stays $10$."
+    },
+    {
+      "id": "step.whole",
+      "type": "story",
+      "prompt": "All shares together are one whole",
+      "visual": {
+        "kind": "fraction",
+        "altText": "Three bars of the same length, each cut into 4 equal parts. 2, 1 and 1 parts are filled.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 2,
+            "denominator": 4,
+            "label": "dog"
+          },
+          {
+            "numerator": 1,
+            "denominator": 4,
+            "label": "bored"
+          },
+          {
+            "numerator": 1,
+            "denominator": 4,
+            "label": "was"
+          }
+        ]
+      },
+      "body": [
+        "A chatbot shares its attention between words: $\\frac{1}{2}$, $\\frac{1}{4}$ and $\\frac{1}{4}$.",
+        "Added up, the shares are always one whole. If one word gets more, the others together must get less."
+      ],
+      "latex": "\\frac{2}{4} + \\frac{1}{4} + \\frac{1}{4} = 1"
+    },
+    {
+      "id": "step.third-share",
+      "type": "fill-number",
+      "prompt": "Three shares of attention are one whole together. Two of them are $\\frac{1}{2}$ and $\\frac{1}{3}$. What is the third share?",
+      "visual": {
+        "kind": "fraction",
+        "altText": "A bar cut into 6 equal parts. None is filled.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 0,
+            "denominator": 6
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 6
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 6
+          },
+          "feedback": {
+            "explanation": "$\\frac{5}{6}$ is what the first two shares are together.",
+            "misconception": "You may have stopped after adding.",
+            "hint": "How much is missing until the whole is full?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4}$ is a little more than $1$.",
+            "misconception": "You may have continued the pattern of the bottom numbers.",
+            "hint": "Add the first two shares. Then see what is missing."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "With $\\frac{3}{5}$ the shares together would be more than one whole.",
+            "misconception": "You may have added top and bottom numbers, and then taken the result away from $1$.",
+            "hint": "Write both shares with sixths."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this share, all three together are not one whole.",
+        "misconception": "There are two things to do here: add, and then find the rest.",
+        "hint": "Write both shares with sixths and add them. What is missing until $\\frac{6}{6}$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 3
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 6
+        }
+      },
+      "whyCorrect": "$\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$. One sixth is missing until the whole is full."
+    }
+  ]
+}
