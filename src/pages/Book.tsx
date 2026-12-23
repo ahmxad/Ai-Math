@@ -38,7 +38,7 @@ function Section(props: { readonly section: BookSection }) {
           +
         </span>
       </summary>
-      <div class="grid gap-3 px-5 pb-5">
+      <div class="grid grid-cols-1 gap-3 px-5 pb-5">
         <For each={props.section.blocks}>{block => <Block block={block} />}</For>
         <Show when={own().length > 0}>
           <SymbolChips symbols={own()} />
