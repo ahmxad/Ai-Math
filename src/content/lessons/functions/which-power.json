@@ -1,0 +1,756 @@
+{
+  "id": "lesson.which-power",
+  "unitId": "unit.functions",
+  "nodeId": "node.which-power",
+  "metadata": {
+    "title": "Which power?",
+    "summary": "The logarithm asks for the number on top.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.the-number-e"
+  ],
+  "objectives": [
+    {
+      "id": "objective.which-power-1",
+      "statement": "Read $\\log_2 8$ and find its value"
+    },
+    {
+      "id": "objective.which-power-2",
+      "statement": "Say which numbers have a logarithm"
+    },
+    {
+      "id": "objective.which-power-3",
+      "statement": "Count yes-or-no questions"
+    }
+  ],
+  "introducesSymbolId": "symbol.log",
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.power",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Bits",
+      "explanation": "The log base $2$ counts yes-or-no questions. With it, papers measure information in bits.",
+      "example": "To name one of $64$ equally likely words, you need $6$ bits. For $128$ words you need only one bit more."
+    }
+  ],
+  "bookSectionIds": [
+    "section.which-power"
+  ],
+  "rules": [
+    {
+      "latex": "\\log_2 2^x = x",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            "exponent": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "base": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "var",
+          "name": "x"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.question",
+      "type": "story",
+      "prompt": "A question backwards",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Four dots on graph paper. They sit at 1, 2, at 2, 4 and at 3, 8. A fourth one sits at 0, 1.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": 0,
+          "max": 8
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 8
+          },
+          {
+            "x": 0,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "You know that $2^3$ is $8$. Now turn it around: which power of $2$ gives $8$?",
+        "In the picture, look for the height $8$ first. Then read below: it is $3$."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "A name for this question",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. A dot sits on 3.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 3
+          }
+        ]
+      },
+      "body": [
+        "The answer is called the logarithm, or log. The small number is the base, the number that is multiplied.",
+        "Read it aloud: log base two of eight equals three.",
+        "You already know a question like this one: the square root also asks backwards."
+      ],
+      "latex": "\\log_2 8 = 3, \\quad 2^3 = 8"
+    },
+    {
+      "id": "step.sixteen",
+      "type": "fill-number",
+      "prompt": "What is $\\log_2 16$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is half of $16$.",
+            "misconception": "You may have divided by $2$.",
+            "hint": "How often must you double $1$ to get $16$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 256,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$256$ is $16 \\cdot 16$.",
+            "misconception": "You may have squared.",
+            "hint": "How often must you double $1$ to get $16$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2^5$ is $32$.",
+            "misconception": "You may have counted the $1$ as the first doubling.",
+            "hint": "Begin with $1$. How often must you double to get $16$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "$2$ to the power of this number is not $16$.",
+        "misconception": "A question that runs backwards is easy to misread.",
+        "hint": "How often must you double $1$ to get $16$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "base": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$2^4$ is $16$. So the number on top is $4$."
+    },
+    {
+      "id": "step.special",
+      "type": "story",
+      "prompt": "One, and numbers below one",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve that begins just right of 0, far below the axis. At one half its height is minus 1. It crosses the axis at 1, and at 2 its height is 1. Then it climbs more and more slowly.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": -3,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              },
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = \\log_2 x$"
+          }
+        ]
+      },
+      "body": [
+        "$2^0$ is $1$. So the log of $1$ is $0$. That is where the curve crosses the axis.",
+        "Between $0$ and $1$ the log is below zero. For example, $2^{-1}$ is $\\frac{1}{2}$."
+      ],
+      "latex": "\\log_2 1 = 0, \\quad \\log_2 \\frac{1}{2} = -1"
+    },
+    {
+      "id": "step.values",
+      "type": "match-pairs",
+      "prompt": "Match each logarithm with its value.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "big",
+          "left": "$\\log_2 32$",
+          "right": "$5$",
+          "leftValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 32,
+              "den": 1
+            },
+            "base": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        },
+        {
+          "id": "two",
+          "left": "$\\log_2 2$",
+          "right": "$1$",
+          "leftValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            "base": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "quarter",
+          "left": "$\\log_2 \\frac{1}{4}$",
+          "right": "$-2$",
+          "leftValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 4
+            },
+            "base": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          }
+        },
+        {
+          "id": "one",
+          "left": "$\\log_2 1$",
+          "right": "$0$",
+          "leftValue": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "base": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "one",
+          "rightPairId": "two",
+          "feedback": {
+            "explanation": "$2^1$ is $2$, not $1$.",
+            "misconception": "You may have thought that the log of $1$ is $1$.",
+            "hint": "Which power of $2$ gives $1$?"
+          }
+        },
+        {
+          "leftPairId": "two",
+          "rightPairId": "one",
+          "feedback": {
+            "explanation": "$2^0$ is $1$, not $2$.",
+            "misconception": "You may have mixed up $2^0$ and $2^1$.",
+            "hint": "Which power of $2$ gives $2$ itself?"
+          }
+        },
+        {
+          "leftPairId": "quarter",
+          "rightPairId": "two",
+          "feedback": {
+            "explanation": "$2^1$ is $2$. A quarter is less than $1$.",
+            "misconception": "You may have overlooked that the number is below one.",
+            "hint": "Which power of $2$ gives $4$? And what turns $4$ into a quarter?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "$2$ to the power of this number gives something else.",
+        "misconception": "A logarithm is the number on top, not the result.",
+        "hint": "Put your answer on top of $2$. Do you get the number after the log?"
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "Check each one with a power: $2^5 = 32$, $2^1 = 2$, $2^{-2} = \\frac{1}{4}$ and $2^0 = 1$."
+    },
+    {
+      "id": "step.undo",
+      "type": "story",
+      "prompt": "One undoes the other",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two machines in a row. The first takes 2 to the power of x, the second takes the log base 2. The number 3 goes in, 8 stands between them, and 3 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 3,
+        "machines": [
+          {
+            "label": "$2^x$",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              "exponent": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          },
+          {
+            "label": "$\\log_2$",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              },
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "Take $2$ to the power of a number, then take the log. You are back where you began.",
+        "A power of $2$ is always above zero. So only numbers above zero have a log. There is none for $0$, and none for $-4$."
+      ],
+      "latex": "\\log_2 2^x = x"
+    },
+    {
+      "id": "step.impossible",
+      "type": "mcq",
+      "prompt": "Which one does not exist?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "minus",
+          "label": "The log base two of minus four",
+          "correct": true
+        },
+        {
+          "id": "small",
+          "label": "The log base two of one eighth",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is minus three. One eighth is small, but above zero.",
+            "misconception": "You may have thought that numbers below one have no log.",
+            "hint": "Can a power of two be this number?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "The log base two of one",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is zero, because two to the power of zero is one.",
+            "misconception": "You may have mixed up “the log is zero” and “there is no log”.",
+            "hint": "Can a power of two be this number?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Nothing to calculate: the point is that no power of two is below zero, while the other two logarithms exist."
+      },
+      "whyCorrect": "A power of two is always above zero. So no power of two gives minus four."
+    },
+    {
+      "id": "step.base-ten",
+      "type": "story",
+      "prompt": "Another base",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5. A dot sits on 3.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 3
+          }
+        ]
+      },
+      "body": [
+        "The base can be another number. With base $10$, the question is: which power of ten? So the log counts the zeros of $1000$.",
+        "For small numbers it is below zero: $10^{-1}$ is $0.1$, so the log of $0.1$ is $-1$."
+      ],
+      "latex": "\\log_{10} 1000 = 3"
+    },
+    {
+      "id": "step.hundredth",
+      "type": "fill-number",
+      "prompt": "What is $\\log_{10} 0.01$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10^2$ is $100$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "Is $0.01$ larger or smaller than $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10^{-1}$ is $0.1$.",
+            "misconception": "You may have counted only the zero after the point.",
+            "hint": "In which place after the point does the $1$ stand?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10^{-3}$ is $0.001$.",
+            "misconception": "You may have counted all the digits.",
+            "hint": "In which place after the point does the $1$ stand?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "$10$ to the power of this number is not $0.01$.",
+        "misconception": "Small numbers are easy to miscount.",
+        "hint": "In which place after the point does the $1$ stand?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "rat",
+            "num": 1,
+            "den": 100
+          },
+          "base": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$10^{-2}$ is $0.01$: the $1$ stands in the second place after the point."
+    },
+    {
+      "id": "step.questions",
+      "type": "story",
+      "prompt": "Counting questions",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots labelled start, 1, 2 and 3 sit on 8, on 4, on 2 and on 1.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 8,
+            "label": "start"
+          },
+          {
+            "value": 4,
+            "label": "1"
+          },
+          {
+            "value": 2,
+            "label": "2"
+          },
+          {
+            "value": 1,
+            "label": "3"
+          }
+        ]
+      },
+      "body": [
+        "I think of one of $8$ words. You may ask questions with the answer yes or no. A good question halves what is left: $8$, $4$, $2$, $1$.",
+        "After $3$ questions you know the word. $3$ is the log base $2$ of $8$.",
+        "One such question is called a bit. Papers use bits to measure how much a message tells us."
+      ],
+      "latex": "\\log_2 8 = 3"
+    },
+    {
+      "id": "step.bits",
+      "type": "fill-number",
+      "prompt": "One of $64$ words is hidden. Each question halves what is left. How many questions do you need until one word is left?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 32,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "After one question there are still $32$ words.",
+            "misconception": "You may have halved only once.",
+            "hint": "Keep on halving until one word is left. Count the questions."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "After five questions there are still two words.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Keep on halving until one word is left. Count the questions."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "You need fewer. This counts the start as a question.",
+            "misconception": "You may have counted the $64$ itself.",
+            "hint": "The first question leads from $64$ to $32$. Count from there."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this many questions you do not reach exactly one word.",
+        "misconception": "It is easy to miscount by one.",
+        "hint": "Which power of $2$ is $64$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "rat",
+            "num": 64,
+            "den": 1
+          },
+          "base": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$64$, $32$, $16$, $8$, $4$, $2$, $1$: that is six halvings. And $2^6$ is $64$."
+    }
+  ]
+}

@@ -1,0 +1,882 @@
+{
+  "id": "lesson.natural-log",
+  "unitId": "unit.functions",
+  "nodeId": "node.natural-log",
+  "metadata": {
+    "title": "The log of AI papers",
+    "summary": "Without a small number, log means base e.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.which-power"
+  ],
+  "objectives": [
+    {
+      "id": "objective.natural-log-1",
+      "statement": "Read $\\log x$ in an AI paper"
+    },
+    {
+      "id": "objective.natural-log-2",
+      "statement": "Say when a log is below zero"
+    },
+    {
+      "id": "objective.natural-log-3",
+      "statement": "Say why the loss of a chatbot is small for a good guess"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.decimal-point",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.power",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "The loss of a chatbot",
+      "explanation": "For each word of a text, take the chance that the model gave to it, and work out minus the log. The average over many words is the number that training lowers.",
+      "example": "If the real word had the chance $0.9$, the loss is about $0.11$. With the chance $0.1$ it is about $2.30$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.natural-log"
+  ],
+  "rules": [
+    {
+      "latex": "\\log e^x = x, \\quad e^{\\log x} = x",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "exp",
+            "arg": {
+              "op": "var",
+              "name": "x"
+            }
+          }
+        },
+        "expected": {
+          "op": "var",
+          "name": "x"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.no-base",
+      "type": "story",
+      "prompt": "No small number",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve that begins just right of 0, far below the axis. It crosses the axis at 1. At about 2.7 its height is 1. Then it climbs more and more slowly.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = \\log x$"
+          }
+        ]
+      },
+      "body": [
+        "In AI papers the base is usually left out. Then the base is $e$. So the question is: which power of $e$ gives this number?",
+        "$e^1$ is $e$, so $\\log e$ is $1$. $e^0$ is $1$, so $\\log 1$ is $0$.",
+        "On many calculators this key is called “ln”. The key “log” often means base ten."
+      ],
+      "latex": "\\log e = 1, \\quad \\log 1 = 0"
+    },
+    {
+      "id": "step.one-over",
+      "type": "fill-number",
+      "prompt": "What is $\\log \\frac{1}{e^2}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$e^2$ is about $7.4$, more than $1$.",
+            "misconception": "You may have overlooked the fraction bar.",
+            "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$e$ to the power of one half is about $1.6$.",
+            "misconception": "You may have put the fraction bar into the result.",
+            "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$e^0$ is $1$.",
+            "misconception": "You may have thought of the log of $1$.",
+            "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "$e$ to the power of this number is something else.",
+        "misconception": "There are two steps here.",
+        "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "One divided by $e^2$ is $e^{-2}$. The log asks for the number on top: $-2$."
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Move the ball along the graph of $\\log x$. Where is it above the axis, and where is it below?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve. It begins just right of 0, far below the axis, and crosses the axis at 1. A ball sits there.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = \\log x$"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "x",
+          "label": "$x$",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "max": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.below-one",
+      "type": "story",
+      "prompt": "Below one, below zero",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve. It begins just right of 0, far below the axis, and crosses the axis at 1. At one half its height is about minus 0.7.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = \\log x$"
+          }
+        ]
+      },
+      "body": [
+        "Left of $1$, the log is below zero. For example, $\\log 0.5$ is about $-0.69$.",
+        "The closer you come to $0$, the further down it goes. At $0$ itself there is no log, so the curve never touches the upright axis."
+      ],
+      "latex": "\\log 0.5 \\approx -0.69"
+    },
+    {
+      "id": "step.sign",
+      "type": "mcq",
+      "prompt": "Which of these is below zero?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "small",
+          "label": "$\\log 0.2$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 5
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "$\\log 1$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is exactly zero, because $e^0$ is $1$.",
+            "misconception": "You may have thought that $1$ is a small number, so its log is below zero.",
+            "hint": "On which side of $1$ must the number be?"
+          }
+        },
+        {
+          "id": "three",
+          "label": "$\\log 3$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is about $1.1$, because $3$ is a bit more than $e$.",
+            "misconception": "You may have thought that all logs are below zero.",
+            "hint": "On which side of $1$ must the number be?"
+          }
+        },
+        {
+          "id": "large",
+          "label": "$\\log 100$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 100,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is about $4.6$.",
+            "misconception": "You may have thought that a large number has a log below zero.",
+            "hint": "On which side of $1$ must the number be?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 100,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 5
+            }
+          }
+        }
+      },
+      "whyCorrect": "$0.2$ lies between $0$ and $1$. To get it, $e$ needs a number below zero on top."
+    },
+    {
+      "id": "step.undo",
+      "type": "story",
+      "prompt": "Each undoes the other",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two machines in a row. The first takes e to the power of x, the second takes the log. The number 2 goes in, about 7.39 stands between them, and 2 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 2,
+        "machines": [
+          {
+            "label": "$e^x$",
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          },
+          {
+            "label": "$\\log$",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "$e^x$ and $\\log$ undo each other. The machines show one order. The other order works for every $x$ above zero.",
+        "So you can solve $e^x = 5$: take the log of both sides. Then $x$ is $\\log 5$, about $1.6$."
+      ],
+      "latex": "\\log e^x = x, \\quad e^{\\log x} = x"
+    },
+    {
+      "id": "step.solve",
+      "type": "mcq",
+      "prompt": "For which $x$ is $e^x = 7$ true?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "log",
+          "label": "$\\log 7$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "power",
+          "label": "$e^7$",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$e^7$ is more than a thousand. On top of $e$ it gives far too much.",
+            "misconception": "You may have used $e$ once more instead of undoing it.",
+            "hint": "What undoes “$e$ to the power of”?"
+          }
+        },
+        {
+          "id": "divide",
+          "label": "$\\frac{7}{e}$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            },
+            "right": {
+              "op": "const",
+              "name": "e"
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This would undo $e$ times $x$.",
+            "misconception": "You may have divided both sides by $e$.",
+            "hint": "Here $x$ stands on top. What undoes “$e$ to the power of”?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$7 - e$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            },
+            "right": {
+              "op": "const",
+              "name": "e"
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This would undo $x$ plus $e$.",
+            "misconception": "You may have taken $e$ away from both sides.",
+            "hint": "Here $x$ stands on top. What undoes “$e$ to the power of”?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "equation",
+          "left": {
+            "op": "exp",
+            "arg": {
+              "op": "var",
+              "name": "x"
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "variable": "x",
+          "solutions": [
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              }
+            }
+          ]
+        }
+      },
+      "whyCorrect": "Take the log of both sides. On the left only $x$ remains, and on the right stands $\\log 7$, about $1.9$."
+    },
+    {
+      "id": "step.loss",
+      "type": "story",
+      "prompt": "How bad was the guess?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 0.1 its height is about 2.3, at 0.5 about 0.7. At 1 it reaches 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "label": "$-\\log x$"
+          }
+        ]
+      },
+      "body": [
+        "A chatbot learns from texts. For each word it gives a chance from $0$ to $1$ that this word comes next. $1$ means: surely.",
+        "Then it sees the real next word. Take the chance that it gave to this word, and work out minus the log. This number is called the loss.",
+        "A chance close to $1$ gives a loss close to $0$. A tiny chance gives a large loss."
+      ],
+      "latex": "-\\log 0.1 \\approx 2.30"
+    },
+    {
+      "id": "step.best-model",
+      "type": "mcq",
+      "prompt": "Three models guess the next word. The real word had the chance $0.3$ in model A, $0.05$ in model B and $0.6$ in model C. Which model has the smallest loss?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1. Dots labelled A, B and C sit on 0.3, on 0.05 and on 0.6.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.3,
+            "label": "A"
+          },
+          {
+            "value": 0.05,
+            "label": "B"
+          },
+          {
+            "value": 0.6,
+            "label": "C"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "c",
+          "label": "Model C",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 5
+              }
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "label": "Model B",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 20
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A tiny chance gives a large loss, here about $3$.",
+            "misconception": "You may have thought that a small chance means a small loss.",
+            "hint": "Which model came closest to saying “surely”?"
+          }
+        },
+        {
+          "id": "a",
+          "label": "Model A",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 10
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Its loss is about $1.2$. Another model did better.",
+            "misconception": "You may have taken the model in the middle.",
+            "hint": "Which model came closest to saying “surely”?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 10
+                  }
+                }
+              },
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 20
+                  }
+                }
+              },
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 5
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 5
+              }
+            }
+          }
+        }
+      },
+      "whyCorrect": "The larger the chance of the real word, the smaller the loss. $0.6$ is the largest chance."
+    },
+    {
+      "id": "step.minus",
+      "type": "story",
+      "prompt": "Why the minus?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 3 to 3. A dot labelled log sits on minus 2.3 and a dot labelled loss sits on 2.3.",
+        "interactive": false,
+        "range": {
+          "min": -3,
+          "max": 3
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -2.3,
+            "label": "log"
+          },
+          {
+            "value": 2.3,
+            "label": "loss"
+          }
+        ]
+      },
+      "body": [
+        "A chance is at most $1$, so its log is never above zero. The minus turns it around.",
+        "So the loss is zero or above zero. Zero is the best possible loss, and training tries to come closer to it."
+      ]
+    },
+    {
+      "id": "step.perfect",
+      "type": "fill-number",
+      "prompt": "The real next word had the chance $1$. What is the loss, $-\\log 1$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 0,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the chance, not the loss.",
+            "misconception": "You may have left out the log.",
+            "hint": "Which power of $e$ gives $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A loss is never below zero.",
+            "misconception": "You may have put a minus in front of the chance.",
+            "hint": "Which power of $e$ gives $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not minus the log of $1$.",
+        "misconception": "The log of $1$ is easy to mix up with $1$ itself.",
+        "hint": "Which power of $e$ gives $1$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "neg",
+          "arg": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$e^0$ is $1$, so $\\log 1$ is $0$. The guess was perfect, and the loss is $0$."
+    }
+  ]
+}

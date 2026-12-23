@@ -1,0 +1,893 @@
+{
+  "id": "lesson.the-number-e",
+  "unitId": "unit.functions",
+  "nodeId": "node.the-number-e",
+  "metadata": {
+    "title": "The number e",
+    "summary": "AI uses powers of one special number, about 2.718.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.doubling"
+  ],
+  "objectives": [
+    {
+      "id": "objective.the-number-e-1",
+      "statement": "Say what $e$ is"
+    },
+    {
+      "id": "objective.the-number-e-2",
+      "statement": "Use the rules for powers with $e$"
+    },
+    {
+      "id": "objective.the-number-e-3",
+      "statement": "Say why $e^x$ is useful for scores"
+    }
+  ],
+  "introducesSymbolId": "symbol.e",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "From scores to positive numbers",
+      "explanation": "A chatbot takes $e$ to the power of each score. This is the first half of softmax, the step that turns scores into chances.",
+      "example": "The scores $2$, $0$ and $-1$ become about $7.4$, $1$ and $0.37$. All are above zero, and the best word is still first."
+    }
+  ],
+  "bookSectionIds": [
+    "section.the-number-e"
+  ],
+  "rules": [
+    {
+      "latex": "e^a \\cdot e^b = e^{a + b}",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "a"
+              }
+            },
+            {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "b"
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "exp",
+          "arg": {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a"
+              },
+              {
+                "op": "var",
+                "name": "b"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.a-number",
+      "type": "story",
+      "prompt": "A number with a name",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 2 to 3, cut into 10 equal parts. A dot labelled e sits a little to the right of 2.7.",
+        "interactive": false,
+        "range": {
+          "min": 2,
+          "max": 3
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 2.718,
+            "label": "$e$"
+          }
+        ]
+      },
+      "body": [
+        "The letter $e$ is not a place for any number. It is one fixed number, a bit above $2.7$.",
+        "Its digits never end, like those of $\\sqrt{2}$. So people gave it a name."
+      ],
+      "latex": "e \\approx 2.718"
+    },
+    {
+      "id": "step.power",
+      "type": "story",
+      "prompt": "Powers of e",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve. On the left it runs close above the axis. It goes through 0, 1 and climbs faster and faster. At 1 its height is about 2.7, at 2 about 7.4. A ball sits at 0, 1.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "const",
+                "name": "e"
+              },
+              "exponent": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = e^x$"
+          }
+        ]
+      },
+      "body": [
+        "The curve looks like $2^x$, but it climbs a bit faster. With each step to the right it is multiplied by $e$.",
+        "Why this strange number? With it, formulas about change become very short. You will see that in level 4.",
+        "Read it aloud: e to the power of x."
+      ],
+      "latex": "f(x) = e^x"
+    },
+    {
+      "id": "step.zero",
+      "type": "fill-number",
+      "prompt": "What is $e^0$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Multiplying nothing does not give zero.",
+            "misconception": "You may have multiplied $e$ by $0$.",
+            "hint": "What is $2^0$? The rule is the same for every base except zero."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1359,
+            "den": 500
+          },
+          "feedback": {
+            "explanation": "That is $e^1$.",
+            "misconception": "You may have read the power as $1$.",
+            "hint": "What is $2^0$? The rule is the same for every base except zero."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $e$ to the power of zero.",
+        "misconception": "A letter as the base looks new, but the rules are the old ones.",
+        "hint": "What is $2^0$? The rule is the same for every base except zero."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Any number except zero to the power of $0$ is $1$. So $e^0 = 1$."
+    },
+    {
+      "id": "step.above-zero",
+      "type": "story",
+      "prompt": "Always above zero",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Graph paper with a curve. At minus 1 its height is about 0.37. Further left it comes closer and closer to the axis, but stays above it.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "const",
+                "name": "e"
+              },
+              "exponent": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = e^x$"
+          }
+        ]
+      },
+      "body": [
+        "A minus on top divides, as always. So $e^{-1}$ is $1$ divided by $e$, about $0.37$.",
+        "Whatever stands on top, the result is above zero."
+      ],
+      "latex": "e^{-1} = \\frac{1}{e} \\approx 0.37"
+    },
+    {
+      "id": "step.between",
+      "type": "mcq",
+      "prompt": "Which of these lies between $0$ and $1$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "small",
+          "label": "$e^{-2}$",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "large",
+          "label": "$e^2$",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$e^2$ is about $7.4$.",
+            "misconception": "You may have thought that a small number on top gives a small result.",
+            "hint": "For which number on top is the result exactly $1$? Which side of it do you need?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$-e^2$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is about $-7.4$. The minus stands in front.",
+            "misconception": "You may have overlooked where the minus stands.",
+            "hint": "Which of them has the minus on top?"
+          }
+        },
+        {
+          "id": "minus-two",
+          "label": "$-2e$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is $-2$ times $e$, about $-5.4$.",
+            "misconception": "You may have read $-2$ as a power.",
+            "hint": "Which of them has the minus on top?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "exp",
+                  "arg": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "min",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "rat",
+                      "num": -2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "$e^{-2}$ is $1$ divided by $e^2$. That is above zero, but less than $1$."
+    },
+    {
+      "id": "step.join",
+      "type": "story",
+      "prompt": "Joining powers",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "You know the rule from $2^3 \\cdot 2^2 = 2^5$: to multiply powers of the same number, add the numbers on top.",
+        "It holds for $e$ too. For example, $e^2 \\cdot e^3 = e^5$."
+      ],
+      "latex": "e^a \\cdot e^b = e^{a + b}"
+    },
+    {
+      "id": "step.same",
+      "type": "match-pairs",
+      "prompt": "Match the two names of the same number.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "five",
+          "left": "$e^2 \\cdot e^3$",
+          "right": "$e^5$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          }
+        },
+        {
+          "id": "one",
+          "left": "$\\frac{e^3}{e^2}$",
+          "right": "$e$",
+          "leftValue": {
+            "op": "div",
+            "left": {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          },
+          "rightValue": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          }
+        },
+        {
+          "id": "zero",
+          "left": "$e^2 \\cdot e^{-2}$",
+          "right": "$1$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "minus",
+          "left": "$e^2 \\cdot e^{-3}$",
+          "right": "$\\frac{1}{e}$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "const",
+              "name": "e"
+            }
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "zero",
+          "rightPairId": "minus",
+          "feedback": {
+            "explanation": "On top you get $2 - 2$, not $-1$.",
+            "misconception": "You may have miscounted by one.",
+            "hint": "Add the two numbers on top."
+          }
+        },
+        {
+          "leftPairId": "one",
+          "rightPairId": "five",
+          "feedback": {
+            "explanation": "Dividing takes away on top. It does not add.",
+            "misconception": "You may have used the rule for times.",
+            "hint": "What is $3 - 2$?"
+          }
+        },
+        {
+          "leftPairId": "minus",
+          "rightPairId": "one",
+          "feedback": {
+            "explanation": "On top you get $2 - 3$. That is below zero.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What does a number below zero on top mean?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "These two are not the same number.",
+        "misconception": "The rules for times and for divided by are easy to mix up.",
+        "hint": "For times, add the numbers on top. For divided by, take the lower one away."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "On top you get $2 + 3 = 5$, $3 - 2 = 1$, $2 - 2 = 0$ and $2 - 3 = -1$."
+    },
+    {
+      "id": "step.scores",
+      "type": "story",
+      "prompt": "Scores become positive",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots labelled tea, milk and salt sit on 7.4, on 1 and on 0.37.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 7.39,
+            "label": "tea"
+          },
+          {
+            "value": 1,
+            "label": "milk"
+          },
+          {
+            "value": 0.37,
+            "label": "salt"
+          }
+        ]
+      },
+      "body": [
+        "A chatbot gives each possible next word a score. Say “tea” has $2$, “milk” has $0$ and “salt” has $-1$. A chance can never be below zero, but a score can.",
+        "So the program takes $e$ to the power of each score: about $7.4$, $1$ and $0.37$. Now all of them are above zero.",
+        "The order stays the same: a larger score gives a larger number."
+      ],
+      "latex": "e^2 \\approx 7.4, \\quad e^0 = 1, \\quad e^{-1} \\approx 0.37"
+    },
+    {
+      "id": "step.which-word",
+      "type": "mcq",
+      "prompt": "Three words have scores below zero: “red” $-3$, “blue” $-1$ and “green” $-2$. For which word is $e$ to the power of its score the largest?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "blue",
+          "label": "“blue”",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "red",
+          "label": "“red”",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": -3,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here you divide by $e$ three times. That gives the smallest number.",
+            "misconception": "You may have compared the scores without their minus signs.",
+            "hint": "Which score is the largest?"
+          }
+        },
+        {
+          "id": "green",
+          "label": "“green”",
+          "value": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here you divide by $e$ twice.",
+            "misconception": "You may have taken the word in the middle.",
+            "hint": "Which score is the largest?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "exp",
+            "arg": {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "$-1$ is the largest score. A larger number on top gives a larger power, also below zero."
+    },
+    {
+      "id": "step.how-many-times",
+      "type": "fill-number",
+      "prompt": "One word has the score $2$, another has the score $0$. The program takes $e$ to the power of each score. How many times as large is the first result? Use $e^2 \\approx 7.4$ and give one place after the point.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 37,
+        "den": 5
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is how far apart the scores are.",
+            "misconception": "You may have compared the scores, not the powers.",
+            "hint": "What is $e^0$? Divide the first result by it."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 32,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$6.4$ is $7.4 - 1$.",
+            "misconception": "You may have taken one away from the other.",
+            "hint": "“How many times as large” asks you to divide."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "You cannot get zero here: both powers are above zero.",
+            "misconception": "You may have thought that $e^0$ is $0$.",
+            "hint": "What is $e^0$? Divide the first result by it."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the first result divided by the second.",
+        "misconception": "There are two powers here, and one of them has a simple value.",
+        "hint": "What is $e^0$? Divide $7.4$ by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 37,
+            "den": 5
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 37,
+          "den": 5
+        }
+      },
+      "whyCorrect": "$e^0$ is $1$. So the first result is about $\\frac{7.4}{1} = 7.4$ times as large."
+    }
+  ]
+}
