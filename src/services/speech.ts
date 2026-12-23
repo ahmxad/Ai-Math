@@ -20,6 +20,13 @@ const NAMES: Readonly<Record<string, string>> = {
   "'": 'prime',
   '\\Delta': 'the change in',
   '\\max': 'the larger of',
+  '\\cos': 'the cosine of',
+  '\\dots': 'and so on',
+  '\\in': 'is in',
+  '\\notin': 'is not in',
+  '\\top': 'transposed',
+  '&': ',',
+  '\\\\': ', then',
 };
 
 const NUMBERS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -27,7 +34,9 @@ const PARTS = ['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 
 
 const TOKEN = /\\text\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|\d+(?:\.\d+)?|\S/g;
 /** Commands that `read` handles itself, because what follows belongs to them. */
-const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert']);
+const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\mathbb', '\\begin', '\\end', '\\{', '\\}']);
+/** Letters that name a vector: the dot between two of them is the dot product. */
+const VECTORS = new Set(['u', 'v']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
 const FUNCTIONS = new Set(['f', 'g']);
 
@@ -46,6 +55,7 @@ function fraction(top: string, bottom: string): string {
 }
 
 function power(exponent: string): string {
+  if (exponent === NAMES['\\top']) return exponent;
   if (exponent === '2') return 'squared';
   return exponent === '3' ? 'cubed' : `to the power of ${exponent}`;
 }
@@ -92,7 +102,7 @@ export function speak(latex: string): string {
         const inner = read(tokens.length, ')');
         at++;
         if (isInput) words.push('of');
-        if (tokens[opening - 1] === '\\max') {
+        if (['\\max', '\\cos'].includes(tokens[opening - 1] ?? '')) {
           value(inner.replace(',', ' and'));
           continue;
         }
@@ -112,6 +122,35 @@ export function speak(latex: string): string {
       else if (token === '\\lvert') {
         value(`the absolute value of ${read(tokens.length, '\\rvert')}`);
         at++;
+      } else if (token === '\\lVert') {
+        value(`the length of ${read(tokens.length, '\\rVert')}`);
+        at++;
+      } else if (token === '\\{') {
+        value(`the set of ${read(tokens.length, '\\}')}`);
+        at++;
+      } else if (token === '\\begin') {
+        argument();
+        value(`the matrix with rows ${read(tokens.length, '\\end')}`);
+        at++;
+        argument();
+      } else if (token === '\\mathbb') {
+        value(argument());
+        // The small number on R counts entries: it is no power.
+        if (tokens[at] === '^') {
+          at++;
+          words.push(argument());
+        }
+      } else if (token === '\\sum') {
+        words.push('the sum');
+        for (const [sign, word] of [['_', 'from'], ['^', 'to']] as const) {
+          if (tokens[at] !== sign) continue;
+          at++;
+          const limit = argument();
+          // A single letter below names what is counted, without a start.
+          words.push(/^[a-z]$/.test(limit) && sign === '_' ? 'over' : word, limit);
+        }
+        words.push('of');
+        isAfterValue = false;
       } else if (token === '\\log') {
         const hasBase = tokens[at] === '_';
         if (hasBase) at++;
@@ -119,10 +158,17 @@ export function speak(latex: string): string {
         isAfterValue = false;
       } else if (token === '^') words.push(power(argument()));
       else if (token === '_') words.push(`sub ${argument()}`);
-      else if (token === '\\cdot' && wasAfterVector && tokens[at] === '[') {
+      else if (token === '\\cdot' && wasAfterVector && (tokens[at] === '[' || VECTORS.has(tokens[at]!))) {
         words.push('dot');
         isAfterValue = false;
-      } else if (/^[a-zA-Z\d]/.test(token)) value(token);
+      } else if (token === '\\times' && /^(\d+|[a-z])$/.test(tokens[at] ?? '') && tokens[at + 1] !== '^') {
+        // A shape such as 2 × 3. In 3 × 10^4 the sign means times.
+        words.push('by');
+        isAfterValue = false;
+      } else if (/^[a-zA-Z\d]/.test(token)) {
+        value(token);
+        isAfterVector = VECTORS.has(token);
+      }
       else {
         words.push(NAMES[token] ?? token.replace('\\', ''));
         if (NAMES[token] !== '') isAfterValue = token === "'";

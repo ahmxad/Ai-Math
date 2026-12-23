@@ -19,3 +19,9 @@ test('a formula finds its own symbols and no lookalikes', () => {
   expect(found('\\max(1, 2)')).toEqual([]);
   expect(found("f'(x) = 2x")).toEqual(['=', 'x', "f'(x)"]);
 });
+
+test('only a real power is called a power', () => {
+  const isPower = (latex: string) => symbolsIn(latex, [{ latex: 'x^2', foundIn: ['^'] } as unknown as SymbolEntry]).length === 1;
+  expect(['x^2', '\\sum_{i=1}^{3} x_i^2', 'A^{\\top} + e^x'].map(isPower)).toEqual([true, true, true]);
+  expect(['\\sum_{i=1}^{3} x_i', '\\sum_i^n x_i', 'A^{\\top}', '\\mathbb{R}^{2 \\times 3}'].map(isPower)).toEqual([false, false, false, false]);
+});

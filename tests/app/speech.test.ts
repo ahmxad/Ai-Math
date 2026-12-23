@@ -31,6 +31,22 @@ test('formulas are read the way a teacher reads them', () => {
     ['-\\log 0.5', 'negative log of 0.5'],
     ['\\log(ab) = \\log a + \\log b', 'log of, open bracket, a b, close bracket equals log of a plus log of b'],
     ['e^{-1}', 'e to the power of negative 1'],
+    ['\\sum_{i=1}^{3} x_i', 'the sum from i equals 1 to 3 of x sub i'],
+    ['\\sum_i w_i x_i', 'the sum over i of w sub i x sub i'],
+    ['u \\cdot v = -2', 'u dot v equals negative 2'],
+    ['u_1 \\cdot v_1', 'u sub 1 times v sub 1'],
+    ['2 \\cdot v', '2 times v'],
+    ['\\lVert v \\rVert = 5', 'the length of v equals 5'],
+    ['\\cos(u, v) = 1', 'the cosine of u and v equals 1'],
+    ['\\begin{bmatrix} 1 & -2 \\\\ 3 & 4 \\end{bmatrix}', 'the matrix with rows 1, negative 2, then 3, 4'],
+    ['QK^{\\top}', 'Q K transposed'],
+    ['2 \\times 3', '2 by 3'],
+    ['m \\times n', 'm by n'],
+    ['3 \\times 10^{-4}', '3 times 10 to the power of negative 4'],
+    ['x_1, x_2, \\dots, x_n', 'x sub 1, x sub 2, and so on, x sub n'],
+    ['2 \\in \\{1, 2\\}', '2 is in the set of 1, 2'],
+    ['v \\in \\mathbb{R}^3', 'v is in R 3'],
+    ['W \\in \\mathbb{R}^{2 \\times 3}', 'W is in R 2 by 3'],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);
 });
