@@ -36,5 +36,5 @@ test('a shape is not called a power of ten, and the word for a table holds no le
 test('only a real power is called a power', () => {
   const isPower = (latex: string) => symbolsIn(latex, [{ latex: 'x^2', foundIn: ['^'] } as unknown as SymbolEntry]).length === 1;
   expect(['x^2', '\\sum_{i=1}^{3} x_i^2', 'A^{\\top} + e^x'].map(isPower)).toEqual([true, true, true]);
-  expect(['\\sum_{i=1}^{3} x_i', '\\sum_i^n x_i', 'A^{\\top}', '\\mathbb{R}^{2 \\times 3}'].map(isPower)).toEqual([false, false, false, false]);
+  expect(['\\sum_{i=1}^{3} x_i', '\\prod_{i=1}^{3} x_i', '\\sum_i^n x_i', 'A^{\\top}', '\\mathbb{R}^{2 \\times 3}'].map(isPower)).toEqual([false, false, false, false, false]);
 });
