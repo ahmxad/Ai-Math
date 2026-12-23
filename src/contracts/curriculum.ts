@@ -516,6 +516,8 @@ export interface BookChapter {
 export interface SymbolEntry {
   readonly id: SymbolId;
   readonly latex: string;
+  /** Pieces of LaTeX that show the symbol is used, when `latex` is only one example of it. */
+  readonly foundIn?: readonly [string, ...string[]];
   readonly name: string;
   /** How to say it out loud. */
   readonly spokenAs: string;

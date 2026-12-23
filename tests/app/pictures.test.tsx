@@ -31,7 +31,7 @@ const PICTURES: [VisualSpec, string, string][] = [
 /** Text as a reader sees it, without the hidden MathML copy of each formula. */
 const visibleText = (element: Element) => {
   const copy = element.cloneNode(true) as Element;
-  copy.querySelectorAll('.katex-mathml').forEach(node => node.remove());
+  copy.querySelectorAll('.sr-only').forEach(node => node.remove());
   return copy.textContent.replaceAll(' ', ' ').trim();
 };
 
