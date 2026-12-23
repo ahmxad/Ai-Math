@@ -12,10 +12,19 @@ applyTheme(savedTheme());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(savedTheme()));
 
 const App = createApp();
-// If reading fails, lessons still work. Saving then fails too, and the app says so.
-const saved = await loadProgress().catch(() => newProgress(new Date()));
-
-render(
-  () => <App curriculum={curriculum} progress={createProgressState(saved, changeStoredProgress)} />,
-  document.getElementById('root')!,
+/** Storage normally answers at once. A device where it never does still gets its lessons. */
+const PATIENCE = 3000;
+const saved = await Promise.race([
+  loadProgress().catch(() => null),
+  new Promise<null>(done => setTimeout(done, PATIENCE, null)),
+]);
+const progress = createProgressState(
+  saved ?? newProgress(new Date()),
+  { load: loadProgress, change: changeStoredProgress },
+  saved !== null,
 );
+if (!saved) void progress.refresh();
+// Another tab may have saved something while this one was in the background.
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && void progress.refresh());
+
+render(() => <App curriculum={curriculum} progress={progress} />, document.getElementById('root')!);

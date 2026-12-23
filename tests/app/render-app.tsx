@@ -6,7 +6,7 @@ import { createApp } from '../../src/App.tsx';
 import type { LearnerProgress } from '../../src/contracts/progress.ts';
 import { buildCurriculum } from '../../src/services/content.ts';
 import { newProgress } from '../../src/services/progress.ts';
-import { createProgressState } from '../../src/state/progress.ts';
+import { createProgressState, type ProgressStorage } from '../../src/state/progress.ts';
 
 /** The mock curriculum: one unit, and one lesson with all seven step types. */
 export const fixtureCurriculum = buildCurriculum(
@@ -22,10 +22,15 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-/** Renders the whole app at `path`. Progress starts empty and is saved nowhere. */
-export function renderApp(path: string, progress: LearnerProgress = newProgress(new Date())) {
+/** Renders the whole app at `path`. Unless told otherwise, progress starts empty and is saved nowhere. */
+export function renderApp(
+  path: string,
+  progress: LearnerProgress = newProgress(new Date()),
+  storage: ProgressStorage = { load: async () => progress, change: async () => {} },
+  isRead = true,
+) {
   const App = createApp(memoryHistory(path));
-  const state = createProgressState(progress, async () => {});
+  const state = createProgressState(progress, storage, isRead);
   dispose = render(() => <App curriculum={fixtureCurriculum} progress={state} />, document.body);
   flush();
   return state;
