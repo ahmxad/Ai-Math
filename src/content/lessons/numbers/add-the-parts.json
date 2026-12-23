@@ -469,7 +469,7 @@
     {
       "id": "step.worked",
       "type": "spot-error",
-      "prompt": "Someone worked out $\\frac{1}{2} + \\frac{1}{5}$, one row at a time. Which row is wrong?",
+      "prompt": "Someone worked out $\\frac{1}{2} + \\frac{1}{5}$, one row at a time. Which row is false?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1 without any dots.",
@@ -507,7 +507,7 @@
         },
         {
           "id": "cut-fifth",
-          "latex": "\\frac{1}{5} = \\frac{2}{10}",
+          "latex": "\\frac{1}{5} = \\frac{1}{10}",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -517,20 +517,31 @@
             },
             "expected": {
               "op": "rat",
-              "num": 2,
+              "num": 1,
               "den": 10
             }
           },
-          "isError": false,
-          "feedback": {
-            "explanation": "This row is right: every fifth is cut into two tenths.",
-            "misconception": "You may have thought that the bigger numbers make a bigger fraction.",
-            "hint": "Check that the top and the bottom were multiplied by the same number."
+          "isError": true,
+          "corrected": {
+            "latex": "\\frac{1}{5} = \\frac{2}{10}",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "rat",
+                "num": 1,
+                "den": 5
+              },
+              "expected": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
           }
         },
         {
           "id": "sum",
-          "latex": "\\frac{5}{10} + \\frac{2}{10} = \\frac{7}{20}",
+          "latex": "\\frac{5}{10} + \\frac{1}{10} = \\frac{6}{10}",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -543,50 +554,29 @@
                 },
                 {
                   "op": "rat",
-                  "num": 2,
+                  "num": 1,
                   "den": 10
                 }
               ]
             },
             "expected": {
               "op": "rat",
-              "num": 7,
-              "den": 20
+              "num": 6,
+              "den": 10
             }
           },
-          "isError": true,
-          "corrected": {
-            "latex": "\\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}",
-            "check": {
-              "kind": "numeric",
-              "expression": {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "rat",
-                    "num": 5,
-                    "den": 10
-                  },
-                  {
-                    "op": "rat",
-                    "num": 2,
-                    "den": 10
-                  }
-                ]
-              },
-              "expected": {
-                "op": "rat",
-                "num": 7,
-                "den": 10
-              }
-            }
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: five tenths and one tenth are six tenths. The mistake came before.",
+            "misconception": "You may have looked only at the last result.",
+            "hint": "Check each row on its own: are both sides the same number?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "Five tenths and two tenths are seven tenths. The parts keep their size, so the bottom number stays $10$."
+      "whyCorrect": "A tenth is smaller than a fifth. If the bottom number is doubled, the top number must be doubled too: $\\frac{1}{5} = \\frac{2}{10}$."
     },
     {
       "id": "step.whole",
@@ -623,32 +613,32 @@
     {
       "id": "step.third-share",
       "type": "fill-number",
-      "prompt": "Three shares of attention are one whole together. Two of them are $\\frac{1}{2}$ and $\\frac{1}{3}$. What is the third share?",
+      "prompt": "Three shares of attention are one whole together. Two of them are $\\frac{1}{4}$ and $\\frac{1}{8}$. What is the third share?",
       "visual": {
         "kind": "fraction",
-        "altText": "A bar cut into 6 equal parts. None is filled.",
+        "altText": "A bar cut into 8 equal parts. None is filled.",
         "interactive": false,
         "bars": [
           {
             "numerator": 0,
-            "denominator": 6
+            "denominator": 8
           }
         ]
       },
       "answer": {
         "op": "rat",
-        "num": 1,
-        "den": 6
+        "num": 5,
+        "den": 8
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 5,
-            "den": 6
+            "num": 3,
+            "den": 8
           },
           "feedback": {
-            "explanation": "$\\frac{5}{6}$ is what the first two shares are together.",
+            "explanation": "$\\frac{3}{8}$ is what the first two shares are together.",
             "misconception": "You may have stopped after adding.",
             "hint": "How much is missing until the whole is full?"
           }
@@ -657,31 +647,31 @@
           "value": {
             "op": "rat",
             "num": 1,
-            "den": 4
+            "den": 8
           },
           "feedback": {
-            "explanation": "$\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4}$ is a little more than $1$.",
-            "misconception": "You may have continued the pattern of the bottom numbers.",
+            "explanation": "With $\\frac{1}{8}$ the three shares are only half of the whole.",
+            "misconception": "You may have taken one share away from the other.",
             "hint": "Add the first two shares. Then see what is missing."
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 3,
-            "den": 5
+            "num": 5,
+            "den": 6
           },
           "feedback": {
-            "explanation": "With $\\frac{3}{5}$ the shares together would be more than one whole.",
+            "explanation": "With $\\frac{5}{6}$ the shares together would be more than one whole.",
             "misconception": "You may have added top and bottom numbers, and then taken the result away from $1$.",
-            "hint": "Write both shares with sixths."
+            "hint": "Write both shares with eighths."
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "With this share, all three together are not one whole.",
         "misconception": "There are two things to do here: add, and then find the rest.",
-        "hint": "Write both shares with sixths and add them. What is missing until $\\frac{6}{6}$?"
+        "hint": "Write both shares with eighths and add them. What is missing until $\\frac{8}{8}$?"
       },
       "check": {
         "kind": "numeric",
@@ -697,22 +687,22 @@
             "right": {
               "op": "rat",
               "num": 1,
-              "den": 2
+              "den": 4
             }
           },
           "right": {
             "op": "rat",
             "num": 1,
-            "den": 3
+            "den": 8
           }
         },
         "expected": {
           "op": "rat",
-          "num": 1,
-          "den": 6
+          "num": 5,
+          "den": 8
         }
       },
-      "whyCorrect": "$\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$. One sixth is missing until the whole is full."
+      "whyCorrect": "$\\frac{2}{8} + \\frac{1}{8} = \\frac{3}{8}$. Five eighths are missing until the whole is full."
     }
   ]
 }

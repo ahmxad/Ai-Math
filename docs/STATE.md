@@ -6,7 +6,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0 and 1 are finished and merged. Level 2 is **not started**.
+- **Stage:** 3, build the course. Levels 0 and 1 are finished, passed the whole gate and are merged. Level 2 is **not started**.
 - **Branch:** all finished work is in `main`. Start the next level with `git switch -c level-2 main`.
 - **Next action:** level 2, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
   need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
@@ -93,10 +93,23 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   findings are fixed, and most Low ones. The corrections after the second round were checked by SymPy, by the
   validator and in screenshots, not by another reviewer. Five more general rules are proved in Lean, 18 in all.
 
+- **Gate of level 1, closed afterwards on the branch `level-1-gate`.**
+  - Beginner: the first one read all 20 lessons before the corrections. A second, fresh one read all 20 after them and
+    tried all 101 questions: one Critical, no High, 7 Medium. All of these are fixed. No beginner has read those last fixes.
+  - Solver and examiner: fresh ones checked every question that changed after the last review, in four rounds until only
+    Low findings were left. The solvers matched every answer.
+  - Dark theme: every step of the 45 lessons of levels 0 and 1 was looked at in screenshots at 390 px.
+  - Wrong methods: `npm run check:methods` is new, part of `npm run check`, and row 6 of the gate.
+  - Number labels: the first line below zero has its number on every graph.
+  - `npm run check`: 8 of 8 on the phone with 213 tests, and Lean on the laptop. `npm run test:e2e`: 95 of 95 on the
+    phone, 3.6 minutes.
+  - Left on purpose, all Low: some number lines beside a question say nothing about it, and symbol help sometimes
+    names a meaning that comes later.
+
 ## Known problems
 
-- Level 1, open Low findings: some graphs skip the number −1 beside the axis, because it would touch the zero; in
-  `distance-from-zero` the dot on 10 has no number below it.
+- Stopping a browser test run by hand can leave its server on the phone. The next run then ends at once with
+  "http://localhost:4183 is already used". Find it there with `ss -ltnp` and end only that process.
 
 - A browser test can fail with `ERR_NETWORK_CHANGED` when the computer changes its network meanwhile. Run it again.
 

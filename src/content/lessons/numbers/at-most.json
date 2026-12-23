@@ -351,6 +351,105 @@
       },
       "lines": [
         {
+          "id": "same",
+          "latex": "4 \\ge 4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: both sides are the same, and that is allowed.",
+            "misconception": "You may have read the sign as “is greater than”.",
+            "hint": "What does the small line below the sign add?"
+          }
+        },
+        {
+          "id": "sides",
+          "latex": "2 \\ge -2",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $2$ is right of $-2$.",
+            "misconception": "You may have read the sign as “is less than or equal to”.",
+            "hint": "Find both on the line. Which one is further right?"
+          }
+        },
+        {
+          "id": "both-below",
+          "latex": "-2 \\ge -4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -4,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: $-2$ is right of $-4$.",
+            "misconception": "You may have compared $2$ and $4$ without their signs.",
+            "hint": "Find both on the line. Which one is further right?"
+          }
+        },
+        {
           "id": "wrong",
           "latex": "-5 \\ge -3",
           "check": {
@@ -402,105 +501,6 @@
                 "den": 1
               }
             }
-          }
-        },
-        {
-          "id": "same",
-          "latex": "4 \\ge 4",
-          "check": {
-            "kind": "numeric",
-            "expression": {
-              "op": "max",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 4,
-                  "den": 1
-                },
-                {
-                  "op": "rat",
-                  "num": 4,
-                  "den": 1
-                }
-              ]
-            },
-            "expected": {
-              "op": "rat",
-              "num": 4,
-              "den": 1
-            }
-          },
-          "isError": false,
-          "feedback": {
-            "explanation": "This row is true: both sides are the same, and that is allowed.",
-            "misconception": "You may have read the sign as “is greater than”.",
-            "hint": "What does the small line below the sign add?"
-          }
-        },
-        {
-          "id": "zero",
-          "latex": "0 \\ge -2",
-          "check": {
-            "kind": "numeric",
-            "expression": {
-              "op": "max",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 0,
-                  "den": 1
-                },
-                {
-                  "op": "rat",
-                  "num": -2,
-                  "den": 1
-                }
-              ]
-            },
-            "expected": {
-              "op": "rat",
-              "num": 0,
-              "den": 1
-            }
-          },
-          "isError": false,
-          "feedback": {
-            "explanation": "This row is true: $0$ is right of $-2$.",
-            "misconception": "You may think that $0$ is the smallest number.",
-            "hint": "Find both on the line. Which one is further right?"
-          }
-        },
-        {
-          "id": "sides",
-          "latex": "2 \\ge -2",
-          "check": {
-            "kind": "numeric",
-            "expression": {
-              "op": "max",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 2,
-                  "den": 1
-                },
-                {
-                  "op": "rat",
-                  "num": -2,
-                  "den": 1
-                }
-              ]
-            },
-            "expected": {
-              "op": "rat",
-              "num": 2,
-              "den": 1
-            }
-          },
-          "isError": false,
-          "feedback": {
-            "explanation": "This row is true: $2$ is right of $-2$.",
-            "misconception": "You may have thought that both are the same.",
-            "hint": "Find both on the line. Which one is further right?"
           }
         }
       ],
@@ -917,51 +917,63 @@
     {
       "id": "step.clip-minus",
       "type": "fill-number",
-      "prompt": "A program keeps every change between $-1$ and $1$. One change is $-3$. Which number does the program use?",
+      "prompt": "A program allows every change from $-4$ to $3$. One change is $-6$. Which number does the program use instead?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5. A dot labelled wanted sits on minus 3.",
+        "altText": "A number line from minus 8 to 8, with a number at every second step. A dot labelled wanted sits on minus 6.",
         "interactive": false,
         "range": {
-          "min": -5,
-          "max": 5
+          "min": -8,
+          "max": 8
         },
-        "tick": 1,
+        "tick": 2,
         "marks": [
           {
-            "value": -3,
+            "value": -6,
             "label": "wanted"
           }
         ]
       },
       "answer": {
         "op": "rat",
-        "num": -1,
+        "num": -4,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": -3,
+            "num": -6,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ is less than $-1$, so it is outside the limits.",
+            "explanation": "$-6$ is less than $-4$, so it is outside the limits.",
             "misconception": "You may have thought that only large numbers above zero are cut.",
-            "hint": "Which limit is closest to $-3$?"
+            "hint": "Which limit is closest to $-6$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 1,
+            "num": 3,
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is allowed, but it turns the change around.",
-            "misconception": "You may have forgotten the side of zero.",
-            "hint": "Which limit is closest to $-3$?"
+            "explanation": "$3$ is allowed, but it is far away from $-6$.",
+            "misconception": "You may have taken the upper limit, as in the picture before.",
+            "hint": "Which limit is closest to $-6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is outside the limits.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "Which limit is closest to $-6$?"
           }
         },
         {
@@ -973,14 +985,14 @@
           "feedback": {
             "explanation": "$0$ is allowed, but there is a closer number.",
             "misconception": "You may have thought that changes outside the limits are dropped.",
-            "hint": "Which allowed number is closest to $-3$?"
+            "hint": "Which allowed number is closest to $-6$?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the closest allowed number.",
         "misconception": "Limits below zero are easy to mix up.",
-        "hint": "Start at $-3$ and go right until you reach the first allowed number."
+        "hint": "Start at $-6$ and go right until you reach the first allowed number."
       },
       "check": {
         "kind": "numeric",
@@ -989,7 +1001,7 @@
           "args": [
             {
               "op": "rat",
-              "num": -1,
+              "num": -4,
               "den": 1
             },
             {
@@ -997,12 +1009,12 @@
               "args": [
                 {
                   "op": "rat",
-                  "num": -3,
+                  "num": -6,
                   "den": 1
                 },
                 {
                   "op": "rat",
-                  "num": 1,
+                  "num": 3,
                   "den": 1
                 }
               ]
@@ -1011,11 +1023,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": -1,
+          "num": -4,
           "den": 1
         }
       },
-      "whyCorrect": "From $-3$, the first allowed number is the lower limit, $-1$."
+      "whyCorrect": "From $-6$, the first allowed number is the lower limit, $-4$."
     }
   ]
 }

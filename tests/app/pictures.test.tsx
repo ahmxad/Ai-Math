@@ -84,3 +84,13 @@ test('labels on a number line that would touch are put in two rows', () => {
   expect(tops[0]).toBe(tops[2]);
   expect(tops[0]).not.toBe(tops[1]);
 });
+
+test('a graph numbers the first line below zero, also when it is close to the zero', () => {
+  const visual = { ...base, interactive: false, kind: 'coordinate-plane', x: { min: -3, max: 3 }, y: { min: -1, max: 9 }, points: [] } as const;
+  dispose = render(() => <Picture visual={visual} />, document.body);
+  const written = [...document.querySelectorAll('.tick text[text-anchor=end]')].map(number => [number.textContent, Number(number.getAttribute('y'))] as const);
+  const below = written.find(([text]) => text === '−1');
+  const zero = written.find(([text]) => text === '0');
+  // The digits are less than 10 pixels high.
+  expect(below![1] - zero![1]).toBeGreaterThan(12);
+});

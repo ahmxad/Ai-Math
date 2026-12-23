@@ -495,7 +495,7 @@
     {
       "id": "step.solve",
       "type": "mcq",
-      "prompt": "For which $x$ is $e^x = 7$ true?",
+      "prompt": "For which $x$ is $\\log x = 7$ true?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -509,19 +509,6 @@
       },
       "choices": [
         {
-          "id": "log",
-          "label": "$\\log 7$",
-          "value": {
-            "op": "log",
-            "arg": {
-              "op": "rat",
-              "num": 7,
-              "den": 1
-            }
-          },
-          "correct": true
-        },
-        {
           "id": "power",
           "label": "$e^7$",
           "value": {
@@ -532,55 +519,66 @@
               "den": 1
             }
           },
-          "correct": false,
-          "feedback": {
-            "explanation": "$e^7$ is more than a thousand. On top of $e$ it gives far too much.",
-            "misconception": "You may have used $e$ once more instead of undoing it.",
-            "hint": "What undoes “$e$ to the power of”?"
-          }
+          "correct": true
         },
         {
-          "id": "divide",
-          "label": "$\\frac{7}{e}$",
+          "id": "log",
+          "label": "$\\log 7$",
           "value": {
-            "op": "div",
-            "left": {
+            "op": "log",
+            "arg": {
               "op": "rat",
               "num": 7,
               "den": 1
-            },
-            "right": {
-              "op": "const",
-              "name": "e"
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "This would undo $e$ times $x$.",
-            "misconception": "You may have divided both sides by $e$.",
-            "hint": "Here $x$ stands on top. What undoes “$e$ to the power of”?"
+            "explanation": "$\\log 7$ is only about $1.9$, and its log is less than $1$.",
+            "misconception": "You may have taken the log once more instead of undoing it.",
+            "hint": "What undoes the log?"
+          }
+        },
+        {
+          "id": "times",
+          "label": "$7e$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              {
+                "op": "const",
+                "name": "e"
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$7e$ is about $19$, and its log is only about $2.9$.",
+            "misconception": "You may have multiplied by the base.",
+            "hint": "What undoes the log?"
           }
         },
         {
           "id": "minus",
-          "label": "$7 - e$",
+          "label": "$e^{-7}$",
           "value": {
-            "op": "sub",
-            "left": {
+            "op": "exp",
+            "arg": {
               "op": "rat",
-              "num": 7,
+              "num": -7,
               "den": 1
-            },
-            "right": {
-              "op": "const",
-              "name": "e"
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "This would undo $x$ plus $e$.",
-            "misconception": "You may have taken $e$ away from both sides.",
-            "hint": "Here $x$ stands on top. What undoes “$e$ to the power of”?"
+            "explanation": "The log of this number is $-7$, not $7$.",
+            "misconception": "You may have put in a minus sign to undo the log.",
+            "hint": "Which power of $e$ has the log $7$?"
           }
         }
       ],
@@ -589,7 +587,7 @@
         "check": {
           "kind": "equation",
           "left": {
-            "op": "exp",
+            "op": "log",
             "arg": {
               "op": "var",
               "name": "x"
@@ -603,7 +601,7 @@
           "variable": "x",
           "solutions": [
             {
-              "op": "log",
+              "op": "exp",
               "arg": {
                 "op": "rat",
                 "num": 7,
@@ -613,7 +611,7 @@
           ]
         }
       },
-      "whyCorrect": "Take the log of both sides. On the left only $x$ remains, and on the right stands $\\log 7$, about $1.9$."
+      "whyCorrect": "Take $e$ to the power of both sides. On the left only $x$ remains, and on the right stands $e^7$. That is more than a thousand."
     },
     {
       "id": "step.loss",
@@ -656,9 +654,9 @@
       "latex": "-\\log 0.1 \\approx 2.30"
     },
     {
-      "id": "step.best-model",
+      "id": "step.worst-model",
       "type": "mcq",
-      "prompt": "Three models guess the next word. The real word had the chance $0.3$ in model A, $0.05$ in model B and $0.6$ in model C. Which model has the smallest loss?",
+      "prompt": "Three models guess the next word. The real word had the chance $0.3$ in model A, $0.05$ in model B and $0.6$ in model C. Which model has the largest loss?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1. Dots labelled A, B and C sit on 0.3, on 0.05 and on 0.6.",
@@ -685,22 +683,6 @@
       },
       "choices": [
         {
-          "id": "c",
-          "label": "Model C",
-          "value": {
-            "op": "neg",
-            "arg": {
-              "op": "log",
-              "arg": {
-                "op": "rat",
-                "num": 3,
-                "den": 5
-              }
-            }
-          },
-          "correct": true
-        },
-        {
           "id": "b",
           "label": "Model B",
           "value": {
@@ -714,11 +696,27 @@
               }
             }
           },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "Model C",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 3,
+                "den": 5
+              }
+            }
+          },
           "correct": false,
           "feedback": {
-            "explanation": "A tiny chance gives a large loss, here about $3$.",
-            "misconception": "You may have thought that a small chance means a small loss.",
-            "hint": "Which model came closest to saying “surely”?"
+            "explanation": "Its loss is only about $0.5$, because the real word had a large chance.",
+            "misconception": "You may have thought that a large chance means a large loss.",
+            "hint": "Which model was furthest from saying “surely”?"
           }
         },
         {
@@ -737,9 +735,9 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its loss is about $1.2$. Another model did better.",
+            "explanation": "Its loss is about $1.2$. Another model did worse.",
             "misconception": "You may have taken the model in the middle.",
-            "hint": "Which model came closest to saying “surely”?"
+            "hint": "Which model was furthest from saying “surely”?"
           }
         }
       ],
@@ -748,7 +746,7 @@
         "check": {
           "kind": "numeric",
           "expression": {
-            "op": "min",
+            "op": "max",
             "args": [
               {
                 "op": "neg",
@@ -791,14 +789,14 @@
               "op": "log",
               "arg": {
                 "op": "rat",
-                "num": 3,
-                "den": 5
+                "num": 1,
+                "den": 20
               }
             }
           }
         }
       },
-      "whyCorrect": "The larger the chance of the real word, the smaller the loss. $0.6$ is the largest chance."
+      "whyCorrect": "The smaller the chance of the real word, the larger the loss. $0.05$ is the smallest chance, and its loss is about $3$."
     },
     {
       "id": "step.minus",

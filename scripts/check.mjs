@@ -10,6 +10,7 @@ const ALL = [
   'check:solid',
   'test',
   'validate:content',
+  'check:methods',
   'verify:answers',
   'verify:sympy',
   'verify:lean',

@@ -399,7 +399,8 @@
       },
       "body": [
         "The same rule works with a minus. Every part is multiplied, and the minus stays between them.",
-        "Try it with $5$ for $x$. On the left, $3 \\cdot 3$ is $9$. On the right, $15 - 6$ is $9$ too."
+        "If a part already has a number, multiply the numbers: $2 \\cdot 5x$ is $10x$.",
+        "Try the row below with $5$ for $x$. On the left, $3 \\cdot 3$ is $9$. On the right, $15 - 6$ is $9$ too."
       ],
       "latex": "3(x - 2) = 3x - 6"
     },
@@ -741,9 +742,9 @@
       "latex": "-2(x - 3) = -2x + 6"
     },
     {
-      "id": "step.missing",
-      "type": "fill-number",
-      "prompt": "For every $x$, $-3(x - 5)$ is the same as $-3x + b$. Which number is $b$?",
+      "id": "step.both-signs",
+      "type": "mcq",
+      "prompt": "Which formula is the same as $-3(x - 5)$ for every $x$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -755,78 +756,188 @@
         "tick": 2,
         "marks": []
       },
-      "answer": {
-        "op": "rat",
-        "num": 15,
-        "den": 1
-      },
-      "mistakes": [
+      "choices": [
         {
+          "id": "right",
+          "label": "$-3x + 15$",
           "value": {
-            "op": "rat",
-            "num": -15,
-            "den": 1
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 15,
+                "den": 1
+              }
+            ]
           },
+          "correct": true
+        },
+        {
+          "id": "one-lost",
+          "label": "$-3x - 15$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 15,
+              "den": 1
+            }
+          },
+          "correct": false,
           "feedback": {
-            "explanation": "With $5$ for $x$ the first formula is $0$. With this $b$, the second one is $-30$.",
+            "explanation": "With $5$ for $x$ the first formula is $0$, but this one is $-30$.",
             "misconception": "You may have lost one of the two minus signs.",
             "hint": "What is $-3 \\cdot (-5)$?"
           }
         },
         {
+          "id": "both-lost",
+          "label": "$3x + 15$",
           "value": {
-            "op": "rat",
-            "num": -5,
-            "den": 1
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 15,
+                "den": 1
+              }
+            ]
           },
+          "correct": false,
           "feedback": {
-            "explanation": "$-5$ is only the second part in the bracket.",
-            "misconception": "You may have multiplied only the first part.",
-            "hint": "The number in front multiplies both parts."
+            "explanation": "With $5$ for $x$ the first formula is $0$, but this one is $30$.",
+            "misconception": "You may have multiplied without looking at the signs.",
+            "hint": "What is $-3$ times $x$?"
           }
         },
         {
+          "id": "front-lost",
+          "label": "$3x - 15$",
           "value": {
-            "op": "rat",
-            "num": -8,
-            "den": 1
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 15,
+              "den": 1
+            }
           },
+          "correct": false,
           "feedback": {
-            "explanation": "$-8$ is $-3 - 5$.",
-            "misconception": "You may have added the two numbers.",
-            "hint": "The number in front multiplies both parts."
+            "explanation": "With $0$ for $x$ the first formula is $15$, but this one is $-15$.",
+            "misconception": "You may have overlooked the minus in front of the $3$.",
+            "hint": "What is $-3$ times $x$?"
           }
         }
       ],
-      "fallbackFeedback": {
-        "explanation": "With this number, the two formulas are not the same.",
-        "misconception": "There are two minus signs here.",
-        "hint": "What is $-3 \\cdot (-5)$?"
-      },
-      "check": {
-        "kind": "numeric",
-        "expression": {
-          "op": "mul",
-          "args": [
-            {
-              "op": "rat",
-              "num": -3,
-              "den": 1
-            },
-            {
-              "op": "rat",
-              "num": -5,
-              "den": 1
-            }
-          ]
-        },
-        "expected": {
-          "op": "rat",
-          "num": 15,
-          "den": 1
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": -3,
+                "den": 1
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 15,
+                "den": 1
+              }
+            ]
+          }
         }
       },
-      "whyCorrect": "$-3$ times $-5$ is $15$, because two minus signs cancel. So the formula is $-3x + 15$."
+      "whyCorrect": "$-3$ times $x$ is $-3x$. And $-3$ times $-5$ is $15$, because two minus signs cancel."
     },
     {
       "id": "step.join",
@@ -844,7 +955,7 @@
       },
       "body": [
         "The rule also works backwards. Two bags and three bags are five bags, if every bag holds the same number.",
-        "In the picture $x$ is $4$: $8 + 12$ is $20$, and $5 \\cdot 4$ is $20$ too.",
+        "In the picture $x$ is $4$: $8 + 12$ is $20$, and $5 \\cdot 4$ is $20$ too. The order does not matter when you multiply.",
         "But $5x$ and $3$ cannot be joined. One part has the letter, the other has not."
       ],
       "latex": "2x + 3x = (2 + 3)x = 5x"

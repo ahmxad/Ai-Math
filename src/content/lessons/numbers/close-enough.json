@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.close-enough-1",
-      "statement": "Round a decimal to one or two places"
+      "statement": "Round a decimal to the number of places you need"
     },
     {
       "id": "objective.close-enough-2",
@@ -248,9 +248,9 @@
       "whyCorrect": "$0.47$ lies between $0.4$ and $0.5$. It is only three hundredths from $0.5$. The next digit is $7$, so you go up."
     },
     {
-      "id": "step.two-places",
+      "id": "step.three-places",
       "type": "fill-number",
-      "prompt": "Round $3.1416$ to two places after the point.",
+      "prompt": "Round $3.1416$ to three places after the point.",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -264,101 +264,103 @@
       },
       "answer": {
         "op": "rat",
-        "num": 157,
-        "den": 50
+        "num": 1571,
+        "den": 500
       },
       "notation": "decimal",
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 63,
-            "den": 20
+            "num": 3141,
+            "den": 1000
           },
           "feedback": {
-            "explanation": "$3.15$ is further away than $3.14$.",
-            "misconception": "You may have gone up without looking at the next digit.",
-            "hint": "The next digit is the third one after the point. Is it below $5$?"
+            "explanation": "$3.141$ is six steps of the next place away. $3.142$ is only four away.",
+            "misconception": "You may have cut off the last digit.",
+            "hint": "Is the next digit below $5$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 31,
-            "den": 10
+            "num": 157,
+            "den": 50
           },
           "feedback": {
-            "explanation": "$3.1$ has only one place after the point.",
-            "misconception": "You may have counted the $3$ before the point as one of the two.",
-            "hint": "Two digits must stay after the point."
+            "explanation": "$3.14$ has only two places after the point.",
+            "misconception": "You may have counted the $3$ before the point as one of the three.",
+            "hint": "Three digits must stay after the point."
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 1571,
-            "den": 500
+            "num": 3143,
+            "den": 1000
           },
           "feedback": {
-            "explanation": "$3.142$ has three places after the point.",
-            "misconception": "You may have kept one digit too many.",
-            "hint": "Two digits must stay after the point."
+            "explanation": "$3.143$ is further away than $3.142$.",
+            "misconception": "You may have gone up too far.",
+            "hint": "Between which two numbers with three places does $3.1416$ lie?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the closest number with two places.",
+        "explanation": "That is not the closest number with three places.",
         "misconception": "It is easy to look at the wrong digit.",
-        "hint": "Keep two digits after the point. Look only at the digit after them."
+        "hint": "Keep three digits after the point. Look only at the digit after them."
       },
       "check": {
         "kind": "numeric",
         "expression": {
-          "op": "sub",
-          "left": {
-            "op": "rat",
-            "num": 3927,
-            "den": 1250
-          },
-          "right": {
-            "op": "min",
-            "args": [
-              {
-                "op": "sub",
-                "left": {
-                  "op": "rat",
-                  "num": 3927,
-                  "den": 1250
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3927,
+              "den": 1250
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 3927,
+                    "den": 1250
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 3141,
+                    "den": 1000
+                  }
                 },
-                "right": {
-                  "op": "rat",
-                  "num": 157,
-                  "den": 50
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 1571,
+                    "den": 500
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 3927,
+                    "den": 1250
+                  }
                 }
-              },
-              {
-                "op": "sub",
-                "left": {
-                  "op": "rat",
-                  "num": 63,
-                  "den": 20
-                },
-                "right": {
-                  "op": "rat",
-                  "num": 3927,
-                  "den": 1250
-                }
-              }
-            ]
-          }
+              ]
+            }
+          ]
         },
         "expected": {
           "op": "rat",
-          "num": 157,
-          "den": 50
+          "num": 1571,
+          "den": 500
         }
       },
-      "whyCorrect": "Two digits stay: $3.14$. The next digit is $1$, so you go down."
+      "whyCorrect": "Three digits stay after the point. The next digit is $6$, so you go up: $3.142$."
     },
     {
       "id": "step.whole",

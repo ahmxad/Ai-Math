@@ -40,7 +40,7 @@
     {
       "title": "A simple prediction",
       "explanation": "A straight line is one of the simplest models that learn from data. It is found so that it runs as close to the dots as possible.",
-      "example": "From the size of a flat, the line $y = 0.5x + 2$ predicts its price. For the size $4$ it says $4$."
+      "example": "From the size of a flat, the line $y = 0.5x + 2$ predicts its price. For the size $6$ it says $5$."
     }
   ],
   "bookSectionIds": [
@@ -138,10 +138,10 @@
     {
       "id": "step.read-graph",
       "type": "fill-number",
-      "prompt": "This is the graph of a function $f$. What is $f(2)$?",
+      "prompt": "This is the graph of a function $f$. What is $f(3)$?",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a straight line. It goes through the point 0, 2 and climbs 1 step with each step to the right.",
+        "altText": "Graph paper with a straight line. It goes through the point 0, 5 and goes down 2 steps with each step to the right.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -155,18 +155,26 @@
         "functions": [
           {
             "expression": {
-              "op": "add",
-              "args": [
-                {
-                  "op": "var",
-                  "name": "x"
-                },
-                {
-                  "op": "rat",
-                  "num": 2,
-                  "den": 1
-                }
-              ]
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              }
             },
             "label": "$f(x)$"
           }
@@ -174,64 +182,72 @@
       },
       "answer": {
         "op": "rat",
-        "num": 4,
+        "num": -1,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 0,
+            "num": 1,
             "den": 1
           },
           "feedback": {
-            "explanation": "At the input $0$ the height is $2$. The question asks for the input $2$.",
-            "misconception": "You may have looked for the height $2$.",
-            "hint": "Go $2$ steps right first. How high is the line there?"
+            "explanation": "At the input $3$ the line is below the axis.",
+            "misconception": "You may have lost the minus sign, or looked for the height $3$.",
+            "hint": "Go $3$ steps right first. How high or low is the line there?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 2,
+            "num": 5,
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is the height at the input $0$.",
+            "explanation": "$5$ is the height at the input $0$.",
             "misconception": "You may have read the height in the middle of the picture.",
-            "hint": "Go $2$ steps right first. How high is the line there?"
+            "hint": "Go $3$ steps right first. How high or low is the line there?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the height of the line at the input $2$.",
+        "explanation": "That is not the height of the line at the input $3$.",
         "misconception": "It is easy to start in the wrong direction.",
-        "hint": "Go $2$ steps right first. How high is the line there?"
+        "hint": "Go $3$ steps right first. How high or low is the line there?"
       },
       "check": {
         "kind": "numeric",
         "expression": {
-          "op": "add",
-          "args": [
-            {
-              "op": "rat",
-              "num": 2,
-              "den": 1
-            },
-            {
-              "op": "rat",
-              "num": 2,
-              "den": 1
-            }
-          ]
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            ]
+          }
         },
         "expected": {
           "op": "rat",
-          "num": 4,
+          "num": -1,
           "den": 1
         }
       },
-      "whyCorrect": "Two steps right, the line is four steps up. So $f(2) = 4$."
+      "whyCorrect": "Three steps right, the line is one step below the axis. So $f(3) = -1$."
     },
     {
       "id": "step.equation",
@@ -729,8 +745,8 @@
       },
       "lines": [
         {
-          "id": "one",
-          "latex": "x = 1\\text{: } \\; -1 + 2 = 1",
+          "id": "minus-two",
+          "latex": "x = -2\\text{: } \\; -(-2) + 2 = 4",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -738,7 +754,7 @@
               "args": [
                 {
                   "op": "rat",
-                  "num": -1,
+                  "num": 2,
                   "den": 1
                 },
                 {
@@ -750,14 +766,14 @@
             },
             "expected": {
               "op": "rat",
-              "num": 1,
+              "num": 4,
               "den": 1
             }
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: from $-1$, two steps right lead to $1$.",
-            "misconception": "You may have expected a height below zero.",
+            "explanation": "This row is true: $-(-2)$ is $2$, and $2 + 2$ is $4$.",
+            "misconception": "You may have kept a minus sign.",
             "hint": "Put each input into $-x + 2$. Watch the brackets."
           }
         },
@@ -903,7 +919,7 @@
       },
       "body": [
         "A program has seen the sizes and prices of many flats. It found a line that runs close to all of them.",
-        "Now a new flat comes, with the size $4$. The line says: price $0.5 \\cdot 4 + 2 = 4$. Such a guess is called a prediction.",
+        "Now a new flat comes, with the size $6$. The line says: price $0.5 \\cdot 6 + 2 = 5$. Such a guess is called a prediction.",
         "The numbers are made up. A real price can be a bit higher or lower."
       ],
       "latex": "y = 0.5x + 2"

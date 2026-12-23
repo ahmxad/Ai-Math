@@ -132,18 +132,18 @@
           "correct": true
         },
         {
-          "id": "digits",
-          "label": "$45000$",
+          "id": "one-more",
+          "label": "$4000000$",
           "value": {
             "op": "rat",
-            "num": 45000,
+            "num": 4000000,
             "den": 1
           },
           "correct": false,
           "feedback": {
-            "explanation": "$45000$ has a $4$ and a $5$, but only three zeros.",
-            "misconception": "You may have written the two numbers next to each other.",
-            "hint": "The $4$ is multiplied by ten, five times."
+            "explanation": "$4000000$ is $4 \\times 10^6$, four million.",
+            "misconception": "You may have written one zero too many.",
+            "hint": "The small number on top says how many zeros come after the $4$."
           }
         },
         {
@@ -801,8 +801,8 @@
     },
     {
       "id": "step.storage",
-      "type": "fill-number",
-      "prompt": "An AI has $3 \\times 10^{9}$ weights. A byte is a small unit of computer memory. Each weight needs $4$ bytes. How many billion bytes is that?",
+      "type": "mcq",
+      "prompt": "An AI has $3 \\times 10^{9}$ weights. A byte is a small unit of computer memory. Each weight needs $4$ bytes. How many bytes is that?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -814,18 +814,95 @@
         "tick": 2,
         "marks": []
       },
-      "answer": {
-        "op": "rat",
-        "num": 12,
-        "den": 1
-      },
-      "mistakes": [
+      "choices": [
         {
+          "id": "right",
+          "label": "$12 \\times 10^{9}$",
           "value": {
-            "op": "rat",
-            "num": 7,
-            "den": 1
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 1
+                }
+              }
+            ]
           },
+          "correct": true
+        },
+        {
+          "id": "both",
+          "label": "$12 \\times 10^{36}$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 36,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the small number on top was multiplied by $4$ too.",
+            "misconception": "You may have multiplied both numbers by $4$.",
+            "hint": "Three billion weights, four times. How many billions is that?"
+          }
+        },
+        {
+          "id": "added",
+          "label": "$7 \\times 10^{9}$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
           "feedback": {
             "explanation": "$7$ is $3 + 4$.",
             "misconception": "You may have added.",
@@ -833,40 +910,44 @@
           }
         },
         {
+          "id": "top",
+          "label": "$3 \\times 10^{13}$",
           "value": {
-            "op": "rat",
-            "num": 12000000000,
-            "den": 1
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 13,
+                  "den": 1
+                }
+              }
+            ]
           },
+          "correct": false,
           "feedback": {
-            "explanation": "That is the right number of bytes. The question asks how many billion.",
-            "misconception": "You may have written out all the zeros.",
-            "hint": "How many billions are in your number?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 36,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$36$ is $4 \\cdot 9$.",
-            "misconception": "You may have used the small number on top.",
-            "hint": "$3 \\times 10^9$ is three billion. Now multiply by $4$."
+            "explanation": "$10^{13}$ is ten thousand times as much as $10^9$, not four times.",
+            "misconception": "You may have added $4$ to the small number on top.",
+            "hint": "How much is four times three billion?"
           }
         }
       ],
-      "fallbackFeedback": {
-        "explanation": "That is not four times three billion bytes.",
-        "misconception": "The small number on top can be confusing here.",
-        "hint": "$3 \\times 10^9$ is three billion. Each one needs $4$ bytes."
-      },
-      "check": {
-        "kind": "numeric",
-        "expression": {
-          "op": "div",
-          "left": {
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
             "op": "mul",
             "args": [
               {
@@ -899,27 +980,32 @@
               }
             ]
           },
-          "right": {
-            "op": "pow",
-            "base": {
-              "op": "rat",
-              "num": 10,
-              "den": 1
-            },
-            "exponent": {
-              "op": "rat",
-              "num": 9,
-              "den": 1
-            }
+          "expected": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 1
+                }
+              }
+            ]
           }
-        },
-        "expected": {
-          "op": "rat",
-          "num": 12,
-          "den": 1
         }
       },
-      "whyCorrect": "$3 \\times 10^9$ is three billion. Four times three billion is twelve billion."
+      "whyCorrect": "$3 \\times 10^9$ is three billion. Four times three billion is twelve billion, or $12 \\times 10^9$."
     }
   ]
 }
