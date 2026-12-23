@@ -1,12 +1,12 @@
 /** The first pictures a beginner meets: groups of things, the number line and the balance. */
 import { For, Repeat, Show } from 'solid-js';
 import { decimalsFor, evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
-import { machineOutputs, type VisualOf } from '../../services/visuals.ts';
+import { machineOutputs, matrixProduct, type VisualOf } from '../../services/visuals.ts';
 import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
 import { Ball, DragHandle, fitScreen, tickStep } from './Plane.tsx';
 
-interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance' | 'function-machine'> {
+interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance' | 'function-machine' | 'matrix-grid'> {
   readonly visual: VisualOf<K>;
   readonly values: Values;
   readonly onMove?: (values: Values) => void;
@@ -254,6 +254,86 @@ export function FunctionMachines(props: BasicProps<'function-machine'>) {
           </>
         )}
       </For>
+    </div>
+  );
+}
+
+export function MatrixGrid(props: BasicProps<'matrix-grid'>) {
+  const row = () => props.values.row ?? props.visual.selected?.row;
+  /** A row meets the only column of a vector without a choice. */
+  const column = () => props.values.column ?? props.visual.selected?.column ?? (props.visual.product && row() ? 1 : undefined);
+  const second = () => (props.visual.product ? props.visual.matrices[1] : undefined);
+  /** Lists stand below each other, so that entries at the same place meet. */
+  const isStack = () => props.visual.matrices.length > 1 && props.visual.matrices.every(({ rows }) => rows.length === 1);
+  return (
+    <div
+      role="img"
+      aria-label={props.visual.altText}
+      class={['gap-y-3 py-1', isStack() && !second() ? 'grid grid-cols-[auto_auto] items-center justify-center gap-x-3' : 'flex flex-wrap items-center justify-center gap-x-2']}
+    >
+      <For each={props.visual.matrices}>
+        {(matrix, index) => (
+          <MatrixTable
+            label={matrix.label}
+            rows={matrix.rows}
+            row={index() === 0 ? row() : undefined}
+            column={index() === (second() ? 1 : 0) ? column() : undefined}
+            isBeside={isStack() && !second()}
+          />
+        )}
+      </For>
+      <Show when={second()}>
+        {right => (
+          <>
+            <span class="pt-7 text-xl">=</span>
+            <MatrixTable label="" rows={matrixProduct(props.visual.matrices[0].rows, right().rows)} row={row()} column={column()} isResult />
+          </>
+        )}
+      </Show>
+    </div>
+  );
+}
+
+/** One table between square brackets, below its name. A chosen row or column is tinted, a chosen entry has a ring. */
+function MatrixTable(props: {
+  readonly label: string;
+  readonly rows: readonly (readonly number[])[];
+  readonly row?: number;
+  readonly column?: number;
+  /** The name stands to the left of the table instead of above it. */
+  readonly isBeside?: boolean;
+  /** Only the entry where row and column meet is marked. */
+  readonly isResult?: boolean;
+}) {
+  const isEntry = (row: number, column: number) => row + 1 === props.row && column + 1 === props.column;
+  const isTinted = (row: number, column: number) => !props.isResult && (row + 1 === props.row || column + 1 === props.column);
+  return (
+    <div class={['text-lg', props.isBeside ? 'contents' : 'grid justify-items-center gap-1']}>
+      <span class="min-h-6 text-end leading-6">
+        <RichText text={props.label} />
+      </span>
+      <div class="matrix-brackets grid gap-y-1 px-1.5 py-1">
+        <For each={props.rows}>
+          {(entries, row) => (
+            <div class="flex">
+              <For each={entries}>
+                {(entry, column) => (
+                  <span
+                    class={[
+                      'grid h-8 place-items-center border-3 px-0.5 tabular-nums',
+                      props.isBeside ? 'min-w-10' : 'min-w-8',
+                      isEntry(row(), column()) ? 'rounded-full border-ball font-semibold' : 'border-transparent',
+                      { 'bg-primary-soft': isTinted(row(), column()) },
+                    ]}
+                  >
+                    {formatNumber(entry)}
+                  </span>
+                )}
+              </For>
+            </div>
+          )}
+        </For>
+      </div>
     </div>
   );
 }

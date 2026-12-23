@@ -131,6 +131,12 @@ export interface FunctionMachine {
   readonly expression: Expr;
 }
 
+/** A table of numbers, row by row. All rows are equally long. */
+export interface Matrix {
+  readonly label: string;
+  readonly rows: readonly [readonly number[], ...(readonly number[])[]];
+}
+
 /** Data for a reusable renderer. Numbers here position drawings; they are not answers. */
 export type VisualSpec = VisualBase &
   (
@@ -191,11 +197,13 @@ export type VisualSpec = VisualBase &
         }[];
       }
     | {
+        /** Tables of numbers side by side. A vector is a table with one row or one column. */
         readonly kind: 'matrix-grid';
-        readonly matrices: readonly {
-          readonly label: string;
-          readonly rows: readonly (readonly number[])[];
-        }[];
+        readonly matrices: readonly [Matrix, ...Matrix[]];
+        /** Multiplies the two tables. The app works out the result and draws it behind them. */
+        readonly product?: true;
+        /** Counted from 1. With `product`, the row of the first table and the column of the second. */
+        readonly selected?: { readonly row?: number; readonly column?: number };
       }
     | {
         readonly kind: 'probability-chart';

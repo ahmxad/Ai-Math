@@ -31,6 +31,10 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'gradient-descent', x: axes.x, variable: 'x', start: 4, learningRate: 0.25, steps: 3, expression: square }, 'Moves made: more', 'After 1 move: x equals 2, height 4'],
   [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }] }, 'Input: more', '3 goes in, and 5 comes out'],
   [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }, { label: '$f$', expression: square }] }, 'Input: less', '1 goes in, then 3, and 9 comes out'],
+  [{ ...base, kind: 'matrix-grid', matrices: [{ label: '$W$', rows: [[1, 2], [3, -4]] }], selected: { row: 2 } }, 'Column: more', 'Row 2, column 2: negative 4'],
+  [{ ...base, kind: 'matrix-grid', matrices: [{ label: '$v$', rows: [[5, 6, 7]] }] }, 'Place: more', 'Place 2: 6'],
+  [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$W$', rows: [[1, 2], [3, -4]] }, { label: '$x$', rows: [[5], [6]] }] }, 'Row: more', '3 times 5 plus negative 4 times 6 equals negative 9'],
+  [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$A$', rows: [[1, 2]] }, { label: '$B$', rows: [[5, 0], [6, 1]] }] }, 'Column: more', '1 times 0 plus 2 times 1 equals 2'],
 ];
 
 /** What a screen reader says. */

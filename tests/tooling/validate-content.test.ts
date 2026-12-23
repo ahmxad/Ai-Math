@@ -32,6 +32,9 @@ test('accepts valid content, also in strict mode', async () => {
 
 const LESSON = 'lessons/adding.json';
 const ONE_PLUS_TWO = JSON.parse(readFileSync(join(VALID, LESSON), 'utf8')).steps[3].verification.check;
+const table = (...all: number[][][]) => ({
+  kind: 'matrix-grid', altText: 'A table.', interactive: false, matrices: all.map(rows => ({ label: '', rows })),
+});
 const CONCEPTUAL = { kind: 'conceptual', rationale: 'Fixture.' };
 
 test.concurrent.each<[name: string, file: string, pointer: string, value: unknown, expected: RegExp]>([
@@ -45,6 +48,10 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
   ['malformed latex field', LESSON, 'steps/0/latex', '\\frac{1}{', /lessons\/adding\.json#\/steps\/0\/latex: invalid LaTeX/],
   ['malformed inline formula', LESSON, 'steps/0/prompt', 'See $x^$ here', /#\/steps\/0\/prompt: invalid LaTeX/],
   ['unbalanced dollar', LESSON, 'steps/0/prompt', 'It costs $5', /unbalanced/],
+  // Pictures of tables
+  ['table with uneven rows', LESSON, 'steps/0/visual', table([[1, 2], [3]]), /rows of a table must be equally long/],
+  ['tables that cannot be multiplied', LESSON, 'steps/0/visual', { ...table([[1, 2]], [[1, 2]]), product: true }, /as many columns in the first/],
+  ['row that does not exist', LESSON, 'steps/0/visual', { ...table([[1, 2]]), selected: { row: 2 } }, /selected row or column does not exist/],
   // C. symbols
   ['dangling symbol', LESSON, 'usesSymbolIds', ['symbol.none'], /"symbol\.none" does not exist/],
   ['dangling related symbol', 'glossary/plus.json', 'relatedSymbolIds', ['symbol.none'], /glossary\/plus\.json#\/relatedSymbolIds\/0/],

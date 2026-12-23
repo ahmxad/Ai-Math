@@ -26,6 +26,7 @@ import type {
   PlacementTest,
   SymbolEntry,
   Unit,
+  VisualSpec,
 } from '../src/contracts/curriculum.ts';
 import { symbolsIn } from '../src/services/text.ts';
 import { unspokenCommands } from '../src/services/speech.ts';
@@ -469,6 +470,24 @@ function ancestorLessons(nodes: readonly MapNode[]) {
   };
 }
 
+/** Checks what the picture of a table takes for granted. */
+function matrixProblems({ matrices, product, selected }: Extract<VisualSpec, { kind: 'matrix-grid' }>): string[] {
+  const problems: string[] = [];
+  const [first, second] = matrices;
+  const width = first.rows[0].length;
+  if (matrices.some(({ rows }) => rows.some(row => row.length === 0 || row.length !== rows[0].length))) {
+    problems.push('all rows of a table must be equally long');
+  }
+  if (product && (matrices.length !== 2 || width !== second?.rows.length)) {
+    problems.push('a product needs two tables, and as many columns in the first as rows in the second');
+  }
+  const columns = product ? (second?.rows[0].length ?? 0) : width;
+  for (const [chosen, size] of [[selected?.row, first.rows.length], [selected?.column, columns]] as const) {
+    if (chosen !== undefined && !(Number.isInteger(chosen) && chosen >= 1 && chosen <= size)) problems.push('the selected row or column does not exist');
+  }
+  return problems;
+}
+
 /** Checks that a step has one unambiguous answer key, and a machine check if it is calculable. */
 function stepProblems(step: LessonStep): string[] {
   const problems: string[] = [];
@@ -476,6 +495,7 @@ function stepProblems(step: LessonStep): string[] {
   const uniqueIds = (items: readonly { readonly id: string }[], what: string) => {
     if (new Set(items.map(item => item.id)).size !== items.length) problems.push(`${what} ids must be unique`);
   };
+  if (step.visual.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
   switch (step.type) {
     case 'story':
     case 'fill-number': // Its `check` is mandatory in the contract.
