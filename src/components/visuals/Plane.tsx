@@ -6,6 +6,8 @@ import { RichText } from '../RichText.tsx';
 
 const WIDTH = 300;
 const PAD = 18;
+/** From the axis down to its numbers. With more, the zero would touch the -1 below it. */
+const NUMBER_DROP = 12;
 
 export interface PlaneLabel {
   readonly x: number;
@@ -106,8 +108,6 @@ export function Plane(props: PlaneProps) {
   const zeroX = () => scale.x(Math.min(props.x.max, Math.max(props.x.min, 0)));
   const zeroY = () => scale.y(Math.min(props.y.max, Math.max(props.y.min, 0)));
 
-  /** The zero stands just below its line, where the number of the next tick down can be. */
-  const touchesZero = (tick: number) => tick < 0 && scale.y(tick) - zeroY() < 26;
   /** A label of the picture is more important than the number of a grid line behind it. */
   const isCovered = (x: number, y: number) =>
     props.labels?.some(label => Math.abs(scale.x(label.x) - x) < 26 && Math.abs(scale.y(label.y) - y) < 15) ?? false;
@@ -147,19 +147,19 @@ export function Plane(props: PlaneProps) {
           <g class="tick">
             <For each={ticks(props.x).filter(tick => tick !== 0 && !isCovered(scale.x(tick), zeroY() + 10))}>
               {tick => (
-                <text x={scale.x(tick)} y={zeroY() + 14} text-anchor="middle">
+                <text x={scale.x(tick)} y={zeroY() + NUMBER_DROP} text-anchor="middle">
                   {formatNumber(tick)}
                 </text>
               )}
             </For>
-            <For each={ticks(props.y).filter(tick => tick !== 0 && !touchesZero(tick) && !isCovered(zeroX() - 10, scale.y(tick)))}>
+            <For each={ticks(props.y).filter(tick => tick !== 0 && !isCovered(zeroX() - 10, scale.y(tick)))}>
               {tick => (
-                <text x={zeroX() - 5} y={scale.y(tick) + 4} text-anchor="end">
+                <text x={zeroX() - 5} y={scale.y(tick) + 5} text-anchor="end">
                   {formatNumber(tick)}
                 </text>
               )}
             </For>
-            <text x={zeroX() - 5} y={zeroY() + 14} text-anchor="end">
+            <text x={zeroX() - 5} y={zeroY() + NUMBER_DROP} text-anchor="end">
               0
             </text>
           </g>
