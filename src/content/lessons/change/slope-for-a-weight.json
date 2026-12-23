@@ -41,7 +41,7 @@
   "aiApplications": [
     {
       "title": "Who gets corrected, and how much",
-      "explanation": "After each prediction, training works out for each weight: $2$ times the error, times the input. So weights with an input far from zero get the largest slopes, above or below zero. That holds for a model with one layer and a squared error.",
+      "explanation": "After each prediction, training works out for each weight: $2$ times the error, times the input. The further an input is from zero, the further the slope of its weight is from zero. That holds for a model with one layer, without ReLU, and a squared error.",
       "example": "Error $3$, input $-6$: the slope for this weight is $-36$."
     }
   ],
@@ -867,7 +867,7 @@
     {
       "id": "step.second-of-two",
       "type": "fill-number",
-      "prompt": "A model has two inputs, $x_1 = 4$ and $x_2 = -6$. Its prediction is $10$, and the right answer is $7$. The loss is the squared error. What is the slope for the weight $w_2$?",
+      "prompt": "A model predicts $w_1 x_1 + w_2 x_2 + b$. Its inputs are $x_1 = 4$ and $x_2 = -6$. Its prediction is $10$, and the right answer is $7$. The loss is the squared error. What is the slope for the weight $w_2$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
@@ -892,9 +892,9 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "This input is below zero.",
-            "misconception": "You may have dropped a minus sign.",
-            "hint": "What sign do you get when you multiply a number above zero by $-6$?"
+            "explanation": "The error is above zero, and this input is below zero.",
+            "misconception": "You may have dropped a minus sign, or taken the prediction away from the right answer.",
+            "hint": "The error is prediction minus right answer. What sign do you get when you multiply it by $-6$?"
           }
         },
         {
