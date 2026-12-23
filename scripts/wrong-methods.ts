@@ -4,8 +4,9 @@
  *   npm run check:methods [-- <lesson-slug ...>]     fails if a wrong method gives the right answer
  *   npm run check:methods -- --list <lesson-slug ...>  prints every method and what it gives
  *
- * Two sources. `slips` changes the proven calculation of a question in one typical way at a time. The files in
+ * Three sources. `slips` changes the proven calculation of a question in one typical way at a time. The files in
  * `gate/wrong-methods` list by hand what learners do with this question, also where nothing is calculated.
+ * `shownBefore` finds results of the step before, for a learner who only repeats them.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -290,6 +291,17 @@ export function automatic(step: LessonStep): { readonly slip: string; readonly v
   return found.map(([slip, expr]) => ({ slip, value: evaluate(expr) }));
 }
 
+/** Results in the step just before a question: its own answer, or what the formula and the sentences of a story end with. */
+export function shownBefore(step: LessonStep | undefined): number[] {
+  if (step?.type === 'fill-number') return [evaluate(step.answer)];
+  if (step?.type !== 'story') return [];
+  const ends = [
+    ...(step.latex ?? '').split(/\\quad|, /).map(row => /=\s*(-?\d+(?:\.\d+)?)\s*$/.exec(row)),
+    ...step.body.flatMap(text => [...text.matchAll(/(?:\b(?:is|are|gives?|gets?|equals|to|value)|=) \$?(-?\d+(?:\.\d+)?)\$/g)]),
+  ];
+  return ends.flatMap(end => (end ? [Number(end[1])] : []));
+}
+
 /** The number that is right, where there is one. */
 const rightNumber = (step: LessonStep): number | null => {
   if (step.type === 'fill-number') return evaluate(step.answer);
@@ -336,7 +348,8 @@ export function problems(lesson: Lesson, listed: Readonly<Record<string, Questio
   for (const id of Object.keys(listed)) {
     if (!lesson.steps.some(step => step.id === id && isQuestion(step))) found.push(`${id}: is no question of this lesson`);
   }
-  for (const step of lesson.steps.filter(isQuestion)) {
+  for (const [i, step] of lesson.steps.entries()) {
+    if (!isQuestion(step)) continue;
     const { methods = [], exceptions = [] } = listed[step.id] ?? {};
     if (methods.length < 2) found.push(`${step.id}: fewer than two wrong methods are listed`);
     for (const { method, answer, reason } of methods) {
@@ -350,6 +363,7 @@ export function problems(lesson: Lesson, listed: Readonly<Record<string, Questio
     }
     const right = rightNumber(step);
     const hits = right === null ? [] : [...new Set(automatic(step).filter(({ value }) => same(value, right)).map(({ slip }) => slip))];
+    if (right !== null && shownBefore(lesson.steps[i - 1]).some(value => same(value, right))) hits.push('repeats a result of the step before');
     for (const slip of hits) {
       if (!exceptions.some(exception => exception.slip === slip)) found.push(`${step.id}: a slip gives the right answer ${right}: ${slip}`);
     }

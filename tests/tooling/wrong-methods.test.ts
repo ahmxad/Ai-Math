@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import type { Expr, Lesson } from '../../src/contracts/curriculum.ts';
-import { problems, slips } from '../../scripts/wrong-methods.ts';
+import type { Expr, Lesson, LessonStep } from '../../src/contracts/curriculum.ts';
+import { problems, shownBefore, slips } from '../../scripts/wrong-methods.ts';
 import { evaluate } from '../../src/services/math.ts';
 
 const n = (num: number): Expr => ({ op: 'rat', num, den: 1 });
@@ -41,4 +41,16 @@ test('reports a listed method that is right, a missing list, and an exception th
     'step.three-times: the exception "dreams" is not needed',
   ]);
   expect(problems(only({}), {})).toEqual(['step.three-times: fewer than two wrong methods are listed']);
+});
+
+test('finds the results that the step before shows, and only those', () => {
+  const story = { type: 'story', latex: '10 - 6 + 2 = 6, \\quad x = 3x', body: ['$2 \\cdot 4$ is $8$, and $2 - 6$ is $-4$.', 'The input is $-1 + 3$.'] };
+  expect(shownBefore(story as unknown as LessonStep)).toEqual([6, 8, -4]);
+  expect(shownBefore({ type: 'fill-number', answer: n(5) } as unknown as LessonStep)).toEqual([5]);
+  expect(shownBefore(undefined)).toEqual([]);
+  // A question right after a story that ends with its answer.
+  const after = { ...only({}), steps: [{ id: 'step.story', type: 'story', latex: '4 + 3 = 7', body: [] }, step] } as unknown as Lesson;
+  expect(problems({ ...after, steps: [after.steps[0]!, { ...step, answer: n(7) } as LessonStep] }, { 'step.three-times': { methods: [{ method: 'a', answer: '8' }, { method: 'b', answer: '9' }] } })).toContain(
+    'step.three-times: a slip gives the right answer 7: repeats a result of the step before',
+  );
 });

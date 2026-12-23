@@ -116,10 +116,11 @@ Critical or High findings. Medium ones are fixed, or recorded in [STATE.md](STAT
 
 ### Wrong methods
 
-`npm run check:methods` tries two kinds of wrong methods on every question, and fails if one gives the right answer.
+`npm run check:methods` tries three kinds of wrong methods on every question, and fails if one gives the right answer.
 
 - **Slips**, found by the script: it goes wrong once in the proven calculation (loses a minus, adds instead of
   multiplying, stops early, works from left to right ...), copies a number, or combines two numbers of the question.
+- **Repeating**, found by the script: the answer is a result that the step just before the question shows.
 - **Lists** in `gate/wrong-methods/<slug>.json`, at least two for each question. A fresh **teacher** writes them from
   the bare questions, with neutral letters in place of the ids: an id such as `right` gives the answer away. They
   cover what no calculation shows: picking the longest choice, reading a picture the wrong way, matching by looks.
