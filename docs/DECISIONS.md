@@ -72,3 +72,7 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **18 Lean claims are enough until level 4** (the user's decision). Levels 2 and 3 are proved by SymPy alone.
 - **Each level needs approval** (the user's decision, 2026-12-23). After the report of a stage or level the session stops
   and waits. It had started level 3 without asking.
+- **The variance is one symbol.** The decoder reads `\sigma^2` as one sign, so that a learner who asks for the variance is
+  not sent to the power. The words inside a formula, the events in `P(A, B)` and the bracket after an E are skipped, because
+  they only look like the number e, a matrix and a list.
+- **Dots in a list are layout, not a symbol.** `\dots` has no entry of its own; the lesson that first uses it says "and so on".

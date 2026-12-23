@@ -52,6 +52,25 @@ when the longer sections are written. Add a line when a lesson leaves something 
 | What belongs to it | "All numbers with this property" in curly brackets; both, either, and the empty set |
 | Where numbers live | Intervals such as [0, 1] and (0, 1); a function written f: ℝⁿ → ℝᵐ |
 
+## Level 3, Chance
+
+| Section | Needs more depth |
+|---|---|
+| How likely? | Two ways to read a chance: a share of many cases, and how sure somebody is |
+| Shares of one | "Or" when both can happen: P(A or B) = P(A) + P(B) − P(A, B) |
+| Both at once | Independent in pairs and all together; how many answers a model needs until one is right |
+| When we know | Turning a condition around (Bayes' rule), and how common the illness is |
+| Word after word | The chain rule of chance for three and more things; perplexity |
+| Draw one | How a random number is made; temperature, top-k and top-p; the law of large numbers |
+| The balance point | Mean and median; a moving mean |
+| What to expect | Why the mean of a sum is the sum of the means, also without independence; f of a mean against the mean of f |
+| How far they spread | Dividing by n − 1; the short form E[x²] − μ² |
+| Spreads add | Covariance and correlation; why the product of two independent entries has the variance 1 |
+| The usual distance | The standard deviation next to the mean distance; the mean of a sample and its σ / √n |
+| On the same scale | Layer norm, batch norm and RMS norm side by side; numbers in a test set |
+| The bell curve | The formula of the curve; the central limit theorem and when it fails; a normal distribution for lists of numbers |
+| Surprise | The base of the log: bits and nats. The mean surprise of a distribution (entropy), as a bridge to level 5 |
+
 ## Level 0, Numbers
 
 Written before this rule and longer already. Nothing noted.
