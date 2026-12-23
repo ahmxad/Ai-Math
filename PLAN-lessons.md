@@ -7,8 +7,8 @@ The Phase 1 pilot: three lessons, in this order on the map. Rules: [docs/PEDAGOG
 - [x] `lesson.numbers-on-a-line`: every number, also a negative one or a fraction, is a place on a line.
 - [x] `lesson.arrows-and-matching`: a vector is an arrow and a list; the dot product scores a match.
 - [x] `lesson.slope-of-a-curve`: a derivative is the slope at one place; following it down is learning.
-- [ ] Vocabulary in the book, one chapter per unit.
-- [ ] General rules linked in `formal/claims.json`.
+- [x] Vocabulary in the book, one chapter per unit.
+- [x] General rules linked in `formal/claims.json`.
 
 ## Decisions
 
@@ -22,3 +22,25 @@ The Phase 1 pilot: three lessons, in this order on the map. Rules: [docs/PEDAGOG
   start of the next story step.
 - **Checking a vector sum.** An `AnswerCheck` compares single numbers. A vector [a, b] is written as
   a + b·t, so one `symbolic` check proves both components at once.
+
+## What each question is for
+
+The contract has no field for this. Steps without a question teach towards the next one.
+
+`lesson.numbers-on-a-line`
+
+- `find-numbers`: `five-colder` (slider-lab), `coldest` (mcq)
+- `write-moves`: `six-right` (fill-number)
+- `read-fractions`: `match-parts` (match-pairs), `half-of-eight` (fill-number)
+
+`lesson.arrows-and-matching`
+
+- `read-vectors`: `aim` (slider-lab)
+- `add-vectors`: `build-sum` (tap-build)
+- `dot-product`: `dot-product` (fill-number), `best-match` (mcq)
+
+`lesson.slope-of-a-curve`
+
+- `find-slope`: `find-slope` (fill-number)
+- `read-derivative`: `flat-place` (slider-lab), `slope-at-three` (fill-number), `wrong-slope` (spot-error)
+- `go-downhill`: `step-down` (mcq)
