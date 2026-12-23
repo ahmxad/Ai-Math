@@ -24,3 +24,17 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **The pilot lessons will be split.** Each teaches several symbols and skips prerequisites. Stage 1 fixes
   them where they are; Stage 3 moves their parts to levels 0, 2 and 4. Until then their ids may
   change: nothing has been released.
+
+## Stage 1, 2026-12-23
+
+- **Formulas are spoken as words, not as MathML.** Screen readers on phones support MathML unevenly, and
+  names of buttons ignore it. `speech.ts` writes one sentence for each formula and validation rejects a
+  command it does not know. No real screen reader has been tried yet.
+- **The part to drag is an HTML element above the SVG.** Browsers ignored `touch-action` on the SVG part,
+  so the page took the finger after one step.
+- **`gradient-descent` has no height range in the contract.** It always follows from the curve and the
+  `x` range, and a second source could disagree with the picture.
+- **A lesson continues after the last answered question.** Reading a step is not saved, so a restart may
+  show a few reading steps again. That is a useful reminder, not a loss.
+- **The browser tests have their own Vite cache** (`VITE_CACHE_DIR`). Vite allows one dev server for each
+  cache, and `npm run dev` may be running.

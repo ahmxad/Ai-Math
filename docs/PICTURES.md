@@ -13,20 +13,21 @@ lesson and fails when a lesson uses something the app cannot show.
 
 | `kind` | What moves | Sentence | Notes |
 |---|---|---|---|
-| `number-line` | `value`: the first mark | Now at 3 | One step is one `tick`. Other marks stay. |
+| `number-line` | `value`: the first mark | Now at 3 | One step is one `tick`. Other marks stay. `numbers: 'fractions'` writes ticks between whole numbers as fractions. |
+| `fraction` | `numerator`: the filled parts of the first bar | 3 of 4 equal parts | Equally long bars below each other, each with an optional label. |
 | `arithmetic-groups` | `group-1`, `group-2`, …: the size of each group | 2 + 3 = 5 | See below. |
 | `equation-balance` | the `variable`, 0 to 10 | Left 3, right 5. The right side is heavier. | Drawn level when not interactive. |
-| `coordinate-plane` | `x`, `y`: the first point | 3 right, 2 up | Whole steps. |
-| `vector-plane` | `x`, `y`: the first arrow | 3 right, 2 up | All arrows start at zero. The movable one shows its two numbers as a dotted path. |
+| `coordinate-plane` | `x`, `y`: the first point | 3 right, 2 up | Whole steps. `joined` draws lines between the points. |
+| `vector-plane` | `x`, `y`: the first arrow | 3 right, 2 up | Arrows start at zero, or at `from`. Up to four colours. The movable one shows its two numbers as a dotted path. |
 | `function-graph` | the `variable`: a point on the first function | At x = 2 the height is 4 | Up to three functions. |
-| `derivative-tangent` | the `variable`: where the line touches | At x = 1 the slope is 2 | Shows one unit to the right and the slope as a dotted triangle. |
-| `gradient-descent` | `steps`: from 0 to `steps` | After 2 steps: x = 1, height 1 | The height range comes from the curve. |
+| `derivative-tangent` | the `variable`: where the line touches | At x = 1 the slope is 2 | Shows one unit to the right and the slope as a dotted triangle. A slider lab with the parameter `zoom` moves closer to the point instead. |
+| `gradient-descent` | `steps`: from 0 to `steps` | After 2 moves: x = 1, height 1 | The height range comes from the curve. |
 
 `arithmetic-groups` draws dots in rows of five. `add` shows the groups with a plus between them.
 `subtract` crosses out dots of the first group: `[7, 2]` is seven dots with two crossed out.
 `multiply` and `divide` show equal groups: `[3, 3]` is two groups of three.
 
-`fraction`, `matrix-grid`, `probability-chart`, `neural-network` and `attention` are not drawn yet.
+`matrix-grid`, `probability-chart`, `neural-network` and `attention` are not drawn yet.
 
 ## Slider labs
 
@@ -42,12 +43,22 @@ A letter without a parameter has no value, and the curve cannot be drawn.
 ## Around the picture
 
 - Answers of `mcq`, pieces of `tap-build` and the right column of `match-pairs` are shuffled.
-  Lines of `spot-error` keep their order.
-- The number keys show a minus, a decimal point and a slash only when the answer or a listed mistake
-  needs one.
+  Rows of `spot-error` keep their order.
+- The number keys show a minus and a slash only when the answer or a listed mistake needs one, with a
+  short note about the slash. With `notation: 'decimal'` there is a decimal point instead of the slash.
+- `whyCorrect` is shown after a right answer, and after the learner asked for the answer. Do not repeat
+  it at the start of the next step.
+- Every formula is read aloud in words. Validation fails when `src/services/speech.ts` does not know a
+  command.
 - After two wrong tries the learner may ask for the answer.
 - Buttons under a step open the Symbol Decoder for each glossary symbol found in its formulas.
 - Feedback appears as: the explanation, "An easy mix-up:" with the misconception, and "Try this:" with
   the hint. Write each so that it reads well there.
 - The last page lists the objectives under "You can now", and then every AI application. Write
   statements that continue that sentence.
+
+## Looking at a lesson
+
+`npm run build` and then `npm run screenshots -- <folder> [lesson-slug ...]` photographs every step at
+390 px in the light and the dark theme. Give each axis at most ten whole steps, so that one box is one
+step and a slope looks as steep as it is.
