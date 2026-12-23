@@ -39,6 +39,15 @@ test('only a real power is called a power', () => {
   expect(['\\sum_{i=1}^{3} x_i', '\\prod_{i=1}^{3} x_i', '\\sum_i^n x_i', 'A^{\\top}', '\\mathbb{R}^{2 \\times 3}'].map(isPower)).toEqual([false, false, false, false, false]);
 });
 
+test('letters of a word, events and the bracket after an E are not called symbols', () => {
+  const symbols = ['e', 'x', 'A', 'B', '[', '\\mid'].map(latex => ({ latex }) as unknown as SymbolEntry);
+  const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
+  expect(found('P(\\text{red box}) = 0.3')).toEqual([]);
+  expect(found('P(A, B) = P(A) \\cdot P(B \\mid A)')).toEqual(['\\mid']);
+  expect(found('\\mathbb{E}[x] + \\mathbb{E}_{x \\sim p}[x]')).toEqual(['x']);
+  expect(found('A [3, 1] + e^x')).toEqual(['e', 'x', 'A', '[']);
+});
+
 test('the variance is one symbol, and holds neither the standard deviation nor a power', () => {
   const symbols = ['\\sigma^2', '\\sigma', '^'].map(latex => ({ latex }) as unknown as SymbolEntry);
   const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
