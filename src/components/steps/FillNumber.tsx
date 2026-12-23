@@ -15,13 +15,9 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
   /** A beginner sees no minus, slash or decimal point until some plausible answer needs one. */
   const keys = () => {
     const possible = [props.step.answer, ...props.step.mistakes.map(mistake => mistake.value)].map(expr => evaluate(expr));
-    return [
-      ...'123456789',
-      possible.some(number => number < 0) ? '−' : '',
-      '0',
-      'delete',
-      possible.some(number => !Number.isInteger(number)) ? (isDecimal() ? '.' : '/') : '',
-    ];
+    const minus = possible.some(number => number < 0) ? '−' : '';
+    const part = possible.some(number => !Number.isInteger(number)) ? (isDecimal() ? '.' : '/') : '';
+    return [...'123456789', minus || part, '0', 'delete', minus && part];
   };
   const press = (key: string) => setTyped(text => (key === 'delete' ? text.slice(0, -1) : text + key));
   const check = () => {
@@ -66,7 +62,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
         </div>
         <Show when={keys().includes('/')}>
           <p class="mt-3 text-center text-base text-muted">
-            The key / writes a fraction: 1/2 is one half.
+            The key / writes a fraction: 3/4 is three quarters.
           </p>
         </Show>
       </Show>

@@ -4,6 +4,7 @@ const DEV_URL = 'http://localhost:5183';
 const BUILT_URL = 'http://localhost:4183';
 
 /**
+ * Whether everything fits is the same in both, so it is only looked at in `built`, which is faster.
  * `dev` runs against the dev server, the only build in which Solid reports diagnostics.
  * `built` runs against dist/, the only build with a service worker.
  */
@@ -17,7 +18,7 @@ export default defineConfig({
   reporter: 'list',
   use: { ...devices['Pixel 7'], trace: 'retain-on-failure' },
   projects: [
-    { name: 'dev', testIgnore: '**/pwa.spec.ts', use: { baseURL: DEV_URL } },
+    { name: 'dev', testIgnore: ['**/pwa.spec.ts', '**/fit.spec.ts'], use: { baseURL: DEV_URL } },
     { name: 'built', use: { baseURL: BUILT_URL } },
     {
       name: 'built-small-phone',

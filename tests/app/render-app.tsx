@@ -3,15 +3,17 @@ import { render } from '@solidjs/web';
 import { memoryHistory } from '@solidjs/router';
 import { afterEach } from 'vitest';
 import { createApp } from '../../src/App.tsx';
+import type { Lesson } from '../../src/contracts/curriculum.ts';
 import type { LearnerProgress } from '../../src/contracts/progress.ts';
-import { buildCurriculum } from '../../src/services/content.ts';
+import { buildCurriculum, type Curriculum } from '../../src/services/content.ts';
 import { newProgress } from '../../src/services/progress.ts';
 import { createProgressState, type ProgressStorage } from '../../src/state/progress.ts';
 
-/** The mock curriculum: one unit, and one lesson with all seven step types. */
-export const fixtureCurriculum = buildCurriculum(
-  import.meta.glob('../fixtures/content/valid/**/*.json', { eager: true, import: 'default' }),
-);
+const files = import.meta.glob('../fixtures/content/valid/**/*.json', { eager: true, import: 'default' });
+/** The lessons of the mock curriculum. The first has all seven step types. */
+export const fixtureLessons = Object.keys(files).filter(path => path.includes('/lessons/')).map(path => files[path] as Lesson);
+/** The mock curriculum. Its lessons load at once, so that tests need not wait. */
+export const fixtureCurriculum = buildCurriculum(files, id => fixtureLessons.find(lesson => lesson.id === id)!);
 
 // jsdom has no layout, so there is nothing to scroll.
 window.scrollTo = () => {};
@@ -28,10 +30,11 @@ export function renderApp(
   progress: LearnerProgress = newProgress(new Date()),
   storage: ProgressStorage = { load: async () => progress, change: async () => {} },
   isRead = true,
+  curriculum: Curriculum = fixtureCurriculum,
 ) {
   const App = createApp(memoryHistory(path));
   const state = createProgressState(progress, storage, isRead);
-  dispose = render(() => <App curriculum={fixtureCurriculum} progress={state} />, document.body);
+  dispose = render(() => <App curriculum={curriculum} progress={state} />, document.body);
   flush();
   return state;
 }

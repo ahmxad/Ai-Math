@@ -94,15 +94,14 @@ test.concurrent('two correct choices are rejected', async () => {
   expect((await problemsAfter(LESSON, 'steps/1/choices/1', correct)).join('\n')).toMatch(/exactly one choice/);
 });
 
-test.concurrent('strict mode rejects a symbol that no earlier lesson teaches', async () => {
+test.concurrent('rejects a symbol that no earlier lesson teaches', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'content-'));
   try {
     cpSync(VALID, dir, { recursive: true });
     const file = join(dir, LESSON);
     const lesson = JSON.parse(readFileSync(file, 'utf8'));
     writeFileSync(file, JSON.stringify({ ...lesson, introducesSymbolId: null, usesSymbolIds: ['symbol.plus'] }));
-    expect((await validateContent(dir)).problems).toEqual([]);
-    expect((await validateContent(dir, true)).problems.join('\n')).toMatch(/no lesson before this one teaches "symbol\.plus"/);
+    expect((await validateContent(dir)).problems.join('\n')).toMatch(/no lesson before this one teaches "symbol\.plus"/);
   } finally {
     rmSync(dir, { recursive: true });
   }

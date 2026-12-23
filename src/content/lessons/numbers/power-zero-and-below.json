@@ -1,0 +1,739 @@
+{
+  "id": "lesson.power-zero-and-below",
+  "unitId": "unit.numbers",
+  "nodeId": "node.power-zero-and-below",
+  "metadata": {
+    "title": "Power zero and below",
+    "summary": "What $2^0$ and $2^{-3}$ mean, and why.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.power-moves"
+  ],
+  "objectives": [
+    {
+      "id": "objective.power-zero-and-below-1",
+      "statement": "Say why $2^0$ is $1$"
+    },
+    {
+      "id": "objective.power-zero-and-below-2",
+      "statement": "Work out a power with a small number below zero"
+    },
+    {
+      "id": "objective.power-zero-and-below-3",
+      "statement": "Read $10^{-3}$ as a decimal"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power"
+  ],
+  "aiApplications": [
+    {
+      "title": "Tiny learning rates",
+      "explanation": "The learning rate says how much of each planned change is used. In papers it is often written as a power of ten, such as $10^{-4}$.",
+      "example": "With $10^{-4}$, only $0.0001$ of the planned change is used in each round."
+    }
+  ],
+  "bookSectionIds": [
+    "section.power-zero-and-below"
+  ],
+  "rules": [
+    {
+      "latex": "\\frac{2^3}{2^3} = 2^0 = 1",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "a"
+            }
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "a"
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    },
+    {
+      "latex": "2^{-2} = \\frac{1}{2^2} = \\frac{1}{4}",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "neg",
+            "arg": {
+              "op": "var",
+              "name": "a"
+            }
+          }
+        },
+        "expected": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "var",
+              "name": "a"
+            }
+          }
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.pattern",
+      "type": "story",
+      "prompt": "Go down one step at a time",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 8, 4, 2 and 1.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 8,
+            "label": "$2^3$"
+          },
+          {
+            "value": 4,
+            "label": "$2^2$"
+          },
+          {
+            "value": 2,
+            "label": "$2^1$"
+          },
+          {
+            "value": 1,
+            "label": "?"
+          }
+        ]
+      },
+      "body": [
+        "$2^3$ is $8$, $2^2$ is $4$, and $2^1$ is $2$. Each time the small number goes down by one, the result is divided by $2$.",
+        "Go on in the same way. The next small number is $0$, and $2$ divided by $2$ is $1$. So $2^0$ is $1$."
+      ],
+      "latex": "2^0 = 1"
+    },
+    {
+      "id": "step.check",
+      "type": "story",
+      "prompt": "The shortcut says the same",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Three dots, and all 3 of them are crossed out.",
+        "interactive": false,
+        "operation": "subtract",
+        "groups": [
+          3,
+          3
+        ]
+      },
+      "body": [
+        "$\\frac{2^3}{2^3}$ is $\\frac{8}{8} = 1$. With the shortcut you take one small number from the other: $3 - 3 = 0$. So $2^0$ must be $1$.",
+        "This works for every number except $0$, because you cannot divide by zero."
+      ],
+      "latex": "\\frac{2^3}{2^3} = 2^0 = 1"
+    },
+    {
+      "id": "step.five-zero",
+      "type": "mcq",
+      "prompt": "What is $5^0$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "one",
+          "label": "$1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0$ is $5 \\cdot 0$.",
+            "misconception": "You may have multiplied by the small number.",
+            "hint": "Go down from $5^2 = 25$ and $5^1 = 5$. By what do you divide each time?"
+          }
+        },
+        {
+          "id": "five",
+          "label": "$5$",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$5$ is $5^1$.",
+            "misconception": "You may think that a zero on top changes nothing.",
+            "hint": "Go down one more step from $5^1 = 5$."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "$5^1$ is $5$. One step further down, divide by $5$ again: $\\frac{5}{5} = 1$."
+    },
+    {
+      "id": "step.below",
+      "type": "story",
+      "prompt": "Go down past zero",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 2. Dots sit on 2, on 1, on one half and on one quarter.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 2
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2,
+            "label": "$2^1$"
+          },
+          {
+            "value": 1,
+            "label": "$2^0$"
+          },
+          {
+            "value": 0.5,
+            "label": "$2^{-1}$"
+          },
+          {
+            "value": 0.25,
+            "label": ""
+          }
+        ]
+      },
+      "body": [
+        "Keep dividing by $2$. After $2^0 = 1$ comes $2^{-1} = \\frac{1}{2}$, and then $2^{-2} = \\frac{1}{4}$.",
+        "The minus on top does not make the result negative. It means: one divided by the same power without the minus. The large number must not be $0$."
+      ],
+      "latex": "2^{-2} = \\frac{1}{2^2} = \\frac{1}{4}"
+    },
+    {
+      "id": "step.three-minus-two",
+      "type": "mcq",
+      "prompt": "What is $3^{-2}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "ninth",
+          "label": "$\\frac{1}{9}$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 9
+          },
+          "correct": true
+        },
+        {
+          "id": "minus-nine",
+          "label": "$-9$",
+          "value": {
+            "op": "rat",
+            "num": -9,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-9$ is $-3^2$, with the minus in front.",
+            "misconception": "You may have moved the minus sign to the front.",
+            "hint": "Go down from $3^0 = 1$: divide by $3$, and once more."
+          }
+        },
+        {
+          "id": "minus-six",
+          "label": "$-6$",
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-6$ is $3 \\cdot (-2)$.",
+            "misconception": "You may have multiplied by the small number.",
+            "hint": "A minus on top means: one divided by the same power without the minus."
+          }
+        },
+        {
+          "id": "two-thirds",
+          "label": "$\\frac{2}{3}$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 3
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Going down from $1$, you divide by $3$ twice. This is still too large.",
+            "misconception": "You may have put the small number on top of a fraction.",
+            "hint": "What is $3^2$? Now divide $1$ by it."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 1,
+            "den": 9
+          }
+        }
+      },
+      "whyCorrect": "$3^2$ is $9$, and the minus on top says: one divided by it."
+    },
+    {
+      "id": "step.tens",
+      "type": "story",
+      "prompt": "Powers of ten below zero",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1, cut into 10 equal parts. Dots sit on 0.1 and on 1.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.1,
+            "label": "$10^{-1}$"
+          },
+          {
+            "value": 1,
+            "label": "$10^0$"
+          }
+        ]
+      },
+      "body": [
+        "With tens, every step down moves the digits one place to the right.",
+        "So the small number tells you where the $1$ stands after the point. In $10^{-2}$ it stands in the second place."
+      ],
+      "latex": "10^{-1} = 0.1, \\quad 10^{-2} = 0.01"
+    },
+    {
+      "id": "step.thousandth",
+      "type": "fill-number",
+      "prompt": "Write $10^{-3}$ as a decimal.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 1000
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 10000
+          },
+          "feedback": {
+            "explanation": "$0.0001$ is $10^{-4}$.",
+            "misconception": "You may have written three zeros after the point, and then the $1$.",
+            "hint": "The $1$ itself stands in the third place."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.01$ is $10^{-2}$.",
+            "misconception": "You may have counted the zero before the point.",
+            "hint": "Count only the places after the point."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-1000$ is $-10^3$, with the minus in front.",
+            "misconception": "You may have moved the minus sign to the front.",
+            "hint": "A minus on top makes the result small, not negative."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not one divided by $10^3$.",
+        "misconception": "The number of zeros is easy to miscount.",
+        "hint": "Go down from $10^{-1} = 0.1$, one place each time."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "exponent": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1000
+        }
+      },
+      "whyCorrect": "$10^3$ is $1000$, and one divided by it is $0.001$. The $1$ stands in the third place."
+    },
+    {
+      "id": "step.still-add",
+      "type": "story",
+      "prompt": "Joining still works",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Three dots, and 1 of them is crossed out.",
+        "interactive": false,
+        "operation": "subtract",
+        "groups": [
+          3,
+          1
+        ]
+      },
+      "body": [
+        "The shortcut also holds with small numbers below zero. Add them as usual: $3 + (-1) = 2$.",
+        "Check it: $8 \\cdot \\frac{1}{2}$ is $4$, and $2^2$ is $4$."
+      ],
+      "latex": "2^3 \\cdot 2^{-1} = 2^2"
+    },
+    {
+      "id": "step.fours",
+      "type": "match-pairs",
+      "prompt": "Match each power with its result.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "zero",
+          "left": "$4^0$",
+          "right": "$1$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "minus",
+          "left": "$4^{-1}$",
+          "right": "$\\frac{1}{4}$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          }
+        },
+        {
+          "id": "one",
+          "left": "$4^1$",
+          "right": "$4$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        {
+          "id": "joined",
+          "left": "$4^3 \\cdot 4^{-1}$",
+          "right": "$16$",
+          "leftValue": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "zero",
+          "rightPairId": "one",
+          "feedback": {
+            "explanation": "$4$ is $4^1$. Here a $0$ stands on top.",
+            "misconception": "You may think that a zero on top changes nothing.",
+            "hint": "Go down one step from $4^1$."
+          }
+        },
+        {
+          "leftPairId": "minus",
+          "rightPairId": "one",
+          "feedback": {
+            "explanation": "$4$ is $4^1$, without the minus.",
+            "misconception": "You may have left out the minus sign.",
+            "hint": "A minus on top means: one divided by the same power without the minus."
+          }
+        },
+        {
+          "leftPairId": "joined",
+          "rightPairId": "one",
+          "feedback": {
+            "explanation": "$4$ is $4^1$. But $3 + (-1)$ is not $1$.",
+            "misconception": "You may have lost a step when you added.",
+            "hint": "Join the small numbers first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This power has another result.",
+        "misconception": "Zero and minus on top are easy to mix up.",
+        "hint": "Start at $4^1 = 4$. Each step down divides by $4$."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "Each step down divides by $4$: from $16$ to $4$, to $1$, to $\\frac{1}{4}$. And $4^3 \\cdot 4^{-1}$ is $4^2$."
+    },
+    {
+      "id": "step.tiny",
+      "type": "story",
+      "prompt": "Tiny numbers in AI",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1, cut into 10 equal parts. A dot sits almost on 0.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.0001,
+            "label": "$10^{-4}$"
+          }
+        ]
+      },
+      "body": [
+        "The learning rate is often a very small number, such as $10^{-4}$. On this line you cannot tell it from zero.",
+        "But an AI learns in many thousands of rounds. Many tiny changes can add up to a large one."
+      ],
+      "latex": "10^{-4} = 0.0001"
+    }
+  ]
+}

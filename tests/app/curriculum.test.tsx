@@ -3,11 +3,11 @@ import { flush } from 'solid-js';
 import { render } from '@solidjs/web';
 import { expect, test } from 'vitest';
 import { StepPlayer } from '../../src/components/steps/StepPlayer.tsx';
-import type { LessonStep, VisualSpec } from '../../src/contracts/curriculum.ts';
+import type { Lesson, LessonStep, VisualSpec } from '../../src/contracts/curriculum.ts';
 import { curriculum } from '../../src/services/content.ts';
 import { controllableIds } from '../../src/services/visuals.ts';
 import { CurriculumContext } from '../../src/state/curriculum.ts';
-import { fixtureCurriculum } from './render-app.tsx';
+import { fixtureLessons } from './render-app.tsx';
 
 const DRAWN: readonly VisualSpec['kind'][] = [
   'number-line',
@@ -50,12 +50,14 @@ function problems(step: LessonStep): string[] {
   return found;
 }
 
-test.each(curriculum.lessons.map(lesson => [lesson.id, lesson] as const))('the app can show every step of %s', (_, { steps }) => {
+const lessons = Object.values(import.meta.glob<Lesson>('../../src/content/lessons/**/*.json', { eager: true, import: 'default' }));
+
+test.each(lessons.map(lesson => [lesson.id, lesson] as const))('the app can show every step of %s', (_, { steps }) => {
   expect(steps.flatMap(step => problems(step).map(problem => `${step.id}: ${problem}`))).toEqual([]);
 });
 
 test('the check notices a slider that moves nothing and a picture that cannot be drawn', () => {
-  const slider = fixtureCurriculum.lessons[0]!.steps.find(step => step.type === 'slider-lab')!;
+  const slider = fixtureLessons.flatMap(({ steps }) => steps).find(step => step.type === 'slider-lab')!;
   expect(problems(slider)).toEqual(['parameter x moves nothing, use one of: value']);
   const visual = { kind: 'neural-network', layers: [1], altText: 'x', interactive: false } as const;
   expect(problems({ id: 'step.x', type: 'story', prompt: 'Hello', body: [], visual })).toEqual([

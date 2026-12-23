@@ -1,5 +1,5 @@
 /** Plays real lessons the way a learner on a phone does: by tapping. */
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import type { Locator, Page } from '@playwright/test';
 import type { Expr, Lesson, LessonStep, MistakeFeedback } from '../../src/contracts/curriculum.ts';
 import { gradeSlider } from '../../src/services/grading.ts';
@@ -7,11 +7,43 @@ import { evaluate } from '../../src/services/math.ts';
 import { expect } from './test.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(`src/content/${path}`, 'utf8'));
-const slugs: string[] = read('manifest.json').nodes.flatMap((node: { content: { lessonId?: string } }) =>
-  node.content.lessonId ? [node.content.lessonId.replace('lesson.', '')] : [],
+const byId = new Map(
+  globSync('lessons/**/*.json', { cwd: 'src/content' }).map(path => {
+    const lesson: Lesson = read(path);
+    return [lesson.id as string, lesson];
+  }),
 );
 /** Every lesson, in the order of the map. */
-export const lessons: readonly Lesson[] = slugs.map(slug => read(`lessons/${slug}.json`));
+export const lessons: readonly Lesson[] = read('manifest.json').nodes.flatMap((node: { content: { lessonId?: string } }) =>
+  node.content.lessonId ? [byId.get(node.content.lessonId)!] : [],
+);
+
+/** What the app has to handle in a lesson: its units, kinds of steps, kinds of pictures and ways to type. */
+const featuresOf = (lesson: Lesson): string[] => [
+  lesson.unitId,
+  ...lesson.steps.flatMap(step => [
+    step.type,
+    step.visual.kind,
+    ...(step.type === 'fill-number' ? [step.notation ?? 'plain', evaluate(step.answer) < 0 ? 'negative' : 'positive'] : []),
+    ...(step.type === 'fill-number' && step.notation === undefined && !Number.isInteger(evaluate(step.answer)) ? ['fraction'] : []),
+  ]),
+];
+
+/**
+ * A few lessons that together contain everything above. Playing all of them would take too long, and
+ * the content of the others is checked by the validator, the app tests and the 320 pixel test.
+ */
+export const sample: readonly Lesson[] = (() => {
+  const missing = new Set(lessons.flatMap(featuresOf));
+  const chosen: Lesson[] = [];
+  while (missing.size > 0) {
+    const gain = (lesson: Lesson) => new Set(featuresOf(lesson).filter(feature => missing.has(feature))).size;
+    const best = lessons.reduce((most, lesson) => (gain(lesson) > gain(most) ? lesson : most));
+    chosen.push(best);
+    featuresOf(best).forEach(feature => missing.delete(feature));
+  }
+  return chosen;
+})();
 
 export const mainButton = (page: Page) => page.locator('footer .button').last();
 export const openLesson = (page: Page, lesson: Lesson) => page.goto(`/lesson/${lesson.id.replace('lesson.', '')}`);
@@ -26,13 +58,13 @@ const repeat = async (times: number, action: () => Promise<void>) => {
   for (let count = 0; count < times; count++) await action();
 };
 
-async function type(page: Page, value: Expr) {
+async function type(page: Page, value: Expr, notation?: 'decimal') {
   const keys = page.getByRole('group', { name: 'Number keys' });
   while ((await page.getByLabel('Your answer').inputValue()) !== '') await keys.getByLabel('Delete the last digit').tap();
   if (value.op !== 'rat') throw new Error('An answer to type must be a plain number');
-  const text = `${value.num}${value.den === 1 ? '' : `/${value.den}`}`;
+  const text = notation === 'decimal' ? String(value.num / value.den) : `${value.num}${value.den === 1 ? '' : `/${value.den}`}`;
   for (const key of text) {
-    const name = { '-': 'minus', '/': 'divided by' }[key] ?? key;
+    const name = { '-': 'minus', '/': 'divided by', '.': 'decimal point' }[key] ?? key;
     await keys.getByRole('button', { name, exact: true }).tap();
   }
 }
@@ -61,8 +93,8 @@ function entries(page: Page, step: LessonStep): { right: Entry; wrong: Entry[] }
       };
     case 'fill-number':
       return {
-        right: { enter: () => type(page, step.answer) },
-        wrong: step.mistakes.map(({ value, feedback }) => ({ enter: () => type(page, value), feedback })),
+        right: { enter: () => type(page, step.answer, step.notation) },
+        wrong: step.mistakes.map(({ value, feedback }) => ({ enter: () => type(page, value, step.notation), feedback })),
       };
     case 'tap-build': {
       const build = async (order: readonly string[]) => {

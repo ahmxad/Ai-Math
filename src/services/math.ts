@@ -55,6 +55,9 @@ export function formatNumber(value: number, decimals = 2): string {
   return (rounded === 0 ? 0 : rounded).toString().replace('-', '−');
 }
 
+/** Enough decimals to tell apart the numbers that lie one `step` from each other. */
+export const decimalsFor = (step: number): number => Math.max(2, 1 - Math.floor(Math.log10(step)));
+
 /** LaTeX of a number as so many parts of a whole. Two of four parts stay 2/4: only a lesson may simplify. */
 export function formatFraction(value: number, parts: number): string {
   const top = Math.round(value * parts);

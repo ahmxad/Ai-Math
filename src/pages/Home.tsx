@@ -2,7 +2,7 @@ import { createMemo, For, Show, useContext } from 'solid-js';
 import { Title } from '../components/Title.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { ProgressCurve } from '../components/ProgressCurve.tsx';
-import type { Lesson } from '../contracts/curriculum.ts';
+import type { LessonInfo } from '../services/content.ts';
 import { links } from '../services/links.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
@@ -10,7 +10,7 @@ import { ProgressContext } from '../state/progress.ts';
 export function Home() {
   const { units, lessons } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
-  const isDone = (lesson: Lesson) => progress().nodes[lesson.nodeId]?.status === 'completed';
+  const isDone = (lesson: LessonInfo) => progress().nodes[lesson.nodeId]?.status === 'completed';
   const done = createMemo(() => lessons.filter(isDone).length);
   const next = createMemo(() => lessons.find(lesson => !isDone(lesson)));
 
@@ -46,7 +46,7 @@ export function Home() {
   );
 }
 
-function LessonCard(props: { readonly lesson: Lesson; readonly done: boolean; readonly next: boolean }) {
+function LessonCard(props: { readonly lesson: LessonInfo; readonly done: boolean; readonly next: boolean }) {
   const { progress } = useContext(ProgressContext);
   const label = () => {
     if (props.done) return 'Practise again';

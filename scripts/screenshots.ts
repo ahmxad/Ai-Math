@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { chromium, type Browser } from '@playwright/test';
 import { preview } from 'vite';
 import type { Lesson } from '../src/contracts/curriculum.ts';
-import { newProgress, recordAnswer } from '../src/services/progress.ts';
+import { openStep } from '../tests/e2e/open-step.ts';
 
 const [out, ...wanted] = process.argv.slice(2);
 if (!out) throw new Error('Say where to put the pictures');
@@ -32,28 +32,10 @@ async function photograph(browser: Browser, lesson: Lesson, theme: 'light' | 'da
   await page.locator('h1').waitFor();
   const shots: string[] = [];
   for (const index of lesson.steps.keys()) {
-    const before = lesson.steps[index - 1];
-    const now = new Date();
-    // The app continues after the last answered step, so this opens exactly the wanted one.
-    const progress = before
-      ? recordAnswer(newProgress(now), lesson, { stepId: before.id, correct: true, tries: 1 }, now)
-      : newProgress(now);
-    await page.evaluate(
-      progress =>
-        new Promise<void>((done, fail) => {
-          const open = indexedDB.open('ai-math-quest');
-          open.onerror = () => fail(open.error);
-          open.onsuccess = () => {
-            const write = open.result.transaction('progress', 'readwrite');
-            write.objectStore('progress').put({ id: 'learner', schemaVersion: progress.schemaVersion, progress });
-            write.oncomplete = () => (open.result.close(), done());
-          };
-        }),
-      progress,
-    );
-    await page.goto(`http://localhost:${PORT}/lesson/${slug}`);
-    await page.locator('h1').waitFor();
+    await openStep(page, lesson, index, `http://localhost:${PORT}`);
     await page.evaluate(() => document.fonts.ready);
+    const isCut = await page.evaluate(() => [...document.querySelectorAll('main *')].some(box => box.scrollWidth > box.clientWidth + 1 && getComputedStyle(box).overflowX === 'auto'));
+    if (isCut && theme === 'light') console.log(`${slug}, step ${index + 1}: a formula is wider than the screen`);
     // Page end: the whole step in one picture. The line shows where a phone screen ends.
     shots.push((await page.screenshot({ fullPage: true })).toString('base64'));
   }

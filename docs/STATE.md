@@ -8,7 +8,9 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 - **Stage:** 3, build the course.
 - **Branch:** `level-0`.
-- **Next action:** finish the review of [CURRICULUM.md](CURRICULUM.md), load lessons per level, then write level 0.
+- **Next action:** level 1, Functions, of [CURRICULUM.md](CURRICULUM.md), on a new branch `level-1`. Level 0 passed
+  its gate. The pilot lessons `arrows-and-matching` and `slope-of-a-curve` stay on the map until levels 2 and 4
+  replace them; remove `PILOT_LESSONS` from `scripts/validate-content.ts` then.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 
 ## Done
@@ -35,10 +37,19 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   on the pilot: the solver matched all 16 answers, the beginner found no High, the examiner found no Critical
   and two High problems. Both are fixed.
 
+- **Level 0, Numbers.** 25 lessons, each through the gate. Lessons 14 to 25 took two rounds: the first found one
+  Critical and three High problems, the second one Critical (a subtitle without its condition). All are fixed.
+  In the last round the solver matched every answer. The last corrections were checked by SymPy, by the
+  validator and by reading, not by another reviewer.
+
 ## Known problems
 
+- A browser test can fail with `ERR_NETWORK_CHANGED` when the computer changes its network meanwhile. Run it again.
+
+- `/tmp` has a quota and was full once ("Unknown system error -122"). Tests then fail for no reason of their
+  own. Run them with `TMPDIR=$PWD/node_modules/.tmp-check`.
+
 - iPhone, Safari, a real Android phone, Firefox and real screen readers are **untested**.
-- The first download holds every lesson. Load them per level before the course grows.
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.

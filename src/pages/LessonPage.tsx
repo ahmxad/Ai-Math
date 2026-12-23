@@ -1,5 +1,5 @@
 import { useParams } from '@solidjs/router';
-import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
+import { createMemo, createSignal, Errored, For, Loading, onSettled, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
 import { ProgressCurve } from '../components/ProgressCurve.tsx';
 import { RichText } from '../components/RichText.tsx';
@@ -8,6 +8,7 @@ import { StepPlayer } from '../components/steps/StepPlayer.tsx';
 import { Title } from '../components/Title.tsx';
 import type { Lesson } from '../contracts/curriculum.ts';
 import { lessonSlug, links } from '../services/links.ts';
+import type { LessonInfo } from '../services/content.ts';
 import { finishLesson, recordAnswer, resumeIndex, type StepResult } from '../services/progress.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
@@ -16,10 +17,10 @@ import { NotFound } from './NotFound.tsx';
 export function LessonPage() {
   const params = useParams();
   const { lessons } = useContext(CurriculumContext);
-  const lesson = () => lessons.find(candidate => lessonSlug(candidate) === params.id);
+  const info = () => lessons.find(candidate => lessonSlug(candidate) === params.id);
   return (
     <Show
-      when={lesson()}
+      when={info()}
       keyed
       fallback={
         <main class="mx-auto max-w-xl px-5 pt-10">
@@ -27,8 +28,40 @@ export function LessonPage() {
         </main>
       }
     >
-      {found => <Player lesson={found} />}
+      {found => (
+        <Errored fallback={(_, retry) => <Unavailable onRetry={retry} />}>
+          <Loading fallback={<p class="p-10 text-center text-muted">Opening the lesson…</p>}>
+            <LoadedLesson info={found} />
+          </Loading>
+        </Errored>
+      )}
     </Show>
+  );
+}
+
+function LoadedLesson(props: { readonly info: LessonInfo }) {
+  const { loadLesson } = useContext(CurriculumContext);
+  const lesson = createMemo(() => loadLesson(props.info.id));
+  return <Player lesson={lesson()} />;
+}
+
+function Unavailable(props: { readonly onRetry: () => void }) {
+  return (
+    <main class="mx-auto max-w-xl px-5 pt-10">
+      <h1 class="text-[2rem]">This lesson is not on your device yet</h1>
+      <p class="mt-2">
+        It could not be loaded just now. Your progress is safe. Connect to the internet once, and every lesson will work
+        without it afterwards.
+      </p>
+      <div class="mt-8 grid gap-3">
+        <button type="button" class="button" onClick={() => props.onRetry()}>
+          Try again
+        </button>
+        <a href={links.home} class="button button-quiet">
+          All lessons
+        </a>
+      </div>
+    </main>
   );
 }
 
@@ -95,7 +128,7 @@ function Player(props: { readonly lesson: Lesson }) {
 function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void }) {
   const { lessons } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
-  const isDone = (lesson: Lesson) => progress().nodes[lesson.nodeId]?.status === 'completed';
+  const isDone = (lesson: LessonInfo) => progress().nodes[lesson.nodeId]?.status === 'completed';
   const next = () => lessons.find(lesson => !isDone(lesson));
   const answers = () =>
     progress().attempts.findLast(({ lessonId, finishedAt }) => lessonId === props.lesson.id && finishedAt)?.answers ?? [];

@@ -1,0 +1,751 @@
+{
+  "id": "lesson.root",
+  "unitId": "unit.numbers",
+  "nodeId": "node.root",
+  "metadata": {
+    "title": "Back from the square",
+    "summary": "The square root asks: which number times itself gives this?",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.very-big-very-small"
+  ],
+  "objectives": [
+    {
+      "id": "objective.root-1",
+      "statement": "Find the square root of a number such as $25$"
+    },
+    {
+      "id": "objective.root-2",
+      "statement": "Find the whole number that is closest to a root"
+    },
+    {
+      "id": "objective.root-3",
+      "statement": "Work out what stands under the root first"
+    }
+  ],
+  "introducesSymbolId": "symbol.root",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power"
+  ],
+  "aiApplications": [
+    {
+      "title": "The root in attention",
+      "explanation": "In a chatbot, attention divides each score by the square root of the length of its lists. This keeps the scores at a useful size.",
+      "example": "With lists of $64$ numbers, every score is divided by $8$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.root"
+  ],
+  "rules": [
+    {
+      "latex": "\\sqrt{16} = 4",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "var",
+          "name": "x"
+        },
+        "positive": [
+          "x"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.side",
+      "type": "story",
+      "prompt": "How many dots on one side?",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Sixteen dots in 4 rows with 4 dots in each row. They make a square.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 5
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      "body": [
+        "Sixteen dots make a square. How many dots are on one side? $4$, because $4 \\cdot 4 = 16$.",
+        "This question has a sign: $\\sqrt{\\ }$. It is called a square root. For numbers that are not below zero, it undoes squaring.",
+        "Read it aloud: the square root of sixteen equals four."
+      ],
+      "latex": "\\sqrt{16} = 4"
+    },
+    {
+      "id": "step.twenty-five",
+      "type": "fill-number",
+      "prompt": "What is $\\sqrt{25}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 625,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$625$ is $25 \\cdot 25$.",
+            "misconception": "You may have squared the number instead of undoing the square.",
+            "hint": "Which number times itself gives $25$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$12.5 + 12.5$ is $25$. But here you multiply, and $12.5 \\cdot 12.5$ is far more.",
+            "misconception": "You may have divided by $2$.",
+            "hint": "Which number times itself gives $25$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$23$ is $25 - 2$.",
+            "misconception": "You may have taken $2$ away.",
+            "hint": "Which number times itself gives $25$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the square root of $25$.",
+        "misconception": "The sign is new, and it is easy to read it as another calculation.",
+        "hint": "Try small numbers: $3 \\cdot 3$, $4 \\cdot 4$, and so on."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$5 \\cdot 5 = 25$, so the square root of $25$ is $5$."
+    },
+    {
+      "id": "step.one-answer",
+      "type": "story",
+      "prompt": "Which of the two?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. Dots sit on minus 3 and on 3.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": -3
+          },
+          {
+            "value": 3
+          }
+        ]
+      },
+      "body": [
+        "$3 \\cdot 3$ is $9$. But $(-3) \\cdot (-3)$ is $9$ too. The sign $\\sqrt{\\ }$ always means the one that is not below zero. So if you square $-3$ and take the root, you get $3$.",
+        "And $\\sqrt{-9}$? No number on our line fits: a number times itself is never below zero."
+      ],
+      "latex": "\\sqrt{9} = 3"
+    },
+    {
+      "id": "step.impossible",
+      "type": "mcq",
+      "prompt": "Which square root does not exist on the number line?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "minus-four",
+          "label": "The square root of minus four",
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "The square root of zero",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is zero, because zero times zero is zero.",
+            "misconception": "You may think that zero causes trouble everywhere.",
+            "hint": "For each one, look for a number that gives it when multiplied by itself."
+          }
+        },
+        {
+          "id": "quarter",
+          "label": "The square root of one quarter",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is one half, because half of a half is a quarter.",
+            "misconception": "You may think that only whole numbers have a square root.",
+            "hint": "For each one, look for a number that gives it when multiplied by itself."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Nothing to calculate: the point is that no number times itself is below zero, while the other two roots exist."
+      },
+      "whyCorrect": "A number times itself is never below zero: two minus signs cancel. So nothing gives minus four."
+    },
+    {
+      "id": "step.between",
+      "type": "story",
+      "prompt": "Most roots are not whole",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 1 to 2, cut into 10 equal parts. A dot labelled square root of 2 sits just to the right of 1.4.",
+        "interactive": false,
+        "range": {
+          "min": 1,
+          "max": 2
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 1.4142,
+            "label": "$\\sqrt{2}$"
+          }
+        ]
+      },
+      "body": [
+        "Which number times itself is $2$? $1 \\cdot 1$ is too small, and $2 \\cdot 2$ is too large. So it lies between $1$ and $2$.",
+        "$1.4 \\cdot 1.4 = 1.96$ is close. The digits never end. A calculator shows $1.41421…$, and we round it."
+      ],
+      "latex": "\\sqrt{2} \\approx 1.41"
+    },
+    {
+      "id": "step.fifty",
+      "type": "mcq",
+      "prompt": "Which whole number is closest to $\\sqrt{50}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "seven",
+          "label": "$7$",
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "twenty-five",
+          "label": "$25$",
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$25 \\cdot 25$ is $625$, far more than $50$.",
+            "misconception": "You may have divided by $2$.",
+            "hint": "Multiply each choice by itself. Which result is closest to $50$?"
+          }
+        },
+        {
+          "id": "five",
+          "label": "$5$",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$5 \\cdot 5$ is only $25$.",
+            "misconception": "You may have thought of the $5$ in $50$.",
+            "hint": "Multiply each choice by itself. Which result is closest to $50$?"
+          }
+        },
+        {
+          "id": "ten",
+          "label": "$10$",
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$10 \\cdot 10$ is $100$, twice as much as $50$.",
+            "misconception": "You may have thought of $\\sqrt{100}$.",
+            "hint": "Multiply each choice by itself. Which result is closest to $50$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "sqrt",
+              "arg": {
+                "op": "rat",
+                "num": 50,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "min",
+              "args": [
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "rat",
+                      "num": 50,
+                      "den": 1
+                    }
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 8,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "rat",
+                      "num": 50,
+                      "den": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "$7 \\cdot 7 = 49$, just below $50$. And $8 \\cdot 8 = 64$ is much too large. So $\\sqrt{50}$ is a little more than $7$."
+    },
+    {
+      "id": "step.under",
+      "type": "story",
+      "prompt": "The line on top works like brackets",
+      "visual": {
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus sign between them. The first group has 9 dots, the second has 16.",
+        "interactive": false,
+        "operation": "add",
+        "groups": [
+          9,
+          16
+        ]
+      },
+      "body": [
+        "The sign has a line over everything that belongs to it. Work that out first, then take the root.",
+        "$9 + 16$ is $25$, so the result is $5$. If you take two roots first, you get $3 + 4 = 7$. That is wrong."
+      ],
+      "latex": "\\sqrt{9 + 16} = \\sqrt{25} = 5"
+    },
+    {
+      "id": "step.six-eight",
+      "type": "fill-number",
+      "prompt": "What is $\\sqrt{6^2 + 8^2}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 10,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is $6 + 8$.",
+            "misconception": "You may have taken the root of each part alone.",
+            "hint": "Work out everything under the line first. Then take one root."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$100$ is what stands under the root.",
+            "misconception": "You may have stopped before taking the root.",
+            "hint": "Which number times itself gives this?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the root of $36 + 64$.",
+        "misconception": "There are three things to do here: square, add, take the root.",
+        "hint": "Work out both squares and add them. Which number times itself gives the sum?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 10,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$36 + 64 = 100$, and $10 \\cdot 10 = 100$."
+    },
+    {
+      "id": "step.pairs",
+      "type": "match-pairs",
+      "prompt": "Match each root with its value.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "one",
+          "left": "$\\sqrt{1}$",
+          "right": "$1$",
+          "leftValue": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "hundred",
+          "left": "$\\sqrt{100}$",
+          "right": "$10$",
+          "leftValue": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 100,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        },
+        {
+          "id": "small",
+          "left": "$\\sqrt{0.01}$",
+          "right": "$0.1$",
+          "leftValue": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 100
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          }
+        },
+        {
+          "id": "quarter",
+          "left": "$\\sqrt{\\frac{1}{4}}$",
+          "right": "$0.5$",
+          "leftValue": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 1,
+              "den": 4
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "small",
+          "rightPairId": "hundred",
+          "feedback": {
+            "explanation": "$10 \\cdot 10$ is $100$, not $0.01$.",
+            "misconception": "You may have overlooked the point.",
+            "hint": "Tenths times tenths are hundredths. Which number fits?"
+          }
+        },
+        {
+          "leftPairId": "one",
+          "rightPairId": "quarter",
+          "feedback": {
+            "explanation": "$0.5 \\cdot 0.5$ is $0.25$.",
+            "misconception": "You may have divided $1$ by $2$.",
+            "hint": "Which number times itself gives $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This number times itself does not give what stands under the root.",
+        "misconception": "It is easy to divide by $2$ instead.",
+        "hint": "Multiply each value by itself and compare."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "Check each one by squaring: $0.1 \\cdot 0.1 = 0.01$, and $0.5 \\cdot 0.5$ is $0.25$, or $\\frac{1}{4}$. Between $0$ and $1$, the root is larger than the number."
+    },
+    {
+      "id": "step.attention",
+      "type": "story",
+      "prompt": "A root in the attention formula",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 30, with a number at every fifth step. A dot labelled after sits on 3 and a dot labelled before sits on 24.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 30
+        },
+        "tick": 5,
+        "marks": [
+          {
+            "value": 3,
+            "label": "after"
+          },
+          {
+            "value": 24,
+            "label": "before"
+          }
+        ]
+      },
+      "body": [
+        "A chatbot describes each word with a list of numbers. One part of it, called attention, works out a score from two lists. Longer lists tend to give scores that are further from zero.",
+        "To balance this, the score is divided by the square root of the length of the list. Say the list has $64$ numbers and the score is $24$."
+      ],
+      "latex": "\\frac{24}{\\sqrt{64}} = \\frac{24}{8} = 3"
+    }
+  ]
+}

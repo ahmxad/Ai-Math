@@ -58,6 +58,7 @@ Every formula with variables is also tried at random numbers, the same ones in e
 opinion which does not trust SymPy's algebra.
 
 A lesson lists each general rule that it states in `rules`, with a check. Its `latex` must appear in a step.
+In level 0, which has no letters yet, that is an example in numbers; the check still covers all numbers.
 
 ## What is tied together
 

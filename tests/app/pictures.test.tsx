@@ -19,6 +19,7 @@ const axes = { x: { min: -4, max: 4 }, y: { min: -4, max: 16 } };
 /** Each picture, the button to press, and what the picture must say afterwards. */
 const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'number-line', range: { min: 0, max: 5 }, tick: 1, marks: [{ value: 3 }] }, 'Position: more', 'Now at 4'],
+  [{ ...base, kind: 'number-line', range: { min: 0, max: 0.001 }, tick: 0.0001, marks: [{ value: 0.0002 }] }, 'Position: more', 'Now at 0.0003'],
   [{ ...base, kind: 'arithmetic-groups', operation: 'add', groups: [2, 3] }, 'Group 2: less', '2 plus 2 equals 4'],
   [{ ...base, kind: 'number-line', range: { min: 0, max: 1 }, tick: 0.25, numbers: 'fractions', marks: [{ value: 0.5 }] }, 'Position: more', 'Now at three quarters'],
   [{ ...base, kind: 'fraction', bars: [{ numerator: 1, denominator: 4 }] }, 'Parts: more', '2 of 4 equal parts'],

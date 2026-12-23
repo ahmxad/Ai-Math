@@ -14,6 +14,9 @@ const NAMES: Readonly<Record<string, string>> = {
   '+': 'plus',
   '<': 'is less than',
   '>': 'is greater than',
+  '\\approx': 'is about',
+  '\\le': 'is less than or equal to',
+  '\\ge': 'is greater than or equal to',
   "'": 'prime',
 };
 

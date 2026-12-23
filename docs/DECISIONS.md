@@ -49,3 +49,16 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   looks at differences.
 - **Symbols must be taught before they are used.** Validation enforces it in strict mode, because the pilot
   lessons use symbols that no lesson teaches. It becomes a normal check when level 0 replaces them.
+
+## Stage 3, from 2026-12-23
+
+- **Each lesson is a file of its own**, fetched when it is opened. Only titles are part of the app. The service
+  worker stores all of them on the first visit, so offline use does not change. `fetch` is used instead of
+  `import()`, because a browser may remember a failed `import()` and never try again.
+- **The course has 144 short lessons**, not about 70, because a lesson may bring only one new symbol. A fresh
+  review of the map found rules that were used but never taught, such as calculating with decimals.
+- **Not every lesson is played in the browser tests.** Playing 144 lessons by touch would take far too long. A
+  sample that contains every unit, kind of step, picture and way of typing is played with all wrong answers. Every
+  step of every lesson is still opened at 320 px. The sample is chosen by `tests/e2e/play.ts`, so new kinds join it.
+- **Dividing by a decimal is a lesson of its own** (`how-often-it-fits`). Together with multiplying it was too much.
+- **Rules of level 0 are shown with numbers, but checked for all numbers**, because letters come in level 1.

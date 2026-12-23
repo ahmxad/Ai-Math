@@ -39,7 +39,8 @@ earlier levels.
 | `part-of` | Times a fraction: one quarter of 8, and half of a quarter |  | A small part of a correction |
 | `after-the-point` | Decimals: tenths and hundredths | $0.1$ | Weights are stored as decimals |
 | `decimal-sums` | Adding and taking away decimals |  | Updating a weight |
-| `decimal-times` | Multiplying and dividing decimals |  | A learning rate times a slope |
+| `decimal-times` | Multiplying decimals |  | A learning rate times a slope |
+| `how-often-it-fits` | Dividing by a fraction or a decimal |  | The temperature of a chatbot |
 | `close-enough` | Rounding: near enough, and how near | $\approx$ | Results in papers are rounded |
 | `powers` | Repeated multiplying | $2^3$ | Memory sizes are powers of 2 |
 | `power-moves` | Same base: multiply by adding the exponents |  | Counting combinations |

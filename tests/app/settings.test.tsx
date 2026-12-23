@@ -3,11 +3,11 @@ import { expect, test, vi } from 'vitest';
 import type { LearnerProgress } from '../../src/contracts/progress.ts';
 import { exportProgress } from '../../src/services/backup.ts';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
-import { click, fixtureCurriculum, renderApp } from './render-app.tsx';
+import { click, fixtureLessons, renderApp } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
 const empty = newProgress(now);
-const learned = finishLesson(empty, fixtureCurriculum.lessons[0]!, now);
+const learned = finishLesson(empty, fixtureLessons[0]!, now);
 /** Lets promises settle, then the page. */
 const settle = async () => {
   for (let turn = 0; turn < 5; turn++) await new Promise(done => setTimeout(done));

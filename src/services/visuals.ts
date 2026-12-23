@@ -1,5 +1,5 @@
 import type { AxisRange, Expr, VisualSpec } from '../contracts/curriculum.ts';
-import { evaluate, formatFraction, formatNumber, slopeAt, variablesIn, type Values } from './math.ts';
+import { decimalsFor, evaluate, formatFraction, formatNumber, slopeAt, variablesIn, type Values } from './math.ts';
 
 export type VisualOf<K extends VisualSpec['kind']> = Extract<VisualSpec, { kind: K }>;
 
@@ -116,7 +116,7 @@ export function describe(visual: VisualSpec, values: Values): string {
   switch (visual.kind) {
     case 'number-line': {
       const value = values.value ?? visual.marks[0]?.value ?? 0;
-      const written = visual.numbers === 'fractions' ? formatFraction(value, Math.round(1 / visual.tick)) : formatNumber(value);
+      const written = visual.numbers === 'fractions' ? formatFraction(value, Math.round(1 / visual.tick)) : formatNumber(value, decimalsFor(visual.tick));
       return `Now at $${written}$`;
     }
     case 'fraction': {
