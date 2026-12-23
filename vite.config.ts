@@ -6,6 +6,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   // A GitHub Pages build sets BASE_PATH=/Ai-Math/; everything else is served from the root.
   base: process.env.BASE_PATH ?? '/',
+  // The browser tests use a cache of their own, so they can run beside `npm run dev`.
+  cacheDir: process.env.VITE_CACHE_DIR ?? 'node_modules/.vite',
   server: { watch: { ignored: ['**/.claude/worktrees/**', '**/.venv/**', '**/formal/**'] } },
   plugins: [
     solid(),
