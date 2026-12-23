@@ -136,8 +136,8 @@ A question marked `conceptual` must have nothing to calculate.
 ## F. Stages
 
 - **Phase 0**: foundation and draft contracts, version 0. Baseline commit `2fa3850`.
-- **Phase 1**: Claude B alone builds three real lessons on `main`, and may change the contracts and
-  shared tooling. Claude C audits and Claude A inspects, both read-only.
+- **Phase 1**: on `main`, one writer at a time. Claude B builds the app, then Claude C writes three real
+  lessons, then B integrates them and Claude A inspects.
 - **Approval gate**: the user tries the lessons on a phone. Stop until they explicitly approve.
   Never claim or imply that this test happened when it did not.
 - **Phase 2**: contracts are frozen at version 1, then Claude creates two worktrees, `app` and
@@ -149,6 +149,10 @@ From version 1 on, agents treat these as read-only: `src/contracts/**`, `scripts
 owns what and how to request a shared change are in [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md).
 
 ## G. Who does what
+
+- **Claude A**: inspector and independent quality gate. Read-only, never builds or repairs.
+- **Claude B**: app UI, frontend engineering and application infrastructure.
+- **Claude C**: curriculum, lessons, mathematics, SymPy checks and Lean proofs.
 
 Claude runs all routine operations: Node.js, setup, tests, builds, Git, branches, worktrees and
 integration. Never ask the user to run a command you can safely run yourself. Ask only for real

@@ -7,35 +7,40 @@ approval gate. Rules for commits and permissions are in [CLAUDE.md](../CLAUDE.md
 
 Everything happens in the original checkout on `main`. No worktrees yet.
 
-| Role | May write | Job |
+| Role | Writes | Job |
 |---|---|---|
-| Claude B | yes | builds the pilot |
-| Claude C | no | independent QA audit |
-| Claude A | no | final inspection |
+| Claude A | nothing | inspector and independent quality gate |
+| Claude B | the app folders, and shared tooling | app UI, engineering, infrastructure |
+| Claude C | the curriculum folders, and `formal/**` | lessons, mathematics, SymPy checks, Lean proofs |
 
-Claude B builds three genuine lessons, one each from the foundations (for absolute beginners), linear
-algebra and calculus. It may change the draft contracts and shared tooling. Each lesson needs interactive
-visuals, simple explanations, formulas, exercises, feedback on mistakes, a real AI connection, and
-progress that is saved.
+The folders are listed under [Ownership](#ownership). Only one of B and C writes at a time.
 
-1. B builds in increments, with a small commit after each verified feature.
-2. B runs `npm run check` and `npm run test:e2e`, and looks at screenshots at phone sizes.
-3. C audits the finished work and reports findings. It changes no files.
-4. B fixes confirmed findings in separate, focused commits.
-5. C rechecks the corrections. Repeat 4 and 5 until nothing is open.
-6. A inspects the completed pilot independently.
+The pilot has three genuine lessons, one each from the foundations (for absolute beginners), linear
+algebra and calculus. Each needs interactive visuals, simple explanations, formulas, exercises, feedback
+on mistakes, a real AI connection, and progress that is saved. Together they use all seven step types.
+
+1. B builds the app and the lesson engine against the contracts and the fixtures, with a small commit
+   after each verified feature.
+2. B hands over to C and stops writing. C writes the lessons, proves the answers, and commits.
+3. B integrates the lessons and fixes problems in the app. Problems in the content go back to C.
+4. B runs `npm run check` and `npm run test:e2e`, and looks at screenshots at phone sizes.
+5. A inspects the finished pilot and reports findings. It changes no files.
+6. B and C fix confirmed findings, each in their own folders, in separate commits. A rechecks. Repeat
+   until nothing is open.
 7. The user gets the results and tries the lessons on a phone. **Stop for explicit approval.**
 
-B must not write while C or A is working in the same checkout: an audit is only valid for the commit
-it looked at. Each report names that commit.
+Nobody writes while A is working in the same checkout: an inspection is only valid for the commit it
+looked at. Each report names that commit.
 
-After approval, B sets `CONTRACT_VERSION` to 1 and commits to local `main`.
+The draft contracts change only through a written request, see
+[Changing something shared](#changing-something-shared). After the user's approval, the main session
+sets `CONTRACT_VERSION` to 1 and commits to local `main`.
 
 ## Phase 2: two parallel agents
 
 ### Before starting
 
-All of these must be true: the lessons passed QA, Claude A approved, the user tested the app and
+All of these must be true: Claude A approved the pilot, the user tested the app and
 explicitly approved, contracts are version 1, and it is all committed on local `main`.
 
 ### Creating the worktrees
@@ -65,8 +70,8 @@ with an error.
 Each agent reads `CLAUDE.md` and the documents it points to, stays in its own folders and commits in
 small steps on its own branch. Neither merges into `main`, pushes or deploys.
 
-- **App agent**: one commit per coherent feature. Keeps `PLAN-app.md` current.
-- **Lessons agent**: one commit per coherent piece of curriculum, preferably one level per milestone.
+- **App agent (Claude B)**: one commit per coherent feature. Keeps `PLAN-app.md` current.
+- **Lessons agent (Claude C)**: one commit per coherent piece of curriculum, preferably one level per milestone.
   Runs `npm run validate:content`, `npm run verify:answers` and `npm run verify:lean`. Keeps
   `PLAN-lessons.md` current and writes shared requests in `REQUESTS.md`.
 
@@ -87,7 +92,7 @@ both sides of every conflict: never resolve one by discarding an agent's work.
 
 ## Ownership
 
-| | App agent | Curriculum agent |
+| | App agent (Claude B) | Curriculum agent (Claude C) |
 |---|---|---|
 | **Owns** | `src/index.tsx`, `src/App.tsx`, `src/router.ts`, `src/state/**`, `src/services/**`, `src/components/**`, `src/pages/**`, `src/styles/**`, `public/**`, `tests/app/**`, `PLAN-app.md` | `src/content/**`, `tests/content/**`, `PLAN-lessons.md`, `REQUESTS.md` |
 | **Never edits** | contracts, content, shared files | contracts, UI, state, services, routes, styles, shared files |

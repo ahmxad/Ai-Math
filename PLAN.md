@@ -38,8 +38,9 @@ A box is ticked only after the work was checked. Rules: [CLAUDE.md](CLAUDE.md). 
 
 ## Phase 1: Integrated pilot
 
-Claude B builds on `main`, Claude C audits, Claude A inspects. Contracts are version 0 and may change.
+On `main`: Claude B builds the app, Claude C writes the lessons, Claude A inspects. Contracts are version 0.
 
+- [ ] App shell and lesson engine built, with all seven step types.
 - [ ] Three genuine lessons created.
 - [ ] One foundational mathematics lesson.
 - [ ] One linear algebra lesson.
@@ -51,9 +52,8 @@ Claude B builds on `main`, Claude C audits, Claude A inspects. Contracts are ver
 - [ ] Beginner teaching quality reviewed.
 - [ ] Mobile layouts reviewed.
 - [ ] Screenshots inspected.
-- [ ] Independent QA audit by Claude C finished.
-- [ ] Confirmed findings fixed and rechecked by Claude C.
-- [ ] Final inspection by Claude A passed.
+- [ ] Inspection by Claude A finished.
+- [ ] Confirmed findings fixed and rechecked by Claude A.
 - [ ] User has tested the app on a phone.
 - [ ] User has approved the pilot.
 - [ ] Contracts revised and promoted to version 1.
