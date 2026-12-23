@@ -5,7 +5,7 @@ The Phase 1 pilot: three lessons, in this order on the map. Rules: [docs/PEDAGOG
 ## Lessons
 
 - [x] `lesson.numbers-on-a-line`: every number, also a negative one or a fraction, is a place on a line.
-- [ ] `lesson.arrows-and-matching`: a vector is an arrow and a list; the dot product scores a match.
+- [x] `lesson.arrows-and-matching`: a vector is an arrow and a list; the dot product scores a match.
 - [ ] `lesson.slope-of-a-curve`: a derivative is the slope at one place; following it down is learning.
 - [ ] Vocabulary in the book, one chapter per unit.
 - [ ] General rules linked in `formal/claims.json`.

@@ -21,3 +21,5 @@ For Claude B. None blocks the pilot: the current workaround is given with each. 
 6. **Decoder buttons for patterns.** A button appears only if the formula contains exactly the `latex` of
    the symbol, so a fraction bar entry for 3/4 is not offered next to 1/2, nor the vector entry
    for [3, 1] next to [4, 3].
+7. **Keep a full stop with its formula.** After `$[4, 3]$.` the full stop can wrap to a line of its own,
+   because the formula is an inline block. Workaround: the headings where it happened end differently.
