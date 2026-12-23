@@ -19,7 +19,7 @@ A box is ticked only after the work was checked.
   - [x] 1 Variables, functions, graphs, logs. Merge `5449086`, gate closed in merge `f2a5946`.
   - [x] 2 Vectors, dot product, matrices. Merge `ecac17e`, gate closed in merge `a4f0a0a`.
   - [x] 3 Probability, mean, variance, distributions. Merge `514bdac`.
-  - [ ] 4 Derivatives, chain rule, gradients
+  - [x] 4 Derivatives, chain rule, gradients.
   - [ ] Textbook: write one sample chapter, then wait for the user's approval.
   - [ ] 5 Gradient descent, softmax, cross-entropy
   - [ ] 6 Attention and a mini transformer
