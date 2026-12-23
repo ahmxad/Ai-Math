@@ -23,16 +23,38 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   have; and whether boss battles may become optional in `validate:content:strict`, which fails without them.
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
-### On a new computer
+### Where things run
 
-1. Clone, then follow "Local setup" in [README.md](../README.md): Node.js from `.nvmrc`, Python 3.10 or newer,
-   `npm run setup`, `npx playwright install chromium`.
-2. Install Lean as [FORMAL-VERIFICATION.md](FORMAL-VERIFICATION.md) describes. The first `npm run verify:lean`
-   takes long, because `formal/.lake` is not in Git.
-3. `npm run check` and `npm run test:e2e` should give the results below before any new work.
+The project stays on this laptop, which is the only source of truth. A phone on USB does the heavy work: it runs a
+Debian 13 virtual machine (arm64, 8 cores, 6 GB). Nothing is ever edited or committed there; it gets a copy
+without `.git`.
 
-Last results, 2026-12-23, on the code of `143b454`: `npm run check` 8 of 8 with 183 tests and 159 proven answers and
-rules; `npm run test:e2e` 66 of 66.
+| Where | What | Command |
+|---|---|---|
+| Phone | full check without Lean, builds, browser tests, screenshots | `npm run remote -- <command>` |
+| Laptop | editing, Git, Lean, small tests for the file that changed | `npm run verify:lean`, `npx vitest run <file>` |
+
+- Before a commit: `npm run remote -- npm run check -- --skip=verify:lean`, and beside it `npm run verify:lean` here.
+  Before a merge also `npm run remote -- npm run test:e2e`. Lean is not installed on the phone, so its part of the
+  check must pass on the laptop: no check is skipped.
+- `scripts/remote-run.sh` copies the working tree, installs dependencies when a lockfile changed, runs one command
+  at a time, and returns its exit code. `test-results/` and `reports/` come back. Write screenshots to
+  `reports/<name>`. The host is in `.env.remote`, which Git ignores: `REMOTE_HOST`, and `REMOTE_ADB_PORT` for USB.
+- Exit code 255 with "UNREACHABLE" means that nothing ran. Then tell the user, go on with writing, and run the
+  missed checks before merging.
+- Four Playwright workers. If memory runs out or the phone gets hot, use fewer: `npx playwright test --workers=2`.
+- Node.js: Claude's sessions use 24.24.0, through the hook in `.claude/settings.json`. The user's own terminal finds
+  `/usr/bin/node`, version 22, which is too old for this project.
+
+Both machines gave the same results on the same code, 2026-12-23. There was no difference except the time:
+
+| | Laptop | Phone |
+|---|---|---|
+| `npm run check` | 8 of 8, 183 tests, 159 answers: 87 s | the 7 parts without Lean: 20 s (laptop: 68 s) |
+| Lean | 87 s, beside the rest | not installed |
+| `npm run test:e2e` | 66 of 66: 199 s | 66 of 66: 109 s |
+
+With 4 workers the phone kept 3 GB of memory free, its skin stayed at 33 °C, and it did not slow down.
 
 ## Done
 

@@ -1,10 +1,11 @@
 /**
  * Runs every check side by side: `npm run check`. They do not depend on each other.
  * Prints each check's own output when it ends, and fails if any of them failed.
+ * `--skip=verify:lean` leaves one out, for a machine that cannot run it. It must then run elsewhere.
  */
 import { spawn } from 'node:child_process';
 
-const CHECKS = [
+const ALL = [
   'typecheck',
   'check:solid',
   'test',
@@ -14,6 +15,10 @@ const CHECKS = [
   'verify:lean',
   'build',
 ];
+const skipped = process.argv.slice(2).map(argument => argument.replace(/^--skip=/, ''));
+const unknown = skipped.filter(name => !ALL.includes(name));
+if (unknown.length > 0) throw new Error(`There is no check called ${unknown.join(', ')}`);
+const CHECKS = ALL.filter(name => !skipped.includes(name));
 
 const seconds = since => `${((Date.now() - since) / 1000).toFixed(1)} s`;
 const start = Date.now();
@@ -38,4 +43,5 @@ console.log(
     ? `\nFAILED: ${failed.join(', ')}`
     : `\nAll ${CHECKS.length} checks passed in ${seconds(start)}`,
 );
+if (skipped.length > 0) console.log(`NOT RUN here: ${skipped.join(', ')}`);
 process.exitCode = failed.length > 0 ? 1 : 0;

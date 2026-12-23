@@ -62,3 +62,6 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   step of every lesson is still opened at 320 px. The sample is chosen by `tests/e2e/play.ts`, so new kinds join it.
 - **Dividing by a decimal is a lesson of its own** (`how-often-it-fits`). Together with multiplying it was too much.
 - **Rules of level 0 are shown with numbers, but checked for all numbers**, because letters come in level 1.
+- **Heavy work runs on a phone over USB** (`scripts/remote-run.sh`). It gets a copy without `.git`, so nothing can be
+  committed there. The run uses a terminal (`ssh -tt`), because only then do its processes end when the laptop side
+  stops. There are two locks: one here for the whole run, one there for a run that lost its connection.
