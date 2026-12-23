@@ -1,0 +1,49 @@
+import type { Page } from '@playwright/test';
+import { openStep } from './open-step.ts';
+import { lessons, openLesson, playStep, sample } from './play.ts';
+import { expect, test } from './test.ts';
+
+test.use({ viewport: { width: 320, height: 568 } });
+
+/** Nothing is wider than the phone, and what is hidden below is announced. */
+const expectFit = (page: Page, where: string) =>
+  // Both are read at one moment, and again until the page stops scrolling: only a lasting problem counts.
+  expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const root = document.documentElement;
+          const main = document.querySelector('main')!;
+          const footer = document.querySelector('footer');
+          const end = main.getBoundingClientRect().bottom - parseFloat(getComputedStyle(main).paddingBottom);
+          const isEndHidden = footer !== null && end > footer.getBoundingClientRect().top + 1;
+          return {
+            pixelsTooWide: root.scrollWidth - root.clientWidth,
+            isEndHiddenSilently: isEndHidden && !document.querySelector('[aria-label="More below"]'),
+          };
+        }),
+      { message: where, timeout: 3000 },
+    )
+    .toEqual({ pixelsTooWide: 0, isEndHiddenSilently: false });
+
+for (const lesson of lessons) {
+  test(`every step of ${lesson.id} fits a 320 pixel phone`, async ({ page }) => {
+    await page.goto('/');
+    await page.locator('h1').waitFor();
+    // From the last step to the first: going back needs no answers, so this is fast.
+    await openStep(page, lesson, lesson.steps.length - 1);
+    for (const [index, step] of [...lesson.steps.entries()].reverse()) {
+      await expect(page.locator('header')).toContainText(new RegExp(`Step ${index + 1}\\D+${lesson.steps.length}`));
+      await expectFit(page, step.id);
+      if (index > 0) await page.getByRole('button', { name: 'Previous step' }).tap();
+    }
+  });
+}
+
+for (const lesson of sample) {
+  test(`${lesson.id} fits a 320 pixel phone after each answer too`, async ({ page }) => {
+    test.setTimeout(60_000);
+    await openLesson(page, lesson);
+    for (const step of lesson.steps) await playStep(page, step, false, () => expectFit(page, `${step.id}, answered`));
+  });
+}

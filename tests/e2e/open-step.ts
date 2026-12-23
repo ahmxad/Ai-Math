@@ -1,0 +1,30 @@
+import type { Page } from '@playwright/test';
+import type { Lesson } from '../../src/contracts/curriculum.ts';
+import { newProgress, recordAnswer } from '../../src/services/progress.ts';
+
+/**
+ * Opens a lesson at any step without playing the steps before it. The app continues after the last
+ * answered step, so this saves an answer for the step before. The page must have opened the app already.
+ */
+export async function openStep(page: Page, lesson: Lesson, index: number, base = '') {
+  const before = lesson.steps[index - 1];
+  const now = new Date();
+  const progress = before
+    ? recordAnswer(newProgress(now), lesson, { stepId: before.id, correct: true, tries: 1 }, now)
+    : newProgress(now);
+  await page.evaluate(
+    progress =>
+      new Promise<void>((done, fail) => {
+        const open = indexedDB.open('ai-math-quest');
+        open.onerror = () => fail(open.error);
+        open.onsuccess = () => {
+          const write = open.result.transaction('progress', 'readwrite');
+          write.objectStore('progress').put({ id: 'learner', schemaVersion: progress.schemaVersion, progress });
+          write.oncomplete = () => (open.result.close(), done());
+        };
+      }),
+    progress,
+  );
+  await page.goto(`${base}/lesson/${lesson.id.replace('lesson.', '')}`);
+  await page.locator('h1').waitFor();
+}
