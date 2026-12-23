@@ -42,7 +42,10 @@ export function MatchPairs(props: StepProps<MatchPairsStep>) {
             aria-pressed={picked()?.side === column.side && picked()?.id === pair.id ? 'true' : 'false'}
             onClick={() => pick(column.side, pair.id)}
           >
-            <RichText text={pair[column.side]} />
+            {/* In one box: a flex button would lay out words and formulas as separate columns. */}
+            <span>
+              <RichText text={pair[column.side]} />
+            </span>
             <Show when={matched().includes(pair.id)}>
               <span class="absolute top-1 right-2 text-sm font-bold text-right-ink">
                 <span class="sr-only">Matched, pair </span>
