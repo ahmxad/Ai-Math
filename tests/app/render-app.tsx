@@ -13,6 +13,9 @@ export const fixtureCurriculum = buildCurriculum(
   import.meta.glob('../fixtures/content/valid/**/*.json', { eager: true, import: 'default' }),
 );
 
+// jsdom has no layout, so there is nothing to scroll.
+window.scrollTo = () => {};
+
 let dispose = () => {};
 afterEach(() => {
   dispose();

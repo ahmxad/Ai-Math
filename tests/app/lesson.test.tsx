@@ -1,0 +1,161 @@
+import { flush } from 'solid-js';
+import { expect, test } from 'vitest';
+import type { LessonStepType } from '../../src/contracts/curriculum.ts';
+import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
+import { click, fixtureCurriculum, renderApp, text } from './render-app.tsx';
+
+const now = new Date('2026-01-31T09:30:00.000Z');
+const lesson = fixtureCurriculum.lessons[0]!;
+const status = () => [...document.querySelectorAll('main [role=status]')].at(-1)?.textContent;
+const mainButton = () => document.querySelector<HTMLButtonElement>('footer button:last-child')!;
+const next = () => {
+  mainButton().click();
+  flush();
+};
+const choose = (label: string) => {
+  const option = [...document.querySelectorAll('label')].find(({ textContent }) => textContent.includes(label));
+  option!.querySelector('input')!.click();
+  flush();
+};
+
+/** Opens the lesson at the given step, by pretending that the step before it was answered. */
+function openStep(type: LessonStepType) {
+  const index = lesson.steps.findIndex(step => step.type === type);
+  const before = lesson.steps[index - 1];
+  const start = newProgress(now);
+  return renderApp(
+    '/lesson/adding',
+    before ? recordAnswer(start, lesson, { stepId: before.id, correct: true, tries: 1 }, now) : start,
+  );
+}
+
+test('story: shows the text, the formula and the symbols in it', () => {
+  openStep('story');
+  expect(document.title).toBe('Fixture adding · AI Math Quest');
+  expect(text('main')).toContain('a price of $5.');
+  expect(document.querySelector('main .katex-display')).not.toBeNull();
+  expect(text('main ul button')).toContain('plus sign');
+  expect(document.activeElement?.tagName).toBe('H1');
+  next();
+  expect(document.querySelectorAll('input[type=radio]')).toHaveLength(2);
+});
+
+test('mcq: a wrong answer explains itself, and the learner can try again', () => {
+  const { progress } = openStep('mcq');
+  expect(mainButton().disabled).toBe(true);
+  choose('7');
+  next();
+  expect(status()).toContain('This is one too many.');
+  expect(status()).toContain('Counted the start as a step.');
+  expect(status()).toContain('Count the jumps.');
+  choose('3');
+  next();
+  expect(status()).toContain('That’s right');
+  next();
+  expect(progress().attempts[0]?.answers.at(-1)).toEqual({ stepId: 'step.mcq', correct: false, tries: 2 });
+});
+
+test('the answer is offered after two wrong tries, and using it is not counted as right', () => {
+  const { progress } = openStep('mcq');
+  choose('7');
+  next();
+  expect(status()).not.toContain('Show me the answer');
+  next();
+  click('Show me the answer');
+  expect(document.querySelector('.choice-answer')?.textContent).toContain('3');
+  next();
+  expect(progress().attempts[0]?.answers.at(-1)).toEqual({ stepId: 'step.mcq', correct: false, tries: 2 });
+});
+
+test('tap-build: pieces can be added, taken back and checked', () => {
+  openStep('tap-build');
+  const piece = (label: string) => {
+    const found = [...document.querySelectorAll<HTMLElement>('[aria-label=Pieces] button')];
+    found.find(({ textContent }) => textContent === label)!.click();
+    flush();
+  };
+  ['+', '1', '2', '= 3'].forEach(piece);
+  next();
+  expect(status()).toContain('Not yet');
+  click('Take back +');
+  click('Take back 2');
+  ['+', '2'].forEach(piece);
+  expect([...document.querySelectorAll('[aria-label="Your answer"] button')].map(({ textContent }) => textContent)).toEqual(
+    ['Take back 1', 'Take back = 3', 'Take back +', 'Take back 2'],
+  );
+  click('Take back = 3');
+  piece('= 3');
+  next();
+  expect(status()).toContain('That’s right');
+});
+
+test('match-pairs: a wrong pair explains itself, and matched pairs are numbered', () => {
+  openStep('match-pairs');
+  const tap = (column: string, label: string) => {
+    const found = [...document.querySelectorAll<HTMLElement>(`[aria-label="${column}"] button`)];
+    found.find(({ textContent }) => textContent === label)!.click();
+    flush();
+  };
+  tap('First column', '1 + 1');
+  tap('Second column', '3');
+  expect(status()).toContain('Not yet');
+  tap('Second column', '2');
+  tap('First column', '1 + 1');
+  expect(text('[aria-label="First column"]')).toContain('Matched, pair 1');
+  expect(mainButton().disabled).toBe(true);
+  tap('First column', '1 + 2');
+  tap('Second column', '3');
+  expect(status()).toContain('That’s right');
+  expect(mainButton().textContent).toBe('Continue');
+});
+
+test('fill-number: the keys on the screen type the number', () => {
+  openStep('fill-number');
+  expect(mainButton().disabled).toBe(true);
+  click('6');
+  next();
+  expect(status()).toContain('This is one too many.');
+  click('Delete the last digit');
+  click('5');
+  next();
+  expect(status()).toContain('That’s right');
+});
+
+test('slider-lab: the buttons move the picture to the goal', () => {
+  openStep('slider-lab');
+  next();
+  expect(status()).toContain('Not yet');
+  for (let tap = 0; tap < 3; tap++) click('x: more');
+  next();
+  expect(status()).toContain('That’s right');
+});
+
+test('spot-error: the right line shows its correction, and the lesson ends', () => {
+  const { progress } = openStep('spot-error');
+  choose('2+2=5');
+  next();
+  expect(status()).toContain('It should be:');
+  next();
+  expect(text('h1')).toBe('Lesson finished');
+  expect(text('main')).toContain('2 of 2 right on the first try.');
+  expect(text('main')).toContain('Fixture objective.');
+  expect(progress().nodes['node.adding']?.status).toBe('completed');
+  click('Next: Fixture dots');
+  expect(document.title).toBe('Fixture dots · AI Math Quest');
+});
+
+test('the learner can go back, and practise a finished lesson again from the start', () => {
+  openStep('mcq');
+  click('Previous step');
+  expect(document.querySelector('input[type=radio]')).toBeNull();
+});
+
+test('a finished lesson starts again at the first step', () => {
+  renderApp('/lesson/adding', finishLesson(newProgress(now), lesson, now));
+  expect(document.querySelector('main .katex-display')).not.toBeNull();
+});
+
+test('an unknown lesson leads back to the lessons', () => {
+  renderApp('/lesson/none');
+  expect(text('h1')).toBe('This page does not exist');
+});

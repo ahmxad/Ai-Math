@@ -1,11 +1,13 @@
 import type { JSX } from '@solidjs/web';
 import { links } from '../services/links.ts';
 import { Icon, type IconName } from './Icon.tsx';
+import { SaveNotice } from './SaveNotice.tsx';
 
 /** The frame around every page except the lesson player, which uses the whole screen. */
 export function Shell(props: { readonly children?: JSX.Element }) {
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
+      <SaveNotice />
       <main class="flex-1 px-5 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-10">{props.children}</main>
       <nav
         aria-label="Main"

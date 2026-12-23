@@ -1,6 +1,7 @@
 import { createRouter, type RouterHistory } from '@solidjs/router';
 import { Shell } from './components/Shell.tsx';
 import { Home } from './pages/Home.tsx';
+import { LessonPage } from './pages/LessonPage.tsx';
 import { NotFound } from './pages/NotFound.tsx';
 import { Symbols } from './pages/Symbols.tsx';
 import type { Curriculum } from './services/content.ts';
@@ -18,6 +19,7 @@ export function createApp(history?: RouterHistory) {
     base: import.meta.env.BASE_URL,
     ...(history && { history }),
     routes: [
+      { path: '/lesson/:id', component: LessonPage },
       {
         path: '/',
         component: Shell,

@@ -1,5 +1,5 @@
 import katex from 'katex';
-import type { SymbolEntry } from '../contracts/curriculum.ts';
+import type { LessonStep, SymbolEntry } from '../contracts/curriculum.ts';
 
 export type TextPart = { readonly text: string } | { readonly latex: string };
 
@@ -21,4 +21,19 @@ const tokens = (latex: string) => latex.match(/\\[a-zA-Z]+|\S/g) ?? [];
 export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): SymbolEntry[] {
   const formula = tokens(latex).join(' ');
   return symbols.filter(symbol => ` ${formula} `.includes(` ${tokens(symbol.latex).join(' ')} `));
+}
+
+/** Every formula in a step that the learner sees before answering. */
+export function formulasIn(step: LessonStep): string[] {
+  const own = 'latex' in step && step.latex ? [step.latex] : [];
+  const lines = step.type === 'spot-error' ? step.lines.map(({ latex }) => latex) : [];
+  const texts = [
+    step.prompt,
+    ...(step.type === 'story' ? step.body : []),
+    ...(step.type === 'mcq' ? step.choices.map(({ label }) => label) : []),
+    ...(step.type === 'tap-build' ? step.tokens.map(({ label }) => label) : []),
+    ...(step.type === 'match-pairs' ? step.pairs.flatMap(({ left, right }) => [left, right]) : []),
+  ];
+  const inline = texts.flatMap(parseText).flatMap(part => ('latex' in part ? [part.latex] : []));
+  return [...own, ...lines, ...inline];
 }
