@@ -23,6 +23,7 @@ For Claude B. None blocks the pilot: the current workaround is given with each. 
    for [3, 1] next to [4, 3].
 7. **Keep a full stop with its formula.** After `$[4, 3]$.` the full stop can wrap to a line of its own,
    because the formula is an inline block. Workaround: the headings where it happened end differently.
+   At 320 px a long formula in a `spot-error` line also breaks once the check mark takes its space.
 8. **Split the test that plays every step.** `tests/app/curriculum.test.tsx` renders all 36 steps in one
    test with a limit of 5 seconds. It takes 1.2 seconds on a free machine and ran out of time on a busy
    one. It grows with every lesson, so make it one test per lesson or raise the limit.
