@@ -95,12 +95,11 @@ class Unit:
         ch['sections']=[x for x in ch['sections'] if x['id']!=sec['id']]+[sec]
         save(p,ch)
 def order(units):
-    """Rebuilds the map as one path through the lessons of CURRICULUM.md that exist, then the pilot lessons."""
+    """Rebuilds the map as one path through the lessons of CURRICULUM.md that exist."""
     t=open('docs/CURRICULUM.md').read(); have={}
     for p in glob.glob('src/content/lessons/**/*.json',recursive=True):
         d=json.load(open(p)); have[d['id'][7:]]=(p,d)
     slugs=[x for x in re.findall(r'^\| `([^`]+)`',t,re.M) if x in have]
-    slugs+=[x for x in ('numbers-on-a-line','arrows-and-matching','slope-of-a-curve') if x in have]
     m=json.load(open('src/content/manifest.json')); nodes=[]; prev=None
     for x in slugs:
         p,d=have[x]; pre=['lesson.'+prev] if prev else []
