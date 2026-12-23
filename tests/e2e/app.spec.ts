@@ -6,12 +6,24 @@ test('the home page fits a phone and its navigation can be tapped', async ({ pag
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The maths behind AI, from zero');
 
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-  await expect(tabs).toHaveCount(3);
+  await expect(tabs).toHaveCount(4);
   for (const tab of await tabs.all()) expect((await tab.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
+});
+
+test('every section of the book fits a phone, and its symbols open the Decoder', async ({ page }) => {
+  await page.goto('/book');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Book');
+  await page.evaluate(() => document.querySelectorAll('details').forEach(section => (section.open = true)));
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+  await page.getByRole('button', { name: 'plus sign' }).first().tap();
+  await expect(page.getByRole('dialog', { name: 'plus sign' })).toBeVisible();
 });
 
 test('text is drawn with the bundled font', async ({ page }) => {
