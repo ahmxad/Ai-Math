@@ -8,5 +8,6 @@ export const lessonSlug = (lesson: Lesson) => lesson.id.slice('lesson.'.length);
 /** Full addresses inside the app, whatever path it is served from. */
 export const links = {
   home: `${base}/`,
+  symbols: `${base}/symbols`,
   lesson: (lesson: Lesson) => `${base}/lesson/${lessonSlug(lesson)}`,
 };

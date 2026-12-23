@@ -1,9 +1,12 @@
 import { expect, test } from './test.ts';
 
-test('the home page fits a phone', async ({ page }) => {
+test('the home page fits a phone and its navigation can be tapped', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The maths behind AI, from zero');
 
+  const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
+  await expect(tabs).toHaveCount(2);
+  for (const tab of await tabs.all()) expect((await tab.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

@@ -1,0 +1,21 @@
+import { expect, test } from 'vitest';
+import type { SymbolEntry } from '../../src/contracts/curriculum.ts';
+import { parseText, symbolsIn } from '../../src/services/text.ts';
+
+test('text is split into words and formulas, and an escaped dollar stays a dollar', () => {
+  expect(parseText('Read $x + 2$ aloud. It costs \\$5.')).toEqual([
+    { text: 'Read ' },
+    { latex: 'x + 2' },
+    { text: ' aloud. It costs $5.' },
+  ]);
+  expect(parseText('$3$')).toEqual([{ latex: '3' }]);
+});
+
+test('a formula finds its own symbols and no lookalikes', () => {
+  const symbols = ['+', '=', '\\sum', '\\sigma', 'x', "f'(x)"].map(latex => ({ latex }) as SymbolEntry);
+  const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
+  expect(found('2+3 = 5')).toEqual(['+', '=']);
+  expect(found('\\sum_{i} x_i')).toEqual(['\\sum', 'x']);
+  expect(found('\\max(1, 2)')).toEqual([]);
+  expect(found("f'(x) = 2x")).toEqual(['=', 'x', "f'(x)"]);
+});
