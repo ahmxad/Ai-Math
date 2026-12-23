@@ -20,6 +20,19 @@ test('a formula finds its own symbols and no lookalikes', () => {
   expect(found("f'(x) = 2x")).toEqual(['=', 'x', "f'(x)"]);
 });
 
+test('a shape is not called a power of ten, and the word for a table holds no letters', () => {
+  const symbols = [
+    { latex: '10', foundIn: ['\\times 10^'] },
+    { latex: 'shape', foundIn: ['\\times'] },
+    { latex: 'x' },
+    { latex: 'table', foundIn: ['\\begin{bmatrix}'] },
+  ] as unknown as SymbolEntry[];
+  const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
+  expect(found('3 \\times 10^{4}')).toEqual(['10']);
+  expect(found('30 \\times 200')).toEqual(['shape']);
+  expect(found('\\begin{bmatrix} 1 & 2 \\end{bmatrix}')).toEqual(['table']);
+});
+
 test('only a real power is called a power', () => {
   const isPower = (latex: string) => symbolsIn(latex, [{ latex: 'x^2', foundIn: ['^'] } as unknown as SymbolEntry]).length === 1;
   expect(['x^2', '\\sum_{i=1}^{3} x_i^2', 'A^{\\top} + e^x'].map(isPower)).toEqual([true, true, true]);
