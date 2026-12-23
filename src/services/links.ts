@@ -9,5 +9,6 @@ export const lessonSlug = (lesson: Lesson) => lesson.id.slice('lesson.'.length);
 export const links = {
   home: `${base}/`,
   symbols: `${base}/symbols`,
+  settings: `${base}/settings`,
   lesson: (lesson: Lesson) => `${base}/lesson/${lessonSlug(lesson)}`,
 };

@@ -1,0 +1,181 @@
+import { createMemo, createSignal, For, Loading, Show, useContext } from 'solid-js';
+import { Title } from '../components/Title.tsx';
+import type { LearnerProgress, ProgressImportResult } from '../contracts/progress.ts';
+import { exportProgress, importProgress } from '../services/backup.ts';
+import { chooseTheme, savedTheme, type Theme } from '../services/theme.ts';
+import { ProgressContext } from '../state/progress.ts';
+
+const THEMES: readonly { readonly id: Theme; readonly label: string }[] = [
+  { id: 'system', label: 'Same as my device' },
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+];
+
+const finishedLessons = (progress: LearnerProgress) => {
+  const count = Object.values(progress.nodes).filter(node => node?.status === 'completed').length;
+  return `${count} ${count === 1 ? 'lesson' : 'lessons'} finished`;
+};
+
+export function Settings() {
+  return (
+    <>
+      <Title page="Settings" />
+      <h1 class="text-[2rem]">Settings</h1>
+      <Appearance />
+      <Backup />
+      <section class="mt-8">
+        <h2 class="text-xl">Offline and private</h2>
+        <p class="mt-2">
+          After the first visit the app works without the internet. Nothing you do here is sent anywhere, and there is no
+          account.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function Appearance() {
+  const [theme, setTheme] = createSignal(savedTheme());
+  return (
+    <fieldset class="mt-6">
+      <legend class="mb-3 text-xl font-bold">Colours</legend>
+      <div class="grid gap-3">
+        <For each={THEMES}>
+          {({ id, label }) => (
+            <label class="choice">
+              <input
+                type="radio"
+                class="choice-dot"
+                name="theme"
+                value={id}
+                checked={theme() === id}
+                onChange={() => {
+                  setTheme(id);
+                  chooseTheme(id);
+                }}
+              />
+              {label}
+            </label>
+          )}
+        </For>
+      </div>
+    </fieldset>
+  );
+}
+
+function Backup() {
+  const { progress, change } = useContext(ProgressContext);
+  const [found, setFound] = createSignal<ProgressImportResult | null>(null);
+  const [isRestored, setRestored] = createSignal(false);
+  const backup = () => {
+    const result = found();
+    return result?.ok ? result.progress : undefined;
+  };
+  const problem = () => {
+    const result = found();
+    return result && !result.ok ? result.detail : undefined;
+  };
+
+  const save = () => {
+    const now = new Date();
+    const url = URL.createObjectURL(new Blob([exportProgress(progress(), now)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ai-math-quest-${now.toISOString().slice(0, 10)}.json`;
+    link.click();
+    // Safari starts the download a moment after the click.
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+  const read = async (input: HTMLInputElement) => {
+    const file = input.files?.[0];
+    if (!file) return;
+    setRestored(false);
+    setFound(importProgress(await file.text()));
+    // So that choosing the same file again is noticed.
+    input.value = '';
+  };
+
+  return (
+    <section class="mt-10">
+      <h2 class="text-xl">Your progress</h2>
+      <p class="mt-2">
+        {finishedLessons(progress())}. Progress is kept only on this device, and a browser may delete it, for example when
+        space runs out. A backup file keeps it safe and moves it to another device.
+      </p>
+      <Loading>
+        <StorageState />
+      </Loading>
+      <div class="mt-4 grid gap-3">
+        <button type="button" class="button" onClick={save}>
+          Save a backup file
+        </button>
+        <label class="button button-quiet cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary">
+          Restore from a backup file
+          <input
+            type="file"
+            accept=".json,application/json"
+            class="sr-only"
+            onChange={event => void read(event.currentTarget)}
+          />
+        </label>
+      </div>
+      <div role="status">
+        <Show when={problem()}>{detail => <p class="mt-4 rounded-card bg-hint-soft p-5">{detail()}</p>}</Show>
+        <Show when={isRestored()}>
+          <p class="mt-4 rounded-card bg-right-soft p-5">Your progress was restored.</p>
+        </Show>
+      </div>
+      <Show when={backup()}>
+        {saved => (
+          <div class="card mt-4 p-5">
+            <p>
+              The backup has <strong>{finishedLessons(saved())}</strong>. Using it replaces the progress on this device, which
+              has <strong>{finishedLessons(progress())}</strong>.
+            </p>
+            <div class="mt-4 grid gap-3">
+              <button
+                type="button"
+                class="button"
+                onClick={() => {
+                  const chosen = saved();
+                  void change(() => chosen);
+                  setFound(null);
+                  setRestored(true);
+                }}
+              >
+                Replace with the backup
+              </button>
+              <button type="button" class="button button-quiet" onClick={() => setFound(null)}>
+                Keep what I have
+              </button>
+            </div>
+          </div>
+        )}
+      </Show>
+    </section>
+  );
+}
+
+const LOW_SPACE = 5_000_000;
+
+/** What the browser says about keeping the data. Says nothing when it cannot tell. */
+function StorageState() {
+  const state = createMemo(async () => {
+    const [isKept, space] = await Promise.all([
+      navigator.storage?.persisted?.().catch(() => false),
+      navigator.storage?.estimate?.().catch(() => null),
+    ]);
+    const isLow = space?.quota !== undefined && space.quota - (space.usage ?? 0) < LOW_SPACE;
+    return { isKept, isLow };
+  });
+  return (
+    <>
+      <Show when={state().isLow}>
+        <p class="mt-3 rounded-card bg-hint-soft p-5">This device is almost out of space. Save a backup file now.</p>
+      </Show>
+      <Show when={state().isKept}>
+        <p class="mt-3 text-muted">This browser has agreed to keep your progress unless you delete it yourself.</p>
+      </Show>
+    </>
+  );
+}

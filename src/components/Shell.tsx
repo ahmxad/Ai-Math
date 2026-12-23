@@ -11,10 +11,11 @@ export function Shell(props: { readonly children?: JSX.Element }) {
       <main class="flex-1 px-5 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-10">{props.children}</main>
       <nav
         aria-label="Main"
-        class="sticky bottom-0 grid grid-cols-2 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
+        class="sticky bottom-0 grid grid-cols-3 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
       >
         <Tab href={links.home} icon="learn" label="Learn" />
         <Tab href={links.symbols} icon="symbols" label="Symbols" />
+        <Tab href={links.settings} icon="settings" label="Settings" />
       </nav>
     </div>
   );

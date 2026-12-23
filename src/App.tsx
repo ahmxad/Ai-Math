@@ -3,6 +3,7 @@ import { Shell } from './components/Shell.tsx';
 import { Home } from './pages/Home.tsx';
 import { LessonPage } from './pages/LessonPage.tsx';
 import { NotFound } from './pages/NotFound.tsx';
+import { Settings } from './pages/Settings.tsx';
 import { Symbols } from './pages/Symbols.tsx';
 import type { Curriculum } from './services/content.ts';
 import { CurriculumContext } from './state/curriculum.ts';
@@ -26,6 +27,7 @@ export function createApp(history?: RouterHistory) {
         children: [
           { path: '/', component: Home },
           { path: '/symbols', component: Symbols },
+          { path: '/settings', component: Settings },
           { path: '*404', component: NotFound },
         ],
       },
