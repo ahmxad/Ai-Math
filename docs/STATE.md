@@ -6,12 +6,33 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course.
-- **Branch:** `level-1`, from `main` after level 0.
-- **Next action:** level 1, Functions, of [CURRICULUM.md](CURRICULUM.md), on a new branch `level-1`. Level 0 passed
-  its gate. The pilot lessons `arrows-and-matching` and `slope-of-a-curve` stay on the map until levels 2 and 4
-  replace them; remove `PILOT_LESSONS` from `scripts/validate-content.ts` then.
-- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
+- **Stage:** 3, build the course. Level 0 is finished and merged. Level 1 is **not started**.
+- **Branch:** all finished work is in `main`. `level-1` exists for the next level and holds nothing that is not
+  in `main`: bring it up to date first with `git switch level-1 && git merge main`.
+- **Next action:** level 1, Functions: 20 lessons, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add
+  only the pictures they need, write lessons, book sections and symbols, take each lesson through the gate in
+  [LESSON-STANDARD.md](LESSON-STANDARD.md), then merge into local `main` and report. Then levels 2 to 7, then
+  Stages 4 and 5 of [PLAN.md](../PLAN.md).
+- **Work that is not in `main`:** only the branch `authoring-tools`, with the scripts that write the lessons from a
+  short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
+  work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
+  committing it. Read its README first.
+- **Pilot lessons:** `arrows-and-matching` and `slope-of-a-curve` stay on the map until levels 2 and 4 replace
+  them. Remove `PILOT_LESSONS` from `scripts/validate-content.ts` then.
+- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); which phone they
+  have; and whether boss battles may become optional in `validate:content:strict`, which fails without them.
+- **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
+
+### On a new computer
+
+1. Clone, then follow "Local setup" in [README.md](../README.md): Node.js from `.nvmrc`, Python 3.10 or newer,
+   `npm run setup`, `npx playwright install chromium`.
+2. Install Lean as [FORMAL-VERIFICATION.md](FORMAL-VERIFICATION.md) describes. The first `npm run verify:lean`
+   takes long, because `formal/.lake` is not in Git.
+3. `npm run check` and `npm run test:e2e` should give the results below before any new work.
+
+Last results, 2026-12-23, on the code of `143b454`: `npm run check` 8 of 8 with 183 tests and 159 proven answers and
+rules; `npm run test:e2e` 66 of 66.
 
 ## Done
 
