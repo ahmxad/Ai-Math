@@ -1,0 +1,62 @@
+import type {
+  FillNumberStep,
+  MatchPairsStep,
+  McqStep,
+  MistakeFeedback,
+  Rational,
+  SliderLabStep,
+  SpotErrorStep,
+  TapBuildStep,
+} from '../contracts/curriculum.ts';
+import { evaluate } from './math.ts';
+
+/** `note` is something worth saying about a right answer, such as the corrected line. */
+export type Grade =
+  | { readonly correct: true; readonly note?: string }
+  | { readonly correct: false; readonly feedback: MistakeFeedback };
+
+const RIGHT: Grade = { correct: true };
+const wrong = (feedback: MistakeFeedback): Grade => ({ correct: false, feedback });
+
+const sameOrder = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((id, index) => id === b[index]);
+
+/** The tiny margin only absorbs floating-point noise. */
+const isClose = (value: number, target: number, tolerance?: Rational) =>
+  Math.abs(value - target) <= (tolerance ? evaluate(tolerance) : 0) + 1e-9;
+
+export function gradeMcq(step: McqStep, choiceId: string): Grade {
+  const choice = step.choices.find(({ id }) => id === choiceId);
+  if (!choice) throw new Error(`${step.id} has no choice ${choiceId}`);
+  return choice.correct ? RIGHT : wrong(choice.feedback);
+}
+
+export function gradeTapBuild(step: TapBuildStep, order: readonly string[]): Grade {
+  if (step.answers.some(answer => sameOrder(answer, order))) return RIGHT;
+  const known = step.mistakes.find(mistake => sameOrder(mistake.order, order));
+  return wrong(known?.feedback ?? step.fallbackFeedback);
+}
+
+export function gradePair(step: MatchPairsStep, leftPairId: string, rightPairId: string): Grade {
+  if (leftPairId === rightPairId) return RIGHT;
+  const known = step.mistakes.find(
+    mistake => mistake.leftPairId === leftPairId && mistake.rightPairId === rightPairId,
+  );
+  return wrong(known?.feedback ?? step.fallbackFeedback);
+}
+
+export function gradeNumber(step: FillNumberStep, value: number): Grade {
+  if (isClose(value, evaluate(step.answer), step.tolerance)) return RIGHT;
+  const known = step.mistakes.find(mistake => isClose(value, evaluate(mistake.value)));
+  return wrong(known?.feedback ?? step.fallbackFeedback);
+}
+
+export function gradeSlider(goal: NonNullable<SliderLabStep['goal']>, value: number): Grade {
+  return isClose(value, evaluate(goal.target), goal.tolerance) ? RIGHT : wrong(goal.fallbackFeedback);
+}
+
+export function gradeSpotError(step: SpotErrorStep, lineId: string): Grade {
+  const line = step.lines.find(({ id }) => id === lineId);
+  if (!line) throw new Error(`${step.id} has no line ${lineId}`);
+  return line.isError ? { correct: true, note: line.correction } : wrong(line.feedback);
+}
