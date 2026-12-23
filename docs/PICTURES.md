@@ -24,6 +24,7 @@ lesson and fails when a lesson uses something the app cannot show.
 | `gradient-descent` | `steps`: from 0 to `steps` | After 2 moves: x = 1, height 1 | The height range comes from the curve. |
 | `function-machine` | the `variable`: what goes in, from -5 to 5 | 3 goes in, then 4, and 8 comes out | One row for each machine: in on the left, out on the right. The output of a row goes into the next. |
 | `matrix-grid` | `row`, `column`: what is chosen, counted from 1 | Row 2, column 1: 3 | See below. |
+| `probability-chart` | `outcome`: which bar is chosen, counted from 1 | rain: 0.3 | One bar for each outcome. A full bar is a chance of 1. `probability: null` shows a question mark and no bar. |
 
 `matrix-grid` draws one or more tables of numbers between square brackets. A vector is a table with one row or one
 column. A chosen row or column is tinted, and the entry where both meet has a ring. With `product: true` there are
@@ -35,7 +36,7 @@ columns fit next to each other at 320 px.
 `subtract` crosses out dots of the first group: `[7, 2]` is seven dots with two crossed out.
 `multiply` and `divide` show equal groups: `[3, 3]` is two groups of three.
 
-`probability-chart`, `neural-network` and `attention` are not drawn yet.
+`neural-network` and `attention` are not drawn yet.
 
 ## Slider labs
 

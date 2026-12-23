@@ -1,12 +1,12 @@
 /** The first pictures a beginner meets: groups of things, the number line and the balance. */
 import { For, Repeat, Show } from 'solid-js';
 import { decimalsFor, evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
-import { machineOutputs, matrixProduct, type VisualOf } from '../../services/visuals.ts';
+import { chance, machineOutputs, matrixProduct, type VisualOf } from '../../services/visuals.ts';
 import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
 import { Ball, DragHandle, fitScreen, tickStep } from './Plane.tsx';
 
-interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance' | 'function-machine' | 'matrix-grid'> {
+interface BasicProps<K extends 'number-line' | 'arithmetic-groups' | 'fraction' | 'equation-balance' | 'function-machine' | 'matrix-grid' | 'probability-chart'> {
   readonly visual: VisualOf<K>;
   readonly values: Values;
   readonly onMove?: (values: Values) => void;
@@ -113,6 +113,32 @@ export function NumberLine(props: BasicProps<'number-line'>) {
       <Show when={props.onMove && props.visual.marks.length > 0}>
         <DragHandle left={(x(value(0)) / LINE.width) * 100} top={((LINE.y + lift()) / height()) * 100} onDrag={drag} />
       </Show>
+    </div>
+  );
+}
+
+/** One bar for each outcome. The frame of a bar is a chance of 1, so all filled parts together fill one frame. */
+export function ProbabilityChart(props: BasicProps<'probability-chart'>) {
+  return (
+    <div role="img" aria-label={props.visual.altText} class="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 py-2">
+      <For each={props.visual.outcomes}>
+        {(outcome, index) => {
+          const isChosen = () => props.values.outcome === index() + 1;
+          return (
+            <>
+              <span class={['max-w-32 text-right', { 'font-bold': isChosen() }]}>
+                <RichText text={outcome.label} />
+              </span>
+              <span class={['h-8 overflow-hidden rounded-lg border-2', isChosen() ? 'border-ink' : 'border-edge']}>
+                <span class="block h-full bg-series-1" style={{ width: `${(outcome.probability ?? 0) * 100}%` }} />
+              </span>
+              <span class={['min-w-10', { 'font-bold': isChosen() }]}>
+                <RichText text={chance(outcome.probability)} />
+              </span>
+            </>
+          );
+        }}
+      </For>
     </div>
   );
 }
