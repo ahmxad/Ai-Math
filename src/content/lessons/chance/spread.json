@@ -1,0 +1,1956 @@
+{
+  "id": "lesson.spread",
+  "unitId": "unit.chance",
+  "nodeId": "node.spread",
+  "metadata": {
+    "title": "How far they spread",
+    "summary": "The variance measures how far numbers lie from their mean.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.what-to-expect"
+  ],
+  "objectives": [
+    {
+      "id": "objective.spread-1",
+      "statement": "Work out the variance of a short list"
+    },
+    {
+      "id": "objective.spread-2",
+      "statement": "Say when the variance is zero"
+    },
+    {
+      "id": "objective.spread-3",
+      "statement": "Say what stretching a list does to its variance"
+    }
+  ],
+  "introducesSymbolId": "symbol.variance",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.expected",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.mean",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Starting weights",
+      "explanation": "Before training, most weights of a new model are random numbers. Their variance is chosen so that the numbers in the model become neither huge nor tiny from layer to layer.",
+      "example": "If each of $30$ layers doubled the variance, it would become $2^{30}$ times as large. That is more than a billion."
+    }
+  ],
+  "bookSectionIds": [
+    "section.spread"
+  ],
+  "steps": [
+    {
+      "id": "step.same-mean",
+      "type": "story",
+      "prompt": "The same mean, another list",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two rows of points. The upper row has points at 4, 5 and 6. The lower row has points at 1, 3, 7 and 9.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 3
+        },
+        "points": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "The upper list is $[4, 5, 6]$. The lower list is $[1, 3, 7, 9]$. Both have the mean $5$.",
+        "Still they look different. The upper numbers stay close to $5$. The lower ones spread out. We want one number that says how far."
+      ]
+    },
+    {
+      "id": "step.squares",
+      "type": "story",
+      "prompt": "Square the distances",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 1, 3, 7 and 9. A fifth dot, labelled mu, sits on 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 7
+          },
+          {
+            "value": 9
+          },
+          {
+            "value": 5,
+            "label": "$\\mu$"
+          }
+        ]
+      },
+      "body": [
+        "Take the distances to the mean: $-4$, $-2$, $2$ and $4$. A minus means: left of the mean. Added up, they cancel. So first square each one: $16$, $4$, $4$ and $16$.",
+        "Now nothing cancels, and a number far away counts much more. Then take the mean of these squares."
+      ],
+      "latex": "\\frac{16 + 4 + 4 + 16}{4} = 10"
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "The variance",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 1, 3, 7 and 9. A fifth dot, labelled mu, sits on 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 7
+          },
+          {
+            "value": 9
+          },
+          {
+            "value": 5,
+            "label": "$\\mu$"
+          }
+        ]
+      },
+      "body": [
+        "This number is called the variance. Here the mean is $5$ and the variance is $10$.",
+        "Papers write it with a small Greek s, called sigma, and a small $2$. Read it aloud: sigma squared. The $2$ reminds you of the squares.",
+        "The formula says: distance to the mean, squared, and then the mean of all of them."
+      ],
+      "latex": "\\sigma^2 = \\frac{1}{n} \\sum_{i=1}^{n} (x_i - \\mu)^2"
+    },
+    {
+      "id": "step.four",
+      "type": "fill-number",
+      "prompt": "What is the variance of $[2, 4, 4, 10]$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 2, on 4 and on 10. On 4, two dots lie on top of each other.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2
+          },
+          {
+            "value": 4
+          },
+          {
+            "value": 4
+          },
+          {
+            "value": 10
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$36$ is the sum of the squares.",
+            "misconception": "You may have stopped too early.",
+            "hint": "A mean is needed: how many numbers are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The distances alone cancel.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "Square each distance first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$2.5$ is the mean of the distances without their signs.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "A distance of $5$ counts as $25$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 34,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$34$ is the mean of the squares of $2$, $4$, $4$ and $10$.",
+            "misconception": "You may have squared the numbers, not their distances to the mean.",
+            "hint": "What is the mean of the list? Start from there."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the variance.",
+        "misconception": "There are three things to do: mean, squares, mean of the squares.",
+        "hint": "The mean is $5$. How far is each number from $5$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The mean is $\\frac{20}{4}$, so $5$. The distances are $-3$, $-1$, $-1$ and $5$. Their squares are $9$, $1$, $1$ and $25$, and $\\frac{36}{4}$ is $9$."
+    },
+    {
+      "id": "step.find",
+      "type": "spot-error",
+      "prompt": "Somebody works out the variance of $[0, 3, 9]$. Which row is false?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 0, 3 and 9.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 9
+          }
+        ]
+      },
+      "lines": [
+        {
+          "id": "mean",
+          "latex": "\\mu = \\frac{0 + 3 + 9}{3} = 4",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: the sum is $12$, and there are $3$ numbers.",
+            "misconception": "You may not have counted the $0$. It is a number of the list too.",
+            "hint": "Add up the three numbers again."
+          }
+        },
+        {
+          "id": "first",
+          "latex": "(0 - 4)^2 = 16",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 16,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: $-4$ times $-4$ is $16$.",
+            "misconception": "You may have expected a minus.",
+            "hint": "What is a number below zero times itself?"
+          }
+        },
+        {
+          "id": "third",
+          "latex": "(9 - 4)^2 = 25",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 25,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: the distance is $5$.",
+            "misconception": "You may have doubled $5$ instead of squaring it.",
+            "hint": "What is $5 \\cdot 5$?"
+          }
+        },
+        {
+          "id": "total",
+          "latex": "\\sigma^2 = 16 + 1 + 25 = 42",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "sub",
+                      "left": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 4,
+                        "den": 1
+                      }
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "sub",
+                      "left": {
+                        "op": "rat",
+                        "num": 3,
+                        "den": 1
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 4,
+                        "den": 1
+                      }
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "sub",
+                      "left": {
+                        "op": "rat",
+                        "num": 9,
+                        "den": 1
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 4,
+                        "den": 1
+                      }
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 42,
+              "den": 1
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\sigma^2 = \\frac{16 + 1 + 25}{3} = 14",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "div",
+                "left": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 3,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 9,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 14,
+                "den": 1
+              }
+            }
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "The three squares are right, and their sum is $42$. But the variance is their mean: $\\frac{42}{3}$ is $14$."
+    },
+    {
+      "id": "step.zero",
+      "type": "story",
+      "prompt": "When it is zero",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two rows of points. The upper row has three points on top of each other at 5. The lower row has points at 4, 5 and 6.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 3
+        },
+        "points": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "Squares are never below zero. So the variance is never below zero.",
+        "It is exactly zero only when all numbers are the same, as in $[5, 5, 5]$. Then every distance to the mean is $0$."
+      ]
+    },
+    {
+      "id": "step.largest",
+      "type": "mcq",
+      "prompt": "Which list has the largest variance?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every fifth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 5,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "far",
+          "label": "$[0, 0, 2, 14]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 14,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The mean is $4$. The squares of the distances are $16$, $16$, $4$ and $100$, so the variance is $34$.",
+            "misconception": "You may have looked only at the one number farthest from the mean. But every number counts.",
+            "hint": "Work out the variance of the other lists in the same way."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[0, 1, 8, 15]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 15,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "pairs",
+          "label": "$[0, 0, 12, 12]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 12,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Every number lies $6$ from the mean, so the variance is $36$.",
+            "misconception": "You may have compared the distances without squaring them.",
+            "hint": "Square the distances in the other lists too. Then take the mean of the squares."
+          }
+        },
+        {
+          "id": "ends",
+          "label": "$[0, 4, 8, 16]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 7,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 7,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 7,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 16,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 7,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The mean is $7$. The squares of the distances are $49$, $9$, $1$ and $81$, so the variance is $35$.",
+            "misconception": "You may have compared only the smallest and the largest number. But the two in the middle count too.",
+            "hint": "Work out the variance of the other lists in the same way."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "div",
+                "left": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 8,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 15,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 12,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 12,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 14,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 7,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 7,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 8,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 7,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 16,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 7,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 73,
+            "den": 2
+          }
+        }
+      },
+      "whyCorrect": "The mean is $6$. The distances are $-6$, $-5$, $2$ and $9$, and their squares are $36$, $25$, $4$ and $81$. So the variance is $\\frac{146}{4}$, that is $36.5$. The other lists have $36$, $35$ and $34$."
+    },
+    {
+      "id": "step.move-stretch",
+      "type": "story",
+      "prompt": "Move and stretch",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two rows of points. The upper row has points at 1, 2 and 3. The lower row has points at 3, 6 and 9.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 3
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "Add the same number to all numbers of a list. The list moves, but the distances stay. So the variance stays the same.",
+        "Multiply all numbers by $3$. Then every distance is $3$ times as large. Its square is $9$ times as large, and so is the variance.",
+        "In general: multiply all numbers by $c$, and the variance is multiplied by $c^2$."
+      ]
+    },
+    {
+      "id": "step.stretch",
+      "type": "fill-number",
+      "prompt": "A list has the variance $4$. Every number is multiplied by $5$, and then $3$ is added. What is the new variance?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 120, with a number at every twentieth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 120
+        },
+        "tick": 20,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 100,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is $5 \\cdot 4$.",
+            "misconception": "You may have forgotten that the distances are squared.",
+            "hint": "By which number is each squared distance multiplied?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 103,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$103$ is $100 + 3$.",
+            "misconception": "You may have thought that moving a list changes its spread.",
+            "hint": "Do the distances change when all numbers grow by $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$23$ is $5 \\cdot 4 + 3$.",
+            "misconception": "You may have done with the variance what was done with the numbers.",
+            "hint": "What happens to each distance? And to its square?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new variance.",
+        "misconception": "Only one of the two changes counts.",
+        "hint": "Every distance is $5$ times as large. What about its square?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 100,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Every distance is $5$ times as large, so every square is $25$ times as large: $25 \\cdot 4 = 100$. Adding $3$ moves the list and changes no distance."
+    },
+    {
+      "id": "step.distribution",
+      "type": "story",
+      "prompt": "The variance of a distribution",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. 0: 0.5. 10: 0.5.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "0",
+            "probability": 0.5
+          },
+          {
+            "label": "10",
+            "probability": 0.5
+          }
+        ]
+      },
+      "body": [
+        "A distribution has a mean too: its expected value. We call it $\\mu$ again. Here it is $5$.",
+        "For the variance, take the squared distance of each outcome. Weigh it with its chance, and add up. Here that is $0.5 \\cdot 25 + 0.5 \\cdot 25$, so $25$.",
+        "So the variance is an expected value: the mean squared distance."
+      ],
+      "latex": "\\sigma^2 = \\mathbb{E}[(x - \\mu)^2]"
+    },
+    {
+      "id": "step.weighed",
+      "type": "fill-number",
+      "prompt": "What is the variance of this distribution? Its mean is $\\mu = 2$.",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. 0: 0.8. 10: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "0",
+            "probability": 0.8
+          },
+          {
+            "label": "10",
+            "probability": 0.2
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 16,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 34,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$34$ is the mean of $4$ and $64$.",
+            "misconception": "You may have ignored the chances.",
+            "hint": "How likely is each outcome?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is $\\mathbb{E}[x^2]$.",
+            "misconception": "You may have forgotten to take the mean away.",
+            "hint": "How far is each outcome from $2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 68,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$68$ is $4 + 64$.",
+            "misconception": "You may have added the squares without their chances.",
+            "hint": "Multiply each squared distance by its chance."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the variance.",
+        "misconception": "Each outcome has a distance and a chance.",
+        "hint": "The squared distances are $4$ and $64$. Weigh them with $0.8$ and $0.2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 5
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 16,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The squared distances are $(0 - 2)^2 = 4$ and $(10 - 2)^2 = 64$. $0.8 \\cdot 4$ is $3.2$ and $0.2 \\cdot 64$ is $12.8$. Together that is $16$."
+    },
+    {
+      "id": "step.layers",
+      "type": "story",
+      "prompt": "Numbers in a layer",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 70, with a number at every tenth step. Dots labelled layer 1, 5 and 6 sit on 2, on 32 and on 64.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 70
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 2,
+            "label": "layer 1"
+          },
+          {
+            "value": 32,
+            "label": "5"
+          },
+          {
+            "value": 64,
+            "label": "6"
+          }
+        ]
+      },
+      "body": [
+        "A deep model has many layers, one after the other. Say each layer doubles the variance of its numbers. It starts with $2$ in layer $1$. In layer $6$ it is already $64$.",
+        "After many layers the numbers would be huge, and the model could not learn. If the variance shrinks each time, almost nothing is left.",
+        "The weights multiply the numbers, so they stretch or shrink the spread. Good starting weights keep the variance about the same from layer to layer."
+      ]
+    }
+  ]
+}

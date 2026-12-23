@@ -1,0 +1,795 @@
+{
+  "id": "lesson.drawing",
+  "unitId": "unit.chance",
+  "nodeId": "node.drawing",
+  "metadata": {
+    "title": "Draw one",
+    "summary": "A distribution gives chances. Drawing gives one outcome.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.word-after-word"
+  ],
+  "objectives": [
+    {
+      "id": "objective.drawing-1",
+      "statement": "Read $x \\sim p$"
+    },
+    {
+      "id": "objective.drawing-2",
+      "statement": "Say about how often an outcome comes when you draw many times"
+    },
+    {
+      "id": "objective.drawing-3",
+      "statement": "Say why a chatbot can give another answer each time"
+    }
+  ],
+  "introducesSymbolId": "symbol.drawn",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.plus",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Another answer each time",
+      "explanation": "A chatbot draws the next word from its distribution, adds it to the text and starts again. So the same question can lead to different answers.",
+      "example": "With “Yes” at $0.5$ and “Sure” at $0.3$, about $3$ of $10$ answers start with “Sure”."
+    }
+  ],
+  "bookSectionIds": [
+    "section.drawing"
+  ],
+  "steps": [
+    {
+      "id": "step.bag",
+      "type": "story",
+      "prompt": "One hand in the bag",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. Red: 0.7. Blue: 0.3.",
+        "interactive": true,
+        "outcomes": [
+          {
+            "label": "red",
+            "probability": 0.7
+          },
+          {
+            "label": "blue",
+            "probability": 0.3
+          }
+        ]
+      },
+      "body": [
+        "A bag holds $7$ red and $3$ blue balls. You know the distribution. But you do not know which ball comes next.",
+        "Now take one ball without looking. You get red or blue, never “$0.7$ red”. This is called drawing. Here the word has nothing to do with pictures."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "Drawn from",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. Red: 0.7. Blue: 0.3.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "red",
+            "probability": 0.7
+          },
+          {
+            "label": "blue",
+            "probability": 0.3
+          }
+        ]
+      },
+      "body": [
+        "For this, papers use a small wave. On the right stands the distribution $p$. On the left stands the outcome that came up.",
+        "Read it aloud: x is drawn from p. Programmers also say: we sample $x$ from $p$.",
+        "Two waves above each other mean “about equal”. One wave means “drawn from”."
+      ],
+      "latex": "x \\sim p"
+    },
+    {
+      "id": "step.possible",
+      "type": "mcq",
+      "prompt": "The bars show $p$. Let $x \\sim p$. What can $x$ be?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Cat: 0.6. Dog: 0.4. Bird: 0.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "cat",
+            "probability": 0.6
+          },
+          {
+            "label": "dog",
+            "probability": 0.4
+          },
+          {
+            "label": "bird",
+            "probability": 0
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "“cat” or “dog”",
+          "correct": true
+        },
+        {
+          "id": "top",
+          "label": "Only “cat”",
+          "correct": false,
+          "feedback": {
+            "explanation": "“dog” comes up too, in about $4$ of $10$ draws.",
+            "misconception": "You may have thought that the most likely outcome always wins.",
+            "hint": "What does the bar of “dog” say?"
+          }
+        },
+        {
+          "id": "all",
+          "label": "“cat”, “dog” or “bird”",
+          "correct": false,
+          "feedback": {
+            "explanation": "“bird” has the chance $0$.",
+            "misconception": "You may have counted all names in the picture.",
+            "hint": "What does a chance of $0$ mean?"
+          }
+        },
+        {
+          "id": "number",
+          "label": "$0.6$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.6$ is the chance of “cat”. It is not an outcome.",
+            "misconception": "You may have mixed up $x$ and $p(x)$.",
+            "hint": "What do you draw: a chance or an animal?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which outcomes can come up. It is about the meaning of the sign."
+      },
+      "whyCorrect": "$x$ is one outcome with a chance above $0$. That is “cat” or “dog”. “bird” has the chance $0$, so it does not come."
+    },
+    {
+      "id": "step.many",
+      "type": "story",
+      "prompt": "Draw many times",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars: what came up in 1000 draws. Red: 0.704. Blue: 0.296.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "red",
+            "probability": 0.704
+          },
+          {
+            "label": "blue",
+            "probability": 0.296
+          }
+        ]
+      },
+      "body": [
+        "Draw once, and put the ball back. Do this $1000$ times. Here red came up $704$ times, close to $0.7$ of all draws.",
+        "With only $10$ draws, the share can be far from $0.7$. The more independent draws, the closer the shares usually come to the chances."
+      ]
+    },
+    {
+      "id": "step.how-often",
+      "type": "fill-number",
+      "prompt": "A distribution has $p(b) = 0.15$. You draw $400$ times, and the draws are independent. About how often does $b$ come up?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 400, with a mark at every fortieth step and a number at every two hundredth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 400
+        },
+        "tick": 40,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 60,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ would be right for $100$ draws.",
+            "misconception": "You may have taken $15$ out of $100$ as the answer.",
+            "hint": "How many hundreds are in $400$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 340,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$340$ is how often something else comes up.",
+            "misconception": "You may have counted the other outcomes.",
+            "hint": "Which share belongs to $b$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is much too few: that is $15$ out of $1000$.",
+            "misconception": "You may have put the point in the wrong place.",
+            "hint": "What is $0.1$ of $400$? The answer is more than that."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $0.15$ of $400$.",
+        "misconception": "The place of the point is easy to miss.",
+        "hint": "$0.15$ is $15$ out of $100$. How many hundreds are there?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 20
+            },
+            {
+              "op": "rat",
+              "num": 400,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 60,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$15$ of each hundred, and there are four hundreds: $0.15 \\cdot 400 = 60$. A real count will be close to it."
+    },
+    {
+      "id": "step.how",
+      "type": "story",
+      "prompt": "How a program draws",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1. Dots labelled end of a, end of b and end of c sit on 0.5, on 0.8 and on 1.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0.5,
+            "label": "end of a"
+          },
+          {
+            "value": 0.8,
+            "label": "end of b"
+          },
+          {
+            "value": 1,
+            "label": "end of c"
+          }
+        ]
+      },
+      "body": [
+        "A program puts the shares one after the other on the line from $0$ to $1$. Here $a$ has $0.5$, $b$ has $0.3$ and $c$ has $0.2$.",
+        "Then it takes a random number between $0$ and $1$. All places on the line are equally likely. The part where the number falls is the outcome.",
+        "A longer part is hit more often. So each outcome gets exactly its chance."
+      ]
+    },
+    {
+      "id": "step.falls",
+      "type": "mcq",
+      "prompt": "The shares are $a$: $0.4$, $b$: $0.35$, $c$: $0.2$, $d$: $0.05$, in this order. The random number is $0.82$. Which outcome is drawn?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Four bars. a: 0.4. b: 0.35. c: 0.2. d: 0.05.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "$a$",
+            "probability": 0.4
+          },
+          {
+            "label": "$b$",
+            "probability": 0.35
+          },
+          {
+            "label": "$c$",
+            "probability": 0.2
+          },
+          {
+            "label": "$d$",
+            "probability": 0.05
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": "$a$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 5
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$a$ ends at $0.4$.",
+            "misconception": "You may have taken the largest share.",
+            "hint": "Put the shares one after the other. Where does each part end?"
+          }
+        },
+        {
+          "id": "b",
+          "label": "$b$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 5
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 4
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$b$ goes from $0.4$ to $0.75$.",
+            "misconception": "You may have taken the end nearest to $0.82$. But $0.82$ lies after it.",
+            "hint": "Put the shares one after the other. Where does each part end?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$c$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 4
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 19,
+                  "den": 20
+                }
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "label": "$d$",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 19,
+                  "den": 20
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 41,
+                  "den": 50
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$d$ starts only at $0.95$.",
+            "misconception": "You may have cut the line into four equal parts. But the shares are not equal.",
+            "hint": "Put the shares one after the other. Where does each part end?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 5
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 5
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 4
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 19,
+                      "den": 20
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 19,
+                      "den": 20
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    }
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 41,
+                      "den": 50
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": -7,
+            "den": 100
+          }
+        }
+      },
+      "whyCorrect": "$a$ ends at $0.4$, and $b$ ends at $0.4 + 0.35 = 0.75$. Then $c$ goes on to $0.75 + 0.2 = 0.95$. The number $0.82$ falls into this part."
+    },
+    {
+      "id": "step.answers",
+      "type": "story",
+      "prompt": "Why the answers differ",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars for the first word of an answer. Yes: 0.5. Sure: 0.3. Well: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "Yes",
+            "probability": 0.5
+          },
+          {
+            "label": "Sure",
+            "probability": 0.3
+          },
+          {
+            "label": "Well",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "Ask a chatbot the same question twice. Often you get two different answers. For each word it draws from a distribution.",
+        "Say the first word is another one. Then every later word follows another text. So the two answers can move further and further apart.",
+        "Many programs can also always take the most likely word. Then nothing is drawn."
+      ]
+    },
+    {
+      "id": "step.always-top",
+      "type": "mcq",
+      "prompt": "A program always takes the most likely word: nothing is drawn. The chances are “Yes” $0.5$, “Sure” $0.3$ and “Well” $0.2$. You ask $100$ times. How often does it start with “Sure”?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Yes: 0.5. Sure: 0.3. Well: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "Yes",
+            "probability": 0.5
+          },
+          {
+            "label": "Sure",
+            "probability": 0.3
+          },
+          {
+            "label": "Well",
+            "probability": 0.2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "Never",
+          "correct": true
+        },
+        {
+          "id": "thirty",
+          "label": "About $30$ times",
+          "correct": false,
+          "feedback": {
+            "explanation": "That would be right if the word were drawn.",
+            "misconception": "You may have overlooked “always”.",
+            "hint": "What does the program do with a word that is not the most likely one?"
+          }
+        },
+        {
+          "id": "exact",
+          "label": "Exactly $30$ times",
+          "correct": false,
+          "feedback": {
+            "explanation": "Not even drawing gives exactly $30$ every time.",
+            "misconception": "You may have taken a chance as a fixed plan.",
+            "hint": "What does the program do with a word that is not the most likely one?"
+          }
+        },
+        {
+          "id": "once",
+          "label": "Once",
+          "correct": false,
+          "feedback": {
+            "explanation": "There is no turn for the other words.",
+            "misconception": "You may have thought that each word gets a turn.",
+            "hint": "Which word does it take the first time? And the next time?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The rule “always the most likely” decides. No chance is calculated."
+      },
+      "whyCorrect": "“Yes” is the most likely word every time. So “Sure” is never taken, although its chance is $0.3$."
+    },
+    {
+      "id": "step.read",
+      "type": "mcq",
+      "prompt": "A paper says $x \\sim p$. Which sentence says the same?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "about",
+          "label": "$x$ is about as large as $p$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "For “about equal” there are two waves.",
+            "misconception": "You may have thought of the sign $\\approx$.",
+            "hint": "How many waves does this sign have?"
+          }
+        },
+        {
+          "id": "top",
+          "label": "$x$ is the outcome that has the largest chance in $p$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Other outcomes can come up too.",
+            "misconception": "You may have thought that the largest chance always wins.",
+            "hint": "What happens when you draw many times?"
+          }
+        },
+        {
+          "id": "chance",
+          "label": "$x$ is the chance that $p$ happens.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$x$ is an outcome, and $p$ holds the chances.",
+            "misconception": "You may have mixed up the two sides.",
+            "hint": "On which side stands the distribution?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$p$ gives the chances, and $x$ is what came up.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the meaning of a sign."
+      },
+      "whyCorrect": "On the left stands what came up. On the right stands the distribution from which it was drawn."
+    }
+  ]
+}

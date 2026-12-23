@@ -13,6 +13,8 @@ export default defineConfig({
           environment: 'jsdom',
           include: ['tests/app/**/*.test.{ts,tsx}'],
           setupFiles: ['tests/setup-solid.ts'],
+          // `npm run check` runs beside Lean and a build. The first lesson drawn then takes 7 s, alone 0.7 s.
+          testTimeout: 30_000,
         },
       },
       {

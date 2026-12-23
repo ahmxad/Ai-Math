@@ -6,15 +6,12 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0, 1 and 2 are merged and passed the whole gate. Level 3 is **approved** and
-  in work on the branch `level-3`.
-- **Next action:** level 3, listed in [CURRICULUM.md](CURRICULUM.md). Plan the lessons, add only the pictures they
-  need, write lessons and symbols, take each lesson through the gate in [LESSON-STANDARD.md](LESSON-STANDARD.md),
-  then merge into local `main`, report, and stop. Levels 4 to 7 and Stages 4 and 5 of [PLAN.md](../PLAN.md) each
-  need approval.
+- **Stage:** 3, build the course. Levels 0 to 3 are merged and passed the whole gate.
+- **Next action:** wait for the user. Level 4, listed in [CURRICULUM.md](CURRICULUM.md), is **not approved** yet, and neither
+  are levels 5 to 7 and Stages 4 and 5 of [PLAN.md](../PLAN.md). Each needs approval.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
-- **Work that is not in `main`:** `level-3` (see above) and the branch `authoring-tools`, with the scripts that write the lessons from a
+- **Work that is not in `main`:** the branch `authoring-tools`, with the scripts that write the lessons from a
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first.
@@ -136,6 +133,20 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
     two records were filled in afterwards, from the sheets of the earlier reviewers. The home screen has the AI notice.
   - `npm run check` on the phone: 9 of 9 with 245 tests. `npm run test:e2e` on the phone: 114 of 114, 3.1 minutes. Lean on
     the laptop: 18 rules.
+
+- **Level 3, Chance.** 15 lessons with 81 questions, their summaries in the Book, and a chart of chances as a new picture.
+  - Checks on the laptop, because the phone was not connected: `npm run check`: 10 of 10 with 265 tests, 421 answers proved by
+    SymPy, 5087 wrong methods tried on the 403 questions of all levels, 18 Lean rules. `npm run test:e2e`: 132 of 132 with one worker,
+    9.1 minutes.
+  - Solver: fresh ones answered all 81 questions twice, and later every question that changed. Six rounds, and every answer matched.
+  - Beginner: a first one read all 15 lessons, and a second, fresh one read all 15 again after the corrections. Neither found
+    a High problem. No beginner has read the changes after that, in rounds three to six.
+  - Examiner: six rounds, no Critical and no High finding. All Medium ones are fixed. Every question was read by a solver and
+    an examiner in the form it has now: `npm run check:reviews`.
+  - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed step again.
+  - Left on purpose, all Low: adding or multiplying the only given numbers answers `spreads-add` step 4, `drawing` step 5 and
+    `word-after-word` step 12; `spread` step 7 is much work; `what-to-expect` step 7 calls ten games the long run, and one of its hints
+    can be misread; the general feedback of some number questions stands after "An easy mix-up:" but names none.
 
 ## Known problems
 

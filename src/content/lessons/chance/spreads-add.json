@@ -1,0 +1,723 @@
+{
+  "id": "lesson.spreads-add",
+  "unitId": "unit.chance",
+  "nodeId": "node.spreads-add",
+  "metadata": {
+    "title": "Spreads add up",
+    "summary": "Add independent numbers, and their variances add.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.spread"
+  ],
+  "objectives": [
+    {
+      "id": "objective.spreads-add-1",
+      "statement": "Find the variance of a sum of independent numbers"
+    },
+    {
+      "id": "objective.spreads-add-2",
+      "statement": "Say why the numbers must be independent"
+    },
+    {
+      "id": "objective.spreads-add-3",
+      "statement": "Say why the scores of long lists spread wider"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.mean",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.variance",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Why scores are divided",
+      "explanation": "A model that compares long lists gets scores that spread widely. A transformer, the kind of model behind most chatbots, therefore divides each score by a fixed number.",
+      "example": "Take lists with $64$ places and independent entries, with the mean $0$ and the variance $1$. The variance of the score is $64$. Divided by $8$, the scores have the variance $1$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.spreads-add"
+  ],
+  "steps": [
+    {
+      "id": "step.one-coin",
+      "type": "story",
+      "prompt": "One coin, two numbers",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. Minus 1: 0.5. 1: 0.5.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "-1",
+            "probability": 0.5
+          },
+          {
+            "label": "1",
+            "probability": 0.5
+          }
+        ]
+      },
+      "body": [
+        "Throw a coin. Heads counts $1$, tails counts $-1$. The mean is $0$.",
+        "Both numbers are $1$ step away from the mean. So the variance is $1$."
+      ],
+      "latex": "0.5 \\cdot (-1)^2 + 0.5 \\cdot 1^2 = 1"
+    },
+    {
+      "id": "step.two-coins",
+      "type": "story",
+      "prompt": "Add two coins",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars for the sum of two coins. Minus 2: 0.25. 0: 0.5. 2: 0.25.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "-2",
+            "probability": 0.25
+          },
+          {
+            "label": "0",
+            "probability": 0.5
+          },
+          {
+            "label": "2",
+            "probability": 0.25
+          }
+        ]
+      },
+      "body": [
+        "Throw two coins and add their numbers. Half of the time, one is $1$ and the other is $-1$. Then the sum is $0$. The other half, both are the same, and the sum is $2$ or $-2$.",
+        "The mean is still $0$, and the squared distances are $4$, $0$ and $4$. The variance is now $2$. It has doubled, because two independent numbers with the variance $1$ were added."
+      ],
+      "latex": "0.25 \\cdot 4 + 0.5 \\cdot 0 + 0.25 \\cdot 4 = 2"
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "The variances add",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5. A dot labelled one coin sits on 1 and a dot labelled two coins sits on 2.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1,
+            "label": "one coin"
+          },
+          {
+            "value": 2,
+            "label": "two coins"
+          }
+        ]
+      },
+      "body": [
+        "A number that is drawn from a distribution is called a random number. The variance of the distribution is also called the variance of the number.",
+        "Add two independent random numbers. Then the variance of the sum is the sum of the two variances."
+      ]
+    },
+    {
+      "id": "step.two-parts",
+      "type": "fill-number",
+      "prompt": "A bus ride has two parts. The times of both parts are independent. Their variances are $9$ and $16$. What is the variance of the whole time?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 25,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 49,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$49$ is $(3 + 4)^2$.",
+            "misconception": "You may have added $3$ and $4$ first, and squared at the end.",
+            "hint": "What does the rule say about the variances themselves?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 144,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$144$ is $9 \\cdot 16$.",
+            "misconception": "You may have multiplied, as with chances.",
+            "hint": "What does the rule do with the two variances?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$12.5$ is the mean of the two variances.",
+            "misconception": "You may have thought that the ups and downs even out completely.",
+            "hint": "Can the whole ride spread less than its second part alone?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the variance of the sum.",
+        "misconception": "For independent numbers the rule is short.",
+        "hint": "The variances add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 16,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 25,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The two times are independent, so the variances add: $9 + 16 = 25$."
+    },
+    {
+      "id": "step.not-independent",
+      "type": "story",
+      "prompt": "When they are not independent",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5. A dot labelled two coins sits on 2 and a dot labelled one coin twice sits on 4.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2,
+            "label": "two coins"
+          },
+          {
+            "value": 4,
+            "label": "one coin twice"
+          }
+        ]
+      },
+      "body": [
+        "Now throw only one coin, and count its number twice: $x + x$. The sum is $2$ or $-2$, never $0$. Nothing can cancel.",
+        "$x + x$ is $2x$. You know what doubling does: the variance is multiplied by $2^2$. So here it is $4$, not $2$.",
+        "The rule fails, because the two numbers are not independent. They are the same number. The formula shows it: the mean is $0$, so $x^2$ is the squared distance."
+      ],
+      "latex": "(2x)^2 = 4x^2"
+    },
+    {
+      "id": "step.same-number",
+      "type": "fill-number",
+      "prompt": "A random number $x$ has the variance $2$. What is the variance of $x + x + x$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 18,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $2 + 2 + 2$. That would need three independent numbers.",
+            "misconception": "You may have used the rule for independent numbers.",
+            "hint": "Does the first $x$ tell you something about the second one?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $2^3$.",
+            "misconception": "You may have multiplied the variances.",
+            "hint": "$x + x + x$ is $3x$. What does that do to every distance?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Every distance has changed.",
+            "misconception": "You may have thought that the same number brings nothing new.",
+            "hint": "$x + x + x$ is $3x$. What does that do to every distance?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the variance of $3x$.",
+        "misconception": "The three parts are the same number, not three independent ones.",
+        "hint": "$x + x + x$ is $3x$. Every distance is three times as large. What about its square?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 18,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$x + x + x$ is $3x$. Every distance is $3$ times as large, so every square is $9$ times as large, and $9 \\cdot 2$ is $18$."
+    },
+    {
+      "id": "step.which-two",
+      "type": "mcq",
+      "prompt": "For which two numbers may you add the variances to get the variance of the sum?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "height",
+          "label": "The height of a person in the morning and in the evening",
+          "correct": false,
+          "feedback": {
+            "explanation": "A person who is tall in the morning is also tall in the evening.",
+            "misconception": "You may have thought of two times of measuring as two separate things.",
+            "hint": "Does the first number tell you something about the second?"
+          }
+        },
+        {
+          "id": "coin",
+          "label": "The number of heads and the number of tails when you throw a coin ten times",
+          "correct": false,
+          "feedback": {
+            "explanation": "With $4$ heads there are $6$ tails. Their sum is always $10$ and does not spread at all.",
+            "misconception": "You may have thought: heads and tails are two different things.",
+            "hint": "Does the first number tell you something about the second?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The numbers that a red die and a blue die show",
+          "correct": true
+        },
+        {
+          "id": "weather",
+          "label": "The temperature at noon and one hour later",
+          "correct": false,
+          "feedback": {
+            "explanation": "A hot noon is followed by a hot hour.",
+            "misconception": "You may have thought of two different times as two separate things.",
+            "hint": "Does the first number tell you something about the second?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which two numbers are independent. No variance is calculated."
+      },
+      "whyCorrect": "One die tells nothing about the other. So the two numbers are independent, and their variances add."
+    },
+    {
+      "id": "step.many",
+      "type": "story",
+      "prompt": "Many numbers",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. Dots labelled 1, 10 and 100 sit on 1, on 10 and on 100.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 1,
+            "label": "1"
+          },
+          {
+            "value": 10,
+            "label": "10"
+          },
+          {
+            "value": 100,
+            "label": "100"
+          }
+        ]
+      },
+      "body": [
+        "Go on adding. If all numbers are independent, each one brings its own variance.",
+        "So $n$ independent numbers with the variance $1$ have a sum with the variance $n$. With $100$ numbers it is $100$."
+      ]
+    },
+    {
+      "id": "step.score",
+      "type": "story",
+      "prompt": "The score of long lists",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists with four random numbers each. u is 1, minus 1, 1, 1. v is minus 1, minus 1, 1, minus 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$u$",
+            "rows": [
+              [
+                1,
+                -1,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "$v$",
+            "rows": [
+              [
+                -1,
+                -1,
+                1,
+                -1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The dot product of $u$ and $v$ is a sum too: one product for each place.",
+        "Say each entry is $1$ or $-1$, equally likely, and all are independent. Then each product is again $1$ or $-1$, equally likely. So its variance is $1$. The same is true for other random numbers, if they are independent, with $\\mu = 0$ and $\\sigma^2 = 1$. We do not show here why.",
+        "With $d$ places, the score has the variance $d$. So the scores of long lists spread wider, although the entries are not larger."
+      ]
+    },
+    {
+      "id": "step.long-lists",
+      "type": "fill-number",
+      "prompt": "Two random lists have $300$ places each. All entries are independent, with the mean $0$ and the variance $3$. Then each product in the dot product has the variance $9$, and these products are independent. What is the variance of the dot product?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 4000, with a number at every thousandth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 4000
+        },
+        "tick": 1000,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2700,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the variance of one single product.",
+            "misconception": "You may have thought that a sum spreads like one of its parts.",
+            "hint": "How many products are added?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 300,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$300$ is the number of products.",
+            "misconception": "You may have used the variance $1$ from the last step.",
+            "hint": "How much does each product bring?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 900,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$900$ is $300 \\cdot 3$.",
+            "misconception": "You may have used the variance of one entry. But the dot product adds products.",
+            "hint": "What is the variance of one product?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5400,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5400$ is $600 \\cdot 9$.",
+            "misconception": "You may have counted the places of both lists.",
+            "hint": "Two entries make one product. How many products are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24300,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24300$ is $300 \\cdot 9^2$.",
+            "misconception": "You may have squared the variance. It is made of squares already.",
+            "hint": "Independent numbers are added. What happens to their variances?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the variance of the score.",
+        "misconception": "The dot product is a sum of products.",
+        "hint": "How many products are there? Which variance does each product have?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 300,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2700,
+          "den": 1
+        }
+      },
+      "whyCorrect": "There is one product for each place, so $300$ products. They are independent, and each has the variance $9$. So the variances add up to $300 \\cdot 9 = 2700$."
+    },
+    {
+      "id": "step.shrink",
+      "type": "story",
+      "prompt": "Bring it back",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. A dot labelled after sits on 1 and a dot labelled before sits on 100.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 1,
+            "label": "after"
+          },
+          {
+            "value": 100,
+            "label": "before"
+          }
+        ]
+      },
+      "body": [
+        "You can make the spread small again. Divide every score by the same number.",
+        "Say the variance is $100$. Dividing by $10$ is multiplying by $\\frac{1}{10}$. So the variance is multiplied by $\\frac{1}{100}$, and it is $1$ again."
+      ],
+      "latex": "\\frac{1}{10^2} \\cdot 100 = 1"
+    },
+    {
+      "id": "step.divide-scores",
+      "type": "fill-number",
+      "prompt": "The scores in a model have the variance $100$. The model divides each score by $5$. What is the new variance?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. A dot labelled before sits on 100.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 100,
+            "label": "before"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is $100$ divided by $5$.",
+            "misconception": "You may have divided the variance by the same number as the scores.",
+            "hint": "The distances are divided by $5$. What about their squares?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 500,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$500$ is $5 \\cdot 100$.",
+            "misconception": "You may have multiplied.",
+            "hint": "Smaller scores spread less."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The scores have become smaller, so they spread less.",
+            "misconception": "You may have thought of adding: that changes nothing.",
+            "hint": "The distances are divided by $5$. What about their squares?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new variance.",
+        "misconception": "The variance is made of squares.",
+        "hint": "Every distance is divided by $5$. So every square is divided by what?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Every distance is divided by $5$, so every squared distance is divided by $25$. $\\frac{100}{25}$ is $4$."
+    }
+  ]
+}

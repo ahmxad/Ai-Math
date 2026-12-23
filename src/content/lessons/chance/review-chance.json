@@ -1,0 +1,1571 @@
+{
+  "id": "lesson.review-chance",
+  "unitId": "unit.chance",
+  "nodeId": "node.review-chance",
+  "metadata": {
+    "title": "Mixed review: chance",
+    "summary": "Chances, means and spreads, in mixed order.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.surprise"
+  ],
+  "objectives": [
+    {
+      "id": "objective.review-chance-1",
+      "statement": "Work with chances, also when you know something"
+    },
+    {
+      "id": "objective.review-chance-2",
+      "statement": "Work out means, expected values and variances"
+    },
+    {
+      "id": "objective.review-chance-3",
+      "statement": "Read the notation of chance in papers"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.deviation",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.drawn",
+    "symbol.equals",
+    "symbol.expected",
+    "symbol.fraction-bar",
+    "symbol.given",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.normal",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.variance",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "What you can read now",
+      "explanation": "You can read a goal of training from a real paper: draw texts, measure the surprise of the model, take the mean. The next level shows how the model finds out which way to change its weights.",
+      "example": "“$\\mathbb{E}_{x \\sim p}[-\\log q(x)]$” is the mean surprise of a model $q$ at texts from $p$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.review-chance"
+  ],
+  "steps": [
+    {
+      "id": "step.neither",
+      "type": "fill-number",
+      "prompt": "A mail is “work”, “family” or “advertising”, and never two of them. What is the chance that it is not advertising?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Work: 0.45. Family: a question mark and no bar. Advertising: 0.35.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "work",
+            "probability": 0.45
+          },
+          {
+            "label": "family",
+            "probability": null
+          },
+          {
+            "label": "advertising",
+            "probability": 0.35
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 65,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 35,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.35$ is the chance of advertising.",
+            "misconception": "You may have overlooked the “not”.",
+            "hint": "What do all chances make together?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.2$ is the chance of “family” alone.",
+            "misconception": "You may have found the missing bar and stopped.",
+            "hint": "“Not advertising” is work or family."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 45,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.45$ is the chance of “work” alone.",
+            "misconception": "You may have forgotten the bar that is not shown.",
+            "hint": "What do all chances make together?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of “not advertising”.",
+        "misconception": "You do not need the missing bar.",
+        "hint": "All chances make $1$. Take away the one that you do not want."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 7,
+            "den": 20
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 65,
+          "den": 100
+        }
+      },
+      "whyCorrect": "All chances make $1$ together. Without advertising, $1 - 0.35 = 0.65$ is left."
+    },
+    {
+      "id": "step.table",
+      "type": "fill-number",
+      "prompt": "A program was tried on $100$ photos. Row $1$: there is a cat. Row $2$: there is no cat. Column $1$: the program says “cat”. Column $2$: it says “no cat”. What is $P(\\text{cat} \\mid \\text{says cat})$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table. Row 1, there is a cat: 18 and 2. Row 2, there is no cat: 12 and 68.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "says “cat”, says “no cat”",
+            "rows": [
+              [
+                18,
+                2
+              ],
+              [
+                12,
+                68
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.9$ is $18$ out of the $20$ photos with a cat.",
+            "misconception": "You may have used the row. That is the chance of “says cat”, given a cat.",
+            "hint": "What stands behind the line?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.18$ is $18$ out of all photos.",
+            "misconception": "You may have counted all $100$ photos.",
+            "hint": "Behind the line stands: the program says “cat”. How many photos are that?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.3$ is how often the program says “cat”.",
+            "misconception": "You may have divided the whole column by $100$.",
+            "hint": "In how many of these photos is there really a cat?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the share of real cats among the “cat” answers.",
+        "misconception": "It is easy to take the row instead of the column.",
+        "hint": "Behind the line stands what we know: only column $1$ counts."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 18,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The program says “cat” for $18 + 12 = 30$ photos. $18$ of them really show a cat, and $\\frac{18}{30}$ is $0.6$."
+    },
+    {
+      "id": "step.at-least",
+      "type": "fill-number",
+      "prompt": "A download fails with the chance $0.4$. You try three times, and the tries are independent. What is the chance that at least one try works?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 936,
+        "den": 1000
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 64,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.064$ is the chance that all three fail.",
+            "misconception": "You may have stopped too early.",
+            "hint": "“At least one works” is the opposite of “all fail”."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 216,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.216$ is $0.6^3$: all three work.",
+            "misconception": "You may have read “at least one” as “all”.",
+            "hint": "What is the opposite of “at least one works”?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 784,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.784$ is $1 - 0.6^3$: at least one fails.",
+            "misconception": "You may have mixed up the two chances.",
+            "hint": "Which chance belongs to a try that fails?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of at least one good try.",
+        "misconception": "“At least one” is easier through its opposite.",
+        "hint": "What is the chance that all three fail? Take it away from $1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 2,
+              "den": 5
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 936,
+          "den": 1000
+        }
+      },
+      "whyCorrect": "All three fail with the chance $0.4^3 = 0.064$. In all other cases at least one works: $1 - 0.064 = 0.936$."
+    },
+    {
+      "id": "step.unknown",
+      "type": "fill-number",
+      "prompt": "A distribution has three outcomes. $p(a)$ is $k$, $p(b)$ is $3k$, and $p(c)$ is $\\frac{1}{3}$. What is $k$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 6
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 9
+          },
+          "feedback": {
+            "explanation": "$\\frac{2}{9}$ is $\\frac{2}{3}$ divided by $3$.",
+            "misconception": "You may have forgotten the first $k$.",
+            "hint": "How many $k$ are $k$ and $3k$ together?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "With $\\frac{1}{4}$, $a$ and $b$ already make $1$.",
+            "misconception": "You may have forgotten $p(c)$.",
+            "hint": "All three chances together make $1$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "$\\frac{2}{3}$ is $4k$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "You need one $k$, not four."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this number, the three chances do not make $1$.",
+        "misconception": "Write the rule for a distribution as an equation.",
+        "hint": "$k + 3k + \\frac{1}{3} = 1$. Join the parts with $k$."
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "add",
+          "args": [
+            {
+              "op": "var",
+              "name": "x"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 3
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        },
+        "variable": "x",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": 1,
+            "den": 6
+          }
+        ]
+      },
+      "whyCorrect": "$k + 3k$ is $4k$, and $4k + \\frac{1}{3} = 1$. So $4k$ is $\\frac{2}{3}$, and $k$ is $\\frac{2}{12}$, or $\\frac{1}{6}$."
+    },
+    {
+      "id": "step.expected",
+      "type": "fill-number",
+      "prompt": "What is $\\mathbb{E}[x]$?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Minus 5: 0.4. 2: 0.1. 3: 0.5.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "-5",
+            "probability": 0.4
+          },
+          {
+            "label": "2",
+            "probability": 0.1
+          },
+          {
+            "label": "3",
+            "probability": 0.5
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 37,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$3.7$ is $2 + 0.2 + 1.5$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $0.4 \\cdot (-5)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ is the mean of $-5$, $2$ and $3$.",
+            "misconception": "You may have ignored the chances.",
+            "hint": "Multiply each outcome by its chance."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the most likely outcome.",
+            "misconception": "You may have taken the longest bar.",
+            "hint": "Every outcome counts, each with its chance."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected value.",
+        "misconception": "One outcome is below zero.",
+        "hint": "Work out $0.4 \\cdot (-5)$, $0.1 \\cdot 2$ and $0.5 \\cdot 3$. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 5
+                },
+                {
+                  "op": "rat",
+                  "num": -5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -3,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.4 \\cdot (-5)$ is $-2$, $0.1 \\cdot 2$ is $0.2$ and $0.5 \\cdot 3$ is $1.5$. Together that is $-0.3$."
+    },
+    {
+      "id": "step.variance",
+      "type": "fill-number",
+      "prompt": "What is the variance of $[-4, 0, 2, 6]$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. Dots sit on minus 4, 0, 2 and 6.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": [
+          {
+            "value": -4
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 2
+          },
+          {
+            "value": 6
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 13,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is the mean of the squares of the four numbers.",
+            "misconception": "You may have forgotten to take the mean away.",
+            "hint": "The mean of the list is $1$. How far is each number from $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 52,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$52$ is the sum of the squares.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How many numbers are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the mean of the distances without their signs.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "A distance of $5$ counts as $25$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The distances alone cancel.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "Square each distance first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the variance.",
+        "misconception": "There are three things to do: mean, squares, mean of the squares.",
+        "hint": "The mean is $1$. The distances are $-5$, $-1$, $1$ and $5$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 13,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The mean is $1$. The distances are $-5$, $-1$, $1$ and $5$, and their squares are $25$, $1$, $1$ and $25$. $\\frac{52}{4}$ is $13$."
+    },
+    {
+      "id": "step.normal",
+      "type": "mcq",
+      "prompt": "A paper says: $w \\sim \\mathcal{N}(0, 0.09)$. Between which numbers do about $95$% of the weights $w$ lie?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 1 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -1,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "one",
+          "label": "$-0.3$ and $0.3$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 10
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 10
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is one $\\sigma$ on each side.",
+            "misconception": "You may have thought of $68$%.",
+            "hint": "How many $\\sigma$ belong to $95$%?"
+          }
+        },
+        {
+          "id": "variance",
+          "label": "$-0.18$ and $0.18$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -9,
+                    "den": 50
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 50
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here $0.09$ was used as $\\sigma$.",
+            "misconception": "You may have forgotten the root.",
+            "hint": "Is the second number $\\sigma$ or $\\sigma^2$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$-0.6$ and $0.6$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 5
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 5
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "$0$ and $0.6$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 5
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The bell goes to both sides of the mean.",
+            "misconception": "You may have thought that a spread only goes up.",
+            "hint": "Where is the middle of this bell?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "rat",
+                      "num": 9,
+                      "den": 100
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "rat",
+                      "num": 9,
+                      "den": 100
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 5
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 5
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The variance is $0.09$, so $\\sigma$ is $0.3$. About $95$% lie within two $\\sigma$ of the mean $0$: from $-0.6$ to $0.6$."
+    },
+    {
+      "id": "step.dot-spread",
+      "type": "mcq",
+      "prompt": "Two random lists have $9$ places. All entries are independent, with the mean $0$ and the variance $1$. By which number do you divide the dot product, so that its standard deviation is $1$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "nine",
+          "label": "$9$",
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$9$ is the variance of the dot product.",
+            "misconception": "You may have divided by the variance.",
+            "hint": "Which number brings a standard deviation down to $1$?"
+          }
+        },
+        {
+          "id": "eighteen",
+          "label": "$18$",
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$18$ is the number of all entries.",
+            "misconception": "You may have counted both lists.",
+            "hint": "How many products are added?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$3$",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "$1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Dividing by $1$ changes nothing.",
+            "misconception": "You may have thought that a sum spreads like one of its parts.",
+            "hint": "Nine products are added. What is the variance of the sum?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "The dot product adds $9$ products with the variance $1$ each. So its variance is $9$, and its standard deviation is $3$."
+    },
+    {
+      "id": "step.rules",
+      "type": "spot-error",
+      "prompt": "Three of these rows are true for all numbers above zero. Which row is false?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "lines": [
+        {
+          "id": "product",
+          "latex": "\\log (ab) = \\log a + \\log b",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "a"
+                  }
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "b"
+                  }
+                }
+              ]
+            },
+            "positive": [
+              "a",
+              "b"
+            ]
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: times becomes plus.",
+            "misconception": "You may have thought of $\\log (a + b)$. For that there is no short rule.",
+            "hint": "What does the log do with a product?"
+          }
+        },
+        {
+          "id": "wrong",
+          "latex": "-\\log \\frac{a}{b} = \\log a - \\log b",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "div",
+                  "left": {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  "right": {
+                    "op": "var",
+                    "name": "b"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "op": "sub",
+              "left": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "a"
+                }
+              },
+              "right": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "positive": [
+              "a",
+              "b"
+            ]
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "-\\log \\frac{a}{b} = \\log b - \\log a",
+            "check": {
+              "kind": "symbolic",
+              "expression": {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "var",
+                      "name": "a"
+                    },
+                    "right": {
+                      "op": "var",
+                      "name": "b"
+                    }
+                  }
+                }
+              },
+              "expected": {
+                "op": "sub",
+                "left": {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "b"
+                  }
+                },
+                "right": {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "a"
+                  }
+                }
+              },
+              "positive": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        },
+        {
+          "id": "power",
+          "latex": "-\\log a^3 = -3 \\log a",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                }
+              }
+            },
+            "expected": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "a"
+                  }
+                }
+              ]
+            },
+            "positive": [
+              "a"
+            ]
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: the power comes down in front.",
+            "misconception": "You may have expected that the minus disappears.",
+            "hint": "What is $\\log a^3$?"
+          }
+        },
+        {
+          "id": "one",
+          "latex": "-\\log \\frac{1}{a} = \\log a",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "div",
+                  "left": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "var",
+                    "name": "a"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "op": "log",
+              "arg": {
+                "op": "var",
+                "name": "a"
+              }
+            },
+            "positive": [
+              "a"
+            ]
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is true: two minus signs cancel.",
+            "misconception": "You may have overlooked that $\\log \\frac{1}{a}$ has a minus of its own.",
+            "hint": "What is $\\log \\frac{1}{a}$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "$\\log \\frac{a}{b}$ is $\\log a - \\log b$. The minus in front turns both signs around: $\\log b - \\log a$."
+    },
+    {
+      "id": "step.paper",
+      "type": "mcq",
+      "prompt": "A paper says: “We make $\\mathbb{E}_{x \\sim p}[-\\log q(x)]$ as small as possible.” Here $p$ gives the real texts. $q(x)$ is the chance that the model gives to a text $x$. What does the line ask for?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "largest",
+          "label": "Find the text $x$ with the smallest chance.",
+          "correct": false,
+          "feedback": {
+            "explanation": "This line does not search for one text. The $\\mathbb{E}$ asks for a mean over many texts.",
+            "misconception": "You may have thought that “as small as possible” is about $x$.",
+            "hint": "Which number is made small?"
+          }
+        },
+        {
+          "id": "surprise",
+          "label": "Make the mean chance of real texts small.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$q(x)$ is the chance. But in the brackets stands $-\\log q(x)$.",
+            "misconception": "You may have overlooked the minus and the log.",
+            "hint": "When $-\\log q(x)$ gets smaller, what does $q(x)$ do?"
+          }
+        },
+        {
+          "id": "equal",
+          "label": "Give all texts the same chance.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The real texts are not equally likely.",
+            "misconception": "You may have thought that a mean makes everything equal.",
+            "hint": "Which texts are drawn from $p$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Make the mean surprise at real texts small.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "A line of notation is put into words. Nothing is calculated."
+      },
+      "whyCorrect": "$-\\log q(x)$ is the surprise of the model at the text $x$. The $\\mathbb{E}$ takes the mean over texts drawn from $p$."
+    }
+  ]
+}

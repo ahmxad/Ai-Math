@@ -15,15 +15,18 @@ export function parseText(source: string): TextPart[] {
 export const renderLatex = (latex: string, displayMode = false) =>
   katex.renderToString(latex, { displayMode, throwOnError: false, output: 'html' });
 
-/** A table and a power of ten are one token each: neither "bmatrix" nor "10" says anything alone. */
-const tokens = (latex: string) => latex.replaceAll('\\times 10^', '\\tentimes^').match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
+/** A table, a power of ten and the variance are one token each: "bmatrix", "10" or the sigma alone say something else. */
+const tokens = (latex: string) => latex.replaceAll('\\times 10^', '\\tentimes^').replaceAll('\\sigma^2', '\\variance').match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
 
-/** Above a sum sign, on a turned table and on the letter R, what stands high is no power. */
-const NO_POWER = /(?<=\\sum_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)/g;
+/** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. */
+const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)/g;
+
+/** Letters of a word, the events in `P(A, B)` and the bracket after an E look like symbols that they are not. */
+const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{[^{}]*\})?)\[/g;
 
 /** The symbols that appear in a formula, in the order given. */
 export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): SymbolEntry[] {
-  const formula = tokens(latex.replace(NO_POWER, ' ')).join(' ');
+  const formula = tokens(latex.replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')).join(' ');
   return symbols.filter(symbol =>
     (symbol.foundIn ?? [symbol.latex]).some(piece => ` ${formula} `.includes(` ${tokens(piece).join(' ')} `)),
   );

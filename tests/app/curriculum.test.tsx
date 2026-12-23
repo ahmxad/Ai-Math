@@ -21,6 +21,7 @@ const DRAWN: readonly VisualSpec['kind'][] = [
   'gradient-descent',
   'function-machine',
   'matrix-grid',
+  'probability-chart',
 ];
 
 /** What is wrong with a step, in words for the person who writes lessons. */

@@ -1,0 +1,842 @@
+{
+  "id": "lesson.typical-distance",
+  "unitId": "unit.chance",
+  "nodeId": "node.typical-distance",
+  "metadata": {
+    "title": "The usual distance",
+    "summary": "The root of the variance has the same unit as the numbers.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.spreads-add"
+  ],
+  "objectives": [
+    {
+      "id": "objective.typical-distance-1",
+      "statement": "Work out the standard deviation $\\sigma$"
+    },
+    {
+      "id": "objective.typical-distance-2",
+      "statement": "Compare how unusual two numbers are"
+    },
+    {
+      "id": "objective.typical-distance-3",
+      "statement": "Say why transformers divide scores by $\\sqrt{d}$"
+    }
+  ],
+  "introducesSymbolId": "symbol.deviation",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.decimal-point",
+    "symbol.dot-product",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.mean",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root",
+    "symbol.variance",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Why papers divide by a root",
+      "explanation": "The part of a transformer that compares words is called attention. It divides its scores by $\\sqrt{d}$, where $d$ is the length of the lists. Without this, long lists would give scores that are too large to train well.",
+      "example": "With lists of $64$ numbers, every score is divided by $8$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.typical-distance"
+  ],
+  "steps": [
+    {
+      "id": "step.unit",
+      "type": "story",
+      "prompt": "A strange unit",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots sit on 1, 3, 7 and 9. A fifth dot, labelled mu, sits on 5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 7
+          },
+          {
+            "value": 9
+          },
+          {
+            "value": 5,
+            "label": "$\\mu$"
+          }
+        ]
+      },
+      "body": [
+        "Four plants are $1$, $3$, $7$ and $9$ centimetres high. The mean is $5$ centimetres. The variance is $10$.",
+        "But $10$ what? The distances were squared, so it is square centimetres. That is a unit for areas, not for heights.",
+        "Take the root, and you are back at centimetres."
+      ],
+      "latex": "\\sqrt{10} \\approx 3.16"
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "The standard deviation",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Dots labelled mu minus sigma, mu and mu plus sigma sit on about 1.8, on 5 and on about 8.2.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1.84,
+            "label": "$\\mu - \\sigma$"
+          },
+          {
+            "value": 5,
+            "label": "$\\mu$"
+          },
+          {
+            "value": 8.16,
+            "label": "$\\mu + \\sigma$"
+          }
+        ]
+      },
+      "body": [
+        "The root of the variance is called the standard deviation. It is written as sigma alone, without the small $2$.",
+        "It says how far a number usually lies from the mean. It is not exactly the mean distance, because far numbers count more."
+      ],
+      "latex": "\\sigma = \\sqrt{\\sigma^2}"
+    },
+    {
+      "id": "step.five-numbers",
+      "type": "fill-number",
+      "prompt": "What is the standard deviation of $[1, 1, 1, 1, 16]$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. Four dots lie on top of each other on 1. One dot sits on 16.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": [
+          {
+            "value": 1
+          },
+          {
+            "value": 16
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$36$ is the variance.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Which number times itself is $36$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$4.8$ is the mean of the distances without their signs.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "Square the distances first. Take the root at the end."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 180,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$180$ is the sum of the squares.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Divide by how many numbers there are. Then take the root."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the standard deviation.",
+        "misconception": "There are four things to do, one after the other.",
+        "hint": "The mean is $4$. Square the distances, take their mean, then the root."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 16,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The mean is $4$. The squares are $9$ four times, and $144$ once: together $180$. $\\frac{180}{5}$ is $36$, and its root is $6$."
+    },
+    {
+      "id": "step.root",
+      "type": "fill-number",
+      "prompt": "A list has the variance $0.16$. What is its standard deviation $\\sigma$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.08$ is half of $0.16$.",
+            "misconception": "You may have divided by $2$.",
+            "hint": "Which number times itself is $0.16$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.04 \\cdot 0.04$ is $0.0016$.",
+            "misconception": "You may have put the point in the wrong place.",
+            "hint": "Tenths times tenths gives hundredths."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 256,
+            "den": 10000
+          },
+          "feedback": {
+            "explanation": "$0.0256$ is $0.16 \\cdot 0.16$.",
+            "misconception": "You may have squared instead of taking the root.",
+            "hint": "Which number times itself is $0.16$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That number times itself is not $0.16$.",
+        "misconception": "Roots of numbers below $1$ are surprising: they are larger than the number.",
+        "hint": "$4 \\cdot 4$ is $16$. Where does the point go?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "rat",
+            "num": 4,
+            "den": 25
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.4 \\cdot 0.4$ is $0.16$, because tenths times tenths gives hundredths. Between $0$ and $1$, the root is larger than the number."
+    },
+    {
+      "id": "step.stretch",
+      "type": "story",
+      "prompt": "Move and stretch",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two rows of points. The upper row has points at 1, 2 and 3. The lower row has points at 3, 6 and 9.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 3
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "Adding a number moves the list and changes no distance. So $\\sigma$ stays the same.",
+        "Multiply all numbers by $3$. The variance is $9$ times as large, and its root is $3$ times as large. So $\\sigma$ grows just as the numbers do.",
+        "Multiply by $-3$ instead, and the list is also turned around. But each number lies just as far from the mean, only on the other side. So $\\sigma$ is again $3$ times as large."
+      ]
+    },
+    {
+      "id": "step.minus-two",
+      "type": "fill-number",
+      "prompt": "A list has $\\sigma = 3$. Every number is multiplied by $-2$, and then $5$ is added. What is $\\sigma$ of the new list?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A standard deviation is never below zero.",
+            "misconception": "You may have kept the minus sign.",
+            "hint": "What does a minus do: does it change how far a number lies from the mean, or on which side?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is $2^2 \\cdot 3$. That rule is for the variance.",
+            "misconception": "You may have squared the factor.",
+            "hint": "By which number is each distance multiplied?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is $6 + 5$.",
+            "misconception": "You may have thought that moving a list changes its spread.",
+            "hint": "Does adding $5$ change a distance?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-1$ is $-2 \\cdot 3 + 5$.",
+            "misconception": "You may have done with $\\sigma$ what was done with the numbers.",
+            "hint": "What happens to a distance when you add $5$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new standard deviation.",
+        "misconception": "Two things happen, but only one changes the distances.",
+        "hint": "How large is each distance after the change?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "abs",
+              "arg": {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Every distance doubles, and the minus only turns the list around. Adding $5$ changes no distance. So $\\sigma$ is $2 \\cdot 3 = 6$."
+    },
+    {
+      "id": "step.how-unusual",
+      "type": "story",
+      "prompt": "How unusual is it?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 40 to 100, with a number at every tenth step. Dots labelled mu minus sigma, mu, mu plus sigma and x sit on 60, 70, 80 and 85.",
+        "interactive": false,
+        "range": {
+          "min": 40,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 60,
+            "label": "$\\mu - \\sigma$"
+          },
+          {
+            "value": 70,
+            "label": "$\\mu$"
+          },
+          {
+            "value": 80,
+            "label": "$\\mu + \\sigma$"
+          },
+          {
+            "value": 85,
+            "label": "$x$"
+          }
+        ]
+      },
+      "body": [
+        "In a test the mean was $70$ points, and $\\sigma$ was $10$. You got $85$. How special is that?",
+        "You are $15$ points above the mean. That is one and a half standard deviations. So people measure a distance with $\\sigma$ as the unit."
+      ],
+      "latex": "\\frac{85 - 70}{10} = 1.5"
+    },
+    {
+      "id": "step.which-special",
+      "type": "mcq",
+      "prompt": "For machine A, $\\mu$ is $50$ seconds and $\\sigma$ is $10$. Today it needed $65$. For machine B, $\\mu$ is $5$ seconds and $\\sigma$ is $0.2$. Today it needed $6$. Which time is more unusual?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": "The $65$ seconds of A: it is $15$ seconds too slow",
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$15$ seconds are not much for A: its times often change by $10$.",
+            "misconception": "You may have compared only the seconds.",
+            "hint": "How many $\\sigma$ is each time away from its mean?"
+          }
+        },
+        {
+          "id": "same",
+          "label": "Both are equally unusual",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Counted in its own $\\sigma$, one of them is much further away.",
+            "misconception": "You may have thought: both are slower than usual.",
+            "hint": "How many $\\sigma$ is each time away from its mean?"
+          }
+        },
+        {
+          "id": "longer",
+          "label": "The $65$ seconds of A: it is by far the longer time",
+          "value": {
+            "op": "rat",
+            "num": 65,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A always takes long. $65$ seconds are not far from its mean.",
+            "misconception": "You may have compared the times themselves.",
+            "hint": "How many $\\sigma$ is each time away from its mean?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The $6$ seconds of B: it is $1$ second too slow",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "div",
+                "left": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 65,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 50,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                }
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "A is $\\frac{15}{10}$, so $1.5$ standard deviations above its mean. B is $\\frac{1}{0.2}$, so $5$. The time of B is much more unusual."
+    },
+    {
+      "id": "step.sums",
+      "type": "story",
+      "prompt": "Long sums grow slowly",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. A dot labelled sigma sits on 10 and a dot labelled variance sits on 100.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 10,
+            "label": "$\\sigma$"
+          },
+          {
+            "value": 100,
+            "label": "$\\sigma^2$"
+          }
+        ]
+      },
+      "body": [
+        "Add $100$ independent numbers with the variance $1$. The sum has the variance $100$. So its standard deviation is $10$, not $100$.",
+        "In general, $n$ such numbers give the standard deviation $\\sqrt{n}$. Ups and downs partly cancel. So the spread grows more slowly than the number of parts."
+      ],
+      "latex": "\\sqrt{100} = 10"
+    },
+    {
+      "id": "step.sixteen",
+      "type": "fill-number",
+      "prompt": "You add $16$ independent numbers. Each one has the standard deviation $3$. What is the standard deviation of the sum?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 160, with a number at every twentieth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 160
+        },
+        "tick": 20,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 12,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 48,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$48$ is $16 \\cdot 3$.",
+            "misconception": "You may have added the standard deviations. Only variances add.",
+            "hint": "What is the variance of one number?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 144,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$144$ is the variance of the sum.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Which number times itself is $144$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the root of $16$.",
+            "misconception": "You may have used $1$ instead of $3$ for each number.",
+            "hint": "What is the variance of one number?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the standard deviation of the sum.",
+        "misconception": "Standard deviations do not add. Variances do.",
+        "hint": "The variance of one number is $9$. Add $16$ of them, then take the root."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 16,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 12,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Each number has the variance $9$. All $16$ together have $16 \\cdot 9 = 144$. The root of $144$ is $12$."
+    },
+    {
+      "id": "step.transformer",
+      "type": "story",
+      "prompt": "Why the root of d?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. A dot labelled after sits on 1 and a dot labelled before sits on 8.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1,
+            "label": "after"
+          },
+          {
+            "value": 8,
+            "label": "before"
+          }
+        ]
+      },
+      "body": [
+        "A transformer, the kind of model behind most chatbots, compares two lists $u$ and $v$ with a dot product. Say the lists have $d$ places. The entries are independent, with the mean $0$ and the variance $1$.",
+        "Then a score has the variance $d$, and the standard deviation $\\sqrt{d}$. Divide the score by $\\sqrt{d}$, and its standard deviation is $1$, for every $d$.",
+        "For $d = 64$ the model divides by $8$. Trained lists are not exactly like this, but the scores stay in a useful range."
+      ],
+      "latex": "\\frac{u \\cdot v}{\\sqrt{d}}"
+    }
+  ]
+}

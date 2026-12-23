@@ -1,0 +1,1424 @@
+{
+  "id": "lesson.same-scale",
+  "unitId": "unit.chance",
+  "nodeId": "node.same-scale",
+  "metadata": {
+    "title": "On the same scale",
+    "summary": "Take away the mean, divide by the standard deviation.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.typical-distance"
+  ],
+  "objectives": [
+    {
+      "id": "objective.same-scale-1",
+      "statement": "Rescale a number and a list"
+    },
+    {
+      "id": "objective.same-scale-2",
+      "statement": "Go back to the old scale"
+    },
+    {
+      "id": "objective.same-scale-3",
+      "statement": "Say what a layer norm does"
+    }
+  ],
+  "introducesSymbolId": "symbol.z-score",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.deviation",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.mean",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.variance",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Layer norm",
+      "explanation": "Many models bring the list of each word back to the same scale in every layer. So the numbers stay in a range in which training works well.",
+      "example": "A list with the mean $3$ and the variance $16$: the entry $13$ becomes $2.5$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.same-scale"
+  ],
+  "rules": [
+    {
+      "latex": "x = \\sigma z + \\mu",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "s"
+                },
+                {
+                  "op": "div",
+                  "left": {
+                    "op": "sub",
+                    "left": {
+                      "op": "var",
+                      "name": "x"
+                    },
+                    "right": {
+                      "op": "var",
+                      "name": "m"
+                    }
+                  },
+                  "right": {
+                    "op": "var",
+                    "name": "s"
+                  }
+                }
+              ]
+            },
+            {
+              "op": "var",
+              "name": "m"
+            }
+          ]
+        },
+        "expected": {
+          "op": "var",
+          "name": "x"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.two-tests",
+      "type": "story",
+      "prompt": "Two tests",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two rows of points. The upper row has points at 1, 3 and 5. The lower row has points at 6, 7 and 8.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 3
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "Two teachers give points in different ways. In the first class the points lie around $3$ and spread widely. In the second class they lie around $7$, close together.",
+        "To compare them, bring both on the same scale. First move each list, so that its mean is $0$. Then stretch or shrink it, so that $\\sigma$ is $1$."
+      ]
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "Two moves in one formula",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5. A dot labelled mu sits on 0. A dot labelled one sigma higher sits on 1.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0,
+            "label": "$\\mu$"
+          },
+          {
+            "value": 1,
+            "label": "$\\mu + \\sigma$"
+          }
+        ]
+      },
+      "body": [
+        "Take the mean away, then divide by the standard deviation. The new number is often called $z$.",
+        "$z$ says how many $\\sigma$ a number lies from the mean. Above the mean it is above zero, below the mean it is below zero.",
+        "Read it aloud: z equals x minus mu, divided by sigma. It works only if $\\sigma$ is not $0$."
+      ],
+      "latex": "z = \\frac{x - \\mu}{\\sigma}"
+    },
+    {
+      "id": "step.below",
+      "type": "fill-number",
+      "prompt": "A list has $\\mu = 20$ and $\\sigma = 4$. How many $\\sigma$ does $x = 14$ lie from the mean? Use a minus if it is below.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 40, with a number at every tenth step. Dots labelled x and mu sit on 14 and on 20.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 14,
+            "label": "$x$"
+          },
+          {
+            "value": 20,
+            "label": "$\\mu$"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$14$ lies below the mean.",
+            "misconception": "You may have taken $x$ away from the mean.",
+            "hint": "Which number comes first in the formula?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $14 - 20$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How many times does $4$ fit into this distance?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is $14 - 5$.",
+            "misconception": "You may have divided only the mean by $4$.",
+            "hint": "Work out the top of the fraction first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of standard deviations.",
+        "misconception": "There are two moves, and the order matters.",
+        "hint": "First $14 - 20$. Then divide by $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 14,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 20,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -3,
+          "den": 2
+        }
+      },
+      "whyCorrect": "$14 - 20$ is $-6$, and $\\frac{-6}{4}$ is $-1.5$. So $14$ lies one and a half standard deviations below the mean."
+    },
+    {
+      "id": "step.list",
+      "type": "story",
+      "prompt": "A whole list",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two rows of points. The upper row has points at 1, 3 and 5. The lower row has points at about minus 1.2, at 0 and at about 1.2.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 3
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": -1.22,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1.22,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "Do this with every number of a list. We call this rescaling the list. In the picture, $[1, 3, 5]$ becomes about $[-1.2, 0, 1.2]$.",
+        "The new list has the mean $0$ and the standard deviation $1$. This is true for every list, if its numbers are not all the same.",
+        "The reason: taking $\\mu$ away moves the mean to $0$. Dividing by $\\sigma$ divides the spread by itself, and that gives $1$."
+      ]
+    },
+    {
+      "id": "step.rescale",
+      "type": "mcq",
+      "prompt": "Rescale the list $[3, 3, 11, 11]$. What comes out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. Dots sit on 3 and on 11, two on each.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": [
+          {
+            "value": 3
+          },
+          {
+            "value": 11
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "centred",
+          "label": "$[-4, -4, 4, 4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The mean is $0$, but the standard deviation is still $4$.",
+            "misconception": "You may have stopped after the first move.",
+            "hint": "What is $\\sigma$ of this list?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[-1, -1, 1, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "zero-one",
+          "label": "$[0, 0, 1, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The mean of this list is $0.5$, not $0$.",
+            "misconception": "You may have put the smallest number on $0$ and the largest on $1$.",
+            "hint": "Which number becomes $0$: the smallest one or the mean?"
+          }
+        },
+        {
+          "id": "variance",
+          "label": "$[-0.25, -0.25, 0.25, 0.25]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 4
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 4
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 4
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 4
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the distances were divided by $16$.",
+            "misconception": "You may have divided by the variance.",
+            "hint": "What is the root of $16$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "div",
+                    "left": {
+                      "op": "sub",
+                      "left": {
+                        "op": "rat",
+                        "num": 3,
+                        "den": 1
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 7,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "div",
+                    "left": {
+                      "op": "sub",
+                      "left": {
+                        "op": "rat",
+                        "num": 3,
+                        "den": 1
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 7,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "div",
+                    "left": {
+                      "op": "sub",
+                      "left": {
+                        "op": "rat",
+                        "num": 11,
+                        "den": 1
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 7,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "div",
+                    "left": {
+                      "op": "sub",
+                      "left": {
+                        "op": "rat",
+                        "num": 11,
+                        "den": 1
+                      },
+                      "right": {
+                        "op": "rat",
+                        "num": 7,
+                        "den": 1
+                      }
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The mean is $7$. Every distance is $4$, so $\\sigma$ is $4$. $\\frac{3 - 7}{4}$ is $-1$ and $\\frac{11 - 7}{4}$ is $1$."
+    },
+    {
+      "id": "step.back",
+      "type": "story",
+      "prompt": "And back again",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. Dots labelled mu and x sit on 50 and on 65.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 50,
+            "label": "$\\mu$"
+          },
+          {
+            "value": 65,
+            "label": "$x$"
+          }
+        ]
+      },
+      "body": [
+        "To go back, undo both moves in the opposite order. First multiply by $\\sigma$, then add $\\mu$.",
+        "With $\\mu = 50$ and $\\sigma = 10$, the number $z = 1.5$ belongs to $15 + 50$, so to $65$."
+      ],
+      "latex": "x = \\sigma z + \\mu"
+    },
+    {
+      "id": "step.go-back",
+      "type": "fill-number",
+      "prompt": "A list has $\\mu = 30$ and $\\sigma = 5$. One number has $z = -2$. What was this number?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. A dot labelled mu sits on 30.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 30,
+            "label": "$\\mu$"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 20,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 28,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$28$ is $30 - 2$.",
+            "misconception": "You may have forgotten to multiply by $\\sigma$.",
+            "hint": "How long is one $\\sigma$ here?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 40,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$40$ lies above the mean.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "On which side of the mean is a $z$ below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-10$ is $5 \\cdot (-2)$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "This is the distance to the mean. Where is the number?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 140,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$140$ is $5 \\cdot (-2 + 30)$.",
+            "misconception": "You may have added the mean first.",
+            "hint": "Undo the last move first: that was the division."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the old number.",
+        "misconception": "There are two moves to undo.",
+        "hint": "Go $2$ times $\\sigma$ to the left of the mean."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 30,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 20,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$5 \\cdot (-2)$ is $-10$, and $-10 + 30$ is $20$. Check it: $\\frac{20 - 30}{5} = -2$."
+    },
+    {
+      "id": "step.stays",
+      "type": "story",
+      "prompt": "What stays the same",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with two rows of points. The upper row has points at 1, 3 and 5. The lower row has points at about minus 1.2, at 0 and at about 1.2.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 3
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": -1.22,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1.22,
+            "y": 1
+          }
+        ]
+      },
+      "body": [
+        "Rescaling moves the whole list and stretches it evenly. $\\sigma$ is above zero, so nothing is turned around.",
+        "The order stays, and the pattern of near and far stays. The largest number is still the largest."
+      ]
+    },
+    {
+      "id": "step.constant",
+      "type": "mcq",
+      "prompt": "Somebody wants to rescale the list $[4, 4, 4]$. What goes wrong?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Three dots lie on top of each other on 4.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 4
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "mean",
+          "label": "The mean is $4$, but it should be $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The first move makes any mean $0$.",
+            "misconception": "You may have thought that the mean must be $0$ before.",
+            "hint": "What do the numbers become after the first move? What comes next?"
+          }
+        },
+        {
+          "id": "short",
+          "label": "Three numbers are too few.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The formula works for short lists too.",
+            "misconception": "You may have thought that a mean needs many numbers.",
+            "hint": "Try both moves with this list. Where do you get stuck?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\sigma$ is $0$: the division fails.",
+          "correct": true
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing: the result is $[1, 1, 1]$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The first move gives $[0, 0, 0]$, not $[4, 4, 4]$.",
+            "misconception": "You may have divided $4$ by $4$.",
+            "hint": "By which number do you divide after the first move?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which move of the method is not possible."
+      },
+      "whyCorrect": "All numbers are the same, so every distance is $0$ and $\\sigma$ is $0$. The second move would divide by zero."
+    },
+    {
+      "id": "step.norm",
+      "type": "story",
+      "prompt": "Layer norm",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the four numbers 3, 3, 11, 11, and below it the rescaled list minus 1, minus 1, 1, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "before",
+            "rows": [
+              [
+                3,
+                3,
+                11,
+                11
+              ]
+            ]
+          },
+          {
+            "label": "after",
+            "rows": [
+              [
+                -1,
+                -1,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "In a transformer, each word is a long list of numbers. Between the layers, many models rescale each list by itself. This is called layer norm.",
+        "$\\sigma$ is the root of the variance. Before taking the root, the program adds a tiny number to the variance. So it never divides by $0$.",
+        "At the end, each place is multiplied by a learned number. Then a second learned number is added. So training can find the scale that fits best."
+      ]
+    },
+    {
+      "id": "step.norm-entry",
+      "type": "fill-number",
+      "prompt": "A layer norm works on a list with the mean $3$ and the variance $16$. One entry is $13$. What is it after taking the mean away and dividing by $\\sigma$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. Dots labelled mu and entry sit on 3 and on 13.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": [
+          {
+            "value": 3,
+            "label": "$\\mu$"
+          },
+          {
+            "value": 13,
+            "label": "entry"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 8
+          },
+          "feedback": {
+            "explanation": "$0.625$ is $10$ divided by $16$.",
+            "misconception": "You may have divided by the variance.",
+            "hint": "What is $\\sigma$ when $\\sigma^2$ is $16$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $13 - 3$.",
+            "misconception": "You may have stopped after the first move.",
+            "hint": "What comes after taking the mean away?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$3.25$ is $13$ divided by $4$.",
+            "misconception": "You may have forgotten the mean.",
+            "hint": "How far is $13$ from the mean?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the rescaled entry.",
+        "misconception": "The variance is given, not the standard deviation.",
+        "hint": "First take the root of $16$. Then use the formula."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 13,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 16,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 2
+        }
+      },
+      "whyCorrect": "$\\sigma$ is the root of $16$, so $4$. $13 - 3$ is $10$, and $\\frac{10}{4}$ is $2.5$."
+    }
+  ]
+}

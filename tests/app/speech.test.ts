@@ -47,6 +47,20 @@ test('formulas are read the way a teacher reads them', () => {
     ['2 \\in \\{1, 2\\}', '2 is in the set of 1, 2'],
     ['v \\in \\mathbb{R}^3', 'v is in R 3'],
     ['W \\in \\mathbb{R}^{2 \\times 3}', 'W is in R 2 by 3'],
+    ['P(\\text{rain}) = 0.3', 'P of rain equals 0.3'],
+    ['p(x \\mid y)', 'p of x given y'],
+    ['P(A, B)', 'P of A and B'],
+    ['-\\log p(x)', 'negative log of p of x'],
+    ['\\prod_{i=1}^{n} p(x_i)', 'the product from i equals 1 to n of p of x sub i'],
+    ['x \\sim p', 'x is drawn from p'],
+    ['\\mu - 2', 'mu minus 2'],
+    ['\\sigma^2 = 4', 'sigma squared equals 4'],
+    ['\\frac{x - \\mu}{\\sigma}', 'x minus mu over sigma'],
+    ['\\mathbb{E}[x] = 3', 'the expected value of x equals 3'],
+    ['\\mathbb{E}_{x \\sim p}[f(x)]', 'the expected value, where x is drawn from p, of f of x'],
+    ['P(x_i \\mid x_1, \\dots, x_{i-1})', 'P of x sub i given x sub 1, and so on, x sub i minus 1'],
+    ['x \\sim \\mathcal{N}(0, 1)', 'x is drawn from the normal distribution with mean 0 and variance 1'],
+    ['\\mathcal{N}(\\mu, \\sigma^2)', 'the normal distribution with mean mu and variance sigma squared'],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);
 });

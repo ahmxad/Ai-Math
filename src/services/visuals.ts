@@ -85,6 +85,8 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
       const isList = !visual.product && (first.rows.length === 1 || columns === 1);
       return [...choice('row', isList ? 'Place' : 'Row', first.rows.length), ...choice('column', isList ? 'Place' : 'Column', columns)];
     }
+    case 'probability-chart':
+      return [{ id: 'outcome', label: 'Outcome', min: 1, max: visual.outcomes.length, step: 1, initial: 1 }];
     default:
       return [];
   }
@@ -127,6 +129,9 @@ export function descentPath(visual: VisualOf<'gradient-descent'>, values: Values
 }
 
 const OPERATOR = { count: '', add: '+', subtract: '-', multiply: '\\times', divide: '\\div' } as const;
+
+/** A chance as it stands beside its bar. */
+export const chance = (probability: number | null) => (probability === null ? '?' : `$${formatNumber(probability, 3)}$`);
 
 const along = (value: number, ahead: string, behind: string) =>
   `$${formatNumber(Math.abs(value))}$ ${value < 0 ? behind : ahead}`;
@@ -202,6 +207,10 @@ export function describe(visual: VisualSpec, values: Values): string {
       const written = (value: number) => (value < 0 ? `(${formatNumber(value)})` : formatNumber(value));
       const parts = entries.map((entry, index) => `${written(entry)} \\cdot ${written(second.rows[index]![column - 1]!)}`);
       return `$${parts.join(' + ')} = ${formatNumber(matrixProduct(first.rows, second.rows)[row - 1]![column - 1]!)}$`;
+    }
+    case 'probability-chart': {
+      const { label, probability } = visual.outcomes[(values.outcome ?? 1) - 1]!;
+      return `${label}: ${chance(probability)}`;
     }
     default:
       return '';

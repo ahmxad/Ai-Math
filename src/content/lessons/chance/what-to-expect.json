@@ -1,0 +1,804 @@
+{
+  "id": "lesson.what-to-expect",
+  "unitId": "unit.chance",
+  "nodeId": "node.what-to-expect",
+  "metadata": {
+    "title": "What to expect",
+    "summary": "The mean of what may come.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.balance-point"
+  ],
+  "objectives": [
+    {
+      "id": "objective.what-to-expect-1",
+      "statement": "Work out an expected value"
+    },
+    {
+      "id": "objective.what-to-expect-2",
+      "statement": "Say what an expected value does not tell"
+    },
+    {
+      "id": "objective.what-to-expect-3",
+      "statement": "Read $\\mathbb{E}_{x \\sim p}[f(x)]$ in a paper"
+    }
+  ],
+  "introducesSymbolId": "symbol.expected",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.drawn",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.sum",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "The expected loss",
+      "explanation": "Many papers write the goal of training as an expected value. The program guesses it with the mean of a small group of examples, a batch.",
+      "example": "A batch of three texts has the losses $1.5$, $2.1$ and $2.4$. The mean, $2$, is a guess for all texts."
+    }
+  ],
+  "bookSectionIds": [
+    "section.what-to-expect"
+  ],
+  "steps": [
+    {
+      "id": "step.game",
+      "type": "story",
+      "prompt": "A game",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. 10 coins: 0.2. Nothing: 0.8.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "10 coins",
+            "probability": 0.2
+          },
+          {
+            "label": "nothing",
+            "probability": 0.8
+          }
+        ]
+      },
+      "body": [
+        "In a game you win $10$ coins with the chance $0.2$. Otherwise you win nothing. What do you get for each game, if you play very often?",
+        "In $100$ games you win about $20$ times. That makes about $200$ coins. So it is about $2$ coins for each game."
+      ]
+    },
+    {
+      "id": "step.weigh",
+      "type": "story",
+      "prompt": "Weigh each outcome",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. 10 coins: 0.2. Nothing: 0.8.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "10 coins",
+            "probability": 0.2
+          },
+          {
+            "label": "nothing",
+            "probability": 0.8
+          }
+        ]
+      },
+      "body": [
+        "You can work this out without playing. Multiply each outcome by its chance, and add up. A likely outcome counts more, a rare one less.",
+        "The result is the mean that you expect in the long run. It is called the expected value."
+      ],
+      "latex": "0.2 \\cdot 10 + 0.8 \\cdot 0 = 2"
+    },
+    {
+      "id": "step.write",
+      "type": "story",
+      "prompt": "Write it with an E",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. 10 coins: 0.2. Nothing: 0.8.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "10 coins",
+            "probability": 0.2
+          },
+          {
+            "label": "nothing",
+            "probability": 0.8
+          }
+        ]
+      },
+      "body": [
+        "Papers write a large $\\mathbb{E}$ with a double line. Square brackets hold the thing whose mean we want.",
+        "The outcomes $x$ must be numbers here. The sum goes over all of them. Each one is multiplied by its chance $p(x)$.",
+        "Read it aloud: the expected value of x equals the sum over x of p of x times x."
+      ],
+      "latex": "\\mathbb{E}[x] = \\sum_x p(x) \\cdot x"
+    },
+    {
+      "id": "step.three-prizes",
+      "type": "fill-number",
+      "prompt": "The bars show how likely the outcomes $1$, $2$ and $6$ are. What is $\\mathbb{E}[x]$?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. 1: 0.5. 2: 0.3. 6: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "1",
+            "probability": 0.5
+          },
+          {
+            "label": "2",
+            "probability": 0.3
+          },
+          {
+            "label": "6",
+            "probability": 0.2
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 23,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the mean of $1$, $2$ and $6$.",
+            "misconception": "You may have ignored the chances.",
+            "hint": "$1$ comes much more often than $6$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the most likely outcome.",
+            "misconception": "You may have taken the longest bar.",
+            "hint": "Every outcome counts, each with its chance."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.1$ is $0.5 \\cdot 1 + 0.3 \\cdot 2$.",
+            "misconception": "You may have forgotten the third outcome.",
+            "hint": "There are three products."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected value.",
+        "misconception": "There are three products and one sum.",
+        "hint": "Work out $0.5 \\cdot 1$, $0.3 \\cdot 2$ and $0.2 \\cdot 6$. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                },
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 23,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.5 + 0.6 + 1.2$ is $2.3$. The rare $6$ still counts for more than the $2$."
+    },
+    {
+      "id": "step.never",
+      "type": "story",
+      "prompt": "A value that never comes",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Six bars of the same length, one for each side of a die, from 1 to 6. Each chance is about 0.167.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "1",
+            "probability": 0.16666666666666666
+          },
+          {
+            "label": "2",
+            "probability": 0.16666666666666666
+          },
+          {
+            "label": "3",
+            "probability": 0.16666666666666666
+          },
+          {
+            "label": "4",
+            "probability": 0.16666666666666666
+          },
+          {
+            "label": "5",
+            "probability": 0.16666666666666666
+          },
+          {
+            "label": "6",
+            "probability": 0.16666666666666666
+          }
+        ]
+      },
+      "body": [
+        "A die shows $1$ to $6$, each with the chance $\\frac{1}{6}$. Multiply each side by $\\frac{1}{6}$ and add up. The sides together make $21$, and $\\frac{21}{6}$ is $3.5$.",
+        "But no side shows $3.5$. The word “expected” is a bit misleading. It does not name the next outcome, and not the most likely one. It is a mean."
+      ],
+      "latex": "\\frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5"
+    },
+    {
+      "id": "step.meaning",
+      "type": "mcq",
+      "prompt": "A game has $\\mathbb{E}[x] = 2$ coins. What does that tell you?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. A dot labelled expected sits on 2.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2,
+            "label": "expected"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "next",
+          "label": "In the next game you win $2$ coins.",
+          "correct": false,
+          "feedback": {
+            "explanation": "One game can bring something else.",
+            "misconception": "You may have read “expected” as “surely comes”.",
+            "hint": "Is this about one game, or about many?"
+          }
+        },
+        {
+          "id": "likely",
+          "label": "In one single game, $2$ coins is the most likely result.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Perhaps $2$ coins never come out at all.",
+            "misconception": "You may have read “expected” as “most likely”.",
+            "hint": "Think of the die: can it show $3.5$?"
+          }
+        },
+        {
+          "id": "least",
+          "label": "You win at least $2$ coins each time.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Some games bring less, others bring more.",
+            "misconception": "You may have thought of a lower limit.",
+            "hint": "What does a mean say about a single number?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Over many games, the mean comes close to $2$ coins.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the meaning of an expected value."
+      },
+      "whyCorrect": "The expected value is the mean in the long run. It says little about one single game."
+    },
+    {
+      "id": "step.lose",
+      "type": "fill-number",
+      "prompt": "You win $10$ coins with the chance $0.3$, and you lose $2$ coins with the chance $0.7$. What is the expected value? Losing counts below zero.",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. Win 10: 0.3. Lose 2: 0.7.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "win 10",
+            "probability": 0.3
+          },
+          {
+            "label": "lose 2",
+            "probability": 0.7
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 5
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 22,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$4.4$ is $3 + 1.4$.",
+            "misconception": "You may have counted the loss as a win.",
+            "hint": "Which outcome is below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is $0.3 \\cdot 10$.",
+            "misconception": "You may have forgotten the second outcome.",
+            "hint": "What does losing bring on average?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $10 - 2$.",
+            "misconception": "You may have left out the chances.",
+            "hint": "Multiply each outcome by its chance first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the plain mean of $10$ and $-2$.",
+            "misconception": "You may have treated both outcomes as equally likely.",
+            "hint": "Which outcome comes more often?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2$ is the most likely outcome.",
+            "misconception": "You may have taken the longest bar.",
+            "hint": "Every outcome counts, each with its chance."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected value.",
+        "misconception": "One outcome is below zero.",
+        "hint": "Work out $0.3 \\cdot 10$ and $0.7 \\cdot (-2)$. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 7,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 5
+        }
+      },
+      "whyCorrect": "$0.3 \\cdot 10$ is $3$, and $0.7 \\cdot (-2)$ is $-1.4$. Together that is $1.6$. So in the long run you win about $16$ coins in $10$ games."
+    },
+    {
+      "id": "step.function",
+      "type": "story",
+      "prompt": "First the function, then the mean",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. 1: 0.5. 3: 0.5.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "1",
+            "probability": 0.5
+          },
+          {
+            "label": "3",
+            "probability": 0.5
+          }
+        ]
+      },
+      "body": [
+        "In the brackets may also stand a calculation, such as $x^2$. Then work it out for each outcome first. After that, weigh and add.",
+        "The outcomes are $1$ and $3$, equally likely. Their squares are $1$ and $9$. The mean of the squares is $5$.",
+        "That is not the square of the mean. The mean is $2$, and $2^2$ is $4$."
+      ],
+      "latex": "\\mathbb{E}[x^2] = 0.5 \\cdot 1 + 0.5 \\cdot 9 = 5"
+    },
+    {
+      "id": "step.mean-square",
+      "type": "fill-number",
+      "prompt": "The bars show how likely each $x$ is. What is $\\mathbb{E}[x^2]$?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars. Minus 2: 0.3. 1: 0.5. 4: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "-2",
+            "probability": 0.3
+          },
+          {
+            "label": "1",
+            "probability": 0.5
+          },
+          {
+            "label": "4",
+            "probability": 0.2
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 49,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 49,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.49$ is the square of the mean $0.7$.",
+            "misconception": "You may have squared at the end.",
+            "hint": "Square each outcome first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$2.5$ is $-1.2 + 0.5 + 3.2$.",
+            "misconception": "You may have kept the minus sign after squaring.",
+            "hint": "What is $(-2)^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.7$ is $\\mathbb{E}[x]$.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "Square each outcome first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean of the squares.",
+        "misconception": "The order matters: first square, then weigh.",
+        "hint": "Square each outcome. Then multiply each square by its chance."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 10
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 5
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 49,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The squares are $4$, $1$ and $16$. $0.3 \\cdot 4$ is $1.2$, $0.5 \\cdot 1$ is $0.5$ and $0.2 \\cdot 16$ is $3.2$. Together that is $4.9$."
+    },
+    {
+      "id": "step.below",
+      "type": "story",
+      "prompt": "What stands below the E",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. 1: 0.5. 3: 0.5.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "1",
+            "probability": 0.5
+          },
+          {
+            "label": "3",
+            "probability": 0.5
+          }
+        ]
+      },
+      "body": [
+        "Papers often write below the $\\mathbb{E}$ where the numbers come from. You know the sign: $x$ is drawn from $p$.",
+        "So this line says: draw $x$ from $p$ again and again. Work out $f(x)$ each time. The mean in the long run is this expected value.",
+        "Read it aloud: the expected value of f of x, when x is drawn from p."
+      ],
+      "latex": "\\mathbb{E}_{x \\sim p}[f(x)]"
+    },
+    {
+      "id": "step.read",
+      "type": "mcq",
+      "prompt": "In a paper, $p$ is the distribution of texts, and $f(x)$ is the loss for a text $x$. What is $\\mathbb{E}_{x \\sim p}[f(x)]$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "likely",
+          "label": "The loss for the most likely text",
+          "correct": false,
+          "feedback": {
+            "explanation": "One text is not enough here.",
+            "misconception": "You may have read “expected” as “most likely”.",
+            "hint": "What happens to all the other texts?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The mean loss over texts drawn from $p$",
+          "correct": true
+        },
+        {
+          "id": "inside",
+          "label": "The loss for the mean of all texts",
+          "correct": false,
+          "feedback": {
+            "explanation": "Texts have no mean. And $f$ comes first here.",
+            "misconception": "You may have taken the mean before the function.",
+            "hint": "What stands inside the brackets?"
+          }
+        },
+        {
+          "id": "chance",
+          "label": "The chance that the loss for a text is large",
+          "correct": false,
+          "feedback": {
+            "explanation": "An expected value is a mean, not a chance.",
+            "misconception": "You may have thought that everything with $p$ is a chance.",
+            "hint": "What does the large $\\mathbb{E}$ ask for?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the meaning of a line of notation."
+      },
+      "whyCorrect": "Draw texts from $p$, work out the loss of each one, and take the mean in the long run."
+    },
+    {
+      "id": "step.training",
+      "type": "story",
+      "prompt": "The loss that training lowers",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5. Three dots sit on 1.5, 2.1 and 2.4. A fourth dot, labelled mean, sits on 2.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 1.5
+          },
+          {
+            "value": 2.1
+          },
+          {
+            "value": 2.4
+          },
+          {
+            "value": 2,
+            "label": "mean"
+          }
+        ]
+      },
+      "body": [
+        "A model should be good on all texts that may come. So training wants a small expected loss.",
+        "Nobody can work out this mean over all texts. So the program draws a small group of texts, called a batch, and takes the mean loss of this group. In the picture, three texts have the mean loss $2$.",
+        "This mean is a guess for the expected loss. With another batch it is usually another number."
+      ]
+    }
+  ]
+}

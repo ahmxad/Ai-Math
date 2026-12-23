@@ -25,6 +25,8 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\in': 'is in',
   '\\notin': 'is not in',
   '\\top': 'transposed',
+  '\\mid': 'given',
+  '\\sim': 'is drawn from',
   '&': ',',
   '\\\\': ', then',
 };
@@ -34,13 +36,15 @@ const PARTS = ['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 
 
 const TOKEN = /\\text\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|\d+(?:\.\d+)?|\S/g;
 /** Commands that `read` handles itself, because what follows belongs to them. */
-const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\mathbb', '\\begin', '\\end', '\\{', '\\}']);
+const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\prod', '\\mathbb', '\\mathcal', '\\begin', '\\end', '\\{', '\\}']);
 /** Letters that name a vector: the dot between two of them is the dot product. */
 const VECTORS = new Set(['u', 'v']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
-const FUNCTIONS = new Set(['f', 'g']);
+const FUNCTIONS = new Set(['f', 'g', 'P', 'p']);
+/** Greek letters that stand for a number. */
+const LETTERS = new Set(['\\mu', '\\sigma']);
 
-const isKnown = (token: string) => !token.startsWith('\\') || token.startsWith('\\text') || token in NAMES || STRUCTURES.has(token);
+const isKnown = (token: string) => !token.startsWith('\\') || token.startsWith('\\text') || token in NAMES || STRUCTURES.has(token) || LETTERS.has(token);
 
 export const unspokenCommands = (latex: string): string[] => (latex.match(TOKEN) ?? []).filter(token => !isKnown(token));
 
@@ -102,8 +106,9 @@ export function speak(latex: string): string {
         const inner = read(tokens.length, ')');
         at++;
         if (isInput) words.push('of');
-        if (['\\max', '\\cos'].includes(tokens[opening - 1] ?? '')) {
-          value(inner.replace(',', ' and'));
+        if (['\\max', '\\cos', 'P', 'p'].includes(tokens[opening - 1] ?? '')) {
+          // A list with dots reads well with its commas.
+          value(inner.includes(NAMES['\\dots']!) ? inner : inner.replace(',', ' and'));
           continue;
         }
         if (inner.includes(', ')) {
@@ -133,15 +138,38 @@ export function speak(latex: string): string {
         value(`the matrix with rows ${read(tokens.length, '\\end')}`);
         at++;
         argument();
+      } else if (token === '\\mathcal') {
+        // The only curly letter of the course is the N of the normal distribution.
+        argument();
+        value('the normal distribution');
+        if (tokens[at] !== '(') continue;
+        at++;
+        const [mean, variance] = read(tokens.length, ')').split(', ');
+        at++;
+        words.push(`with mean ${mean} and variance ${variance}`);
       } else if (token === '\\mathbb') {
-        value(argument());
+        const letter = argument();
+        if (letter === 'E' && ['[', '_'].includes(tokens[at]!)) {
+          words.push('the expected value');
+          // Below the E stands where the numbers come from.
+          if (tokens[at] === '_') {
+            at++;
+            words.push(`, where ${argument()},`);
+          }
+          words.push('of');
+          at++;
+          value(read(tokens.length, ']'));
+          at++;
+          continue;
+        }
+        value(letter);
         // The small number on R counts entries: it is no power.
         if (tokens[at] === '^') {
           at++;
           words.push(argument());
         }
-      } else if (token === '\\sum') {
-        words.push('the sum');
+      } else if (token === '\\sum' || token === '\\prod') {
+        words.push(token === '\\sum' ? 'the sum' : 'the product');
         for (const [sign, word] of [['_', 'from'], ['^', 'to']] as const) {
           if (tokens[at] !== sign) continue;
           at++;
@@ -165,7 +193,8 @@ export function speak(latex: string): string {
         // A shape such as 2 × 3. In 3 × 10^4 the sign means times.
         words.push('by');
         isAfterValue = false;
-      } else if (/^[a-zA-Z\d]/.test(token)) {
+      } else if (LETTERS.has(token)) value(token.slice(1));
+      else if (/^[a-zA-Z\d]/.test(token)) {
         value(token);
         isAfterVector = VECTORS.has(token);
       }

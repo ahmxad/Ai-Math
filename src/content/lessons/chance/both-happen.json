@@ -1,0 +1,611 @@
+{
+  "id": "lesson.both-happen",
+  "unitId": "unit.chance",
+  "nodeId": "node.both-happen",
+  "metadata": {
+    "title": "Both at once",
+    "summary": "When one thing says nothing about the other, multiply.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.shares-of-one"
+  ],
+  "objectives": [
+    {
+      "id": "objective.both-happen-1",
+      "statement": "Work out the chance that two independent things both happen"
+    },
+    {
+      "id": "objective.both-happen-2",
+      "statement": "Say when you may multiply the chances"
+    },
+    {
+      "id": "objective.both-happen-3",
+      "statement": "Find the chance of “at least once”"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power"
+  ],
+  "aiApplications": [
+    {
+      "title": "Several answers instead of one",
+      "explanation": "A model can answer the same question several times. If a program can check the answers, one right answer is enough.",
+      "example": "A model solves a task half of the time. Among $5$ independent answers, at least one is right with a chance of about $0.97$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.both-happen"
+  ],
+  "steps": [
+    {
+      "id": "step.coins",
+      "type": "story",
+      "prompt": "Two coins",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Four bars of the same length, each 0.25. They are labelled: heads and heads, heads and tails, tails and heads, tails and tails.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "heads, heads",
+            "probability": 0.25
+          },
+          {
+            "label": "heads, tails",
+            "probability": 0.25
+          },
+          {
+            "label": "tails, heads",
+            "probability": 0.25
+          },
+          {
+            "label": "tails, tails",
+            "probability": 0.25
+          }
+        ]
+      },
+      "body": [
+        "The two sides of a coin are called heads and tails. Throw two coins. Each one shows heads half of the time. How often do both show heads?",
+        "There are four outcomes, and all are equally likely. Only one of them is “heads, heads”. So the chance is one quarter.",
+        "It is half of the half: the first coin shows heads, and then also the second."
+      ],
+      "latex": "\\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}"
+    },
+    {
+      "id": "step.independent",
+      "type": "story",
+      "prompt": "Independent",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Four bars of the same length, each 0.25. They are labelled: heads and heads, heads and tails, tails and heads, tails and tails.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "heads, heads",
+            "probability": 0.25
+          },
+          {
+            "label": "heads, tails",
+            "probability": 0.25
+          },
+          {
+            "label": "tails, heads",
+            "probability": 0.25
+          },
+          {
+            "label": "tails, tails",
+            "probability": 0.25
+          }
+        ]
+      },
+      "body": [
+        "The first coin tells you nothing about the second one. Such things are called independent. Here we name them A and B. They are not matrices now.",
+        "If two things are independent, multiply their chances. Then you get the chance that both happen.",
+        "The comma in the brackets means “and”. Read it aloud: P of A and B equals P of A times P of B."
+      ],
+      "latex": "P(A, B) = P(A) \\cdot P(B)"
+    },
+    {
+      "id": "step.two-machines",
+      "type": "fill-number",
+      "prompt": "Two machines are independent. Today machine A stops with the chance $0.3$, and machine B with the chance $0.2$. What is the chance that both stop?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.6$ is more than each of the two chances.",
+            "misconception": "You may have put the point in the wrong place.",
+            "hint": "Tenths times tenths gives hundredths."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.5$ is $0.3 + 0.2$.",
+            "misconception": "You may have added.",
+            "hint": "Can both happen more often than A alone?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "This is the chance that B stops, with A or without A.",
+            "misconception": "You may have taken the smaller number.",
+            "hint": "How large is $0.3$ of $0.2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of both.",
+        "misconception": "For “both” there is one calculation with the two chances.",
+        "hint": "Multiply $0.3$ and $0.2$. Tenths times tenths gives hundredths."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 10
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 5
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$3 \\cdot 2$ is $6$, and tenths times tenths are hundredths: $0.06$. Both together happen less often than each one alone."
+    },
+    {
+      "id": "step.which-pair",
+      "type": "mcq",
+      "prompt": "Which two things are independent?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "street",
+          "label": "It rains. The street outside is wet.",
+          "correct": false,
+          "feedback": {
+            "explanation": "If it rains, a wet street is much more likely.",
+            "misconception": "You may have thought of two different things. But one causes the other.",
+            "hint": "Does the first one tell you anything about the second?"
+          }
+        },
+        {
+          "id": "words",
+          "label": "A word in a text is “New”. The next word is “York”.",
+          "correct": false,
+          "feedback": {
+            "explanation": "After “New”, the word “York” is much more likely.",
+            "misconception": "You may have thought that every word is chosen alone.",
+            "hint": "Does the first one tell you anything about the second?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "You throw a die, a cube with the numbers $1$ to $6$, and get $6$. The next throw also gives $6$.",
+          "correct": true
+        },
+        {
+          "id": "balls",
+          "label": "You take a red ball out of a small bag with red and blue balls and keep it. The next ball is red.",
+          "correct": false,
+          "feedback": {
+            "explanation": "One red ball is missing now, so red is less likely.",
+            "misconception": "You may have thought of putting the ball back.",
+            "hint": "Is the bag the same for the second ball?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks whether one thing tells anything about the other. Nothing is calculated."
+      },
+      "whyCorrect": "A die has no memory. After a $6$, the next throw has the same six chances as before."
+    },
+    {
+      "id": "step.again",
+      "type": "story",
+      "prompt": "The same chance again and again",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1. Dots labelled 1, 2 and 3 sit on 0.9, on 0.81 and on 0.729.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0.9,
+            "label": "1"
+          },
+          {
+            "value": 0.81,
+            "label": "2"
+          },
+          {
+            "value": 0.729,
+            "label": "3"
+          }
+        ]
+      },
+      "body": [
+        "A program gives a right answer with the chance $0.9$. Say its answers are independent. How likely are two right answers in a row?",
+        "Multiply $0.9$ by itself. For each further answer, multiply once more. So you get a power.",
+        "The longer the row, the less likely it is that all answers are right."
+      ],
+      "latex": "0.9^2 = 0.81"
+    },
+    {
+      "id": "step.three-tries",
+      "type": "fill-number",
+      "prompt": "A robot catches a ball with the chance $0.2$. It tries three times, and the tries are independent. What is the chance that it catches all three?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1000
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.6$ is $0.2 + 0.2 + 0.2$.",
+            "misconception": "You may have added.",
+            "hint": "Can three out of three be more likely than one out of one?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.04$ is the chance for two tries.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Multiply by $0.2$ once more."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2^3$ is $8$, but these are not tenths.",
+            "misconception": "You may have put the point in the wrong place.",
+            "hint": "Tenths times tenths times tenths gives thousandths."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $0.2$ used three times.",
+        "misconception": "The place of the point is easy to miss.",
+        "hint": "Work out $0.2 \\cdot 0.2$ first. Then multiply by $0.2$ again."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "rat",
+            "num": 1,
+            "den": 5
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1000
+        }
+      },
+      "whyCorrect": "$0.2 \\cdot 0.2$ is $0.04$, and $0.04 \\cdot 0.2$ is $0.008$. That is $8$ times out of $1000$."
+    },
+    {
+      "id": "step.at-least",
+      "type": "story",
+      "prompt": "At least once",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars. No heads at all: 0.25. At least one heads: 0.75.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "no heads",
+            "probability": 0.25
+          },
+          {
+            "label": "at least one",
+            "probability": 0.75
+          }
+        ]
+      },
+      "body": [
+        "Throw two coins. How likely is at least one heads? Adding one half and one half gives $1$. But it is not certain: both coins can show tails.",
+        "Ask for the opposite: no heads. That means tails both times, and its chance is $0.5 \\cdot 0.5$, so $0.25$.",
+        "In all other cases there is at least one heads."
+      ],
+      "latex": "1 - 0.5^2 = 0.75"
+    },
+    {
+      "id": "step.one-mistake",
+      "type": "fill-number",
+      "prompt": "A model makes a mistake in an answer with the chance $0.2$. It gives two independent answers. What is the chance of at least one mistake?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 36,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.4$ is $0.2 + 0.2$. This counts the case with two mistakes twice.",
+            "misconception": "You may have added the chances.",
+            "hint": "What is the chance that both answers are right?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 64,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.64$ is the chance of no mistake.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Take this chance away from $1$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.04$ is the chance of two mistakes.",
+            "misconception": "You may have worked out “both”.",
+            "hint": "“At least one” is the opposite of “none”."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of at least one mistake.",
+        "misconception": "“At least one” is hard to count directly.",
+        "hint": "Start with the opposite: both answers are right. Then take it away from $1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 5
+              }
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 36,
+          "den": 100
+        }
+      },
+      "whyCorrect": "An answer is right with the chance $0.8$. Both are right with the chance $0.8 \\cdot 0.8 = 0.64$. So at least one is wrong with the chance $1 - 0.64 = 0.36$."
+    },
+    {
+      "id": "step.several",
+      "type": "story",
+      "prompt": "Several answers to one question",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1. Dots labelled 1, 2 and 5 sit on 0.5, on 0.75 and on about 0.97.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 0.5,
+            "label": "1"
+          },
+          {
+            "value": 0.75,
+            "label": "2"
+          },
+          {
+            "value": 0.97,
+            "label": "5"
+          }
+        ]
+      },
+      "body": [
+        "Say a model solves a certain task with the chance $0.5$. Now it writes $5$ independent answers.",
+        "The chance that all five are wrong is $0.5^5$, about $0.03$. So at least one is right with a chance of about $0.97$.",
+        "This helps most if somebody can find the right one. For computer code, a program can often check each answer."
+      ],
+      "latex": "1 - 0.5^5 \\approx 0.97"
+    },
+    {
+      "id": "step.sixth",
+      "type": "mcq",
+      "prompt": "With a fair coin, heads and tails are equally likely. It has shown heads five times in a row. What is the chance of heads in the next throw?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "less",
+          "label": "Less than one half, because tails must come now",
+          "correct": false,
+          "feedback": {
+            "explanation": "The coin does not know what it has shown.",
+            "misconception": "You may have thought that the coin must make up for it.",
+            "hint": "What does a throw tell about the next one?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Still one half",
+          "correct": true
+        },
+        {
+          "id": "more",
+          "label": "More than one half, because heads comes more often",
+          "correct": false,
+          "feedback": {
+            "explanation": "Five throws do not change a fair coin.",
+            "misconception": "You may have seen a pattern in a short row.",
+            "hint": "What does a throw tell about the next one?"
+          }
+        },
+        {
+          "id": "row",
+          "label": "One out of sixty-four",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the chance of six heads, before the first throw.",
+            "misconception": "You may have multiplied all six chances. But five throws are already over.",
+            "hint": "Which throw is still open?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks whether earlier throws change the next one. For independent throws they do not."
+      },
+      "whyCorrect": "The throws are independent. The five heads are over, and only one throw is open. Its chance is one half, as always."
+    }
+  ]
+}

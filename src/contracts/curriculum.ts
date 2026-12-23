@@ -131,6 +131,11 @@ export interface FunctionMachine {
   readonly expression: Expr;
 }
 
+export interface ChanceBar {
+  readonly label: string;
+  readonly probability: number | null;
+}
+
 /** A table of numbers, row by row. All rows are equally long. */
 export interface Matrix {
   readonly label: string;
@@ -170,6 +175,8 @@ export type VisualSpec = VisualBase &
         readonly variable: string;
         readonly x: AxisRange;
         readonly y: AxisRange;
+        /** Fills the space between the first function and the axis, from `min` to `max`. */
+        readonly area?: AxisRange;
       }
     | {
         readonly kind: 'coordinate-plane';
@@ -208,8 +215,10 @@ export type VisualSpec = VisualBase &
         readonly selected?: { readonly row?: number; readonly column?: number };
       }
     | {
+        /** One bar for each outcome. A full bar is a chance of 1. */
         readonly kind: 'probability-chart';
-        readonly outcomes: readonly { readonly label: string; readonly probability: number }[];
+        /** `null` draws no bar and a question mark, for a chance that the learner has to find. */
+        readonly outcomes: readonly [ChanceBar, ...ChanceBar[]];
       }
     | {
         readonly kind: 'derivative-tangent';

@@ -36,6 +36,7 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'matrix-grid', matrices: [{ label: '$v$', rows: [[5, 6, 7]] }] }, 'Place: more', 'Place 2: 6'],
   [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$W$', rows: [[1, 2], [3, -4]] }, { label: '$x$', rows: [[5], [6]] }] }, 'Row: more', '3 times 5 plus negative 4 times 6 equals negative 9'],
   [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$A$', rows: [[1, 2]] }, { label: '$B$', rows: [[5, 0], [6, 1]] }] }, 'Column: more', '1 times 0 plus 2 times 1 equals 2'],
+  [{ ...base, kind: 'probability-chart', outcomes: [{ label: 'rain', probability: 0.3 }, { label: 'sun', probability: 0.625 }] }, 'Outcome: more', 'sun: 0.625'],
 ];
 
 /** What a screen reader says. */
@@ -76,6 +77,32 @@ test('an arrow under a shorter one is drawn first and wide, and an opposite one 
   expect(widths).toEqual(['12', '4', '4']);
   // The colour still follows the order in the lesson.
   expect(heads.map(head => head.getAttribute('fill'))).toEqual([2, 1, 3].map(n => `var(--color-series-${n})`));
+});
+
+test('a bar is as long as its chance, and an unknown one stays empty', () => {
+  const outcomes = [{ label: 'rain', probability: 0.3 }, { label: 'sun', probability: null }] as const;
+  dispose = render(() => <Picture visual={{ ...base, interactive: false, kind: 'probability-chart', outcomes }} />, document.body);
+  const chart = document.querySelector('[role=img]')!;
+  expect([...chart.querySelectorAll<HTMLElement>('.bg-series-1')].map(bar => bar.style.width)).toEqual(['30%', '0%']);
+  expect(chart.lastElementChild!.textContent).toBe('?');
+});
+
+test('an area is closed along the axis, below its own part of the curve', () => {
+  const graph = { kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] } as const;
+  const paths = (visual: object) => {
+    dispose = render(() => <Picture visual={{ ...base, interactive: false, ...graph, ...visual }} />, document.body);
+    const found = [...document.querySelectorAll('[role=img] path, svg path')].map(path => path.getAttribute('d')!);
+    dispose();
+    return found;
+  };
+  expect(paths({}).filter(d => d.endsWith('Z'))).toHaveLength(0);
+  const [area] = paths({ area: { min: 0, max: 2 } }).filter(d => d.endsWith('Z'));
+  const points = [...area!.matchAll(/([\d.]+) ([\d.]+)/g)].map(([, x, y]) => [Number(x), Number(y)]);
+  const [corner, start] = points.slice(-2);
+  // Both corners lie on the axis, below the two ends of the curve.
+  expect(corner![1]).toBe(start![1]);
+  expect(corner![0]).toBeCloseTo(points.at(-3)![0]!, 0);
+  expect(start![0]).toBeCloseTo(points[0]![0]!, 0);
 });
 
 test('a picture that is not interactive has no controls and gives nothing away', () => {
