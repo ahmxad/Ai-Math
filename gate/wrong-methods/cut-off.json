@@ -1,0 +1,108 @@
+{
+  "step.results": {
+    "methods": [
+      {
+        "method": "looks only at the digits and ignores the minus",
+        "answer": null
+      },
+      {
+        "method": "takes the smaller number",
+        "answer": null
+      },
+      {
+        "method": "pairs equal-looking digits first and gives the rest to what remains",
+        "answer": {
+          "cut": "both-below",
+          "kept": "kept",
+          "both-below": "cut",
+          "both-above": "both-above"
+        }
+      },
+      {
+        "method": "allows only numbers written in the row, then uses elimination",
+        "answer": {
+          "cut": "cut",
+          "kept": "kept",
+          "both-below": "both-below",
+          "both-above": "both-above"
+        },
+        "reason": "A guess with what is left. step.neuron-off and step.neuron-on need the calculation."
+      }
+    ]
+  },
+  "step.slope-left": {
+    "methods": [
+      {
+        "method": "gives the change of the input",
+        "answer": "one"
+      },
+      {
+        "method": "thinks the values left of zero fall",
+        "answer": "minus-one"
+      },
+      {
+        "method": "copies the zero that stands in the formula",
+        "answer": "none",
+        "reason": "0 is what comes out for every number below zero. step.neuron-on shows whether 0 is only copied."
+      }
+    ]
+  },
+  "step.neuron-off": {
+    "methods": [
+      {
+        "method": "forgets the ReLU",
+        "answer": "-1"
+      },
+      {
+        "method": "drops the minus of the result instead of cutting it off",
+        "answer": "1"
+      },
+      {
+        "method": "loses the minus of the bias",
+        "answer": "5"
+      },
+      {
+        "method": "thinks any minus number in a ReLU neuron switches it off",
+        "answer": "0",
+        "reason": "step.neuron-on has a number below zero too, and there this method gives 0 instead of 7."
+      }
+    ],
+    "exceptions": [
+      {
+        "slip": "leaves out part 2 of a multiplication",
+        "reason": "It gives a number below zero, and ReLU makes that 0. In step.neuron-on the same slip gives 1."
+      },
+      {
+        "slip": "divides instead of multiplying",
+        "reason": "It gives a number below zero, and ReLU makes that 0. In step.neuron-on the same slip gives 0."
+      }
+    ]
+  },
+  "step.neuron-on": {
+    "methods": [
+      {
+        "method": "forgets the ReLU",
+        "answer": "7",
+        "reason": "Nothing is cut off here. In step.neuron-off, forgetting ReLU gives -1 instead of 0."
+      },
+      {
+        "method": "adds the bias before multiplying",
+        "answer": "6"
+      },
+      {
+        "method": "thinks a negative bias switches the neuron off",
+        "answer": "0"
+      },
+      {
+        "method": "loses the minus of the bias",
+        "answer": "9"
+      }
+    ],
+    "exceptions": [
+      {
+        "slip": "forgets to cut off",
+        "reason": "Nothing is cut off here. In step.neuron-off, forgetting ReLU gives -1 instead of 0."
+      }
+    ]
+  }
+}

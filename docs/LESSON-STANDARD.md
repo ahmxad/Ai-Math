@@ -91,6 +91,10 @@ derivation line by line; and recognise the notation that AI papers use.
 
 Per lesson, in this order. Fix what is found, then repeat the parts that the fix touched.
 
+**A level is finished only when every row is done for every lesson.** After a fix, fresh reviewers check every
+question that changed: no question is merged in a form that nobody but its author has read. The report of a level has a
+table with these rows and the evidence for each: the command and its result, or who read what and what they found.
+
 | | What | How |
 |---|---|---|
 | 1 | The answers are right, wrong options are wrong, rules hold | `npm run validate:content` and `npm run verify:answers` |
@@ -98,6 +102,7 @@ Per lesson, in this order. Fix what is found, then repeat the parts that the fix
 | 3 | A beginner can follow | A fresh **beginner** gets `<slug>.learner.md` and the titles and objectives of the prerequisites |
 | 4 | Mathematics, AI claims and this standard | A fresh **examiner** gets the lesson, its book section and symbols, and the screenshots |
 | 5 | Pictures match the text | The session looks at every step at 390 px, light and dark: `npm run screenshots` |
+| 6 | No wrong method gives the right answer | `npm run check:methods`, part of `npm run check` |
 
 `npm run gate -- sheets <folder> <slug ...>` writes the sheets for 2 and 3 and points out long sentences
 and guessable choices.
@@ -109,6 +114,20 @@ two ways. It is never explained away.
 learns something wrong. *Medium*: confusing, but they get through. *Low*: polish. A lesson passes without
 Critical or High findings. Medium ones are fixed, or recorded in [STATE.md](STATE.md) with the reason.
 
+### Wrong methods
+
+`npm run check:methods` tries two kinds of wrong methods on every question, and fails if one gives the right answer.
+
+- **Slips**, found by the script: it goes wrong once in the proven calculation (loses a minus, adds instead of
+  multiplying, stops early, works from left to right ...), copies a number, or combines two numbers of the question.
+- **Lists** in `gate/wrong-methods/<slug>.json`, at least two for each question. A fresh **teacher** writes them from
+  the bare questions, with neutral letters in place of the ids: an id such as `right` gives the answer away. They
+  cover what no calculation shows: picking the longest choice, reading a picture the wrong way, matching by looks.
+
+When a wrong method works, change the question: other numbers, another choice, another picture. Only if that is not
+possible, write a `reason` (for a slip: an `exceptions` entry). A good reason says that the method is in fact right
+here, or names the question that stops the same learner.
+
 ### Instructions for the reviewers
 
 All of them: *You edit nothing in the project. Give evidence for each finding: the step, the exact words, and
@@ -118,6 +137,10 @@ what goes wrong. Do not invent findings: "this lesson is good" is a valid result
   yourself. Write a JSON file that maps the step number to your answer. List every question that has two
   readings, more than one right answer, or not enough information, and every one that can be answered
   without understanding, and say how.*
+- **Teacher.** *For every question, work out the answer, then list the two to four most common wrong methods: wrong
+  thinking (loses a minus, adds instead of multiplying) and no thinking (the longest choice, the largest number, a
+  copied number). Follow each one honestly and write down where it leads. If it leads to the right answer, say so:
+  that is what we are looking for.*
 - **Beginner.** *You know only what the listed prerequisites teach, and everyday English at an intermediate
   level. You never learned any other mathematics. Read step by step and stay in this role. For each step say
   what you understood, and every word, symbol or jump that you could not follow from what came before. At the

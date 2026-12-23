@@ -107,6 +107,7 @@ Three layers, none of which replaces another:
 
 1. **SymPy** proves every calculable answer (`npm run verify:answers`).
 2. **Lean 4** proves the general rules listed in `formal/claims.json` (`npm run verify:lean`).
+   18 rules are enough for now: add new ones only in levels 4 to 6.
    Never call a statement formally verified unless it is in that list and the check passes.
 3. **A person** reviews wording, assumptions and pictures. No tool can.
 
@@ -140,7 +141,8 @@ A question marked `conceptual` must have nothing to calculate.
 
 The stages are in [PLAN.md](PLAN.md). Work through them without waiting for the user, on one branch
 per stage or level, and merge into local `main` only when all checks pass. Never start a level
-while the one before it fails the lesson gate. Feedback from the user takes priority over everything.
+while the one before it fails the lesson gate: a level is finished only when every row of the gate in
+[docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md) is done for every lesson. Feedback from the user takes priority over everything.
 
 Never claim or imply that the user tested something on a phone when they did not.
 
@@ -181,4 +183,4 @@ Small, focused and working. One commit is one coherent change that is easy to re
 
 Update `docs/STATE.md` after every commit that changes the stage, the next action or a known problem.
 After each stage and level, send a short report: what works now, what was verified and with which
-result, what is still weak, and the commit hash.
+result, what is still weak, and the commit hash. The report of a level has a table of the gate rows with the evidence.

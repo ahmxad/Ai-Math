@@ -95,9 +95,6 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 
 ## Known problems
 
-- Level 1, open Low findings: some graphs skip the number −1 beside the axis, because it would touch the zero; in
-  `distance-from-zero` the dot on 10 has no number below it.
-
 - A browser test can fail with `ERR_NETWORK_CHANGED` when the computer changes its network meanwhile. Run it again.
 
 - `/tmp` has a quota and was full once ("Unknown system error -122"). Tests then fail for no reason of their
