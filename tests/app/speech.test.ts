@@ -61,6 +61,11 @@ test('formulas are read the way a teacher reads them', () => {
     ['P(x_i \\mid x_1, \\dots, x_{i-1})', 'P of x sub i given x sub 1, and so on, x sub i minus 1'],
     ['x \\sim \\mathcal{N}(0, 1)', 'x is drawn from the normal distribution with mean 0 and variance 1'],
     ['\\mathcal{N}(\\mu, \\sigma^2)', 'the normal distribution with mean mu and variance sigma squared'],
+    ["f'(x) = 2x", 'f prime of x equals 2 x'],
+    ["f'(g(x)) \\cdot g'(x)", 'f prime of, open bracket, g of x, close bracket times g prime of x'],
+    ['\\lim_{h \\to 0} (6 + h) = 6', 'the limit, as h goes to 0, of, open bracket, 6 plus h, close bracket equals 6'],
+    ['\\frac{\\partial f}{\\partial w_1}', 'partial f, partial w sub 1'],
+    ['\\nabla f = [4, 3]', 'the gradient of f equals the vector 4, 3'],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);
 });
