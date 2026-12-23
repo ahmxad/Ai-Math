@@ -58,7 +58,8 @@ def rule(latex,check,positive=None):
 def symbol(slug,latex,name,spoken,meaning,ex,usage,related=(),found=None):
     d={'id':'symbol.'+slug,'latex':latex,**({'foundIn':found} if found else {}),'name':name,'spokenAs':spoken,'plainMeaning':meaning,'example':{'latex':ex[0],'explanation':ex[1]},'aiUsage':usage,'relatedSymbolIds':['symbol.'+r for r in related]}
     save(f'src/content/glossary/{slug}.json',d)
-TOK=re.compile(r'\\[a-zA-Z]+|\S')
+TOKEN=re.compile(r'\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S')  # as tokens in src/services/text.ts
+def tokens(f): return TOKEN.findall(f.replace('\\times 10^','\\tentimes^'))
 def shown(o,key=''):
     if isinstance(o,str):
         if key=='latex': return [o]
@@ -66,12 +67,13 @@ def shown(o,key=''):
     if isinstance(o,dict): return [x for k,v in o.items() for x in shown(v,k)]
     if isinstance(o,list): return [x for v in o for x in shown(v,key)]
     return []
+NOPOW=re.compile(r'(\\sum_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)')  # as NO_POWER in src/services/text.ts
 def used_symbols(o):
-    fs=[' '+' '.join(TOK.findall(f))+' ' for f in shown(o)]; out=[]
+    fs=[' '+' '.join(tokens(NOPOW.sub(lambda m:(m[1] or '')+' ',f)))+' ' for f in shown(o)]; out=[]
     for p in sorted(glob.glob('src/content/glossary/*.json')):
         g=json.load(open(p))
         for piece in g.get('foundIn',[g['latex']]):
-            if any(' '+' '.join(TOK.findall(piece))+' ' in f for f in fs): out.append(g['id']); break
+            if any(' '+' '.join(tokens(piece))+' ' in f for f in fs): out.append(g['id']); break
     return out
 class Unit:
     """Collects the lessons of a level, in order, and writes lessons and book chapter."""
