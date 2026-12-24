@@ -61,6 +61,7 @@ export function StepFrame(props: StepFrameProps) {
   const [hasMore, setMore] = createSignal(false);
   /** The answer on the screen is still the wrong one, so there is nothing new to check. */
   const [isStale, setStale] = createSignal(false);
+  let staleSince = -Infinity;
   onSettled(() => {
     heading.focus();
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
@@ -85,6 +86,7 @@ export function StepFrame(props: StepFrameProps) {
   const grade = createMemo(() => props.question?.attempt.grade() ?? null);
   createEffect(grade, now => {
     setStale(now?.correct === false);
+    staleSince = performance.now();
   });
   createEffect(
     () => (grade()?.correct ? props.onRight : undefined),
@@ -98,6 +100,7 @@ export function StepFrame(props: StepFrameProps) {
     const { question } = props;
     if (!question) return props.onDone(null);
     if (!isOver() && isStale()) {
+      if (performance.now() - staleSince < DOUBLE_TAP) return;
       setStale(false);
       heading.focus({ preventScroll: true });
       return window.scrollTo({ top: 0, behavior: scrollBehavior() });
