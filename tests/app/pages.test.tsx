@@ -40,9 +40,12 @@ test('home offers the test to a new learner only, and questions to repeat only w
   expect(main()).toContain('Repeat 1 question');
 });
 
-test('home with everything finished has no next lesson, and still opens every lesson', () => {
-  renderApp('/', [adding!, dots!, extra!].reduce((progress, lesson) => finishLesson(progress, lesson, now), empty));
+test('with everything finished there is no next lesson, and every lesson still opens', () => {
+  const all = [adding!, dots!, extra!].reduce((progress, lesson) => finishLesson(progress, lesson, now), empty);
+  renderApp('/', all);
   expect(main()).toContain('You have finished every lesson');
+  document.body.innerHTML = '';
+  renderApp('/course/list', all);
   expect(document.querySelectorAll('main li a')).toHaveLength(3);
 });
 
@@ -86,10 +89,12 @@ test('without a placement test its page and its links are gone', () => {
 
 test('a skipped lesson says so, and can still be opened', () => {
   renderApp('/', startAt(empty, dots!.nodeId, now));
+  expect(text('section')).toContain('Fixture dots');
+  document.body.innerHTML = '';
+  renderApp('/course/list', startAt(empty, dots!.nodeId, now));
   const [first] = document.querySelectorAll('main li a');
   expect(first!.textContent).toContain('You can skip this');
   expect(first!.getAttribute('href')).toBe('/lesson/adding');
-  expect(text('section')).toContain('Fixture dots');
 });
 
 test('the settings show the start and can take it back', () => {

@@ -2,6 +2,7 @@ import type { JSX } from '@solidjs/web';
 import { For, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
 import { Title } from '../components/Title.tsx';
+import { links } from '../services/links.ts';
 import { isDone } from '../services/journey.ts';
 import { badgeState, daysInARow, localDate, xpForLevel, type BadgeState } from '../services/rewards.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -35,6 +36,9 @@ export function Progress() {
         You get points for finished lessons and for answers that are right on the first try. They open nothing: everything is open
         already.
       </p>
+      <a href={links.settings} class="button button-quiet mt-5">
+        <Icon name="settings" /> Settings and backup
+      </a>
       <Badges title="Your badges" badges={earned()} empty="You get the first badge for your first lesson." />
       <Show when={open().length > 0}>
         <Badges title="Still to get" badges={open()} />

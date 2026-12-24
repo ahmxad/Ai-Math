@@ -1,13 +1,23 @@
-import type { Lesson } from '../contracts/curriculum.ts';
+import type { CoursePart, Lesson } from '../contracts/curriculum.ts';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** `lesson.what-is-adding` has the address `/lesson/what-is-adding`. */
 export const lessonSlug = (lesson: Pick<Lesson, 'id'>) => lesson.id.slice('lesson.'.length);
 
+export const unitSlug = (id: CoursePart['unitId']) => id.slice('unit.'.length);
+export const partSlug = ({ id }: Pick<CoursePart, 'id'>) => id.slice('part.'.length);
+
+/** One value behind the question mark. The router's own `query` makes a computation on first read, which Solid reports as a mistake. */
+export const asked = (location: { readonly search: string }, name: string) => new URLSearchParams(location.search).get(name);
+
 /** Full addresses inside the app, whatever path it is served from. */
 export const links = {
   home: `${base}/`,
+  course: `${base}/course`,
+  allLessons: `${base}/course/list`,
+  practice: `${base}/practice`,
+  search: `${base}/search`,
   book: `${base}/book`,
   symbols: `${base}/symbols`,
   settings: `${base}/settings`,
@@ -15,5 +25,10 @@ export const links = {
   placement: `${base}/placement`,
   review: `${base}/review`,
   install: `${base}/install`,
+  level: (level: CoursePart['unitId']) => `${base}/course/${unitSlug(level)}`,
+  part: (part: Pick<CoursePart, 'id' | 'unitId'>) => `${base}/course/${unitSlug(part.unitId)}/${partSlug(part)}`,
+  /** What a lesson is about, before it starts. */
+  about: (part: Pick<CoursePart, 'id' | 'unitId'>, lesson: Pick<Lesson, 'id'>) =>
+    `${base}/course/${unitSlug(part.unitId)}/${partSlug(part)}/${lessonSlug(lesson)}`,
   lesson: (lesson: Pick<Lesson, 'id'>) => `${base}/lesson/${lessonSlug(lesson)}`,
 };

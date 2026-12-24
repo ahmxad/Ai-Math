@@ -1,6 +1,7 @@
 import { createMemo, createSignal, For, Loading, onSettled, Show, useContext } from 'solid-js';
 import { Title } from '../components/Title.tsx';
 import type { LearnerProgress, ProgressImportResult } from '../contracts/progress.ts';
+import { chooseGraphics, savedGraphics, type Graphics as Choice } from '../services/graphics.ts';
 import { exportProgress, importProgress } from '../services/backup.ts';
 import { links } from '../services/links.ts';
 import { startAt } from '../services/progress.ts';
@@ -9,9 +10,15 @@ import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 
 const THEMES: readonly { readonly id: Theme; readonly label: string }[] = [
+  { id: 'dark', label: 'Night' },
+  { id: 'light', label: 'Day' },
   { id: 'system', label: 'Same as my device' },
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' },
+];
+const GRAPHICS: readonly { readonly id: Choice; readonly label: string; readonly detail: string }[] = [
+  { id: 'auto', label: 'Automatic', detail: 'Starts simple and shows more if this device is fast enough.' },
+  { id: 'full', label: 'Full', detail: 'Everything: thick glass that bends the light, glow and dust.' },
+  { id: 'simple', label: 'Simple', detail: 'The same flight with plainer glass. Uses less battery.' },
+  { id: 'still', label: 'Still', detail: 'Finished pictures. Nothing moves.' },
 ];
 
 const finishedLessons = (progress: LearnerProgress) => {
@@ -25,6 +32,7 @@ export function Settings() {
       <Title page="Settings" />
       <h1 class="text-title">Settings</h1>
       <Appearance />
+      <GraphicsChoice />
       <Start />
       <Backup />
       <section class="mt-8">
@@ -62,6 +70,39 @@ function Appearance() {
                 }}
               />
               {label}
+            </label>
+          )}
+        </For>
+      </div>
+    </fieldset>
+  );
+}
+
+function GraphicsChoice() {
+  const [graphics, setGraphics] = createSignal(savedGraphics());
+  return (
+    <fieldset class="mt-10">
+      <legend class="mb-1 text-xl font-bold">Graphics</legend>
+      <p class="mb-3 text-muted">Lessons and answers are the same with every choice. If your device asks for less motion, it is always still.</p>
+      <div class="grid gap-3">
+        <For each={GRAPHICS}>
+          {({ id, label, detail }) => (
+            <label class="choice">
+              <input
+                type="radio"
+                class="choice-dot"
+                name="graphics"
+                value={id}
+                checked={graphics() === id}
+                onChange={() => {
+                  setGraphics(id);
+                  chooseGraphics(id);
+                }}
+              />
+              <span class="leading-snug">
+                {label}
+                <span class="block text-base text-muted">{detail}</span>
+              </span>
             </label>
           )}
         </For>

@@ -1,21 +1,15 @@
-import { createMemo, For, Show, useContext } from 'solid-js';
+import { createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
-import { ProgressCurve } from '../components/ProgressCurve.tsx';
+import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
-import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
-import { doneIn, lessonState, nextLesson, type LessonState } from '../services/journey.ts';
+import { doneIn, nextLesson } from '../services/journey.ts';
 import { links } from '../services/links.ts';
 import { dueReviews } from '../services/reviews.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
+import { stage } from '../world/stage.ts';
 
-const ACTION: Readonly<Record<LessonState, string>> = {
-  done: 'Practise again',
-  started: 'Continue',
-  skipped: 'Open',
-  open: 'Start',
-};
-
+/** Today: the glass as far as it is lit, and one thing to do. */
 export function Home() {
   const { units, lessons, placement } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
@@ -23,37 +17,68 @@ export function Home() {
   const done = () => doneIn(progress(), { lessons });
   const due = createMemo(() => dueReviews(progress(), lessons, new Date()).length);
   const isNew = () => done() === 0 && progress().startNodeId === null;
+  const level = () => Math.max(0, units.findIndex(({ unit }) => unit.id === next()?.unitId));
+  const [isAhead, setAhead] = createSignal(false);
+  const showEnd = () => {
+    const isOn = !isAhead();
+    setAhead(isOn);
+    stage.ahead(isOn);
+    window.scrollTo(0, 0);
+  };
+  onSettled(() => () => stage.ahead(false));
+  let lamp: HTMLSpanElement | undefined;
 
   return (
     <>
       <Title />
-      <h1 class="text-title">The maths behind AI, from zero</h1>
-      <p class="mt-2 text-muted">Short lessons with pictures you can move. No maths needed to start.</p>
-      <p class="mt-2 text-base text-muted">
-        This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
-      </p>
-
+      <Stage
+        class="-mx-5 h-[36svh] min-h-48"
+        label={`${isAhead() ? 'The whole formula of glass, lit' : `A formula made of many small pieces of glass. ${done()} of ${lessons.length} lessons are lit`}: softmax of Q times K turned, divided by the root of d k, times V.`}
+        body={next() ? level() : 7}
+        lamp={() => lamp}
+      />
       <Show when={lessons.length > 0} fallback={<p class="card mt-8 p-5">There are no lessons in this version yet.</p>}>
-        <a href={links.progress} class="mt-5 flex items-center gap-4 rounded-card">
-          <ProgressCurve share={done() / lessons.length} />
-          <span>
-            {done()} of {lessons.length} lessons finished
-            <span class="block text-base font-semibold text-primary underline">Points, days and badges</span>
-          </span>
-        </a>
-
-        <Show when={next()} fallback={<p class="card mt-6 p-5">You have finished every lesson. Now open a paper that interests you.</p>}>
+        <Show
+          when={next()}
+          fallback={
+            <section class="text-center">
+              <span ref={lamp} class="mx-auto block size-24" aria-hidden="true" />
+              <h1 class="mt-2 text-title">You lit all of it</h1>
+              <p class="mt-2">You have finished every lesson. Now open a paper that interests you.</p>
+              <a href={links.course} class="button mt-5 w-full">
+                Fly through what you know
+              </a>
+            </section>
+          }
+        >
           {lesson => (
-            <section class="card mt-6 p-5">
-              <h2 class="text-base text-muted">{isNew() ? 'The first lesson' : 'Your next lesson'}</h2>
-              <p class="mt-1 text-xl font-bold">{lesson().metadata.title}</p>
-              <p class="mt-1">{lesson().metadata.summary}</p>
-              <a href={links.lesson(lesson())} class="button mt-4">
-                {progress().nodes[lesson().nodeId] ? 'Continue' : 'Start'}
-                <span class="sr-only">: {lesson().metadata.title}</span>
+            <section class="text-center">
+              <Show when={isNew()}>
+                <h1 class="text-title">The maths behind AI, from zero</h1>
+              </Show>
+              <a href={links.lesson(lesson())} class="mt-1 block rounded-card">
+                <span ref={lamp} class="mx-auto block size-24" aria-hidden="true" />
+                <Show
+                  when={isNew()}
+                  fallback={
+                    <>
+                      <span class="block text-base text-muted">Your next lesson</span>
+                      <h1 class="text-title">{lesson().metadata.title}</h1>
+                    </>
+                  }
+                >
+                  <span class="block text-base">
+                    <span class="text-muted">The first lesson: </span>
+                    {lesson().metadata.title}
+                  </span>
+                </Show>
+                <span class="button mt-3 w-full">
+                  {progress().nodes[lesson().nodeId] ? 'Continue' : 'Start'}
+                  <span class="font-normal">about {lesson().metadata.estimatedMinutes} minutes</span>
+                </span>
               </a>
               <Show when={isNew() && placement}>
-                <a href={links.placement} class="button button-quiet mt-3">
+                <a href={links.placement} class="button button-quiet mt-3 w-full">
                   I know some maths already
                 </a>
               </Show>
@@ -62,73 +87,39 @@ export function Home() {
         </Show>
 
         <Show when={due() > 0}>
-          <section class="card mt-3 p-5">
-            <h2 class="text-xl">Keep it fresh</h2>
-            <p class="mt-1">A few questions from lessons that you have finished. It takes about three minutes.</p>
-            <a href={links.review} class="button button-quiet mt-4">
-              Repeat {due()} {due() === 1 ? 'question' : 'questions'}
-            </a>
-          </section>
+          <a href={links.review} class="card mt-4 flex min-h-16 items-center gap-4 px-5 py-3">
+            <span class="text-primary">
+              <Icon name="practice" isOn />
+            </span>
+            <span class="flex-1 leading-snug">
+              <span class="font-semibold">
+                Repeat {due()} {due() === 1 ? 'question' : 'questions'}
+              </span>
+              <span class="block text-base text-muted">Keep it fresh, in about three minutes</span>
+            </span>
+          </a>
         </Show>
 
-        <h2 class="mt-10 text-2xl">All lessons</h2>
-        <div class="mt-4 grid grid-cols-1 gap-3">
-          <For each={units}>{level => <Level level={level} next={next()} />}</For>
-        </div>
+        <p class="mt-8">
+          <Show
+            when={isNew()}
+            fallback={
+              <>
+                {done()} of {lessons.length} lessons finished. Each step you answered is one lit piece of the formula above.
+              </>
+            }
+          >
+            The picture above is the formula at the heart of ChatGPT and most other modern AI. It is cut into small pieces of glass, one
+            for each step of this course. Every step you finish lights one. At the end you can read all of it.
+          </Show>
+        </p>
+        <button type="button" class="button button-quiet mt-4" onClick={showEnd}>
+          {isAhead() ? 'Back to where I am' : 'Show me how it ends'}
+        </button>
+        <p class="mt-8 text-base text-muted">
+          No maths needed to start. This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
+        </p>
       </Show>
     </>
-  );
-}
-
-/** One level of the map. The level with the next lesson is open at first. */
-function Level(props: { readonly level: CurriculumUnit; readonly next: LessonInfo | undefined }) {
-  const { lessons } = useContext(CurriculumContext);
-  const { progress } = useContext(ProgressContext);
-  const done = () => doneIn(progress(), props.level);
-  return (
-    <details class="card group" open={props.next?.unitId === props.level.unit.id}>
-      <summary class="flex min-h-16 cursor-pointer items-center gap-4 rounded-card px-5 py-3">
-        <h3 class="flex-1 text-xl">{props.level.unit.metadata.title}</h3>
-        <span class="text-base text-muted">
-          {done()} of {props.level.lessons.length}
-          <span class="sr-only"> lessons finished</span>
-        </span>
-        <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
-          +
-        </span>
-      </summary>
-      <div class="px-5 pb-5">
-        <p class="text-muted">{props.level.unit.metadata.aiMotivation}</p>
-        <ol class="mt-3 divide-y divide-line">
-          <For each={props.level.lessons}>
-            {lesson => <Lesson lesson={lesson} state={lessonState(progress(), lessons, lesson)} isNext={props.next === lesson} />}
-          </For>
-        </ol>
-      </div>
-    </details>
-  );
-}
-
-function Lesson(props: { readonly lesson: LessonInfo; readonly state: LessonState; readonly isNext: boolean }) {
-  return (
-    <li>
-      <a href={links.lesson(props.lesson)} class="flex min-h-14 items-center gap-3 py-2">
-        <span class="flex-1">
-          <span class={{ 'font-bold': props.isNext }}>{props.lesson.metadata.title}</span>
-          <span class="block text-base text-muted">
-            {props.state === 'skipped' ? 'You can skip this' : `About ${props.lesson.metadata.estimatedMinutes} minutes`}
-          </span>
-        </span>
-        <span
-          class={['flex items-center gap-1 text-base font-semibold', props.state === 'done' ? 'text-right-ink' : 'text-primary']}
-        >
-          <Show when={props.state === 'done'}>
-            <Icon name="check" />
-            <span class="sr-only">Done. </span>
-          </Show>
-          {ACTION[props.state]}
-        </span>
-      </a>
-    </li>
   );
 }

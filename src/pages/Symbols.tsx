@@ -1,17 +1,25 @@
-import { createMemo, createSignal, For, Show, useContext } from 'solid-js';
+import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
+import { useLocation } from '@solidjs/router';
+import { LibraryTabs } from '../components/LibraryTabs.tsx';
 import { RichText } from '../components/RichText.tsx';
 import { SymbolCard } from '../components/SymbolDecoder.tsx';
 import { Title } from '../components/Title.tsx';
+import { asked } from '../services/links.ts';
 import { findSymbols } from '../services/search.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 
 export function Symbols() {
   const { symbols } = useContext(CurriculumContext);
+  const location = useLocation();
+  const isWanted = (id: string) => id === `symbol.${asked(location, 'open')}`;
+  let list!: HTMLDivElement;
+  onSettled(() => list.querySelector('details[open]')?.scrollIntoView({ block: 'center' }));
   const [words, setWords] = createSignal('');
   const found = createMemo(() => findSymbols(symbols, words()));
   return (
     <>
       <Title page="Symbols" />
+      <LibraryTabs />
       <h1 class="text-title">Symbol Decoder</h1>
       <p class="mt-2 text-muted">Every symbol in the lessons, in plain words. Open one to see what it means.</p>
       <Show when={symbols.length > 0} fallback={<p class="card mt-6 p-5">There are no symbols in this version yet.</p>}>
@@ -27,10 +35,10 @@ export function Symbols() {
         <p role="status" class="mt-3 text-base text-muted">
           {found().length === 0 ? 'No symbol has this name. Try another word.' : `${found().length} of ${symbols.length} symbols`}
         </p>
-        <div class="mt-3 grid grid-cols-1 gap-3">
+        <div ref={list} class="mt-3 grid grid-cols-1 gap-3">
           <For each={found()}>
             {symbol => (
-              <details class="card group">
+              <details class="card group" open={isWanted(symbol.id)}>
                 <summary class="flex min-h-16 cursor-pointer items-center gap-4 rounded-card px-5">
                   <span class="min-w-10 text-center text-2xl" aria-hidden="true">
                     <RichText text={`$${symbol.latex}$`} />

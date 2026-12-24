@@ -24,8 +24,8 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        theme_color: '#1e1b4b',
-        background_color: '#1e1b4b',
+        theme_color: '#070c0f',
+        background_color: '#070c0f',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -35,7 +35,7 @@ export default defineConfig({
       },
       workbox: {
         // KaTeX also ships woff and ttf; every browser that runs this app uses woff2.
-        globPatterns: ['**/*.{html,js,css,json,svg,png,woff2}'],
+        globPatterns: ['**/*.{html,js,css,json,svg,png,webp,bin,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },

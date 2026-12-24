@@ -1,7 +1,120 @@
-import type { SymbolEntry } from '../contracts/curriculum.ts';
+import type { LessonId, SymbolEntry } from '../contracts/curriculum.ts';
+import type { Curriculum } from './content.ts';
+import { links } from './links.ts';
 
 /** Symbols whose name, spoken form or LaTeX contains these letters. Without any, all of them. */
 export function findSymbols(symbols: readonly SymbolEntry[], words: string): readonly SymbolEntry[] {
   const wanted = words.trim().toLowerCase();
   return symbols.filter(({ name, spokenAs, latex }) => [name, spokenAs, latex].some(text => text.toLowerCase().includes(wanted)));
+}
+
+export type FoundKind = 'Symbol' | 'Lesson' | 'Unit' | 'Paper' | 'Book' | 'Page';
+export interface Found {
+  readonly kind: FoundKind;
+  readonly name: string;
+  readonly detail: string;
+  readonly to: string;
+  /** The lessons whose shards light up in the glass. */
+  readonly lessonIds: readonly LessonId[];
+  /** Only for a symbol: how it looks. */
+  readonly latex?: string;
+}
+
+const PAGES = [
+  ['Colours, night and day', 'theme dark light mode settings', links.settings],
+  ['Graphics', 'slow battery hot animation motion settings', links.settings],
+  ['Backup and restore', 'export import save file progress settings', links.settings],
+  ['Your progress', 'badges points days you', links.progress],
+  ['Find your start', 'placement test skip level know already', links.placement],
+  ['Put the app on your phone', 'install offline home screen', links.install],
+  ['All lessons as a list', 'course map overview', links.allLessons],
+] as const;
+const EMPTY = new Set('a the of is what to in does mean symbol with an and how do i work works'.split(' '));
+const plain = (text: string) =>
+  text
+    .toLowerCase()
+    .replaceAll('%', ' percent ')
+    .normalize('NFKD')
+    .replace(/[^\p{L}\p{N}\\ ]+/gu, ' ')
+    .trim();
+
+/** At most one mistake, or two in a word of nine letters and more: a wrong, missing or extra letter, or two that changed places. */
+function isNear(word: string, known: string): boolean {
+  const allowed = word.length >= 9 ? 2 : word.length >= 5 ? 1 : 0;
+  if (allowed === 0 || Math.abs(word.length - known.length) > allowed) return false;
+  const rows = [Array.from({ length: known.length + 1 }, (_, i) => i)];
+  for (let i = 1; i <= word.length; i++) {
+    const [row, before] = [[i], rows[i - 1]!];
+    for (let j = 1; j <= known.length; j++) {
+      const isSame = word[i - 1] === known[j - 1];
+      const isSwapped = i > 1 && j > 1 && word[i - 1] === known[j - 2] && word[i - 2] === known[j - 1];
+      row[j] = Math.min(before[j]! + 1, row[j - 1]! + 1, before[j - 1]! + (isSame ? 0 : 1), isSwapped ? rows[i - 2]![j - 2]! + 1 : Infinity);
+    }
+    rows.push(row);
+  }
+  return rows.at(-1)!.at(-1)! <= allowed;
+}
+
+/** From 0 to 3. Every word must be found, and a hit in the name counts most. */
+function score(asked: readonly string[], name: string, more: string): number {
+  const [first, second] = [` ${plain(name)}`, ` ${plain(more)}`];
+  const both = first + second;
+  let sum = 0;
+  for (const word of asked) {
+    const points = first.includes(` ${word}`)
+      ? 3
+      : second.includes(` ${word}`)
+        ? 2
+        : both.includes(word) || both.split(' ').some(known => isNear(word, known))
+          ? 1
+          : 0;
+    if (points === 0) return 0;
+    sum += points;
+  }
+  return sum / asked.length;
+}
+
+/** Everything in the app that fits these words, the best first. Signs can be described: “upside-down triangle”. */
+export function find({ symbols, lessons, map, words, chapters }: Curriculum, wanted: string): readonly Found[] {
+  const all = plain(wanted).split(/\s+/).filter(Boolean);
+  // “a” alone is a search for the letter.
+  const asked = all.some(word => !EMPTY.has(word)) ? all.filter(word => !EMPTY.has(word)) : all;
+  if (asked.length === 0) return [];
+  const partOf = (id: LessonId) => map.parts.find(({ lessonIds }) => lessonIds.includes(id));
+  const found: (readonly [number, Found])[] = [
+    ...symbols.map(({ id, name, spokenAs, latex }) => [
+      score(asked, name, `${spokenAs} ${words.symbols[id] ?? ''} ${latex}`) + 0.3,
+      { kind: 'Symbol', name, detail: `Say it: “${spokenAs}”`, to: `${links.symbols}?open=${id.slice('symbol.'.length)}`, latex, lessonIds: lessons.filter(lesson => lesson.introducesSymbolId === id).map(lesson => lesson.id) },
+    ] as const),
+    ...lessons.map(lesson => {
+      const part = partOf(lesson.id);
+      return [
+        score(asked, `${lesson.metadata.title} ${words.lessons[lesson.id] ?? ''}`, lesson.metadata.summary) + 0.35,
+        { kind: 'Lesson', name: lesson.metadata.title, detail: lesson.metadata.summary, to: part ? links.about(part, lesson) : links.lesson(lesson), lessonIds: [lesson.id] },
+      ] as const;
+    }),
+    ...map.parts.map(part => [
+      score(asked, `${part.title} ${part.about}`, part.purpose) + 0.1,
+      { kind: 'Unit', name: `${part.title} (${part.about})`, detail: part.purpose, to: links.part(part), lessonIds: part.lessonIds },
+    ] as const),
+    ...map.goals.map(({ paper, title, authors, summary, lessonId }) => {
+      const [part, lesson] = [partOf(lessonId), lessons.find(({ id }) => id === lessonId)];
+      return [
+        lesson ? score(asked, paper, `${title} ${authors} ${summary} paper`) + 0.4 : 0,
+        { kind: 'Paper', name: paper, detail: title, to: part && lesson ? links.about(part, lesson) : links.course, lessonIds: [lessonId] },
+      ] as const;
+    }),
+    ...chapters.flatMap(({ title, sections }) =>
+      sections.map(section => [
+        score(asked, section.title, ''),
+        { kind: 'Book', name: section.title, detail: `In the chapter “${title}”`, to: `${links.book}?open=${section.id}`, lessonIds: [] },
+      ] as const),
+    ),
+    ...PAGES.map(([name, more, to]) => [score(asked, name, more), { kind: 'Page', name, detail: 'In this app', to, lessonIds: [] }] as const),
+  ];
+  return found
+    .filter(([points]) => points >= 1)
+    .sort(([a], [b]) => b - a)
+    .slice(0, 12)
+    .map(([, hit]) => hit);
 }

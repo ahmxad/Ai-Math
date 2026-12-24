@@ -52,16 +52,6 @@
   --color-series-3: light-dark(#00856c, #3fd6b4);
   --color-series-4: light-dark(#7a3bdc, #bd9cff);
 
-  /* The glass of the eight levels, by how hot it burns, as with stars: from ember to white and on to violet. */
-  --color-level-1: light-dark(#d62a17, #ff4a2b);
-  --color-level-2: light-dark(#e8590a, #ff8428);
-  --color-level-3: light-dark(#e39400, #ffb63a);
-  --color-level-4: light-dark(#c4a24a, #ffdf8f);
-  --color-level-5: light-dark(#7f9aa6, #fff3dc);
-  --color-level-6: light-dark(#1f9fd0, #9be4ff);
-  --color-level-7: light-dark(#1c4fe0, #4f8dff);
-  --color-level-8: light-dark(#6a2bdc, #9a5bff);
-
   /* Widths of lines, in the units of a picture, which is 300 wide. */
   --stroke-axis: 1.5;
   --stroke-help: 2;
@@ -75,6 +65,29 @@
   --text-tick: 14px;
   --font-tick: KaTeX_Main, serif;
   --radius-card: 0.875rem;
+}
+
+/* The glass is drawn by code that reads these names, so all of them stay in the file. */
+@theme static {
+  /* The glass of the eight levels, by how hot it burns, as with stars: from ember to white and on to violet. */
+  --color-level-1: light-dark(#d62a17, #ff4a2b);
+  --color-level-2: light-dark(#e8590a, #ff8428);
+  --color-level-3: light-dark(#e39400, #ffb63a);
+  --color-level-4: light-dark(#c4a24a, #ffdf8f);
+  --color-level-5: light-dark(#7f9aa6, #fff3dc);
+  --color-level-6: light-dark(#1f9fd0, #9be4ff);
+  --color-level-7: light-dark(#1c4fe0, #4f8dff);
+  --color-level-8: light-dark(#6a2bdc, #9a5bff);
+
+  /* Glass has two colours: the one that shines through, and another one that its edges throw back. */
+  --color-flash-1: #2be0c4;
+  --color-flash-2: #4a7dff;
+  --color-flash-3: #a06bff;
+  --color-flash-4: #ff6aa5;
+  --color-flash-5: #b9f25a;
+  --color-flash-6: #ff9152;
+  --color-flash-7: #ffc757;
+  --color-flash-8: #5cf2b2;
 }
 
 @layer base {
@@ -137,6 +150,13 @@
   .choice,
   .rounded-card {
     corner-shape: bevel;
+  }
+  .icon-pane {
+    fill: currentColor;
+    opacity: 0.2;
+  }
+  .icon-on .icon-pane {
+    opacity: 1;
   }
   .button {
     display: inline-flex;
@@ -266,6 +286,21 @@
     font: var(--text-tick) var(--font-tick);
     fill: var(--color-muted);
   }
+  /* One step of a lesson, as its piece of glass. */
+  .piece {
+    overflow: visible;
+    fill: color-mix(in oklab, var(--glass) 14%, transparent);
+    stroke: var(--color-edge);
+    stroke-width: 0.12;
+    transition:
+      fill 500ms,
+      stroke 500ms;
+  }
+  .piece-lit {
+    fill: var(--glass);
+    stroke: color-mix(in oklab, var(--glass), white 55%);
+    animation: ignite 900ms ease-out;
+  }
   /* Light that is switched on falls from above. */
   .light {
     clip-path: inset(0 -20% 100% -20%);
@@ -320,6 +355,40 @@
   }
   .sheet::backdrop {
     background: rgb(3 8 10 / 0.6);
+  }
+}
+
+/* The glass hangs behind every page. */
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  height: 100lvh;
+  background: var(--color-ground);
+  pointer-events: none;
+  transition: opacity 400ms;
+}
+.world-off {
+  opacity: 0;
+}
+.world-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.world-live {
+  opacity: 0;
+  transition: opacity 600ms;
+}
+.world-on {
+  opacity: 1;
+}
+
+@keyframes ignite {
+  30% {
+    scale: 1.7;
+    filter: brightness(1.8) drop-shadow(0 0 0.5rem var(--flash));
   }
 }
 

@@ -1,19 +1,23 @@
-import { useParams } from '@solidjs/router';
+import { useLocation, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { PlayerHeader } from '../components/PlayerHeader.tsx';
-import { ProgressCurve } from '../components/ProgressCurve.tsx';
 import { RichText } from '../components/RichText.tsx';
+import { Stage } from '../components/Stage.tsx';
 import { StepPlayer } from '../components/steps/StepPlayer.tsx';
 import { Title } from '../components/Title.tsx';
-import type { Lesson } from '../contracts/curriculum.ts';
-import { doneIn, nextLesson } from '../services/journey.ts';
-import { lessonSlug, links } from '../services/links.ts';
+import type { CoursePart, Lesson } from '../contracts/curriculum.ts';
+import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
+import { doneIn, isDone, nextLesson } from '../services/journey.ts';
+import { formulaPart } from '../services/formula.ts';
+import { asked, lessonSlug, links } from '../services/links.ts';
 import { finishLesson, recordAnswer, resumeIndex, type StepResult } from '../services/progress.ts';
 import { earnBadges, rewardsOf } from '../services/rewards.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
+import type { Places } from '../world/glass.ts';
+import { stage } from '../world/stage.ts';
 import { NotFound } from './NotFound.tsx';
 
 export function LessonPage() {
@@ -38,10 +42,17 @@ export function LessonPage() {
 function Player(props: { readonly lesson: Lesson }) {
   const { badges, lessons } = useContext(CurriculumContext);
   const { progress, change } = useContext(ProgressContext);
+  const total = () => props.lesson.steps.length;
   /** Null until the learner moves: then the saved progress decides where to start. */
   const [moved, setMoved] = createSignal<number | null>(null);
-  const index = createMemo(() => moved() ?? resumeIndex(progress(), props.lesson));
-  const total = () => props.lesson.steps.length;
+  const location = useLocation();
+  /** A piece of glass leads back to its step, but not to one that is still ahead. */
+  const again = () => {
+    const step = Number(asked(location, 'step')) - 1;
+    const known = isDone(progress(), props.lesson) ? total() - 1 : resumeIndex(progress(), props.lesson);
+    return Number.isInteger(step) && step >= 0 && step <= known ? step : null;
+  };
+  const index = createMemo(() => moved() ?? again() ?? resumeIndex(progress(), props.lesson));
 
   const done = (result: StepResult | null) => {
     const { lesson } = props;
@@ -59,7 +70,7 @@ function Player(props: { readonly lesson: Lesson }) {
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
       <Title page={props.lesson.metadata.title} />
-      <PlayerHeader closeLabel="Close the lesson" share={index() / total()}>
+      <PlayerHeader closeLabel="Close the lesson" share={index() / total()} pieces={{ lessonId: props.lesson.id, total: total(), lit: index() }}>
         <Show when={index() < total()}>
           <span class="pr-2 text-base text-muted tabular-nums">
             <span class="sr-only">Step </span>
@@ -83,29 +94,79 @@ function Player(props: { readonly lesson: Lesson }) {
   );
 }
 
-/** The end of a lesson: what the learner can do now, and where AI uses it. */
+/** The end of a lesson: its glass lights up, then the view flies back to show what it belongs to. */
 function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void }) {
-  const { lessons, badges } = useContext(CurriculumContext);
+  const { lessons, badges, map, units } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
   const next = () => nextLesson(progress(), lessons);
   const rewards = () => rewardsOf(progress(), props.lesson, badges);
   const answers = () =>
     progress().attempts.findLast(({ lessonId, finishedAt }) => lessonId === props.lesson.id && finishedAt)?.answers ?? [];
+  const part = () => map.parts.find(({ lessonIds }) => lessonIds.includes(props.lesson.id));
+  const level = () => units.findIndex(({ unit }) => unit.id === part()?.unitId);
+  const isLit = (own: readonly LessonInfo[]) => own.length > 0 && own.every(lesson => isDone(progress(), lesson));
+  /** What this lesson completed, the largest of them. */
+  const completed = createMemo((): 'course' | 'level' | 'part' | null => {
+    if (isLit(lessons)) return 'course';
+    if (isLit(units[level()]?.lessons ?? [])) return 'level';
+    return isLit(lessons.filter(({ id }) => part()?.lessonIds.includes(id))) ? 'part' : null;
+  });
+  const [distance, setDistance] = createSignal<'lesson' | 'part' | 'level' | 'course'>('lesson');
   let heading!: HTMLHeadingElement;
-  onSettled(() => heading.focus());
+  let lamp: HTMLSpanElement | undefined;
+  onSettled(() => {
+    heading.focus({ preventScroll: true });
+    // First its own pieces, then what they belong to.
+    const way = ({ course: ['part', 'level', 'course'], level: ['part', 'level'], part: ['part'] } as const)[completed() ?? 'part'];
+    const timers = way.map((stop, index) => setTimeout(() => setDistance(stop), 2200 + index * 1900));
+    stage.cheer();
+    return () => timers.forEach(clearTimeout);
+  });
+  const run = (places: Places) => {
+    const now = distance();
+    if (now === 'lesson') return places.lesson(props.lesson.id);
+    return now === 'part' ? places.part(part()!) : places.level(part()!.unitId);
+  };
   return (
-    <main class="flex-1 px-5 pt-4 pb-10">
-      <ProgressCurve share={doneIn(progress(), { lessons }) / lessons.length} />
-      <h1 ref={heading} tabindex="-1" class="mt-4 text-title">
-        Lesson finished
+    <main class="flex-1 px-5 pb-10">
+      <Stage
+        class="-mx-5 h-[42svh] min-h-52"
+        {...(distance() === 'course' || !part() ? {} : { run })}
+        label="The pieces of glass of this lesson are lit."
+        body={Math.max(0, level())}
+        lamp={() => lamp}
+      />
+      <span ref={lamp} class="mx-auto -mt-4 block size-20" aria-hidden="true" />
+      <h1 ref={heading} tabindex="-1" class="mt-2 text-center text-title">
+        {completed() === 'course' ? 'You can read the whole formula' : 'Lesson finished'}
       </h1>
-      <Show when={answers().length > 0}>
-        <p class="mt-1 text-muted">
-          {answers().filter(({ correct }) => correct).length} of {answers().length} right on the first try.
-        </p>
+      <Show when={completed()}>
+        {what => <p class="mt-2 text-center text-lg font-semibold text-primary">{SAYS[what()](part(), units[level()])}</p>}
       </Show>
+      <p class="mt-2 text-center text-muted">
+        <Show when={answers().length > 0}>
+          {answers().filter(({ correct }) => correct).length} of {answers().length} right on the first try.{' '}
+        </Show>
+        {doneIn(progress(), { lessons })} of {lessons.length} lessons are lit.
+      </p>
+      <div class="mt-5 grid gap-3">
+        <Show
+          when={next()}
+          fallback={
+            <a href={links.home} class="button">
+              See it whole
+            </a>
+          }
+        >
+          {lesson => (
+            <a href={links.lesson(lesson())} class="button">
+              Next: {lesson().metadata.title}
+            </a>
+          )}
+        </Show>
+      </div>
       <Show when={rewards().points > 0}>
-        <p class="mt-1">
+        <p class="mt-6">
           <a href={links.progress} class="font-semibold text-primary underline">
             {rewards().points} points
           </a>
@@ -158,22 +219,19 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
       </For>
 
       <div class="mt-8 grid gap-3">
-        <Show when={next()} fallback={<a href={links.home} class="button">Back to all lessons</a>}>
-          {lesson => (
-            <a href={links.lesson(lesson())} class="button">
-              Next: {lesson().metadata.title}
-            </a>
-          )}
-        </Show>
         <button type="button" class="button button-quiet" onClick={() => props.onRestart()}>
           Practise this lesson again
         </button>
-        <Show when={next()}>
-          <a href={links.home} class="button text-primary bg-transparent">
-            All lessons
-          </a>
-        </Show>
+        <a href={links.home} class="button bg-transparent text-primary">
+          Back to today
+        </a>
       </div>
     </main>
   );
 }
+
+const SAYS: Readonly<Record<'course' | 'level' | 'part', (part: CoursePart | undefined, level: CurriculumUnit | undefined) => string>> = {
+  course: () => 'Every piece of glass is lit.',
+  level: (part, level) => `Level finished: ${level?.unit.metadata.title}. It lit ${(part && formulaPart(part.unitId)?.name) ?? 'its part of the formula'}.`,
+  part: part => `Unit finished: ${part?.title}.`,
+};

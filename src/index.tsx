@@ -1,13 +1,15 @@
 import { render } from '@solidjs/web';
 import 'katex/dist/katex.min.css';
 import './styles/index.css';
+import { WorldLayer } from './components/WorldLayer.tsx';
 import { createApp } from './App.tsx';
 import { curriculum } from './services/content.ts';
 import { newProgress } from './services/progress.ts';
 import { earnBadges } from './services/rewards.ts';
 import { changeStoredProgress, loadProgress } from './services/storage.ts';
 import { applyTheme, savedTheme } from './services/theme.ts';
-import { createProgressState, type ProgressChange } from './state/progress.ts';
+import { CurriculumContext } from './state/curriculum.ts';
+import { createProgressState, ProgressContext, type ProgressChange } from './state/progress.ts';
 
 applyTheme(savedTheme());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(savedTheme()));
@@ -32,3 +34,13 @@ if (saved && withBadges(saved) !== saved) void progress.change(withBadges);
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && void progress.refresh());
 
 render(() => <App curriculum={curriculum} progress={progress} />, document.getElementById('root')!);
+render(
+  () => (
+    <CurriculumContext value={curriculum}>
+      <ProgressContext value={progress}>
+        <WorldLayer />
+      </ProgressContext>
+    </CurriculumContext>
+  ),
+  document.getElementById('world')!,
+);
