@@ -12,6 +12,7 @@ import {
   type ProgressImportResult,
   type Streak,
 } from '../contracts/progress.ts';
+import { countDay, levelFor, localDate, pointsFor } from './rewards.ts';
 
 /** Returns where the first problem is, or null when the value is fine. */
 type Check = (value: unknown, path: string) => string | null;
@@ -60,11 +61,13 @@ const checkProgress = object<LearnerProgress>({
   updatedAt: instant,
   xp: count,
   level: count,
+  startNodeId: nullable(text),
   coins: count,
   streak: object<Streak>({
     currentDays: count,
     longestDays: count,
     lastActiveDate: nullable(day),
+    daysLearned: count,
     freezesOwned: count,
     frozenDates: list(day),
   }),
@@ -144,6 +147,26 @@ const MIGRATIONS: Readonly<Record<number, (old: Fields) => Fields>> = {
     const finished = old.nodes['node.memory-of-squares'];
     if (!isObject(finished) || finished.status !== 'completed') return old;
     return { ...old, nodes: { 'node.fair-start': finished, ...old.nodes } };
+  },
+  // Points and days came later than the lessons. The saved answers say what a learner has earned until now.
+  3: old => {
+    if (!isObject(old.streak) || !Array.isArray(old.attempts) || count(old.xp, 'xp')) return old;
+    const attempts = old.attempts.filter(isObject);
+    const seen = new Set<unknown>();
+    const points = attempts
+      .filter(({ finishedAt }) => finishedAt !== null)
+      .map(({ lessonId, answers }) => {
+        const isFirst = !seen.has(lessonId);
+        seen.add(lessonId);
+        return pointsFor(Array.isArray(answers) ? answers.filter(answer => answer?.correct === true).length : 0, isFirst);
+      });
+    const xp = points.reduce((sum, own) => sum + own, old.xp as number); // Checked above.
+    const days = attempts
+      .flatMap(({ startedAt, finishedAt }) => [startedAt, finishedAt])
+      .filter(value => instant(value, '') === null)
+      .map(value => localDate(new Date(value as string))); // Checked in the line before.
+    const streak = [...new Set(days)].sort().reduce(countDay, { ...old.streak, daysLearned: 0 } as unknown as Streak); // The check at the end covers it.
+    return { ...old, xp, level: levelFor(xp), streak, startNodeId: null };
   },
 };
 

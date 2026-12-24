@@ -16,7 +16,7 @@ import type {
 } from './curriculum.ts';
 
 /** Bump on every incompatible change to `LearnerProgress`, together with a migration in `backup.ts`. */
-export const PROGRESS_SCHEMA_VERSION = 3;
+export const PROGRESS_SCHEMA_VERSION = 4;
 
 /** UTC instant, for example `2026-01-31T09:30:00.000Z`. */
 export type IsoDateTime = string;
@@ -27,6 +27,8 @@ export interface Streak {
   readonly currentDays: number;
   readonly longestDays: number;
   readonly lastActiveDate: LocalDate | null;
+  /** All days with at least one answer. Never gets smaller. */
+  readonly daysLearned: number;
   readonly freezesOwned: number;
   /** Days a freeze kept the streak alive. */
   readonly frozenDates: readonly LocalDate[];
@@ -112,6 +114,8 @@ export interface LearnerProgress {
   readonly updatedAt: IsoDateTime;
   readonly xp: number;
   readonly level: number;
+  /** Where the learner chose to start after the placement test. `null` means at the first lesson. */
+  readonly startNodeId: NodeId | null;
   /** Earned in the app only; never bought. */
   readonly coins: number;
   readonly streak: Streak;

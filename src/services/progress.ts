@@ -1,10 +1,11 @@
-import type { Lesson, LessonId, StepId } from '../contracts/curriculum.ts';
+import type { Lesson, LessonId, NodeId, StepId } from '../contracts/curriculum.ts';
 import {
   PROGRESS_SCHEMA_VERSION,
   type LearnerProgress,
   type LessonAttempt,
   type NodeProgress,
 } from '../contracts/progress.ts';
+import { addXp, countDay, localDate, pointsFor } from './rewards.ts';
 
 export interface StepResult {
   readonly stepId: StepId;
@@ -21,8 +22,9 @@ export function newProgress(now: Date): LearnerProgress {
     updatedAt: instant,
     xp: 0,
     level: 1,
+    startNodeId: null,
     coins: 0,
-    streak: { currentDays: 0, longestDays: 0, lastActiveDate: null, freezesOwned: 0, frozenDates: [] },
+    streak: { currentDays: 0, longestDays: 0, lastActiveDate: null, daysLearned: 0, freezesOwned: 0, frozenDates: [] },
     boosters: [],
     badges: {},
     claimedChests: {},
@@ -75,6 +77,7 @@ function updateAttempt(
   return {
     ...progress,
     updatedAt: instant,
+    streak: countDay(progress.streak, localDate(now)),
     attempts: [...progress.attempts.filter(other => other !== current), attempt],
     nodes: { ...progress.nodes, [lesson.nodeId]: changeNode(started, attempt) },
   };
@@ -94,8 +97,17 @@ export function recordAnswer(
   );
 }
 
+/** The lesson to continue with, chosen by the learner. Changes no lesson. */
+export const startAt = (progress: LearnerProgress, startNodeId: NodeId | null, now: Date): LearnerProgress => ({
+  ...progress,
+  updatedAt: now.toISOString(),
+  startNodeId,
+});
+
 export function finishLesson(progress: LearnerProgress, lesson: Lesson, now: Date): LearnerProgress {
-  return updateAttempt(
+  const right = unfinishedAttempt(progress, lesson.id)?.answers.filter(({ correct }) => correct).length ?? 0;
+  const isFirst = progress.nodes[lesson.nodeId]?.status !== 'completed';
+  const finished = updateAttempt(
     progress,
     lesson,
     now,
@@ -113,4 +125,5 @@ export function finishLesson(progress: LearnerProgress, lesson: Lesson, now: Dat
       completedAt: node.completedAt ?? now.toISOString(),
     }),
   );
+  return addXp(finished, pointsFor(right, isFirst));
 }
