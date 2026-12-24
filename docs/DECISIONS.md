@@ -241,3 +241,18 @@ Decided while the user slept, always the braver choice that can be undone. All o
 - **The shaders are built beside the page.** Before that the page froze for about three seconds on the laptop. The longest pause is now 0.1 s, and 0.3 s with the processor slowed four times.
 - **Tried and rejected:** the soft light of the learner's own letter on top of Practice, Settings and Library, an idea of the art director. It looked like a stain. These pages stay plain.
 - **Not taken from the reviews:** new names for levels and units ("Lists and tables of numbers"). Lesson texts and titles are frozen; the proposals are worth a look when they are opened again.
+
+**What the fourth version changed**, after a review of the code and two more fresh reviewers (AI)
+
+- **Today begins as a galaxy** in the order of the course: the first step in the middle, the last papers far outside. Lit pieces leave it for their place in the formula, and after a quarter of the course the
+  galaxy is gone. This brings back the nebula that the user asked for, and the beginner is no longer met by a formula. The course page shows the formula from the first day, because there a finger must find its part.
+  The numbers: `galaxyAt()` in `src/world/space.ts` and `gather()` in `world.ts`.
+- **Unlit glass is clear**, with its colour only in the sides. Before that it was tinted all through and looked like olive plastic.
+- **A letter is lit as one body.** `edges()` in `space.ts` works out how near each piece is to the edge of its letter, so upper edges catch light and lower ones lie in the shade. Every pane is cut from another
+  depth of the same colour. Without these two the finished formula looked like felt from far away.
+- **The creature is built ten times faster:** 0.6 s instead of 6.2 s on the laptop. The compiler had copied all eight bodies to ten places. The loops with `min(STEPS,0)` in `creature.ts` prevent that. Do not "simplify" them.
+- **After a wrong answer the number keys are away until "Try again"**, so that question and explanation fit on one screen. The words below the shadow say what is drawn: "2 · 5: the shadow goes to 10. Now −3 · 2."
+- **Looking at a step of a finished lesson through its piece of glass writes nothing down.** Before, one right answer counted as a whole new round.
+- **The app stores itself for offline use only after the first page is there**, so the two do not compete for a slow connection. After a failed first load "Try again" loads the page anew, because the old page can
+  ask for files that a new version no longer has.
+- **Not taken from the reviews:** a line that explains "softmax" on the first screens. It is the end of the course, and the beginner is told that nothing has to be understood yet.

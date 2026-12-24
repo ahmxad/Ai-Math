@@ -76,7 +76,7 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 | Part | State |
 |---|---|
 | Glass, three levels of graphics, Automatic | Built. Measured in the phone's real Chrome on 2026-12-25, see [design/LIGHT.md](design/LIGHT.md). **The shaders changed after that**: try them on the phone again |
-| First load, Today, course, level, unit, lesson, end, search, plain list | Built. Third version, after three rounds of reviews by AI: beginner, art director, mathematician, code |
+| First load, Today, course, level, unit, lesson, end, search, plain list | Built. Fourth version, after four rounds of reviews by AI: beginner, art director, mathematician, code |
 | Sums of products as light and shadow | Built, 20 questions |
 | Judgement of the user, and a test on a phone by the user | Open. **No human has seen it yet** |
 
@@ -87,8 +87,10 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 3. The painted and the live glass do not look the same. When live glass fades in after one to four seconds, the colours change a little.
 4. Practice, Settings, Library and the plain list are calm but plain. They do not belong to the world yet.
 5. "max" for the level about slopes is the weakest link between a level and its part of the formula.
-6. From far away a lit letter looks more like a mosaic than like glass. Close up it is glass.
+6. The galaxy, the clear glass and the shaped letters were made after the last review. No fresh reviewer has seen them.
 7. On a very small phone the first page needs scrolling for its second button.
+8. After some wrong answers the explanation says what is right, not what the learner did: "First comes the dot product, then the bias." A beginner (AI) still felt lost there. The words are frozen, so only the
+   picture became better.
 
 **The laptop is the place for browser tests now.** On 2026-12-25 the Linux machine of the phone stopped answering twice, each time when browsers ran in it. The full check without Lean ran there without
 trouble. A second copy of the project, `git worktree add --detach ~/.cache/ai-math-e2e`, lets tests run while the first one is being changed.

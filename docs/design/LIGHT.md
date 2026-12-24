@@ -12,7 +12,7 @@ The mathematics behind it is **projection**: the dot product is the length of a 
 
 ## Light in the app, since stage 5C
 
-Night is the main theme: the glass hangs in the dark and burns. By day the sun shines through it and it throws coloured shadows on plaster. The reasons for every choice are in
+On the first day the pieces are a galaxy in the order of the course. Night is the main theme: the glass hangs in the dark and burns. By day the sun shines through it and it throws coloured shadows on plaster. The reasons for every choice are in
 [DECISIONS.md](../DECISIONS.md), section "Stage 5C". The rest of this file describes the prototype.
 
 | File | What it does |
@@ -35,10 +35,11 @@ Night is the main theme: the glass hangs in the dark and burns. By day the sun s
 | In flight, processor slowed 6 times | 55 fps | 55 fps | 41 fps |
 | Memory, JavaScript | 10 MB | 10 MB | 10 MB |
 | Memory, Chrome's page and graphics process together | 735 MB | 676 MB | 567 MB |
-| Loaded for the first screen, compressed | 475 KB | 475 KB | 467 KB |
+| Loaded for the first screen, compressed (final version) | 450 KB | 450 KB | 440 KB |
 
 These are frames of the browser. Simple draws its glass in every second of them, about 30 times a second. In Still a "flight" is one new picture for each page, so its number counts the work of the
-page change. Automatic began with Simple and changed to Full during the first flight. Everything for offline use is 2.07 MB compressed.
+page change. Automatic began with Simple and changed to Full during the first flight. Everything for offline use is 2.06 MB compressed.
+**The frames and the memory are from the second version. The shaders changed afterwards and have not run on the phone yet.**
 **The slowed processor does not slow the graphics chip**, so a really weak phone is still untested. Not measured: heat over a long time, battery, Safari and Firefox.
 
 ## The prototype: run it on the phone
@@ -86,7 +87,7 @@ light on the ruler gives 3 and 2. So nobody has to multiply two roots, and the s
 ## What the reviewers said
 
 Three fresh AI reviewers, never human ones, read the **first draft**, called `shadow`: a wooden solid in a dark room that threw three signs. Places among nine: art director 2, mathematician 2, tired beginner 7.
-The rebuilt prototype was not reviewed; the app was, twice, in stage 5C.
+The rebuilt prototype was not reviewed; the app was, in four rounds, in stage 5C.
 
 | They said about the first draft | In Light now |
 |---|---|
