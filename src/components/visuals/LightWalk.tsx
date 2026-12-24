@@ -23,9 +23,10 @@ export function LightWalk(props: {
   const x = (value: number) => PAD + (value - props.walk.min) * unit();
   const rods = () => props.walk.parts.reduce((sum, { count }) => sum + count, 0);
   const rise = () => Math.min(MOST_RISE, 96 / rods());
-  /** Height of the drawing above the lanes. Before the first try there is only the ruler. */
-  const top = () => (props.lit > 0 ? rods() * rise() + 18 : 0);
-  const ruler = () => top() + (props.lit > 0 ? props.walk.parts.length * LANE + 8 : 0) + 20;
+  const litRods = () => props.walk.parts.slice(0, props.lit).reduce((sum, { count }) => sum + count, 0);
+  /** Height of the drawing above the lanes. It has room only for what is lit, so that the question stays on the screen. */
+  const top = () => (props.lit > 0 ? litRods() * rise() + 18 : 0);
+  const ruler = () => top() + (props.lit > 0 ? props.lit * LANE + 8 : 0) + 20;
   /** Every tenth, fifth or single number is written, whatever fits. */
   const each = () => (unit() > 16 ? 1 : unit() > 5 ? 5 : 10);
   const ticks = () => Array.from({ length: props.walk.max - props.walk.min + 1 }, (_, index) => props.walk.min + index);
