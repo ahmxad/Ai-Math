@@ -55,7 +55,7 @@ within three through search or the list.
 
 - **`parts`**: the 36 units.
 - **`needs`**: what each lesson really rests on. `prerequisiteLessonIds` in the lessons is only the teaching order. Two fresh AI reviewers read all 178 lessons against it
-  and found 59 gaps, each with a quote; all but one weak one are closed. The rule for doubt: rather one lesson too many on a path than one missing. The final version was checked by the validator, not by
+  and found gaps in 33 lessons of the first half and 26 of the second, each with a quote. All are closed; one passing mention of the surprise in `how-wrong` stays. The rule for doubt: rather one lesson too many on a path than one missing. The final version was checked by the validator, not by
   another reviewer.
 - **`explains`**: signs that a lesson uses in a sense of its own, such as $z$ for a prediction.
 - **`goals`**: from zero, with the lesson that reads the paper: LoRA 96, a language model's goal 114, Adam 115, Attention 109, diffusion 117, a reward 118. The whole course has 178.
