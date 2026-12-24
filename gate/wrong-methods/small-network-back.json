@@ -1,6 +1,70 @@
 {
+  "step.end-weight": {
+    "methods": [
+      {
+        "method": "forgets the 2 from the square, (5 - 8)*2",
+        "answer": "-6"
+      },
+      {
+        "method": "truth minus prediction, 2*(8 - 5)*2",
+        "answer": "12"
+      },
+      {
+        "method": "uses the loss instead of its slope, 9*2",
+        "answer": "18"
+      },
+      {
+        "method": "squares and forgets h1",
+        "answer": "9"
+      }
+    ]
+  },
+  "step.first-weight": {
+    "methods": [
+      {
+        "method": "loses the minus",
+        "answer": "24"
+      },
+      {
+        "method": "forgets the input, -2*3",
+        "answer": "-6"
+      },
+      {
+        "method": "forgets v1, -2*4",
+        "answer": "-8"
+      },
+      {
+        "method": "adds, -2 + 3 + 4",
+        "answer": "5"
+      }
+    ],
+    "exceptions": [
+      {
+        "slip": "leaves out part 3 of a multiplication",
+        "reason": "An open gate multiplies by 1, so leaving it out is right. step.closed-gate asks for the other case."
+      }
+    ]
+  },
   "step.closed-gate": {
-    "methods": [],
+    "methods": [
+      {
+        "method": "ignores the gate and multiplies 2*3*5",
+        "answer": "thirty"
+      },
+      {
+        "method": "multiplies the -1 in as well",
+        "answer": "minus"
+      },
+      {
+        "method": "stops at the gate, 2*3",
+        "answer": "six"
+      },
+      {
+        "method": "uses the rule for the end weights: the signal times the output 0 of the neuron",
+        "answer": "right",
+        "reason": "A cut-off neuron has the output 0 and the slope 0 together. step.first-weight has an open gate, and there this rule needs a number that is not given."
+      }
+    ],
     "exceptions": [
       {
         "slip": "leaves out part 1 of a multiplication",
@@ -16,12 +80,54 @@
       }
     ]
   },
-  "step.first-weight": {
-    "methods": [],
-    "exceptions": [
+  "step.update": {
+    "methods": [
       {
-        "slip": "leaves out part 3 of a multiplication",
-        "reason": "An open gate multiplies by 1, so leaving it out is right. step.closed-gate asks for the other case."
+        "method": "adds the move, 2 + 0.12",
+        "answer": "53/25"
+      },
+      {
+        "method": "gives only the size of the move",
+        "answer": "3/25"
+      },
+      {
+        "method": "forgets the learning rate, 2 - 12",
+        "answer": "-10"
+      },
+      {
+        "method": "wrong decimal place, 2 - 1.2",
+        "answer": "4/5"
+      }
+    ]
+  },
+  "step.way-back": {
+    "methods": [
+      {
+        "method": "uses the order of the forward way",
+        "answer": [
+          "first",
+          "gate",
+          "out",
+          "loss"
+        ]
+      },
+      {
+        "method": "puts both weights before the gate",
+        "answer": [
+          "loss",
+          "out",
+          "first",
+          "gate"
+        ]
+      },
+      {
+        "method": "starts with the loss and then goes forward",
+        "answer": [
+          "loss",
+          "first",
+          "gate",
+          "out"
+        ]
       }
     ]
   }
