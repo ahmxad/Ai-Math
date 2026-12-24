@@ -32,6 +32,7 @@
     "symbol.distribution",
     "symbol.dot",
     "symbol.equals",
+    "symbol.minus",
     "symbol.plus",
     "symbol.x"
   ],
@@ -189,7 +190,7 @@
     {
       "id": "step.how-often",
       "type": "fill-number",
-      "prompt": "A distribution has $p(b) = 0.15$. You draw $400$ times, and the draws are independent. About how often does $b$ come up?",
+      "prompt": "A distribution has $p(b) = 0.15$. You draw $400$ times, and the draws are independent. About how often does another outcome than $b$ come up?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 400, with a mark at every fortieth step and a number at every two hundredth. There are no dots.",
@@ -203,76 +204,84 @@
       },
       "answer": {
         "op": "rat",
-        "num": 60,
+        "num": 340,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 15,
+            "num": 60,
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ would be right for $100$ draws.",
-            "misconception": "You may have taken $15$ out of $100$ as the answer.",
+            "explanation": "$60$ is about how often $b$ comes up.",
+            "misconception": "You may have overlooked the word “another”.",
+            "hint": "How many of the draws are left?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 85,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$85$ would be right for $100$ draws.",
+            "misconception": "You may have taken $85$ out of $100$ as the answer.",
             "hint": "How many hundreds are in $400$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 340,
+            "num": 385,
             "den": 1
           },
           "feedback": {
-            "explanation": "$340$ is how often something else comes up.",
-            "misconception": "You may have counted the other outcomes.",
-            "hint": "Which share belongs to $b$?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 6,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$6$ is much too few: that is $15$ out of $1000$.",
-            "misconception": "You may have put the point in the wrong place.",
-            "hint": "What is $0.1$ of $400$? The answer is more than that."
+            "explanation": "$385$ is $400 - 15$.",
+            "misconception": "You may have taken $15$ draws away. But $15$ is the number for each hundred.",
+            "hint": "How often does $b$ come up in $400$ draws?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not $0.15$ of $400$.",
-        "misconception": "The place of the point is easy to miss.",
-        "hint": "$0.15$ is $15$ out of $100$. How many hundreds are there?"
+        "explanation": "That is not the number of the other draws.",
+        "misconception": "You may have mixed up $b$ and the rest.",
+        "hint": "Which share is left for all the other outcomes? Take this share of $400$."
       },
       "check": {
         "kind": "numeric",
         "expression": {
-          "op": "mul",
-          "args": [
-            {
-              "op": "rat",
-              "num": 3,
-              "den": 20
-            },
-            {
-              "op": "rat",
-              "num": 400,
-              "den": 1
-            }
-          ]
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 400,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 20
+              },
+              {
+                "op": "rat",
+                "num": 400,
+                "den": 1
+              }
+            ]
+          }
         },
         "expected": {
           "op": "rat",
-          "num": 60,
+          "num": 340,
           "den": 1
         }
       },
-      "whyCorrect": "$15$ of each hundred, and there are four hundreds: $0.15 \\cdot 400 = 60$. A real count will be close to it."
+      "whyCorrect": "All other outcomes together have the chance $1 - 0.15 = 0.85$. $0.85 \\cdot 400$ is $340$. A real count will be close to it."
     },
     {
       "id": "step.how",

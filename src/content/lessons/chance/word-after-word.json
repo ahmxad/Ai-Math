@@ -688,7 +688,7 @@
     {
       "id": "step.sum-of-logs",
       "type": "fill-number",
-      "prompt": "A text has three words. The logs of their chances are $-1$, $-2$ and $-0.5$. What is the log of the chance of the whole text?",
+      "prompt": "A text has three words. The log of the chance of the whole text is $-3.5$. The logs for the first and the last word are $-1$ and $-0.5$. What is the log for the second word?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 5 to 5 without any dots.",
@@ -702,82 +702,95 @@
       },
       "answer": {
         "op": "rat",
-        "num": -7,
-        "den": 2
+        "num": -2,
+        "den": 1
       },
       "notation": "decimal",
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": -1,
+            "num": -5,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-1$ is $-1 \\cdot (-2) \\cdot (-0.5)$.",
-            "misconception": "You may have multiplied the logs.",
-            "hint": "The chances are multiplied. What happens to their logs?"
+            "explanation": "$-5$ is the sum of all three numbers.",
+            "misconception": "You may have added the log of the whole text as well.",
+            "hint": "The three words together must give $-3.5$. What is missing?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 7,
-            "den": 2
+            "num": 2,
+            "den": 1
           },
           "feedback": {
             "explanation": "The log of a chance is never above zero.",
-            "misconception": "You may have lost the minus signs.",
-            "hint": "On which side of zero are the three logs?"
+            "misconception": "You may have lost the minus sign.",
+            "hint": "On which side of zero are the logs of chances?"
           }
         },
         {
           "value": {
             "op": "rat",
             "num": -3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$-1.5$ is what the first and the last word give together.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How far is it from $-1.5$ to $-3.5$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -7,
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ is $-1 - 2$.",
-            "misconception": "You may have forgotten the third word.",
-            "hint": "There are three logs."
+            "explanation": "$-7$ is $-3.5$ divided by $0.5$.",
+            "misconception": "You may have divided, as with chances.",
+            "hint": "The chances are multiplied. What happens to their logs?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the log of the whole product.",
-        "misconception": "Chances are multiplied, but logs behave in another way.",
-        "hint": "A product inside the log becomes a sum outside."
+        "explanation": "That is not the log for the second word.",
+        "misconception": "You may have forgotten that the logs are added.",
+        "hint": "The three logs add up to $-3.5$. Two of them are known."
       },
       "check": {
         "kind": "numeric",
         "expression": {
-          "op": "add",
-          "args": [
-            {
+          "op": "sub",
+          "left": {
+            "op": "sub",
+            "left": {
               "op": "rat",
-              "num": -1,
-              "den": 1
-            },
-            {
-              "op": "rat",
-              "num": -2,
-              "den": 1
-            },
-            {
-              "op": "rat",
-              "num": -1,
+              "num": -7,
               "den": 2
+            },
+            "right": {
+              "op": "rat",
+              "num": -1,
+              "den": 1
             }
-          ]
+          },
+          "right": {
+            "op": "rat",
+            "num": -1,
+            "den": 2
+          }
         },
         "expected": {
           "op": "rat",
-          "num": -7,
-          "den": 2
+          "num": -2,
+          "den": 1
         }
       },
-      "whyCorrect": "Times becomes plus: $-1 - 2 - 0.5 = -3.5$."
+      "whyCorrect": "Times becomes plus: the three logs add up to $-3.5$. $-1 - 0.5$ is $-1.5$, so $-2$ is missing."
     }
   ]
 }

@@ -16,7 +16,7 @@ import type {
 } from './curriculum.ts';
 
 /** Bump on every incompatible change to `LearnerProgress`, together with a migration in `backup.ts`. */
-export const PROGRESS_SCHEMA_VERSION = 2;
+export const PROGRESS_SCHEMA_VERSION = 3;
 
 /** UTC instant, for example `2026-01-31T09:30:00.000Z`. */
 export type IsoDateTime = string;

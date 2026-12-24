@@ -218,6 +218,7 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
     referAll(data.prerequisiteLessonIds, file, '/prerequisiteLessonIds');
     referAll(data.usesSymbolIds, file, '/usesSymbolIds');
     referAll(data.bookSectionIds, file, '/bookSectionIds');
+    referAll(data.namesSymbolIds ?? [], file, '/namesSymbolIds');
     if (data.introducesSymbolId !== null) refer(data.introducesSymbolId, file, '/introducesSymbolId');
   }
   for (const { file, data } of bosses) refer(data.nodeId, file, '/nodeId');
@@ -292,9 +293,9 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
 
   // --- symbols: listed by the lesson that shows them, and taught before
   const entries = symbols.map(({ data }) => data);
-  const taughtBy = new Map(lessons.map(({ data }) => [data.introducesSymbolId, data.id]));
+  const taughtBy = new Map(lessons.flatMap(({ data }) => [data.introducesSymbolId, ...(data.namesSymbolIds ?? [])].map(id => [id, data.id])));
   for (const { file, data } of lessons) {
-    const listed = new Set([data.introducesSymbolId, ...data.usesSymbolIds]);
+    const listed = new Set([data.introducesSymbolId, ...(data.namesSymbolIds ?? []), ...data.usesSymbolIds]);
     const shown = new Set([...formulasIn(data, '')].flatMap(({ latex }) => symbolsIn(latex ?? '', entries)));
     for (const { id } of shown) if (!listed.has(id)) report(file, '/usesSymbolIds', `shows "${id}" but does not list it`);
     data.usesSymbolIds.forEach((id, i) => {

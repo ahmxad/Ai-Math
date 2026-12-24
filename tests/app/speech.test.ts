@@ -121,6 +121,11 @@ test('text with formulas becomes one sentence', () => {
   expect(speakText('At $-2$, because $\\frac{1}{2}$')).toBe('At negative 2, because one half');
 });
 
+test('waves, and the formula for the places in a text, are read in words', () => {
+  expect(speak('\\sin(0) = 0, \\quad \\cos(0) = 1')).toBe('the sine of 0 equals 0, the cosine of 0 equals 1');
+  expect(speak('\\text{PE}_{(\\text{pos}, 2i)} = \\sin(\\text{pos} / 100)')).toBe('PE sub the pair pos, 2 i equals the sine of pos over 100');
+});
+
 test('a command without a spoken form is reported, not guessed', () => {
   expect(unspokenCommands('\\cdot \\wobble')).toEqual(['\\wobble']);
 });

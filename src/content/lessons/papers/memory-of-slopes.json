@@ -523,6 +523,28 @@
       "whyCorrect": "$m_1$ is $4 + 2 = 6$. Then $0.8 \\cdot 6 + 0.2 \\cdot 20$ is $4.8 + 4 = 8.8$."
     },
     {
+      "id": "step.written-out",
+      "type": "story",
+      "prompt": "Two moves with letters",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formulas: m sub 1 equals, open bracket, 1 minus beta, close bracket g sub 1. Then: m sub 2 equals, open bracket, 1 minus beta, close bracket, open bracket, g sub 2 plus beta g sub 1, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "m_1 = (1 - \\beta) \\, g_1"
+          },
+          {
+            "latex": "m_2 = (1 - \\beta) \\left( g_2 + \\beta g_1 \\right)"
+          }
+        ]
+      },
+      "body": [
+        "Start from $m_0 = 0$. After the first move, the memory is only a share of $g_1$.",
+        "The second move multiplies this by $\\beta$ and adds the same share of $g_2$. Both parts have the factor $1 - \\beta$. So it stands in front."
+      ]
+    },
+    {
       "id": "step.fade",
       "type": "story",
       "prompt": "Old slopes fade away",
@@ -540,8 +562,8 @@
         ]
       },
       "body": [
-        "Start from $m_0 = 0$. Then $m_1 = (1 - \\beta) g_1$. The next move gives $m_2 = \\beta m_1 + (1 - \\beta) g_2$, and that is $(1 - \\beta)(g_2 + \\beta g_1)$. One more move gives the line above.",
-        "The newest slope counts most. Each older one has one factor $\\beta$ more, and $\\beta^2$ is a power. With $\\beta = 0.9$ the factors are $1$, $0.9$ and $0.81$. No slope is forgotten at once."
+        "One more move, and every older slope gets one more factor $\\beta$. So $g_1$ now has $\\beta^2$, a power.",
+        "With $\\beta = 0.9$ the factors are $1$, $0.9$ and $0.81$. The newest slope counts most. No slope is forgotten at once."
       ]
     },
     {
@@ -668,23 +690,8 @@
       },
       "choices": [
         {
-          "id": "exact",
-          "label": "$m_t$ is the slope over all the data.",
-          "correct": false,
-          "feedback": {
-            "explanation": "It is made from slopes of batches, and some of them are old.",
-            "misconception": "You may have thought that a mean is always exact.",
-            "hint": "What happens to parts that change their sign each time?"
-          }
-        },
-        {
-          "id": "right",
-          "label": "In $m_t$ the jumps nearly cancel, and the common direction stays.",
-          "correct": true
-        },
-        {
-          "id": "faster",
-          "label": "With $m_t$, a move needs no new slope.",
+          "id": "no-slope",
+          "label": "A move then needs no new slope.",
           "correct": false,
           "feedback": {
             "explanation": "$g_t$ is still needed for each move.",
@@ -693,8 +700,23 @@
           }
         },
         {
-          "id": "small",
-          "label": "With $m_t$, no learning rate is needed any more.",
+          "id": "exact",
+          "label": "It is the slope over all the data.",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is made from slopes of batches, and some of them are old. So it is not exact.",
+            "misconception": "You may have thought that a mean is always exact.",
+            "hint": "From which data does each $g_t$ come?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The jumps nearly cancel in it.",
+          "correct": true
+        },
+        {
+          "id": "rate",
+          "label": "The learning rate can be left out.",
           "correct": false,
           "feedback": {
             "explanation": "A move is still the learning rate times a slope, here $m_t$.",
@@ -707,7 +729,7 @@
         "kind": "conceptual",
         "rationale": "The question asks for a reason. Nothing is calculated."
       },
-      "whyCorrect": "Slopes of single batches shake. Their moving average is calmer and still shows the way."
+      "whyCorrect": "In $m_t$ the parts that jump up and down nearly cancel. The direction that comes again and again stays."
     }
   ]
 }

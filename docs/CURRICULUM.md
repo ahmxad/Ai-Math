@@ -95,6 +95,7 @@ earlier levels.
 | `rows-meet-vector` | Matrix times vector: one score for each row | | A layer without its bend |
 | `rows-meet-columns` | Matrix times matrix: every row meets every column |  | Many inputs at once |
 | `which-shapes-fit` | The inner numbers must agree. The order matters |  | Most errors in AI code |
+| `changes-nothing` | The identity matrix gives back what it meets | $I$ | A layer that starts by passing everything on |
 | `turn-the-table` | Rows become columns. A list as a row or a column, $u^{\top} v$ | $A^{\top}$ | $QK^{\top}$ |
 | `one-of-a-set` | A set, and what belongs to it | $\in$ | All words of a language model |
 | `where-it-lives` | $\mathbb{R}^3$ and $\mathbb{R}^{2 \times 3}$: lists and tables of real numbers | $\mathbb{R}^n$ | Shapes in papers |
@@ -181,7 +182,8 @@ One mini transformer runs through the whole level. Each lesson adds one part. Wh
 | `next-word` | A chance for each token to come next, again and again |  | How a chatbot writes |
 | `text-to-vectors` | A table that gives each token its vector | $d$ | The input of a language model |
 | `close-in-meaning` | Compare all tokens with dot products and the cosine | $E$ | Words that are used alike |
-| `where-in-the-text` | A vector for each place, added to the token | $X$ | Why order counts |
+| `waves` | Sine and cosine as waves, fast and slow. Only what the formula for the places needs | $\sin$ | A pattern of heights for each place |
+| `where-in-the-text` | A vector for each place, added to the token. The formula of the first transformer | $X$ | Why order counts |
 | `who-looks-at-whom` | A token collects from other tokens, by shares | $\alpha_{ij}$ | What attention is for |
 | `query-and-key` | What I look for, what I offer | $Q$ | How a token finds what it needs |
 | `three-views` | One row, three tables of weights: $Q = XW^Q$. A raised letter can be a label | $W^Q$ | What attention learns |
@@ -235,7 +237,8 @@ comes back in every lesson: find what the letters mean, check the shapes, say it
 | `read-lora` | Guided reading: “LoRA”, equation (3). A big change as a product of two thin tables | $\ll$ | |
 | `read-a-loss` | Guided reading: “LoRA”, equation (1). The goal of a language model | $\Phi$ | |
 | `memory-of-slopes` | A moving average: mostly the old value, a bit of the new | $\beta$ | Smoother moves |
-| `memory-of-squares` | The same for squares, place by place, and the correction at the start | $\odot$ | Each weight gets its own move |
+| `memory-of-squares` | The same for squares, place by place | $\odot$ | Each weight gets its own move |
+| `fair-start` | A memory that starts at 0 is corrected |  | The first moves of a training |
 | `read-adam` | Guided reading: “Adam”, algorithm 1 | | |
 | `read-a-reward` | Guided reading: “Direct Preference Optimization”, equation (3) | $\pi_\theta$ | |
 | `review-papers` | Final review: an equation from “Denoising Diffusion Probabilistic Models” that the course never showed. Help only on request | | |

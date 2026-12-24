@@ -84,3 +84,10 @@ test('the beginner must read every change of wording, also in a story, on the la
   expect(missing({ ...one, metadata: { ...one.metadata, title: 'Changed' } })).toEqual(page);
   expect(missing(one, { ...symbol, plainMeaning: 'Changed.' })).toEqual(page);
 });
+
+test('the order of the files does not change what a beginner has read', () => {
+  const symbol = (id: string) => ({ id }) as unknown as SymbolEntry; // Only the ids matter here.
+  const named = { ...lesson, namesSymbolIds: ['symbol.b', 'symbol.a'] } as Lesson;
+  const files = [symbol('symbol.a'), symbol('symbol.b')];
+  expect(partsFor('beginner', named, files)).toEqual(partsFor('beginner', named, files.toReversed()));
+});

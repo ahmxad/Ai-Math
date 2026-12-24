@@ -17,9 +17,9 @@ test('the lessons use all seven step types', () => {
 
 test('every lesson lists the symbols its formulas show', () => {
   const missing = lessons.flatMap(lesson => {
-    const listed = [lesson.introducesSymbolId, ...lesson.usesSymbolIds];
-    const shown = symbolsIn(lesson.steps.flatMap(formulasIn).join(' '), symbols);
-    return shown.filter(({ id }) => !listed.includes(id)).map(({ id }) => `${lesson.id}: ${id}`);
+    const listed = [lesson.introducesSymbolId, ...(lesson.namesSymbolIds ?? []), ...lesson.usesSymbolIds];
+    const shown = new Set(lesson.steps.flatMap(formulasIn).flatMap(latex => symbolsIn(latex, symbols)));
+    return [...shown].filter(({ id }) => !listed.includes(id)).map(({ id }) => `${lesson.id}: ${id}`);
   });
   expect(missing).toEqual([]);
 });

@@ -138,6 +138,13 @@ const MIGRATIONS: Readonly<Record<number, (old: Fields) => Fields>> = {
     const parts = ['node.slope-between', 'node.slope-at-a-place', 'node.derivative'];
     return { ...old, nodes: { ...Object.fromEntries(parts.map(id => [id, finished])), ...nodes } };
   },
+  // Level 7 moved the second half of one lesson into a lesson of its own. Whoever finished the old one has seen both.
+  2: old => {
+    if (!isObject(old.nodes)) return old;
+    const finished = old.nodes['node.memory-of-squares'];
+    if (!isObject(finished) || finished.status !== 'completed') return old;
+    return { ...old, nodes: { 'node.fair-start': finished, ...old.nodes } };
+  },
 };
 
 /** Brings progress of any known version up to date, and checks every field of the result. */

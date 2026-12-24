@@ -26,6 +26,7 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\nabla': 'the gradient of',
   '\\max': 'the larger of',
   '\\cos': 'the cosine of',
+  '\\sin': 'the sine of',
   '\\dots': 'and so on',
   '\\in': 'is in',
   '\\notin': 'is not in',
@@ -147,7 +148,7 @@ export function speak(latex: string): string {
           value(`, open bracket, ${inner}, close bracket`);
           continue;
         }
-        if (['\\max', '\\min', '\\cos', '\\kl', '\\boldsymbol', '\\pi', 'r', 'P', 'p', 'H'].includes(name)) {
+        if (['\\max', '\\min', '\\cos', '\\sin', '\\kl', '\\boldsymbol', '\\pi', 'r', 'P', 'p', 'H'].includes(name)) {
           // A list with dots reads well with its commas.
           value(inner.includes(NAMES['\\dots']!) ? inner : inner.replace(',', ' and'));
           continue;
@@ -289,7 +290,7 @@ export function speak(latex: string): string {
           words.push(`before ${read(tokens.length, '}')}`);
           at++;
         } else {
-          const place = argument().replace(/ ?: ?/, ' to ');
+          const place = argument().replace(/ ?: ?/, ' to ').replace('the point', 'the pair');
           words.push(`sub ${isOpenSum(place) ? `open bracket ${place} close bracket` : place}`);
         }
       }

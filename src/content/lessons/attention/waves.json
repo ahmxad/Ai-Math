@@ -1,0 +1,794 @@
+{
+  "id": "lesson.waves",
+  "unitId": "unit.attention",
+  "nodeId": "node.waves",
+  "metadata": {
+    "title": "Waves",
+    "summary": "Two curves that go up and down without end.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.close-in-meaning"
+  ],
+  "objectives": [
+    {
+      "id": "objective.waves-1",
+      "statement": "Recognise the curves of sine and cosine"
+    },
+    {
+      "id": "objective.waves-2",
+      "statement": "Say when a wave begins again"
+    },
+    {
+      "id": "objective.waves-3",
+      "statement": "Make a wave slower"
+    }
+  ],
+  "introducesSymbolId": "symbol.sin",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.cos",
+    "symbol.decimal-point",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "A number pattern for each place",
+      "explanation": "The first transformer gives each place in a text a list of heights, from many waves. Some are fast, and some are very slow. Together they tell the places apart.",
+      "example": "With $\\sin(x)$ alone, the places $0$ and $44$ get almost the same height: $0$ and about $0.02$. With $\\sin(\\frac{x}{100})$, they get $0$ and about $0.43$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.waves"
+  ],
+  "steps": [
+    {
+      "id": "step.wheel",
+      "type": "story",
+      "prompt": "Up and down",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A wave. It starts at height 0, is at the top, height 1, near 1.6, and at the bottom, height minus 1, near 4.7. At about 6.3 it begins again.",
+        "interactive": true,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "height of the seat"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "Think of a seat on a large wheel that turns evenly. It goes up, down, and up again.",
+        "Move the ball: to the right, the wheel has turned further. The curve shows how high the seat is. $0$ is the height of the middle."
+      ]
+    },
+    {
+      "id": "step.sin",
+      "type": "story",
+      "prompt": "The sine",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A wave between the heights 1 and minus 1. It starts at height 0 and goes up.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\sin(x)$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "This wave is a function, and its name is sine. A number goes in, and a height comes out.",
+        "The height is never above $1$ and never below $-1$.",
+        "Read it aloud: the sine of x. A calculator gives the values. Set it to RAD, not to DEG: DEG is for angles in degrees."
+      ],
+      "latex": "\\sin(0) = 0, \\quad \\sin(1) \\approx 0.84"
+    },
+    {
+      "id": "step.never",
+      "type": "mcq",
+      "prompt": "Which of these numbers can never be $\\sin(x)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 2 to 2 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -2,
+          "max": 2
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "large",
+          "label": "$0.9$",
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.9$ lies between $-1$ and $1$. The wave passes it on its way up.",
+            "misconception": "You may have thought that a sine must be small.",
+            "hint": "How high does the wave go?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$1.2$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 5
+          },
+          "correct": true
+        },
+        {
+          "id": "low",
+          "label": "$-0.7$",
+          "value": {
+            "op": "rat",
+            "num": -7,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The wave goes below zero, down to $-1$.",
+            "misconception": "You may have thought that a height is never below zero.",
+            "hint": "How low does the wave go?"
+          }
+        },
+        {
+          "id": "bottom",
+          "label": "$-1$",
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "At its lowest place, the wave is exactly at $-1$.",
+            "misconception": "You may have thought that the lowest height is never reached.",
+            "hint": "How low does the wave go?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "max",
+            "args": [
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 5
+              },
+              {
+                "op": "rat",
+                "num": -7,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": -1,
+                "den": 1
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 6,
+            "den": 5
+          }
+        }
+      },
+      "whyCorrect": "The highest place of the wave has the height $1$. So $1.2$ never comes out."
+    },
+    {
+      "id": "step.again",
+      "type": "story",
+      "prompt": "The same again",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A long wave from 0 to 20. Its tops are near 1.6, 7.9 and 14.1.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\sin(x)$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 20
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "After one turn, the seat is where it was. Then the same heights come again, in the same order.",
+        "For the sine, one turn is about $6.28$ long. So $x$ and $x + 6.28$ have almost the same height.",
+        "You can take this length as given. It has endlessly many places after the point, so we round it."
+      ],
+      "latex": "\\sin(x + 6.28) \\approx \\sin(x)"
+    },
+    {
+      "id": "step.next-top",
+      "type": "fill-number",
+      "prompt": "The sine has a top at about $x = 1.57$. At which $x$ is the next top? Give two places after the point.",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A wave from 0 to 5. It has one top near 1.6 and goes down to its lowest place near 4.7.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\sin(x)$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 5
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "answer": {
+        "op": "rat",
+        "num": 157,
+        "den": 20
+      },
+      "tolerance": {
+        "op": "rat",
+        "num": 1,
+        "den": 50
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 79,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "Close: this is the place, but it is rounded too much.",
+            "misconception": "You may have given only one place after the point.",
+            "hint": "Give two places after the point."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 471,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "Near $4.71$ the wave is at its lowest place.",
+            "misconception": "You may have gone on for half a turn.",
+            "hint": "How long is a whole turn?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 157,
+            "den": 25
+          },
+          "feedback": {
+            "explanation": "$6.28$ is the length of one turn. It starts at the first top, not at $0$.",
+            "misconception": "You may have started at $0$.",
+            "hint": "Where does this turn begin?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 157,
+            "den": 50
+          },
+          "feedback": {
+            "explanation": "$3.14$ is two times $1.57$. There the wave is in the middle.",
+            "misconception": "You may have doubled the place of the top.",
+            "hint": "How long is a whole turn?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the next top.",
+        "misconception": "From one top to the next, it is one whole turn.",
+        "hint": "Add the length of one turn to $1.57$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 157,
+              "den": 100
+            },
+            {
+              "op": "rat",
+              "num": 157,
+              "den": 25
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 157,
+          "den": 20
+        }
+      },
+      "whyCorrect": "One turn is about $6.28$ long. $1.57 + 6.28$ is $7.85$."
+    },
+    {
+      "id": "step.cos",
+      "type": "story",
+      "prompt": "The cosine",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two waves. The sine starts at height 0. The cosine starts at height 1 and is lowest near 3.1. Both have the same form.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\sin(x)$"
+          },
+          {
+            "expression": {
+              "op": "cos",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\cos(x)$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "The cosine is the same wave, but it starts at its top. It is always a quarter of a turn ahead.",
+        "You know $\\cos$ as a score for two lists. Here only one number goes in. Both belong together, but you do not need to know how."
+      ],
+      "latex": "\\cos(0) = 1"
+    },
+    {
+      "id": "step.which-curve",
+      "type": "mcq",
+      "prompt": "The picture shows a sine and a cosine. Which one is the cosine, and why?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two waves. Curve A starts at height 0 and goes up. Curve B starts at height 1 and goes down.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "A"
+          },
+          {
+            "expression": {
+              "op": "cos",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "B"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 7
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "choices": [
+        {
+          "id": "up",
+          "label": "A, because it goes up first",
+          "correct": false,
+          "feedback": {
+            "explanation": "The curve that goes up from $0$ is the sine.",
+            "misconception": "You may have mixed up the two names.",
+            "hint": "What is $\\cos(0)$?"
+          }
+        },
+        {
+          "id": "zero",
+          "label": "A, because it starts at $0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "A wave that starts at $0$ is the sine.",
+            "misconception": "You may have thought that every wave starts at $0$.",
+            "hint": "What is $\\cos(0)$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "B, because it starts at $1$",
+          "correct": true
+        },
+        {
+          "id": "low",
+          "label": "B, because it is higher at the end",
+          "correct": false,
+          "feedback": {
+            "explanation": "The curve is right, but not the reason. Both waves take turns in being the higher one.",
+            "misconception": "You may have compared the two ends of the picture.",
+            "hint": "What is $\\cos(0)$? Look at the start."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The learner reads a picture and recalls how the cosine starts. Nothing is calculated."
+      },
+      "whyCorrect": "$\\cos(0)$ is $1$. Curve B is the one that starts at the height $1$."
+    },
+    {
+      "id": "step.slow",
+      "type": "story",
+      "prompt": "A slower wave",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two waves from 0 to 20. The sine of x has three tops. The sine of x over 2 has two tops, and each of its turns is twice as long.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\sin(x)$"
+          },
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "div",
+                "left": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            },
+            "label": "$\\sin(\\frac{x}{2})$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 20
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "Divide $x$ by $2$ before it goes into the sine. Now $x$ must go twice as far for one turn. The wave is twice as long.",
+        "The larger the number below the line, the slower the wave. With $100$, one turn is about $628$ long."
+      ],
+      "latex": "\\sin\\left(\\frac{x}{2}\\right)"
+    },
+    {
+      "id": "step.ten",
+      "type": "fill-number",
+      "prompt": "How long is one turn of $\\sin(\\frac{x}{10})$, about? One place after the point is enough.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 314,
+        "den": 5
+      },
+      "tolerance": {
+        "op": "rat",
+        "num": 1,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 157,
+            "den": 25
+          },
+          "feedback": {
+            "explanation": "$6.28$ is one turn of $\\sin(x)$.",
+            "misconception": "You may have overlooked the $10$.",
+            "hint": "How far must $x$ go until $\\frac{x}{10}$ is $6.28$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 157,
+            "den": 250
+          },
+          "feedback": {
+            "explanation": "That would be a much faster wave.",
+            "misconception": "You may have divided the length by $10$.",
+            "hint": "Is $\\frac{x}{10}$ faster or slower than $x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is only the number below the line.",
+            "misconception": "You may have taken it as the length.",
+            "hint": "How far must $x$ go until $\\frac{x}{10}$ is $6.28$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the length of one turn.",
+        "misconception": "One turn of $\\sin(x)$ is about $6.28$ long.",
+        "hint": "How far must $x$ go until $\\frac{x}{10}$ is $6.28$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 157,
+              "den": 25
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 314,
+          "den": 5
+        }
+      },
+      "whyCorrect": "$\\frac{x}{10}$ reaches $6.28$ when $x$ is $62.8$. So one turn is ten times as long."
+    },
+    {
+      "id": "step.clock",
+      "type": "story",
+      "prompt": "Fast and slow together",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two waves from 0 to 10. The sine of x goes up and down. The sine of x over 10 only rises slowly.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\sin(x)$"
+          },
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "div",
+                "left": {
+                  "op": "var",
+                  "name": "x"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              }
+            },
+            "label": "$\\sin(\\frac{x}{10})$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "body": [
+        "A clock has a fast hand and a slow hand. The fast one alone does not tell the time: it is at the same place every hour.",
+        "With waves it is the same. A fast wave tells near places apart. A slow wave tells far places apart."
+      ]
+    },
+    {
+      "id": "step.one-wave",
+      "type": "mcq",
+      "prompt": "Each place in a long text gets only one number: the height of $\\sin(x)$ at place $x$. What goes wrong?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A long wave from 0 to 20. Its tops are near 1.6, 7.9 and 14.1.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sin",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$\\sin(x)$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 20
+        },
+        "y": {
+          "min": -2,
+          "max": 2
+        }
+      },
+      "choices": [
+        {
+          "id": "grow",
+          "label": "The numbers get larger and larger for late places.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The height never goes above $1$.",
+            "misconception": "You may have thought of a line that climbs.",
+            "hint": "How high does the wave go?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Places far apart can get almost the same number.",
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "All places get the number $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only at the middle of the wave the height is $0$.",
+            "misconception": "You may have thought only of $\\sin(0)$.",
+            "hint": "What is the height at $x = 1$?"
+          }
+        },
+        {
+          "id": "stop",
+          "label": "Late places in a long text get no number at all.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The wave never ends. Every place has a height.",
+            "misconception": "You may have thought that the wave stops after one turn.",
+            "hint": "What comes after one turn?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what repeating means for places. No height is calculated."
+      },
+      "whyCorrect": "After each turn the same heights come again. So places that are far apart can get almost the same number."
+    }
+  ]
+}
