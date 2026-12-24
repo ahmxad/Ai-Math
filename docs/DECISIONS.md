@@ -134,3 +134,24 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   read both parts, so migration 2 → 3 of the progress marks `fair-start` as finished for them.
 - **A lesson can name its tables itself** (`namesSymbolIds`). Letters such as A, Z or N mean something only inside level 6. The validator
   accepts them as known only where a lesson says so, and everywhere else a letter keeps its usual meaning.
+
+## Stage 4, 2026-12-24
+
+- **The placement test has no questions of its own.** It names questions that the lessons have, so every one of them went through the gate and is
+  proved. Eleven topics with three questions each; two right answers are enough, and a topic ends as soon as its result is clear. The test
+  ends at the first topic that was not passed: whoever is new gets two questions, not thirty-three.
+- **The result is only a place to start** (`startNodeId`). No lesson counts as finished, and none is locked. After the last lesson the app
+  suggests the ones that were skipped. The answers of the test are not saved: it is short, and nothing depends on it.
+- **A review is one question of a finished lesson.** `ts-fsrs` plans the day. Its first card follows from the day the lesson was finished, so
+  lessons finished before this version come back too, without a migration. No question comes back on the same day. A round has five questions
+  at most, and the app never says how many are waiting in all, because a large number would feel like a debt.
+- **Points only grow:** 10 for finishing a lesson the first time, 2 for each answer that is right at once, also when practising and repeating.
+- **The row of days forgives one day off**, and it is shown only while it goes on. The number of days learned never gets smaller, so the badges
+  count those days and not a row.
+- **Badges are worked out from the progress**, and written down with their day when they are reached. A badge stays when a later version adds
+  lessons to a level.
+- **Migration 3 → 4** works out points, level and days from the saved answers, so nobody starts again at zero.
+- **No coins, chests or boss battles** (the user's decision). Their fields stay in the contract and in saved progress, always empty: taking them
+  out would need a migration and would gain nothing. `validate:content:strict` no longer asks for a boss battle.
+- **The navigation keeps four tabs.** Progress is opened from the first page and from the end of a lesson, the install guide
+  from the settings, and the placement test from both the first page and the settings.

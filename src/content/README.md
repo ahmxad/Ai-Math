@@ -5,7 +5,7 @@ Plain JSON, one entity per file.
 | Location | Type in `src/contracts/curriculum.ts` |
 |---|---|
 | `manifest.json` | `CurriculumManifest`: unit order, map, branches, chests |
-| `placement-test.json` | `PlacementTest` |
+| `placement-test.json` | `PlacementTest`: topics in the order of the map. Its questions are questions of lessons, named by lesson and step |
 | `units/*.json` | `Unit` |
 | `lessons/**/*.json` | `Lesson` |
 | `bosses/*.json` | `BossBattle` |

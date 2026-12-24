@@ -83,7 +83,8 @@ export async function validateContent(contentDir: string, strict = false): Promi
   if (problems.length === 0) problems.push(...checkMeaning(files));
   if (strict) {
     for (const [, type] of FILE_TYPES) {
-      if (!files.some(file => file.type === type)) {
+      // Boss battles are possible, but the course has none by choice.
+      if (type !== 'BossBattle' && !files.some(file => file.type === type)) {
         problems.push(`strict: no ${type} content has been authored`);
       }
     }

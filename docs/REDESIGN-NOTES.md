@@ -4,6 +4,8 @@ The whole interface gets a new design at the end of the project. Until then no t
 broken, unreadable or inaccessible is fixed. This file collects what the redesign needs to know. Add to it, and fix
 nothing from it before then.
 
+Every screen and every state it can have: [SCREENS.md](SCREENS.md).
+
 ## What makes the redesign cheap
 
 - Lessons are data in `src/content`. They say what a picture shows, never how it looks.
