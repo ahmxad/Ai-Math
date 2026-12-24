@@ -89,3 +89,10 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   direction. No released id changed; only `drawing` has a new lesson before it, and whoever finished it keeps it.
 - **A beginner must have read the final wording too** (the user's decision). `check:reviews` asks for all three reviewers. For the beginner it
   also compares the title, the goals, the last page and the entry of a new symbol, because the beginner reads them.
+- **The temperature got a lesson of its own in level 5** (`sharper-or-flatter`), so softmax and temperature do not share one. Level 5 has 18 lessons.
+- **A small network is a picture of its own** (`neural-network`): circles for numbers, lines for weights. A weight below zero is dashed, and its
+  number stands on the line, so that nothing depends on the colour alone. A bias is only in the text, because it belongs to a circle and not to a line.
+- **One sign, two meanings: the decoder looks at what stands behind it.** `\sigma(` is the sigmoid, `\sigma` alone the standard deviation. `\hat{y}`,
+  `\mathcal{B}` and softmax are read as one sign each, so that nobody who asks for the prediction is sent to the letter y.
+- **From level 5 on, the prediction is ŷ, the right answer y and the loss L**, as in papers. The lessons say once that level 4 called them z, t and f.
+- **Backpropagation in level 5 is worked out for single weights**, not for whole tables. The rule for tables is a topic for the Book.
