@@ -252,7 +252,8 @@ export function partsFor(reviewer: Reviewer, { steps, ...lesson }: Lesson, symbo
   );
   if (reviewer !== 'beginner') return read;
   const symbol = symbols.find(({ id }) => id === lesson.introducesSymbolId) ?? null;
-  const named = symbols.filter(({ id }) => lesson.namesSymbolIds?.includes(id));
+  // In the order of the lesson: the files of a folder come in any order.
+  const named = (lesson.namesSymbolIds ?? []).map(id => symbols.find(symbol => symbol.id === id));
   return [...read, { id: 'page', name: 'title, last page or new symbol', version: versionOf([lesson.metadata, lesson.objectives, lesson.aiApplications, symbol, ...named]) }];
 }
 
