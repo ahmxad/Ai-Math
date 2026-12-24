@@ -43,3 +43,4 @@ measures of the drawings do.
 - The ball on a graph can hide a number of the axis: "0" at the start of `how-it-grows`, "4" and "6" in `hats-and-stars`.
 - Fractions in a question that runs over two lines nearly touch each other, such as in `extra-surprise` step 6.
 - A step of a guided reading offers up to 14 buttons for symbols, such as in `review-papers`. The answers can then stand below the fold.
+- Lists below each other whose numbers have different widths do not line up in columns, such as in `memory-of-squares` step 9.

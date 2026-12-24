@@ -125,3 +125,12 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Quoted are only equations.** What the letters mean is said in the words of this course, never in sentences of a paper.
 - **The final review reads equation (14) of the diffusion paper.** It holds almost every sign of the level, no lesson shows it before, and it is
   no equation about text, so the learner cannot answer from memory.
+
+## Before stage 4, 2026-12-24
+
+- **Sine and cosine come without π and without angles.** A turning wheel gives the wave, and one turn is “about 6.28”. The position formula needs
+  only that: waves, fast and slow. Radians appear once, as the setting of a calculator.
+- **`memory-of-squares` was split**, and `fair-start` has the correction at the start. No id was renamed. Whoever had finished the old lesson has
+  read both parts, so migration 2 → 3 of the progress marks `fair-start` as finished for them.
+- **A lesson can name its tables itself** (`namesSymbolIds`). Letters such as A, Z or N mean something only inside level 6. The validator
+  accepts them as known only where a lesson says so, and everywhere else a letter keeps its usual meaning.

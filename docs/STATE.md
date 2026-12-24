@@ -6,10 +6,8 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course, is finished: levels 0 to 7 passed the whole gate and are in `main`. 175 lessons, 876 questions, 1805 steps.
-- **Next action:** wait for the user. Stage 4, complete the app, is the next one. Stages 4 to 7 of [PLAN.md](../PLAN.md) are **not approved** yet.
-- **For the user, not added:** two gaps in earlier levels, the identity matrix and the curves of sine and cosine, see
-  [PAPER-NOTATION.md](PAPER-NOTATION.md). Level 7 works without them.
+- **Stage:** 3, build the course, is finished: levels 0 to 7 passed the whole gate and are in `main`. 178 lessons, 890 questions, 1840 steps.
+- **Next action:** stage 4, complete the app. The user approved it on 2026-12-24. Stages 5 to 7 of [PLAN.md](../PLAN.md) are **not approved**.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
@@ -225,10 +223,9 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Wrong methods: fresh teachers listed them. Numbers that a wrong method could reach were changed, or the reason stands in `gate/wrong-methods`.
   - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed lesson again. The type in the function machine is
     smaller now, so that it fits 320 px: of the 17 lessons with this picture, 8 were looked at again in light and 2 in dark.
-  - Left on purpose, Medium: `memory-of-squares` has a second idea, the correction at the start.
   - Left on purpose, Low:
-    - *Many things at once:* `sums-over-sets` 8, `memory-of-slopes` 8, `review-papers` 4 and 11, and some sentences of 17 or 18 words.
-    - *Steps or reasons that are not said:* `extra-surprise` 3 and 6, `read-adam` 2 and 7, `under-the-e` 6, `how-it-grows` 5, `review-papers` 1, 2 and 5.
+    - *Many things at once:* `review-papers` 4 and 11, and some sentences of 17 or 18 words.
+    - *Steps or reasons that are not said:* `extra-surprise` 3 and 6, `read-adam` 2 and 7, `under-the-e` 6, `review-papers` 1, 2 and 5.
     - *Questions that are a bit easy or a bit unclear:* `read-lora` 3 and `read-a-reward` 4 (the answer stands one step before), `read-a-reward` 10,
       `read-a-loss` 7, `read-the-results` 3 (n or n − 1), `order-matters` 4 and 7, `memory-of-slopes` 10, `is-defined-as` 10, `small-letters` 4, 6
       and 7, `bold-letters` 10, `what-is-assumed` 6 and 9, `review-papers` 9 and 10.
@@ -238,6 +235,21 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
       `review-papers`; `cut-off` mentions max with a letter below early.
     - *Read aloud:* one sentence in `memory-of-slopes` 2 can be misheard.
     - Some number lines beside a question say nothing about it.
+
+- **Before stage 4.** Three more lessons, `changes-nothing` (the identity matrix) in level 2, `waves` (sine and cosine) in level 6, and
+  `fair-start` in level 7, which takes the second idea out of `memory-of-squares`. `where-in-the-text` now reads the position formula of the
+  Attention paper; it was compared with the source and with the printed page. The questions of level 3 that needed only the given numbers have
+  new ones, choices that stood out are levelled, the crowded steps of level 7 are split, and the letters of level 6 have symbol help.
+  - Four rounds with fresh solvers, examiners and beginners. The first examiner found one High problem, the third solver one more: both are fixed.
+    Every answer matched. `npm run check:reviews`: 0 missing.
+  - Wrong methods: 12567 tried on 890 questions, none gives a right answer without a written reason.
+  - The changed steps were looked at in screenshots at 390 px, in light and dark.
+  - All 32 steps with a function machine, in all 17 lessons that have one, were looked at in light and in dark at 390 px. They fit. Some long
+    labels take three lines.
+  - Left on purpose, all Low: in `how-it-grows` 7 dividing the two numbers is enough; `is-defined-as` 2 can be answered with everyday sense;
+    in `review-papers` 4 multiplying everything works; the question of `five-questions` 11 points to its answer; `read-a-reward` 9 uses
+    “reward” as a verb, and 10 is close to an earlier question; `fair-start` 9 and `memory-of-slopes` 11 repeat a step before them;
+    one sentence in `where-in-the-text` 9 has 23 words, because it reads a formula aloud.
 
 ## Known problems
 
