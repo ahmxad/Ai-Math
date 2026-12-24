@@ -142,7 +142,7 @@
     {
       "id": "step.one-part",
       "type": "fill-number",
-      "prompt": "For one outcome, $p(x) = \\frac{1}{2}$ and $q(x) = \\frac{1}{8}$. Take base $2$. What does this outcome add to the sum?",
+      "prompt": "For one outcome, $p(x) = \\frac{1}{4}$ and $q(x) = \\frac{1}{32}$. Take base $2$. What does this outcome add to the sum?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: p of x log base 2 of p of x over q x.",
@@ -155,18 +155,18 @@
       },
       "answer": {
         "op": "rat",
-        "num": 1,
-        "den": 1
+        "num": 3,
+        "den": 4
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 2,
+            "num": 3,
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is the logarithm alone.",
+            "explanation": "$3$ is the logarithm alone.",
             "misconception": "You may have forgotten how often the outcome comes.",
             "hint": "What stands in front of the logarithm?"
           }
@@ -174,8 +174,8 @@
         {
           "value": {
             "op": "rat",
-            "num": -1,
-            "den": 1
+            "num": -3,
+            "den": 4
           },
           "feedback": {
             "explanation": "Here the fraction was turned around.",
@@ -186,13 +186,13 @@
         {
           "value": {
             "op": "rat",
-            "num": 4,
+            "num": 8,
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the fraction alone.",
+            "explanation": "$8$ is the fraction alone.",
             "misconception": "You may have forgotten the logarithm.",
-            "hint": "$2$ to which power is $4$?"
+            "hint": "$2$ to which power is $8$?"
           }
         }
       ],
@@ -209,7 +209,7 @@
             {
               "op": "rat",
               "num": 1,
-              "den": 2
+              "den": 4
             },
             {
               "op": "log",
@@ -218,12 +218,12 @@
                 "left": {
                   "op": "rat",
                   "num": 1,
-                  "den": 2
+                  "den": 4
                 },
                 "right": {
                   "op": "rat",
                   "num": 1,
-                  "den": 8
+                  "den": 32
                 }
               },
               "base": {
@@ -236,11 +236,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 1,
-          "den": 1
+          "num": 3,
+          "den": 4
         }
       },
-      "whyCorrect": "The fraction is $4$, its logarithm is $2$, and half of $2$ is $1$."
+      "whyCorrect": "The fraction is $8$, its logarithm is $3$, and a quarter of $3$ is $\\frac{3}{4}$."
     },
     {
       "id": "step.zero",
@@ -264,7 +264,7 @@
     {
       "id": "step.whole",
       "type": "fill-number",
-      "prompt": "$p = \\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\right]$, and $q$ gives $\\frac{1}{4}$ to each of the four outcomes. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "prompt": "$p = \\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\right]$ and $q = \\left[\\frac{1}{8}, \\frac{1}{8}, \\frac{1}{4}, \\frac{1}{2}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum over x of p of x log base 2 of p of x over q x.",
@@ -277,27 +277,27 @@
       },
       "answer": {
         "op": "rat",
-        "num": 1,
-        "den": 4
+        "num": 7,
+        "den": 8
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
             "num": 1,
-            "den": 2
+            "den": 1
           },
           "feedback": {
-            "explanation": "$\\frac{1}{2}$ is the first part.",
+            "explanation": "$1$ is the first part.",
             "misconception": "You may have stopped after the first outcome.",
-            "hint": "What do the last two outcomes add?"
+            "hint": "What do the other three outcomes add?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 3,
-            "den": 4
+            "num": 13,
+            "den": 8
           },
           "feedback": {
             "explanation": "The last two parts are below zero.",
@@ -308,11 +308,11 @@
         {
           "value": {
             "op": "rat",
-            "num": -1,
+            "num": 0,
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the sum of the four logarithms.",
+            "explanation": "The four logarithms add up to $0$, but they do not count the same.",
             "misconception": "You may have forgotten how often each outcome comes.",
             "hint": "What stands in front of each logarithm?"
           }
@@ -320,8 +320,8 @@
       ],
       "fallbackFeedback": {
         "explanation": "That is not the divergence.",
-        "misconception": "There are four parts, and one of them is $0$.",
-        "hint": "The logarithms are $1$, $0$, $-1$ and $-1$. Multiply each one by $p(x)$. Then add."
+        "misconception": "There are four parts, and two of them are below zero.",
+        "hint": "The logarithms are $2$, $1$, $-1$ and $-2$. Multiply each one by $p(x)$. Then add."
       },
       "check": {
         "kind": "numeric",
@@ -339,9 +339,17 @@
                 {
                   "op": "log",
                   "arg": {
-                    "op": "rat",
-                    "num": 2,
-                    "den": 1
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 2
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 8
+                    }
                   },
                   "base": {
                     "op": "rat",
@@ -362,9 +370,17 @@
                 {
                   "op": "log",
                   "arg": {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 1
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 4
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 8
+                    }
                   },
                   "base": {
                     "op": "rat",
@@ -385,9 +401,17 @@
                 {
                   "op": "log",
                   "arg": {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 2
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 8
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 4
+                    }
                   },
                   "base": {
                     "op": "rat",
@@ -408,9 +432,17 @@
                 {
                   "op": "log",
                   "arg": {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 2
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 8
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 2
+                    }
                   },
                   "base": {
                     "op": "rat",
@@ -424,11 +456,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 1,
-          "den": 4
+          "num": 7,
+          "den": 8
         }
       },
-      "whyCorrect": "The parts are $\\frac{1}{2}$, $0$, $-\\frac{1}{8}$ and $-\\frac{1}{8}$. Together they are $\\frac{1}{4}$."
+      "whyCorrect": "The parts are $1$, $\\frac{1}{4}$, $-\\frac{1}{8}$ and $-\\frac{1}{4}$. Together they are $\\frac{7}{8}$."
     },
     {
       "id": "step.same",
