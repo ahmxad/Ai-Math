@@ -1,0 +1,626 @@
+{
+  "id": "lesson.layer-norm",
+  "unitId": "unit.attention",
+  "nodeId": "node.layer-norm",
+  "metadata": {
+    "title": "Back to one scale",
+    "summary": "After each addition, every row is brought to the same scale.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.keep-and-correct"
+  ],
+  "objectives": [
+    {
+      "id": "objective.layer-norm-1",
+      "statement": "Rescale the row of a token"
+    },
+    {
+      "id": "objective.layer-norm-2",
+      "statement": "Say why each row is rescaled by itself"
+    },
+    {
+      "id": "objective.layer-norm-3",
+      "statement": "Say what $\\epsilon$ is for"
+    }
+  ],
+  "introducesSymbolId": "symbol.epsilon",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.deviation",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.mean",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.root",
+    "symbol.variance",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "In every block of a chatbot",
+      "explanation": "A form of this rescaling comes many times in each large language model. Many newer models use a shorter form: they only divide, and do not take the mean away.",
+      "example": "Without it, training a deep transformer often becomes unstable: the loss suddenly jumps up."
+    }
+  ],
+  "bookSectionIds": [
+    "section.layer-norm"
+  ],
+  "steps": [
+    {
+      "id": "step.growing",
+      "type": "story",
+      "prompt": "The numbers grow",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "added"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Each part adds something. So the numbers can get larger and larger, and the rows get very different sizes.",
+        "For the next part that is bad. Its weights fit one scale. So after the addition each row is rescaled. This is called layer norm."
+      ]
+    },
+    {
+      "id": "step.mean-and-spread",
+      "type": "story",
+      "prompt": "The row “Mia” by hand",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists for the token Mia. The entries: 4, 0, minus 1, minus 1. The distances from the mean 0.5: 3.5, minus 0.5, minus 1.5, minus 1.5. The squares: 12.25, 0.25, 2.25, 2.25.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "entries",
+            "rows": [
+              [
+                4,
+                0,
+                -1,
+                -1
+              ]
+            ]
+          },
+          {
+            "label": "distances",
+            "rows": [
+              [
+                3.5,
+                -0.5,
+                -1.5,
+                -1.5
+              ]
+            ]
+          },
+          {
+            "label": "squares",
+            "rows": [
+              [
+                12.25,
+                0.25,
+                2.25,
+                2.25
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The row “Mia” is $[4, 0, -1, -1]$. Its mean is $\\frac{2}{4} = 0.5$.",
+        "The squares of the distances make $17$ together. So the variance is $\\frac{17}{4} = 4.25$, and the root is about $2.06$."
+      ],
+      "latex": "\\sigma = \\sqrt{4.25} \\approx 2.06"
+    },
+    {
+      "id": "step.rescaled",
+      "type": "story",
+      "prompt": "The new row",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "added",
+          "normed"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "body": [
+        "Now take away the mean, and divide by the standard deviation. The first entry becomes $3.5$ divided by about $2.06$, so about $1.7$.",
+        "The table of the new rows is called $N$ here. Each row has the mean $0$ and the variance $1$."
+      ],
+      "latex": "\\frac{4 - 0.5}{2.06} \\approx 1.7"
+    },
+    {
+      "id": "step.rescale",
+      "type": "fill-number",
+      "prompt": "A row has five entries: $[9, 3, 7, 5, 6]$. Its mean is $6$, and its variance is $4$. What is its first entry after rescaling?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the distance from the mean.",
+            "misconception": "You may have stopped before dividing.",
+            "hint": "What is the standard deviation of the row?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$4.5$ is $9$ divided by $2$.",
+            "misconception": "You may have forgotten to take the mean away.",
+            "hint": "What is $9 - 6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$-1.5$ would lie below the mean.",
+            "misconception": "You may have worked out mean minus entry.",
+            "hint": "Does $9$ lie above or below the mean?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$0.75$ is $3$ divided by $4$.",
+            "misconception": "You may have divided by the variance.",
+            "hint": "How do you get from the variance to the standard deviation?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new entry.",
+        "misconception": "There are two moves: take away the mean, then divide.",
+        "hint": "How far is $9$ from the mean? What is the root of the variance?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 2
+        }
+      },
+      "whyCorrect": "$9 - 6$ is $3$, and $\\sqrt{4}$ is $2$. $\\frac{3}{2}$ is $1.5$."
+    },
+    {
+      "id": "step.alone",
+      "type": "story",
+      "prompt": "Each row by itself",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "normed"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "Mean and variance are taken from the entries of one token only. The other tokens do not matter.",
+        "So a token gets the same result in a short text and in a long one. And no information from later tokens slips in."
+      ]
+    },
+    {
+      "id": "step.which-numbers",
+      "type": "mcq",
+      "prompt": "A text has $6$ tokens, and $d = 8$. How many numbers go into the mean for one token?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "added"
+        ],
+        "numbered": true
+      },
+      "choices": [
+        {
+          "id": "tokens",
+          "label": "$6$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the mean would run down a column, over all tokens.",
+            "misconception": "You may have mixed up rows and columns.",
+            "hint": "The mean is taken from the entries of one token."
+          }
+        },
+        {
+          "id": "all",
+          "label": "$48$",
+          "value": {
+            "op": "rat",
+            "num": 48,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then all tokens would share one mean.",
+            "misconception": "You may have used the whole table.",
+            "hint": "The mean is taken from the entries of one token."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$8$",
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "$1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "One number is always its own mean. Then every entry would become $0$.",
+            "misconception": "You may have thought of a single entry.",
+            "hint": "How many entries does a token have?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "expected": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "One token is one row, and this row has $d = 8$ entries."
+    },
+    {
+      "id": "step.epsilon",
+      "type": "story",
+      "prompt": "What if all entries are the same?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A row with four equal entries: 3, 3, 3, 3. The variance is 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "row",
+            "rows": [
+              [
+                3,
+                3,
+                3,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "In a row such as $[3, 3, 3, 3]$ the variance is $0$. Then you would divide by zero.",
+        "So a tiny number is added to the variance before the root. It is written with the Greek letter epsilon. In our model it is $0.00001$. It changes the other rows only a tiny bit.",
+        "Read it aloud: x minus mu, over the root of sigma squared plus epsilon."
+      ],
+      "latex": "\\frac{x - \\mu}{\\sqrt{\\sigma^2 + \\epsilon}}"
+    },
+    {
+      "id": "step.all-same",
+      "type": "mcq",
+      "prompt": "All entries of a row are $7$. What does the $\\epsilon$ change here?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A row with four equal entries: 7, 7, 7, 7.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "row",
+            "rows": [
+              [
+                7,
+                7,
+                7,
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "mean",
+          "label": "It moves the mean to $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Taking away $\\mu$ does that.",
+            "misconception": "You may have mixed up the two moves.",
+            "hint": "In which part of the fraction does $\\epsilon$ stand?"
+          }
+        },
+        {
+          "id": "larger",
+          "label": "It makes each entry a tiny bit larger.",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is not added to the entries.",
+            "misconception": "You may have thought that it belongs to the row.",
+            "hint": "In which part of the fraction does $\\epsilon$ stand?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "It makes the division possible.",
+          "correct": true
+        },
+        {
+          "id": "variance",
+          "label": "It makes the variance exactly $1$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The variance of such a row stays $0$, also after rescaling.",
+            "misconception": "You may have thought of all other rows.",
+            "hint": "What does the row look like after taking the mean away?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what the sign is for. Nothing is calculated."
+      },
+      "whyCorrect": "Without it, you would divide by the root of $0$. With it, each entry becomes $\\frac{0}{\\sqrt{\\epsilon}}$, and that is $0$."
+    },
+    {
+      "id": "step.stretch",
+      "type": "story",
+      "prompt": "Stretch and shift again",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists of weights, one number for each place. Stretch: 1, 1, 1, 1. Shift: 0, 0, 0, 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "stretch",
+            "rows": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "shift",
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "After rescaling, most models multiply each place by one weight and add another one. So training can choose a better scale for each place.",
+        "In our small model the stretch is $1$ and the shift is $0$. This changes nothing, so we leave both out."
+      ]
+    },
+    {
+      "id": "step.stretch-shift",
+      "type": "fill-number",
+      "prompt": "After rescaling, an entry is $-0.5$. The stretch for this place is $8$, and the shift is $3$. What comes out?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -1,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $4 + 3$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $8 \\cdot (-0.5)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is $8 \\cdot 2.5$.",
+            "misconception": "You may have added the shift first.",
+            "hint": "First stretch, then shift."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-4$ is only the stretched entry.",
+            "misconception": "You may have forgotten the shift.",
+            "hint": "What is still added at the end?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what comes out.",
+        "misconception": "There are two moves, and their order counts.",
+        "hint": "First multiply by the stretch. Then add the shift."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 2
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -1,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$8 \\cdot (-0.5)$ is $-4$, and $-4 + 3$ is $-1$."
+    }
+  ]
+}
