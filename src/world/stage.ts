@@ -36,11 +36,16 @@ let drawing: Drawing | null = null;
 let view: View | null = null;
 let lit: readonly Lit[] = [];
 
+let up = () => {};
+
 export const stage = {
+  /** Resolves when the glass is there. */
+  isUp: new Promise<void>(done => (up = done)),
   attach(next: Drawing | null) {
     drawing = next;
     drawing?.light(lit);
     drawing?.show(view);
+    if (next) up();
   },
   /** Returns what takes the view away again, unless another page has taken over. */
   show(next: View): () => void {

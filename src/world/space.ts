@@ -40,6 +40,8 @@ function chances(seed: number) {
 }
 
 export const ROW = 64;
+/** Unlit pieces that the page is about stay closer to their letter. The same number as in the shader. */
+const TIGHT = 0.22;
 /** A texture of 64 by 64: for each shard its place, depth and seed, and 32 rows later the way it drifts. */
 export function spread(shards: readonly Shard[]): Float32Array {
   const data = new Float32Array(ROW * ROW * 4);
@@ -72,7 +74,7 @@ export function onScreen(home: Float32Array, id: number, lit: number, near: numb
   const loose = (1 - lit) * drift;
   const most = Math.min(1, loose);
   const deep = 1 + (home[h + 2]! - 1) * (1 - most * 0.35);
-  const away = spot[2] * loose * (1 + (0.34 - 1) * near);
+  const away = spot[2] * loose * (1 + (TIGHT - 1) * near);
   const x = spot[0] + (home[h]! - spot[0]) * deep + home[d]! * away;
   const y = spot[1] + (home[h + 1]! - spot[1]) * deep + home[d + 1]! * away;
   const distance = eye[2] - (spot[2] * (1 - deep) + home[d + 2]! * away);

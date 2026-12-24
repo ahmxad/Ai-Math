@@ -17,6 +17,8 @@ export function paint(
   pose: Pose,
   screen: Screen,
   quiet: readonly [number, number],
+  /** The creature, and the sheet with its eight bodies. */
+  lamp: { readonly x: number; readonly y: number; readonly size: number; readonly body: number; readonly sheet: HTMLImageElement } | null,
 ): void {
   const pixels = Math.min(devicePixelRatio, 2);
   const [width, height] = [Math.round(screen.width * pixels), Math.round(screen.height * pixels)];
@@ -84,15 +86,15 @@ export function paint(
     const { lit, near, mark, seed, x, y, unit, level } = shard;
     const tint = mix(tints[level]!, WHITE, (seed - 0.5) * 0.24 + mark * 0.4);
     const flash = flashes[level]!;
-    const show = isDay ? 0.4 + 0.6 * near : 0.3 + 0.7 * near;
+    const show = isDay ? 0.4 + 0.6 * near : 0.35 + 0.65 * near;
     const reach = unit * 0.05;
     const fill = c.createLinearGradient(x - reach, y - reach, x + reach, y + reach);
     if (isDay) {
       fill.addColorStop(0, css(mix(tint, WHITE, 0.35), (0.16 + 0.6 * lit) * show));
       fill.addColorStop(1, css(mix(tint, [0, 0.05, 0.08], 0.16), (0.2 + 0.68 * lit) * show));
     } else {
-      fill.addColorStop(0, css(mix(mix(ground, tint, 0.22), mix(tint, WHITE, 0.3), lit), show * (0.55 + 0.45 * lit)));
-      fill.addColorStop(1, css(mix(mix(ground, tint, 0.1), mix(tint, ground, 0.25), lit), show * (0.55 + 0.45 * lit)));
+      fill.addColorStop(0, css(mix(mix(ground, tint, 0.42), mix(tint, WHITE, 0.3), lit), show * (0.65 + 0.35 * lit)));
+      fill.addColorStop(1, css(mix(mix(ground, tint, 0.2), mix(tint, ground, 0.25), lit), show * (0.65 + 0.35 * lit)));
     }
     outline(c, shard);
     c.fillStyle = fill;
@@ -100,7 +102,7 @@ export function paint(
     // The slanted rim: light on one side, the other colour of the glass on the other.
     outline(c, shard, 0.88);
     c.lineWidth = Math.min(1.4, Math.max(0.4, unit * 0.004));
-    c.strokeStyle = seed > 0.45 ? css(mix(tint, WHITE, 0.72), show * (0.12 + 0.5 * lit)) : css(flash, show * (0.14 + 0.42 * lit));
+    c.strokeStyle = seed > 0.45 ? css(mix(tint, WHITE, 0.72), show * (0.3 + 0.32 * lit)) : css(flash, show * (0.34 + 0.22 * lit));
     c.stroke();
   }
   // Below the picture there is plain ground, where words stand.
@@ -109,4 +111,17 @@ export function paint(
   fade.addColorStop(1, css(ground));
   c.fillStyle = fade;
   c.fillRect(0, quiet[0] * screen.height, screen.width, screen.height);
+  if (!lamp) return;
+  const { x, y, size, body, sheet } = lamp;
+  const glow = c.createRadialGradient(x, y, 0, x, y, size);
+  glow.addColorStop(0, isDay ? css([0, 0.05, 0.08], 0.16) : css(mix(tints[body]!, [1, 0.8, 0.5], 0.5), 0.55));
+  glow.addColorStop(1, css(isDay ? [0, 0.05, 0.08] : tints[body]!, 0));
+  c.save();
+  // By day it throws a flat shadow, at night it gives light.
+  if (isDay) c.setTransform(pixels, 0, 0, pixels * 0.16, 0, (y + size * 0.4 - y * 0.16) * pixels);
+  c.fillStyle = glow;
+  c.fillRect(x - size, y - size, size * 2, size * 2);
+  c.restore();
+  const cell = sheet.naturalHeight;
+  c.drawImage(sheet, body * cell, 0, cell, cell, x - size / 2, y - size / 2, size, size);
 }

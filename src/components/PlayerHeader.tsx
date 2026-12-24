@@ -16,7 +16,7 @@ export function PlayerHeader(props: {
   readonly children?: JSX.Element;
 }) {
   return (
-    <header class="sticky top-0 z-10 bg-ground pt-[env(safe-area-inset-top)]">
+    <header class={['sticky top-0 z-10 pt-[env(safe-area-inset-top)]', { 'bg-ground': props.share < 1 }]}>
       <div class="flex h-16 items-center gap-3 px-3">
         <a href={links.home} class="icon-button" aria-label={props.closeLabel}>
           <Icon name="close" />

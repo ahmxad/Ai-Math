@@ -9,6 +9,7 @@ import { earnBadges } from './services/rewards.ts';
 import { changeStoredProgress, loadProgress } from './services/storage.ts';
 import { applyTheme, savedTheme } from './services/theme.ts';
 import { CurriculumContext } from './state/curriculum.ts';
+import { stage } from './world/stage.ts';
 import { createProgressState, ProgressContext, type ProgressChange } from './state/progress.ts';
 
 applyTheme(savedTheme());
@@ -44,3 +45,10 @@ render(
   ),
   document.getElementById('world')!,
 );
+
+// The first load stays until the glass hangs, but nobody waits for the glass alone.
+const first = document.getElementById('first');
+void Promise.race([stage.isUp, new Promise(done => setTimeout(done, 1500))]).then(() => {
+  first?.classList.add('gone');
+  setTimeout(() => first?.remove(), 600);
+});

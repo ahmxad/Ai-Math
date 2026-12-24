@@ -130,7 +130,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
   return (
     <main class="flex-1 px-5 pb-10">
       <Stage
-        class="-mx-5 h-[42svh] min-h-52"
+        class="-mx-5 -mt-8 h-[44svh] min-h-52"
         {...(distance() === 'course' || !part() ? {} : { run })}
         label="The pieces of glass of this lesson are lit."
         body={Math.max(0, level())}
@@ -138,7 +138,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
       />
       <span ref={lamp} class="mx-auto -mt-4 block size-20" aria-hidden="true" />
       <h1 ref={heading} tabindex="-1" class="mt-2 text-center text-title">
-        {completed() === 'course' ? 'You can read the whole formula' : 'Lesson finished'}
+        {HEADING[completed() ?? 'lesson']}
       </h1>
       <Show when={completed()}>
         {what => <p class="mt-2 text-center text-lg font-semibold text-primary">{SAYS[what()](part(), units[level()])}</p>}
@@ -230,8 +230,9 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
   );
 }
 
+const HEADING = { course: 'You can read the whole formula', level: 'Level finished', part: 'Unit finished', lesson: 'Lesson finished' } as const;
 const SAYS: Readonly<Record<'course' | 'level' | 'part', (part: CoursePart | undefined, level: CurriculumUnit | undefined) => string>> = {
   course: () => 'Every piece of glass is lit.',
-  level: (part, level) => `Level finished: ${level?.unit.metadata.title}. It lit ${(part && formulaPart(part.unitId)?.name) ?? 'its part of the formula'}.`,
-  part: part => `Unit finished: ${part?.title}.`,
+  level: (part, level) => `${level?.unit.metadata.title}. You lit ${(part && formulaPart(part.unitId)?.name) ?? 'its part of the formula'}.`,
+  part: part => `${part?.title}.`,
 };

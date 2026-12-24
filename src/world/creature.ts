@@ -11,7 +11,7 @@ float cap(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 q=p-a,d=b-a;float h=clamp
 float spk(vec3 p,float f){vec3 q=p;q.xz*=r2(T*.25);q.xy*=r2(.5);vec3 s=sin(q*f);float n=s.x*s.y*s.z;float m=sin(q.x*f+q.y*f)*sin(q.y*f-q.z*f)*.5;return pow(clamp(abs(n)+max(m,0.)*.5,0.,1.),1.6);}
 float form(float i,vec3 p){
  float l=length(p);
- if(i<.5)return l-.80-.045*sin(p.y*5.+T*2.)-.03*sin(p.x*4.-T*1.3);
+ if(i<.5){float sway=.10*sin(T*1.7+p.y*2.);vec3 q=p+vec3(sway*max(p.y,0.),.12,0.);return sm(length(q)-.78-.02*sin(q.x*5.-T*1.6),cap(q,vec3(0.,.35,0.),vec3(-.06,1.32,0.),.5,.02),.34)*.85;}
  if(i<1.5)return (l-.86-.085*sin(p.y*13.-T*3.+sin(p.x*3.+T)))*.62;
  if(i<2.5){float d=l-.66-.02*sin(T*2.+p.x*6.);for(int k=0;k<5;k++){float f=float(k),a=f*1.2566+.35+.12*sin(T*.9+f*2.);vec3 v=vec3(cos(a),sin(a),.25*sin(f*2.+T*.5));float len=1.12+.1*sin(T*1.3+f*1.7);d=sm(d,cap(p,v*.4,v*len,.24,.045),.3);}return d*.8;}
  if(i<3.5){vec3 q=p;q.xy*=r2(.35+.25*sin(T*.6));q.yz*=r2(.6+T*.35);q.xz*=r2(.7+T*.25);vec3 a=abs(q);float d=length(max(a-.5,0.))-.2;
@@ -37,6 +37,6 @@ void main(){ vec2 w=(gl_FragCoord.xy/R*2.-1.)*1.62; o=vec4(0.); if(length(w)>1.6
  else { float hot=pow(max(n.z,0.),1.5); vec3 fire=mix(G,vec3(1.,.96,.88),.25+.6*hot); c=fire*(.42+.62*hot)+c*.62+film*f*.35+F*f*.30; c*=mix(.45,1.,AWAKE); }
  float open=AWAKE*mix(1.,.06,step(.972,fract(T*.23)));
  for(int k=0;k<2;k++){ vec2 q=w-vec2(0.,.08)-vec2(k==0?-.23:.23,0.); float ball=length(q*vec2(1.,.82/max(open,.07)))-.165, m=1.-smoothstep(-.02,.02,ball);
-  vec2 look=E*min(1.,1./max(length(E),.01))*.072; float pupil=length(q-look)-.092; vec3 eye=mix(vec3(.015,.02,.025),vec3(1.,.995,.98)*(1.-.25*smoothstep(.02,.16,length(q-vec2(-.03,.05)))),smoothstep(-.02,.02,pupil));
+  vec2 look=E*min(1.,1./max(length(E),.01))*.072; float pupil=length(q-look)-.092; vec3 eye=mix(vec3(.015,.02,.025),vec3(1.,.995,.98)*(1.-.12*smoothstep(.02,.16,length(q-vec2(-.03,.05)))),smoothstep(-.02,.02,pupil));
   eye=mix(vec3(1.),eye,smoothstep(-.012,.012,length(q-look-vec2(-.03,.035))-.026)); eye=mix(vec3(.02,.03,.035),eye,step(.1,open)); c=mix(c,eye,m); }
  o=vec4(min(c,vec3(1.)),1.); }`;

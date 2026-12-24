@@ -16,7 +16,9 @@ vec4 state(int id){return texelFetch(STATE,ivec2(id%64,id/64),0);}
 vec3 placed(int id,vec4 h,vec4 s,out float size){
   vec4 d=drift(id); float loose=(1.-s.x)*DRIFT, most=min(1.,loose); float deep=mix(1.,h.z,1.-most*.35);
   vec3 p=A+(vec3(h.xy,0.)-A)*deep; size=mix(deep,1.,most*.6);
-  p+=d.xyz*A.z*loose*mix(1.,.34,s.y)+d.zxy*A.z*STORM*.5; return p; }
+  p+=d.xyz*A.z*loose*mix(1.,.22,s.y)+d.zxy*A.z*STORM*.5;
+  // A piece just in front of the eye would hide everything else, so it becomes small.
+  size*=mix(smoothstep(.12,.62,(C.z-p.z)/A.z),1.,s.x*s.y); return p; }
 vec4 project(vec3 p){ float d=C.z-p.z; vec2 at=VIEW.z*(p.xy-C.xy)+VIEW.xy*d; float n=.03*A.z,f=24.*A.z; return vec4(at*U,d*(f+n)/(f-n)-2.*f*n/(f-n),d); }
 mat3 turn(vec3 x,float a){ float c=cos(a),s=sin(a); vec3 t=(1.-c)*x; return mat3(t.x*x.x+c,t.x*x.y+s*x.z,t.x*x.z-s*x.y,t.x*x.y-s*x.z,t.y*x.y+c,t.y*x.z+s*x.x,t.x*x.z+s*x.y,t.y*x.z-s*x.x,t.z*x.z+c); }
 `;
@@ -110,7 +112,7 @@ export const FINISH_FRAGMENT = `${HEAD}
 uniform sampler2D SCENE, BLOOM, BLOOM2, BODY; uniform vec4 SPOT; uniform vec2 R, QUIET; uniform vec3 GROUND; uniform float DAY, RICH; out vec4 o;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){ vec2 uv=gl_FragCoord.xy/R; vec3 c=texture(SCENE,uv).rgb;
-  if(DAY<.5){ c+=(texture(BLOOM,uv).rgb*.34+texture(BLOOM2,uv).rgb*.42)*RICH;
+  if(DAY<.5){ c+=(texture(BLOOM,uv).rgb*.46+texture(BLOOM2,uv).rgb*.60)*RICH;
     // Bright light keeps its colour instead of turning white.
     float m=max(c.r,max(c.g,c.b)); c*=mix(1.,(1.-exp(-m*1.7))/max(m,.001),smoothstep(.6,1.1,m)); }
   float y=1.-uv.y; c=mix(c,GROUND,smoothstep(QUIET.x,QUIET.y,y));
