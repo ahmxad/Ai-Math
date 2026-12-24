@@ -64,15 +64,16 @@ test('a backup of version 0 is brought up to date without losing anything', () =
       migrations: [
         { fromVersion: 0, toVersion: 1, migratedAt: later.toISOString() },
         { fromVersion: 1, toVersion: 2, migratedAt: later.toISOString() },
+        { fromVersion: 2, toVersion: 3, migratedAt: later.toISOString() },
       ],
     },
   });
 });
 
 test('whoever finished the lesson that was split has finished the lessons that replace it', () => {
-  const migrate = (nodes: object) => {
+  const migrate = (nodes: object, schemaVersion = 1) => {
     const file = JSON.parse(exportProgress(learned, now));
-    file.progress.schemaVersion = 1;
+    file.progress.schemaVersion = schemaVersion;
     file.progress.nodes = nodes;
     const result = importProgress(JSON.stringify(file), now);
     if (!result.ok) throw new Error(result.detail);
@@ -89,6 +90,10 @@ test('whoever finished the lesson that was split has finished the lessons that r
   });
   expect(migrate({ 'node.slope-of-a-curve': started })).toEqual({ 'node.slope-of-a-curve': started });
   expect(migrate({ 'node.adding': finished })).toEqual({ 'node.adding': finished });
+
+  const squares = 'node.memory-of-squares';
+  expect(migrate({ [squares]: finished }, 2)).toEqual({ [squares]: finished, 'node.fair-start': finished });
+  expect(migrate({ [squares]: started }, 2)).toEqual({ [squares]: started });
 });
 
 test('a version that never existed is refused', () => {
