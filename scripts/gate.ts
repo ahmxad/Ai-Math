@@ -9,7 +9,8 @@
  *     compares the answers of the solver with the answer key
  *   npm run gate -- record <commit> <solver|examiner|beginner> "<what was found>" <lesson-slug[:steps][=result] ...>
  *     saves a finished review in docs/reviews, such as: record 1a2b3c4 examiner "One Low" machine:3,5 machine:7=low
- *     without steps: the whole lesson. The result is good, low, medium, high or critical, and good when left out
+ *     without steps: the whole lesson; the step "page" is the title, the last page and the symbol help. The result is
+ *     good, low, medium, high or critical, and good when left out
  *   npm run check:reviews
  *     lists every question, and for the beginner every text, that changed since its last review, and fails while there is one
  */
@@ -316,7 +317,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const paths = readdirSync('src/content/lessons', { recursive: true, encoding: 'utf8' });
     const reviewed: Record<string, Record<string, { version: string; result: string }>> = {};
     for (const part of parts) {
-      const [, slug, steps, result = 'good'] = /^([a-z0-9-]+)(?::([\d,]+))?(?:=(\w+))?$/.exec(part) ?? [];
+      const [, slug, steps, result = 'good'] = /^([a-z0-9-]+)(?::((?:\d+|page)(?:,(?:\d+|page))*))?(?:=(\w+))?$/.exec(part) ?? [];
       if (!RESULTS.includes(result)) throw new Error(`The result is ${RESULTS.join(', ')}, not ${result}`);
       const path = paths.find(path => path.split('/').at(-1) === `${slug}.json`);
       if (!slug || !path) throw new Error(`There is no lesson in ${part}`);
@@ -325,7 +326,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const symbols = symbol ? [JSON.parse(git('show', `${commit}:src/content/glossary/${symbol}.json`)) as SymbolEntry] : [];
       const all = partsFor(reviewer, lesson, symbols);
       const read = steps?.split(',').map(number => {
-        const part = all.find(({ id }) => id === lesson.steps[Number(number) - 1]?.id);
+        const part = all.find(({ id }) => id === (number === 'page' ? 'page' : lesson.steps[Number(number) - 1]?.id));
         if (!part) throw new Error(`${slug}, step ${number} is not for the ${reviewer}`);
         return part;
       });
