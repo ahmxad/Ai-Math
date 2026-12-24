@@ -26,19 +26,35 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/\\mathbb\{E\}/g, '\\expected'],
   [/\\mathcal\{B\}/g, '\\batch'],
   [/\\hat\{y\}/g, '\\prediction'],
+  // The curly O of some papers and the plain one of others count the same work.
+  [/\\mathcal\{O\}/g, 'O'],
+  [/(?:D|\\mathbb\{D\})_\{\\mathrm\{KL\}\}/g, '\\kl'],
+  // Tokens before place t, or from 1 to T. The small sign compares nothing.
+  [/_\{(?:<\w|\w:\w)\}/g, '_\\range'],
+  // A number of an example, neither a power nor a calculation.
+  [/\^\{\(\w\)\}/g, '\\example'],
+  // Only with small letters below, and no bar on top, alpha is a share of attention.
+  [/(?<!\\bar\{)\\alpha(?=_)/g, '\\share'],
+  // In bold, epsilon is noise and not a tiny number.
+  [/\\boldsymbol\{\\epsilon\}/g, '\\noise'],
+  // Around a set or a text, the lines count. Around a number, they take away the sign.
+  [/\\lvert(?= *(?:\\mathcal|S|y \\rvert))/g, '\\size'],
 ];
 
 const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.replaceAll(whole, token), latex).match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
 
 /** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. A raised capital letter is a label. */
-const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])/g;
+const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z*])/g;
 
 /** Letters of a word, the events in `P(A, B)` and the bracket after an E look like symbols that they are not. */
-const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{[^{}]*\})?)\[/g;
+const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?)\[|(?<=\\mathbb\{D\}_\{\\mathrm\{KL\}\})\[/g;
+
+/** The transposed table of older papers: a raised T behind a capital letter. */
+export const RAISED_T = /(?<=[A-Z])\^(?:T(?![a-zA-Z])|\{T\})/g;
 
 /** The symbols that appear in a formula, in the order given. */
 export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): SymbolEntry[] {
-  const formula = tokens(latex.replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')).join(' ');
+  const formula = tokens(latex.replace(RAISED_T, '^{\\top}').replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')).join(' ');
   return symbols.filter(symbol =>
     (symbol.foundIn ?? [symbol.latex]).some(piece => ` ${formula} `.includes(` ${tokens(piece).join(' ')} `)),
   );
@@ -47,6 +63,7 @@ export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): Symbo
 /** Every formula in a step that the learner sees before answering. */
 export function formulasIn(step: LessonStep): string[] {
   const own = 'latex' in step && step.latex ? [step.latex] : [];
+  const shown = step.visual.kind === 'equation' ? step.visual.lines.map(({ latex }) => latex) : [];
   const lines = step.type === 'spot-error' ? step.lines.map(({ latex }) => latex) : [];
   const texts = [
     step.prompt,
@@ -56,5 +73,5 @@ export function formulasIn(step: LessonStep): string[] {
     ...(step.type === 'match-pairs' ? step.pairs.flatMap(({ left, right }) => [left, right]) : []),
   ];
   const inline = texts.flatMap(parseText).flatMap(part => ('latex' in part ? [part.latex] : []));
-  return [...own, ...lines, ...inline];
+  return [...own, ...shown, ...lines, ...inline];
 }

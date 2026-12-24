@@ -79,6 +79,26 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\lim_{h \\to 0} (6 + h) = 6', 'the limit, as h goes to 0, of, open bracket, 6 plus h, close bracket equals 6'],
     ['\\frac{\\partial f}{\\partial w_1}', 'partial f, partial w sub 1'],
     ['\\nabla f = [4, 3]', 'the gradient of f equals the vector 4, 3'],
+    ['\\nabla_\\theta L(\\theta)', 'the gradient, for theta, of L of theta'],
+    ['\\lVert v \\rVert_2^2', 'the squared 2 norm of v'],
+    ['\\lVert v \\rVert^2', 'the squared length of v'],
+    ['\\lvert S \\rvert = 3', 'the size of S equals 3'],
+    ['x^{(3)}_2', 'x example 3 sub 2'],
+    ['x_{1:T}', 'x sub 1 to T'],
+    ['\\mathbf{x} \\in \\mathbb{R}^d', 'bold x is in R d'],
+    ['\\theta^* = \\argmin_\\theta L(\\theta)', 'theta star equals the arg min, over theta, of L of theta'],
+    ['\\hat{m}_t \\coloneqq \\bar{\\alpha}_t', 'm hat sub t is defined as alpha bar sub t'],
+    ['D_{\\mathrm{KL}}(p \\,\\|\\, q)', 'the K L divergence of p and q'],
+    ['\\operatorname{softmax}(QK^T)', 'softmax of, open bracket, Q K transposed, close bracket'],
+    ['\\min(d, k)', 'the smaller of d and k'],
+    [
+      '\\max_{\\Phi} \\sum_{(x,y) \\in \\mathcal{Z}} \\sum_{t=1}^{\\lvert y \\rvert} \\log(P_\\Phi(y_t \\mid x, y_{<t}))',
+      'the largest value, over Phi, of the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket',
+    ],
+    [
+      '\\mathbb{E}_{t, \\mathbf{x}_0}[\\lVert \\boldsymbol{\\epsilon} - \\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_0, t) \\rVert^2]',
+      'the expected value, where t, bold x sub 0, of the squared length of bold epsilon minus bold epsilon sub theta of bold x sub 0 and t',
+    ],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);
 });
