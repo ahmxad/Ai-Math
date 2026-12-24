@@ -187,7 +187,7 @@
         },
         {
           "id": "stop",
-          "label": "the full stop",
+          "label": "“calls” and the full stop",
           "correct": false,
           "feedback": {
             "explanation": "The sentence is not complete yet.",
@@ -229,7 +229,7 @@
     {
       "id": "step.last-only",
       "type": "fill-number",
-      "prompt": "A model sees only the last token, “calls”. In half of these sentences Mia comes first, in the other half Tom. Which chance fits best for “Tom” as the next token?",
+      "prompt": "A model sees only the last token, “calls”. It has learned from $7$ such sentences with Mia first, and $3$ with Tom first. Which chance fits best for “Tom” as the next token?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
@@ -243,11 +243,23 @@
       },
       "answer": {
         "op": "rat",
-        "num": 1,
-        "den": 2
+        "num": 7,
+        "den": 10
       },
       "notation": "decimal",
       "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.3$ is how often Tom comes first.",
+            "misconception": "You may have taken the number beside the name “Tom”.",
+            "hint": "Who is called when Mia comes first?"
+          }
+        },
         {
           "value": {
             "op": "rat",
@@ -263,32 +275,20 @@
         {
           "value": {
             "op": "rat",
-            "num": 0,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "Then it would always be wrong when Mia comes first.",
-            "misconception": "You may have thought of “Tom calls” only.",
-            "hint": "The model cannot see the first name. How often is “Tom” right?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 2,
+            "num": 5,
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.2$ gives each of the five tokens the same.",
-            "misconception": "You may have thought that all tokens fit.",
-            "hint": "Which tokens can follow a verb in this language?"
+            "explanation": "$0.5$ would fit if both came first equally often.",
+            "misconception": "You may have thought that not knowing means one half.",
+            "hint": "How often is “Tom” the right next token?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the best chance.",
         "misconception": "The model cannot see who comes first.",
-        "hint": "How many tokens can follow “calls”, and how often is each one right?"
+        "hint": "In how many of these sentences does “Tom” come after “calls”?"
       },
       "check": {
         "kind": "numeric",
@@ -296,7 +296,7 @@
           "op": "div",
           "left": {
             "op": "rat",
-            "num": 1,
+            "num": 7,
             "den": 1
           },
           "right": {
@@ -304,12 +304,12 @@
             "args": [
               {
                 "op": "rat",
-                "num": 1,
+                "num": 7,
                 "den": 1
               },
               {
                 "op": "rat",
-                "num": 1,
+                "num": 3,
                 "den": 1
               }
             ]
@@ -317,11 +317,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 1,
-          "den": 2
+          "num": 7,
+          "den": 10
         }
       },
-      "whyCorrect": "One half of the sentences go on with “Tom”, the other half with “Mia”. Without looking back, $0.5$ is the best guess."
+      "whyCorrect": "When Mia comes first, “Tom” comes next. That is so in $7$ of $10$ sentences. Without looking back, $0.7$ is the best guess."
     },
     {
       "id": "step.again",

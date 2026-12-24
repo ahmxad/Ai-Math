@@ -136,16 +136,16 @@
     {
       "id": "step.head-two",
       "type": "mcq",
-      "prompt": "The text is “Tom helps Mia”. From which token does “Mia” take the most in head $2$?",
+      "prompt": "The text is “Tom helps Tom”. From which token does the last “Tom” take the most in head $2$?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Tom helps Mia”. The number of each token in the text. Tom: 2. helps: 4. Mia: 1.",
+        "altText": "The text is “Tom helps Tom”. The number of each token in the text. Tom: 2. helps: 4. Tom: 2.",
         "interactive": false,
         "texts": [
           [
             "Tom",
             "helps",
-            "Mia"
+            "Tom"
           ]
         ],
         "tables": [
@@ -165,26 +165,26 @@
         },
         {
           "id": "itself",
-          "label": "from “Mia”",
+          "label": "from itself",
           "correct": false,
           "feedback": {
-            "explanation": "“Mia” stands at the end. Its key is below zero there.",
+            "explanation": "It stands at the end. Its key is below zero there.",
             "misconception": "You may have thought that a token fits itself best.",
             "hint": "Which place gets the highest key in head $2$?"
           }
         },
         {
           "id": "right",
-          "label": "from “Tom”",
+          "label": "from the first “Tom”",
           "correct": true
         },
         {
           "id": "equal",
-          "label": "from all three the same",
+          "label": "the same from both names",
           "correct": false,
           "feedback": {
-            "explanation": "The three keys are different.",
-            "misconception": "You may have thought that equal queries give equal shares.",
+            "explanation": "The two names have different keys, because their places are different.",
+            "misconception": "You may have thought that the same token always has the same key.",
             "hint": "Which place gets the highest key in head $2$?"
           }
         }
@@ -193,7 +193,7 @@
         "kind": "conceptual",
         "rationale": "The question asks what head $2$ looks at. Nothing is calculated."
       },
-      "whyCorrect": "Head $2$ looks at the start of the text. There stands “Tom”."
+      "whyCorrect": "Head $2$ looks at the start of the text. There stands the first “Tom”."
     },
     {
       "id": "step.explore",
@@ -303,7 +303,7 @@
     {
       "id": "step.why-more",
       "type": "mcq",
-      "prompt": "Why can one head with larger tables not replace two heads?",
+      "prompt": "What do two heads give a token that one larger head does not?",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. A 1, rounded. Mia: 1, 0, 0. calls: 0.95, 0.05, 0. Tom: 0.11, 0.79, 0.11.",
@@ -326,45 +326,45 @@
       "choices": [
         {
           "id": "right",
-          "label": "One head has only one row of shares for each token.",
+          "label": "two rows of shares, not one",
           "correct": true
         },
         {
-          "id": "slow",
-          "label": "Large tables cannot be multiplied.",
+          "id": "values",
+          "label": "values with more entries",
           "correct": false,
           "feedback": {
-            "explanation": "They can, it only takes longer.",
-            "misconception": "You may have thought of the time.",
-            "hint": "What does a head give to each token before the values are mixed?"
+            "explanation": "One larger head can have longer values too.",
+            "misconception": "You may have thought only of the size.",
+            "hint": "What does each head work out before it mixes the values?"
           }
         },
         {
-          "id": "words",
-          "label": "One head can read only one token.",
+          "id": "hidden",
+          "label": "a look at hidden tokens",
           "correct": false,
           "feedback": {
-            "explanation": "A head reads all tokens that are not hidden.",
-            "misconception": "You may have thought that each head has its own token.",
-            "hint": "What does a head give to each token before the values are mixed?"
-          }
-        },
-        {
-          "id": "mask",
-          "label": "One head cannot use the mask.",
-          "correct": false,
-          "feedback": {
-            "explanation": "Each head can use the mask.",
+            "explanation": "The mask holds for every head.",
             "misconception": "You may have linked the mask to the number of heads.",
-            "hint": "What does a head give to each token before the values are mixed?"
+            "hint": "What does each head work out before it mixes the values?"
+          }
+        },
+        {
+          "id": "tokens",
+          "label": "more tokens to collect from",
+          "correct": false,
+          "feedback": {
+            "explanation": "Each head reads the same tokens.",
+            "misconception": "You may have thought that the heads divide the text.",
+            "hint": "What does each head work out before it mixes the values?"
           }
         }
       ],
       "verification": {
         "kind": "conceptual",
-        "rationale": "The question asks for the reason. Nothing is calculated."
+        "rationale": "The question asks what a second head adds. Nothing is calculated."
       },
-      "whyCorrect": "With one row of shares there is only one mix. A second head can choose other shares for the same token."
+      "whyCorrect": "Each head has its own row of shares for the token. So one head can look at the verb, and the other one at the start."
     },
     {
       "id": "step.split",

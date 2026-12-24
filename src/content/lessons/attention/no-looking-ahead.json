@@ -370,9 +370,9 @@
       ]
     },
     {
-      "id": "step.first-row",
+      "id": "step.second-row",
       "type": "mcq",
-      "prompt": "A text has $4$ tokens. Which shares does the first token have, with the mask?",
+      "prompt": "A text has $4$ tokens. Which shares can the second token have, with the mask?",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
@@ -487,14 +487,14 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Three of these tokens come later.",
-            "misconception": "You may have thought that the first token has no wish.",
-            "hint": "Which tokens may the first one see?"
+            "explanation": "Two of these tokens come later.",
+            "misconception": "You may have forgotten the mask.",
+            "hint": "Which tokens may the second one see?"
           }
         },
         {
           "id": "right",
-          "label": "$[1, 0, 0, 0]$",
+          "label": "$[0.7, 0.3, 0, 0]$",
           "value": {
             "op": "add",
             "args": [
@@ -503,8 +503,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 1,
-                    "den": 1
+                    "num": 7,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -525,8 +525,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 0,
-                    "den": 1
+                    "num": 3,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -591,8 +591,8 @@
           "correct": true
         },
         {
-          "id": "none",
-          "label": "$[0, 0, 0, 0]$",
+          "id": "part",
+          "label": "$[0.4, 0.2, 0, 0]$",
           "value": {
             "op": "add",
             "args": [
@@ -601,8 +601,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 0,
-                    "den": 1
+                    "num": 4,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -623,8 +623,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 0,
-                    "den": 1
+                    "num": 2,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -688,14 +688,14 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The shares in a row always make $1$.",
-            "misconception": "You may have thought that there is nothing to collect.",
-            "hint": "May a token collect from itself?"
+            "explanation": "These make only $0.6$ together.",
+            "misconception": "You may have deleted the later shares after softmax.",
+            "hint": "What do the shares of a row make together?"
           }
         },
         {
-          "id": "last",
-          "label": "$[0, 0, 0, 1]$",
+          "id": "later",
+          "label": "$[0, 0.2, 0.3, 0.5]$",
           "value": {
             "op": "add",
             "args": [
@@ -726,8 +726,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 0,
-                    "den": 1
+                    "num": 2,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -748,8 +748,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 0,
-                    "den": 1
+                    "num": 3,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -770,8 +770,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 1,
-                    "den": 1
+                    "num": 5,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -791,9 +791,9 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The last token comes later. It is hidden.",
+            "explanation": "Here the token looks at later ones.",
             "misconception": "You may have turned the direction around.",
-            "hint": "Which tokens may the first one see?"
+            "hint": "Which tokens may the second one see?"
           }
         }
       ],
@@ -809,8 +809,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 1,
-                    "den": 1
+                    "num": 7,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -830,9 +830,17 @@
                 "op": "mul",
                 "args": [
                   {
-                    "op": "rat",
-                    "num": 0,
-                    "den": 1
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 7,
+                      "den": 10
+                    }
                   },
                   {
                     "op": "pow",
@@ -902,8 +910,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 1,
-                    "den": 1
+                    "num": 7,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -924,8 +932,8 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 0,
-                    "den": 1
+                    "num": 3,
+                    "den": 10
                   },
                   {
                     "op": "pow",
@@ -989,7 +997,7 @@
           }
         }
       },
-      "whyCorrect": "The first token sees only itself. So its whole share goes there, whatever its score is."
+      "whyCorrect": "The second token sees the first one and itself. The other two shares are $0$, and the row still makes $1$."
     },
     {
       "id": "step.explore",

@@ -26,6 +26,7 @@
   ],
   "introducesSymbolId": "symbol.embeddings",
   "usesSymbolIds": [
+    "symbol.brackets",
     "symbol.decimal-point",
     "symbol.dot-product",
     "symbol.dot",
@@ -77,7 +78,7 @@
     {
       "id": "step.ann",
       "type": "fill-number",
-      "prompt": "A new token “Ann” gets the vector $[4, 0, 3, 1]$. What is its dot product with “Mia”, $[2, 0, 1, 0]$?",
+      "prompt": "A new token “Ann” gets the vector $[5, 0, 3, 1]$. What is its dot product with “Mia”, $[2, 0, 1, 0]$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -91,32 +92,20 @@
       },
       "answer": {
         "op": "rat",
-        "num": 11,
+        "num": 13,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 12,
+            "num": 14,
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ counts the last $1$ as well.",
+            "explanation": "$14$ counts the last $1$ as well.",
             "misconception": "You may have treated $1 \\cdot 0$ as $1$.",
             "hint": "What is a number multiplied by $0$?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 8,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$8$ is only the first product.",
-            "misconception": "You may have stopped after the first place.",
-            "hint": "Which other place has no zero?"
           }
         },
         {
@@ -126,9 +115,21 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ uses a wrong pair.",
-            "misconception": "You may have multiplied entries at different places.",
-            "hint": "The third entry of “Ann” belongs to the third entry of “Mia”."
+            "explanation": "$10$ is only the first product.",
+            "misconception": "You may have stopped after the first place.",
+            "hint": "Which other place has no zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the sum of all entries.",
+            "misconception": "You may have added where you had to multiply.",
+            "hint": "What do you do with two entries at the same place?"
           }
         }
       ],
@@ -147,7 +148,7 @@
               "args": [
                 {
                   "op": "rat",
-                  "num": 4,
+                  "num": 5,
                   "den": 1
                 },
                 {
@@ -176,11 +177,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 11,
+          "num": 13,
           "den": 1
         }
       },
-      "whyCorrect": "The products are $8$, $0$, $3$ and $0$. Together they make $11$."
+      "whyCorrect": "The products are $10$, $0$, $3$ and $0$. Together they make $13$."
     },
     {
       "id": "step.all-pairs",
@@ -397,7 +398,7 @@
     {
       "id": "step.cosine",
       "type": "fill-number",
-      "prompt": "What is the cosine of $[3, 4]$ and $[4, 3]$? Both vectors have the length $5$.",
+      "prompt": "What is the cosine of $[3, 4]$ and $[-3, 4]$? Both vectors have the length $5$.",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
@@ -411,7 +412,7 @@
       },
       "answer": {
         "op": "rat",
-        "num": 96,
+        "num": 28,
         "den": 100
       },
       "notation": "decimal",
@@ -419,11 +420,23 @@
         {
           "value": {
             "op": "rat",
-            "num": 24,
+            "num": 1,
             "den": 1
           },
           "feedback": {
-            "explanation": "$24$ is the dot product.",
+            "explanation": "$1$ is $25$ divided by $25$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $3 \\cdot (-3)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is the dot product.",
             "misconception": "You may have forgotten to divide by the lengths.",
             "hint": "A cosine is never above $1$. What do you divide by?"
           }
@@ -431,11 +444,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 48,
+            "num": 14,
             "den": 10
           },
           "feedback": {
-            "explanation": "$4.8$ is $24$ divided by $5$.",
+            "explanation": "$1.4$ is $7$ divided by $5$.",
             "misconception": "You may have divided by one length only.",
             "hint": "A cosine is never above $1$. How many lengths are there?"
           }
@@ -443,11 +456,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 24,
+            "num": 7,
             "den": 10
           },
           "feedback": {
-            "explanation": "$2.4$ is $24$ divided by $10$.",
+            "explanation": "$0.7$ is $7$ divided by $10$.",
             "misconception": "You may have added the two lengths.",
             "hint": "What do you do with the two lengths before you divide?"
           }
@@ -475,7 +488,7 @@
                   },
                   {
                     "op": "rat",
-                    "num": 4,
+                    "num": -3,
                     "den": 1
                   }
                 ]
@@ -490,7 +503,7 @@
                   },
                   {
                     "op": "rat",
-                    "num": 3,
+                    "num": 4,
                     "den": 1
                   }
                 ]
@@ -515,11 +528,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 96,
+          "num": 28,
           "den": 100
         }
       },
-      "whyCorrect": "The dot product is $12 + 12 = 24$, and $5 \\cdot 5$ is $25$. $\\frac{24}{25}$ is $0.96$: almost the same direction."
+      "whyCorrect": "The dot product is $-9 + 16 = 7$, and $5 \\cdot 5$ is $25$. $\\frac{7}{25}$ is $0.28$: the two directions are not very similar."
     },
     {
       "id": "step.which-entry",
@@ -582,7 +595,7 @@
       "fallbackFeedback": {
         "explanation": "With this $a$ the dot product is not $1$.",
         "misconception": "One product is known, the other one has the $a$.",
-        "hint": "The first product is $4$. Solve $4 + a = 1$."
+        "hint": "The first product is $4$. What must the third product be?"
       },
       "check": {
         "kind": "equation",

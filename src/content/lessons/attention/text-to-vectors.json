@@ -97,7 +97,7 @@
     {
       "id": "step.differ",
       "type": "mcq",
-      "prompt": "At which place are the vectors of “Mia” and “Tom” different?",
+      "prompt": "At which place are the vectors of “Mia” and “helps” the same?",
       "visual": {
         "kind": "mini-transformer",
         "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
@@ -119,32 +119,32 @@
           "label": "only at the first place",
           "correct": false,
           "feedback": {
-            "explanation": "There both have $2$, because both are names.",
-            "misconception": "You may have thought that the first place holds the name itself.",
+            "explanation": "There “Mia” has $2$, and “helps” has $0$.",
+            "misconception": "You may have looked at the two names.",
+            "hint": "Compare the two rows, place by place."
+          }
+        },
+        {
+          "id": "third",
+          "label": "only at the third place",
+          "correct": false,
+          "feedback": {
+            "explanation": "There “Mia” has $1$, and “helps” has $-1$.",
+            "misconception": "You may have overlooked the minus sign.",
             "hint": "Compare the two rows, place by place."
           }
         },
         {
           "id": "right",
-          "label": "only at the third place",
+          "label": "only at the fourth place",
           "correct": true
         },
         {
-          "id": "fourth",
-          "label": "only at the fourth place",
+          "id": "none",
+          "label": "at no place",
           "correct": false,
           "feedback": {
-            "explanation": "There both have $0$.",
-            "misconception": "You may have looked for the last number.",
-            "hint": "Compare the two rows, place by place."
-          }
-        },
-        {
-          "id": "all",
-          "label": "at all four places",
-          "correct": false,
-          "feedback": {
-            "explanation": "Three of the four places are the same.",
+            "explanation": "One place is the same.",
             "misconception": "You may have thought that different tokens share nothing.",
             "hint": "Compare the two rows, place by place."
           }
@@ -154,7 +154,7 @@
         "kind": "conceptual",
         "rationale": "The entries are compared, and nothing is calculated."
       },
-      "whyCorrect": "“Mia” has $1$ at the third place, and “Tom” has $-1$. Everything else is the same, because both are names."
+      "whyCorrect": "Both have $0$ at the fourth place, because neither is a full stop. At all other places they are different."
     },
     {
       "id": "step.width",
@@ -185,7 +185,7 @@
     {
       "id": "step.table-size",
       "type": "fill-number",
-      "prompt": "A model has $1000$ tokens in its vocabulary and $d = 8$. How many numbers does its table of embeddings hold?",
+      "prompt": "A model has $1000$ tokens in its vocabulary, and $d = 8$. It reads a text of $20$ tokens. How many numbers does its table of embeddings hold?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10000, with a number at every two thousandth step. There are no dots.",
@@ -203,6 +203,18 @@
         "den": 1
       },
       "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 160,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$160$ is $20 \\cdot 8$, the vectors of this text.",
+            "misconception": "You may have counted only the tokens of the text.",
+            "hint": "The table has a row for each token of the vocabulary."
+          }
+        },
         {
           "value": {
             "op": "rat",
@@ -226,23 +238,11 @@
             "misconception": "You may have counted one number for each token.",
             "hint": "How many numbers stand in each row?"
           }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 8,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$8$ is the length of one vector.",
-            "misconception": "You may have counted one token only.",
-            "hint": "How many rows does the table have?"
-          }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not how many numbers the table holds.",
-        "misconception": "The table has one row for each token.",
+        "misconception": "The table has one row for each token of the vocabulary.",
         "hint": "Rows times columns: how many of each are there?"
       },
       "check": {
@@ -268,7 +268,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "There are $1000$ rows with $8$ numbers each. $1000 \\cdot 8$ is $8000$."
+      "whyCorrect": "There are $1000$ rows with $8$ numbers each. $1000 \\cdot 8$ is $8000$. The length of the text does not matter."
     },
     {
       "id": "step.look-up",

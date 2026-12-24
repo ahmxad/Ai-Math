@@ -29,11 +29,14 @@
     "symbol.brackets",
     "symbol.decimal-point",
     "symbol.dot",
+    "symbol.e",
     "symbol.equals",
     "symbol.fraction-bar",
     "symbol.key-size",
     "symbol.keys",
+    "symbol.log",
     "symbol.plus",
+    "symbol.power",
     "symbol.queries",
     "symbol.root",
     "symbol.shape",
@@ -112,7 +115,7 @@
     {
       "id": "step.sort",
       "type": "tap-build",
-      "prompt": "Put the four parts of the calculation in order.",
+      "prompt": "Build the calculation in the right order. Two pieces do not belong to it.",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
@@ -145,7 +148,15 @@
         },
         {
           "id": "divide",
-          "label": "divide by the root"
+          "label": "divide by $\\sqrt{d_k}$"
+        },
+        {
+          "id": "columns",
+          "label": "make shares in every column"
+        },
+        {
+          "id": "whole",
+          "label": "divide by $d_k$"
         }
       ],
       "answers": [
@@ -157,6 +168,32 @@
         ]
       ],
       "mistakes": [
+        {
+          "order": [
+            "compare",
+            "whole",
+            "shares",
+            "mix"
+          ],
+          "feedback": {
+            "explanation": "The formula has a root below the scores.",
+            "misconception": "You may have divided by $d_k$ itself.",
+            "hint": "What does the formula say below the fraction bar?"
+          }
+        },
+        {
+          "order": [
+            "compare",
+            "divide",
+            "columns",
+            "mix"
+          ],
+          "feedback": {
+            "explanation": "Each token that collects needs shares that make $1$.",
+            "misconception": "You may have mixed up rows and columns.",
+            "hint": "Which token does a row of scores belong to?"
+          }
+        },
         {
           "order": [
             "compare",
@@ -251,9 +288,9 @@
       ]
     },
     {
-      "id": "step.all-equal",
+      "id": "step.whole-way",
       "type": "fill-number",
-      "prompt": "A query gets the same score with both keys of a text. The two values are $[14]$ and $[4]$. What is the result?",
+      "prompt": "Here $d_k = 4$. A query has the scores $0$ and $2 \\log 3$ with two keys. Their values are $[8]$ and $[4]$. What is the result?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -267,51 +304,52 @@
       },
       "answer": {
         "op": "rat",
-        "num": 9,
+        "num": 5,
         "den": 1
       },
+      "notation": "decimal",
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 18,
+            "num": 6,
             "den": 1
           },
           "feedback": {
-            "explanation": "$18$ is the sum.",
-            "misconception": "You may have added both values without shares.",
-            "hint": "How large is each share when the scores are equal?"
+            "explanation": "$6$ is the mean of the two values.",
+            "misconception": "You may have given both tokens the same share.",
+            "hint": "Different scores give different shares. What does softmax make of them?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 14,
+            "num": 7,
             "den": 1
           },
           "feedback": {
-            "explanation": "$14$ is the larger value.",
-            "misconception": "You may have thought that the larger value wins.",
-            "hint": "The shares depend on the scores, not on the values."
+            "explanation": "$7$ is $0.75 \\cdot 8 + 0.25 \\cdot 4$.",
+            "misconception": "You may have exchanged the two shares.",
+            "hint": "Which token has the higher score?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 5,
-            "den": 1
+            "num": 44,
+            "den": 10
           },
           "feedback": {
-            "explanation": "$5$ is half of the difference.",
-            "misconception": "You may have taken one value away from the other.",
-            "hint": "Take a half of each value, and add."
+            "explanation": "$4.4$ comes from the shares $0.1$ and $0.9$.",
+            "misconception": "You may have forgotten to divide by the root.",
+            "hint": "What is $\\sqrt{d_k}$ here?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the result.",
-        "misconception": "The scores decide the shares.",
-        "hint": "Equal scores give equal shares. How large is each one?"
+        "misconception": "Go from the inside of the formula to the outside.",
+        "hint": "Divide both scores by the root. Then softmax. Then mix the values."
       },
       "check": {
         "kind": "numeric",
@@ -323,13 +361,64 @@
               "args": [
                 {
                   "op": "rat",
-                  "num": 1,
-                  "den": 2
+                  "num": 8,
+                  "den": 1
                 },
                 {
-                  "op": "rat",
-                  "num": 14,
-                  "den": 1
+                  "op": "div",
+                  "left": {
+                    "op": "exp",
+                    "arg": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  "right": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "exp",
+                        "arg": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      {
+                        "op": "exp",
+                        "arg": {
+                          "op": "div",
+                          "left": {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "num": 2,
+                                "den": 1
+                              },
+                              {
+                                "op": "log",
+                                "arg": {
+                                  "op": "rat",
+                                  "num": 3,
+                                  "den": 1
+                                }
+                              }
+                            ]
+                          },
+                          "right": {
+                            "op": "sqrt",
+                            "arg": {
+                              "op": "rat",
+                              "num": 4,
+                              "den": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -338,13 +427,88 @@
               "args": [
                 {
                   "op": "rat",
-                  "num": 1,
-                  "den": 2
-                },
-                {
-                  "op": "rat",
                   "num": 4,
                   "den": 1
+                },
+                {
+                  "op": "div",
+                  "left": {
+                    "op": "exp",
+                    "arg": {
+                      "op": "div",
+                      "left": {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          },
+                          {
+                            "op": "log",
+                            "arg": {
+                              "op": "rat",
+                              "num": 3,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      },
+                      "right": {
+                        "op": "sqrt",
+                        "arg": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      }
+                    }
+                  },
+                  "right": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "exp",
+                        "arg": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      },
+                      {
+                        "op": "exp",
+                        "arg": {
+                          "op": "div",
+                          "left": {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "num": 2,
+                                "den": 1
+                              },
+                              {
+                                "op": "log",
+                                "arg": {
+                                  "op": "rat",
+                                  "num": 3,
+                                  "den": 1
+                                }
+                              }
+                            ]
+                          },
+                          "right": {
+                            "op": "sqrt",
+                            "arg": {
+                              "op": "rat",
+                              "num": 4,
+                              "den": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
                 }
               ]
             }
@@ -352,11 +516,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 9,
+          "num": 5,
           "den": 1
         }
       },
-      "whyCorrect": "Equal scores give the shares $0.5$ and $0.5$. $7 + 2$ is $9$."
+      "whyCorrect": "Divided by $\\sqrt{4} = 2$, the scores are $0$ and $\\log 3$. The powers of $e$ are $1$ and $3$, so the shares are $0.25$ and $0.75$. $2 + 3$ is $5$."
     },
     {
       "id": "step.first-wrong",
@@ -550,7 +714,7 @@
         },
         {
           "id": "shares",
-          "latex": "\\operatorname{softmax}([2, 2]) = [0.5, 0.5]",
+          "latex": "\\frac{e^2}{e^2 + e^2} = 0.5",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -686,7 +850,7 @@
     {
       "id": "step.result-shape",
       "type": "mcq",
-      "prompt": "A text has $9$ tokens. $Q$ and $K$ are $9 \\times 64$, and $V$ is $9 \\times 32$. Which shape does the result of attention have?",
+      "prompt": "A text has $9$ tokens. $V$ is $9 \\times 32$, and $Q$ and $K$ are $9 \\times 64$. Which shape does the result of attention have?",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
