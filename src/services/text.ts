@@ -33,18 +33,23 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/_\{(?:<\w|\w:\w)\}/g, '_\\range'],
   // A number of an example, neither a power nor a calculation.
   [/\^\{\(\w\)\}/g, '\\example'],
-  // Only with small letters below, and no bar on top, alpha is a share of attention.
-  [/(?<!\\bar\{)\\alpha(?=_)/g, '\\share'],
-  // In bold, epsilon is noise and not a tiny number.
-  [/\\boldsymbol\{\\epsilon\}/g, '\\noise'],
+  // The same letters one move earlier are no places of a list.
+  [/(?<=[mvg])_\{t-1\}/g, '_\\last'],
+  // A star, a bar or a hat makes a new name. Only the hat on y is the prediction.
+  [/\^\*/g, '\\star'],
+  [/\\(?:hat|bar|tilde)\{[^{}]*\}/g, '\\mark'],
+  // Inside a formula, alpha without small letters is a learning rate and no share of attention.
+  [/\\alpha(?!_|$)/g, '\\eta'],
+  // A bold letter is a list or a table, whatever the thin letter means.
+  [/\\(?:mathbf|boldsymbol)\{[^{}]*\}/g, '\\bold'],
   // Around a set or a text, the lines count. Around a number, they take away the sign.
-  [/\\lvert(?= *(?:\\mathcal|S|y \\rvert))/g, '\\size'],
+  [/\\lvert(?= *(?:\\batch|\\mathcal|S|y \\rvert))/g, '\\size'],
 ];
 
 const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.replaceAll(whole, token), latex).match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
 
 /** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. A raised capital letter is a label. */
-const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z*])/g;
+const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])/g;
 
 /** Letters of a word, the events in `P(A, B)` and the bracket after an E look like symbols that they are not. */
 const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?)\[|(?<=\\mathbb\{D\}_\{\\mathrm\{KL\}\})\[/g;
@@ -54,7 +59,8 @@ export const RAISED_T = /(?<=[A-Z])\^(?:T(?![a-zA-Z])|\{T\})/g;
 
 /** The symbols that appear in a formula, in the order given. */
 export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): SymbolEntry[] {
-  const formula = tokens(latex.replace(RAISED_T, '^{\\top}').replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')).join(' ');
+  // The space at the end tells a formula from the piece that a symbol is found by.
+  const formula = tokens(`${latex.replace(RAISED_T, '^{\\top}').replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')} `).join(' ');
   return symbols.filter(symbol =>
     (symbol.foundIn ?? [symbol.latex]).some(piece => ` ${formula} `.includes(` ${tokens(piece).join(' ')} `)),
   );

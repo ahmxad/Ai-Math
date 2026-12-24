@@ -66,17 +66,18 @@ test('sigma with an input is the sigmoid, and softmax, a batch and a prediction 
 });
 
 test('signs that papers write in their own way are found for what they mean', () => {
-  const symbols = ['T', '\\top', '^', '<', '\\alpha', '\\share', '\\epsilon', '\\lvert x', '\\size', '\\kl', '\\example', '\\range', 'K'].map(latex => ({ latex }) as unknown as SymbolEntry);
+  const symbols = ['T', '\\top', '^', '<', '\\eta', '\\alpha', '\\epsilon', '\\bold', '\\star', '\\mark', '\\hat', '\\lvert x', '\\size', '\\kl', '\\example', '\\range', 'K'].map(latex => ({ latex }) as unknown as SymbolEntry);
   const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
   expect(found('QK^T')).toEqual(['\\top', 'K']);
   expect(found('s / T')).toEqual(['T']);
-  expect(found('\\alpha \\cdot m')).toEqual(['\\alpha']);
-  expect(found('\\alpha_{ij}')).toEqual(['\\share']);
-  expect(found('\\boldsymbol{\\epsilon} + \\epsilon')).toEqual(['\\epsilon']);
-  expect(found('\\boldsymbol{\\epsilon}')).toEqual([]);
+  expect(found('\\alpha \\cdot m')).toEqual(['\\eta']);
+  expect(found('\\alpha_{ij}')).toEqual(['\\alpha']);
+  expect(found('\\boldsymbol{\\epsilon} + \\epsilon')).toEqual(['\\epsilon', '\\bold']);
+  expect(found('\\bar{\\alpha}_t \\mathbf{x}')).toEqual(['\\bold', '\\mark']);
   expect(found('\\lvert S \\rvert + \\lvert y \\rvert')).toEqual(['\\size']);
+  expect(found('\\lvert \\mathcal{B} \\rvert')).toEqual(['\\size']);
   expect(found('\\lvert x \\rvert')).toEqual(['\\lvert x']);
   expect(found('D_{\\mathrm{KL}}(p \\| q)')).toEqual(['\\kl']);
   expect(found('x^{(i)} + y_{<t} + x_{1:T}')).toEqual(['\\example', '\\range']);
-  expect(found('\\theta^*')).toEqual([]);
+  expect(found('\\theta^* + \\hat{m}_t')).toEqual(['\\star', '\\mark']);
 });
