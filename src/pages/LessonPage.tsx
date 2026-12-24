@@ -1,4 +1,4 @@
-import { useLocation, useParams } from '@solidjs/router';
+import { useLocation, useNavigate, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
@@ -40,7 +40,7 @@ export function LessonPage() {
 }
 
 function Player(props: { readonly lesson: Lesson }) {
-  const { badges, lessons } = useContext(CurriculumContext);
+  const { badges, lessons, map } = useContext(CurriculumContext);
   const { progress, change } = useContext(ProgressContext);
   const total = () => props.lesson.steps.length;
   /** Null until the learner moves: then the saved progress decides where to start. */
@@ -52,6 +52,9 @@ function Player(props: { readonly lesson: Lesson }) {
     const known = isDone(progress(), props.lesson) ? total() - 1 : resumeIndex(progress(), props.lesson);
     return Number.isInteger(step) && step >= 0 && step <= known ? step : null;
   };
+  /** Looking at a step of a finished lesson once more is not a new round, so nothing is written down. */
+  const isLooking = () => again() !== null && isDone(progress(), props.lesson);
+  const navigate = useNavigate();
   const index = createMemo(() => moved() ?? again() ?? resumeIndex(progress(), props.lesson));
 
   /** The step whose question is answered right. Its piece lights at once, not only at the next step. */
@@ -62,6 +65,12 @@ function Player(props: { readonly lesson: Lesson }) {
   const done = (result: StepResult | null) => {
     const { lesson } = props;
     const now = new Date();
+    if (isLooking()) {
+      const part = map.parts.find(({ lessonIds }) => lessonIds.includes(lesson.id));
+      if (index() === total() - 1) return navigate(part ? links.about(part, lesson) : links.course);
+      setMoved(index() + 1);
+      return window.scrollTo(0, 0);
+    }
     if (result) void change(saved => recordAnswer(saved, lesson, result, now));
     if (index() === total() - 1) {
       void change(saved => earnBadges(finishLesson(saved, lesson, now), badges, lessons, now));

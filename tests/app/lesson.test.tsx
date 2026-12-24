@@ -245,3 +245,14 @@ test('help and hint of a review wait until the learner asks', () => {
   expect(closed()).toEqual(['Help me with this step', 'Give me a hint']);
   expect(document.querySelector('[role=status] details')!.textContent).toContain('Try this:');
 });
+
+test('looking at a step of a finished lesson again is not a new round', () => {
+  const done = finishLesson(newProgress(now), lesson, now);
+  const { progress } = renderApp(`/lesson/adding?step=${lesson.steps.length}`, done);
+  choose('2+2=5');
+  next();
+  expect(status()).toContain('That’s right');
+  next();
+  expect(progress()).toEqual(done);
+  expect(document.querySelector('[data-testid=main-button]')).toBeNull();
+});
