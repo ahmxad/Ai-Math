@@ -220,7 +220,6 @@ export class Live {
       gl.uniform2f(this.at(p, 'R'), w, h);
       gl.uniform1f(this.at(p, 'DAY'), day);
       gl.uniform1f(this.at(p, 'T'), shot.time);
-      gl.uniform1f(this.at(p, 'DRIFT'), pose.drift);
       gl.uniform1f(this.at(p, 'GALAXY'), pose.galaxy);
       gl.uniform1f(this.at(p, 'HEAT'), shot.heat);
       gl.uniform1f(this.at(p, 'STORM'), pose.storm);
@@ -259,6 +258,7 @@ export class Live {
     const sky = (w: number, h: number) => {
       const p = this.use('sky');
       common(p, w, h);
+      gl.uniform2f(this.at(p, 'QUIET'), shot.quiet[0], shot.quiet[1]);
       this.bind(p, 'SKY', this.sky, 0);
       this.bind(p, 'LIGHT', targets.light.texture, 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

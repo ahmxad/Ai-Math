@@ -42,7 +42,7 @@ export function Home() {
         class="-mx-5 h-[36svh] min-h-48"
         label={`${isAhead() ? 'The whole formula of glass, lit' : `A formula made of many small pieces of glass. ${done()} of ${lessons.length} lessons are lit`}. It says: Q times K with its rows made into columns, divided by the root of d k. Softmax of all that, then times V.`}
         body={next() ? level() : 7}
-        isGalaxy
+        isGathering
         lamp={() => lamp}
       />
       <Show when={lessons.length > 0} fallback={<p class="card mt-8 p-5">There are no lessons in this version yet.</p>}>

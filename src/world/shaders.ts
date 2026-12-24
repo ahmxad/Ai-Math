@@ -2,25 +2,23 @@
  * The shaders of the glass. Written for the strictest compiler we know, that of the Pixel 6 Pro: no arrays made in place, highp stated everywhere.
  *
  * The idea in one line: a shard hangs at P = A + (H − A) · a, where H is its place in the formula, a its own depth, and A the one spot from
- * which everything lines up. The camera C flies; when it reaches A, the cloud is a formula again.
+ * which everything lines up. The camera C flies; when it reaches A, the pieces are a formula again. Lit or not, every piece stands at its place.
  */
 const HEAD = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
 `;
-/** Places and states of the shards, 64 in a row. Row 0-28: x, y, depth, seed. Then: where it drifts while it is not lit, and how it turns. */
+/** Places and states of the shards, 64 in a row. Row 0-28: x, y, depth, seed. Then: where a flight blows it, and its place in the galaxy. */
 const SHARD = `
-uniform sampler2D HOME; uniform sampler2D STATE; uniform vec3 A, C; uniform vec4 VIEW; uniform vec2 U; uniform float DRIFT, GALAXY, STORM, T;
+uniform sampler2D HOME; uniform sampler2D STATE; uniform vec3 A, C; uniform vec4 VIEW; uniform vec2 U; uniform float GALAXY, STORM, T;
 vec4 home(int id){return texelFetch(HOME,ivec2(id%64,id/64),0);}
 vec4 drift(int id){return texelFetch(HOME,ivec2(id%64,id/64+32),0);}
 vec4 wide(int id){return texelFetch(HOME,ivec2(id%64,id/64+64),0);}
 vec4 state(int id){return texelFetch(STATE,ivec2(id%64,id/64),0);}
-/** How far a piece has left for the galaxy. They leave one after the other. */
-float gone(vec4 h,vec4 s){float g=clamp(GALAXY*2.-h.w,0.,1.)*(1.-s.x); return g*g*(3.-2.*g);}
+/** How far a piece still is in the galaxy. They leave it one after the other. */
+float gone(vec4 h){float g=clamp(GALAXY*2.-h.w,0.,1.); return g*g*(3.-2.*g);}
 vec3 placed(int id,vec4 h,vec4 s,out float size){
-  vec4 d=drift(id); float loose=(1.-s.x)*DRIFT, most=min(1.,loose); float deep=mix(1.,h.z,1.-most*.35);
-  vec3 p=A+(vec3(h.xy,0.)-A)*deep; size=mix(deep,1.,most*.6);
-  p+=d.xyz*A.z*loose*mix(1.,.22,s.y)+d.zxy*A.z*STORM*.5;
-  p=mix(p,vec3(A.xy,0.)+wide(id).xyz*A.z,gone(h,s));
+  vec3 p=A+(vec3(h.xy,0.)-A)*h.z+drift(id).zxy*A.z*STORM*.5; size=h.z;
+  p=mix(p,vec3(A.xy,0.)+wide(id).xyz*A.z,gone(h));
   // A piece just in front of the eye would hide everything else, so it becomes small.
   size*=mix(smoothstep(.12,.62,(C.z-p.z)/A.z),1.,s.x*s.y); return p; }
 vec4 project(vec3 p){ float d=C.z-p.z; vec2 at=VIEW.z*(p.xy-C.xy)+VIEW.xy*d; float n=.03*A.z,f=24.*A.z; return vec4(at*U,d*(f+n)/(f-n)-2.*f*n/(f-n),d); }
@@ -33,11 +31,11 @@ in vec4 v; uniform vec3 LAMP; uniform float WALL, CAST;
 out vec3 at, own; flat out vec4 how; flat out int me; flat out vec2 slope;
 void main(){
   me=int(v.w+.5); vec4 h=home(me); how=state(me);
-  // What is lit throws one shadow, although its pieces hang at different depths.
-  if(CAST>.5) h.z=mix(h.z,1.,how.x); float size; vec3 p=placed(me,h,how,size); vec4 d=drift(me);
-  slope=vec2(dot(vec2(d.w,wide(me).w),vec2(-.5,.86)),gone(h,how));
-  own=v.xyz/12000.; float loose=min(1.6,(1.-how.x)*DRIFT);
-  float angle=(h.w-.5)*.34+loose*(1.2+3.*h.w)+STORM*(2.+h.w*4.);
+  // A letter throws one shadow, although its pieces hang at different depths.
+  if(CAST>.5) h.z=1.; float size; vec3 p=placed(me,h,how,size); vec4 d=drift(me);
+  slope=vec2(dot(vec2(d.w,wide(me).w),vec2(-.5,.86)),gone(h));
+  own=v.xyz/12000.;
+  float angle=(h.w-.5)*.34+gone(h)*(1.2+3.*h.w)+STORM*(2.+h.w*4.);
   vec3 axis=normalize(vec3(d.y,-d.x,.35*d.z)+vec3(.001,.002,.003));
   vec3 q=turn(axis,angle)*own*size; at=p+q;
   if(CAST>.5){ float k=(WALL-LAMP.z)/min(at.z-LAMP.z,-.02*A.z); at=LAMP+(at-LAMP)*k; }
@@ -67,9 +65,11 @@ void main(){
   float far2=smoothstep(.35,1.4,A.z); float ring=(distance(at.xy,FIRE.xy)-FIRE.z)/(.16*A.z), wave=FIRE.w*exp(-ring*ring);
   vec3 c;
   if(DAY<.5){
-    // Unlit glass is clear: the sky shows through it, and its sides, where you look through more glass, already have the colour. Far away only that colour is left.
-    float moon=pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.);
-    vec3 dead=back*mix(vec3(1.),tint,.10+.45*far2+.25*rim)*(1.10-.20*far2)+tint*(.012+.053*far2+.05*glow*through+.40*wave)+mix(mix(vec3(.50,.74,.86),tint,.35),mix(tint,vec3(1.),.30),far2)*rim*(.055+.12*far2+(.62-.07*far2)*moon+.05*glow+.4*wave);
+    // Unlit glass is cool and dim. Close up the sky shows through it and its sides have the colour; from far away it is one calm tone, so that the letter
+    // can be read at once and only what is lit has a colour. still.ts paints the same tones.
+    float moon=pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.); vec3 cool=mix(vec3(.55,.69,.75),tint,.12);
+    vec3 dead=mix(back*mix(vec3(1.),tint,.10+.25*rim)*1.10+cool*(.13+.05*h+.05*glow*through)+mix(vec3(.50,.74,.86),tint,.35)*rim*(.10+.45*moon+.05*glow),
+      cool*(.66+.08*(h-.5)+.08*slope.x-.05*rim),far2)+mix(tint,vec3(1.),.3)*(.25+.3*rim)*wave;
     // In the galaxy every piece already carries a spark of its own light.
     dead+=slope.y*(tint*(.13+.30*through*through)+flash*rim*.05);
     float core=.52+.48*through; core*=1.12-.50*smoothstep(.0,.045,length(own.xy));
@@ -82,19 +82,23 @@ void main(){
     // The hotter, the nearer its middle comes to white. At the very end the formula burns.
     live+=tint*(.12+.55*core*core)*HEAT*(.35+.65*far2)+(tint*1.2+vec3(1.,.8,.55)*.5)*wave;
     // Too bright for the screen: it keeps its colour, and only the hottest goes a little towards white.
-    float most=max(live.r,max(live.g,live.b)); live=pow(live/max(1.,most),vec3(1.+.45*far2))+vec3(1.,.86,.70)*(.05+.30*wave)*smoothstep(1.,2.2,most);
+    float most=max(live.r,max(live.g,live.b)); live=pow(live/max(1.,most),vec3(1.+.20*far2))+vec3(1.,.86,.70)*(.05+.30*wave)*smoothstep(1.,2.2,most);
     // Every pane is cut from another part of the sheet: some are deep, some are pale. Without that a letter looks like felt.
-    live=pow(max(live,0.),vec3(mix(1.+.75*h+.35*rim,.72+1.35*h-.35*slope.x,far2)));
+    live=pow(max(live,0.),vec3(mix(1.+.75*h+.35*rim,.86+.62*h-.30*slope.x,far2)));
     // The letter as one body: its upper edge catches the light, its lower edge lies in the shade. And a few pieces flash.
     live*=1.-far2*(.16+.40*max(-slope.x,0.))+slope.x*.14;
     live+=mix(tint,vec3(1.),.62)*far2*(.40*pow(max(slope.x,0.),1.5)+.75*smoothstep(.93,1.,dot(n,normalize(vec3(-.20,.34,1.))))*step(.80,hash(float(me)+3.1)));
-    c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.45,1.,lit)+flash*f*(.05+.30*lit);
+    // From far away the tones are calm and clean, the same ones that still.ts paints. Only the flash of a few pieces and the fire lie on top.
+    vec3 calm=pow(tint,vec3(1.2*(.86+.62*h-.3*slope.x)))*(.94-.4*max(-slope.x,0.)+.30*HEAT); calm=mix(calm,vec3(1.),.3*pow(max(slope.x,0.),1.5));
+    live=mix(live,calm+mix(tint,vec3(1.),.6)*(.55*smoothstep(.93,1.,dot(n,normalize(vec3(-.20,.34,1.))))*step(.88,hash(float(me)+3.1))+wave),far2);
+    c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.45,1.,lit)*(1.-.85*far2)+flash*f*(.05+.30*lit)*(1.-.8*far2);
   } else {
-    float thick=1.05+.9*rim+.35*h; // Clear glass by day: pale in the middle, and the colour stands in the sides.
-    vec3 clear=back*mix(vec3(.94,.97,.98),pow(tint,vec3(mix(.38,.55,far2))),mix(.08+.30*rim,.74,far2))*(1.-(.04+.13*far2)*rim)+tint*vec3(.13,.07,.10)*rim*(1.-far2);
+    float thick=1.05+.9*rim+.35*h; vec3 cool=mix(vec3(.46,.56,.60),tint,.08);
+    vec3 clear=mix(back*mix(vec3(.90,.945,.955),pow(tint,vec3(.38)),.08+.30*rim)*(1.-.10*rim)+tint*vec3(.13,.07,.10)*rim,cool*(1.+.08*(h-.5)-.08*slope.x-.04*rim),far2);
     thick-=slope.x*(.15+.55*far2);
     vec3 live=back*pow(tint,vec3(thick))*(.92+.30*through+.10*slope.x*far2)+tint*tint*(.12+.03*HEAT)+flash*rim*.10+mix(tint,vec3(1.),.6)*wave*.55;
-    c=mix(clear,live,lit)+room(r)*f*.9+vec3(1.)*spark*.55-rim*.05*(1.-lit)*far2;
+    vec3 calm=mix(pow(tint,vec3(1.2+.35*h-.7*slope.x))*(1.02+.08*slope.x),vec3(1.),.05); live=mix(live,calm+mix(tint,vec3(1.),.6)*wave*.55,far2*.85);
+    c=mix(clear,live,lit)+(room(r)*f*.9+vec3(1.)*spark*.55)*(1.-.8*far2);
   }
   // What the page is not about fades into the sky, not into black.
   // Near the words nothing of it is left: a letter that is cut off there looks like a mistake.
@@ -126,10 +130,10 @@ ${SOFT}void main(){ vec2 uv=gl_FragCoord.xy/R, s=(uv*2.-1.)/U; vec2 move=(C.xy-A
   vec3 light=soft(LIGHT,uv,DAY>.5?1:2), wide=soft(LIGHT,uv,DAY>.5?3:4);
   // Behind the glass the sky is darker, so that unlit pieces can be seen.
   if(DAY<.5){ vec2 e=(uv-vec2(.5,1.-QUIET.x*.52))/vec2(.62,max(.12,QUIET.x*.46)); sky*=1.-(.45+.25*HEAT)*exp(-dot(e,e)*1.1); }
-  // From far away the thrown light would be a second formula that one tries to read, so there it is softer and weaker.
+  // From far away the thrown light would be a second formula that one tries to read, so at night there is none.
   float far2=smoothstep(.35,1.4,A.z); light=mix(light,wide,far2*.75);
   if(DAY>.5) o=vec4(sky*mix(vec3(1.),light,.62-.36*far2)*mix(vec3(1.),wide,.55-.25*far2),1.);
-  else { float gas=dot(sky,vec3(.4,.5,.4)); o=vec4(sky*(1.+wide*1.3*(1.-.6*far2))+(light*(.03+.38*gas)+wide*(.05+.75*gas))*(1.-.55*far2),1.); } }`;
+  else { float gas=dot(sky,vec3(.4,.5,.4)); o=vec4(sky*(1.+wide*.8*(1.-far2))+(light*(.03+.20*gas)+wide*(.04+.22*gas))*(1.-far2),1.); } }`;
 
 export const DUST_VERTEX = `${HEAD}${SHARD}
 uniform float SIZE, DAY; out float a; out vec3 c;
@@ -138,7 +142,8 @@ void main(){ float i=float(gl_VertexID); vec3 r=vec3(hash(i+.1),hash(i+.4),hash(
   // A box of dust that repeats, so that there is some at every distance. It is as large as the view is wide.
   vec3 box=vec3(3.4,4.4,3.2)*A.z; vec3 p=mod(r*box-C*1.,box)-.5*box; p.z=-(p.z+.5*box.z)*1.; p+=C; gl_Position=project(p);
   float d=(C.z-p.z)/A.z; float blur=abs(1./max(d,.05)-1.); gl_PointSize=clamp(SIZE*(.0022+.010*min(blur,2.4)*r.x*r.x),1.,SIZE*.045);
-  a=smoothstep(.02,.35,d)*smoothstep(3.2,2.,d)*(.55*r.y*r.y+.05)/(1.+blur*blur*3.); c=mix(vec3(1.,.70,.48),vec3(.62,.92,1.),r.z); if(DAY>.5){c=vec3(1.);a*=.5;} }`;
+  // Only behind the glass, so that no speck lies on a letter.
+  a=smoothstep(1.32,1.5,d)*smoothstep(3.2,2.,d)*(.55*r.y*r.y+.05)/(1.+blur*blur*3.); c=mix(vec3(1.,.70,.48),vec3(.62,.92,1.),r.z); if(DAY>.5){c=vec3(1.);a*=.5;} }`;
 export const DUST_FRAGMENT = `${HEAD}in float a; in vec3 c; out vec4 o; void main(){ float d=length(gl_PointCoord-.5)*2.; o=vec4(c*a*smoothstep(1.,.55,d),0.); }`;
 
 /** One step of a blur, along `D`. The first one also keeps only what is bright. */

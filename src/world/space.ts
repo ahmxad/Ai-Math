@@ -16,9 +16,7 @@ export interface Pose {
   readonly eye: Vec;
   /** Moves the middle of the view on the screen, in half widths. */
   readonly shift: readonly [number, number];
-  /** How far a shard drifts away while it is not lit. */
-  readonly drift: number;
-  /** 1: what is not lit is a galaxy. 0: it hangs around its letter. */
+  /** 1: the pieces are a galaxy. 0: every piece stands at its place. In between they gather. */
   readonly galaxy: number;
   /** Turbulence during a flight. */
   readonly storm: number;
@@ -44,8 +42,6 @@ function chances(seed: number) {
 export const ROW = 64;
 /** The light that shapes the letters comes from above, a little from the left. The same as in the shader. */
 const SLOPE = [-0.5, 0.86] as const;
-/** Unlit pieces that the page is about stay closer to their letter. The same number as in the shader. */
-const TIGHT = 0.22;
 /** Rows of the texture that `spread` fills. */
 export const ROWS = 96;
 /** How near other pieces count for the edge of a letter, in units of the formula. About three pieces. */
@@ -67,7 +63,7 @@ export function edges(shards: readonly Shard[]): readonly (readonly [number, num
   });
 }
 /** A galaxy in the order of the course: the first step is in the middle, the last one far outside. In units of the distance to the eye. */
-function galaxyAt(share: number, isOther: boolean, chance: () => number): Vec {
+export function galaxyAt(share: number, isOther: boolean, chance: () => number): Vec {
   const wild = () => chance() + chance() + chance() - 1.5;
   const turn = 2 * Math.PI * (0.18 + 1.05 * share ** 0.6) + (isOther ? Math.PI : 0);
   const reach = 0.03 + 0.47 * share ** 0.7;
@@ -77,8 +73,8 @@ function galaxyAt(share: number, isOther: boolean, chance: () => number): Vec {
   return [0.95 * x + 0.12 * y, 0.46 * y - 0.16 * x, -0.8 * y + 0.05 * wild() + near];
 }
 /**
- * A texture of 64 by 96. For each shard its place, depth and seed; 32 rows later the way it drifts; and 32 rows later its place in the galaxy. The last
- * numbers of these two are its place at the edge of the letter.
+ * A texture of 64 by 96. For each shard its place, depth and seed; 32 rows later where a flight blows it; and 32 rows later its place in the galaxy. The
+ * last numbers of these two are its place at the edge of the letter.
  */
 export function spread(shards: readonly Shard[]): Float32Array {
   const data = new Float32Array(ROW * ROWS * 4);
@@ -88,7 +84,7 @@ export function spread(shards: readonly Shard[]): Float32Array {
   shards.forEach(({ x, y }, i) => {
     const deep = chance();
     data.set([x, y, 0.74 + deep * 0.56, chance()], i * 4);
-    // Most stay near their letter, so that one can guess it. A few are far out.
+    // A flight hardly moves most of them, and a few fly far.
     const [turn, lift] = [chance() * Math.PI * 2, chance() * 2 - 1];
     const luck = chance();
     const far = luck < 0.88 ? 0.004 + 0.009 * luck : 0.06 + 0.75 * ((luck - 0.88) / 0.12) ** 2.2;
@@ -111,27 +107,22 @@ export function standFor(box: Box, frame: { readonly left: number; readonly top:
 }
 
 /** Where a shard is on the screen, in pixels, and how large one unit of the formula is there. */
-export function onScreen(home: Float32Array, id: number, lit: number, near: number, { spot, eye, shift, drift, galaxy }: Pose, screen: Screen) {
+export function onScreen(home: Float32Array, id: number, { spot, eye, shift, galaxy }: Pose, screen: Screen) {
   const [h, d, g] = [id * 4, (id + ROW * 32) * 4, (id + ROW * 64) * 4];
   // They leave one after the other.
-  const gone = Math.min(1, Math.max(0, galaxy * 2 - home[h + 3]!)) * (1 - lit);
+  const gone = Math.min(1, Math.max(0, galaxy * 2 - home[h + 3]!));
   const far = gone * gone * (3 - 2 * gone);
   const between = (at: number, k: 0 | 1 | 2) => at + ((k === 2 ? 0 : spot[k]) + home[g + k]! * spot[2] - at) * far;
-  const loose = (1 - lit) * drift;
-  const most = Math.min(1, loose);
-  const deep = 1 + (home[h + 2]! - 1) * (1 - most * 0.35);
-  const away = spot[2] * loose * (1 + (TIGHT - 1) * near);
-  const x = between(spot[0] + (home[h]! - spot[0]) * deep + home[d]! * away, 0);
-  const y = between(spot[1] + (home[h + 1]! - spot[1]) * deep + home[d + 1]! * away, 1);
-  const distance = eye[2] - between(spot[2] * (1 - deep) + home[d + 2]! * away, 2);
+  const deep = home[h + 2]!;
+  const x = between(spot[0] + (home[h]! - spot[0]) * deep, 0);
+  const y = between(spot[1] + (home[h + 1]! - spot[1]) * deep, 1);
+  const distance = eye[2] - between(spot[2] * (1 - deep), 2);
   const unit = half(screen);
-  const size = deep + (1 - deep) * most * 0.6;
   return {
     x: screen.width / 2 + unit * ((FOCUS * (x - eye[0])) / distance + shift[0]),
     y: screen.height / 2 - unit * ((FOCUS * (y - eye[1])) / distance + shift[1]),
-    unit: (unit * FOCUS * size) / distance,
+    unit: (unit * FOCUS * deep) / distance,
     distance: distance / spot[2],
-    loose,
     seed: home[h + 3]!,
     /** From -1 to 1: how much the edge of the letter here faces the light from above. */
     slope: home[d + 3]! * SLOPE[0] + home[g + 3]! * SLOPE[1],

@@ -12,8 +12,8 @@ export interface View {
   readonly frame: HTMLElement;
   /** Where the lamp sits, when there is one. */
   readonly lamp?: HTMLElement;
-  /** On this page the unlit pieces are a galaxy as long as little is lit. */
-  readonly isGalaxy?: boolean;
+  /** When this page opens, the pieces gather from a galaxy into the formula. */
+  readonly isGathering?: boolean;
   /** The body of the lamp, from 0 to 7. */
   readonly body: number;
   /** A finger touched this shard. */

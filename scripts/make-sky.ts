@@ -2,8 +2,9 @@
  * Bakes what hangs behind the glass, for night and day: npx tsx scripts/make-sky.ts
  * Writes src/assets/night.webp and day.webp. As pictures they cost a weak phone nothing, and they also work without WebGL.
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { FOCUS, galaxyAt } from '../src/world/space.ts';
 
 const [WIDTH, HEIGHT] = [900, 1350];
 const SHADER = `#version 300 es
@@ -37,12 +38,26 @@ void main(){
  o=vec4(c+(h(gl_FragCoord.xy*.713)-.5)*.012,1.);
 }`;
 
+/** The galaxy far behind the formula, in the order and the colours of the course: x, y, size and level of each speck, in pixels of the picture. */
+const SPECKS = 6400;
+let seed = 23;
+const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const galaxy = Array.from({ length: SPECKS }, (_, i) => {
+  const share = i / SPECKS;
+  const [x, y, z] = galaxyAt(share, i % 2 === 1, chance);
+  // The shader shows 0.3 of the picture for each half width of a phone. The middle of the galaxy lies behind the middle of the formula on Today.
+  const scale = (0.3 * WIDTH * FOCUS * 1.9) / (1.25 - Math.min(0, z));
+  return [WIDTH / 2 + x * scale, HEIGHT * 0.29 - y * scale, 0.5 + 1.3 * chance() ** 3, Math.min(7, Math.floor(share * 8 + 0.7 * (chance() - 0.5)))] as const;
+}).map(speck => speck.map(value => Math.max(0, value)));
+const css = readFileSync('src/styles/index.css', 'utf8');
+const tints = Array.from({ length: 8 }, (_, i) => new RegExp(`--color-level-${i + 1}: light-dark\\((#\\w+), (#\\w+)\\)`).exec(css)!.slice(1));
+
 const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=gl-egl', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage();
 await page.evaluate('globalThis.__name = f => f');
 for (const day of [0, 1]) {
   const picture = await page.evaluate(
-    ([source, width, height, day]) => {
+    ([source, width, height, day, galaxy, tints]) => {
       const canvas = Object.assign(document.createElement('canvas'), { width, height });
       const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true })!;
       const program = gl.createProgram();
@@ -61,9 +76,28 @@ for (const day of [0, 1]) {
       gl.uniform1f(gl.getUniformLocation(program, 'DAY'), day);
       gl.uniform2f(gl.getUniformLocation(program, 'R'), width, height);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return canvas.toDataURL('image/webp', day ? 0.92 : 0.78);
+      const whole = Object.assign(document.createElement('canvas'), { width, height });
+      const c = whole.getContext('2d')!;
+      c.drawImage(canvas, 0, 0);
+      // At night it gives light, by day it is coloured dust. First its glow, then its specks.
+      for (const [size, alpha, blur] of [[16, day ? 0.05 : 0.05, 26], [1, day ? 0.5 : 0.62, 0.5]] as const) {
+        const layer = Object.assign(document.createElement('canvas'), { width, height });
+        const l = layer.getContext('2d')!;
+        for (const [x, y, wide, own] of galaxy) {
+          l.fillStyle = tints[own!]![day ? 0 : 1]!;
+          l.globalAlpha = alpha * (0.25 + 0.75 * ((x! * 7.3 + y! * 3.1) % 1) ** 2);
+          l.beginPath();
+          l.arc(x!, y!, wide! * size, 0, 7);
+          l.fill();
+        }
+        c.globalCompositeOperation = day ? 'multiply' : 'lighter';
+        c.globalAlpha = size > 1 ? (day ? 0.3 : 0.26) : day ? 0.55 : 0.6;
+        c.filter = `blur(${blur}px)`;
+        c.drawImage(layer, 0, 0);
+      }
+      return whole.toDataURL('image/webp', day ? 0.9 : 0.8);
     },
-    [SHADER, WIDTH, HEIGHT, day] as const,
+    [SHADER, WIDTH, HEIGHT, day, galaxy, tints] as const,
   );
   const bytes = Buffer.from(picture.split(',')[1]!, 'base64');
   writeFileSync(`src/assets/${day ? 'day' : 'night'}.webp`, bytes);

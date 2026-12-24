@@ -14,16 +14,16 @@ export function Stage(props: {
   readonly body?: number;
   /** The place of the lamp, when the page has one. */
   readonly lamp?: () => HTMLElement | undefined;
-  /** What is not lit is a galaxy here. */
-  readonly isGalaxy?: boolean;
+  /** The pieces gather from a galaxy when the page opens. */
+  readonly isGathering?: boolean;
   readonly onPick?: (lessonId: LessonId, step: number) => void;
 }) {
   let frame!: HTMLDivElement;
   createEffect(
-    () => ({ run: props.run, body: props.body ?? 0, isGalaxy: props.isGalaxy ?? false, onPick: props.onPick, lamp: props.lamp }),
-    ({ run, body, isGalaxy, onPick, lamp }) => {
+    () => ({ run: props.run, body: props.body ?? 0, isGathering: props.isGathering ?? false, onPick: props.onPick, lamp: props.lamp }),
+    ({ run, body, isGathering, onPick, lamp }) => {
       const at = lamp?.();
-      return stage.show({ frame, body, isGalaxy, ...(run && { run }), ...(onPick && { onPick }), ...(at && { lamp: at }) });
+      return stage.show({ frame, body, isGathering, ...(run && { run }), ...(onPick && { onPick }), ...(at && { lamp: at }) });
     },
   );
   return <div ref={frame} role="img" aria-label={props.label} class={['touch-pan-y select-none', props.class]} />;

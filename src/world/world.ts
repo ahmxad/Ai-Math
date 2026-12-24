@@ -96,10 +96,8 @@ export class World implements Drawing {
   private readonly quiet = [new Spring(1, 60), new Spring(1.1, 60), new Spring(1, 60)] as const;
   private readonly lampSpots = [new Spring(0, 60), new Spring(0, 60), new Spring(0, 60)] as const;
   private readonly body = new Spring(0, 20);
-  private readonly drift = new Spring(1.5, 14);
-  private readonly galaxy = new Spring(0, 5);
-  /** The lit share of all pieces. */
-  private share = 0;
+  /** 1 when the pieces are a galaxy. They only ever gather, which takes about a second and a half. */
+  private readonly galaxy = new Spring(0, 14);
   private readonly awake = new Spring(1, 30);
   private readonly joy = new Spring(0, 24);
   private readonly rich = new Spring(0, 14);
@@ -212,9 +210,12 @@ export class World implements Drawing {
     const run = (this.run = view.run?.(this.places) ?? null);
     for (let id = 0; id < this.glass.shards.length; id++) this.want[id * 3 + 1] = !run || (id >= run.from && id < run.to) ? 1 : 0;
     this.body.target = view.body;
-    this.gather();
     this.arrange(false);
-    if (isFirst || this.level === 'still') this.settle();
+    if (isFirst || this.level === 'still') {
+      this.settle();
+      // Only while the live glass is there already: behind it the finished formula is painted, and that never falls apart.
+      if (view.isGathering && this.live) this.galaxy.value = 1;
+    }
     else {
       // A flight bends to the side, so that near glass passes by.
       const side = this.spot[0].target > this.spot[0].value ? 1 : -1;
@@ -223,10 +224,6 @@ export class World implements Drawing {
     }
     this.repaint();
     this.wake();
-  }
-  /** The galaxy of the first day becomes smaller with every lesson, and after a quarter of the course it is gone. Other pages never have it: there a finger must find its part. */
-  private gather() {
-    this.galaxy.target = this.view?.isGalaxy && !this.isAhead ? Math.max(0, 1 - 3.6 * this.share) : 0;
   }
   light(lit: readonly Lit[]) {
     const isFirst = this.lit.length === 0;
@@ -240,17 +237,9 @@ export class World implements Drawing {
       sum += end - from;
       for (let id = from; id < end; id++) this.want[id * 3] = 1;
     }
-    // At the beginning a wide nebula, near the end only a little dust beside the letters.
-    this.drift.target = this.isAhead ? 0.6 : 0.6 + 0.9 * Math.exp((-6 * sum) / count);
     // Hardly anything for a long time, and then everything: the last level makes the glass burn.
     this.heat.target = this.isAhead ? 1 : (sum / count) ** 5;
-    this.share = sum / count;
-    this.gather();
-    if (isFirst) {
-      this.drift.jump();
-      this.galaxy.jump();
-      this.heat.jump();
-    }
+    if (isFirst) this.heat.jump();
     this.repaint();
     this.wake();
   }
@@ -321,7 +310,7 @@ export class World implements Drawing {
   }
   /** Without a flight: everything is at its place at once. */
   private settle() {
-    for (const spring of [...this.spot, ...this.eye, ...this.shift, ...this.quiet, ...this.lampSpots, this.body, this.drift, this.galaxy]) spring.jump();
+    for (const spring of [...this.spot, ...this.eye, ...this.shift, ...this.quiet, ...this.lampSpots, this.body, this.galaxy]) spring.jump();
     if (this.level === 'still') this.now.set(this.want);
   }
 
@@ -357,7 +346,7 @@ export class World implements Drawing {
     let [best, least] = [-1, 30];
     this.glass.shards.forEach((_, id) => {
       if (this.want[id * 3 + 1] === 0) return;
-      const { x, y } = onScreen(this.home, id, this.now[id * 3]!, this.now[id * 3 + 1]!, pose, this.screen);
+      const { x, y } = onScreen(this.home, id, pose, this.screen);
       const far = Math.hypot(x - event.clientX, y - event.clientY - this.down);
       if (far < least) [best, least] = [id, far];
     });
@@ -372,7 +361,7 @@ export class World implements Drawing {
     const spot: Vec = [this.spot[0].value, this.spot[1].value, Math.exp(this.spot[2].value)];
     const eye: Vec = [this.eye[0].value + this.look[0].value * spot[2], this.eye[1].value + this.look[1].value * spot[2], Math.exp(this.eye[2].value)];
     const away = Math.hypot(eye[0] - spot[0], eye[1] - spot[1], eye[2] - spot[2]) / spot[2];
-    return { spot, eye, shift: [this.shift[0].value, this.shift[1].value], drift: this.drift.value, galaxy: this.galaxy.value, storm: Math.min(0.3, Math.max(0, away - 0.02) * 0.16) };
+    return { spot, eye, shift: [this.shift[0].value, this.shift[1].value], galaxy: this.galaxy.value, storm: Math.min(0.3, Math.max(0, away - 0.02) * 0.16) };
   }
   private writeStates() {
     for (let id = 0; id < this.now.length / 3; id++) for (let k = 0; k < 3; k++) this.states[id * 4 + k] = Math.round(this.now[id * 3 + k]! * 255);
@@ -385,8 +374,21 @@ export class World implements Drawing {
     for (let id = 0; id < this.want.length / 3; id++) for (let k = 0; k < 3; k++) states[id * 4 + k] = Math.round(this.want[id * 3 + k]! * 255);
     const at = (spring: Spring) => spring.target;
     const spot: Vec = [at(this.spot[0]), at(this.spot[1]), Math.exp(at(this.spot[2]))];
-    const pose: Pose = { spot, eye: spot, shift: [at(this.shift[0]), at(this.shift[1])], drift: at(this.drift), galaxy: at(this.galaxy), storm: 0 };
-    paint(this.still, this.glass.shards, this.home, states, this.sky, this.colours, pose, this.screen, [at(this.quiet[0]), at(this.quiet[1]), at(this.quiet[2])], this.sheet && at(this.lampSpots[2]) > 4 ? { x: at(this.lampSpots[0]), y: at(this.lampSpots[1]), size: at(this.lampSpots[2]), body: Math.round(at(this.body)), sheet: this.sheet } : null);
+    const pose: Pose = { spot, eye: spot, shift: [at(this.shift[0]), at(this.shift[1])], galaxy: 0, storm: 0 };
+    const lamp = this.sheet && at(this.lampSpots[2]) > 4 ? { x: at(this.lampSpots[0]), y: at(this.lampSpots[1]), size: at(this.lampSpots[2]), body: Math.round(at(this.body)), sheet: this.sheet } : null;
+    paint(this.still, {
+      shards: this.glass.shards,
+      home: this.home,
+      states,
+      sky: this.sky,
+      colours: this.colours,
+      pose,
+      screen: this.screen,
+      quiet: [at(this.quiet[0]), at(this.quiet[1]), at(this.quiet[2])],
+      heat: at(this.heat),
+      isRich: this.level !== 'simple',
+      lamp,
+    });
     this.still.style.translate = `0 ${-scrollY}px`;
   }
 
@@ -522,11 +524,11 @@ export class World implements Drawing {
     if (moving || this.awake.value > 0.01 || !this.awake.rests) next();
   }
   private isMoving() {
-    const springs = [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.drift, this.galaxy, this.rich, this.heat, this.scale, ...this.lampSpots.slice(2)];
+    const springs = [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.galaxy, this.rich, this.heat, this.scale, ...this.lampSpots.slice(2)];
     return this.isFresh || this.fire.age < FIRE_LASTS || springs.some(spring => !spring.rests) || this.now.some((value, i) => value !== this.want[i]);
   }
   private step(dt: number) {
-    for (const spring of [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.drift, this.galaxy, this.rich, this.heat, this.scale]) {
+    for (const spring of [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.galaxy, this.rich, this.heat, this.scale]) {
       spring.step(dt);
       if (spring.rests) spring.jump();
     }
