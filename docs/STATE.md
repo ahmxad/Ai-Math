@@ -85,7 +85,7 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 | Check | Result |
 |---|---|
 | `npm run check` | 10 of 10 passed: 626 tests, 793 answers, 24 Lean claims |
-| Browser tests | **Not finished when this was written.** The version before the last changes, `d436582`, passed 269 of 269. Run them again before a merge |
+| Browser tests | 269 of 269 passed, in 17 minutes with two workers |
 | The phone | Not connected since about 01:10. It has never drawn the new shaders |
 
 **For the morning:** pictures of all screens and units are in `reports/stage-5c/` on the laptop (not in Git). To open the app on the phone: cable, `npm run build`, `npx vite preview --port 5191 --strictPort`,
