@@ -54,7 +54,7 @@ export function Course() {
         when={isStarted()}
         fallback={
           <p class="mt-1 text-center">
-            You do not need to understand this picture yet. It is a formula, and each level lights one part of it.{' '}
+            You do not need to understand this picture yet. It is the formula with which an AI like ChatGPT finds out which words matter to each other. Each level lights one part of it.{' '}
             <strong>Start with {units[0]?.unit.metadata.title}.</strong>
           </p>
         }

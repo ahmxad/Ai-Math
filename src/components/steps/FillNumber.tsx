@@ -49,31 +49,33 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
           </p>
         }
       >
-        {/* The keys below replace the phone's keyboard, which has no minus sign on iOS. */}
-        <input
-          type="text"
-          inputmode="none"
-          autocomplete="off"
-          aria-label="Your answer"
-          class="h-12 w-full rounded-card border-2 border-edge bg-surface text-center text-3xl"
-          value={typed()}
-          onInput={event => setTyped(event.currentTarget.value)}
-          onKeyDown={event => event.key === 'Enter' && check()}
-        />
-        <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px] group-data-stale:hidden">
-          <For each={keys()}>
-            {key => (
-              <button type="button" class="token min-w-0 px-0" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
-                {key === 'delete' ? <Icon name="delete" /> : key}
-              </button>
-            )}
-          </For>
+        <div class="group-data-stale:hidden">
+          {/* The keys below replace the phone's keyboard, which has no minus sign on iOS. */}
+          <input
+            type="text"
+            inputmode="none"
+            autocomplete="off"
+            aria-label="Your answer"
+            class="h-12 w-full rounded-card border-2 border-edge bg-surface text-center font-(family-name:--font-tick) text-3xl"
+            value={typed()}
+            onInput={event => setTyped(event.currentTarget.value)}
+            onKeyDown={event => event.key === 'Enter' && check()}
+          />
+          <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px]">
+            <For each={keys()}>
+              {key => (
+                <button type="button" class="token min-w-0 px-0" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
+                  {key === 'delete' ? <Icon name="delete" /> : key}
+                </button>
+              )}
+            </For>
+          </div>
+          <Show when={keys().includes('/')}>
+            <p class="mt-3 text-center text-base text-muted">
+              The key / writes a fraction: 3/4 is three quarters.
+            </p>
+          </Show>
         </div>
-        <Show when={keys().includes('/')}>
-          <p class="mt-3 text-center text-base text-muted">
-            The key / writes a fraction: 3/4 is three quarters.
-          </p>
-        </Show>
       </Show>
       <Show when={walk()}>
         {found => (
@@ -83,8 +85,13 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
               lit={lit(found().parts.length)}
               mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
             />
-            <Show when={lit(found().parts.length) > 0}>
-              <p class="text-center text-base text-muted">{walkInWords(found(), lit(found().parts.length))}</p>
+            <Show when={lit(found().parts.length)} keyed>
+              {parts => (
+                // The words come when the last shadow has fallen.
+                <p class="light-said text-center text-base text-muted" style={{ '--delay': `${parts * 420}ms` }}>
+                  {walkInWords(found(), parts)}
+                </p>
+              )}
             </Show>
           </div>
         )}

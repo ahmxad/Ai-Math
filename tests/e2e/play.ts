@@ -60,8 +60,11 @@ const repeat = async (times: number, action: () => Promise<void>) => {
 
 async function type(page: Page, value: Expr, notation?: 'decimal') {
   const keys = page.getByRole('group', { name: 'Number keys' });
-  // After a wrong answer the keys are away until the learner touches the field or "Try again".
-  if (!(await keys.isVisible())) await page.getByLabel('Your answer').tap();
+  // After a wrong answer the field is away until the learner touches "Try again". The button ignores a tap that comes too soon.
+  if (!(await keys.isVisible())) {
+    await page.waitForTimeout(420);
+    await mainButton(page).tap();
+  }
   while ((await page.getByLabel('Your answer').inputValue()) !== '') await keys.getByLabel('Delete the last digit').tap();
   if (value.op !== 'rat') throw new Error('An answer to type must be a plain number');
   const text = notation === 'decimal' ? String(value.num / value.den) : `${value.num}${value.den === 1 ? '' : `/${value.den}`}`;
