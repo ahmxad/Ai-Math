@@ -50,7 +50,7 @@ const LAYOUT_COMMANDS = new Set(
   (
     'frac dfrac tfrac text textbf mathrm mathbf mathit mathbb mathcal boldsymbol operatorname ' +
     'left right big Big bigg Bigg begin end quad qquad displaystyle textstyle phantom hspace ' +
-    'underbrace overbrace color textcolor dots'
+    'underbrace overbrace color textcolor dots boxed'
   ).split(' '),
 );
 
@@ -495,6 +495,15 @@ function miniProblems({ texts, tables, interactive }: Extract<VisualSpec, { kind
   return texts.length > 1 && !(interactive && tables.at(-1) === 'next') ? ['several texts need an interactive picture that ends with "next"'] : [];
 }
 
+/** Checks what the picture of an equation takes for granted. */
+function equationProblems({ lines, letters, interactive }: Extract<VisualSpec, { kind: 'equation' }>): string[] {
+  const problems: string[] = [];
+  if (interactive) problems.push('an equation cannot be moved');
+  if (letters?.length === 0) problems.push('leave out `letters` when there are none');
+  if (lines.filter(({ latex }) => latex.includes('\\boxed')).length > 1) problems.push('only one part of an equation can be marked');
+  return problems;
+}
+
 /** Checks that a step has one unambiguous answer key, and a machine check if it is calculable. */
 function stepProblems(step: LessonStep): string[] {
   const problems: string[] = [];
@@ -503,6 +512,7 @@ function stepProblems(step: LessonStep): string[] {
     if (new Set(items.map(item => item.id)).size !== items.length) problems.push(`${what} ids must be unique`);
   };
   if (step.visual.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
+  if (step.visual.kind === 'equation') problems.push(...equationProblems(step.visual));
   if (step.visual.kind === 'mini-transformer') problems.push(...miniProblems(step.visual));
   if (step.visual.kind === 'neural-network') problems.push(...networkProblems(step.visual));
   switch (step.type) {
