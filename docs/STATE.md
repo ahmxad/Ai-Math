@@ -240,12 +240,13 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   `fair-start` in level 7, which takes the second idea out of `memory-of-squares`. `where-in-the-text` now reads the position formula of the
   Attention paper; it was compared with the source and with the printed page. The questions of level 3 that needed only the given numbers have
   new ones, choices that stood out are levelled, the crowded steps of level 7 are split, and the letters of level 6 have symbol help.
-  - Four rounds with fresh solvers, examiners and beginners. The first examiner found one High problem, the third solver one more: both are fixed.
+  - Five rounds with fresh solvers, examiners and beginners. The first examiner found one High problem, the third solver one more: both are fixed.
     Every answer matched. `npm run check:reviews`: 0 missing.
   - Wrong methods: 12567 tried on 890 questions, none gives a right answer without a written reason.
   - The changed steps were looked at in screenshots at 390 px, in light and dark.
   - All 32 steps with a function machine, in all 17 lessons that have one, were looked at in light and in dark at 390 px. They fit. Some long
     labels take three lines.
+  - Left on purpose, Medium: the symbol help for I says what it means for random numbers, which are only taught in level 3.
   - Left on purpose, all Low: in `how-it-grows` 7 dividing the two numbers is enough; `is-defined-as` 2 can be answered with everyday sense;
     in `review-papers` 4 multiplying everything works; the question of `five-questions` 11 points to its answer; `read-a-reward` 9 uses
     “reward” as a verb, and 10 is close to an earlier question; `fair-start` 9 and `memory-of-slopes` 11 repeat a step before them;
