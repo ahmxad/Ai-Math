@@ -73,7 +73,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['H(y, p)', 'H of y and p'],
     ['\\mathbb{E}[x] = 3', 'the expected value of x equals 3'],
     ['\\mathbb{E}_{x \\sim p}[f(x)]', 'the expected value, where x is drawn from p, of f of x'],
-    ['P(x_i \\mid x_1, \\dots, x_{i-1})', 'P of x sub i given x sub 1, and so on, x sub i minus 1'],
+    ['P(x_i \\mid x_1, \\dots, x_{i-1})', 'P of x sub i given x sub 1, and so on, x sub open bracket i minus 1 close bracket'],
     ['x \\sim \\mathcal{N}(0, 1)', 'x is drawn from the normal distribution with mean 0 and variance 1'],
     ['\\mathcal{N}(\\mu, \\sigma^2)', 'the normal distribution with mean mu and variance sigma squared'],
     ["f'(x) = 2x", 'f prime of x equals 2 x'],
@@ -96,6 +96,8 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\sqrt{x_1} + 2', 'the square root of open bracket x sub 1 close bracket plus 2'],
     ['\\sqrt{x_1} = 2', 'the square root of x sub 1 equals 2'],
     ['q \\cdot k', 'q dot k'],
+    ['\\theta_{t-1} - 1', 'theta sub open bracket t minus 1 close bracket minus 1'],
+    ['f(a + b, t)', 'f of, open bracket, a plus b, t, close bracket'],
     ['x_{1:T}', 'x sub 1 to T'],
     ['\\mathbf{x} \\in \\mathbb{R}^d', 'bold x is in R d'],
     ['\\theta^* = \\argmin_\\theta L(\\theta)', 'theta star equals the arg min, over theta, of L of theta'],
@@ -109,7 +111,7 @@ test('formulas are read the way a teacher reads them', () => {
     ],
     [
       '\\mathbb{E}_{t, \\mathbf{x}_0}[\\lVert \\boldsymbol{\\epsilon} - \\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_0, t) \\rVert^2]',
-      'the expected value over t, bold x sub 0, of the squared length of bold epsilon minus bold epsilon sub theta of bold x sub 0 and t',
+      'the expected value over t, bold x sub 0, of the squared length of, open bracket, bold epsilon minus bold epsilon sub theta of bold x sub 0 and t, close bracket',
     ],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);

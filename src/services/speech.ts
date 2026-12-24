@@ -92,6 +92,9 @@ function power(exponent: string): string {
 }
 
 /** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
+/** A plus or minus outside of spoken brackets: without brackets, nobody hears where such a part ends. */
+const isOpenSum = (spoken: string) => / (plus|minus) /.test(spoken.replace(/open bracket .*? close bracket/g, ''));
+
 export function speak(latex: string): string {
   // Large brackets are read like small ones.
   const tokens = (latex.replace(KL, '\\kl').replace(RAISED_T, '^{\\top}').match(TOKEN) ?? []).filter(token => token !== '\\left' && token !== '\\right');
@@ -140,6 +143,10 @@ export function speak(latex: string): string {
         const inner = read(tokens.length, ')');
         at++;
         if (isInput) words.push('of');
+        if (isInput && inner.includes(', ') && isOpenSum(inner)) {
+          value(`, open bracket, ${inner}, close bracket`);
+          continue;
+        }
         if (['\\max', '\\min', '\\cos', '\\kl', '\\boldsymbol', '\\pi', 'r', 'P', 'p', 'H'].includes(name)) {
           // A list with dots reads well with its commas.
           value(inner.includes(NAMES['\\dots']!) ? inner : inner.replace(',', ' and'));
@@ -202,7 +209,7 @@ export function speak(latex: string): string {
         // "The length of x squared" could mean the length of x².
         const isSquared = tokens[at] === '^' && tokens[at + 1] === '2';
         if (isSquared) at += 2;
-        value(`the ${isSquared ? 'squared ' : ''}${name} of ${inner}`);
+        value(`the ${isSquared ? 'squared ' : ''}${name} of ${isOpenSum(inner) ? `, open bracket, ${inner}, close bracket` : inner}`);
       } else if (token === '\\{') {
         value(`the set of ${read(tokens.length, '\\}')}`);
         at++;
@@ -281,7 +288,10 @@ export function speak(latex: string): string {
           at += 2;
           words.push(`before ${read(tokens.length, '}')}`);
           at++;
-        } else words.push(`sub ${argument().replace(/ ?: ?/, ' to ')}`);
+        } else {
+          const place = argument().replace(/ ?: ?/, ' to ');
+          words.push(`sub ${isOpenSum(place) ? `open bracket ${place} close bracket` : place}`);
+        }
       }
       else if (token === '\\cdot' && wasAfterVector && (['[', '\\mathbf'].includes(tokens[at]!) || VECTORS.has(tokens[at]!))) {
         words.push('dot');
