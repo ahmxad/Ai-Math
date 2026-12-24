@@ -26,7 +26,7 @@ const expectFit = (page: Page, where: string) =>
     )
     .toEqual({ pixelsTooWide: 0, isEndHiddenSilently: false });
 
-for (const path of ['', 'book', 'symbols', 'settings', 'progress', 'install', 'placement', 'review']) {
+for (const path of ['', 'book', 'symbols', 'settings', 'progress', 'install', 'placement', 'review', 'course', 'course/list', 'course/vectors', 'course/vectors/matching', 'course/numbers/the-line/steps-to-the-right', 'practice', 'search']) {
   test(`the page /${path} fits a 320 pixel phone`, async ({ page }) => {
     await page.goto(`/${path}`);
     await page.locator('h1').waitFor();

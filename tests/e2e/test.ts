@@ -6,12 +6,20 @@ export { expect } from '@playwright/test';
  * Every test fails on uncaught errors, console errors and warnings (which is where Solid
  * prints its diagnostics), failed responses, and any request that leaves this machine.
  */
-export const test = base.extend<{ cleanBrowser: void }>({
+export const test = base.extend<{ cleanBrowser: void; graphics: string }>({
+  /** The test browser has no graphics chip. Live glass is only drawn where a test asks for it. */
+  graphics: ['still', { option: true }],
   cleanBrowser: [
-    async ({ context }, use) => {
+    async ({ context, graphics }, use) => {
+      await context.addInitScript(choice => {
+        // Pages without an address have no storage.
+        if (location.protocol.startsWith('http') && !localStorage.getItem('ai-math-quest-graphics')) localStorage.setItem('ai-math-quest-graphics', choice);
+      }, graphics);
       const problems: string[] = [];
       context.on('weberror', error => problems.push(`uncaught: ${error.error().message}`));
       context.on('console', message => {
+        // Chromium says this about itself when it has to show live glass without a graphics chip.
+        if (message.text().includes('GPU stall due to ReadPixels')) return;
         if (message.type() === 'error' || message.type() === 'warning') {
           problems.push(`console ${message.type()}: ${message.text()}`);
         }

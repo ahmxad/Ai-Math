@@ -27,7 +27,7 @@ for (const lesson of sample) {
     test.setTimeout(120_000);
     await openLesson(page, lesson);
     for (const step of lesson.steps) await playStep(page, step, true);
-    await expect(page.locator('h1')).toHaveText('Lesson finished');
+    await expect(page.locator('h1')).toHaveText(/^(Lesson|Unit|Level) finished|whole formula/);
   });
 }
 

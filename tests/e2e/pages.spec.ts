@@ -25,6 +25,7 @@ test('the placement test skips a topic that was answered right, and the next les
   const start = lessons.find(({ nodeId }) => nodeId === second!.startNodeId)!;
   await expect(page).toHaveURL(new RegExp(`${start.id.replace('lesson.', '')}$`));
   await page.goto('/');
-  await expect(page.getByRole('link', { name: `: ${start.metadata.title}` })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(start.metadata.title);
+  await page.goto('/course/list');
   await expect(page.getByText('You can skip this').first()).toBeVisible();
 });

@@ -39,7 +39,7 @@ test('a whole lesson can be done without a network, and is still finished after 
   const offline = await context.newPage();
   await openLesson(offline, lesson!);
   for (const step of lesson!.steps) await playStep(offline, step, false);
-  await expect(offline.locator('h1')).toHaveText('Lesson finished');
+  await expect(offline.locator('h1')).toHaveText(/^(Lesson|Unit|Level) finished|whole formula/);
   await offline.close();
 
   const restarted = await context.newPage();
@@ -50,6 +50,8 @@ test('a whole lesson can be done without a network, and is still finished after 
 test('a question of a finished lesson comes back after some days, also without a network', async ({ page, context }) => {
   test.setTimeout(60_000);
   await page.goto('/');
+  // The app itself has to create its storage first.
+  await page.locator('h1').waitFor();
   const [lesson] = lessons;
   const before = new Date(Date.now() - 10 * 86_400_000);
   await saveProgress(page, finishLesson(newProgress(before), lesson!, before));
