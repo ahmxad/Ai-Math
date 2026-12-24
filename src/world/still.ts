@@ -65,16 +65,16 @@ export function paint(
       const strength = shard.lit * (0.2 + 0.8 * shard.near);
       s.fillStyle = css(tints[shard.level]!, isDay ? 0.12 + 0.5 * strength : strength);
       if (!isDay && strength < 0.05) continue;
-      outline(s, shard, isDay ? 1.05 : 1.6, isDay ? screen.width * 0.035 : 0, isDay ? screen.width * 0.045 : 0);
+      outline(s, shard, isDay ? 1.05 : 1.3, isDay ? screen.width * 0.035 : 0, isDay ? screen.width * 0.045 : 0);
       s.fill();
     }
     c.imageSmoothingQuality = 'high';
     c.globalCompositeOperation = isDay ? 'multiply' : 'lighter';
-    c.globalAlpha = isDay ? 0.8 : 0.6;
-    c.filter = `blur(${isDay ? 3 : 10}px)`;
+    c.globalAlpha = isDay ? 0.8 : 0.4;
+    c.filter = `blur(${isDay ? 3 : 6}px)`;
     c.drawImage(soft, 0, 0, screen.width, screen.height);
     if (!isDay) {
-      c.filter = 'blur(34px)';
+      c.filter = 'blur(30px)';
       c.drawImage(soft, 0, 0, screen.width, screen.height);
     }
     c.filter = 'none';
@@ -87,14 +87,16 @@ export function paint(
     const tint = mix(tints[level]!, WHITE, (seed - 0.5) * 0.24 + mark * 0.4);
     const flash = flashes[level]!;
     const show = isDay ? 0.4 + 0.6 * near : 0.35 + 0.65 * near;
-    const reach = unit * 0.05;
-    const fill = c.createLinearGradient(x - reach, y - reach, x + reach, y + reach);
+    // The light comes in at one of three angles, as if the pieces were cut by hand.
+    const angle = 0.4 + Math.floor(seed * 3) * 0.7;
+    const [across, down] = [Math.cos(angle) * unit * 0.05, Math.sin(angle) * unit * 0.05];
+    const fill = c.createLinearGradient(x - across, y - down, x + across, y + down);
     if (isDay) {
       fill.addColorStop(0, css(mix(tint, WHITE, 0.35), (0.16 + 0.6 * lit) * show));
       fill.addColorStop(1, css(mix(tint, [0, 0.05, 0.08], 0.16), (0.2 + 0.68 * lit) * show));
     } else {
-      fill.addColorStop(0, css(mix(mix(ground, tint, 0.42), mix(tint, WHITE, 0.3), lit), show * (0.65 + 0.35 * lit)));
-      fill.addColorStop(1, css(mix(mix(ground, tint, 0.2), mix(tint, ground, 0.25), lit), show * (0.65 + 0.35 * lit)));
+      fill.addColorStop(0, css(mix(mix(ground, tint, 0.42), mix(tint, WHITE, 0.22), lit), show * (0.65 + 0.35 * lit)));
+      fill.addColorStop(1, css(mix(mix(ground, tint, 0.2), mix(tint, ground, 0.34), lit), show * (0.65 + 0.35 * lit)));
     }
     outline(c, shard);
     c.fillStyle = fill;
@@ -102,7 +104,7 @@ export function paint(
     // The slanted rim: light on one side, a breath of the other colour of the glass on the other.
     outline(c, shard, 0.88);
     c.lineWidth = Math.min(1.4, Math.max(0.4, unit * 0.004));
-    c.strokeStyle = seed > 0.45 ? css(mix(tint, WHITE, 0.3 + 0.42 * lit), show * (0.3 + 0.32 * lit)) : css(mix(tint, flash, 0.35 * lit), show * (0.34 + 0.22 * lit));
+    c.strokeStyle = !isDay && lit > 0.5 && seed < 0.88 ? css(mix(tint, ground, 0.5), show * 0.7) : seed > 0.45 ? css(mix(tint, WHITE, 0.3 + 0.42 * lit), show * (0.42 + 0.2 * lit)) : css(mix(tint, flash, 0.35 * lit), show * (0.4 + 0.16 * lit));
     c.stroke();
   }
   // The buttons on top stand on calmer ground, as in the live glass.

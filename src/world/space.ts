@@ -52,7 +52,7 @@ export function spread(shards: readonly Shard[]): Float32Array {
     // Most stay near their letter, so that one can guess it. A few are far out.
     const [turn, lift] = [chance() * Math.PI * 2, chance() * 2 - 1];
     const luck = chance();
-    const far = luck < 0.8 ? 0.005 + 0.012 * luck : 0.06 + 0.75 * ((luck - 0.8) / 0.2) ** 2.2;
+    const far = luck < 0.88 ? 0.004 + 0.009 * luck : 0.06 + 0.75 * ((luck - 0.88) / 0.12) ** 2.2;
     const flat = Math.sqrt(1 - lift * lift);
     data.set([Math.cos(turn) * flat * far, Math.sin(turn) * flat * far * 1.15, lift * far * 1.3, chance()], (i + ROW * (ROW / 2)) * 4);
   });

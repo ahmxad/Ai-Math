@@ -51,10 +51,11 @@ const { pieces, picture } = await page.evaluate(async tree => {
     points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
     c.stroke();
   };
-  const word = 872;
+  const word = 858;
   c.font = `${word}px Main`;
   const [soft, all] = [c.measureText('soft').width, c.measureText('softmax').width];
-  const left = (WIDTH - all) / 2;
+  const gap = 44;
+  const left = (WIDTH - all - gap) / 2;
   const draw: (() => void)[] = [
     // Numbers: the fraction bar and the root.
     () => {
@@ -81,7 +82,7 @@ const { pieces, picture } = await page.evaluate(async tree => {
       put('k', 1525, 2630, 'Math', 380, 30);
     },
     // Change: the highest and the lowest place.
-    () => put('max', left + soft, 690, 'Main', word, 24),
+    () => put('max', left + soft + gap, 690, 'Main', word, 24),
     // Learning: scores become chances.
     () => put('soft', left, 690, 'Main', word, 24),
     // Attention: what a word looks for.

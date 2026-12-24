@@ -60,12 +60,15 @@ void main(){
   vec3 c;
   if(DAY<.5){
     // Unlit glass has the colour that it will have, only dark, with a pale edge that shows its shape.
-    vec3 dead=back*mix(vec3(.6),tint,.6)*.7+tint*(.055+.20*glow*through)+mix(tint,vec3(1.),.45)*rim*(.10+.26*glow);
-    float core=.52+.48*through; core*=1.-.35*smoothstep(.0,.05,length(own.xy));
-    vec3 live=min(back,vec3(.5))*tint*.8+tint*(.42+.62*glow)*core+mix(tint,vec3(1.),.35)*pow(core,6.)*glow*.34+flash*rim*(.14+.34*glow);
+    vec3 dead=back*mix(vec3(.9),tint,.5)*.85+tint*(.045+.05*glow*through)+mix(tint,vec3(1.),.35)*rim*(.20+.12*glow);
+    float core=.52+.48*through; core*=1.12-.50*smoothstep(.0,.045,length(own.xy));
+    vec3 live=min(back,vec3(.5))*tint*.8+tint*(.42+.62*glow)*core+mix(tint,vec3(1.),.35)*pow(core,6.)*glow*.34+flash*rim*(.03+.10*glow);
+    // The sides are deep and dark in the same colour. Only a side that faces the lamp is pale: otherwise the joints look like mortar.
+    live=mix(live,tint*tint*(.16+.30*glow)+flash*.03,rim*.62)+mix(tint,vec3(1.),.55)*rim*smoothstep(.35,.95,dot(n,to))*(.25+.6*glow);
+    live*=.80+.40*h;
     c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.45,1.,lit)+flash*f*(.05+.30*lit);
   } else {
-    float thick=1.05+.9*rim+.35*h; vec3 clear=back*mix(vec3(.80,.87,.88),pow(tint,vec3(.4)),.70)*(1.-.24*rim);
+    float thick=1.05+.9*rim+.35*h; vec3 clear=back*mix(vec3(.80,.87,.88),pow(tint,vec3(.55)),.82)*(1.-.30*rim);
     vec3 live=back*pow(tint,vec3(thick))*(.92+.30*through)+tint*tint*.12+flash*rim*.10;
     c=mix(clear,live,lit)+room(r)*f*.9+vec3(1.)*spark*.55-rim*.05*(1.-lit);
   }
@@ -86,10 +89,15 @@ export const SCREEN_VERTEX = SCREEN;
 
 /** The sky, or the wall by day, with the light that the glass throws on it. */
 export const SKY_FRAGMENT = `${HEAD}
-uniform sampler2D SKY, LIGHT; uniform vec2 R, U; uniform vec3 A, C; uniform vec4 VIEW; uniform float DAY; out vec4 o;
+uniform sampler2D SKY, LIGHT; uniform vec2 R, U, QUIET; uniform vec3 A, C; uniform vec4 VIEW; uniform float DAY; out vec4 o;
 void main(){ vec2 uv=gl_FragCoord.xy/R, s=(uv*2.-1.)/U; vec2 move=(C.xy-A.xy)/A.z; float zoom=log2(1.9/A.z);
   vec2 q=s*(.30-.012*zoom)+A.xy*.055+move*.035; q.x+=.02*zoom; vec3 sky=texture(SKY,vec2(.5+q.x,.5-q.y*.667)).rgb;
-  vec3 light=textureLod(LIGHT,uv,DAY>.5?1.2:2.4).rgb, wide=textureLod(LIGHT,uv,DAY>.5?3.2:4.6).rgb;
+  vec3 light=textureLod(LIGHT,uv,DAY>.5?1.2:2.4).rgb, wide=vec3(0.);
+  // Four looks, because one alone shows the squares of so small a picture.
+  float lod=DAY>.5?3.2:4.6; vec2 near=exp2(lod)*.75/vec2(textureSize(LIGHT,0));
+  wide=.25*(textureLod(LIGHT,uv+near,lod).rgb+textureLod(LIGHT,uv-near,lod).rgb+textureLod(LIGHT,uv+vec2(near.x,-near.y),lod).rgb+textureLod(LIGHT,uv+vec2(-near.x,near.y),lod).rgb);
+  // Behind the glass the sky is darker, so that unlit pieces can be seen.
+  if(DAY<.5){ vec2 e=(uv-vec2(.5,1.-QUIET.x*.52))/vec2(.62,max(.12,QUIET.x*.46)); sky*=1.-.45*exp(-dot(e,e)*1.1); }
   if(DAY>.5) o=vec4(sky*mix(vec3(1.),light,.62)*mix(vec3(1.),wide,.55),1.);
   else { float gas=dot(sky,vec3(.4,.5,.4)); o=vec4(sky*(1.+wide*1.3)+light*(.045+.6*gas)+wide*(.05+.9*gas),1.); } }`;
 
