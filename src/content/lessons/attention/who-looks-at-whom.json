@@ -1,0 +1,586 @@
+{
+  "id": "lesson.who-looks-at-whom",
+  "unitId": "unit.attention",
+  "nodeId": "node.who-looks-at-whom",
+  "metadata": {
+    "title": "Who looks at whom?",
+    "summary": "A token collects numbers from other tokens. Shares say how much.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.where-in-the-text"
+  ],
+  "objectives": [
+    {
+      "id": "objective.who-looks-at-whom-1",
+      "statement": "Read a table of shares"
+    },
+    {
+      "id": "objective.who-looks-at-whom-2",
+      "statement": "Find a missing share"
+    },
+    {
+      "id": "objective.who-looks-at-whom-3",
+      "statement": "Mix numbers by their shares"
+    }
+  ],
+  "introducesSymbolId": "symbol.share",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.sum"
+  ],
+  "aiApplications": [
+    {
+      "title": "A word that needs another word",
+      "explanation": "In “The dog did not chase the ball, because it was tired”, the row of “it” can collect from the row of “dog”. After that, the row of “it” also says something about a dog.",
+      "example": "If the share for “dog” is $0.7$, then $0.7$ of the vector that “dog” gives is added to the result."
+    }
+  ],
+  "bookSectionIds": [
+    "section.who-looks-at-whom"
+  ],
+  "steps": [
+    {
+      "id": "step.alone",
+      "type": "story",
+      "prompt": "What “calls” cannot know",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "body": [
+        "The model has read “Mia calls”. It must say which name comes next. But the row of “calls” only says: a verb, in the middle.",
+        "Who comes first stands in another row, the one of “Mia”. So “calls” must collect something from there. This collecting is called attention."
+      ]
+    },
+    {
+      "id": "step.shares",
+      "type": "story",
+      "prompt": "Shares say how much",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 3
+        }
+      },
+      "body": [
+        "Each token spreads one whole over all tokens of the text, also over itself. The picture shows these shares.",
+        "Look at the row “Tom”. It takes about $0.79$ from “calls”, and $0.11$ from each name.",
+        "The row is the token that collects. The column is the token it collects from."
+      ]
+    },
+    {
+      "id": "step.alpha",
+      "type": "story",
+      "prompt": "A letter for the shares",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 3,
+          "column": 2
+        }
+      },
+      "body": [
+        "Papers often write a share with the Greek letter alpha. The two small letters are the row and the column.",
+        "So $\\alpha_{32}$ is what token $3$ takes from token $2$. Here it is about $0.79$.",
+        "Read it aloud: alpha three two."
+      ],
+      "latex": "\\alpha_{32} \\approx 0.79"
+    },
+    {
+      "id": "step.read-alpha",
+      "type": "mcq",
+      "prompt": "A text has five tokens. What does $\\alpha_{25} = 0.4$ say?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "choices": [
+        {
+          "id": "turned",
+          "label": "Token $5$ takes $0.4$ from token $2$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Row and column are turned around.",
+            "misconception": "You may have read the second small number first.",
+            "hint": "Which small number stands for the row?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Token $2$ takes $0.4$ from token $5$.",
+          "correct": true
+        },
+        {
+          "id": "both",
+          "label": "Tokens $2$ and $5$ take $0.4$ from each other.",
+          "correct": false,
+          "feedback": {
+            "explanation": "For the other direction there is another number, $\\alpha_{52}$.",
+            "misconception": "You may have thought that shares go both ways.",
+            "hint": "Which small number stands for the row?"
+          }
+        },
+        {
+          "id": "times",
+          "label": "Token $5$ comes up in $0.4$ of all texts.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The number is about this one text.",
+            "misconception": "You may have read the share as a chance.",
+            "hint": "What do the rows and columns of the table stand for?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what the two small numbers mean. Nothing is calculated."
+      },
+      "whyCorrect": "The row comes first: token $2$ collects. The column comes second: it collects from token $5$."
+    },
+    {
+      "id": "step.missing",
+      "type": "fill-number",
+      "prompt": "A token takes $0.15$ from the first token and $0.55$ from the second one. The text has three tokens. Which share is left for the third one?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.7$ is what the first two have together.",
+            "misconception": "You may have stopped after adding.",
+            "hint": "What is missing to one whole?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 45,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.45$ is $1 - 0.55$.",
+            "misconception": "You may have forgotten the first share.",
+            "hint": "Two shares are already given away."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 85,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.85$ is $1 - 0.15$.",
+            "misconception": "You may have forgotten the second share.",
+            "hint": "Two shares are already given away."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the share that is left.",
+        "misconception": "All shares in a row make one whole.",
+        "hint": "Add the two shares. What is missing to $1$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 15,
+              "den": 100
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 55,
+            "den": 100
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.15 + 0.55$ is $0.7$. To one whole, $0.3$ is missing."
+    },
+    {
+      "id": "step.mix",
+      "type": "story",
+      "prompt": "Mix by the shares",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The shares: 0.75, 0.25. The numbers of the two tokens: 4, 8.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "shares",
+            "rows": [
+              [
+                0.75,
+                0.25
+              ]
+            ]
+          },
+          {
+            "label": "numbers",
+            "rows": [
+              [
+                4,
+                8
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "How do shares collect something? Multiply each number by its share, and add up.",
+        "Here the first token gives $0.75 \\cdot 4 = 3$, and the second gives $0.25 \\cdot 8 = 2$. The result is $5$.",
+        "You know this as the expected value or a weighted sum. The result lies nearer to the token with the larger share."
+      ],
+      "latex": "0.75 \\cdot 4 + 0.25 \\cdot 8 = 5"
+    },
+    {
+      "id": "step.collect",
+      "type": "fill-number",
+      "prompt": "A token collects from three tokens. The shares are $0.5$, $0.25$ and $0.25$. The numbers of the three tokens are $4$, $20$ and $12$. What does it get?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 10,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the mean. It gives each token the same share.",
+            "misconception": "You may have divided the sum by $3$.",
+            "hint": "Which token has the largest share?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$36$ is the sum of the numbers.",
+            "misconception": "You may have left out the shares.",
+            "hint": "Multiply each number by its share first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is the largest number.",
+            "misconception": "You may have taken only one token.",
+            "hint": "All three tokens give something."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not what the token gets.",
+        "misconception": "Each number counts by its share.",
+        "hint": "Work out half of $4$, a quarter of $20$ and a quarter of $12$. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 25,
+                  "den": 100
+                },
+                {
+                  "op": "rat",
+                  "num": 20,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 25,
+                  "den": 100
+                },
+                {
+                  "op": "rat",
+                  "num": 12,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 10,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Half of $4$ is $2$, a quarter of $20$ is $5$, and a quarter of $12$ is $3$. $2 + 5 + 3$ is $10$."
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "The same for whole vectors",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A share table with one row: 0.75, 0.25. Two vectors as rows: 4, 0 and 0, 8. The result: 3, 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "shares",
+            "rows": [
+              [
+                0.75,
+                0.25
+              ]
+            ]
+          },
+          {
+            "label": "vectors",
+            "rows": [
+              [
+                4,
+                0
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "label": "result",
+            "rows": [
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A token has a list of numbers, and not only one. So the shares multiply whole vectors. Then the vectors are added.",
+        "$v_j$ is the vector that token $j$ gives, and $z_i$ is what token $i$ gets.",
+        "Read it aloud: z i equals the sum over j of alpha i j times v j."
+      ],
+      "latex": "z_i = \\sum_j \\alpha_{ij} v_j"
+    },
+    {
+      "id": "step.which-share",
+      "type": "mcq",
+      "prompt": "The text is “Tom helps”. The model must say the next token. From which token should “helps” take the largest share?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "vocabulary"
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "from “Tom”",
+          "correct": true
+        },
+        {
+          "id": "itself",
+          "label": "from “helps” itself",
+          "correct": false,
+          "feedback": {
+            "explanation": "“helps” already has its own row. It does not say who comes first.",
+            "misconception": "You may have thought that a token knows best about itself.",
+            "hint": "Which token decides what the last name is?"
+          }
+        },
+        {
+          "id": "mia",
+          "label": "from “Mia”",
+          "correct": false,
+          "feedback": {
+            "explanation": "“Mia” is the answer. It is not in the text yet.",
+            "misconception": "You may have chosen the token that comes next.",
+            "hint": "Which tokens has the model read?"
+          }
+        },
+        {
+          "id": "equal",
+          "label": "from both the same",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then half of the result would come from a row that does not help.",
+            "misconception": "You may have thought that equal shares are fair.",
+            "hint": "Which token decides what the last name is?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which token holds the missing fact. Nothing is calculated."
+      },
+      "whyCorrect": "The last name depends on the first one. So “helps” must collect from “Tom”."
+    },
+    {
+      "id": "step.caution",
+      "type": "story",
+      "prompt": "What a large share does not prove",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1"
+        ],
+        "unmasked": true
+      },
+      "body": [
+        "Pictures of these shares are popular. They show where the numbers of a token come from.",
+        "But a large share does not prove why a model gave its answer. The collected numbers go through many more parts after this."
+      ]
+    }
+  ]
+}

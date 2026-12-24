@@ -1,0 +1,921 @@
+{
+  "id": "lesson.three-views",
+  "unitId": "unit.attention",
+  "nodeId": "node.three-views",
+  "metadata": {
+    "title": "Three views of one row",
+    "summary": "Three tables of weights turn each row into a query, a key and a value.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.query-and-key"
+  ],
+  "objectives": [
+    {
+      "id": "objective.three-views-1",
+      "statement": "Work out an entry of $Q = X W^Q$"
+    },
+    {
+      "id": "objective.three-views-2",
+      "statement": "Say what the query, the key and the value are for"
+    },
+    {
+      "id": "objective.three-views-3",
+      "statement": "Work out the shapes of the three tables"
+    }
+  ],
+  "introducesSymbolId": "symbol.view-weights",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.input",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.queries",
+    "symbol.shape",
+    "symbol.vector",
+    "symbol.width",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "What attention learns",
+      "explanation": "Training does not change the shares directly. It changes the tables $W^Q$, $W^K$ and $W^V$. The shares are worked out anew for every text.",
+      "example": "In the first transformer each of these tables had $512$ rows and $64$ columns."
+    }
+  ],
+  "bookSectionIds": [
+    "section.three-views"
+  ],
+  "steps": [
+    {
+      "id": "step.where-from",
+      "type": "story",
+      "prompt": "Where do the queries come from?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "W-Q1",
+          "q1"
+        ]
+      },
+      "body": [
+        "Multiply $X$ by a table of weights. The result is $Q$, the table of queries.",
+        "The table is called $W^Q$. The raised letter is only a label. It says: the weights for the queries. It is no power.",
+        "Read it aloud: Q equals X times W Q."
+      ],
+      "latex": "Q = X W^Q"
+    },
+    {
+      "id": "step.follow",
+      "type": "slider-lab",
+      "prompt": "Choose a row and a column of $Q$. Watch how the number is made.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "W-Q1",
+          "q1"
+        ],
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.job",
+      "type": "story",
+      "prompt": "What the weights do",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "W-Q1"
+        ]
+      },
+      "body": [
+        "Look at row $2$ of $W^Q$. There the first entry is $1$. So the second number of a token, “I am a verb”, goes to the first place of its query: “I look for a name”.",
+        "The last entry of this row is $-1$: “and I look for something early”.",
+        "Row $1$ does the same for names. They look for a verb."
+      ]
+    },
+    {
+      "id": "step.one-entry",
+      "type": "fill-number",
+      "prompt": "In another model, a row of $X$ is $[1, 8, 5, 3]$. The last column of $W^Q$ is $[0, -1, 0, 2]$, from top to bottom. What is the last entry of the query?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is $8 + 6$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $8 \\cdot (-1)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-8$ is only one product.",
+            "misconception": "You may have stopped after the second place.",
+            "hint": "What does the last place give?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is $8 - 6$.",
+            "misconception": "You may have given the minus sign to the wrong product.",
+            "hint": "Which entry of the row meets the $-1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the last entry.",
+        "misconception": "Rows meet columns.",
+        "hint": "Multiply the row and the column place by place. Then add up."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$8 \\cdot (-1)$ is $-8$, and $3 \\cdot 2$ is $6$. Together that is $-2$."
+    },
+    {
+      "id": "step.right-side",
+      "type": "story",
+      "prompt": "Why does $W$ stand on the right?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "W-Q1"
+        ],
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "Before, a layer was $Wx$, with $x$ as a column. Here each token is a row of $X$. So the weights stand on the right.",
+        "It is the same work: each token meets every column of the table. All tokens use the same weights."
+      ]
+    },
+    {
+      "id": "step.three",
+      "type": "story",
+      "prompt": "Two more tables",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "W K. Row 1: 1, 0, 0, 0. Row 2: 0, 1, 0, 0. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 1. W V. Row 1: 0, 0. Row 2: 1, 0. Row 3: 0, 1. Row 4: 0, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "W-K1",
+          "W-V1"
+        ]
+      },
+      "body": [
+        "In the same way, $K = X W^K$ gives the keys and $V = X W^V$ gives the values.",
+        "A value is what a token hands over when another one collects from it. You will use values soon.",
+        "So each row of $X$ is seen in three ways: as a query, as a key and as a value."
+      ],
+      "latex": "K = X W^K, \\quad V = X W^V"
+    },
+    {
+      "id": "step.jobs",
+      "type": "match-pairs",
+      "prompt": "Match each vector of a token with its job.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "pairs": [
+        {
+          "id": "query",
+          "left": "query",
+          "right": "what I look for"
+        },
+        {
+          "id": "key",
+          "left": "key",
+          "right": "what I can be found by"
+        },
+        {
+          "id": "value",
+          "left": "value",
+          "right": "what I hand over"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "query",
+          "rightPairId": "key",
+          "feedback": {
+            "explanation": "The query asks. It is not what the others compare with.",
+            "misconception": "You may have mixed up asking and being found.",
+            "hint": "Which of them does the search text in a shop look like?"
+          }
+        },
+        {
+          "leftPairId": "key",
+          "rightPairId": "value",
+          "feedback": {
+            "explanation": "A key is only used for the score.",
+            "misconception": "You may have mixed up being found and giving something.",
+            "hint": "Which one is used after the shares are known?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "The three words sound alike in this use.",
+        "hint": "Who asks, who is found, and what is taken along?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the meaning of three words. Nothing is calculated."
+      },
+      "whyCorrect": "The query meets the keys and gives the scores. The scores become shares. The shares mix the values."
+    },
+    {
+      "id": "step.shape-v",
+      "type": "mcq",
+      "prompt": "A text has $7$ tokens and $d = 4$. The table $W^V$ has the shape $4 \\times 2$. Which shape does $V = X W^V$ have?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "W V. Row 1: 0, 0. Row 2: 1, 0. Row 3: 0, 1. Row 4: 0, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "W-V1"
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$7 \\times 2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "x",
+          "label": "$7 \\times 4$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the shape of $X$.",
+            "misconception": "You may have thought that a product keeps its shape.",
+            "hint": "Which number do rows and columns share? It disappears."
+          }
+        },
+        {
+          "id": "w",
+          "label": "$4 \\times 2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the shape of $W^V$.",
+            "misconception": "You may have forgotten the text.",
+            "hint": "How many tokens hand over a value?"
+          }
+        },
+        {
+          "id": "turned",
+          "label": "$2 \\times 7$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Rows and columns are turned around.",
+            "misconception": "You may have written the columns first.",
+            "hint": "How many tokens hand over a value? Each one is a row."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$X$ is $7 \\times 4$. In $(7 \\times 4)$ times $(4 \\times 2)$ the two fours meet and disappear. What stays is $7 \\times 2$."
+    },
+    {
+      "id": "step.longer",
+      "type": "story",
+      "prompt": "A longer text needs no new weights",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0. W K. Row 1: 1, 0, 0, 0. Row 2: 0, 1, 0, 0. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 1. W V. Row 1: 0, 0. Row 2: 1, 0. Row 3: 0, 1. Row 4: 0, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "W-Q1",
+          "W-K1",
+          "W-V1"
+        ]
+      },
+      "body": [
+        "The three tables do not depend on the length of the text. A text with $1000$ tokens uses the same weights for each of its rows.",
+        "So the model learns once how a verb looks for a name. Then it works at every place."
+      ]
+    },
+    {
+      "id": "step.count",
+      "type": "fill-number",
+      "prompt": "In another model $d = 6$. The tables $W^Q$ and $W^K$ have $6$ rows and $3$ columns each, and $W^V$ has $6$ rows and $2$ columns. How many weights are that together?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 48,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ counts only one of the two larger tables.",
+            "misconception": "You may have forgotten $W^Q$ or $W^K$.",
+            "hint": "How many tables are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 54,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$54$ is three times $18$.",
+            "misconception": "You may have given all three tables the same shape.",
+            "hint": "How many columns does $W^V$ have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 26,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$26$ adds rows and columns.",
+            "misconception": "You may have added where you should multiply.",
+            "hint": "How many numbers does a table with $6$ rows and $3$ columns hold?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of weights.",
+        "misconception": "There are three tables.",
+        "hint": "Work out rows times columns for each table. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 48,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$18 + 18 + 12$ is $48$."
+    }
+  ]
+}
