@@ -6,8 +6,11 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course, is finished: levels 0 to 7 passed the whole gate and are in `main`. 178 lessons, 890 questions, 1840 steps.
-- **Next action:** stage 4, complete the app. The user approved it on 2026-12-24. Stages 5 to 7 of [PLAN.md](../PLAN.md) are **not approved**.
+- **Stage:** 4, complete the app, is finished and in local `main`. The course has 178 lessons, 890 questions and 1840 steps.
+- **Next action:** wait for the user. Stage 5 is the new design, which the user has ready. Stages 5 to 7 of [PLAN.md](../PLAN.md) are **not approved**.
+- **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
+- **On GitHub:** `main` up to `8a56ba8`. Everything after it is only here. `authoring-tools` could not be pushed: one of its commits holds 65 MB of
+  screenshots that a later one deletes again, and GitHub broke off. The user decides whether they go into the public history.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
@@ -20,7 +23,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first. **The scripts of levels 0, 2 and 3 are older than 15 of their lessons:
   running them undoes corrections. Change the JSON there, and look at `git status` after every run.**
-- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
+- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md), and the branch `authoring-tools`.
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
 ### Where things run
@@ -253,6 +256,19 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
     in `review-papers` 4 multiplying everything works; the question of `five-questions` 11 points to its answer; `read-a-reward` 9 uses
     “reward” as a verb, and 10 is close to an earlier question; `fair-start` 9 and `memory-of-slopes` 11 repeat a step before them;
     one sentence in `where-in-the-text` 9 has 23 words, because it reads a formula aloud.
+
+- **Stage 4, complete the app.** New: placement test, spaced review, map with states, points, days, badges, search in the Symbol Decoder, install
+  guide. Finished before and kept: Book summaries, colours, backup and restore. The logic is in `src/services` (`rewards`, `journey`, `placement`,
+  `reviews`, `search`) without any markup, each with its own test.
+  - Progress is at version 4. A backup written by the code on GitHub (`8a56ba8`) with all 175 lessons was read by the new code: every lesson and
+    every answer is unchanged, points and days are worked out from them.
+  - Checks on the phone: `npm run test:e2e` 246 of 246 in 15 minutes; `npm run check` without Lean 9 of 9 with 592 tests, 793 answers proved
+    by SymPy. Lean on the laptop: 24 rules.
+  - The new pages were looked at in screenshots at 390 px, in light and dark, empty and with progress. They fit 320 px.
+  - Weak: nobody has tried the install guide on a real iPhone; the answers of the placement test are gone when its page is closed; the numbers for
+    points and levels are a first guess; the focus after a failed load has no test of its own.
+  - A fresh reviewer read the code: 2 Medium and 3 Low, all fixed. The worst: one damaged review card could block all saving. A fresh AI beginner
+    read the new pages: 3 Medium and 3 Low, all fixed except the level name "Papers" (in REDESIGN-NOTES). The new wording was not read again.
 
 ## Known problems
 
