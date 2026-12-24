@@ -49,7 +49,8 @@ void main(){
   int level=int(how.w*255.+.5); vec3 tint=TINT[level], flash=FLASH[level]; float h=hash(float(me)+.5), lit=how.x, near=how.y;
   tint=pow(tint,vec3(1.+(h-.5)*.7)); tint=mix(tint,tint.brg,.10*(hash(float(me)+7.3)-.5)+.02);
   vec3 n=normalize(cross(dFdx(at),dFdy(at))); if(n.z<0.) n=-n;
-  float face=smoothstep(.82,.985,n.z); float rim=1.-face;
+  // The slanted sides, seen from the piece itself: a piece that has turned away still has a face.
+  float face=smoothstep(.82,.985,abs(normalize(cross(dFdx(own),dFdy(own))).z)); float rim=1.-face;
   vec2 swell=own.xy*(9.+6.*h); n=normalize(n+vec3(swell*.55,0.)*face);
   vec3 v=normalize(C-at), r=reflect(-v,n); float f=.04+.96*pow(1.-clamp(dot(n,v),0.,1.),4.);
   vec3 to=LAMP-at; float far=length(to)/A.z; to/=max(length(to),1e-5);
@@ -62,7 +63,7 @@ void main(){
   vec3 c;
   if(DAY<.5){
     // Unlit glass has the colour that it will have, only dark, with a pale edge that shows its shape.
-    vec3 dead=back*mix(vec3(1.),tint,.25+.30*far2)*.9+tint*(.018+.035*far2+.05*glow*through+.40*wave)+mix(tint,vec3(1.),.35)*rim*(.17+.12*glow+.4*wave);
+    vec3 dead=back*mix(vec3(1.),tint,.15+.40*far2)*(.80+.10*far2)+tint*(.035+.03*far2+.05*glow*through+.40*wave)+mix(tint,vec3(1.),.30)*rim*(.055+.12*far2+.55*pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.)+.05*glow+.4*wave);
     float core=.52+.48*through; core*=1.12-.50*smoothstep(.0,.045,length(own.xy));
     vec3 live=min(back,vec3(.5))*tint*.8+tint*(.42+.62*glow)*core+mix(tint,vec3(1.),.35)*pow(core,6.)*glow*.34+flash*rim*(.03+.10*glow);
     // The sides are deep and dark in the same colour. Only a side that faces the lamp is pale: otherwise the joints look like mortar.
