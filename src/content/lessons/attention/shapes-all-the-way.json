@@ -106,7 +106,7 @@
     {
       "id": "step.five",
       "type": "match-pairs",
-      "prompt": "Now the text has $5$ tokens. Match each table of our model with its shape.",
+      "prompt": "Another model is built like ours, but it has more places. It reads $5$ tokens. Match each table with its shape.",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
@@ -716,71 +716,71 @@
       "body": [
         "The tokens have $5 \\cdot 4 = 20$ weights, and the places $3 \\cdot 4 = 12$.",
         "Each head has $16 + 16 + 8 = 40$, so two heads have $80$. $W^O$ has $16$.",
-        "The feed-forward layer has $W_1$ with $8$, $b_1$ with $2$, and $W_2$ with $8$. That is $18$."
+        "The feed-forward layer has $W_1$ with $8$, $b_1$ with $2$, and $W_2$ with $8$. That is $18$. All together make $146$."
       ]
     },
     {
       "id": "step.total",
       "type": "fill-number",
-      "prompt": "How many weights does our whole model have?",
+      "prompt": "Our model gets a third head with $40$ weights. So $W^O$ grows from $4 \\times 4$ to $6 \\times 4$. How many weights does the model have then?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 200, with a number at every fiftieth step. There are no dots.",
+        "altText": "A number line from 0 to 250, with a number at every fiftieth step. There are no dots.",
         "interactive": false,
         "range": {
           "min": 0,
-          "max": 200
+          "max": 250
         },
         "tick": 50,
         "marks": []
       },
       "answer": {
         "op": "rat",
-        "num": 146,
+        "num": 194,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 106,
+            "num": 186,
             "den": 1
           },
           "feedback": {
-            "explanation": "$106$ counts only one head.",
-            "misconception": "You may have used $40$ for both heads.",
-            "hint": "How many weights do two heads have?"
+            "explanation": "$186$ is $146 + 40$.",
+            "misconception": "You may have forgotten that $W^O$ grows.",
+            "hint": "How many numbers does $W^O$ have before and after?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 114,
+            "num": 210,
             "den": 1
           },
           "feedback": {
-            "explanation": "$114$ leaves out the tokens and the places.",
-            "misconception": "You may have counted only the block.",
-            "hint": "Which tables are used before the block?"
+            "explanation": "$210$ is $146 + 40 + 24$.",
+            "misconception": "You may have counted the old $W^O$ twice.",
+            "hint": "$16$ of its numbers were already there."
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 144,
+            "num": 154,
             "den": 1
           },
           "feedback": {
-            "explanation": "$144$ is $2$ too few.",
-            "misconception": "You may have forgotten the bias $b_1$.",
-            "hint": "What does the feed-forward layer have besides $W_1$ and $W_2$?"
+            "explanation": "$154$ is $146 + 8$.",
+            "misconception": "You may have forgotten the head itself.",
+            "hint": "How many weights does the new head bring?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the number of weights.",
-        "misconception": "There are five parts to add.",
-        "hint": "Add $20$, $12$, $80$, $16$ and $18$."
+        "misconception": "Two parts of the model grow.",
+        "hint": "Start with $146$. Add the new head, and the numbers that $W^O$ gets in addition."
       },
       "check": {
         "kind": "numeric",
@@ -789,38 +789,56 @@
           "args": [
             {
               "op": "rat",
-              "num": 20,
+              "num": 146,
               "den": 1
             },
             {
               "op": "rat",
-              "num": 12,
+              "num": 40,
               "den": 1
             },
             {
-              "op": "rat",
-              "num": 80,
-              "den": 1
-            },
-            {
-              "op": "rat",
-              "num": 16,
-              "den": 1
-            },
-            {
-              "op": "rat",
-              "num": 18,
-              "den": 1
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
             }
           ]
         },
         "expected": {
           "op": "rat",
-          "num": 146,
+          "num": 194,
           "den": 1
         }
       },
-      "whyCorrect": "$20 + 12 + 80 + 16 + 18$ is $146$. Now you have met every single number of this model."
+      "whyCorrect": "The head brings $40$. $W^O$ grows from $16$ to $24$, so by $8$. $146 + 40 + 8$ is $194$."
     }
   ]
 }

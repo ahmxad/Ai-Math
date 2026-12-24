@@ -987,7 +987,7 @@
     {
       "id": "step.shapes",
       "type": "spot-error",
-      "prompt": "A text has $6$ tokens. Each head has $d_k = 8$, and its values have $5$ entries. The last row is about two heads side by side. Which row is wrong?",
+      "prompt": "A text has $6$ tokens. Each head has $d_k = 8$, and its values have $5$ entries. There are two heads. Which row is wrong?",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
@@ -1454,6 +1454,39 @@
                 ]
               }
             }
+          }
+        },
+        {
+          "id": "count",
+          "latex": "\\text{shares of two heads: } 2 \\cdot 36 = 72",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 36,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 72,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. Each head has $6 \\cdot 6$ shares.",
+            "misconception": "You may have thought that the heads use the same shares.",
+            "hint": "How many shares does one head have?"
           }
         }
       ],

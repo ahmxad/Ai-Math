@@ -134,7 +134,7 @@
         },
         {
           "id": "norm-a",
-          "label": "first add and rescale"
+          "label": "add and rescale"
         },
         {
           "id": "attention",
@@ -142,7 +142,7 @@
         },
         {
           "id": "norm-b",
-          "label": "second add and rescale"
+          "label": "add and rescale"
         }
       ],
       "answers": [
@@ -151,6 +151,12 @@
           "norm-a",
           "ffn",
           "norm-b"
+        ],
+        [
+          "attention",
+          "norm-b",
+          "ffn",
+          "norm-a"
         ]
       ],
       "mistakes": [
@@ -698,7 +704,7 @@
     {
       "id": "step.old-order",
       "type": "fill-number",
-      "prompt": "Take one single number to see the order. Say $x = 6$, $\\text{norm}(x) = \\frac{x}{2}$ and $f(x) = 5x$. What is $x + f(\\text{norm}(x))$?",
+      "prompt": "Take one single number to see the order. Say $x = 6$, $\\text{norm}(x) = \\frac{x}{2}$ and $f(x) = 5x + 2$. What is $x + f(\\text{norm}(x))$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
@@ -712,18 +718,18 @@
       },
       "answer": {
         "op": "rat",
-        "num": 21,
+        "num": 23,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 18,
+            "num": 19,
             "den": 1
           },
           "feedback": {
-            "explanation": "$18$ is the old order: first add, then divide by $2$.",
+            "explanation": "$19$ is the old order: first add, then divide by $2$.",
             "misconception": "You may have rescaled at the end.",
             "hint": "What stands inside the inner brackets?"
           }
@@ -731,11 +737,23 @@
         {
           "value": {
             "op": "rat",
-            "num": 36,
+            "num": 22,
             "den": 1
           },
           "feedback": {
-            "explanation": "$36$ is $6 + 30$.",
+            "explanation": "$22$ is $6 + 16$.",
+            "misconception": "You may have used $f$ first, and then the norm.",
+            "hint": "What stands inside the inner brackets?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 38,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$38$ is $6 + 32$.",
             "misconception": "You may have left out the norm.",
             "hint": "What goes into $f$?"
           }
@@ -743,11 +761,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 15,
+            "num": 17,
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is only $f(\\text{norm}(x))$.",
+            "explanation": "$17$ is only $f(\\text{norm}(x))$.",
             "misconception": "You may have forgotten the direct way.",
             "hint": "What is still added?"
           }
@@ -769,17 +787,27 @@
               "den": 1
             },
             {
-              "op": "mul",
+              "op": "add",
               "args": [
                 {
-                  "op": "rat",
-                  "num": 5,
-                  "den": 1
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 2
+                    }
+                  ]
                 },
                 {
                   "op": "rat",
-                  "num": 6,
-                  "den": 2
+                  "num": 2,
+                  "den": 1
                 }
               ]
             }
@@ -787,11 +815,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 21,
+          "num": 23,
           "den": 1
         }
       },
-      "whyCorrect": "$\\text{norm}(6)$ is $3$, and $f(3)$ is $15$. $6 + 15$ is $21$."
+      "whyCorrect": "$\\text{norm}(6)$ is $3$, and $f(3)$ is $15 + 2 = 17$. $6 + 17$ is $23$."
     },
     {
       "id": "step.all-blocks",
