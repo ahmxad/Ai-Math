@@ -10,7 +10,38 @@ one place it is a formula. The learner holds the lamp.
 
 The mathematics behind it is **projection**: the dot product is the length of a shadow, and the same idea carries vectors, matrices, mean and spread, correlation, the slope in a direction and attention.
 
-## Run it on the phone
+## Light in the app, since stage 5C
+
+Night is the main theme: the glass hangs in the dark and burns. By day the sun shines through it and it throws coloured shadows on plaster. The reasons for every choice are in
+[DECISIONS.md](../DECISIONS.md), section "Stage 5C". The rest of this file describes the prototype.
+
+| File | What it does |
+|---|---|
+| `src/world/space.ts` | The calculation: where a piece hangs, and where to stand so that the lit ones line up |
+| `src/world/world.ts` | Springs, flights, the finger, the choice of the level of graphics |
+| `src/world/live.ts`, `shaders.ts`, `creature.ts` | WebGL2: glass, thrown light, sky, dust, creature |
+| `src/world/still.ts` | The same picture painted once on a 2D canvas. Always painted first |
+| `src/world/stage.ts`, `src/components/Stage.tsx` | The only door between a page and the glass: a page has an empty box and says what belongs in it |
+| `src/services/graphics.ts` | The saved choice, and `Pace`, which measures frames |
+| `scripts/make-glass.ts`, `make-sky.ts`, `make-creature.ts` | Bake the pieces, the sky and the photographs of the creature |
+
+### Measured on 2026-12-25, in the real Chrome of a Pixel 6 Pro, 411 × 794
+
+| | Full | Simple | Still |
+|---|---|---|---|
+| At rest | 60 fps | 60 fps | 60 fps |
+| In flight | 58 fps | only measured slowed | only measured slowed |
+| In flight, processor slowed 4 times | 58 fps | 57 fps | 48 fps |
+| In flight, processor slowed 6 times | 55 fps | 55 fps | 41 fps |
+| Memory, JavaScript | 10 MB | 10 MB | 10 MB |
+| Memory, Chrome's page and graphics process together | 735 MB | 676 MB | 567 MB |
+| Loaded for the first screen, compressed | 475 KB | 475 KB | 467 KB |
+
+These are frames of the browser. Simple draws its glass in every second of them, about 30 times a second. In Still a "flight" is one new picture for each page, so its number counts the work of the
+page change. Automatic began with Simple and changed to Full during the first flight. Everything for offline use is 2.07 MB compressed.
+**The slowed processor does not slow the graphics chip**, so a really weak phone is still untested. Not measured: heat over a long time, battery, Safari and Firefox.
+
+## The prototype: run it on the phone
 
 1. Phone on USB and unlocked, `adb devices` shows it. The Linux VM of the phone is not needed for this.
 2. On the laptop, in the project: `npx vite prototypes`. It always uses port 4200, on the laptop only. "Port 4200 is already in use" means that it still runs.
@@ -55,7 +86,7 @@ light on the ruler gives 3 and 2. So nobody has to multiply two roots, and the s
 ## What the reviewers said
 
 Three fresh AI reviewers, never human ones, read the **first draft**, called `shadow`: a wooden solid in a dark room that threw three signs. Places among nine: art director 2, mathematician 2, tired beginner 7.
-**No reviewer has seen the rebuilt Light.**
+The rebuilt prototype was not reviewed; the app was, twice, in stage 5C.
 
 | They said about the first draft | In Light now |
 |---|---|
@@ -79,13 +110,15 @@ Three fresh AI reviewers, never human ones, read the **first draft**, called `sh
 - Ideas of the mathematician: one real cloud of points, and only true projections of it. The standard deviation is Pythagoras. The best model is the shadow of the data. Attention scores are shadows of the keys on the query.
   Lines 3x + 2y = 0, 1, 2, … at a right angle to [3, 2]: the dot product is the number of lines that the other list crosses.
 
-## Measured on 2026-12-24
+## The prototype, measured on 2026-12-24
 
 - **The phone's own Chrome (Pixel 6 Pro):** 60 frames a second on all three screens, the slowest 1% at 16.8 ms in the last run. Two earlier runs had 22 ms on Today.
 - **Laptop, `check.mjs`:** no problems in both themes, at 390 and 320 px, with reduced motion; 13 and 17 answered with the keyboard alone.
 - **Not measured:** heat and battery, a slow phone, Safari and Firefox, a real screen reader, the time to the first picture.
 
-## Open problems of Light
+## Open problems of the prototype
+
+The app solved 1, 2, 3 and 7. In 4, the parts of the formula replace the signs of the units. 5 became one sentence on Today and one on the course page.
 
 1. **Numbers below zero do not work yet.** The acceptance test is the next question of the same lesson, [2, −1, 4] · [3, 5, −2] = −7. `walk()` can only repeat a whole positive number of steps, the ruler goes from −4 to 20, and
    a list of three numbers needs a third direction: a flat drawing is then already a shadow itself. **Start 5C with this**, because the direction depends on it.
