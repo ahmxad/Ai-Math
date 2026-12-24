@@ -162,7 +162,10 @@ export function speak(latex: string): string {
         const top = argument();
         value(fraction(top, argument()));
       } else if (['\\hat', '\\bar', '\\tilde'].includes(token)) value(`${argument()} ${token.slice(1)}`);
-      else if (token === '\\mathbf' || token === '\\boldsymbol') value(`bold ${argument()}`);
+      else if (token === '\\mathbf' || token === '\\boldsymbol') {
+        value(`bold ${argument()}`);
+        isAfterVector = true;
+      }
       else if (token === '\\kl') {
         words.push('the K L divergence');
         if (tokens[at] !== '[') continue;
@@ -261,10 +264,10 @@ export function speak(latex: string): string {
         words.push(hasBase ? `log base ${argument()} of` : 'log of');
         isAfterValue = false;
       } else if (token === '^') {
-        // A raised letter in brackets is the number of an example.
+        // A raised letter in brackets is the number of an example, or of a layer.
         if (tokens[at] === '{' && tokens[at + 1] === '(') {
           at += 2;
-          words.push(`example ${read(tokens.length, ')')}`);
+          words.push(`number ${read(tokens.length, ')')}`);
           at += 2;
         } else words.push(power(argument()));
       } else if (token === '_') {
@@ -274,14 +277,15 @@ export function speak(latex: string): string {
           at++;
         } else words.push(`sub ${argument().replace(/ ?: ?/, ' to ')}`);
       }
-      else if (token === '\\cdot' && wasAfterVector && (tokens[at] === '[' || VECTORS.has(tokens[at]!))) {
+      else if (token === '\\cdot' && wasAfterVector && (['[', '\\mathbf'].includes(tokens[at]!) || VECTORS.has(tokens[at]!))) {
         words.push('dot');
         isAfterValue = false;
       } else if (token === '\\times' && /^(\d+|[a-z])$/.test(tokens[at] ?? '') && tokens[at + 1] !== '^') {
         // A shape such as 2 × 3. In 3 × 10^4 the sign means times.
         words.push('by');
         isAfterValue = false;
-      } else if (LETTERS.has(token)) value(token.slice(1));
+      } else if (token === '\\sim' && words.length === 0) words.push('about');
+      else if (LETTERS.has(token)) value(token.slice(1));
       else if (/^[a-zA-Z\d]/.test(token)) {
         value(token);
         isAfterVector = VECTORS.has(token);

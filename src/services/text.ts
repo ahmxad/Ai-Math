@@ -33,6 +33,8 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/_\{(?:<\w|\w:\w)\}/g, '_\\range'],
   // A number of an example, neither a power nor a calculation.
   [/\^\{\(\w\)\}/g, '\\example'],
+  // In front of a number alone, the wave says “about”.
+  [/^\\sim(?= *\d)/g, '\\approx'],
   // The same letters one move earlier are no places of a list.
   [/(?<=[mvg])_\{t-1\}/g, '_\\last'],
   // A star, a bar or a hat makes a new name. Only the hat on y is the prediction.
