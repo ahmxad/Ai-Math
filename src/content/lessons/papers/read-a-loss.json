@@ -208,7 +208,7 @@
       },
       "body": [
         "Read the innermost part aloud: P phi of y t, given x and y before t. That is the chance that the model gives to the right next token.",
-        "It knows the question and the right answer up to this place. The logarithm of this chance is $0$ at best, and far below zero for a bad guess."
+        "It gets the question and the right answer up to this place. The logarithm of this chance is $0$ at best, and far below zero for a bad guess."
       ]
     },
     {
@@ -504,8 +504,8 @@
     },
     {
       "id": "step.largest",
-      "type": "mcq",
-      "prompt": "Which number can this double sum never be above?",
+      "type": "fill-number",
+      "prompt": "The answers in the data have $3$ tokens in all. Suppose a model gives each right token the chance $1$. What is the double sum?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the largest value, over Phi, of the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
@@ -519,48 +519,80 @@
           }
         ]
       },
-      "choices": [
+      "answer": {
+        "op": "rat",
+        "num": 0,
+        "den": 1
+      },
+      "mistakes": [
         {
-          "id": "one",
-          "label": "$1$, because the chance of a token is at most $1$",
-          "correct": false,
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
           "feedback": {
-            "explanation": "The logarithm of the chance is added, not the chance.",
+            "explanation": "$3$ is the sum of the chances.",
             "misconception": "You may have overlooked the $\\log$.",
-            "hint": "What is the logarithm of the best chance?"
+            "hint": "What is the logarithm of $1$?"
           }
         },
         {
-          "id": "right",
-          "label": "$0$, the logarithm of the chance $1$",
-          "correct": true
-        },
-        {
-          "id": "none",
-          "label": "There is no such number.",
-          "correct": false,
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
           "feedback": {
-            "explanation": "No logarithm of a chance grows without end.",
-            "misconception": "You may have thought of curves that go up without end.",
-            "hint": "Can a chance be larger than $1$?"
-          }
-        },
-        {
-          "id": "tokens",
-          "label": "The number of all tokens",
-          "correct": false,
-          "feedback": {
-            "explanation": "That would be true if every token added $1$.",
-            "misconception": "You may have added chances and not logarithms.",
-            "hint": "What is the logarithm of the best chance?"
+            "explanation": "$1$ is the product of the chances.",
+            "misconception": "You may have forgotten the logarithm.",
+            "hint": "What is the logarithm of $1$?"
           }
         }
       ],
-      "verification": {
-        "kind": "conceptual",
-        "rationale": "The question asks for a limit that follows from the meaning. Nothing is calculated."
+      "fallbackFeedback": {
+        "explanation": "That is not the double sum.",
+        "misconception": "You may have thought that a sure model gives a large sum.",
+        "hint": "Which power of the base gives $1$? Add that number once for each token."
       },
-      "whyCorrect": "No chance is above $1$, so no logarithm is above $0$."
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The logarithm of $1$ is $0$. No chance is above $1$, so this double sum is never above $0$."
     },
     {
       "id": "step.purpose",
