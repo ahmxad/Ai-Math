@@ -60,18 +60,11 @@ from the papers themselves: the LaTeX sources on arXiv, and for Adam the printed
 | $\ll$ | L S | `read-lora` |
 | $\odot$, $g_t^2$ entry by entry | D V | `memory-of-squares` |
 | $\beta_1$, $m_t$: a moving average | D | `memory-of-slopes` |
+| $\mathbf{I}$, mostly in $\mathcal{N}(\mathbf{0}, \mathbf{I})$: noise in every entry | V F | `changes-nothing` in level 2, and `bell` |
+| $\sin$ and $\cos$ as curves, for the places in a text | A | `waves` and `where-in-the-text` in level 6 |
 | $\pi_\theta$, $r_\phi$, $\Phi$: other letters for a model and its weights | L P | `read-a-loss`, `read-a-reward` |
 
 The plan had a lesson for $\forall$ (“for all”). The sign is in none of the eight papers, so the lesson was dropped.
-
-## Gaps in earlier levels
-
-Level 7 works without them. They belong to earlier levels, so they wait for the user's decision and were **not** added.
-
-| Notation | Papers | Where it would belong |
-|---|---|---|
-| $\mathbf{I}$, the identity matrix, mostly in $\mathcal{N}(\mathbf{0}, \mathbf{I})$: noise in every entry | V F | Level 2, after `rows-meet-columns`, and one line in `bell`. Worth adding: papers about pictures use it on every page |
-| $\sin$ and $\cos$ as curves | A, for the places in a text | Level 1. One formula in one paper: a note in the Book may be enough |
 
 ## Out of scope
 
@@ -91,6 +84,7 @@ Each was compared with the LaTeX source and with the printed page. The lessons q
 
 | Lesson | Equation | Place |
 |---|---|---|
+| `where-in-the-text` | $PE_{(pos, 2i)} = \sin(pos / 10000^{2i/d_{\mathrm{model}}})$, and the line for $\cos$ | A, section 3.5, without a number |
 | `read-attention` | $\mathrm{Attention}(Q, K, V) = \mathrm{softmax}(\frac{QK^T}{\sqrt{d_k}})V$ | A, equation (1) |
 | `read-lora` | $h = W_0 x + \Delta W x = W_0 x + BAx$ | L, equation (3) |
 | `read-a-loss` | $\max_{\Phi} \sum_{(x,y) \in \mathcal{Z}} \sum_{t=1}^{\lvert y \rvert} \log(P_\Phi(y_t \mid x, y_{<t}))$ | L, equation (1) |

@@ -44,7 +44,7 @@ when the longer sections are written. Add a line when a lesson leaves something 
 | Direction only | Angles in degrees and where cosine comes from; when to use the dot product, and when cosine |
 | A table of numbers | Tables with three or more directions (tensors) |
 | Shape | Stretching a small table to a larger shape (broadcasting), which programs do and mathematics does not |
-| Row, then column | Special tables: all zeros, ones on the diagonal; the identity matrix I |
+| Row, then column | Special tables: all zeros, only a diagonal |
 | Rows meet a vector | A matrix as a mix of its columns; what it does to a picture: turning, stretching, flattening |
 | Rows meet columns | Multiplying entry by entry (⊙) next to the matrix product; the cost of a product |
 | Which shapes fit? | Undoing a matrix (inverse); why two layers without a bend are one layer |
@@ -131,7 +131,7 @@ Written before this rule and longer already. Nothing noted.
 | The next token | Models that fill gaps instead of going on (BERT); beam search |
 | Embeddings | Famous examples of directions between words, and why they are often overstated |
 | Similar tokens | Bias that comes from the texts |
-| Places | The formula with sines and cosines; rotary positions |
+| Places | Why sines and cosines: a move by k places is a linear function; rotary positions |
 | Attention as shares | What pictures of attention can and cannot show |
 | Queries, keys and values | A worked example with d_k smaller than d; cross-attention for translation |
 | The table of scores | Cheaper forms: sliding windows; keeping keys and values while writing (KV cache) |
@@ -152,7 +152,7 @@ Written before this rule and longer already. Nothing noted.
 | Section | Needs more depth |
 |---|---|
 | The five questions | A whole page of a paper read slowly, not only one equation; what to skip at the first reading |
-| Letters and shapes | The identity matrix, if it does not get a lesson; tables of covariances |
+| Letters and shapes | Tables of covariances |
 | Length | The norm of a table; weight decay as a squared length |
 | Marks | Letters that mean different things in different papers, side by side |
 | Best place | Several best places; why training looks for a good place and not for the best |
