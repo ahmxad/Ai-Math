@@ -21,7 +21,7 @@ A box is ticked only after the work was checked.
   - [x] 3 Probability, mean, variance, distributions. Merge `514bdac`.
   - [x] 4 Derivatives, chain rule, gradients. Merge `f42658f`.
   - [ ] Textbook: write one sample chapter, then wait for the user's approval.
-  - [ ] 5 Gradient descent, softmax, cross-entropy
+  - [x] 5 Gradient descent, softmax, cross-entropy. Merge `dc83475`.
   - [ ] 6 Attention and a mini transformer
   - [ ] 7 Reading research paper notation
 - [ ] **4. Complete the app.** Map, book, decoder, progress, placement test, spaced review, XP, light
