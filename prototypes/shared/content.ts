@@ -12,6 +12,7 @@ import type { CourseMap, FillNumberStep, Lesson, LessonId } from '../../src/cont
 import { pathTo } from '../../src/services/course-map.ts';
 
 const files = import.meta.glob<Lesson['metadata']>('../../src/content/lessons/**/*.json', { eager: true, import: 'metadata' });
+const stepsOf = import.meta.glob<Lesson['steps']>('../../src/content/lessons/**/*.json', { eager: true, import: 'steps' });
 const map = courseMap as unknown as CourseMap;
 
 export interface LessonCard {
@@ -20,6 +21,8 @@ export interface LessonCard {
   readonly title: string;
   readonly summary: string;
   readonly minutes: number;
+  /** How many steps it has. */
+  readonly steps: number;
   /** Its place in the course, from 0 to 177. */
   readonly index: number;
 }
@@ -27,8 +30,9 @@ export const lessons: readonly LessonCard[] = map.parts
   .flatMap(({ lessonIds }) => lessonIds)
   .map((id, index) => {
     const slug = id.slice('lesson.'.length);
-    const { title, summary, estimatedMinutes } = files[Object.keys(files).find(path => path.endsWith(`/${slug}.json`))!]!;
-    return { id, slug, title, summary, minutes: estimatedMinutes, index };
+    const path = Object.keys(files).find(path => path.endsWith(`/${slug}.json`))!;
+    const { title, summary, estimatedMinutes } = files[path]!;
+    return { id, slug, title, summary, minutes: estimatedMinutes, steps: stepsOf[path]!.length, index };
   });
 
 export const levels = [numbers, functions, vectors, chance, change, learning, attention, papers].map((unit, index) => ({
