@@ -5,7 +5,7 @@ import { newProgress, recordAnswer } from '../../src/services/progress.ts';
 
 /**
  * Opens a lesson at any step without playing the steps before it. The app continues after the last
- * answered step, so this saves an answer for the step before. The page must have opened the app already.
+ * answered step, so this saves an answer for the step before. The app must be open already.
  */
 export async function openStep(page: Page, lesson: Lesson, index: number, base = '') {
   const before = lesson.steps[index - 1];
@@ -18,9 +18,10 @@ export async function openStep(page: Page, lesson: Lesson, index: number, base =
   await page.locator('h1').waitFor();
 }
 
-/** Replaces what is saved on this device. The page must have opened the app already. */
-export const saveProgress = (page: Page, progress: LearnerProgress) =>
-  page.evaluate(
+/** Replaces what is saved on this device. Waits for the app, which makes the database: the page counts as loaded before the app has started. */
+export async function saveProgress(page: Page, progress: LearnerProgress) {
+  await page.locator('h1').first().waitFor();
+  await page.evaluate(
     progress =>
       new Promise<void>((done, fail) => {
         const open = indexedDB.open('ai-math-quest');
@@ -33,3 +34,4 @@ export const saveProgress = (page: Page, progress: LearnerProgress) =>
       }),
     progress,
   );
+}
