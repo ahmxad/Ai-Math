@@ -14,7 +14,7 @@ A box is ticked only after the work was checked.
 - [x] **0. Recover the state.** Baseline recorded, one owner, one set of documents. Merge `032d0bd`.
 - [x] **1. Fix the pilot.** Every confirmed finding, each with a test. Phone test guide. Merge `c70e8d1`.
 - [x] **2. Lock the standard.** `docs/LESSON-STANDARD.md`, gate tools, contracts version 1. Merge `a43ac80`.
-- [ ] **3. Build the course.** Curriculum map first, then one level at a time through the gate:
+- [x] **3. Build the course.** Curriculum map first, then one level at a time through the gate:
   - [x] 0 Numbers, negatives, fractions, powers. Merge `143b454`, gate closed in merge `a4f0a0a`.
   - [x] 1 Variables, functions, graphs, logs. Merge `5449086`, gate closed in merge `f2a5946`.
   - [x] 2 Vectors, dot product, matrices. Merge `ecac17e`, gate closed in merge `a4f0a0a`.
@@ -22,7 +22,7 @@ A box is ticked only after the work was checked.
   - [x] 4 Derivatives, chain rule, gradients. Merge `f42658f`.
   - [x] 5 Gradient descent, softmax, cross-entropy. Merge `dc83475`.
   - [x] 6 Attention and a mini transformer. Merge `22a9e23`.
-  - [ ] 7 Reading research paper notation
+  - [x] 7 Reading research paper notation. Merge `58aa1f5`.
 - [ ] **4. Complete the app, with a simple interface.** Map, book, decoder, progress, placement test, spaced review, XP,
   light streak, badges, export and import, iPhone guide. No visual polish.
 - [ ] **5. New design.** The whole interface, by the user. Notes for it: [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md).
