@@ -584,7 +584,7 @@
     {
       "id": "step.two-bends",
       "type": "fill-number",
-      "prompt": "A tiny network adds $\\max(0, 2x - 1)$ and $\\max(0, 4 - x)$. What comes out for $x = 6$?",
+      "prompt": "A tiny network adds $\\max(0, 2x - 1)$, $\\max(0, 4 - x)$ and $\\max(0, x - 3)$. What comes out for $x = 6$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -598,18 +598,18 @@
       },
       "answer": {
         "op": "rat",
-        "num": 11,
+        "num": 14,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 9,
+            "num": 12,
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is $11 + (-2)$.",
+            "explanation": "$12$ is $11 + (-2) + 3$.",
             "misconception": "You may have forgotten to cut off the second part.",
             "hint": "What is the larger one of $0$ and $-2$?"
           }
@@ -617,13 +617,25 @@
         {
           "value": {
             "op": "rat",
-            "num": 13,
+            "num": 16,
             "den": 1
           },
           "feedback": {
-            "explanation": "$13$ is $11 + 2$.",
+            "explanation": "$16$ is $11 + 2 + 3$.",
             "misconception": "You may have lost a minus sign.",
             "hint": "What is $4 - 6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is only the first part.",
+            "misconception": "You may have taken the largest part.",
+            "hint": "What happens to the results of the three parts?"
           }
         },
         {
@@ -633,8 +645,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Only one of the two parts is $0$.",
-            "misconception": "You may have cut off both parts.",
+            "explanation": "Only one of the three parts is $0$.",
+            "misconception": "You may have cut off all parts.",
             "hint": "Look at each part alone."
           }
         }
@@ -704,16 +716,39 @@
                   }
                 }
               ]
+            },
+            {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                }
+              ]
             }
           ]
         },
         "expected": {
           "op": "rat",
-          "num": 11,
+          "num": 14,
           "den": 1
         }
       },
-      "whyCorrect": "The first part is $2 \\cdot 6 - 1 = 11$. The second one is $4 - 6 = -2$, so it is cut off to $0$. $11 + 0$ is $11$."
+      "whyCorrect": "The first part is $2 \\cdot 6 - 1 = 11$. The second one is $4 - 6 = -2$, so it is cut off to $0$. The third one is $3$. Together they are $14$."
     },
     {
       "id": "step.activation",
@@ -809,7 +844,7 @@
       "choices": [
         {
           "id": "relu",
-          "label": "$y = \\max(0, x)$",
+          "label": "$y = \\max(0, 9x)$",
           "correct": false,
           "feedback": {
             "explanation": "This graph has a bend at $0$.",
