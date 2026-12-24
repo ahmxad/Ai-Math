@@ -17,6 +17,7 @@ test('the placement test skips a topic that was answered right, and the next les
   }
   for (let wrong = 0; wrong <= second!.questions.length - second!.passPoints; wrong++) {
     await expect(page.getByText(second!.title)).toBeVisible();
+    await page.waitForTimeout(420); // A faster second tap counts as a double tap, and is ignored.
     await page.getByRole('button', { name: 'I don’t know this yet' }).tap();
   }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('You can skip some lessons');
