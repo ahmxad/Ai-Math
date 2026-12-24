@@ -1,0 +1,912 @@
+{
+  "id": "lesson.each-row-by-itself",
+  "unitId": "unit.attention",
+  "nodeId": "node.each-row-by-itself",
+  "metadata": {
+    "title": "Each row by itself",
+    "summary": "A small network works on what each token has collected.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.layer-norm"
+  ],
+  "objectives": [
+    {
+      "id": "objective.each-row-by-itself-1",
+      "statement": "Read the formula of the feed-forward layer"
+    },
+    {
+      "id": "objective.each-row-by-itself-2",
+      "statement": "Work out the hidden layer and the result for one row"
+    },
+    {
+      "id": "objective.each-row-by-itself-3",
+      "statement": "Count the weights of this layer"
+    }
+  ],
+  "introducesSymbolId": "symbol.feed-forward",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.matrix",
+    "symbol.max",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.shape",
+    "symbol.vector",
+    "symbol.width",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Where most of the weights are",
+      "explanation": "In the first transformer the hidden layer is four times as wide as $d$. Take one attention and one such layer together. Then this layer has about two thirds of their weights.",
+      "example": "There, $d = 512$, and the hidden layer has $2048$ neurons. Our model has only $2$ neurons, because its language is so small."
+    }
+  ],
+  "bookSectionIds": [
+    "section.each-row-by-itself"
+  ],
+  "steps": [
+    {
+      "id": "step.collected",
+      "type": "story",
+      "prompt": "Collected, but not yet used",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "normed"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Attention brings numbers from one row to another. Now each token must work with what it has collected.",
+        "For this there is a small network with one hidden layer. You know such a network from the last level. It takes one row, and it gives back one row."
+      ]
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "The formula of the paper",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "W 1. Row 1: 0, 2. Row 2: 1, minus 1. Row 3: 0, 0. Row 4: 0, 0. B 1. Row 1: 2, 0. W 2. Row 1: 0, minus 1, 0, 0. Row 2: minus 1, 2, 0, minus 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "W-1",
+          "b-1",
+          "W-2"
+        ]
+      },
+      "body": [
+        "This is the feed-forward layer. Papers write $\\operatorname{FFN}(x)$ for it, where $x$ is the row of one token. First comes $W_1$ and a bias, then ReLU, then $W_2$ and a bias.",
+        "The input stands on the left, because a token is a row. Our model leaves out $b_2$. It would be a row of zeros.",
+        "Read it aloud: the larger of zero and x W one plus b one, times W two, plus b two."
+      ],
+      "latex": "\\max(0, x W_1 + b_1) W_2 + b_2"
+    },
+    {
+      "id": "step.hidden",
+      "type": "story",
+      "prompt": "Two hidden neurons",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. W 1. Row 1: 0, 2. Row 2: 1, minus 1. Row 3: 0, 0. Row 4: 0, 0. N times W 1, plus b 1, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "normed",
+          "W-1",
+          "before"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1,
+          "column": 2
+        }
+      },
+      "body": [
+        "Look at the row “Mia” and at the second column of $W_1$: $2$, $-1$, $0$, $0$.",
+        "This neuron asks: a name, but no verb so far? For “Mia” it gives about $2 \\cdot 1.7 + 0.24$, so about $3.64$. The answer is a clear yes.",
+        "“Tom” is a name too, but it gets only $0.3$. Attention has found a verb, and has made the first entry of “Tom” small."
+      ]
+    },
+    {
+      "id": "step.bend",
+      "type": "story",
+      "prompt": "The bend",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Tom helps Mia”. N times W 1, plus b 1, rounded. Tom: 1.47, 3.74. helps: 3.19, minus 0.07. Mia: 0.87, minus 0.39. H, rounded. Tom: 1.47, 3.74. helps: 3.19, 0. Mia: 0.87, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Tom",
+            "helps",
+            "Mia"
+          ]
+        ],
+        "tables": [
+          "before",
+          "h"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 2,
+          "column": 2
+        }
+      },
+      "body": [
+        "The bias $b_1$ is added to every row. Then ReLU cuts off everything below zero.",
+        "The picture shows another text, “Tom helps Mia”, because here some numbers are below zero.",
+        "For “helps” and “Mia” the second neuron is below zero, so it becomes $0$. A verb is there already, and this neuron is silent."
+      ],
+      "latex": "H = \\max(0, N W_1 + b_1)"
+    },
+    {
+      "id": "step.silent",
+      "type": "mcq",
+      "prompt": "A row is $[2, 5, 1, 0]$. The first hidden neuron has the weights $[-1, 1, 0, 0]$, the second one $[3, -2, 1, 0]$. There is no bias. What is the hidden layer after ReLU?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A row with four entries: 2, 5, 1, 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "row",
+            "rows": [
+              [
+                2,
+                5,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "no-bend",
+          "label": "$[3, -3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the numbers before ReLU.",
+            "misconception": "You may have forgotten the bend.",
+            "hint": "What does ReLU do with a number below zero?"
+          }
+        },
+        {
+          "id": "sign",
+          "label": "$[3, 3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the minus sign was removed.",
+            "misconception": "You may have confused ReLU with the distance from zero.",
+            "hint": "What does ReLU do with a number below zero?"
+          }
+        },
+        {
+          "id": "wrong-one",
+          "label": "$[0, 3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the two neurons are exchanged.",
+            "misconception": "You may have mixed up the two lists of weights.",
+            "hint": "What does the first neuron give?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[3, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 5,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          },
+                          {
+                            "op": "rat",
+                            "num": -1,
+                            "den": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "t"
+                  },
+                  {
+                    "op": "max",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      },
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "num": 2,
+                                "den": 1
+                              },
+                              {
+                                "op": "rat",
+                                "num": 3,
+                                "den": 1
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "num": 5,
+                                "den": 1
+                              },
+                              {
+                                "op": "rat",
+                                "num": -2,
+                                "den": 1
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "num": 1,
+                                "den": 1
+                              },
+                              {
+                                "op": "rat",
+                                "num": 1,
+                                "den": 1
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The first neuron gives $-2 + 5 = 3$. The second one gives $6 - 10 + 1 = -3$, and ReLU turns this into $0$."
+    },
+    {
+      "id": "step.back",
+      "type": "story",
+      "prompt": "Back to four entries",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. W 2. Row 1: 0, minus 1, 0, 0. Row 2: minus 1, 2, 0, minus 1. H times W 2, rounded. Mia: minus 3.64, 5.52, 0, minus 3.64. calls: minus 0.38, minus 2.34, 0, minus 0.38. Tom: minus 0.3, minus 1.2, 0, minus 0.3.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "h",
+          "W-2",
+          "f"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1,
+          "column": 2
+        }
+      },
+      "body": [
+        "$W_2$ makes a row with $4$ entries again. Look at the second column: $-1$ and $2$. It writes to the place “verb”.",
+        "For “Mia” this gives about $-1.76 + 2 \\cdot 3.64$, so about $5.52$. That is a strong sign: a verb must come next."
+      ],
+      "latex": "F = H W_2"
+    },
+    {
+      "id": "step.second-table",
+      "type": "fill-number",
+      "prompt": "The hidden layer of a token is $[4, 7]$. A column of $W_2$ is $[-5, 2]$. There is no bias. What is this entry of the result?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every twentieth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 20,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 34,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$34$ is $20 + 14$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $4 \\cdot (-5)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ would come out if there were another ReLU.",
+            "misconception": "You may have cut off a number below zero.",
+            "hint": "There is no bend after $W_2$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-20$ is only the first product.",
+            "misconception": "You may have stopped too early.",
+            "hint": "What does the second neuron add?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the entry.",
+        "misconception": "After $W_2$ there is no bend.",
+        "hint": "Multiply each neuron by its weight. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 7,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$-20 + 14$ is $-6$. The result may lie below zero, because there is no ReLU after $W_2$."
+    },
+    {
+      "id": "step.same-weights",
+      "type": "story",
+      "prompt": "The same network for each token",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "h"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "All tokens go through the same small network, with the same weights. No token sees another one here. The paper says “position-wise” for this.",
+        "So the two parts share the work. Attention moves numbers between the rows. The feed-forward layer works inside each row."
+      ]
+    },
+    {
+      "id": "step.who-sees",
+      "type": "mcq",
+      "prompt": "Which part of the model can bring something from the row “Mia” into the row “calls”?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "choices": [
+        {
+          "id": "ffn",
+          "label": "the feed-forward layer",
+          "correct": false,
+          "feedback": {
+            "explanation": "It works on each row by itself.",
+            "misconception": "You may have thought that a network connects everything.",
+            "hint": "In which part does a row get shares of other rows?"
+          }
+        },
+        {
+          "id": "norm",
+          "label": "layer norm",
+          "correct": false,
+          "feedback": {
+            "explanation": "It uses only the entries of one row.",
+            "misconception": "You may have thought that the mean runs over all tokens.",
+            "hint": "In which part does a row get shares of other rows?"
+          }
+        },
+        {
+          "id": "embedding",
+          "label": "the table of embeddings",
+          "correct": false,
+          "feedback": {
+            "explanation": "It gives a token the same row in every text.",
+            "misconception": "You may have thought that vectors know the text.",
+            "hint": "In which part does a row get shares of other rows?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "attention",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which part connects the rows. Nothing is calculated."
+      },
+      "whyCorrect": "Only attention mixes values from different rows. All other parts work on one row at a time."
+    },
+    {
+      "id": "step.count",
+      "type": "fill-number",
+      "prompt": "A model has $d = 10$ and $40$ hidden neurons. How many weights do $W_1$ and $W_2$ have together, without the biases?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1000, with a number at every two hundredth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
+        "tick": 200,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 800,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 400,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$400$ is only one of the two tables.",
+            "misconception": "You may have forgotten the way back.",
+            "hint": "$W_1$ goes from $10$ to $40$. Where does $W_2$ go?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 50,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$50$ is $10 + 40$.",
+            "misconception": "You may have added.",
+            "hint": "How many numbers does a table with $10$ rows and $40$ columns hold?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1600,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1600$ is $40 \\cdot 40$.",
+            "misconception": "You may have used the hidden layer twice.",
+            "hint": "How many entries does a row have, before and after?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of weights.",
+        "misconception": "There are two tables.",
+        "hint": "$W_1$ is $10 \\times 40$. Which shape does $W_2$ have?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 40,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 40,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 800,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$10 \\cdot 40$ is $400$, and $40 \\cdot 10$ is $400$ too. Together that is $800$."
+    }
+  ]
+}

@@ -1,0 +1,1148 @@
+{
+  "id": "lesson.where-in-the-text",
+  "unitId": "unit.attention",
+  "nodeId": "node.where-in-the-text",
+  "metadata": {
+    "title": "The place in the text",
+    "summary": "Each place has a vector of its own. It is added to the token.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.close-in-meaning"
+  ],
+  "objectives": [
+    {
+      "id": "objective.where-in-the-text-1",
+      "statement": "Say why the model must know the place of a token"
+    },
+    {
+      "id": "objective.where-in-the-text-2",
+      "statement": "Work out a row of $X$"
+    },
+    {
+      "id": "objective.where-in-the-text-3",
+      "statement": "Say what happens when a text is too long"
+    }
+  ],
+  "introducesSymbolId": "symbol.input",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.vector",
+    "symbol.width"
+  ],
+  "aiApplications": [
+    {
+      "title": "Order counts",
+      "explanation": "Without information about places, a transformer that looks at the whole text would only see that “the dog bites the man” and “the man bites the dog” have the same words.",
+      "example": "The small GPT-2 has learned vectors for $1024$ places. So it can read at most $1024$ tokens at once."
+    }
+  ],
+  "bookSectionIds": [
+    "section.where-in-the-text"
+  ],
+  "steps": [
+    {
+      "id": "step.same-row",
+      "type": "story",
+      "prompt": "The same token, the same row",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The vectors of the tokens. Mia: 2, 0, 1, 0. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "tokens"
+        ]
+      },
+      "body": [
+        "The row of “Mia” is the same at the start and at the end of a text. But after the first name comes a verb, and after the last name comes a full stop.",
+        "Attention, which comes next, compares rows. It does not see by itself which row stands first.",
+        "So the place must be written into the numbers."
+      ]
+    },
+    {
+      "id": "step.places",
+      "type": "story",
+      "prompt": "A vector for each place",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The vectors of the places. Place 1: 0, 0, 0, minus 1. Place 2: 0, 0, 0, 0. Place 3: 0, 0, 0, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "P"
+        ]
+      },
+      "body": [
+        "Our model has a second table of weights. It has one vector for each place in the text, also with $d = 4$ entries.",
+        "Only the last entry is used here: $-1$ says early, $0$ says middle, and $1$ says late."
+      ]
+    },
+    {
+      "id": "step.add",
+      "type": "story",
+      "prompt": "Add the two rows",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The vectors of the tokens. Mia: 2, 0, 1, 0. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 0. The vectors of the places. Place 1: 0, 0, 0, minus 1. Place 2: 0, 0, 0, 0. Place 3: 0, 0, 0, 1. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "tokens",
+          "places",
+          "x"
+        ]
+      },
+      "body": [
+        "For each token, add the vector of its place. The result is the table $X$. It is the real input of the model.",
+        "The row of “Mia” is $[2, 0, 1, 0] + [0, 0, 0, -1]$. So it now says: a name, Mia, early.",
+        "Read it aloud: X equals tokens plus places."
+      ],
+      "latex": "X = \\text{tokens} + \\text{places}"
+    },
+    {
+      "id": "step.late-mia",
+      "type": "mcq",
+      "prompt": "“Mia” is $[2, 0, 1, 0]$. In “Tom helps Mia” it stands at place $3$. Which row of $X$ belongs to it?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The vectors of the places. Place 1: 0, 0, 0, minus 1. Place 2: 0, 0, 0, 0. Place 3: 0, 0, 0, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "P"
+        ]
+      },
+      "choices": [
+        {
+          "id": "early",
+          "label": "$[2, 0, 1, -1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is “Mia” at the first place.",
+            "misconception": "You may have used the wrong row of the places.",
+            "hint": "Which vector belongs to place $3$?"
+          }
+        },
+        {
+          "id": "number",
+          "label": "$[2, 0, 1, 3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Not the number of the place is added, but its vector.",
+            "misconception": "You may have added $3$ to the last entry.",
+            "hint": "Which vector belongs to place $3$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[2, 0, 1, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "every",
+          "label": "$[3, 1, 2, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here $1$ was added to every entry.",
+            "misconception": "You may have used only the last number of the place vector.",
+            "hint": "Add place by place. What stands at the first place of the place vector?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 3,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The vector of place $3$ is $[0, 0, 0, 1]$. Added to $[2, 0, 1, 0]$, it gives $[2, 0, 1, 1]$: a name, Mia, late."
+    },
+    {
+      "id": "step.sum-entry",
+      "type": "fill-number",
+      "prompt": "In another model a token has the vector $[6, 1, -4]$, and its place has $[-1, 3, 2]$. What is the first entry of its row in $X$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $6 + 1$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $6 + (-1)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is a product.",
+            "misconception": "You may have multiplied.",
+            "hint": "What does the model do with the two vectors?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is $6 + 1 - 4$.",
+            "misconception": "You may have added up the vector of the token.",
+            "hint": "Which entry of the place belongs to the $6$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the first entry.",
+        "misconception": "The two vectors are added, place by place.",
+        "hint": "Take the first entry of each vector, and add them."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$6 + (-1)$ is $5$. The other entries are $1 + 3 = 4$ and $-4 + 2 = -2$."
+    },
+    {
+      "id": "step.mixed-up",
+      "type": "story",
+      "prompt": "Does adding mix everything up?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "body": [
+        "In our model a name or a verb has $0$ at the last place. So the token and the place do not disturb each other.",
+        "In a large model they do share the same entries. But with hundreds of entries, training can find vectors that later parts can tell apart."
+      ]
+    },
+    {
+      "id": "step.too-long",
+      "type": "story",
+      "prompt": "One vector for each place",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The vectors of the places. Place 1: 0, 0, 0, minus 1. Place 2: 0, 0, 0, 0. Place 3: 0, 0, 0, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "P"
+        ]
+      },
+      "body": [
+        "Our table has vectors for $3$ places. That is enough: the model writes the full stop at the end, and never has to read it.",
+        "A fourth token would find no row. So a model with such a table has a longest text that it can read.",
+        "The first transformer used a formula instead of a table. Many newer models bring in the places inside attention. The aim is always the same: order must count."
+      ]
+    },
+    {
+      "id": "step.limit",
+      "type": "mcq",
+      "prompt": "A model has learned vectors for $1000$ places. You give it a text with $1200$ tokens. What is the problem?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The vectors of the places. Place 1: 0, 0, 0, minus 1. Place 2: 0, 0, 0, 0. Place 3: 0, 0, 0, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "P"
+        ]
+      },
+      "choices": [
+        {
+          "id": "vocabulary",
+          "label": "The vocabulary is too small.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The vocabulary says which tokens exist, not how many a text may have.",
+            "misconception": "You may have mixed up the two tables.",
+            "hint": "What does the model add to the token at place $1100$?"
+          }
+        },
+        {
+          "id": "order",
+          "label": "The model reads the last tokens first.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The order of the text stays.",
+            "misconception": "You may have thought that a long text gets mixed up.",
+            "hint": "What does the model add to the token at place $1100$?"
+          }
+        },
+        {
+          "id": "twice",
+          "label": "No token may come up twice.",
+          "correct": false,
+          "feedback": {
+            "explanation": "A token may come up as often as you like.",
+            "misconception": "You may have thought that each token has one place.",
+            "hint": "What does the model add to the token at place $1100$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Some places have no vector.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a missing row means. Nothing else is needed."
+      },
+      "whyCorrect": "The table ends at place $1000$. So the program must shorten the text, or refuse it."
+    },
+    {
+      "id": "step.so-far",
+      "type": "fill-number",
+      "prompt": "The vocabulary of our model has $5$ tokens, and it has vectors for $3$ places. Each vector has $4$ entries. How many weights do both tables have together?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 32,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is the table for the tokens alone.",
+            "misconception": "You may have forgotten the places.",
+            "hint": "How many numbers does the table of the places hold?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ counts rows and columns, or only the places.",
+            "misconception": "You may have left out one table, or added where you should multiply.",
+            "hint": "Work out rows times columns for each table."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 60,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$60$ is $5 \\cdot 3 \\cdot 4$.",
+            "misconception": "You may have multiplied all three numbers.",
+            "hint": "There are two tables. What do you do with their sizes?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of weights.",
+        "misconception": "There are two tables.",
+        "hint": "Work out rows times columns for each table. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 32,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The tokens need $5 \\cdot 4 = 20$ numbers and the places $3 \\cdot 4 = 12$. Together that is $32$."
+    }
+  ]
+}

@@ -173,26 +173,35 @@ earlier levels.
 
 ## Level 6. Attention (`unit.attention`)
 
+One mini transformer runs through the whole level. Each lesson adds one part. Why it is built this way: [DECISIONS.md](DECISIONS.md).
+
 | Lesson | Idea | New symbol | AI |
 |---|---|---|---|
-| `text-to-vectors` | Tokens, and a table that gives each its vector | $d$ | The input of a language model |
-| `next-word` | Predict the next token, again and again | | How a chatbot writes |
-| `who-looks-at-whom` | A word collects from other words, by shares | $\alpha_{ij}$ | What attention is for |
-| `query-and-key` | What I look for, what I offer | $Q$ |  |
-| `three-views` | One word vector, three learned matrices: $Q = XW^Q$. A raised letter can be a label | $W^Q$ | What attention learns |
-| `scores-in-a-table` | $QK^{\top}$: every score at once | $K$ | |
-| `why-the-root` | More entries spread the scores wider. Softmax then gives nearly everything to one word. Divide by the root | $d_k$ |  |
-| `mix-the-values` | Shares times values | $V$ | |
-| `whole-formula` | $\operatorname{softmax}(QK^{\top}/\sqrt{d_k})V$ with numbers. Softmax acts on each row |  |  |
-| `no-looking-ahead` | The mask | $-\infty$ | |
-| `several-heads` | Several questions at once, put side by side | $\operatorname{Concat}$ | |
-| `where-in-the-text` | Learned position vectors. The paper also shows a formula with waves, which we skip |  |  |
-| `keep-and-correct` | Residual connection: keep the input, add a correction |  |  |
-| `layer-norm` | Rescale each vector, then shift and stretch. A tiny number avoids dividing by zero | $\epsilon$ |  |
-| `one-block` | Attention, then a small network. Stack them | | |
-| `mini-transformer` | From text to scores, by hand |  |  |
-| `mini-transformer-writes` | From scores to the next word, and again |  |  |
-| `review-attention` | Mixed review | | |
+| `pieces-of-text` | Tokens, the vocabulary, and the small language of the model |  | The first thing a chatbot does with a text |
+| `next-word` | A chance for each token to come next, again and again |  | How a chatbot writes |
+| `text-to-vectors` | A table that gives each token its vector | $d$ | The input of a language model |
+| `close-in-meaning` | Compare all tokens with dot products and the cosine | $E$ | Words that are used alike |
+| `where-in-the-text` | A vector for each place, added to the token | $X$ | Why order counts |
+| `who-looks-at-whom` | A token collects from other tokens, by shares | $\alpha_{ij}$ | What attention is for |
+| `query-and-key` | What I look for, what I offer | $Q$ | How a token finds what it needs |
+| `three-views` | One row, three tables of weights: $Q = XW^Q$. A raised letter can be a label | $W^Q$ | What attention learns |
+| `scores-in-a-table` | $QK^{\top}$: every score at once | $K$ | Why long texts are expensive |
+| `why-the-root` | More entries spread the scores wider, and softmax gets too sharp. Divide by the root | $d_k$ | Why training starts well |
+| `shares-in-every-row` | Softmax acts on each row by itself |  |  |
+| `mix-the-values` | Shares times values | $V$ | What attention hands over |
+| `whole-formula` | $\operatorname{softmax}(QK^{\top}/\sqrt{d_k})V$ with numbers | $\operatorname{Attention}$ | The best-known formula of the field |
+| `no-looking-ahead` | The mask | $-\infty$ | Training on whole texts at once |
+| `several-heads` | Several questions at once, each with its own tables |  |  |
+| `side-by-side` | The results next to each other, then mixed by $W^O$ | $\operatorname{Concat}$ |  |
+| `keep-and-correct` | Residual connection: keep the input, add a correction |  | Why deep models can learn |
+| `layer-norm` | Rescale each row, then stretch and shift. A tiny number avoids dividing by zero | $\epsilon$ |  |
+| `each-row-by-itself` | The feed-forward layer: a small network for each row | $\operatorname{FFN}$ | Where most weights of many models are |
+| `one-block` | All parts in order. Stack them. Newer models put the norm first |  |  |
+| `shapes-all-the-way` | The shape of every table, and all 146 weights |  |  |
+| `mini-transformer` | From text to chances |  |  |
+| `loss-at-every-place` | Each row predicts its next token. The loss is the mean surprise |  | How language models are trained |
+| `mini-transformer-writes` | From chances to the next token, and again. When to stop |  |  |
+| `review-attention` | Mixed review |  |  |
 
 ## Level 7. Papers (`unit.papers`)
 

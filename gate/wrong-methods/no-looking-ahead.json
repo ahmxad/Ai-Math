@@ -1,0 +1,83 @@
+{
+  "step.allowed": {
+    "methods": [
+      {
+        "method": "Thinks a token may only look at earlier ones and forgets the token itself.",
+        "answer": "before"
+      },
+      {
+        "method": "Turns the direction round and takes the token itself and the later ones.",
+        "answer": "after"
+      },
+      {
+        "method": "Forgets the mask and lets every token collect from all.",
+        "answer": "all"
+      },
+      {
+        "method": "Does not think and picks the longest choice.",
+        "answer": "all"
+      }
+    ]
+  },
+  "step.hidden-row": {
+    "methods": [
+      {
+        "method": "Forgets the mask and calculates softmax with all three scores, 1/(1+1+e^5).",
+        "answer": "0.01"
+      },
+      {
+        "method": "Shares equally among all three tokens, also the hidden one.",
+        "answer": "1/3"
+      },
+      {
+        "method": "Takes the score itself, 0, as the share.",
+        "answer": "0"
+      },
+      {
+        "method": "Thinks the first token gets everything because the mask hides others.",
+        "answer": "1"
+      }
+    ]
+  },
+  "step.second-row": {
+    "methods": [
+      {
+        "method": "Forgets the mask and shares equally among all four tokens",
+        "answer": "equal"
+      },
+      {
+        "method": "Mixes up the direction and hides the earlier tokens",
+        "answer": "later"
+      },
+      {
+        "method": "Sets the later shares to 0 after softmax and does not check that the sum is 1",
+        "answer": "part"
+      },
+      {
+        "method": "Looks only for zeros in the last two places and takes the first choice that fits, without checking the sum",
+        "answer": "right",
+        "reason": "Two zeros at the end are the mask, so half of the thinking is right. The other choice with two zeros makes only 0.6 together."
+      }
+    ]
+  },
+  "step.pairs": {
+    "methods": [
+      {
+        "method": "Hides the diagonal too and counts only earlier tokens, 4 + 3 + 2 + 1.",
+        "answer": "10"
+      },
+      {
+        "method": "Counts all scores of the table, 5 times 5.",
+        "answer": "25"
+      },
+      {
+        "method": "Takes away only one hidden score for each token, 25 - 5.",
+        "answer": "20"
+      },
+      {
+        "method": "Copies the number of tokens.",
+        "answer": "5"
+      }
+    ]
+  }
+}

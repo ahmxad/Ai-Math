@@ -59,7 +59,7 @@ function questionLines(step: LessonStep): string[] {
     case 'fill-number':
       return ['ANSWER: a number as text, such as "3", "-3/4" or "0.5"'];
     case 'spot-error':
-      return [...step.lines.map(({ latex }, i) => `row ${i + 1}: $${latex}$`), 'ANSWER: the number of the wrong row, such as 1'];
+      return [...step.lines.map(({ latex }, i) => `row ${i + 1}: $${latex}$`), 'ANSWER: the number of the row, and nothing else'];
     case 'slider-lab': {
       const sliders = step.parameters.map(
         ({ id, label, min, max, step: size, initial }) =>

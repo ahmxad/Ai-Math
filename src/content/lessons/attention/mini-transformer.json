@@ -1,0 +1,799 @@
+{
+  "id": "lesson.mini-transformer",
+  "unitId": "unit.attention",
+  "nodeId": "node.mini-transformer",
+  "metadata": {
+    "title": "From text to chances",
+    "summary": "The whole model, from three words to five chances.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.shapes-all-the-way"
+  ],
+  "objectives": [
+    {
+      "id": "objective.mini-transformer-1",
+      "statement": "Turn the last table into scores for each token"
+    },
+    {
+      "id": "objective.mini-transformer-2",
+      "statement": "Turn these scores into chances"
+    },
+    {
+      "id": "objective.mini-transformer-3",
+      "statement": "Follow a text through the whole model"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.embeddings",
+    "symbol.equals",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.softmax",
+    "symbol.transpose",
+    "symbol.vector",
+    "symbol.view-weights"
+  ],
+  "aiApplications": [
+    {
+      "title": "It is the same in a large model",
+      "explanation": "A large language model works in the same order: look up, many blocks, compare with all tokens, softmax. Many newer ones bring in the places inside the blocks. The tables are much larger.",
+      "example": "For the last comparison, a model with $50\\,000$ tokens works out $50\\,000$ scores for each new token."
+    }
+  ],
+  "bookSectionIds": [
+    "section.mini-transformer"
+  ],
+  "steps": [
+    {
+      "id": "step.in",
+      "type": "story",
+      "prompt": "Words become a table",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The number of each token in the text. Mia: 1. calls: 3. Tom: 2. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "numbers",
+          "x"
+        ]
+      },
+      "body": [
+        "Now everything together, with “Mia calls Tom”. The three tokens get their vectors, and the places are added. Now it is only numbers.",
+        "From here on, each part is one that you know."
+      ]
+    },
+    {
+      "id": "step.collect",
+      "type": "story",
+      "prompt": "The tokens collect",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A 1, rounded. Mia: 1, 0, 0. calls: 0.95, 0.05, 0. Tom: 0.11, 0.79, 0.11. A 2, rounded. Mia: 1, 0, 0. calls: 0.88, 0.12, 0. Tom: 0.87, 0.12, 0.02.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1",
+          "a2"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 3
+        }
+      },
+      "body": [
+        "Two heads look back. “Tom” finds the verb in head $1$, and the first name in head $2$.",
+        "The values are mixed, put side by side, and multiplied by $W^O$. Then the result is added to $X$ and rescaled."
+      ]
+    },
+    {
+      "id": "step.work",
+      "type": "story",
+      "prompt": "Each row works by itself",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "normed",
+          "h",
+          "y"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 3
+        }
+      },
+      "body": [
+        "The small network looks at each row. Its result is added and rescaled. This gives $Y$, the end of the block.",
+        "The row “Tom” has about $1.56$ as its last entry. This entry stands for the full stop."
+      ]
+    },
+    {
+      "id": "step.compare",
+      "type": "story",
+      "prompt": "Which token fits best?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "y",
+          "E"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Now the model compares each row of $Y$ with every row of $E$. It uses the same embeddings as at the start.",
+        "The dot product is the score of this token. A high score means: this token fits well as the next one.",
+        "Read it aloud: Y times E transposed."
+      ],
+      "latex": "Y E^{\\top}"
+    },
+    {
+      "id": "step.score-stop",
+      "type": "fill-number",
+      "prompt": "A row of $Y$ is $[-1, -1, 0.5, 1.5]$. The full stop has the embedding $[0, 0, 0, 2]$. What is the score of the full stop?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$1.5$ is the last entry of the row.",
+            "misconception": "You may have forgotten the $2$.",
+            "hint": "What is the last product?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ takes the two $-1$ into account.",
+            "misconception": "You may have multiplied $-1$ by something other than $0$.",
+            "hint": "What is $-1 \\cdot 0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the entry of the embedding.",
+            "misconception": "You may have copied it.",
+            "hint": "Multiply it by the entry at the same place."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the score.",
+        "misconception": "The score is a dot product.",
+        "hint": "Only one place of the embedding is not zero. Which one?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 2
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Only the last place counts: $1.5 \\cdot 2$ is $3$."
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Choose a row and a token. The sentence shows how the score is made.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. Y times E transposed, rounded. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21. calls: 2.34, 4.22, minus 2.25, minus 0.38, minus 0.09. Tom: minus 0.46, 1.21, minus 2.66, minus 0.99, 3.12.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "y",
+          "scores"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 3,
+          "column": 5
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.best-token",
+      "type": "mcq",
+      "prompt": "Take simple numbers instead of a row of $Y$: $[2, -4, 3, 1]$. Which token gets the highest score?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "Mia",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "tom",
+          "label": "Tom",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "“Tom” gets $4 - 3 = 1$.",
+            "misconception": "You may have looked only at the first place.",
+            "hint": "What does the third place say about the two names?"
+          }
+        },
+        {
+          "id": "calls",
+          "label": "calls",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "“calls” gets $-8 + 3 = -5$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What does a minus at the second place do to the verbs?"
+          }
+        },
+        {
+          "id": "stop",
+          "label": "the full stop",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The full stop gets $2 \\cdot 1 = 2$.",
+            "misconception": "You may have looked only at the last place.",
+            "hint": "Work out the scores of the two names as well."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "“Mia” gets $4 + 3 = 7$. The full stop gets $2$, “Tom” gets $1$, and the verbs are below zero."
+    },
+    {
+      "id": "step.softmax",
+      "type": "story",
+      "prompt": "Scores become chances",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Y times E transposed, rounded. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21. calls: 2.34, 4.22, minus 2.25, minus 0.38, minus 0.09. Tom: minus 0.46, 1.21, minus 2.66, minus 0.99, 3.12. P, rounded. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "scores",
+          "p"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 3,
+          "column": 5
+        }
+      },
+      "body": [
+        "The last tool is softmax, again for each row. Now every row is a distribution over the $5$ tokens. The table of these chances is called $P$.",
+        "The row “Tom” gives the full stop about $0.84$. So the model says: the sentence probably ends here. That is right.",
+        "Read it aloud: P equals softmax of Y times E transposed."
+      ],
+      "latex": "P = \\operatorname{softmax}(Y E^{\\top})"
+    },
+    {
+      "id": "step.which-row",
+      "type": "mcq",
+      "prompt": "The model has read “Tom helps”. Which row of $P$ says what comes next?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Tom helps”. The number of each token in the text. Tom: 2. helps: 4.",
+        "interactive": false,
+        "texts": [
+          [
+            "Tom",
+            "helps"
+          ]
+        ],
+        "tables": [
+          "numbers"
+        ]
+      },
+      "choices": [
+        {
+          "id": "first",
+          "label": "the first row, “Tom”",
+          "correct": false,
+          "feedback": {
+            "explanation": "It says what comes after “Tom” alone.",
+            "misconception": "You may have thought of the start of the text.",
+            "hint": "What had this row seen? Remember the mask."
+          }
+        },
+        {
+          "id": "mean",
+          "label": "the mean of both rows",
+          "correct": false,
+          "feedback": {
+            "explanation": "Each row answers its own question.",
+            "misconception": "You may have thought that all rows must agree.",
+            "hint": "What does each row predict?"
+          }
+        },
+        {
+          "id": "new",
+          "label": "a new row for the next token",
+          "correct": false,
+          "feedback": {
+            "explanation": "There is a row only for tokens that were read.",
+            "misconception": "You may have thought that the answer needs its own row.",
+            "hint": "Which row has seen the whole text?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "the last row, “helps”",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which row has seen the whole text. Nothing is calculated."
+      },
+      "whyCorrect": "Each row predicts the token that follows it. Only the last row has seen the whole text."
+    },
+    {
+      "id": "step.path",
+      "type": "tap-build",
+      "prompt": "Put the four parts of the way from text to chances in order.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Tom helps”. The number of each token in the text. Tom: 2. helps: 4.",
+        "interactive": false,
+        "texts": [
+          [
+            "Tom",
+            "helps"
+          ]
+        ],
+        "tables": [
+          "numbers"
+        ]
+      },
+      "tokens": [
+        {
+          "id": "compare",
+          "label": "compare each row with every token"
+        },
+        {
+          "id": "block",
+          "label": "attention and feed-forward layer"
+        },
+        {
+          "id": "look",
+          "label": "look up the tokens, add the places"
+        },
+        {
+          "id": "softmax",
+          "label": "softmax for each row"
+        }
+      ],
+      "answers": [
+        [
+          "look",
+          "block",
+          "compare",
+          "softmax"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "look",
+            "compare",
+            "block",
+            "softmax"
+          ],
+          "feedback": {
+            "explanation": "Then the rows would know nothing about each other yet.",
+            "misconception": "You may have compared too early.",
+            "hint": "Which part lets the tokens collect from each other?"
+          }
+        },
+        {
+          "order": [
+            "look",
+            "block",
+            "softmax",
+            "compare"
+          ],
+          "feedback": {
+            "explanation": "Softmax needs scores.",
+            "misconception": "You may have mixed up the last two parts.",
+            "hint": "Where do the scores for the tokens come from?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The order does not work yet.",
+        "misconception": "Each part needs what the one before it gives.",
+        "hint": "What does the model have at the very start, and what must come out at the end?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order was shown in this lesson. Nothing is calculated."
+      },
+      "whyCorrect": "Look up and add places, then the block, then compare with $E$, then softmax."
+    },
+    {
+      "id": "step.texts",
+      "type": "slider-lab",
+      "prompt": "Give the model other texts. It works out all tables again each time.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "Text “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Tom”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.54. helps: 0.44. Full stop: 0. Text “Mia calls”. The chances for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Tom calls”. The chances for the next token, rounded. Mia: 0.89. Tom: 0.05. calls: 0.04. helps: 0. Full stop: 0.02. Text “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84. Text “Tom calls Mia”. The chances for the next token, rounded. Mia: 0.03. Tom: 0.03. calls: 0. helps: 0. Full stop: 0.93.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia"
+          ],
+          [
+            "Tom"
+          ],
+          [
+            "Mia",
+            "calls"
+          ],
+          [
+            "Tom",
+            "calls"
+          ],
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ],
+          [
+            "Tom",
+            "calls",
+            "Mia"
+          ]
+        ],
+        "tables": [
+          "next"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "text",
+          "label": "Text",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    }
+  ]
+}

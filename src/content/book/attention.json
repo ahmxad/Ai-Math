@@ -1,0 +1,395 @@
+{
+  "id": "chapter.attention",
+  "unitId": "unit.attention",
+  "title": "Attention",
+  "sections": [
+    {
+      "id": "section.pieces-of-text",
+      "title": "Tokens",
+      "lessonIds": [
+        "lesson.pieces-of-text"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "A text is cut into tokens: words, parts of words, or signs. The fixed list of all tokens is the vocabulary. Each token has a number that only says at which place of the list it stands. Our model knows five tokens: Mia, Tom, calls, helps and the full stop."
+        }
+      ]
+    },
+    {
+      "id": "section.next-word",
+      "title": "The next token",
+      "lessonIds": [
+        "lesson.next-word"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "A language model reads a text and gives each token of its vocabulary a chance to come next. The chances depend on the whole text before, not only on the last token. To write, a program chooses a token, puts it at the end, and asks again."
+        }
+      ]
+    },
+    {
+      "id": "section.text-to-vectors",
+      "title": "Embeddings",
+      "lessonIds": [
+        "lesson.text-to-vectors"
+      ],
+      "symbolIds": [
+        "symbol.width"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Each token has a vector, its embedding. All embeddings are the rows of one table of weights. $d$ is the length of each vector. For a text, the model takes the rows of its tokens, in the order of the text. This gives a table with one row for each token and $d$ columns."
+        }
+      ]
+    },
+    {
+      "id": "section.close-in-meaning",
+      "title": "Similar tokens",
+      "lessonIds": [
+        "lesson.close-in-meaning"
+      ],
+      "symbolIds": [
+        "symbol.embeddings"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "$E$ is the table of all embeddings. The dot product of two rows says how much two tokens have in common, and $E E^{\\top}$ holds this score for every pair. The cosine also divides by both lengths, so only the direction counts. A high similarity mostly means that two tokens are used in similar texts. It does not mean that they are the same."
+        }
+      ]
+    },
+    {
+      "id": "section.where-in-the-text",
+      "title": "Places",
+      "lessonIds": [
+        "lesson.where-in-the-text"
+      ],
+      "symbolIds": [
+        "symbol.input"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "The row of a token does not say where it stands. So each place has a vector too, and it is added: $X$ is tokens plus places. $X$ has one row for each token and $d$ columns. A model with a table of places can only read texts that are as long as this table. Other models work out the places with a formula."
+        }
+      ]
+    },
+    {
+      "id": "section.who-looks-at-whom",
+      "title": "Attention as shares",
+      "lessonIds": [
+        "lesson.who-looks-at-whom"
+      ],
+      "symbolIds": [
+        "symbol.share"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Each token collects numbers from the tokens of the text. $\\alpha_{ij}$ is the share that token $i$ takes from token $j$. The shares in a row are not below zero, and they make $1$ together. The result is a weighted sum of vectors: $z_i = \\sum_j \\alpha_{ij} v_j$. The next lessons show how the model finds the shares."
+        }
+      ]
+    },
+    {
+      "id": "section.query-and-key",
+      "title": "Queries and keys",
+      "lessonIds": [
+        "lesson.query-and-key"
+      ],
+      "symbolIds": [
+        "symbol.queries"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Each token has a query, what it looks for, and a key, what it offers. The dot product of a query and a key is a score. The queries of all tokens are the rows of $Q$. The score of token $i$ asking token $j$ is mostly not the same as that of $j$ asking $i$."
+        }
+      ]
+    },
+    {
+      "id": "section.three-views",
+      "title": "Queries, keys and values",
+      "lessonIds": [
+        "lesson.three-views"
+      ],
+      "symbolIds": [
+        "symbol.view-weights"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "$Q = X W^Q$, $K = X W^K$ and $V = X W^V$. The raised letters are labels, no powers. A query says what a token looks for, a key what it can be found by, and a value what it hands over. The three tables are weights. They are the same for every token and for every length of a text."
+        }
+      ]
+    },
+    {
+      "id": "section.scores-in-a-table",
+      "title": "The table of scores",
+      "lessonIds": [
+        "lesson.scores-in-a-table"
+      ],
+      "symbolIds": [
+        "symbol.keys"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "$QK^{\\top}$ holds the dot product of every query with every key. Row $i$, column $j$ is query $i$ with key $j$. $K$ is turned, because the keys must stand as columns. With $n$ tokens there are $n \\cdot n$ scores."
+        }
+      ]
+    },
+    {
+      "id": "section.why-the-root",
+      "title": "Dividing by the root",
+      "lessonIds": [
+        "lesson.why-the-root"
+      ],
+      "symbolIds": [
+        "symbol.key-size"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "$d_k$ is the number of entries of each query and key. If the entries are independent, with the mean $0$ and the variance $1$, a score has the standard deviation $\\sqrt{d_k}$. Large scores make softmax so sharp that its slopes are almost zero. So each score is divided by $\\sqrt{d_k}$ before softmax."
+        }
+      ]
+    },
+    {
+      "id": "section.shares-in-every-row",
+      "title": "Softmax for each row",
+      "lessonIds": [
+        "lesson.shares-in-every-row"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Softmax acts on each row of the scaled scores by itself. So the shares in each row make $1$, but the columns do not. Only the differences inside a row count. No share is exactly zero."
+        }
+      ]
+    },
+    {
+      "id": "section.mix-the-values",
+      "title": "Values",
+      "lessonIds": [
+        "lesson.mix-the-values"
+      ],
+      "symbolIds": [
+        "symbol.values"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "$V$ holds the value of each token: what it hands over. $Z = AV$ mixes the values by the shares. Row $i$ of $Z$ is what token $i$ has collected. $Z$ has one row for each token, and as many columns as $V$. The key decides if a token is found, the value decides what is taken from it."
+        }
+      ]
+    },
+    {
+      "id": "section.whole-formula",
+      "title": "Attention",
+      "lessonIds": [
+        "lesson.whole-formula"
+      ],
+      "symbolIds": [
+        "symbol.attention"
+      ],
+      "blocks": [
+        {
+          "kind": "formula",
+          "latex": "\\operatorname{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right) V",
+          "plainMeaning": "Each token gets a mix of the values. Its shares come from how well its query fits the keys."
+        },
+        {
+          "kind": "text",
+          "text": "The queries are compared with the keys. The scores are divided by $\\sqrt{d_k}$. Softmax makes shares in every row, and the shares mix the values. The result has one row for each query, and as many columns as $V$. If all three tables come from the same text, it is called self-attention."
+        }
+      ]
+    },
+    {
+      "id": "section.no-looking-ahead",
+      "title": "The mask",
+      "lessonIds": [
+        "lesson.no-looking-ahead"
+      ],
+      "symbolIds": [
+        "symbol.minus-infinity"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "A token may collect only from itself and from earlier tokens. The scores of later tokens are replaced by $-\\infty$ before softmax. $e^{-\\infty}$ counts as $0$, so their share is exactly $0$, and the rest still makes $1$. So the model cannot read the answer that it must predict. Models that do not write from left to right may work without a mask."
+        }
+      ]
+    },
+    {
+      "id": "section.several-heads",
+      "title": "Heads",
+      "lessonIds": [
+        "lesson.several-heads"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "A head is one complete attention with its own tables $W^Q$, $W^K$ and $W^V$. Several heads work on the same text at the same time. Each one has its own shares, so a token can collect different things from different places. Mostly the $d$ entries are divided among the heads."
+        }
+      ]
+    },
+    {
+      "id": "section.side-by-side",
+      "title": "Joining the heads",
+      "lessonIds": [
+        "lesson.side-by-side"
+      ],
+      "symbolIds": [
+        "symbol.concat"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "$\\operatorname{Concat}$ writes the results of all heads side by side. Then a table of weights, $W^O$, mixes them and gives rows with $d$ entries again. The result is $\\operatorname{Concat}(Z_1, Z_2) W^O$."
+        }
+      ]
+    },
+    {
+      "id": "section.keep-and-correct",
+      "title": "Residual connections",
+      "lessonIds": [
+        "lesson.keep-and-correct"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "The result of a part is added to its input: $X + O$. So the part only has to learn a correction, and nothing is lost if it gives $0$. The slope of $x + f(x)$ is $1 + f'(x)$. The $1$ helps to keep the slopes from vanishing in a deep model. Input and result must have the same shape. Another name is skip connection."
+        }
+      ]
+    },
+    {
+      "id": "section.layer-norm",
+      "title": "Layer norm",
+      "lessonIds": [
+        "lesson.layer-norm"
+      ],
+      "symbolIds": [
+        "symbol.epsilon"
+      ],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Each row is rescaled by itself: take away its mean $\\mu$, and divide by $\\sqrt{\\sigma^2 + \\epsilon}$. The tiny $\\epsilon$ avoids dividing by zero. Then the row has the mean $0$ and the variance almost exactly $1$, if its entries are not all the same. After that, most models stretch and shift each place with two more weights. In our model these are $1$ and $0$."
+        }
+      ]
+    },
+    {
+      "id": "section.each-row-by-itself",
+      "title": "The feed-forward layer",
+      "lessonIds": [
+        "lesson.each-row-by-itself"
+      ],
+      "symbolIds": [
+        "symbol.feed-forward"
+      ],
+      "blocks": [
+        {
+          "kind": "formula",
+          "latex": "\\max(0, x W_1 + b_1) W_2 + b_2",
+          "plainMeaning": "Two layers with a bend between them, for one row."
+        },
+        {
+          "kind": "text",
+          "text": "After attention, each row goes through a small network by itself. $W_1$ and $b_1$ make the hidden layer, ReLU cuts off what is below zero, and $W_2$ brings the row back to $d$ entries. All tokens use the same weights. Only attention mixes different rows."
+        }
+      ]
+    },
+    {
+      "id": "section.one-block",
+      "title": "Blocks",
+      "lessonIds": [
+        "lesson.one-block"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "One block is attention, add and rescale, feed-forward layer, add and rescale. It gives back the shape that it got, so blocks can be stacked. Each block has its own weights. The first transformer works out $\\text{norm}(x + f(x))$, most newer models $x + f(\\text{norm}(x))$. Newer models then rescale once more after the last block."
+        }
+      ]
+    },
+    {
+      "id": "section.shapes-all-the-way",
+      "title": "All shapes",
+      "lessonIds": [
+        "lesson.shapes-all-the-way"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "With $n$ tokens: $X$, $N$, $Y$ and all corrections are $n \\times d$. The scores and shares are $n \\times n$. The tables of weights do not depend on $n$. Our model has $146$ weights: $20$ for tokens, $12$ for places, $80$ in two heads, $16$ in $W^O$ and $18$ in the feed-forward layer."
+        }
+      ]
+    },
+    {
+      "id": "section.mini-transformer",
+      "title": "The whole path",
+      "lessonIds": [
+        "lesson.mini-transformer"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Tokens become vectors, and the places are added. A block with attention and a feed-forward layer turns $X$ into $Y$. $Y E^{\\top}$ compares each row with every token, and softmax turns the scores into chances: $P = \\operatorname{softmax}(Y E^{\\top})$. The last row says what comes next. Many models use $E$ again at the end, others have a second table for it."
+        }
+      ]
+    },
+    {
+      "id": "section.loss-at-every-place",
+      "title": "The loss of a text",
+      "lessonIds": [
+        "lesson.loss-at-every-place"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Each row predicts the token after it. Its loss is minus the log of the chance of the right token. The loss of the text is the mean over all places. It is not zero even for the best model, because often several tokens fit. The right answers are the same text, moved by one place."
+        }
+      ]
+    },
+    {
+      "id": "section.mini-transformer-writes",
+      "title": "Writing",
+      "lessonIds": [
+        "lesson.mini-transformer-writes"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "To write, the program runs the model, chooses a token, puts it at the end, and runs again. It stops at a special token. It can take the largest chance, or draw by the chances. The temperature changes the last scores. A high chance means that a token fits the weights and the text. It does not mean that the sentence is true."
+        }
+      ]
+    },
+    {
+      "id": "section.review-attention",
+      "title": "Review",
+      "lessonIds": [
+        "lesson.review-attention"
+      ],
+      "symbolIds": [],
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "A transformer turns tokens into vectors and adds their places. In each block, attention collects from other rows, and a small network works on each row. After each part the input is added, and the rows are rescaled. At the end, scores for all tokens become chances. The loss is the mean surprise about the next token."
+        }
+      ]
+    }
+  ]
+}

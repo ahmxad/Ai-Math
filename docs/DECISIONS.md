@@ -96,3 +96,19 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   `\mathcal{B}` and softmax are read as one sign each, so that nobody who asks for the prediction is sent to the letter y.
 - **From level 5 on, the prediction is ŷ, the right answer y and the loss L**, as in papers. The lessons say once that level 4 called them z, t and f.
 - **Backpropagation in level 5 is worked out for single weights**, not for whole tables. The rule for tables is a topic for the Book.
+
+## Level 6, 2026-12-24
+
+- **One mini transformer for the whole level.** It knows five tokens and sentences such as "Mia calls Tom." In this language the second name
+  depends on the first one, so attention is really needed, and the same name is followed by a verb or by a full stop, so the place matters too.
+- **Its 146 weights are small whole numbers, found by a search and chosen for clear roles, not by training.** The lessons say so.
+  Every output of a head and every hidden neuron has a job that can be said in one sentence. Taking away any part makes the loss worse.
+- **The picture is live.** A lesson names a text and tables, never numbers. A test compares all tables with a reference from a second program
+  (numpy), and another one compares the description of every picture with the model.
+- **The norm comes after each addition, as in the first transformer.** So each lesson can add a part behind the others, without changing the
+  numbers before it, and level 7 reads the same paper. Most newer models put the norm first; one lesson says so.
+- **The vectors for the places come right after the embeddings**, before attention and not after it. Otherwise all numbers of the attention
+  lessons would change in the middle of the level.
+- **The last table is the embedding table again**, turned: the score of a token is its dot product with the final vector. The first
+  transformer does the same, and it needs no new numbers.
+- **The picture kind `attention` was removed from the contract.** No lesson used it and the app never drew it.

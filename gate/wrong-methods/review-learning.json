@@ -103,21 +103,26 @@
   "step.forward": {
     "methods": [
       {
-        "method": "works out row 3 with the -1 of row 1 and blames row 3",
-        "answer": "three"
-      },
-      {
-        "method": "adds the weights in row 2, (1 + 2)*2 = 6",
+        "method": "Swaps the two inputs (uses x1 = 2, x2 = 1). Row 1 then fits (3*2 - 2*1 = 4), but row 2 should be 1*2 + 2*1 = 4, not 5.",
         "answer": "two"
       },
       {
-        "method": "forgets ReLU: all rows look right, picks the last",
+        "method": "Loses the minus of the weight -2. Gets 3*1 + 2*2 = 7 for h1, not 4, so picks row 1. Right row with a wrong value.",
+        "answer": "one",
+        "reason": "step.h-one of small-network lists this mistake with its own feedback."
+      },
+      {
+        "method": "Only checks the arithmetic. 4, 5 and 26 are all correct, so finds no wrong row.",
+        "answer": null
+      },
+      {
+        "method": "No thinking: picks the last row, because 26 is the largest result and it is the only row without max.",
         "answer": "three"
       },
       {
-        "method": "works from left to right, (3 - 2)*2 = 2",
+        "method": "No thinking: picks the row that looks different, the only one with a minus in it.",
         "answer": "one",
-        "reason": "step.loss and step.sigmoid need the right order of the operations."
+        "reason": "In small-network step.wrong-row the first row has a minus and is right."
       }
     ]
   },

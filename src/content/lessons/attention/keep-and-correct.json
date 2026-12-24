@@ -1,0 +1,1086 @@
+{
+  "id": "lesson.keep-and-correct",
+  "unitId": "unit.attention",
+  "nodeId": "node.keep-and-correct",
+  "metadata": {
+    "title": "Keep it, and correct it",
+    "summary": "The result of attention is added to the input. It does not replace it.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.side-by-side"
+  ],
+  "objectives": [
+    {
+      "id": "objective.keep-and-correct-1",
+      "statement": "Add a correction to an input"
+    },
+    {
+      "id": "objective.keep-and-correct-2",
+      "statement": "Say what is lost without this addition"
+    },
+    {
+      "id": "objective.keep-and-correct-3",
+      "statement": "Say why it helps the slopes in deep models"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.derivative",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.input",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.prime",
+    "symbol.shape",
+    "symbol.vector",
+    "symbol.view-weights",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Why models can be so deep",
+      "explanation": "Residual connections come from networks for pictures. They made it possible to train networks with more than $100$ layers. Today almost every large model has them.",
+      "example": "In many papers you see them as an arrow that goes around a part and ends in a plus sign."
+    }
+  ],
+  "bookSectionIds": [
+    "section.keep-and-correct"
+  ],
+  "steps": [
+    {
+      "id": "step.lost",
+      "type": "story",
+      "prompt": "What would be lost?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "o"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "$O$ is the result of all heads, the second table. Compare the row “calls” in $X$ and in $O$. In $X$ the second place has a $2$. It says: I am a verb.",
+        "In $O$ this place has a $0$. Nothing is written there. If $O$ replaced $X$, the model would forget that this token is a verb."
+      ]
+    },
+    {
+      "id": "step.add",
+      "type": "story",
+      "prompt": "So add it",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "o",
+          "added"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "The model keeps $X$ and adds $O$. So $O$ is only a correction. This is called a residual connection.",
+        "The row “Mia” becomes $[2, 0, 1, -1] + [2, 0, -2, 0] = [4, 0, -1, -1]$. The third entry changes from $1$, Mia, to $-1$, Tom. Here the correction is strong enough to write over the old number.",
+        "Read it aloud: X plus O."
+      ],
+      "latex": "X + O"
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Choose an entry. See what was there before, and what was added.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "o",
+          "added"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.add-it",
+      "type": "mcq",
+      "prompt": "A token comes in with $[5, -1, 2]$. The correction is $[-2, 4, 0]$. Which vector goes to the next part?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with three entries comes in: 5, minus 1, 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "input",
+            "rows": [
+              [
+                5,
+                -1,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "replace",
+          "label": "$[-2, 4, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is only the correction.",
+            "misconception": "You may have replaced the input.",
+            "hint": "What happens with the input?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$[7, -5, 2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the correction was taken away.",
+            "misconception": "You may have worked out input minus correction.",
+            "hint": "Is the correction added or taken away?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[3, 3, 2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "product",
+          "label": "$[-10, -4, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the entries were multiplied.",
+            "misconception": "You may have confused this with a dot product.",
+            "hint": "What does the model do with input and correction?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": -2,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 4,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$5 - 2$ is $3$, $-1 + 4$ is $3$, and $2 + 0$ is $2$. Where the correction is $0$, the input stays."
+    },
+    {
+      "id": "step.nothing",
+      "type": "story",
+      "prompt": "A part may also say nothing",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists. The input: 4, 1. The correction: 0, 0. The result: 4, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "input",
+            "rows": [
+              [
+                4,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "correction",
+            "rows": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "result",
+            "rows": [
+              [
+                4,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "If a part has nothing to add, it gives $0$. Then the input goes through unchanged.",
+        "Without the addition, each part would first have to learn to repeat its input. That is hard. To learn a small change is easier."
+      ]
+    },
+    {
+      "id": "step.wanted",
+      "type": "fill-number",
+      "prompt": "An entry comes in as $6$. After the addition it should be $-1$. Which correction must the part give?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the result would be $6 - 1 = 5$.",
+            "misconception": "You may have written down the wanted result.",
+            "hint": "The input $6$ is still there."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the result would be $13$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "Must the correction go up or down?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the result would be $1$.",
+            "misconception": "You may have stopped at the wrong side of zero.",
+            "hint": "How far is it from $6$ down to $-1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this correction the result is not $-1$.",
+        "misconception": "The input is added to the correction.",
+        "hint": "How far is it from $6$ to $-1$, and in which direction?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$6 + (-7)$ is $-1$. The correction is the wanted result minus the input."
+    },
+    {
+      "id": "step.slopes",
+      "type": "story",
+      "prompt": "A direct way for the slopes",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "A machine with the rule x plus 0.1 times x. The number 2 goes in, and 2.2 comes out.",
+        "interactive": false,
+        "variable": "x",
+        "input": 2,
+        "machines": [
+          {
+            "label": "$x + 0.1x$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 10
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "On the way back, slopes are multiplied from part to part. Small slopes make a tiny product. You saw this in long chains.",
+        "Now $y = x + f(x)$. Slopes add up, so its slope is $1 + f'(x)$. The $1$ comes from the direct way.",
+        "In the picture the part is $f(x) = 0.1x$. Its slope is only $0.1$, but the whole slope is $1.1$. Ten slopes of $1.1$ multiplied make about $2.6$. Ten slopes of $0.1$ make almost $0$."
+      ],
+      "latex": "\\frac{dy}{dx} = 1 + f'(x)"
+    },
+    {
+      "id": "step.slope",
+      "type": "fill-number",
+      "prompt": "A part has the slope $f'(x) = -0.3$. What is the slope of $y = x + f(x)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$-0.3$ is the slope of the part alone.",
+            "misconception": "You may have forgotten the direct way.",
+            "hint": "What is the slope of $x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.3$ is $1 + 0.3$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $1 + (-0.3)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is only the direct way.",
+            "misconception": "You may have forgotten the part.",
+            "hint": "There are two ways. Their slopes are added."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope.",
+        "misconception": "There are two ways from $x$ to $y$.",
+        "hint": "The slope of $x$ is $1$. Add the slope of the part."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": -3,
+              "den": 10
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$1 - 0.3$ is $0.7$. The slope of the part alone would be only $-0.3$."
+    },
+    {
+      "id": "step.same-shape",
+      "type": "mcq",
+      "prompt": "$X$ has the shape $3 \\times 4$. A part gives a table with the shape $3 \\times 2$. Why can it not be added to $X$?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "choices": [
+        {
+          "id": "tokens",
+          "label": "The part has lost a token.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both tables have $3$ rows, so no token is missing.",
+            "misconception": "You may have mixed up rows and columns.",
+            "hint": "Try to add the first rows of both tables, place by place. What happens?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Two entries in each row have no partner.",
+          "correct": true
+        },
+        {
+          "id": "order",
+          "label": "$X$ must stand on the right.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The order does not matter for adding.",
+            "misconception": "You may have thought of a product.",
+            "hint": "Try to add the first rows of both tables, place by place. What happens?"
+          }
+        },
+        {
+          "id": "weights",
+          "label": "A table without weights cannot be added.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Any two tables of the same shape can be added.",
+            "misconception": "You may have thought that only weights are added.",
+            "hint": "Try to add the first rows of both tables, place by place. What happens?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the reason, not for a number."
+      },
+      "whyCorrect": "Only tables of the same shape can be added. That is why $W^O$ brings the heads back to $d$ entries."
+    }
+  ]
+}

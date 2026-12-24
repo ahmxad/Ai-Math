@@ -7,6 +7,7 @@ import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
 import { ArithmeticGroups, EquationBalance, FractionBars, FunctionMachines, MatrixGrid, NumberLine, ProbabilityChart } from './basics.tsx';
 import { CoordinatePlane, DerivativeTangent, FunctionGraph, GradientDescent, VectorPlane } from './graphs.tsx';
+import { MiniTransformer } from './MiniTransformer.tsx';
 import { NeuralNetwork } from './NeuralNetwork.tsx';
 
 interface DrawingProps {
@@ -20,8 +21,7 @@ function Drawing(props: DrawingProps) {
   const as = <K extends VisualSpec['kind']>(kind: K) =>
     props.visual.kind === kind && (props.visual as VisualOf<K>);
   return (
-    // shortcut: pictures no lesson uses yet show their text alternative, draw each kind when a lesson needs it.
-    <Switch fallback={<p class="py-6 text-center text-muted">{props.visual.altText}</p>}>
+    <Switch>
       <Match when={as('number-line')}>
         {visual => <NumberLine visual={visual()} values={props.values} onMove={props.onMove} />}
       </Match>
@@ -52,6 +52,7 @@ function Drawing(props: DrawingProps) {
       </Match>
       <Match when={as('matrix-grid')}>{visual => <MatrixGrid visual={visual()} values={props.values} />}</Match>
       <Match when={as('neural-network')}>{visual => <NeuralNetwork visual={visual()} />}</Match>
+      <Match when={as('mini-transformer')}>{visual => <MiniTransformer visual={visual()} values={props.values} />}</Match>
       <Match when={as('probability-chart')}>{visual => <ProbabilityChart visual={visual()} values={props.values} />}</Match>
     </Switch>
   );

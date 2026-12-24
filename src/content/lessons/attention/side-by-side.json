@@ -1,0 +1,1398 @@
+{
+  "id": "lesson.side-by-side",
+  "unitId": "unit.attention",
+  "nodeId": "node.side-by-side",
+  "metadata": {
+    "title": "Side by side, then mixed",
+    "summary": "The results of the heads become one table again.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.several-heads"
+  ],
+  "objectives": [
+    {
+      "id": "objective.side-by-side-1",
+      "statement": "Put the results of two heads side by side"
+    },
+    {
+      "id": "objective.side-by-side-2",
+      "statement": "Work out an entry after $W^O$"
+    },
+    {
+      "id": "objective.side-by-side-3",
+      "statement": "Say which shape $W^O$ must have"
+    }
+  ],
+  "introducesSymbolId": "symbol.concat",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.shape",
+    "symbol.vector",
+    "symbol.view-weights",
+    "symbol.width"
+  ],
+  "aiApplications": [
+    {
+      "title": "MultiHead in the paper",
+      "explanation": "In the paper of the first transformer this part is called multi-head attention: all heads side by side, times $W^O$.",
+      "example": "There, $8$ heads with $64$ entries each make rows with $512$ entries, and $W^O$ is $512 \\times 512$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.side-by-side"
+  ],
+  "steps": [
+    {
+      "id": "step.two-results",
+      "type": "story",
+      "prompt": "Two results for each token",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1, rounded. Mia: 0, 1. calls: 0.09, 1. Tom: 1.57, 0.79. Z 2, rounded. Mia: 2, 1. calls: 1.76, 1. Tom: 1.77, 0.97.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "z1",
+          "z2"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Each head gives every token a row with two numbers. But the next part of the model needs one row for each token, with $d = 4$ entries.",
+        "So the two results must become one table."
+      ]
+    },
+    {
+      "id": "step.concat",
+      "type": "story",
+      "prompt": "Put them side by side",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "concat"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Write the row of head $2$ behind the row of head $1$. Nothing is added. Two entries and two entries make four.",
+        "Papers call this Concat, short for “concatenate”.",
+        "Read it aloud: concat of Z one and Z two."
+      ],
+      "latex": "\\operatorname{Concat}(Z_1, Z_2)"
+    },
+    {
+      "id": "step.join",
+      "type": "mcq",
+      "prompt": "For one token, head $2$ gives $[1, 0]$ and head $1$ gives $[2, 5]$. What is $\\operatorname{Concat}(Z_1, Z_2)$ for this token?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "choices": [
+        {
+          "id": "sum",
+          "label": "$[3, 5]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the entries were added.",
+            "misconception": "You may have thought of adding two vectors.",
+            "hint": "What does “side by side” mean?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[2, 5, 1, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "order",
+          "label": "$[1, 0, 2, 5]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here head $2$ comes first.",
+            "misconception": "You may have copied the lists as they stand in the question.",
+            "hint": "Which head stands first in $\\operatorname{Concat}(Z_1, Z_2)$?"
+          }
+        },
+        {
+          "id": "product",
+          "label": "$[2, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the entries were multiplied.",
+            "misconception": "You may have thought of a product.",
+            "hint": "What does “side by side” mean?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 1,
+                            "den": 1
+                          },
+                          {
+                            "op": "pow",
+                            "base": {
+                              "op": "var",
+                              "name": "t"
+                            },
+                            "exponent": {
+                              "op": "rat",
+                              "num": 0,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          },
+                          {
+                            "op": "pow",
+                            "base": {
+                              "op": "var",
+                              "name": "t"
+                            },
+                            "exponent": {
+                              "op": "rat",
+                              "num": 1,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "First come the entries of head $1$, then those of head $2$. The zero stays too."
+    },
+    {
+      "id": "step.mix",
+      "type": "story",
+      "prompt": "One more table of weights",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "W-O"
+        ]
+      },
+      "body": [
+        "Now one more table of weights is used: $W^O$. The raised O stands for “output”.",
+        "It does two things. It mixes the results of the heads. And it gives each token a row with $d$ entries, which fits the rest of the model.",
+        "Call the result $O$."
+      ],
+      "latex": "O = \\operatorname{Concat}(Z_1, Z_2) W^O"
+    },
+    {
+      "id": "step.follow",
+      "type": "story",
+      "prompt": "The row “Mia” by hand",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "concat",
+          "W-O",
+          "o"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1,
+          "column": 3
+        }
+      },
+      "body": [
+        "Side by side, “Mia” has $[0, 1, 2, 1]$. Take the third column of $W^O$: $0$, $-1$, $0$, $-1$.",
+        "The dot product is $-1 - 1 = -2$. This is the third entry of the new row “Mia”. The other three columns give the other entries. What these numbers say comes in step $8$."
+      ],
+      "latex": "1 \\cdot (-1) + 1 \\cdot (-1) = -2"
+    },
+    {
+      "id": "step.entry",
+      "type": "fill-number",
+      "prompt": "Side by side, a token has $[4, -3, 2, -1]$. A column of $W^O$ is $[0, -2, -5, 3]$. What is this entry of the result?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -20,
+          "max": 20
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-19$ is $-6 - 10 - 3$.",
+            "misconception": "You may have made the second product a number below zero.",
+            "hint": "What is $-3 \\cdot (-2)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$19$ is $6 + 10 + 3$.",
+            "misconception": "You may have lost all minus signs.",
+            "hint": "Which of the products have one minus sign, and which have two?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ counts the $4$ as well.",
+            "misconception": "You may have treated $4 \\cdot 0$ as $4$.",
+            "hint": "What is $4 \\cdot 0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the entry.",
+        "misconception": "Watch the signs of the products.",
+        "hint": "Multiply place by place, then add up."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The products are $0$, $6$, $-10$ and $-3$. Together they make $-7$."
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Choose an entry of the result. Which entries of the heads does it use?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "concat",
+          "W-O",
+          "o"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.jobs",
+      "type": "story",
+      "prompt": "What our $W^O$ prepares",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "o"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Look at the third column. As in the embeddings, below zero stands for “Tom”, and above zero for “Mia”. The first name was “Mia”. So the rows “Mia” and “calls” prepare “Tom”.",
+        "In the last column, “Tom” has about $3.15$. A verb was there, so the sentence can end now."
+      ]
+    },
+    {
+      "id": "step.shape-o",
+      "type": "mcq",
+      "prompt": "A model has $3$ heads, and each one gives rows with $4$ entries. The rest of the model works with $d = 10$. Which shape does $W^O$ have?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "concat"
+        ],
+        "numbered": true
+      },
+      "choices": [
+        {
+          "id": "one-head",
+          "label": "$4 \\times 10$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That would fit a single head.",
+            "misconception": "You may have forgotten the other heads.",
+            "hint": "How long is a row when all heads stand side by side?"
+          }
+        },
+        {
+          "id": "turned",
+          "label": "$10 \\times 12$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Rows and columns are turned around.",
+            "misconception": "You may have written the result first.",
+            "hint": "The rows of $W^O$ must fit the entries that come in."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$12 \\times 10$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "square",
+          "label": "$10 \\times 10$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then only rows with $10$ entries could come in.",
+            "misconception": "You may have thought that all tables are square.",
+            "hint": "How long is a row when all heads stand side by side?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 12,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "Side by side, a row has $3 \\cdot 4 = 12$ entries. It must become a row with $10$ entries. So $W^O$ is $12 \\times 10$."
+    },
+    {
+      "id": "step.width",
+      "type": "fill-number",
+      "prompt": "A model has $16$ heads. Each one gives rows with $64$ entries. How long is a row when all heads stand side by side?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 2000, with a number at every five hundredth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 2000
+        },
+        "tick": 500,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1024,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 80,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$80$ is $16 + 64$.",
+            "misconception": "You may have added.",
+            "hint": "Each head brings $64$ entries."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 64,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$64$ is the row of one head.",
+            "misconception": "You may have added the heads instead of putting them side by side.",
+            "hint": "Each head brings $64$ entries of its own."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is $64$ divided by $16$.",
+            "misconception": "You may have divided the entries among the heads. That was done before.",
+            "hint": "Each head brings $64$ entries."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the length of the row.",
+        "misconception": "Each head brings its own entries.",
+        "hint": "How many heads are there, and how many entries does each one bring?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 16,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 64,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1024,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$16 \\cdot 64$ is $1024$."
+    }
+  ]
+}

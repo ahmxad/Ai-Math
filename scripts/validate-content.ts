@@ -490,6 +490,11 @@ function networkProblems({ layers, weights }: Extract<VisualSpec, { kind: 'neura
   return !weights || (fits && weights.length === layers.length - 1) ? [] : ['the weights must have a row for each neuron and a column for each input'];
 }
 
+/** Only the chances for the next token say something about a text as a whole. */
+function miniProblems({ texts, tables, interactive }: Extract<VisualSpec, { kind: 'mini-transformer' }>): string[] {
+  return texts.length > 1 && !(interactive && tables.at(-1) === 'next') ? ['several texts need an interactive picture that ends with "next"'] : [];
+}
+
 /** Checks that a step has one unambiguous answer key, and a machine check if it is calculable. */
 function stepProblems(step: LessonStep): string[] {
   const problems: string[] = [];
@@ -498,6 +503,7 @@ function stepProblems(step: LessonStep): string[] {
     if (new Set(items.map(item => item.id)).size !== items.length) problems.push(`${what} ids must be unique`);
   };
   if (step.visual.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
+  if (step.visual.kind === 'mini-transformer') problems.push(...miniProblems(step.visual));
   if (step.visual.kind === 'neural-network') problems.push(...networkProblems(step.visual));
   switch (step.type) {
     case 'story':

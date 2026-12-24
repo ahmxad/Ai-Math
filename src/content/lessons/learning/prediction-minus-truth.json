@@ -648,59 +648,6 @@
       "whyCorrect": "The slope is $0.4 - 1 = -0.6$, and half of it is $-0.3$. $2 - (-0.3)$ is $2.3$. The score goes up."
     },
     {
-      "id": "step.why",
-      "type": "story",
-      "prompt": "Why so much cancels",
-      "visual": {
-        "kind": "function-graph",
-        "altText": "The curve of the loss for one score, the right one, against another word with the score 0. It falls from the left to the right and on the right it gets flat, close to the height 0.",
-        "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -4,
-          "max": 4
-        },
-        "y": {
-          "min": 0,
-          "max": 5
-        },
-        "functions": [
-          {
-            "expression": {
-              "op": "log",
-              "arg": {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 1
-                  },
-                  {
-                    "op": "exp",
-                    "arg": {
-                      "op": "neg",
-                      "arg": {
-                        "op": "var",
-                        "name": "x"
-                      }
-                    }
-                  }
-                ]
-              }
-            },
-            "label": "loss"
-          }
-        ]
-      },
-      "body": [
-        "Say the first word is the right one. Its chance $p_1$ is $e^{s_1}$ over the sum of all powers, and the loss is $-\\log p_1$. The log of a fraction is a difference, and $\\log e^{s_1}$ is $s_1$. With the minus in front you get $-s_1$, plus the log of the sum.",
-        "The slope of the log of the sum is one over the sum, times the slope of the sum. When $s_1$ changes, only $e^{s_1}$ changes in the sum. So the sum has the slope $e^{s_1}$. So you get $e^{s_1}$ over the sum, and that is the chance $p_1$.",
-        "The part $-s_1$ adds $-1$: $\\frac{\\partial L}{\\partial s_1} = p_1 - 1$. For another word, such as the second one, nothing is added: $\\frac{\\partial L}{\\partial s_2} = p_2$. Both are $p_i - y_i$."
-      ],
-      "latex": "L = -s_1 + \\log \\sum_j e^{s_j}"
-    },
-    {
       "id": "step.strongest",
       "type": "mcq",
       "prompt": "The right answer is $y = [0, 1, 0]$. For which chances is the push on the second score the strongest?",
@@ -776,7 +723,7 @@
           "correct": false,
           "feedback": {
             "explanation": "Here the push is $1 - 0.5 = 0.5$.",
-            "misconception": "You may have thought that a close race gives the strongest push.",
+            "misconception": "You may have thought that two almost equal chances give the strongest push.",
             "hint": "The push is what is missing to $1$. Where is that the largest?"
           }
         },
@@ -850,9 +797,260 @@
         ]
       },
       "body": [
-        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ and $-1$. That is the strongest push there is.",
-        "With the squared error after a softmax, a model that is sure and wrong would learn slowly. Far out softmax is flat, like the sigmoid. This is one reason why people use the cross-entropy."
+        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ for the wrong word and $-1$ for the right one. That is the strongest push there is."
       ]
+    },
+    {
+      "id": "step.flat",
+      "type": "story",
+      "prompt": "Why the log helps",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for the size of the slope. With the squared error: 0.04. With the log: 0.98.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "squared error",
+            "probability": 0.04
+          },
+          {
+            "label": "with the log",
+            "probability": 0.98
+          }
+        ]
+      },
+      "body": [
+        "Say the right word has only the chance $0.02$. How much does this chance change with its own score? The rule is the same as for the sigmoid: $0.02 \\cdot 0.98 = 0.0196$. That is almost flat.",
+        "The squared error $(p - 1)^2$ has the slope $2 \\cdot (0.02 - 1)$ here, so about $-2$. In a chain the slopes are multiplied: $-2 \\cdot 0.0196$ is only about $-0.04$. Learning would be slow.",
+        "The slope of $-\\log p$ at $0.02$ is $-\\frac{1}{0.02} = -50$. Then the chain gives $-50 \\cdot 0.0196 = -0.98$. So learning is fast. The bars show the size of the two slopes."
+      ]
+    },
+    {
+      "id": "step.why",
+      "type": "story",
+      "prompt": "Why this rule? First, two parts",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Three curves for the score of the right word, against one other word with the score 0. Minus the score is a straight line that falls. The log of the sum lies near 0 on the left and climbs on the right. The loss is both added: it falls from the left to the right and gets flat close to 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "loss"
+          },
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$-s_1$"
+          },
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            },
+            "label": "log of the sum"
+          }
+        ]
+      },
+      "body": [
+        "Where does the rule $p_i - y_i$ come from? Say the first word is the right one. Its chance $p_1$ is $e^{s_1}$ over the sum of all powers. The loss is $-\\log p_1$.",
+        "The log of a fraction is a difference: $\\log p_1 = \\log e^{s_1} - \\log \\sum_j e^{s_j}$. And $\\log e^{s_1}$ is $s_1$. So $\\log p_1 = s_1 - \\log \\sum_j e^{s_j}$.",
+        "The minus in front of $\\log p_1$ turns both signs around. So the loss has two parts: minus the score, plus the log of the sum. The picture shows them for one other word with the score $0$."
+      ],
+      "latex": "L = -s_1 + \\log \\sum_j e^{s_j}"
+    },
+    {
+      "id": "step.why-sum",
+      "type": "story",
+      "prompt": "Then, the slope of the log of the sum",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The curve of the log of the sum, for one other word with the score 0. At the score 0 both words have the chance 0.5, and the slope of the curve is 0.5.",
+        "interactive": true,
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "s"
+                }
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "variable": "s",
+        "at": 0,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        }
+      },
+      "body": [
+        "Take the second part alone. The slope of a log is one over what stands inside, here the sum. The chain rule multiplies this by the slope of the sum.",
+        "When $s_1$ grows, only $e^{s_1}$ changes in the sum, and $e^{s_1}$ is its own slope. So we get $e^{s_1}$ over the sum. That is the chance $p_1$.",
+        "Move the ball. The picture has one other word with the score $0$. The slope is always the chance of the first word: $0.5$ at the score $0$, and close to $1$ far to the right."
+      ],
+      "latex": "\\frac{e^{s_1}}{\\sum_j e^{s_j}} = p_1"
+    },
+    {
+      "id": "step.why-right",
+      "type": "story",
+      "prompt": "Both parts together",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The curve of the loss for the score of the right word, against one other word with the score 0. At the score 0 the chance is 0.5, and the slope of the curve is minus 0.5.",
+        "interactive": true,
+        "expression": {
+          "op": "log",
+          "arg": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "var",
+                    "name": "s"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "variable": "s",
+        "at": 0,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        }
+      },
+      "body": [
+        "The first part of the loss is $-s_1$. Its slope is $-1$. The second part has the slope $p_1$. Slopes add.",
+        "So for the right word the slope is $p_1 - 1$. In the picture the chance is $0.5$ at the score $0$, and the slope is $-0.5$."
+      ],
+      "latex": "\\frac{\\partial L}{\\partial s_1} = p_1 - 1"
+    },
+    {
+      "id": "step.why-other",
+      "type": "story",
+      "prompt": "And a wrong word?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists for three words, the first one is right. The chances p: 0.5, 0.3, 0.2. The right answer y: 1, 0, 0. The slopes p minus y: minus 0.5, 0.3, 0.2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.5,
+                0.3,
+                0.2
+              ]
+            ]
+          },
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "slopes",
+            "rows": [
+              [
+                -0.5,
+                0.3,
+                0.2
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Now let the score of a wrong word grow, such as $s_2$. It stands only in the sum, not in the part $-s_1$. So no $1$ is taken away. The slope is its chance $p_2$.",
+        "For the right word $y_i$ is $1$, for all others $0$. So one short rule covers both: $p_i - y_i$."
+      ],
+      "latex": "\\frac{\\partial L}{\\partial s_2} = p_2"
     },
     {
       "id": "step.one-weight",

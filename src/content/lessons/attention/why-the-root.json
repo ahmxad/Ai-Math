@@ -1,0 +1,678 @@
+{
+  "id": "lesson.why-the-root",
+  "unitId": "unit.attention",
+  "nodeId": "node.why-the-root",
+  "metadata": {
+    "title": "Why divide by the root?",
+    "summary": "Long lists give large scores. Dividing by the root brings them back.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.scores-in-a-table"
+  ],
+  "objectives": [
+    {
+      "id": "objective.why-the-root-1",
+      "statement": "Say how the spread of a score grows with $d_k$"
+    },
+    {
+      "id": "objective.why-the-root-2",
+      "statement": "Say why large scores are bad for training"
+    },
+    {
+      "id": "objective.why-the-root-3",
+      "statement": "Divide a score by $\\sqrt{d_k}$"
+    }
+  ],
+  "introducesSymbolId": "symbol.key-size",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.keys",
+    "symbol.minus",
+    "symbol.queries",
+    "symbol.root",
+    "symbol.transpose"
+  ],
+  "aiApplications": [
+    {
+      "title": "The small root in the famous formula",
+      "explanation": "The paper of the first transformer gives this reason: for large $d_k$ the dot products get large, and softmax comes to places with very small slopes. So the authors divide by $\\sqrt{d_k}$.",
+      "example": "With $d_k = 64$ a score of $16$ becomes $2$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.why-the-root"
+  ],
+  "steps": [
+    {
+      "id": "step.sum-of-products",
+      "type": "story",
+      "prompt": "A score is a sum",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "k1",
+          "s1"
+        ],
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "A score is a sum of products, one for each entry of the query. The number of these entries is called $d_k$. In our model it is $4$.",
+        "In a large model a query has many more entries. So a score has many more parts.",
+        "Read it aloud: d k equals four."
+      ],
+      "latex": "d_k = 4"
+    },
+    {
+      "id": "step.spread",
+      "type": "story",
+      "prompt": "More parts spread wider",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10. Three dots for the usual distance of a score from 0: at 2 for 4 entries, at 4 for 16 entries, at 8 for 64 entries.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2,
+            "label": "4 entries"
+          },
+          {
+            "value": 4,
+            "label": "16"
+          },
+          {
+            "value": 8,
+            "label": "64"
+          }
+        ]
+      },
+      "body": [
+        "You know this from the chapter about chance. Say the entries are independent, with the mean $0$ and the variance $1$.",
+        "Then a score of $d_k$ products has the variance $d_k$. Its standard deviation is $\\sqrt{d_k}$. This is how far a score usually lies from $0$."
+      ],
+      "latex": "\\sqrt{64} = 8"
+    },
+    {
+      "id": "step.usual",
+      "type": "fill-number",
+      "prompt": "The entries are independent, with the mean $0$ and the variance $1$. Each query has $d_k = 100$ entries. What is the standard deviation of a score?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 10,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$100$ is the variance.",
+            "misconception": "You may have stopped before the root.",
+            "hint": "How do you get from the variance to the standard deviation?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ belongs to a single product.",
+            "misconception": "You may have thought that the length of the lists changes nothing.",
+            "hint": "How many products are added?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 50,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$50$ is half of $100$.",
+            "misconception": "You may have halved instead of taking the root.",
+            "hint": "Which number times itself gives $100$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the standard deviation.",
+        "misconception": "The variances of the products add up.",
+        "hint": "The variance of the score is $100$. What is the root of it?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 10,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$100$ products with the variance $1$ give the variance $100$. The root of $100$ is $10$."
+    },
+    {
+      "id": "step.too-sharp",
+      "type": "story",
+      "prompt": "Large scores make softmax sharp",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists of scores and their shares, rounded. Scores 1, 0, minus 1 give the shares 0.67, 0.24, 0.09. Scores 8, 0, minus 8 give 1, 0, 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "scores",
+            "rows": [
+              [
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "label": "shares",
+            "rows": [
+              [
+                0.67,
+                0.24,
+                0.09
+              ]
+            ]
+          },
+          {
+            "label": "scores",
+            "rows": [
+              [
+                8,
+                0,
+                -8
+              ]
+            ]
+          },
+          {
+            "label": "shares",
+            "rows": [
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Large scores have large differences. You know what softmax does then: nearly everything goes to one token.",
+        "With the scores $8$, $0$ and $-8$ the first token gets more than $0.999$. The others give almost nothing."
+      ]
+    },
+    {
+      "id": "step.no-slope",
+      "type": "story",
+      "prompt": "Then learning is slow",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The curve p times 1 minus p, for a share p from 0 to 1. It is 0 at both ends and highest in the middle, with 0.25 at 0.5.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "var",
+                    "name": "x"
+                  }
+                }
+              ]
+            },
+            "label": "slope"
+          }
+        ]
+      },
+      "body": [
+        "How much does a share $p$ change when its own score grows a little? The slope is $p(1 - p)$, as for the sigmoid.",
+        "In the middle it is $0.25$. Near $0$ and near $1$ it is almost $0$. Then a move of gradient descent hardly changes the shares, and the model learns slowly."
+      ],
+      "latex": "p(1 - p)"
+    },
+    {
+      "id": "step.slope",
+      "type": "fill-number",
+      "prompt": "A share is $p = 0.9$. What is the slope of this share for its own score?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.9$ is the share itself.",
+            "misconception": "You may have forgotten to multiply.",
+            "hint": "What is $1 - p$ here?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.1$ is $1 - p$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Which number do you still multiply by?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 81,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.81$ is $0.9 \\cdot 0.9$.",
+            "misconception": "You may have squared the share.",
+            "hint": "The second factor is $1 - p$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope.",
+        "misconception": "The slope has two factors.",
+        "hint": "Work out $1 - p$ first. Then multiply by $p$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 9,
+              "den": 10
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 9,
+                "den": 10
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$0.9 \\cdot 0.1$ is $0.09$. In the middle, at $p = 0.5$, it would be $0.25$."
+    },
+    {
+      "id": "step.divide",
+      "type": "story",
+      "prompt": "Divide before softmax",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "s1",
+          "d1"
+        ]
+      },
+      "body": [
+        "So each score is divided by $\\sqrt{d_k}$. Then the usual distance from $0$ is $1$ again, however long the queries are.",
+        "In our model $\\sqrt{4}$ is $2$. So each score is halved.",
+        "Read it aloud: Q times K transposed, divided by the root of d k."
+      ],
+      "latex": "\\frac{QK^{\\top}}{\\sqrt{d_k}}"
+    },
+    {
+      "id": "step.scaled",
+      "type": "fill-number",
+      "prompt": "A model has $d_k = 25$. A query and a key have the score $30$. Which number goes into softmax?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$1.2$ is $30$ divided by $25$.",
+            "misconception": "You may have forgotten the root.",
+            "hint": "What is $\\sqrt{25}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25$ is $30 - 5$.",
+            "misconception": "You may have taken the root away.",
+            "hint": "What does the fraction bar ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 150,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$150$ is $30 \\cdot 5$.",
+            "misconception": "You may have multiplied by the root.",
+            "hint": "What does the fraction bar ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ is the score before.",
+            "misconception": "You may have left out a step.",
+            "hint": "What happens to each score before softmax?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number for softmax.",
+        "misconception": "Each score is divided first.",
+        "hint": "Take the root of $d_k$. Then divide the score by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "right": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 25,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\sqrt{25}$ is $5$, and $\\frac{30}{5}$ is $6$."
+    },
+    {
+      "id": "step.four-times",
+      "type": "mcq",
+      "prompt": "$d_k$ grows from $16$ to $64$. The entries stay as they were: independent, with the mean $0$ and the variance $1$. What happens to the standard deviation of the scores, before dividing?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "four",
+          "label": "It is four times as large.",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The variance is four times as large.",
+            "misconception": "You may have forgotten the root.",
+            "hint": "Compare $\\sqrt{16}$ and $\\sqrt{64}$."
+          }
+        },
+        {
+          "id": "right",
+          "label": "It is twice as large.",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "same",
+          "label": "It stays the same.",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is only so after dividing by the root.",
+            "misconception": "You may have thought of the scaled scores.",
+            "hint": "Compare $\\sqrt{16}$ and $\\sqrt{64}$."
+          }
+        },
+        {
+          "id": "added",
+          "label": "It is larger by $48$.",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 48,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$48$ is the difference between the two lengths.",
+            "misconception": "You may have looked only at the lengths.",
+            "hint": "Compare $\\sqrt{16}$ and $\\sqrt{64}$."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "sqrt",
+              "arg": {
+                "op": "rat",
+                "num": 64,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "sqrt",
+              "arg": {
+                "op": "rat",
+                "num": 16,
+                "den": 1
+              }
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "$\\sqrt{16}$ is $4$, and $\\sqrt{64}$ is $8$. That is twice as much."
+    },
+    {
+      "id": "step.condition",
+      "type": "story",
+      "prompt": "A good start, no guarantee",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "d1"
+        ]
+      },
+      "body": [
+        "The rule needs independent entries with the variance $1$. At the start of training this is about right, because the weights are random and of a fitting size.",
+        "Later the entries are no longer independent. That is wanted: good matches should get high scores. But the model began with shares that it could change.",
+        "Our small model would also work without the root. In a large model it matters much more."
+      ]
+    }
+  ]
+}

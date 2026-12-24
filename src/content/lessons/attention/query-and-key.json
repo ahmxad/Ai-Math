@@ -1,0 +1,689 @@
+{
+  "id": "lesson.query-and-key",
+  "unitId": "unit.attention",
+  "nodeId": "node.query-and-key",
+  "metadata": {
+    "title": "What I look for, what I offer",
+    "summary": "Each token has a query and a key. Their dot product is a score.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.who-looks-at-whom"
+  ],
+  "objectives": [
+    {
+      "id": "objective.query-and-key-1",
+      "statement": "Say what a query and a key are for"
+    },
+    {
+      "id": "objective.query-and-key-2",
+      "statement": "Work out the score of a query and a key"
+    },
+    {
+      "id": "objective.query-and-key-3",
+      "statement": "Say why a token needs two different vectors"
+    }
+  ],
+  "introducesSymbolId": "symbol.queries",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.embeddings",
+    "symbol.equals",
+    "symbol.in",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.real",
+    "symbol.shape",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "The words query and key",
+      "explanation": "The names come from databases and search: you have a query, and the program compares it with the keys. In a transformer nobody writes these vectors. Training finds the weights that make them.",
+      "example": "In our model, a query of a verb asks for an early name."
+    }
+  ],
+  "bookSectionIds": [
+    "section.query-and-key"
+  ],
+  "steps": [
+    {
+      "id": "step.two-lists",
+      "type": "story",
+      "prompt": "A question and a label",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "k1"
+        ]
+      },
+      "body": [
+        "Where do the shares come from? Each token gets two more vectors.",
+        "The query says what this token looks for. The key says what this token offers, so that others can find it.",
+        "Think of a search in a shop. You type what you want. Each product has a label. The search compares your words with every label."
+      ]
+    },
+    {
+      "id": "step.queries",
+      "type": "story",
+      "prompt": "All queries in one table",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1"
+        ],
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "The queries of all tokens stand in a table called $Q$, one row for each token.",
+        "The row of “calls” is $[2, 0, 0, -2]$. The first number asks for a name. The last one is below zero, so it asks for something early.",
+        "The two names have $[0, 2, 0, 0]$. They ask for a verb."
+      ],
+      "latex": "Q \\in \\mathbb{R}^{3 \\times 4}"
+    },
+    {
+      "id": "step.score",
+      "type": "story",
+      "prompt": "A query meets a key",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "k1",
+          "s1"
+        ],
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
+      },
+      "body": [
+        "The dot product of a query and a key is a score. A high score means: the key offers what the query looks for.",
+        "“calls” asks with $[2, 0, 0, -2]$. “Mia” offers $[2, 0, 0, -1]$: a name, and early. The score is $4 + 2 = 6$."
+      ],
+      "latex": "2 \\cdot 2 + (-2) \\cdot (-1) = 6"
+    },
+    {
+      "id": "step.late-name",
+      "type": "fill-number",
+      "prompt": "The query is $[5, 0, 0, -2]$. A key is $[3, 6, 0, 4]$. What is the score?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 30, with a number at every fifth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 30
+        },
+        "tick": 5,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$23$ is $15 + 8$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $-2 \\cdot 4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$13$ counts the $6$ as well.",
+            "misconception": "You may have treated $0 \\cdot 6$ as $6$.",
+            "hint": "What is $0 \\cdot 6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is only the first product.",
+            "misconception": "You may have stopped after the first place.",
+            "hint": "What do the last entries give?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the score.",
+        "misconception": "The score is a dot product.",
+        "hint": "Multiply place by place, then add up. Watch the minus sign."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$5 \\cdot 3$ is $15$, and $-2 \\cdot 4$ is $-8$. $15 - 8$ is $7$. The $6$ does not count, because the query has a $0$ there."
+    },
+    {
+      "id": "step.compare",
+      "type": "story",
+      "prompt": "The scores of one query",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "k1",
+          "s1"
+        ],
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "“calls” compares its query with all three keys. The scores are $6$, $0$ and $2$.",
+        "“Mia” wins: a name, and early. “Tom” is a name too, but late, so its score is lower. “calls” itself is no name, so it gets $0$."
+      ]
+    },
+    {
+      "id": "step.best-key",
+      "type": "mcq",
+      "prompt": "The query is $[2, 0, 4]$. Which key gets the highest score?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A query with the entries 2, 0, 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "query",
+            "rows": [
+              [
+                2,
+                0,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "last",
+          "label": "$[-3, 1, 3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": -3,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Its score is $-6 + 0 + 12 = 6$.",
+            "misconception": "You may have looked only at the last entry.",
+            "hint": "What does the first entry add to the score?"
+          }
+        },
+        {
+          "id": "middle",
+          "label": "$[0, 9, 0]$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Its score is $0$, because the query has a $0$ there.",
+            "misconception": "You may have looked for the largest number.",
+            "hint": "Which entry of the key meets the $4$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[1, 3, 2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "mixed",
+          "label": "$[2, 6, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Its score is $4 + 0 + 4 = 8$.",
+            "misconception": "You may have looked only at the first entry.",
+            "hint": "Which entry of the key meets the $4$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "$2 + 0 + 8$ is $10$. The last entry counts most, but the first one counts too. What stands in the middle does not matter."
+    },
+    {
+      "id": "step.not-the-same",
+      "type": "story",
+      "prompt": "Looking for one thing, offering another",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "k1"
+        ],
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "The token “calls” looks for a name. But it offers a verb: its key is $[0, 2, 0, 0]$. So its query and its key are different.",
+        "That is why a score has a direction. “calls” asks “Mia” is one score. “Mia” asks “calls” is another one."
+      ]
+    },
+    {
+      "id": "step.why-two",
+      "type": "mcq",
+      "prompt": "Suppose the row of a token in $E$ is both its query and its key. Which token gets a high score with “calls”?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "choices": [
+        {
+          "id": "name",
+          "label": "“Mia”, because a verb needs a name",
+          "correct": false,
+          "feedback": {
+            "explanation": "The vector of “calls” does not ask for a name. It says “I am a verb”.",
+            "misconception": "You may have thought of what the verb needs.",
+            "hint": "Which vectors are alike in the table?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "“helps”, because it is a verb too",
+          "correct": true
+        },
+        {
+          "id": "stop",
+          "label": "the full stop, because it comes at the end",
+          "correct": false,
+          "feedback": {
+            "explanation": "Its vector shares nothing with the vector of “calls”.",
+            "misconception": "You may have thought of the order in a sentence.",
+            "hint": "Which vectors are alike in the table?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "No token gets a score above zero.",
+          "correct": false,
+          "feedback": {
+            "explanation": "“calls” and “helps” give a score above zero.",
+            "misconception": "You may have thought that different tokens never match.",
+            "hint": "Which vectors are alike in the table?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which tokens are alike. The scores were seen in an earlier lesson."
+      },
+      "whyCorrect": "With one vector for both jobs, a token would mostly find tokens like itself. A verb would find verbs, and not the name that it needs."
+    },
+    {
+      "id": "step.own-score",
+      "type": "fill-number",
+      "prompt": "A token has the query $[0, 3, -2]$ and the key $[4, 5, 2]$. What score does it get when it asks itself?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 11,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$19$ is $15 + 4$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $-2 \\cdot 2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is only the middle product.",
+            "misconception": "You may have forgotten the last entry.",
+            "hint": "What do the last entries give?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A token may well find something in itself.",
+            "misconception": "You may have thought that a token cannot ask itself.",
+            "hint": "Work out the dot product as for any other token."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the score.",
+        "misconception": "A token asks itself in the same way as all others.",
+        "hint": "Take the dot product of the query and the key."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 11,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$0 + 15 - 4$ is $11$. Each token is also compared with itself."
+    }
+  ]
+}

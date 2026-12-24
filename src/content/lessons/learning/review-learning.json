@@ -568,10 +568,10 @@
     {
       "id": "step.forward",
       "type": "spot-error",
-      "prompt": "The input is $x = [1, 2]$, and the hidden neurons use ReLU. There are no biases. Which row has the mistake?",
+      "prompt": "The input is $x = [1, 2]$, and the hidden neurons use ReLU. There are no biases. Every row is calculated correctly. But not every row fits the network. Which is the first row that does not fit?",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 3 and minus 2. To h 2: 1 and 2. To the output: 4 and 2. No neuron has a bias.",
+        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 3 from x 1 and minus 2 from x 2. To h 2: 1 from x 1 and 2 from x 2. To the output: 4 from h 1 and 2 from h 2. No neuron has a bias.",
         "interactive": false,
         "layers": [
           [
@@ -608,7 +608,7 @@
       "lines": [
         {
           "id": "one",
-          "latex": "h_1 = \\max(0, 3 \\cdot 1 - 2 \\cdot 2) = -1",
+          "latex": "h_1 = \\max(0, 3 \\cdot 2 - 2 \\cdot 1) = 4",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -656,7 +656,7 @@
             },
             "expected": {
               "op": "rat",
-              "num": -1,
+              "num": 4,
               "den": 1
             }
           },
@@ -774,14 +774,14 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right: $1 + 4$ is $5$, and ReLU keeps it.",
-            "misconception": "You may have looked for the mistake in the larger numbers.",
-            "hint": "Work out the number inside each bracket."
+            "explanation": "This row is right: the weight $1$ meets $x_1 = 1$, and the weight $2$ meets $x_2 = 2$.",
+            "misconception": "You may have mixed up the weights and the inputs, because the numbers are the same.",
+            "hint": "Check the other rows in the same way. At which input does each line start?"
           }
         },
         {
           "id": "three",
-          "latex": "\\hat{y} = 4 \\cdot 0 + 2 \\cdot 5 = 10",
+          "latex": "\\hat{y} = 4 \\cdot 4 + 2 \\cdot 5 = 26",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -797,7 +797,7 @@
                     },
                     {
                       "op": "rat",
-                      "num": 0,
+                      "num": 4,
                       "den": 1
                     }
                   ]
@@ -821,22 +821,22 @@
             },
             "expected": {
               "op": "rat",
-              "num": 10,
+              "num": 26,
               "den": 1
             }
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right for the hidden layer $[0, 5]$.",
-            "misconception": "You may have compared it only with the row above.",
-            "hint": "Work out both hidden numbers yourself."
+            "explanation": "This row uses the right weights, and it uses the two results above it.",
+            "misconception": "You may have seen that the final result is wrong. But where does the mistake begin?",
+            "hint": "Does each weight meet its own input?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "$3 \\cdot 1 - 2 \\cdot 2$ is $-1$. ReLU does not let it through. It cuts it off to $0$."
+      "whyCorrect": "The weight $3$ belongs to $x_1 = 1$, and $-2$ belongs to $x_2 = 2$. The row has swapped the inputs. The right result is $3 - 4 = -1$, and ReLU turns it into $0$."
     },
     {
       "id": "step.gate",

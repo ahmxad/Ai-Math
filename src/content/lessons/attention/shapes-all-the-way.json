@@ -1,0 +1,845 @@
+{
+  "id": "lesson.shapes-all-the-way",
+  "unitId": "unit.attention",
+  "nodeId": "node.shapes-all-the-way",
+  "metadata": {
+    "title": "Shapes all the way",
+    "summary": "Follow the shape of every table, and count all weights.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.one-block"
+  ],
+  "objectives": [
+    {
+      "id": "objective.shapes-all-the-way-1",
+      "statement": "Say the shape of each table in the model"
+    },
+    {
+      "id": "objective.shapes-all-the-way-2",
+      "statement": "Say which shapes depend on the length of the text"
+    },
+    {
+      "id": "objective.shapes-all-the-way-3",
+      "statement": "Count the weights of the whole model"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.in",
+    "symbol.matrix",
+    "symbol.plus",
+    "symbol.real",
+    "symbol.shape",
+    "symbol.transpose",
+    "symbol.values",
+    "symbol.view-weights",
+    "symbol.width"
+  ],
+  "aiApplications": [
+    {
+      "title": "Checking shapes is daily work",
+      "explanation": "Many mistakes in programs for AI are tables that do not fit. People who write such programs often note the shape beside each line.",
+      "example": "A note such as “(n, d)” means: one row for each token, and $d$ columns."
+    }
+  ],
+  "bookSectionIds": [
+    "section.shapes-all-the-way"
+  ],
+  "steps": [
+    {
+      "id": "step.start",
+      "type": "story",
+      "prompt": "Three rows, four columns",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The vectors of the tokens. Mia: 2, 0, 1, 0. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 0. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "tokens",
+          "x"
+        ]
+      },
+      "body": [
+        "Take a text with $3$ tokens. Our model has $d = 4$. After looking up and adding the places, $X$ is $3 \\times 4$.",
+        "A reader of papers does this for every formula: write the shape of each table. Then many mistakes show up at once."
+      ],
+      "latex": "X \\in \\mathbb{R}^{3 \\times 4}"
+    },
+    {
+      "id": "step.head",
+      "type": "story",
+      "prompt": "Inside a head",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q 1. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. Q 1 times K 1 transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. Z 1, rounded. Mia: 0, 1. calls: 0.09, 1. Tom: 1.57, 0.79.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "s1",
+          "z1"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "$X$ is $3 \\times 4$ and $W^Q$ is $4 \\times 4$. So $Q$ is $3 \\times 4$, and $K$ too. The scores $QK^{\\top}$ are $3 \\times 3$.",
+        "$W^V$ is $4 \\times 2$, so $V$ is $3 \\times 2$. Shares times values, $3 \\times 3$ times $3 \\times 2$, gives $3 \\times 2$."
+      ],
+      "latex": "(3 \\times 3) \\cdot (3 \\times 2) \\text{ gives } 3 \\times 2"
+    },
+    {
+      "id": "step.five",
+      "type": "match-pairs",
+      "prompt": "Another model is built like ours, but it has more places. It reads $5$ tokens. Match each table with its shape.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "pairs": [
+        {
+          "id": "x",
+          "left": "$X$",
+          "right": "$5 \\times 4$"
+        },
+        {
+          "id": "scores",
+          "left": "$QK^{\\top}$",
+          "right": "$5 \\times 5$"
+        },
+        {
+          "id": "z",
+          "left": "$Z_1$",
+          "right": "$5 \\times 2$"
+        },
+        {
+          "id": "wv",
+          "left": "$W^V$",
+          "right": "$4 \\times 2$"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "x",
+          "rightPairId": "scores",
+          "feedback": {
+            "explanation": "The input has one column for each of the $d$ entries.",
+            "misconception": "You may have mixed up tokens and entries.",
+            "hint": "How long is the row of one token?"
+          }
+        },
+        {
+          "leftPairId": "z",
+          "rightPairId": "wv",
+          "feedback": {
+            "explanation": "$Z_1$ has one row for each token.",
+            "misconception": "You may have thought of the weights.",
+            "hint": "Which of the two depends on the text?"
+          }
+        },
+        {
+          "leftPairId": "scores",
+          "rightPairId": "x",
+          "feedback": {
+            "explanation": "In the scores, each token meets each token.",
+            "misconception": "You may have thought of the queries.",
+            "hint": "Who asks, and who is asked?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "Two of the tables end with the same number.",
+        "hint": "Ask for each table: what is a row, and what is a column?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The shapes follow from what rows and columns stand for. Nothing is calculated."
+      },
+      "whyCorrect": "Tables of the text have $5$ rows. In the scores, tokens meet tokens. $W^V$ is a table of weights, so it does not depend on the text."
+    },
+    {
+      "id": "step.join",
+      "type": "story",
+      "prompt": "Back to $d$",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "concat",
+          "o",
+          "added"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Side by side, the two heads give $3 \\times 4$. $W^O$ is $4 \\times 4$, so $O$ is $3 \\times 4$ again.",
+        "Now it can be added to $X$. Adding and rescaling never change a shape."
+      ],
+      "latex": "(3 \\times 4) \\cdot (4 \\times 4) \\text{ gives } 3 \\times 4"
+    },
+    {
+      "id": "step.ffn",
+      "type": "story",
+      "prompt": "Narrow, and wide again",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. H times W 2, rounded. Mia: minus 3.64, 5.52, 0, minus 3.64. calls: minus 0.38, minus 2.34, 0, minus 0.38. Tom: minus 0.3, minus 1.2, 0, minus 0.3.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "normed",
+          "h",
+          "f"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "In the feed-forward layer $W_1$ is $4 \\times 2$, so the hidden layer is $3 \\times 2$. $W_2$ is $2 \\times 4$, so the result is $3 \\times 4$.",
+        "Our hidden layer is narrow. In large models it is wider than $d$."
+      ],
+      "latex": "(3 \\times 4) \\cdot (4 \\times 2) \\cdot (2 \\times 4)"
+    },
+    {
+      "id": "step.hidden-shape",
+      "type": "mcq",
+      "prompt": "A model has $d = 16$, and its $W_1$ is $16 \\times 64$. The text has $7$ tokens. Which shape does the hidden layer have?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "h"
+        ],
+        "numbered": true
+      },
+      "choices": [
+        {
+          "id": "in",
+          "label": "$7 \\times 16$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the shape of the input.",
+            "misconception": "You may have thought that every part keeps the shape.",
+            "hint": "Which number do both tables share? It disappears."
+          }
+        },
+        {
+          "id": "weights",
+          "label": "$16 \\times 64$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 64,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the table of weights.",
+            "misconception": "You may have forgotten the text.",
+            "hint": "How many rows go through the network?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$7 \\times 64$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 64,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "$1 \\times 64$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 64,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That would be the hidden layer of a single token.",
+            "misconception": "You may have thought of one row only.",
+            "hint": "How many rows go through the network?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 64,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 64,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$(7 \\times 16)$ times $(16 \\times 64)$: the two $16$ meet, and $7 \\times 64$ is left."
+    },
+    {
+      "id": "step.grows",
+      "type": "mcq",
+      "prompt": "$A$ is the table of shares. The text gets longer. Which of these tables gets more rows and also more columns?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ],
+        "numbered": true
+      },
+      "choices": [
+        {
+          "id": "query",
+          "label": "$W^Q$",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is a table of weights. All tokens share it.",
+            "misconception": "You may have thought that more tokens need more weights.",
+            "hint": "What is one row of this table? Does a row get longer when the text gets longer?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$QK^{\\top}$",
+          "correct": true
+        },
+        {
+          "id": "input",
+          "label": "$X$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$X$ gets more rows, but it still has $d$ columns.",
+            "misconception": "You may have thought only of the rows.",
+            "hint": "What is one row of this table? Does a row get longer when the text gets longer?"
+          }
+        },
+        {
+          "id": "values",
+          "label": "$AV$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$AV$ gets more rows, but each row is as long as a value.",
+            "misconception": "You may have thought only of the rows.",
+            "hint": "What is one row of this table? Does a row get longer when the text gets longer?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which tables depend on the text. Nothing is calculated."
+      },
+      "whyCorrect": "The scores have one row and one column for each token. $X$ and $AV$ get only more rows, and weights stay as they are."
+    },
+    {
+      "id": "step.list",
+      "type": "story",
+      "prompt": "All weights in one list",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the number of weights in each part. Tokens: 20. Places: 12. Two heads: 80. W O: 16. Feed-forward layer: 18.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "tokens",
+            "rows": [
+              [
+                20
+              ]
+            ]
+          },
+          {
+            "label": "places",
+            "rows": [
+              [
+                12
+              ]
+            ]
+          },
+          {
+            "label": "two heads",
+            "rows": [
+              [
+                80
+              ]
+            ]
+          },
+          {
+            "label": "$W^O$",
+            "rows": [
+              [
+                16
+              ]
+            ]
+          },
+          {
+            "label": "FFN",
+            "rows": [
+              [
+                18
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The tokens have $5 \\cdot 4 = 20$ weights, and the places $3 \\cdot 4 = 12$.",
+        "Each head has $16 + 16 + 8 = 40$, so two heads have $80$. $W^O$ has $16$.",
+        "The feed-forward layer has $W_1$ with $8$, $b_1$ with $2$, and $W_2$ with $8$. That is $18$. All together make $146$."
+      ]
+    },
+    {
+      "id": "step.total",
+      "type": "fill-number",
+      "prompt": "Our model gets a third head with $40$ weights. So $W^O$ grows from $4 \\times 4$ to $6 \\times 4$. How many weights does the model have then?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 250, with a number at every fiftieth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 250
+        },
+        "tick": 50,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 194,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 186,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$186$ is $146 + 40$.",
+            "misconception": "You may have forgotten that $W^O$ grows.",
+            "hint": "How many numbers does $W^O$ have before and after?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 210,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$210$ is $146 + 40 + 24$.",
+            "misconception": "You may have counted the old $W^O$ twice.",
+            "hint": "$16$ of its numbers were already there."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 154,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$154$ is $146 + 8$.",
+            "misconception": "You may have forgotten the head itself.",
+            "hint": "How many weights does the new head bring?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of weights.",
+        "misconception": "Two parts of the model grow.",
+        "hint": "Start with $146$. Add the new head, and the numbers that $W^O$ gets in addition."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 146,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 40,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 194,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The head brings $40$. $W^O$ grows from $16$ to $24$, so by $8$. $146 + 40 + 8$ is $194$."
+    }
+  ]
+}

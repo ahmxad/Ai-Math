@@ -21,15 +21,17 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/\\sigma\^2/g, '\\variance'],
   // With an input behind it, sigma is the sigmoid.
   [/\\sigma(?=['(])/g, '\\sigmoid'],
-  [/\\operatorname\{softmax\}/g, '\\softmax'],
+  // A name written in upright letters is one sign: its letters say nothing.
+  [/\\operatorname\{(\w+)\}/g, '\\$1'],
+  [/\\mathbb\{E\}/g, '\\expected'],
   [/\\mathcal\{B\}/g, '\\batch'],
   [/\\hat\{y\}/g, '\\prediction'],
 ];
 
 const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.replaceAll(whole, token), latex).match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
 
-/** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. */
-const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)/g;
+/** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. A raised capital letter is a label. */
+const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])/g;
 
 /** Letters of a word, the events in `P(A, B)` and the bracket after an E look like symbols that they are not. */
 const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{[^{}]*\})?)\[/g;

@@ -1,0 +1,718 @@
+{
+  "id": "lesson.shares-in-every-row",
+  "unitId": "unit.attention",
+  "nodeId": "node.shares-in-every-row",
+  "metadata": {
+    "title": "A whole in every row",
+    "summary": "Softmax turns each row of scores into shares, one row at a time.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.why-the-root"
+  ],
+  "objectives": [
+    {
+      "id": "objective.shares-in-every-row-1",
+      "statement": "Work out the shares of one row"
+    },
+    {
+      "id": "objective.shares-in-every-row-2",
+      "statement": "Say why rows and not columns make one whole"
+    },
+    {
+      "id": "objective.shares-in-every-row-3",
+      "statement": "Say which changes of the scores leave the shares as they are"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.decimal-point",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "Thousands of small distributions",
+      "explanation": "In a chatbot, each token has its own row of shares, in each part of the model that does attention. So one answer uses a very large number of small distributions.",
+      "example": "A text with $1000$ tokens gives $1000$ rows, and each row makes one whole."
+    }
+  ],
+  "bookSectionIds": [
+    "section.shares-in-every-row"
+  ],
+  "steps": [
+    {
+      "id": "step.row-by-row",
+      "type": "story",
+      "prompt": "One row, one softmax",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "d1",
+          "a1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 3
+        }
+      },
+      "body": [
+        "The scores are divided by the root. Now they become shares. You know the tool: softmax.",
+        "It works on each row by itself, because each row belongs to one token that collects. The table of shares is called $A$ here."
+      ]
+    },
+    {
+      "id": "step.by-hand",
+      "type": "story",
+      "prompt": "The row “Tom” by hand",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists. The scores: 0, 2, 0. The powers of e, rounded: 1, 7.39, 1. The shares, rounded: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "scores",
+            "rows": [
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "powers of e",
+            "rows": [
+              [
+                1,
+                7.39,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "shares",
+            "rows": [
+              [
+                0.11,
+                0.79,
+                0.11
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The row “Tom” has the scores $0$, $2$ and $0$. Take $e$ to the power of each one: $1$, about $7.39$, and $1$.",
+        "Together that is about $9.39$. Divide each by this sum: about $0.11$, $0.79$ and $0.11$."
+      ],
+      "latex": "\\frac{7.39}{9.39} \\approx 0.79"
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Choose a row and a column. The sentence shows where the share comes from.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "d1",
+          "a1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.log-three",
+      "type": "fill-number",
+      "prompt": "A row has two scores, already divided: $0$ and $\\log 4$. Which share does the second token get?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 5
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$0.5$ would need two equal scores.",
+            "misconception": "You may have given each token the same.",
+            "hint": "What is $e^{\\log 4}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$0.2$ is the share of the first token.",
+            "misconception": "You may have taken the wrong token.",
+            "hint": "Which token has the larger score?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$0.25$ is $1$ divided by $4$.",
+            "misconception": "You may have compared the powers instead of dividing by the sum.",
+            "hint": "What is the sum of both powers?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the share of the second token.",
+        "misconception": "Softmax uses the powers of $e$.",
+        "hint": "The powers are $e^0 = 1$ and $e^{\\log 4} = 4$. Divide the second one by the sum."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "exp",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 5
+        }
+      },
+      "whyCorrect": "The powers are $1$ and $4$, and their sum is $5$. $\\frac{4}{5}$ is $0.8$."
+    },
+    {
+      "id": "step.columns",
+      "type": "story",
+      "prompt": "Columns make no whole",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1"
+        ],
+        "unmasked": true
+      },
+      "body": [
+        "Look down the column “calls”: about $0.79$, $0.04$ and $0.79$. Together that is far more than $1$.",
+        "This is fine. A column says how much is taken from one token. Many tokens may take a lot from the same one, and from another one almost nothing is taken."
+      ]
+    },
+    {
+      "id": "step.valid",
+      "type": "mcq",
+      "prompt": "Which of these can be a table of shares, with one row for each token that collects?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "d1"
+        ],
+        "unmasked": true
+      },
+      "choices": [
+        {
+          "id": "columns",
+          "label": "$\\begin{bmatrix} 0.3 & 0.5 \\\\ 0.7 & 0.5 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 10
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the columns make $1$, but not the rows. The first row has only $0.8$.",
+            "misconception": "You may have added downwards.",
+            "hint": "Each row belongs to one token that collects."
+          }
+        },
+        {
+          "id": "table",
+          "label": "$\\begin{bmatrix} 0.1 & 0.2 \\\\ 0.3 & 0.4 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here all four numbers together make $1$. The first row has only $0.3$.",
+            "misconception": "You may have used softmax on the whole table.",
+            "hint": "Each row belongs to one token that collects."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\begin{bmatrix} 0.3 & 0.7 \\\\ 0.5 & 0.5 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 7,
+                "den": 10
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "ones",
+          "label": "$\\begin{bmatrix} 1 & 1 \\\\ 0.5 & 0.5 \\end{bmatrix}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The first row makes $2$.",
+            "misconception": "You may have thought that a share only has to lie between $0$ and $1$.",
+            "hint": "Each row belongs to one token that collects."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 7,
+                "den": 10
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "$0.3 + 0.7$ is $1$, and $0.5 + 0.5$ is $1$. In each row, one whole is given away."
+    },
+    {
+      "id": "step.one-score",
+      "type": "mcq",
+      "prompt": "The score in row $1$ and column $2$ grows. Which shares change?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "d1"
+        ],
+        "unmasked": true
+      },
+      "choices": [
+        {
+          "id": "one",
+          "label": "only the share at this place",
+          "correct": false,
+          "feedback": {
+            "explanation": "The row must still make one whole.",
+            "misconception": "You may have thought that each share stands alone.",
+            "hint": "If one token gets more, where does it come from?"
+          }
+        },
+        {
+          "id": "column",
+          "label": "all shares in column $2$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The other rows have their own softmax.",
+            "misconception": "You may have looked at the token that is asked.",
+            "hint": "Which numbers go into the same softmax?"
+          }
+        },
+        {
+          "id": "all",
+          "label": "all shares in the table",
+          "correct": false,
+          "feedback": {
+            "explanation": "The rows do not know about each other.",
+            "misconception": "You may have used softmax on the whole table.",
+            "hint": "Which numbers go into the same softmax?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "all shares in row $1$",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which numbers belong together. Nothing is calculated."
+      },
+      "whyCorrect": "This share grows, so the others in row $1$ must shrink. All other rows stay as they are."
+    },
+    {
+      "id": "step.differences",
+      "type": "story",
+      "prompt": "Only differences count",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two rows of scores: 0, 2, 0 and 10, 12, 10. The shares are the same for both, rounded: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "scores",
+            "rows": [
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "scores",
+            "rows": [
+              [
+                10,
+                12,
+                10
+              ]
+            ]
+          },
+          {
+            "label": "shares",
+            "rows": [
+              [
+                0.11,
+                0.79,
+                0.11
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Add the same number to all scores of a row. Then all powers are multiplied by the same number, and the shares stay the same.",
+        "The other rows do not matter either. So a score has no meaning alone. It counts only beside the other scores of its row."
+      ]
+    },
+    {
+      "id": "step.same-shares",
+      "type": "fill-number",
+      "prompt": "The row $[1, 4]$ and the row $[6, s]$ give the same shares. What is $s$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the difference would be $-2$, and not $3$.",
+            "misconception": "You may have copied the second score.",
+            "hint": "By how much is the second score larger in the first row?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ is four times $6$.",
+            "misconception": "You may have multiplied: $4$ is four times $1$.",
+            "hint": "Softmax looks at the differences, not at “times as large”."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the difference between the two scores.",
+            "misconception": "You may have stopped too early.",
+            "hint": "The second score is by $3$ larger than the first one."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this $s$ the shares are different.",
+        "misconception": "Only the difference between the scores counts.",
+        "hint": "How much larger is the second score in $[1, 4]$? Do the same with $6$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "In both rows the second score is larger by $3$. $6 + 3$ is $9$."
+    },
+    {
+      "id": "step.never-zero",
+      "type": "story",
+      "prompt": "Never exactly zero",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1"
+        ],
+        "unmasked": true
+      },
+      "body": [
+        "$e$ to the power of any number is above zero. So softmax gives each token a share above zero, even if it is tiny.",
+        "Soon you will need a share of exactly $0$. The model has a trick for it."
+      ]
+    }
+  ]
+}

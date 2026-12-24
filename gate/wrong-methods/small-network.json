@@ -48,17 +48,26 @@
   "step.wrong-row": {
     "methods": [
       {
-        "method": "sees that row 3 uses 2 for h2 although row 2 says 0, blames row 3",
-        "answer": "three"
-      },
-      {
-        "method": "loses the minus in row 1, 4 + 2 - 1 = 5",
+        "method": "Swaps the two inputs (uses x1 = 1, x2 = 4). Row 1 should then be 2*1 - 1*4 - 1 = -3, so 0, not 6. Stops at the first row that does not match.",
         "answer": "one"
       },
       {
-        "method": "a result of 0 looks odd, picks that row without working it out",
+        "method": "Reads the picture the wrong way: takes the weights that leave x2 as the weights of h2. They are also -1 and 2, so row 1 still fits and row 2 does not. Right row by luck.",
         "answer": "two",
-        "reason": "step.nothing has a 0 in the hidden layer that is right, and review-learning step.forward a wrong row without a 0."
+        "reason": "The table of this network is the same when it is turned. In review-learning step.forward the weights are not."
+      },
+      {
+        "method": "Only checks the arithmetic. 6, 7 and 34 are all correct, so finds no wrong row.",
+        "answer": null
+      },
+      {
+        "method": "No thinking: picks the last row, because 34 is large and it is the only row without max.",
+        "answer": "three"
+      },
+      {
+        "method": "Does not look at the picture: sees 2*4 - 1*1 in both row 1 and row 2, guesses that the second is a copy, and finds the + 0 odd. Right row without using the weights.",
+        "answer": "two",
+        "reason": "It is right to see that two neurons do not share their weights. Which of the two rows is wrong, the picture must decide. In review-learning step.forward no row looks like a copy."
       }
     ]
   },

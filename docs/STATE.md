@@ -6,10 +6,8 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0 to 5 passed the whole gate.
-- **Next action:** level 6, Attention, is approved and in progress on the branch `level-6`. First three corrections in
-  level 5 through the gate, then the level. Afterwards: report and stop. Level 7 and Stages 4 to 7 of
-  [PLAN.md](../PLAN.md) are **not approved** yet.
+- **Stage:** 3, build the course. Levels 0 to 6 passed the whole gate.
+- **Next action:** wait for the user. Level 7 and Stages 4 to 7 of [PLAN.md](../PLAN.md) are **not approved** yet.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
@@ -188,10 +186,28 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Wrong methods: fresh teachers listed them for all questions. Numbers that a wrong method could reach were changed; where that is not
     possible, the reason stands in `gate/wrong-methods`.
   - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed lesson again.
-  - Left on purpose, all Low: `prediction-minus-truth` step 7 is the densest step of the course so far, and `a-few-at-a-time` step 9 gives the square
-    root without its reason; "all the same" in `sharper-or-flatter` step 8 is an idiom, and the hints of its step 5 say "the differences" without "between the
-    scores"; the wrong rows of `small-network` step 7 and `review-learning` step 6 can be found by arithmetic alone; a feedback in
+  - Corrected before level 6, through the gate: the dense step of `prediction-minus-truth` is split, so that each screen has one idea; the idiom in
+    `sharper-or-flatter` is gone; the wrong rows of `small-network` and `review-learning` can no longer be found by arithmetic alone.
+  - Left on purpose, all Low: `a-few-at-a-time` step 9 gives the square root without its reason; the hints of `sharper-or-flatter` step 5 say
+    "the differences" without "between the scores"; a feedback in
     `small-network-back` step 11 says almost the whole correction; some number lines beside a question say nothing about it.
+
+- **Level 6, Attention.** 25 lessons with 109 questions, and their summaries in the Book. One mini transformer with 146 weights goes through the whole
+  level: `src/services/mini-transformer.ts` calculates it live, and each lesson adds one part. No new Lean rule was needed, and nothing had to be added to earlier levels.
+  - The weights were chosen, not trained, and the lessons say so. Rounded numbers are marked as rounded.
+  - Checks: on the phone, `npm run check` without Lean: 9 of 9 with 511 tests, 692 answers proved by SymPy, 10220 wrong methods tried on the
+    722 questions of all levels. `npm run test:e2e`: 200 of 200 in 8.9 minutes. Lean on the laptop: 24 rules.
+  - Solver: fresh ones answered every question in the form it has now, in five rounds, and every answer matched.
+  - Examiner: the first round found two High problems and the second one; all are fixed. The rounds after that found no Critical and no High one.
+  - Beginner: no High problem in any round. All Medium findings are fixed. The very last fix, one step of `side-by-side`, was read by the beginner who had
+    found the problem, not by a fresh one. `npm run check:reviews`: 0 missing.
+  - Wrong methods: fresh teachers listed them for all questions. 34 questions that a wrong method could solve were changed, or have
+    their reason in `gate/wrong-methods`.
+  - Dark and light theme: every step was looked at in screenshots at 390 px, and every lesson that changed later again.
+  - Left on purpose, all Low: choice D of `review-attention` step 7 does not quite fit its question, and the explanation of step 6 says "keeps the scale";
+    `several-heads` step 9 divides the entries among the heads, while step 8 says that each head reads the whole row; "residual" is only a name
+    in `keep-and-correct`; the last page of `query-and-key` mentions databases; the picture of `one-block` step 8 shows only the older order;
+    `side-by-side` step 8 does not explain the first column.
 
 ## Known problems
 

@@ -4,7 +4,7 @@ An app to refine your maths skills related to Ai.
 **AI Math Quest** takes a complete beginner from zero mathematics to reading AI research papers. It is
 a free web app that installs on a phone and works offline, without an account or a server.
 
-Status: in development. The first five levels, Numbers, Functions, Vectors and matrices, Chance, and Change, are complete. See [docs/STATE.md](docs/STATE.md).
+Status: in development. The first seven levels, Numbers, Functions, Vectors and matrices, Chance, Change, Learning, and Attention, are complete. See [docs/STATE.md](docs/STATE.md).
 
 ## Development
 

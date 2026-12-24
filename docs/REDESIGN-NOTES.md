@@ -22,6 +22,7 @@ nothing from it before then.
 | `Plane.tsx`, `basics.tsx`, `graphs.tsx`, `NeuralNetwork.tsx` | Measures inside an SVG that is 300 wide: margins, dots with radius 4 to 9, arrow heads, dash patterns, distances of labels | They are coordinates of a drawing. Radii and dashes can become tokens |
 | `Plane.tsx`, `basics.tsx` | Estimated widths of digits, 7 and 9 units each, decide which axis numbers fit | Belongs to `--text-tick` and `--font-tick`: check it when the font changes |
 | `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high, and at least 11 rem | A choice of layout |
+| `MiniTransformer.tsx` | Widths of 36 to 48 px and a height of 32 px for each entry of a table, chosen by what fits on 320 px | Check them with new fonts |
 | `ProgressCurve.tsx`, `Icon.tsx` | Line widths and radii | Own small drawings |
 
 `tests/app/pictures.test.tsx` checks positions inside a picture, such as where an arrow starts. Those tests change when the
@@ -37,3 +38,5 @@ measures of the drawings do.
 - The numbers of the upright axis stand on the curve where a graph crosses the axis, such as in `squash`.
 - In a network, the number of a weight near a neuron can hide a part of its line.
 - Long words in a function machine, such as in `small-network-back`, need up to three lines.
+- Three or four tables of the mini transformer below each other push the text under the fold of a small phone, such as in `whole-formula`.
+- The fraction with powers of e that explains a share is small.

@@ -10,6 +10,8 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\,': '',
   '\\ ': '',
   '\\quad': '',
+  '\\left': '',
+  '\\right': '',
   '=': 'equals',
   '+': 'plus',
   '<': 'is less than',
@@ -30,6 +32,7 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\top': 'transposed',
   '\\mid': 'given',
   '\\sim': 'is drawn from',
+  '\\infty': 'infinity',
   '\\leftarrow': 'becomes',
   '/': 'over',
   '&': ',',
@@ -45,9 +48,9 @@ const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '
 /** Letters that name a vector: the dot between two of them is the dot product. */
 const VECTORS = new Set(['u', 'v']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
-const FUNCTIONS = new Set(['f', 'g', 'L', 'H', 'P', 'p', '\\sigma', '\\operatorname{softmax}']);
+const FUNCTIONS = new Set(['f', 'g', 'L', 'H', 'P', 'p', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
 /** Greek letters that stand for a number. */
-const LETTERS = new Set(['\\mu', '\\sigma', '\\theta', '\\eta', '\\alpha']);
+const LETTERS = new Set(['\\mu', '\\sigma', '\\theta', '\\eta', '\\alpha', '\\epsilon']);
 
 const isKnown = (token: string) => !token.startsWith('\\') || token.startsWith('\\text') || token.startsWith('\\operatorname{') || token in NAMES || STRUCTURES.has(token) || LETTERS.has(token);
 
@@ -64,14 +67,16 @@ function fraction(top: string, bottom: string): string {
 }
 
 function power(exponent: string): string {
-  if (exponent === NAMES['\\top']) return exponent;
+  // A raised capital letter is a label: W^Q is "W Q".
+  if (exponent === NAMES['\\top'] || /^[A-Z]$/.test(exponent)) return exponent;
   if (exponent === '2') return 'squared';
   return exponent === '3' ? 'cubed' : `to the power of ${exponent}`;
 }
 
 /** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
 export function speak(latex: string): string {
-  const tokens = latex.match(TOKEN) ?? [];
+  // Large brackets are read like small ones.
+  const tokens = (latex.match(TOKEN) ?? []).filter(token => token !== '\\left' && token !== '\\right');
   let at = 0;
 
   /** One token, or everything between curly brackets. */
@@ -116,6 +121,10 @@ export function speak(latex: string): string {
         if (['\\max', '\\cos', 'P', 'p', 'H'].includes(name)) {
           // A list with dots reads well with its commas.
           value(inner.includes(NAMES['\\dots']!) ? inner : inner.replace(',', ' and'));
+          continue;
+        }
+        if (name.startsWith('\\operatorname') && inner.includes(', ')) {
+          value(inner);
           continue;
         }
         if (inner.includes(', ')) {
