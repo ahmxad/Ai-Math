@@ -1,6 +1,6 @@
 /**
  * Where everything hangs. Understanding is standing in the right place: a shard with its place H in the formula hangs at P = A + (H − A) · a, so
- * from the spot A all shards line up, at any depth a. Each view (formula, level, unit, lesson) has its own spot, and moving between them is a flight.
+ * from the spot A all lit shards line up, at any depth a. Each view (formula, level, unit, lesson) has its own spot, and moving between them is a flight.
  * The shaders do the same calculation; this copy serves the still picture and the finger.
  */
 import type { Box, Shard } from './glass.ts';
@@ -51,7 +51,8 @@ export function spread(shards: readonly Shard[]): Float32Array {
     data.set([x, y, 0.74 + deep * 0.56, chance()], i * 4);
     // Most stay near their letter, so that one can guess it. A few are far out.
     const [turn, lift] = [chance() * Math.PI * 2, chance() * 2 - 1];
-    const far = 0.012 + 0.75 * chance() ** 6;
+    const luck = chance();
+    const far = luck < 0.8 ? 0.005 + 0.012 * luck : 0.06 + 0.75 * ((luck - 0.8) / 0.2) ** 2.2;
     const flat = Math.sqrt(1 - lift * lift);
     data.set([Math.cos(turn) * flat * far, Math.sin(turn) * flat * far * 1.15, lift * far * 1.3, chance()], (i + ROW * (ROW / 2)) * 4);
   });

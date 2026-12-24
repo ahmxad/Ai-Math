@@ -3,13 +3,13 @@ import { createMemo, createSignal, For, Show, useContext } from 'solid-js';
 import { Icon, levelIcon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { LessonRow } from '../components/LessonRow.tsx';
-import { Formula, RichText } from '../components/RichText.tsx';
+import { RichText } from '../components/RichText.tsx';
 import { Stage } from '../components/Stage.tsx';
 import { SymbolChips } from '../components/SymbolDecoder.tsx';
 import { Title } from '../components/Title.tsx';
 import type { CoursePart, Lesson, LessonId } from '../contracts/curriculum.ts';
 import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
-import { FORMULA, formulaPart } from '../services/formula.ts';
+import { formulaPart } from '../services/formula.ts';
 import { doneIn, isDone, nextLesson } from '../services/journey.ts';
 import { lessonSlug, links, partSlug, unitSlug } from '../services/links.ts';
 import { resumeIndex } from '../services/progress.ts';
@@ -39,6 +39,7 @@ const count = (progress: Parameters<typeof doneIn>[0], lessons: readonly LessonI
 export function Course() {
   const { units, lessons, progress, next, partOf } = useCourse();
   const navigate = useNavigate();
+  const isStarted = () => units.some(({ lessons: own }) => own.every(lesson => isDone(progress(), lesson)));
   return (
     <>
       <Title page="Course" />
@@ -49,16 +50,23 @@ export function Course() {
         body={Math.max(0, units.findIndex(({ unit }) => unit.id === next()?.unitId))}
         onPick={id => navigate(links.level(partOf(id)!.unitId))}
       />
-      <p class="text-center">
-        <Formula latex={FORMULA} />
-      </p>
-      <p class="mt-1 text-center text-base text-muted">Eight levels, and each one lights a part. Touch the glass or a line.</p>
+      <Show
+        when={isStarted()}
+        fallback={
+          <p class="mt-1 text-center">
+            You do not need to understand this picture yet. It is a formula, and each level lights one part of it.{' '}
+            <strong>Start with {units[0]?.unit.metadata.title}.</strong>
+          </p>
+        }
+      >
+        <p class="mt-1 text-center text-base text-muted">Each level lights one part. Touch a part of the glass to fly there.</p>
+      </Show>
       <ol class="mt-4 grid gap-px">
         <For each={units}>
           {(level, index) => (
             <li>
               <a href={links.level(level.unit.id)} class="flex min-h-16 items-center gap-4 rounded-card py-2">
-                <span class="w-14 flex-none text-center text-xl" style={{ color: `color-mix(in oklab, var(--color-level-${index() + 1}), var(--color-ink) 45%)` }} aria-hidden="true">
+                <span class="w-14 flex-none text-center text-xl" style={{ color: doneIn(progress(), level) > 0 ? `color-mix(in oklab, var(--color-level-${index() + 1}), var(--color-ink) 35%)` : 'var(--color-muted)' }} aria-hidden="true">
                   <Show when={formulaPart(level.unit.id)} fallback={<Icon name={levelIcon(level.unit.id)} />}>
                     {part => <RichText text={`$${part().latex}$`} />}
                   </Show>
@@ -115,10 +123,11 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
         <Icon name={levelIcon(props.level.unit.id)} isOn /> Level {index()}
       </p>
       <h1 class="text-title">{props.level.unit.metadata.title}</h1>
+      <p class="mt-2">{props.level.unit.metadata.summary}</p>
       <Show when={formulaPart(props.level.unit.id)}>
         {part => (
-          <p class="mt-2">
-            It lights <strong class="font-semibold">{part().name}</strong>. {part().why}
+          <p class="mt-2 text-base text-muted">
+            In the formula it lights {part().name}. {part().why}
           </p>
         )}
       </Show>
@@ -258,7 +267,7 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
                 <Show when={step() !== null && lesson.steps[step()!]}>
                   {found => (
                     <p class="card mt-4 p-5">
-                      <strong>Piece {step()! + 1}</strong> of {lesson.steps.length}. {KIND[found().type]}.{' '}
+                      <strong>Step {step()! + 1}</strong> of {lesson.steps.length}. {KIND[found().type]}.{' '}
                       <Show when={step()! < lit()} fallback="Not lit yet.">
                         You lit it.{' '}
                         <a href={`${links.lesson(props.info)}?step=${step()! + 1}`} class="font-semibold text-primary underline">
@@ -291,8 +300,13 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
               </p>
               <Ways title="Builds on" lessons={needs()} partOf={partOf} empty="Nothing. You can start here." />
               <Ways title="Opens up" lessons={opens()} partOf={partOf} />
-              <details class="mt-6">
-                <summary class="flex min-h-11 cursor-pointer items-center text-xl">Its {lesson.steps.length} pieces</summary>
+              <details class="group mt-6">
+                <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-xl">
+                  <span class="flex-1">All {lesson.steps.length} steps</span>
+                  <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
                 <ol class="grid gap-1 pt-1">
                   <For each={lesson.steps}>
                     {({ type }, index) => (

@@ -24,7 +24,7 @@ export function SpotError(props: StepProps<SpotErrorStep>) {
   return (
     <StepFrame
       {...props}
-      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: chosen() !== null, onCheck: check, onReveal: () => setChosen(null), waiting: 'Tap the wrong row' }}
+      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: chosen() !== null, onCheck: check, onReveal: () => setChosen(null) }}
     >
       <ChoiceList
         options={options()}

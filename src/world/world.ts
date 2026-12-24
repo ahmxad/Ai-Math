@@ -216,7 +216,7 @@ export class World implements Drawing {
       for (let id = from; id < end; id++) this.want[id * 3] = 1;
     }
     // At the beginning a wide nebula, near the end only a little dust beside the letters.
-    this.drift.target = this.isAhead ? 0.6 : 0.5 + 2.6 * Math.exp((-6 * sum) / count);
+    this.drift.target = this.isAhead ? 0.6 : 0.7 + 1.1 * Math.exp((-6 * sum) / count);
     if (isFirst) this.drift.jump();
     this.repaint();
     this.wake();

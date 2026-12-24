@@ -25,7 +25,7 @@ export function Mcq(props: StepProps<McqStep>) {
   return (
     <StepFrame
       {...props}
-      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: chosen() !== null, onCheck: check, onReveal: () => setChosen(null), waiting: 'Choose an answer' }}
+      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: chosen() !== null, onCheck: check, onReveal: () => setChosen(null) }}
     >
       <ChoiceList
         options={options()}

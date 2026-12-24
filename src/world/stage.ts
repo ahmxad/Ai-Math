@@ -35,15 +35,19 @@ export interface Drawing {
 let drawing: Drawing | null = null;
 let view: View | null = null;
 let lit: readonly Lit[] = [];
+let marked: readonly LessonId[] = [];
 
 let up = () => {};
 
 export const stage = {
   /** Resolves when the glass is there. */
   isUp: new Promise<void>(done => (up = done)),
+  /** Does the page that is open show any glass? */
+  isWanted: () => view !== null,
   attach(next: Drawing | null) {
     drawing = next;
     drawing?.light(lit);
+    drawing?.mark(marked);
     drawing?.show(view);
     if (next) up();
   },
@@ -62,7 +66,10 @@ export const stage = {
     lit = next;
     drawing?.light(next);
   },
-  mark: (lessons: readonly LessonId[]) => drawing?.mark(lessons),
+  mark(lessons: readonly LessonId[]) {
+    marked = lessons;
+    drawing?.mark(lessons);
+  },
   ahead: (isOn: boolean) => drawing?.ahead(isOn),
   cheer: () => drawing?.cheer(),
 };

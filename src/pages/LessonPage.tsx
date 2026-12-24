@@ -54,6 +54,11 @@ function Player(props: { readonly lesson: Lesson }) {
   };
   const index = createMemo(() => moved() ?? again() ?? resumeIndex(progress(), props.lesson));
 
+  /** The step whose question is answered right. Its piece lights at once, not only at the next step. */
+  const [right, setRight] = createSignal<string | null>(null);
+  const isRight = () => right() !== null && right() === props.lesson.steps[index()]?.id;
+  const lit = () => index() + (isRight() ? 1 : 0);
+
   const done = (result: StepResult | null) => {
     const { lesson } = props;
     const now = new Date();
@@ -70,7 +75,7 @@ function Player(props: { readonly lesson: Lesson }) {
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
       <Title page={props.lesson.metadata.title} />
-      <PlayerHeader closeLabel="Close the lesson" share={index() / total()} pieces={{ lessonId: props.lesson.id, total: total(), lit: index() }}>
+      <PlayerHeader closeLabel="Close the lesson" share={index() / total()} pieces={index() < total() ? { lessonId: props.lesson.id, total: total(), lit: lit(), isRight: isRight() } : undefined}>
         <Show when={index() < total()}>
           <span class="pr-2 text-base text-muted tabular-nums">
             <span class="sr-only">Step </span>
@@ -87,7 +92,7 @@ function Player(props: { readonly lesson: Lesson }) {
         fallback={<Finale lesson={props.lesson} onRestart={() => setMoved(0)} />}
       >
         {step => (
-          <StepPlayer step={step} onDone={done} onBack={index() > 0 ? () => setMoved(index() - 1) : undefined} />
+          <StepPlayer step={step} onDone={done} onRight={() => setRight(step.id)} onBack={index() > 0 ? () => setMoved(index() - 1) : undefined} />
         )}
       </Show>
     </div>
@@ -117,8 +122,8 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
   onSettled(() => {
     heading.focus({ preventScroll: true });
     // First its own pieces, then what they belong to.
-    const way = ({ course: ['part', 'level', 'course'], level: ['part', 'level'], part: ['part'] } as const)[completed() ?? 'part'];
-    const timers = way.map((stop, index) => setTimeout(() => setDistance(stop), 2200 + index * 1900));
+    const way = ({ course: ['level', 'course'], level: ['level'], part: ['part', 'level'], lesson: ['level'] } as const)[completed() ?? 'lesson'];
+    const timers = way.map((stop, index) => setTimeout(() => setDistance(stop), 2600 + index * 2200));
     stage.cheer();
     return () => timers.forEach(clearTimeout);
   });

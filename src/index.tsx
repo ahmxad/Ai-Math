@@ -1,3 +1,4 @@
+import { flush } from 'solid-js';
 import { render } from '@solidjs/web';
 import 'katex/dist/katex.min.css';
 import './styles/index.css';
@@ -46,9 +47,10 @@ render(
   document.getElementById('world')!,
 );
 
-// The first load stays until the glass hangs, but nobody waits for the glass alone.
+// The first load hands over to the glass where a page shows some. Everywhere else, and after a moment, the page is simply there.
 const first = document.getElementById('first');
-void Promise.race([stage.isUp, new Promise(done => setTimeout(done, 1500))]).then(() => {
+flush();
+void Promise.race([stage.isUp, new Promise(done => setTimeout(done, stage.isWanted() ? 900 : 0))]).then(() => {
   first?.classList.add('gone');
   setTimeout(() => first?.remove(), 600);
 });

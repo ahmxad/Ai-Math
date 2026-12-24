@@ -26,7 +26,6 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
         canCheck: order().length > 0,
         onCheck: () => attempt.submit(gradeTapBuild(props.step, order())),
         onReveal: () => setOrder(props.step.answers[0]),
-        waiting: 'Tap the pieces',
       }}
     >
       <div

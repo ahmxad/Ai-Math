@@ -313,11 +313,12 @@
     transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1);
   }
   .light-word {
-    font: 13px var(--font-tick);
+    font: 15px var(--font-tick);
     fill: var(--color-ink);
-  }
-  .light-word-inside {
-    fill: var(--color-ground);
+    /* Keeps the words readable where a line or a shadow passes behind them. */
+    stroke: var(--color-ground);
+    stroke-width: 4px;
+    paint-order: stroke;
   }
   .slider {
     height: 2.75rem;
@@ -385,6 +386,48 @@
   opacity: 1;
 }
 
+/* A right answer: the piece falls into the page, and its colour lies on the paper for a moment. */
+.fall {
+  position: fixed;
+  z-index: 30;
+  overflow: visible;
+  pointer-events: none;
+  fill: color-mix(in oklab, var(--glass) 88%, transparent);
+  stroke: color-mix(in oklab, var(--glass), white 65%);
+  stroke-width: 0.05;
+  filter: drop-shadow(0 0 0.15rem var(--flash));
+  animation: fall 1100ms both;
+}
+.fall-light {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, var(--glass), transparent 62%);
+  opacity: 0;
+  animation: fall-light 1100ms;
+}
+@keyframes fall {
+  from {
+    transform: translate(var(--x), 60vh) rotate(-70deg) scale(2);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+  45% {
+    transform: translate(var(--x), 34vh) rotate(-14deg) scale(8);
+    opacity: 0.92;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fall-light {
+  45% {
+    opacity: 0.3;
+  }
+}
 @keyframes ignite {
   30% {
     scale: 1.7;

@@ -59,17 +59,19 @@ void main(){
   else back=texture(BEHIND,uv).rgb;
   vec3 c;
   if(DAY<.5){
-    vec3 dead=back*mix(vec3(.72),tint,.45)*.85+tint*(.045+.15*glow*through)+flash*rim*(.09+.26*glow);
+    // Unlit glass has the colour that it will have, only dark, with a pale edge that shows its shape.
+    vec3 dead=back*mix(vec3(.6),tint,.6)*.7+tint*(.055+.20*glow*through)+mix(tint,vec3(1.),.45)*rim*(.10+.26*glow);
     float core=.52+.48*through; core*=1.-.35*smoothstep(.0,.05,length(own.xy));
     vec3 live=min(back,vec3(.5))*tint*.8+tint*(.42+.62*glow)*core+mix(tint,vec3(1.),.35)*pow(core,6.)*glow*.34+flash*rim*(.14+.34*glow);
-    c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.55,1.,lit)+flash*f*.35;
+    c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.45,1.,lit)+flash*f*(.05+.30*lit);
   } else {
-    float thick=1.05+.9*rim+.35*h; vec3 clear=back*mix(vec3(.80,.87,.88),pow(tint,vec3(.35)),.55)*(1.-.22*rim);
+    float thick=1.05+.9*rim+.35*h; vec3 clear=back*mix(vec3(.80,.87,.88),pow(tint,vec3(.4)),.70)*(1.-.24*rim);
     vec3 live=back*pow(tint,vec3(thick))*(.92+.30*through)+tint*tint*.12+flash*rim*.10;
     c=mix(clear,live,lit)+room(r)*f*.9+vec3(1.)*spark*.55-rim*.05*(1.-lit);
   }
-  c*=mix(DAY>.5?1.:.34,1.,near); if(DAY>.5) c=mix(mix(back,c,.42),c,near);
-  c+=tint*how.z*(DAY<.5?.9:.15);
+  c*=mix(DAY>.5?1.:.5,1.,near); if(DAY>.5) c=mix(mix(back,c,.42),c,near);
+  // The pieces that the next lesson will light glimmer already.
+  c+=mix(tint,vec3(1.,.9,.7),.3)*how.z*(1.-lit)*(DAY<.5?.42+.5*rim:-.10)+tint*how.z*lit*.4;
   o=vec4(c,1.);
 }`;
 
@@ -115,7 +117,7 @@ void main(){ vec2 uv=gl_FragCoord.xy/R; vec3 c=texture(SCENE,uv).rgb;
   if(DAY<.5){ c+=(texture(BLOOM,uv).rgb*.46+texture(BLOOM2,uv).rgb*.60)*RICH;
     // Bright light keeps its colour instead of turning white.
     float m=max(c.r,max(c.g,c.b)); c*=mix(1.,(1.-exp(-m*1.7))/max(m,.001),smoothstep(.6,1.1,m)); }
-  float y=1.-uv.y; c=mix(c,GROUND,smoothstep(QUIET.x,QUIET.y,y));
+  float y=1.-uv.y; c=mix(c,GROUND,max(smoothstep(QUIET.x,QUIET.y,y),.62*smoothstep(.10,.0,y)));
   if(SPOT.w>.5){ vec2 q=(gl_FragCoord.xy-SPOT.xy)/SPOT.z; float d=length(q); vec4 b=texture(BODY,q+.5); vec3 warm=mix(texture(BODY,vec2(.5,.62)).rgb,vec3(1.,.80,.50),.6);
-    if(DAY<.5) c+=warm*(.42*exp(-d*d*9.)+.10*exp(-d*2.6)); else c*=1.-.26*exp(-dot((q-vec2(.05,-.40))*vec2(1.6,7.),(q-vec2(.05,-.40))*vec2(1.6,7.)));
+    if(DAY<.5) c+=warm*(.42*exp(-d*d*9.)+.10*exp(-d*2.6)); else c*=1.-.13*exp(-dot((q-vec2(.05,-.40))*vec2(1.6,7.),(q-vec2(.05,-.40))*vec2(1.6,7.)));
     if(abs(q.x)<.5&&abs(q.y)<.5) c=mix(c,b.rgb/max(b.a,.001),b.a); } o=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.); }`;

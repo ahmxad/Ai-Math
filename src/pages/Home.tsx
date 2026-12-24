@@ -1,4 +1,4 @@
-import { createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
+import { createEffect, createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
 import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
@@ -25,6 +25,13 @@ export function Home() {
     stage.ahead(isOn);
     window.scrollTo(0, 0);
   };
+  createEffect(
+    () => next()?.id,
+    id => {
+      stage.mark(id ? [id] : []);
+      return () => stage.mark([]);
+    },
+  );
   onSettled(() => () => stage.ahead(false));
   let lamp: HTMLSpanElement | undefined;
 
@@ -33,7 +40,7 @@ export function Home() {
       <Title />
       <Stage
         class="-mx-5 h-[36svh] min-h-48"
-        label={`${isAhead() ? 'The whole formula of glass, lit' : `A formula made of many small pieces of glass. ${done()} of ${lessons.length} lessons are lit`}: softmax of Q times K turned, divided by the root of d k, times V.`}
+        label={`${isAhead() ? 'The whole formula of glass, lit' : `A formula made of many small pieces of glass. ${done()} of ${lessons.length} lessons are lit`}. It says: Q times K with its rows made into columns, divided by the root of d k. Softmax of all that, then times V.`}
         body={next() ? level() : 7}
         lamp={() => lamp}
       />
@@ -55,8 +62,9 @@ export function Home() {
             <section class="text-center">
               <Show when={isNew()}>
                 <h1 class="text-title">The maths behind AI, from zero</h1>
+                <p class="mt-2">Every step you finish lights one piece of glass. At the end you can read what they say.</p>
               </Show>
-              <a href={links.lesson(lesson())} class="mt-1 block rounded-card">
+              <a href={links.lesson(lesson())} class={['block rounded-card', isNew() ? 'mt-4' : 'mt-1']}>
                 <span ref={lamp} class="mx-auto block size-24" aria-hidden="true" />
                 <Show
                   when={isNew()}
@@ -109,8 +117,7 @@ export function Home() {
               </>
             }
           >
-            The picture above is the formula at the heart of ChatGPT and most other modern AI. It is cut into small pieces of glass, one
-            for each step of this course. Every step you finish lights one. At the end you can read all of it.
+            Together the pieces are one formula. It is at the heart of ChatGPT and of most other AI that writes text.
           </Show>
         </p>
         <button type="button" class="button button-quiet mt-4" onClick={showEnd}>

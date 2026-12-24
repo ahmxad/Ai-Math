@@ -17,6 +17,8 @@ export interface StepProps<S extends LessonStep> {
   readonly onDone: (result: StepResult | null) => void;
   /** Goes to the previous step. Absent on the first one. */
   readonly onBack?: () => void;
+  /** The question was answered right. */
+  readonly onRight?: () => void;
 }
 
 interface Question {
@@ -27,8 +29,8 @@ interface Question {
   readonly onCheck: () => void;
   /** Puts the right answer on the screen. */
   readonly onReveal: () => void;
-  /** Said on the button while there is nothing to check yet. */
-  readonly waiting?: string;
+  /** The last answer, repeated beside the feedback, because it can have left the screen. */
+  readonly said?: string;
 }
 
 interface StepFrameProps extends StepProps<LessonStep> {
@@ -77,6 +79,14 @@ export function StepFrame(props: StepFrameProps) {
     },
   );
 
+  createEffect(
+    () => (props.question?.attempt.grade()?.correct ? props.onRight : undefined),
+    // In braces: what an effect returns is its cleanup.
+    onRight => {
+      onRight?.();
+    },
+  );
+
   const next = () => {
     const { question } = props;
     if (!question) return props.onDone(null);
@@ -88,12 +98,12 @@ export function StepFrame(props: StepFrameProps) {
 
   return (
     <>
-      <main class="flex-1 px-5 pt-4 pb-8">
-        <h1 ref={heading} tabindex="-1" class="mb-4 text-2xl">
+      <main class="flex-1 px-5 pt-3 pb-8">
+        <h1 ref={heading} tabindex="-1" class={props.question ? 'mb-3 text-xl' : 'mb-4 text-2xl'}>
           <RichText text={props.step.prompt} />
         </h1>
         {props.picture ?? <Picture visual={props.step.visual} />}
-        <div class="mt-5">{props.children}</div>
+        <div class="mt-4">{props.children}</div>
         <Show when={help()}>
           {text => (
             <OnRequest label="Help me with this step">
@@ -105,6 +115,7 @@ export function StepFrame(props: StepFrameProps) {
           {question => (
             <Feedback
               attempt={question().attempt}
+              said={question().said}
               whyCorrect={question().whyCorrect}
               hintWaits={help() !== undefined}
               onReveal={() => {
@@ -132,7 +143,7 @@ export function StepFrame(props: StepFrameProps) {
           </button>
         </Show>
         <button ref={button} data-testid="main-button" type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
-          {isOver() ? 'Continue' : ((!props.question?.canCheck && props.question?.waiting) || 'Check')}
+          {isOver() ? 'Continue' : 'Check'}
         </button>
         <Show when={hasMore()}>
           <button
@@ -161,6 +172,7 @@ function OnRequest(props: { readonly label: string; readonly children: JSX.Eleme
 
 function Feedback(props: {
   readonly attempt: Attempt;
+  readonly said: string | undefined;
   readonly whyCorrect: string;
   /** The hint opens only when the learner asks for it. */
   readonly hintWaits: boolean;
@@ -202,8 +214,9 @@ function Feedback(props: {
       <Show when={wrong()}>
         {feedback => (
           <div class="mt-5 rounded-card bg-hint-soft p-5">
-            <p class="flex items-center gap-2 text-xl font-bold text-hint-ink">
+            <p class="flex flex-wrap items-center gap-x-2 text-xl font-bold text-hint-ink">
               <Icon name="hint" /> Not yet
+              <Show when={props.said}>{said => <span class="text-base font-normal">Your answer: {said()}</span>}</Show>
             </p>
             <p class="mt-2">
               <RichText text={feedback().explanation} />

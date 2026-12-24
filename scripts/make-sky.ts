@@ -13,20 +13,19 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix
 mat2 M=mat2(.8,.6,-.6,.8);
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<8;i++){s+=a*n(p);p=M*p*2.03+7.1;a*=.5;}return s;}
 float ridge(vec2 p){float a=.5,s=0.;for(int i=0;i<7;i++){s+=a*(1.-abs(n(p)*2.-1.));p=M*p*2.1+3.3;a*=.5;}return s;}
+float caustic(vec2 uv){vec2 p=mod(uv*6.2831,6.2831)-250.,i=p;float c=1.;for(int k=0;k<5;k++){float t=2.3*(1.-3.5/float(k+1));i=p+vec2(cos(t-i.x)+sin(t+i.y),sin(t-i.y)+cos(t+i.x));c+=1./length(vec2(p.x/(sin(i.x+t)/.005),p.y/(cos(i.y+t)/.005)));}
+ return pow(abs(1.17-pow(c/5.,1.4)),7.);}
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*R)/R.x; vec3 c;
  if(DAY<.5){
-  vec2 q=p*2.1; vec2 w=vec2(fbm(q+1.7),fbm(q+9.2)); vec2 v=vec2(fbm(q+w*2.4+3.1),fbm(q+w*2.4+6.6));
-  float gas=smoothstep(.34,.92,fbm(q*1.15+v*2.1)); float veins=pow(ridge(q*1.3+v*1.7),4.6); float dark=smoothstep(.40,.72,fbm(q*1.6+v*1.2+20.));
-  float arm=exp(-pow(p.y*.85+p.x*.55-.05+.16*(w.x-.5),2.)*7.);
-  c=vec3(.0055,.0125,.0165);
-  c+=vec3(.012,.190,.200)*gas*(.32+arm);                              // verdigris
-  c+=vec3(.36,.115,.035)*pow(v.x,2.6)*arm*1.35;                       // copper
-  c+=vec3(.25,.02,.075)*pow(w.y,3.2)*(.25+arm)*1.1;                   // oxblood
-  c+=vec3(.75,.42,.16)*veins*gas*arm*.62;                             // lit edges of the gas
-  c*=1.-.86*dark*(.45+.55*arm);
-  for(int k=0;k<4;k++){float s=float(k);vec2 g=p*(60.+s*70.),i=floor(g),f=fract(g)-.5;float r=h(i+s*17.);vec2 at=vec2(h(i+3.1),h(i+7.7))-.5;float d=length(f-at*.7);
-   float b=step(.93,r)*exp(-d*d*(130.-s*18.))*(.25+.9*pow(h(i+11.),5.));c+=b*mix(vec3(1.,.72,.5),vec3(.66,.86,1.),h(i+5.))*(1.-.7*dark);}
+  // Light that has gone through a lot of glass: a net of bright folds, near and sharp, and far and soft.
+  vec2 q=p*2.1; vec2 w=vec2(fbm(q+1.7),fbm(q+9.2))-.5; float band=exp(-pow(p.y*.8+p.x*.5+.10+w.x*.9,2.)*5.);
+  float deep=caustic(p*.62+w*.10+3.),mid=caustic(p*1.25+w*.16+8.),fine=caustic(p*2.7+w*.2+1.);
+  c=vec3(.0040,.0105,.0140)+vec3(.004,.034,.040)*fbm(q*.8+4.)*(.4+band);
+  c+=vec3(.008,.125,.135)*deep*(.30+.8*band);
+  c+=mix(vec3(.02,.20,.21),vec3(.42,.17,.05),smoothstep(-.12,.16,w.y+p.y*.30))*mid*(.16+1.0*band);
+  c+=vec3(.85,.50,.22)*fine*(.15+mid)*band*.9;
+  c*=mix(.40,1.,smoothstep(.95,.2,length(p*vec2(.9,.72))));
   c*=1.30; c=c/(1.+c*.55); c=pow(c,vec3(.80));
  } else {
   float g=fbm(p*5.)*.5+fbm(p*34.)*.5; vec2 l=p-vec2(-.34,.52);
