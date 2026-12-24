@@ -280,11 +280,11 @@ export function speak(latex: string): string {
       else if (token === '\\cdot' && wasAfterVector && (['[', '\\mathbf'].includes(tokens[at]!) || VECTORS.has(tokens[at]!))) {
         words.push('dot');
         isAfterValue = false;
-      } else if (token === '\\times' && /^(\d+|[a-z])$/.test(tokens[at] ?? '') && tokens[at + 1] !== '^') {
+      } else if (token === '\\times' && /^(\d+|[a-z?])$/.test(tokens[at] ?? '') && tokens[at + 1] !== '^') {
         // A shape such as 2 × 3. In 3 × 10^4 the sign means times.
         words.push('by');
         isAfterValue = false;
-      } else if (token === '\\sim' && words.length === 0) words.push('about');
+      } else if (token === '\\sim' && (words.length === 0 || /^\d/.test(tokens[at] ?? ''))) words.push('about');
       else if (LETTERS.has(token)) value(token.slice(1));
       else if (/^[a-zA-Z\d]/.test(token)) {
         value(token);

@@ -88,6 +88,8 @@ test('formulas are read the way a teacher reads them', () => {
     ['x^{(3)}_2', 'x number 3 sub 2'],
     ['\\mathbf{x} \\cdot \\mathbf{1}', 'bold x dot bold 1'],
     ['\\sim 100', 'about 100'],
+    ['\\sqrt{2} \\approx 1.4, \\quad \\sim 100', 'the square root of 2 is about 1.4, about 100'],
+    ['3 \\times ?', '3 by ?'],
     ['x_{1:T}', 'x sub 1 to T'],
     ['\\mathbf{x} \\in \\mathbb{R}^d', 'bold x is in R d'],
     ['\\theta^* = \\argmin_\\theta L(\\theta)', 'theta star equals the arg min, over theta, of L of theta'],
