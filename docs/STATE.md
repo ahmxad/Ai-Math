@@ -76,7 +76,7 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 | Part | State |
 |---|---|
 | Glass, three levels of graphics, Automatic | Built. Measured in the phone's real Chrome on 2026-12-25, see [design/LIGHT.md](design/LIGHT.md). **The shaders changed after that**: try them on the phone again |
-| First load, Today, course, level, unit, lesson, end, search, plain list | Built. Fourth version, after four rounds of reviews by AI: beginner, art director, mathematician, code |
+| First load, Today, course, level, unit, lesson, end, search, plain list | Built. Fifth version, after five rounds of reviews by AI: beginner, art director, mathematician, code |
 | Sums of products as light and shadow | Built, 20 questions |
 | Judgement of the user, and a test on a phone by the user | Open. **No human has seen it yet** |
 
@@ -87,8 +87,9 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 3. The painted and the live glass do not look the same. When live glass fades in after one to four seconds, the colours change a little.
 4. Practice, Settings, Library and the plain list are calm but plain. They do not belong to the world yet.
 5. "max" for the level about slopes is the weakest link between a level and its part of the formula.
-6. The galaxy, the clear glass and the shaped letters were made after the last review. No fresh reviewer has seen them.
-7. On a very small phone the first page needs scrolling for its second button.
+6. The last beginner (AI) gave 6 of 10 for "I want to come back tomorrow": "1 of 178 lessons" feels endless. The last art director (AI) still found the finished formula flat from far away, and lit glass at
+   night dull. Both were changed afterwards, and no fresh reviewer has seen that.
+7. On the first day the second button, "I know some maths already", is cut by the bar at the bottom. On a very small phone the first page needs scrolling for its second button.
 8. After some wrong answers the explanation says what is right, not what the learner did: "First comes the dot product, then the bias." A beginner (AI) still felt lost there. The words are frozen, so only the
    picture became better.
 

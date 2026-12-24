@@ -251,8 +251,10 @@ Decided while the user slept, always the braver choice that can be undone. All o
 - **A letter is lit as one body.** `edges()` in `space.ts` works out how near each piece is to the edge of its letter, so upper edges catch light and lower ones lie in the shade. Every pane is cut from another
   depth of the same colour. Without these two the finished formula looked like felt from far away.
 - **The creature is built ten times faster:** 0.6 s instead of 6.2 s on the laptop. The compiler had copied all eight bodies to ten places. The loops with `min(STEPS,0)` in `creature.ts` prevent that. Do not "simplify" them.
-- **After a wrong answer the number keys are away until "Try again"**, so that question and explanation fit on one screen. The words below the shadow say what is drawn: "2 · 5: the shadow goes to 10. Now −3 · 2."
+- **Every piece has a back now.** Before, a piece that had turned away was an open shell, which several reviewers called resin or debris. Lit glass has its own light behind it, so it stands out also where the lamp is far away.
+- **After a wrong answer the field and the number keys are away until "Try again"**, so that question, picture and explanation fit on one screen. The words below the shadow say what is drawn: "2 · 5: the shadow goes to 10. Now −3 · 2."
 - **Looking at a step of a finished lesson through its piece of glass writes nothing down.** Before, one right answer counted as a whole new round.
 - **The app stores itself for offline use only after the first page is there**, so the two do not compete for a slow connection. After a failed first load "Try again" loads the page anew, because the old page can
   ask for files that a new version no longer has.
-- **Not taken from the reviews:** a line that explains "softmax" on the first screens. It is the end of the course, and the beginner is told that nothing has to be understood yet.
+- **The course page says what the formula is for** on the first day: with it, an AI like ChatGPT finds out which words matter to each other. "softmax" itself is not explained there, it is the end of the course.
+- **Not taken from the reviews:** a white key light from one side for the finished formula, and a smaller picture on the page about a lesson.
