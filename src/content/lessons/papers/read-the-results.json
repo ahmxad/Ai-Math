@@ -1,0 +1,676 @@
+{
+  "id": "lesson.read-the-results",
+  "unitId": "unit.papers",
+  "nodeId": "node.read-the-results",
+  "metadata": {
+    "title": "Read the results",
+    "summary": "What a table of numbers shows, and what it does not.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.how-it-grows"
+  ],
+  "objectives": [
+    {
+      "id": "objective.read-the-results-1",
+      "statement": "Read $72 \\pm 2$"
+    },
+    {
+      "id": "objective.read-the-results-2",
+      "statement": "Say when a difference could be chance"
+    },
+    {
+      "id": "objective.read-the-results-3",
+      "statement": "Say what a table of results does not show"
+    }
+  ],
+  "introducesSymbolId": "symbol.plus-minus",
+  "usesSymbolIds": [
+    "symbol.decimal-point"
+  ],
+  "aiApplications": [
+    {
+      "title": "Tests for language models",
+      "explanation": "Papers compare language models with lists of questions.",
+      "example": "“$71.3$ against $70.9$” is a small difference. Without a $\\pm$, you cannot tell whether it would come again in a second training."
+    }
+  ],
+  "bookSectionIds": [
+    "section.read-the-results"
+  ],
+  "steps": [
+    {
+      "id": "step.runs",
+      "type": "story",
+      "prompt": "The same model, four times",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 66 to 78. Dots at 70 and 74, each for two runs.",
+        "interactive": false,
+        "range": {
+          "min": 66,
+          "max": 78
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 70
+          },
+          {
+            "value": 74
+          }
+        ]
+      },
+      "body": [
+        "A model is trained four times. The data is the same, but the weights start with other random numbers. It answers $70$, $70$, $74$ and $74$ of $100$ questions correctly.",
+        "Which number should stand in the paper? One run alone could be good or bad luck."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "A mean and a spread",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 72 plus or minus 2.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "72 \\pm 2"
+          }
+        ]
+      },
+      "body": [
+        "The mean is $72$. Each run lies $2$ away from it, so the standard deviation is $2$. Read it aloud: seventy-two, plus or minus two.",
+        "Some papers put another number behind the sign, for example one that gets smaller with more runs. The text below the table should say which one it is."
+      ]
+    },
+    {
+      "id": "step.spread",
+      "type": "fill-number",
+      "prompt": "Four runs give $80$, $80$, $86$ and $86$. The table shows mean $\\pm$ standard deviation. Which number stands behind the $\\pm$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 83,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$83$ is the mean. It stands in front.",
+            "misconception": "You may have worked out the first number.",
+            "hint": "How far does each run lie from the mean?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the distance between the best and the worst run.",
+            "misconception": "You may have compared the two ends.",
+            "hint": "How far does each run lie from the mean?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the variance.",
+            "misconception": "You may have forgotten the root.",
+            "hint": "What do you do with the mean of the squares?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the standard deviation.",
+        "misconception": "You may have used the wrong middle.",
+        "hint": "Find the mean. How far away is each run?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 80,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 83,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 80,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 83,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 86,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 83,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "rat",
+                      "num": 86,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 83,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The mean is $83$, and each run lies $3$ away from it."
+    },
+    {
+      "id": "step.overlap",
+      "type": "story",
+      "prompt": "Is it really better?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 68 to 78. Dots at 72 and 73. Around 72 the results lie from 70 to 74, around 73 from 71 to 75.",
+        "interactive": false,
+        "range": {
+          "min": 68,
+          "max": 78
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 72,
+            "label": "A"
+          },
+          {
+            "value": 73,
+            "label": "B"
+          }
+        ]
+      },
+      "body": [
+        "Model A has $72 \\pm 2$ and model B has $73 \\pm 2$. B looks better. But the runs of A mostly lie between $70$ and $74$, and those of B between $71$ and $75$.",
+        "They overlap almost completely. With other random numbers, A could have won."
+      ]
+    },
+    {
+      "id": "step.clear",
+      "type": "mcq",
+      "prompt": "In which case do the results show most clearly that B is better?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "near",
+          "label": "A $81 \\pm 1$, B $82 \\pm 1$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The results lie from $80$ to $82$ and from $81$ to $83$. They overlap.",
+            "misconception": "You may have looked only at the small numbers behind the sign.",
+            "hint": "Is the difference larger than the usual spread?"
+          }
+        },
+        {
+          "id": "wide",
+          "label": "A $81 \\pm 8$, B $88 \\pm 8$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The results lie up to $8$ away. That is more than the difference.",
+            "misconception": "You may have looked only at the two means.",
+            "hint": "Is the difference larger than the usual spread?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "A $81 \\pm 1$, B $88 \\pm 1$",
+          "correct": true
+        },
+        {
+          "id": "none",
+          "label": "A $81$, B $88$, with one run each",
+          "correct": false,
+          "feedback": {
+            "explanation": "Nobody knows how far another run would lie away.",
+            "misconception": "You may have thought that a missing number means no spread.",
+            "hint": "What does one run alone tell about the spread?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks how to compare results. Nothing is calculated."
+      },
+      "whyCorrect": "The means are $7$ apart, and the runs usually lie only $1$ away from them."
+    },
+    {
+      "id": "step.direction",
+      "type": "story",
+      "prompt": "Up or down?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with two rows. Row A: 72 and 1.9. Row B: 75 and 2.4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "right answers, loss",
+            "rows": [
+              [
+                72,
+                1.9
+              ],
+              [
+                75,
+                2.4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "In the first column, more is better: right answers. In the second one, less is better: the loss. Some papers put a small arrow into the head of the column: up or down.",
+        "Bold numbers mostly mark the best one of a column. Here, no row wins both."
+      ]
+    },
+    {
+      "id": "step.best",
+      "type": "mcq",
+      "prompt": "Three models have the losses A $1.9$, B $2.4$ and C $2.1$. Which one is best?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "b",
+          "label": "B",
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 5
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$2.4$ is the largest loss.",
+            "misconception": "You may have thought that more is better.",
+            "hint": "What does a loss measure?"
+          }
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "value": {
+            "op": "rat",
+            "num": 21,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "One loss is still smaller.",
+            "misconception": "You may have taken the middle one.",
+            "hint": "What does a loss measure?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "A",
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 10
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "min",
+            "args": [
+              {
+                "op": "rat",
+                "num": 19,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 12,
+                "den": 5
+              },
+              {
+                "op": "rat",
+                "num": 21,
+                "den": 10
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 19,
+            "den": 10
+          }
+        }
+      },
+      "whyCorrect": "A loss says how wrong a model is. $1.9$ is the smallest of the three."
+    },
+    {
+      "id": "step.percent",
+      "type": "story",
+      "prompt": "Two ways to say the same",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two numbers of errors in 100: 10 and 8.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "errors",
+            "rows": [
+              [
+                10,
+                8
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The old model makes $10$ errors in $100$ answers, the new one makes $8$. A paper can say: “$2$ fewer errors in $100$”. It can also say: “$20$ percent fewer errors”, because $2$ is one fifth of $10$.",
+        "Both are true. The second one sounds larger. So always look for the two numbers themselves."
+      ]
+    },
+    {
+      "id": "step.relative",
+      "type": "fill-number",
+      "prompt": "The errors fall from $20$ to $15$ in $100$ answers. By how many percent of the old errors did they fall?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 25,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the difference in $100$ answers.",
+            "misconception": "You may have only subtracted.",
+            "hint": "Which part of $20$ is $5$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 75,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$75$ percent of the errors are still there.",
+            "misconception": "You may have divided the new number by the old one.",
+            "hint": "How many errors are gone?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 100,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "Here $5$ was divided by the new number.",
+            "misconception": "You may have compared with $15$.",
+            "hint": "What was there before: $20$ or $15$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the percentage.",
+        "misconception": "You may have compared with the wrong number.",
+        "hint": "How many errors are gone? Which part of the old number is that?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "div",
+              "left": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 20,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 15,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "rat",
+                "num": 20,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 100,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 25,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$5$ of $20$ errors are gone. That is one quarter, or $25$ percent."
+    },
+    {
+      "id": "step.hidden",
+      "type": "story",
+      "prompt": "What a table does not show",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "body": [
+        "Ask what else is different. Does the new model have ten times as many weights? Was it trained for longer?",
+        "Ask what was tested. One language? Easy questions? Did the test questions stand in the training data?",
+        "A good paper answers most of this in its text. A table alone cannot."
+      ]
+    },
+    {
+      "id": "step.claim",
+      "type": "mcq",
+      "prompt": "A new method gets $90$ of $100$, the old one $85$. The model with the new method also has ten times as many weights. What can you conclude?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "method",
+          "label": "The new method is better.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The weights could be the reason as well.",
+            "misconception": "You may have looked only at the two results.",
+            "hint": "What else is different between the two models?"
+          }
+        },
+        {
+          "id": "weights",
+          "label": "The method does not matter, only the weights do.",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is not shown either.",
+            "misconception": "You may have swapped one hasty answer for another one.",
+            "hint": "Which test would show the effect of the method alone?"
+          }
+        },
+        {
+          "id": "wrong",
+          "label": "The table must be wrong.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both numbers can be right.",
+            "misconception": "You may have thought that an unfair comparison means false numbers.",
+            "hint": "Are the numbers false, or do they not answer the question?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The table does not show which of the two changes helped.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a table can show. Nothing is calculated."
+      },
+      "whyCorrect": "Two things changed at once. A fair test would use the same number of weights for both methods."
+    }
+  ]
+}

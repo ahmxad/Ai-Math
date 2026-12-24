@@ -1,0 +1,641 @@
+{
+  "id": "lesson.hats-and-stars",
+  "unitId": "unit.papers",
+  "nodeId": "node.hats-and-stars",
+  "metadata": {
+    "title": "Hats, stars and bars",
+    "summary": "Small marks that make a new name.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.where-the-best-is"
+  ],
+  "objectives": [
+    {
+      "id": "objective.hats-and-stars-1",
+      "statement": "Say what a star, a hat, a bar and a tilde mostly mean"
+    },
+    {
+      "id": "objective.hats-and-stars-2",
+      "statement": "Work out a guess $\\hat{\\mu}$ and a mean $\\bar{x}$"
+    },
+    {
+      "id": "objective.hats-and-stars-3",
+      "statement": "Say why a mark still needs its definition"
+    }
+  ],
+  "introducesSymbolId": "symbol.marks",
+  "usesSymbolIds": [
+    "symbol.arg-max",
+    "symbol.at-most",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.epsilon",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.loss",
+    "symbol.mean",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prediction",
+    "symbol.sum",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "What training really gives",
+      "explanation": "A paper proves something about the best weights $\\theta^*$. The program in the experiment has other ones.",
+      "example": "So a good reader asks: does this sentence speak about $\\theta^*$ or about the trained model $\\hat{\\theta}$?"
+    }
+  ],
+  "bookSectionIds": [
+    "section.hats-and-stars"
+  ],
+  "steps": [
+    {
+      "id": "step.marks",
+      "type": "story",
+      "prompt": "Marks on a letter",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: theta star, theta hat, x bar, x tilde.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\theta^*, \\quad \\hat{\\theta}, \\quad \\bar{x}, \\quad \\tilde{x}"
+          }
+        ]
+      },
+      "body": [
+        "Papers need many names. Instead of a new letter, they often put a mark on an old one. So you see that both belong together.",
+        "Read them aloud: theta star, theta hat, x bar, x tilde. You know the hat from the prediction $\\hat{y}$."
+      ]
+    },
+    {
+      "id": "step.star",
+      "type": "story",
+      "prompt": "The star: the best one",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve like a valley. Its lowest point is at w equals 2, with the height 1.",
+        "interactive": true,
+        "variable": "w",
+        "x": {
+          "min": -2,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 17
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$L$"
+          }
+        ]
+      },
+      "body": [
+        "A star mostly marks the best value. $w^*$ is the place with the smallest loss. Here it is $2$.",
+        "A raised star is no times sign. It is a part of the name, like a label."
+      ],
+      "latex": "w^* = \\argmin_w L(w)"
+    },
+    {
+      "id": "step.best-loss",
+      "type": "fill-number",
+      "prompt": "$L(w) = (w - 4)^2 + 3$. What is $L(w^*)$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: w star equals the arg min, over w, of L of w.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "w^* = \\argmin_w L(w)"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is $w^*$ itself.",
+            "misconception": "You may have stopped at the place.",
+            "hint": "How large is the loss at this place?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the loss at $w = 0$.",
+            "misconception": "You may have put in zero.",
+            "hint": "For which $w$ is the square $0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The square is $0$, but something is added to it.",
+            "misconception": "You may have forgotten the $3$.",
+            "hint": "What does the formula give for $w = 4$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the loss at the best place.",
+        "misconception": "$w^*$ is the place with the smallest loss.",
+        "hint": "Find $w^*$ first. Then put it into $L$."
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "w"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "at": {
+          "w": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$w^*$ is $4$, and there the loss is $0 + 3$."
+    },
+    {
+      "id": "step.hat",
+      "type": "story",
+      "prompt": "The hat: guessed from data",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: mu hat equals 1 over n the sum from i equals 1 to n of x sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{\\mu} = \\frac{1}{n} \\sum_{i=1}^{n} x_i"
+          }
+        ]
+      },
+      "body": [
+        "Nobody has measured all people. So nobody knows the true mean height $\\mu$. But you can measure $n$ people and take their mean.",
+        "This is a guess for $\\mu$, and it gets a hat: $\\hat{\\mu}$. Read it aloud: mu hat. Another sample gives another $\\hat{\\mu}$."
+      ]
+    },
+    {
+      "id": "step.guess",
+      "type": "fill-number",
+      "prompt": "A sample is $[5, 9, 4]$. What is $\\hat{\\mu}$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: mu hat equals 1 over n the sum from i equals 1 to n of x sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{\\mu} = \\frac{1}{n} \\sum_{i=1}^{n} x_i"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is the sum.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "What is $n$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the number in the middle.",
+            "misconception": "You may have looked for the middle one.",
+            "hint": "What do you get when all three have the same share?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the largest number.",
+            "misconception": "You may have mixed up the hat and the star.",
+            "hint": "Which mark means “guessed from data”?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $\\hat{\\mu}$.",
+        "misconception": "You may have made a mistake with the sum.",
+        "hint": "Add the three numbers. Divide by how many there are."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$18$ divided by $3$ is $6$."
+    },
+    {
+      "id": "step.others",
+      "type": "story",
+      "prompt": "Bar and tilde",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: x bar equals 1 over n the sum from i equals 1 to n of x sub i, x tilde equals x plus epsilon.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i, \\quad \\tilde{x} = x + \\epsilon"
+          }
+        ]
+      },
+      "body": [
+        "A bar is mostly a mean. A tilde is mostly a changed copy, for example a photo with a little noise added.",
+        "These are habits and no laws. In one paper of this level, a hat means “corrected”. In another one, a bar stands on a product."
+      ]
+    },
+    {
+      "id": "step.habits",
+      "type": "match-pairs",
+      "prompt": "What do these marks mostly mean? Match them.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "star",
+          "left": "$\\theta^*$",
+          "right": "the best weights"
+        },
+        {
+          "id": "hat",
+          "left": "$\\hat{\\mu}$",
+          "right": "a guess from a sample"
+        },
+        {
+          "id": "bar",
+          "left": "$\\bar{x}$",
+          "right": "the mean of the entries"
+        },
+        {
+          "id": "tilde",
+          "left": "$\\tilde{x}$",
+          "right": "a changed copy"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "star",
+          "rightPairId": "hat",
+          "feedback": {
+            "explanation": "The best value is not a guess.",
+            "misconception": "You may have mixed up star and hat.",
+            "hint": "Which mark did the prediction have?"
+          }
+        },
+        {
+          "leftPairId": "hat",
+          "rightPairId": "bar",
+          "feedback": {
+            "explanation": "Both are means, but $\\hat{\\mu}$ is a guess for something that nobody knows.",
+            "misconception": "You may have looked only at the calculation.",
+            "hint": "Which of the two letters stands for the true mean?"
+          }
+        },
+        {
+          "leftPairId": "bar",
+          "rightPairId": "hat",
+          "feedback": {
+            "explanation": "$\\bar{x}$ is the mean of the numbers that you have.",
+            "misconception": "You may have looked only at the calculation.",
+            "hint": "Which letter stands for the true mean of everybody?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "You may have mixed up two marks.",
+        "hint": "Which mark did the prediction $\\hat{y}$ have? Start there."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the usual meaning of a mark. Nothing is calculated."
+      },
+      "whyCorrect": "Star: best. Hat: guessed. Bar: mean. Tilde: changed."
+    },
+    {
+      "id": "step.all",
+      "type": "mcq",
+      "prompt": "A paper says: $L(\\theta^*) \\le L(\\theta)$ for all $\\theta$. What does this mean?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: L of, open bracket, theta star, close bracket is less than or equal to L of theta.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "L(\\theta^*) \\le L(\\theta)"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "No other weights have a smaller loss.",
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "The loss of $\\theta^*$ is $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The smallest loss can be far above $0$.",
+            "misconception": "You may have thought that the best is always perfect.",
+            "hint": "What is the smallest value of $(w - 4)^2 + 3$?"
+          }
+        },
+        {
+          "id": "small",
+          "label": "The numbers in $\\theta^*$ are the smallest ones.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Two losses are compared here, not two lists of weights.",
+            "misconception": "You may have overlooked the $L$.",
+            "hint": "What stands on both sides of the sign?"
+          }
+        },
+        {
+          "id": "start",
+          "label": "$\\theta^*$ is where training starts.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The start mostly has a large loss.",
+            "misconception": "You may have mixed up the star and a small zero.",
+            "hint": "Which mark means “the best”?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks how a line is read. Nothing is calculated."
+      },
+      "whyCorrect": "Whatever $\\theta$ you choose, its loss is at least as large."
+    },
+    {
+      "id": "step.unknown",
+      "type": "story",
+      "prompt": "Nobody has ever seen it",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: theta star, theta hat.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\theta^*, \\quad \\hat{\\theta}"
+          }
+        ]
+      },
+      "body": [
+        "For a large model, nobody can find $\\theta^*$. It is a name for something that exists in thought.",
+        "Training ends at weights that are good enough. Papers often call them $\\hat{\\theta}$."
+      ]
+    },
+    {
+      "id": "step.bar",
+      "type": "fill-number",
+      "prompt": "$x = [0.2, 0.6, 0.1]$. What is $\\bar{x}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.9$ is the sum.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "How many entries does $x$ have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$0.2$ is the number in the middle.",
+            "misconception": "You may have looked for the middle one.",
+            "hint": "What does the bar ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$0.6$ is the largest entry.",
+            "misconception": "You may have mixed up bar and star.",
+            "hint": "What does the bar ask for?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean.",
+        "misconception": "A bar mostly stands for the mean.",
+        "hint": "Add the entries. Divide by $3$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 5
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 5
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.9$ divided by $3$ is $0.3$."
+    }
+  ]
+}

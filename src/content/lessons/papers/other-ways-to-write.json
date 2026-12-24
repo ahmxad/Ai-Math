@@ -1,0 +1,944 @@
+{
+  "id": "lesson.other-ways-to-write",
+  "unitId": "unit.papers",
+  "nodeId": "node.other-ways-to-write",
+  "metadata": {
+    "title": "The same thing, written differently",
+    "summary": "One idea, many signs.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.hats-and-stars"
+  ],
+  "objectives": [
+    {
+      "id": "objective.other-ways-to-write-1",
+      "statement": "Read $\\exp(x)$"
+    },
+    {
+      "id": "objective.other-ways-to-write-2",
+      "statement": "Read $a^{-1}$ and $a^{1/2}$"
+    },
+    {
+      "id": "objective.other-ways-to-write-3",
+      "statement": "See when two lines of a formula say the same"
+    }
+  ],
+  "introducesSymbolId": "symbol.exp",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot-product",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root",
+    "symbol.shape",
+    "symbol.sum",
+    "symbol.transpose",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Reading code and papers side by side",
+      "explanation": "Programs have only one way to write each of these things. Papers have many.",
+      "example": "“exp(s) / exp(s).sum()” in a program is the softmax formula of a paper."
+    }
+  ],
+  "bookSectionIds": [
+    "section.other-ways-to-write"
+  ],
+  "steps": [
+    {
+      "id": "step.exp",
+      "type": "story",
+      "prompt": "Out of the exponent",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "A machine named exp. 2 goes in, about 7.39 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 2,
+        "machines": [
+          {
+            "label": "$\\exp$",
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "Long exponents are hard to read, because they are so small. So papers write them in brackets on the line.",
+        "$\\exp(x)$ is the same as $e^x$. Read it aloud: exp of x. Nothing else is new here."
+      ],
+      "latex": "\\exp(x) = e^x"
+    },
+    {
+      "id": "step.exp-log",
+      "type": "fill-number",
+      "prompt": "What is $\\exp(\\log 5) + \\exp(0)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $\\exp(\\log 5) + 0$.",
+            "misconception": "You may have thought that $\\exp(0)$ is $0$.",
+            "hint": "What is $e^0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $\\exp(0)$ alone.",
+            "misconception": "You may have thought that $\\exp(\\log 5)$ is $0$.",
+            "hint": "What does $\\exp$ do with a logarithm?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then both parts would be $1$.",
+            "misconception": "You may have thought that $\\log 5$ is $0$.",
+            "hint": "$\\log 5$ is the exponent that gives $5$. What is $e$ to this power?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the sum.",
+        "misconception": "$\\exp$ and $\\log$ undo each other.",
+        "hint": "Work out both parts by themselves."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "exp",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            },
+            {
+              "op": "exp",
+              "arg": {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\exp$ takes the logarithm away again, so the first part is $5$. $e^0$ is $1$."
+    },
+    {
+      "id": "step.softmax",
+      "type": "story",
+      "prompt": "Softmax in a paper",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: p sub i equals exp of s sub i over the sum over j of exp of s sub j.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "p_i = \\frac{\\exp(s_i)}{\\sum_j \\exp(s_j)}"
+          }
+        ]
+      },
+      "body": [
+        "You know this one. On top stands the power for score $i$, below the sum of the powers for all scores.",
+        "Below stands $j$ and not $i$, because this letter goes through all places, while $i$ is fixed. When there is no upper end at the sum sign, all places are meant."
+      ]
+    },
+    {
+      "id": "step.share",
+      "type": "fill-number",
+      "prompt": "$s = [0, \\log 4]$. What is $p_2$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: p sub i equals exp of s sub i over the sum over j of exp of s sub j.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "p_i = \\frac{\\exp(s_i)}{\\sum_j \\exp(s_j)}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 5
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$0.2$ is $p_1$.",
+            "misconception": "You may have taken the wrong place.",
+            "hint": "Which score stands at place $2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the top of the fraction.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "What is the sum of both powers?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the first score would get nothing.",
+            "misconception": "You may have thought that $\\exp(0)$ is $0$.",
+            "hint": "What is $e^0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $p_2$.",
+        "misconception": "You may have used the scores and not their powers.",
+        "hint": "Work out both powers. Divide the second one by their sum."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "exp",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 5
+        }
+      },
+      "whyCorrect": "The powers are $1$ and $4$. $4$ out of $5$ is $0.8$."
+    },
+    {
+      "id": "step.powers",
+      "type": "story",
+      "prompt": "Fractions and roots as powers",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: a to the power of negative 1 equals 1 over a, a to the power of 1 over 2 equals the square root of a.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "a^{-1} = \\frac{1}{a}, \\quad a^{1/2} = \\sqrt{a}"
+          }
+        ]
+      },
+      "body": [
+        "To save space, papers write fractions and roots as powers.",
+        "A minus in the exponent means: one divided by it. The exponent one half means: the root. That fits the rule for powers: $a^{1/2} \\cdot a^{1/2} = a^1$.",
+        "For a slash, the rule is the same as for the fraction bar: $a / b$ is $\\frac{a}{b}$. The number $a$ must be above zero here."
+      ]
+    },
+    {
+      "id": "step.same",
+      "type": "match-pairs",
+      "prompt": "Match what is the same.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "minus",
+          "left": "$4^{-1}$",
+          "right": "$\\frac{1}{4}$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": -1,
+              "den": 1
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          }
+        },
+        {
+          "id": "half",
+          "left": "$4^{1/2}$",
+          "right": "$2$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        {
+          "id": "both",
+          "left": "$4^{-1/2}$",
+          "right": "$\\frac{1}{2}$",
+          "leftValue": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": -1,
+              "den": 2
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "minus",
+          "rightPairId": "both",
+          "feedback": {
+            "explanation": "$\\frac{1}{2}$ needs the root as well.",
+            "misconception": "You may have seen only the fraction.",
+            "hint": "Is there a one half in the exponent?"
+          }
+        },
+        {
+          "leftPairId": "half",
+          "rightPairId": "both",
+          "feedback": {
+            "explanation": "The minus is missing here.",
+            "misconception": "You may have thought that one half stays one half.",
+            "hint": "What is $\\sqrt{4}$?"
+          }
+        },
+        {
+          "leftPairId": "both",
+          "rightPairId": "minus",
+          "feedback": {
+            "explanation": "$\\frac{1}{4}$ comes without the root.",
+            "misconception": "You may have used only the minus.",
+            "hint": "What is $\\sqrt{4}$? And one divided by it?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "The minus and the one half do different things.",
+        "hint": "Minus: one divided by it. One half: the root. Take them one after the other."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "$\\sqrt{4}$ is $2$, and one divided by $2$ is $\\frac{1}{2}$."
+    },
+    {
+      "id": "step.dot",
+      "type": "story",
+      "prompt": "Three ways to write a dot product",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: u dot v equals u transposed v equals the sum over i of u sub i v sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "u \\cdot v = u^{\\top} v = \\sum_i u_i v_i"
+          }
+        ]
+      },
+      "body": [
+        "All three give the same number. Each paper chooses the one that fits its other formulas.",
+        "Between letters, the dot for “times” is often left out: $u_i v_i$ means $u_i \\cdot v_i$."
+      ]
+    },
+    {
+      "id": "step.odd",
+      "type": "mcq",
+      "prompt": "$u$ and $v$ are lists with $3$ entries, written as columns. Which one is not the same as the others?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "dot",
+          "label": "$u \\cdot v$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the dot product, one number.",
+            "misconception": "You may have missed that one of the others is a table.",
+            "hint": "Work out the shapes: which one does not give one number?"
+          }
+        },
+        {
+          "id": "top",
+          "label": "$u^{\\top} v$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$1 \\times 3$ meets $3 \\times 1$. That gives one number.",
+            "misconception": "You may have thought that the raised sign changes the result.",
+            "hint": "Work out the shapes: which one does not give one number?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$u v^{\\top}$",
+          "correct": true
+        },
+        {
+          "id": "sum",
+          "label": "$\\sum_i u_i v_i$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the dot product, written out.",
+            "misconception": "You may have looked for the longest one.",
+            "hint": "Work out the shapes: which one does not give one number?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which shape is different. Nothing is calculated."
+      },
+      "whyCorrect": "$3 \\times 1$ meets $1 \\times 3$. That gives a table with nine entries."
+    },
+    {
+      "id": "step.minus-log",
+      "type": "fill-number",
+      "prompt": "What is $\\exp(-\\log 4)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 4
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A power of $e$ is never below zero.",
+            "misconception": "You may have pulled the minus sign out.",
+            "hint": "What does a minus in the exponent mean?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $\\exp(\\log 4)$.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What does a minus in the exponent mean?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A power of $e$ is never $0$.",
+            "misconception": "You may have thought that a minus takes everything away.",
+            "hint": "What does a minus in the exponent mean?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the result.",
+        "misconception": "A minus in the exponent means: one divided by it.",
+        "hint": "What is $\\exp(\\log 4)$? Then divide one by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 4
+        }
+      },
+      "whyCorrect": "$\\exp(\\log 4)$ is $4$, and one divided by it is $\\frac{1}{4}$."
+    },
+    {
+      "id": "step.move",
+      "type": "story",
+      "prompt": "Numbers move through a sum",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 1 over n the sum over i of x sub i equals the sum over i of x sub i over n.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\frac{1}{n} \\sum_i x_i = \\sum_i \\frac{x_i}{n}"
+          }
+        ]
+      },
+      "body": [
+        "A number that is the same for all places can stand in front of the sum or inside. Both lines say the same.",
+        "With $x = [2, 4]$ and $n = 2$: half of $6$ is $3$, and $1 + 2$ is $3$ too."
+      ]
+    },
+    {
+      "id": "step.inside",
+      "type": "mcq",
+      "prompt": "Which one is the same as $\\frac{1}{2} \\sum_i x_i^2$, for $x = [a, b]$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: one half the sum over i of x sub i squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\frac{1}{2} \\sum_i x_i^2"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "half",
+          "label": "$\\left(\\frac{a}{2}\\right)^2 + \\left(\\frac{b}{2}\\right)^2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "div",
+                  "left": {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "div",
+                  "left": {
+                    "op": "var",
+                    "name": "b"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the $2$ is squared as well.",
+            "misconception": "You may have moved the number into the square.",
+            "hint": "Does the $\\frac{1}{2}$ stand before or after squaring?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\frac{a^2}{2} + \\frac{b^2}{2}$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "div",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "b"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "sum",
+          "label": "$\\frac{(a + b)^2}{2}$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "pow",
+              "base": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the entries are added before they are squared.",
+            "misconception": "You may have moved the square out of the sum.",
+            "hint": "What is squared: each entry or the sum?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "$\\frac{a^2}{2} + b^2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "div",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "b"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the first part was halved.",
+            "misconception": "You may have thought that the number belongs to the first place.",
+            "hint": "What does the $\\frac{1}{2}$ stand in front of?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "a"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "b"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "div",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "b"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The $\\frac{1}{2}$ goes to every part of the sum, after squaring."
+    }
+  ]
+}

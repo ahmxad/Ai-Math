@@ -1,0 +1,654 @@
+{
+  "id": "lesson.extra-surprise",
+  "unitId": "unit.papers",
+  "nodeId": "node.extra-surprise",
+  "metadata": {
+    "title": "Extra surprise",
+    "summary": "What it costs to expect the wrong chances.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.log-likelihood"
+  ],
+  "objectives": [
+    {
+      "id": "objective.extra-surprise-1",
+      "statement": "Say what $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ measures"
+    },
+    {
+      "id": "objective.extra-surprise-2",
+      "statement": "Work it out for chances such as one half and one quarter"
+    },
+    {
+      "id": "objective.extra-surprise-3",
+      "statement": "Say how it belongs to the cross-entropy"
+    }
+  ],
+  "introducesSymbolId": "symbol.divergence",
+  "usesSymbolIds": [
+    "symbol.at-most",
+    "symbol.brackets",
+    "symbol.cross-entropy",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Learning from a larger model",
+      "explanation": "A small model can learn from the chances of a large one, and not only from the right tokens.",
+      "example": "If the large model says “Tom $0.6$, Leo $0.3$”, the small one also learns that “Leo” would be possible. This is called distillation."
+    }
+  ],
+  "bookSectionIds": [
+    "section.extra-surprise"
+  ],
+  "steps": [
+    {
+      "id": "step.wrong",
+      "type": "story",
+      "prompt": "You expect the wrong weather",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "What you expect: sun 0.25, rain 0.5, snow 0.25.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "sun",
+            "probability": 0.25
+          },
+          {
+            "label": "rain",
+            "probability": 0.5
+          },
+          {
+            "label": "snow",
+            "probability": 0.25
+          }
+        ]
+      },
+      "body": [
+        "In a new town you expect: sun $0.25$, rain $0.5$, snow $0.25$. Call this $q$. In truth, $p$ is: sun $0.5$, rain $0.25$, snow $0.25$.",
+        "Every day has a surprise for you. Because you expect the wrong chances, you are surprised more than necessary. How much more?"
+      ]
+    },
+    {
+      "id": "step.extra",
+      "type": "story",
+      "prompt": "Day by day",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with three rows. Sun: surprise with q 2, with p 1. Rain: 1 and 2. Snow: 2 and 2.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "with $q$, with $p$",
+            "rows": [
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "body": [
+        "With base $2$, a chance of $\\frac{1}{4}$ has the surprise $2$, and $\\frac{1}{2}$ has the surprise $1$. The rows are sun, rain and snow.",
+        "Sun surprises you by $2$. With the true chances it would be $1$. That is $1$ too much. For rain it is $1$ less, and for snow there is no difference."
+      ]
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "The mean of the extra surprise",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of p and q equals the sum over x of p of x log of p of x over q x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(p \\,\\|\\, q) ="
+          },
+          {
+            "latex": "\\sum_x p(x) \\log \\frac{p(x)}{q(x)}"
+          }
+        ]
+      },
+      "body": [
+        "How often do the days come? As often as the true $p$ says. So the mean is $0.5 \\cdot 1 + 0.25 \\cdot (-1) + 0.25 \\cdot 0 = 0.25$.",
+        "The logarithm of the fraction is the difference of the two surprises. Read the left side aloud: the K L divergence of p and q. K and L are the first letters of two names: Kullback and Leibler."
+      ]
+    },
+    {
+      "id": "step.one-part",
+      "type": "fill-number",
+      "prompt": "For one outcome, $p(x) = \\frac{1}{2}$ and $q(x) = \\frac{1}{8}$. Take base $2$. What does this outcome add to the sum?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: p of x log base 2 of p of x over q x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "p(x) \\log_2 \\frac{p(x)}{q(x)}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the logarithm alone.",
+            "misconception": "You may have forgotten how often the outcome comes.",
+            "hint": "What stands in front of the logarithm?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the fraction was turned around.",
+            "misconception": "You may have put $q$ on top.",
+            "hint": "Which one stands on top?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the fraction alone.",
+            "misconception": "You may have forgotten the logarithm.",
+            "hint": "$2$ to which power is $4$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not this part of the sum.",
+        "misconception": "You may have left out one of three things: the fraction, the logarithm, the chance in front.",
+        "hint": "Work out the fraction first, then the logarithm, then multiply by $p(x)$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 8
+                }
+              },
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The fraction is $4$, its logarithm is $2$, and half of $2$ is $1$."
+    },
+    {
+      "id": "step.zero",
+      "type": "story",
+      "prompt": "Never below zero",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of p and q is greater than or equal to 0.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(p \\,\\|\\, q) \\ge 0"
+          }
+        ]
+      },
+      "body": [
+        "A single part of the sum can be below zero, as for the rain. The whole sum cannot. Nobody can be less surprised, on average, than somebody with the true chances.",
+        "If $p$ and $q$ are the same, every fraction is $1$, and $\\log 1$ is $0$. Then the result is $0$."
+      ]
+    },
+    {
+      "id": "step.whole",
+      "type": "fill-number",
+      "prompt": "$p = \\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\right]$, and $q$ gives $\\frac{1}{4}$ to each of the four outcomes. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the sum over x of p of x log base 2 of p of x over q x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sum_x p(x) \\log_2 \\frac{p(x)}{q(x)}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 4
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$\\frac{1}{2}$ is the first part.",
+            "misconception": "You may have stopped after the first outcome.",
+            "hint": "What do the last two outcomes add?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "The last two parts are below zero.",
+            "misconception": "You may have lost the minus signs.",
+            "hint": "What is $\\log_2 \\frac{1}{2}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the sum of the four logarithms.",
+            "misconception": "You may have forgotten how often each outcome comes.",
+            "hint": "What stands in front of each logarithm?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the divergence.",
+        "misconception": "There are four parts, and one of them is $0$.",
+        "hint": "The logarithms are $1$, $0$, $-1$ and $-1$. Multiply each one by $p(x)$. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 4
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 8
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 2
+                  },
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 8
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 2
+                  },
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 4
+        }
+      },
+      "whyCorrect": "The parts are $\\frac{1}{2}$, $0$, $-\\frac{1}{8}$ and $-\\frac{1}{8}$. Together they are $\\frac{1}{4}$."
+    },
+    {
+      "id": "step.same",
+      "type": "mcq",
+      "prompt": "A paper reports $D_{\\mathrm{KL}}(p \\,\\|\\, q) = 0$. What does this say?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of p and q equals 0.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(p \\,\\|\\, q) = 0"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "never",
+          "label": "$q$ never gives a surprise.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Rain can surprise you even if you know the true chances.",
+            "misconception": "You may have mixed up surprise and extra surprise.",
+            "hint": "What is compared with what?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$p$ and $q$ give the same chances.",
+          "correct": true
+        },
+        {
+          "id": "opposite",
+          "label": "$p$ and $q$ have nothing in common.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the extra surprise would be large.",
+            "misconception": "You may have read $0$ as “no connection”.",
+            "hint": "When is there no extra surprise?"
+          }
+        },
+        {
+          "id": "half",
+          "label": "All outcomes have the same chance.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$p$ can be any distribution.",
+            "misconception": "You may have thought of a fair coin.",
+            "hint": "What must be true for every fraction $\\frac{p(x)}{q(x)}$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a result says. Nothing is calculated."
+      },
+      "whyCorrect": "There is no extra surprise only when $q$ expects exactly what $p$ does."
+    },
+    {
+      "id": "step.cross",
+      "type": "story",
+      "prompt": "The part of the loss that can go away",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: H of p and q equals H of p and p plus the K L divergence of p and q.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "H(p, q) = H(p, p) + D_{\\mathrm{KL}}(p \\,\\|\\, q)"
+          }
+        ]
+      },
+      "body": [
+        "The cross-entropy $H(p, q)$ is the whole mean surprise. A part of it is always there, even with the true chances: $H(p, p)$. The rest is extra.",
+        "A model $q$ can only change the last part. So making the cross-entropy small and making the divergence small is the same goal."
+      ]
+    },
+    {
+      "id": "step.loss",
+      "type": "fill-number",
+      "prompt": "A model has the loss $2.3$. With the true chances it would be $1.8$. What is the divergence?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 41,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$4.1$ is the sum of both.",
+            "misconception": "You may have added.",
+            "hint": "Which part is extra?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$1.8$ is the part that nobody can take away.",
+            "misconception": "You may have taken the wrong part.",
+            "hint": "What is left of $2.3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2.3$ is the whole surprise.",
+            "misconception": "You may have forgotten the part that is always there.",
+            "hint": "What would be left with the true chances?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the divergence.",
+        "misconception": "The loss has two parts.",
+        "hint": "Take away the part that is always there."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 23,
+            "den": 10
+          },
+          "right": {
+            "op": "rat",
+            "num": 18,
+            "den": 10
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 2
+        }
+      },
+      "whyCorrect": "$2.3 - 1.8$ is $0.5$. Only this part can get smaller in training."
+    },
+    {
+      "id": "step.teacher",
+      "type": "mcq",
+      "prompt": "A small model learns from a large one. $p$ are the chances of the large model, $q$ those of the small one. In training, $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ gets small. What does this mean?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of p and q.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(p \\,\\|\\, q)"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "size",
+          "label": "The small model gets as many weights as the large one.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The formula knows only chances, no weights.",
+            "misconception": "You may have thought of the size of the models.",
+            "hint": "What do $p$ and $q$ stand for?"
+          }
+        },
+        {
+          "id": "large",
+          "label": "The large model gets better.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the small model is trained.",
+            "misconception": "You may have mixed up the two models.",
+            "hint": "Which of the two changes?"
+          }
+        },
+        {
+          "id": "sure",
+          "label": "The small model becomes sure of each token.",
+          "correct": false,
+          "feedback": {
+            "explanation": "If the large model is unsure, the small one will be too.",
+            "misconception": "You may have thought of a right answer with the chance $1$.",
+            "hint": "To what should the chances of the small model come close?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The small model gives nearly the same chances as the large one.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a formula is used for. Nothing is calculated."
+      },
+      "whyCorrect": "A small divergence means little extra surprise: the small model expects almost what the large one says."
+    }
+  ]
+}

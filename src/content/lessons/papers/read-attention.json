@@ -1,0 +1,1156 @@
+{
+  "id": "lesson.read-attention",
+  "unitId": "unit.papers",
+  "nodeId": "node.read-attention",
+  "metadata": {
+    "title": "Reading: attention",
+    "summary": "A real equation from a real paper, with the five questions.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.read-the-results"
+  ],
+  "objectives": [
+    {
+      "id": "objective.read-attention-1",
+      "statement": "Read equation (1) of “Attention Is All You Need”"
+    },
+    {
+      "id": "objective.read-attention-2",
+      "statement": "Check its shapes with the sizes in the paper"
+    },
+    {
+      "id": "objective.read-attention-3",
+      "statement": "Say what each part is for"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.attention",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.key-size",
+    "symbol.keys",
+    "symbol.log",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.queries",
+    "symbol.root",
+    "symbol.shape",
+    "symbol.softmax",
+    "symbol.temperature",
+    "symbol.transpose",
+    "symbol.values",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "Where this equation is used",
+      "explanation": "Nearly all large language models use this equation, in each layer and in each head.",
+      "example": "When a new paper about attention appears, it often shows this line first and then says which part it changes."
+    }
+  ],
+  "bookSectionIds": [
+    "section.read-attention"
+  ],
+  "steps": [
+    {
+      "id": "step.paper",
+      "type": "story",
+      "prompt": "Your first paper",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right) V"
+          }
+        ],
+        "paper": {
+          "title": "Attention Is All You Need",
+          "by": "Vaswani et al., 2017",
+          "place": "equation (1)",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      },
+      "body": [
+        "This is the main equation of the paper that introduced the transformer. It stands there as you see it here.",
+        "You have built this formula in level 6. Now read it as somebody who opens the paper for the first time. Take the five questions, one after the other."
+      ]
+    },
+    {
+      "id": "step.letters",
+      "type": "story",
+      "prompt": "What do the letters mean?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right) V"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "Q",
+            "meaning": "the queries, one row for each token"
+          },
+          {
+            "latex": "K",
+            "meaning": "the keys, one row for each token"
+          },
+          {
+            "latex": "V",
+            "meaning": "the values, one row for each token"
+          },
+          {
+            "latex": "d_k",
+            "meaning": "the number of entries of a key"
+          }
+        ]
+      },
+      "body": [
+        "The text before the equation says it. The paper calls the rows “packed together” into tables.",
+        "One sign looks different here: the paper writes $K^T$ with a plain letter. It is the turned table, like $K^{\\top}$. It is no power and no temperature."
+      ]
+    },
+    {
+      "id": "step.letter-t",
+      "type": "mcq",
+      "prompt": "How can you tell that $K^T$ is not a power?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V. Marked is: K transposed.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{Q\\boxed{K^T}}{\\sqrt{d_k}}\\right) V"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "always",
+          "label": "A raised letter is never a power.",
+          "correct": false,
+          "feedback": {
+            "explanation": "In $0.9^t$ it is one.",
+            "misconception": "You may have taken a rule that is too simple.",
+            "hint": "What does the large letter stand for?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$K$ is a table, and the text names no number $T$.",
+          "correct": true
+        },
+        {
+          "id": "big",
+          "label": "A power is always written with a number.",
+          "correct": false,
+          "feedback": {
+            "explanation": "In $0.9^t$ the power is a letter.",
+            "misconception": "You may have thought of school.",
+            "hint": "What does the large letter stand for?"
+          }
+        },
+        {
+          "id": "root",
+          "label": "There is a root below it.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The root belongs to $d_k$ alone.",
+            "misconception": "You may have looked at the wrong part.",
+            "hint": "What does the large letter stand for?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks how a sign is read. Nothing is calculated."
+      },
+      "whyCorrect": "First look at the large letter: it is a table. Then look for a definition: there is no number called $T$."
+    },
+    {
+      "id": "step.shapes",
+      "type": "story",
+      "prompt": "Which shapes do they have?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: open bracket, n by 64, close bracket times, open bracket, 64 by n, close bracket gives n by n.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "(n \\times 64) \\cdot (64 \\times n) \\text{ gives } n \\times n"
+          }
+        ]
+      },
+      "body": [
+        "The paper uses $d_k = 64$. The values have $64$ entries as well. For a text with $n$ tokens, $Q$, $K$ and $V$ are $n \\times 64$.",
+        "So $QK^T$ is $n \\times n$: one score for each pair of tokens. Dividing and softmax do not change the shape."
+      ]
+    },
+    {
+      "id": "step.shape-rows",
+      "type": "spot-error",
+      "prompt": "A text has $10$ tokens, and the sizes are those of the paper. Which row is wrong?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right) V"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "id": "scores",
+          "latex": "QK^T \\text{ is } 10 \\times 10",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 640,
+                      "den": 64
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 640,
+                      "den": 64
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. The two $64$ meet.",
+            "misconception": "You may have expected a $64$ in the result.",
+            "hint": "Which numbers are left?"
+          }
+        },
+        {
+          "id": "soft",
+          "latex": "\\text{softmax(...) is } 10 \\times 10",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 100,
+                      "den": 10
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 100,
+                      "den": 10
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. Softmax works row by row and keeps the shape.",
+            "misconception": "You may have thought that softmax makes one number.",
+            "hint": "How many shares does each row have?"
+          }
+        },
+        {
+          "id": "mix",
+          "latex": "\\text{the result is } 10 \\times 10",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 100,
+                      "den": 10
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 0,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 640,
+                      "den": 10
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "t"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\text{the result is } 10 \\times 64",
+            "check": {
+              "kind": "symbolic",
+              "expression": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 10,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 64,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "expected": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 100,
+                        "den": 10
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 0,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 640,
+                        "den": 10
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "$10 \\times 10$ meets $10 \\times 64$. The two $10$ in the middle disappear, so each token gets a row with $64$ entries."
+    },
+    {
+      "id": "step.words",
+      "type": "tap-build",
+      "prompt": "Say it in words. Build the order in which it is worked out.",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right) V"
+          }
+        ]
+      },
+      "tokens": [
+        {
+          "id": "compare",
+          "label": "compare queries with keys"
+        },
+        {
+          "id": "divide",
+          "label": "divide by the root"
+        },
+        {
+          "id": "share",
+          "label": "make shares in each row"
+        },
+        {
+          "id": "mix",
+          "label": "mix the values"
+        },
+        {
+          "id": "add",
+          "label": "add the input"
+        }
+      ],
+      "answers": [
+        [
+          "compare",
+          "divide",
+          "share",
+          "mix"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "compare",
+            "share",
+            "divide",
+            "mix"
+          ],
+          "feedback": {
+            "explanation": "The root stands inside the brackets of softmax.",
+            "misconception": "You may have read from left to right.",
+            "hint": "What must be finished before softmax can start?"
+          }
+        },
+        {
+          "order": [
+            "compare",
+            "divide",
+            "share",
+            "mix",
+            "add"
+          ],
+          "feedback": {
+            "explanation": "Adding the input comes later, in another equation.",
+            "misconception": "You may have thought of the whole block.",
+            "hint": "Is there a plus sign in this equation?"
+          }
+        },
+        {
+          "order": [
+            "mix",
+            "compare",
+            "divide",
+            "share"
+          ],
+          "feedback": {
+            "explanation": "The values stand behind the brackets.",
+            "misconception": "You may have started with the last letter.",
+            "hint": "What tells you how much of each value is taken?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the order.",
+        "misconception": "One of the pieces does not belong to this equation.",
+        "hint": "Start inside the innermost brackets, at the top of the fraction."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for an order. Nothing is calculated."
+      },
+      "whyCorrect": "Scores, divided scores, shares, mixed values. One sentence: each token collects from the values, and queries and keys decide how much."
+    },
+    {
+      "id": "step.root",
+      "type": "fill-number",
+      "prompt": "The paper uses $d_k = 64$. By which number are the scores divided?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V. Marked is: the square root of d sub k.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\boxed{\\sqrt{d_k}}}\\right) V"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 64,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$64$ is $d_k$ itself.",
+            "misconception": "You may have overlooked the root.",
+            "hint": "Which number times itself is $64$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 32,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$32$ is half of $64$.",
+            "misconception": "You may have mixed up the root and half.",
+            "hint": "Which number times itself is $64$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4 \\cdot 4$ is only $16$.",
+            "misconception": "You may have taken a root twice.",
+            "hint": "Which number times itself is $64$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the divisor.",
+        "misconception": "You may have used another number.",
+        "hint": "What is the root of $64$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "rat",
+            "num": 64,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$8 \\cdot 8$ is $64$."
+    },
+    {
+      "id": "step.numbers",
+      "type": "story",
+      "prompt": "Try small numbers",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two tables. Scores of one token: 0, 0. Values as rows: 6, 1 and 2, 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "scores",
+            "rows": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$V$",
+            "rows": [
+              [
+                6,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Now one row of the equation, with two tokens. Both scores are $0$. Dividing leaves them $0$, and softmax gives two equal shares: $0.5$ and $0.5$.",
+        "So the token gets half of each value: $[3, 0.5] + [1, 1.5] = [4, 2]$."
+      ]
+    },
+    {
+      "id": "step.mix-one",
+      "type": "fill-number",
+      "prompt": "$d_k = 4$. One token has the scores $2 \\log 3$ and $0$. The values are $[8, 0]$ and $[4, 4]$. What is the first entry of its result?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right) V"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the mean of $8$ and $4$.",
+            "misconception": "You may have given both tokens the same share.",
+            "hint": "What are the scores after dividing by $\\sqrt{4}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 38,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "Here the scores were not divided.",
+            "misconception": "You may have forgotten the root.",
+            "hint": "What is $2 \\log 3$ divided by $\\sqrt{4}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the shares have changed places.",
+            "misconception": "You may have given the larger share to the second token.",
+            "hint": "Which score is larger?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the first entry.",
+        "misconception": "There are three moves: divide, make shares, mix.",
+        "hint": "After dividing, the scores are $\\log 3$ and $0$. Which powers of $e$ do they give?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "div",
+                      "left": {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 2,
+                            "den": 1
+                          },
+                          {
+                            "op": "log",
+                            "arg": {
+                              "op": "rat",
+                              "num": 3,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      },
+                      "right": {
+                        "op": "sqrt",
+                        "arg": {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "op": "rat",
+                    "num": 8,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "div",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "log",
+                        "arg": {
+                          "op": "rat",
+                          "num": 3,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  }
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Divided by $2$, the scores are $\\log 3$ and $0$. The powers are $3$ and $1$, so the shares are $0.75$ and $0.25$. $6 + 1$ is $7$."
+    },
+    {
+      "id": "step.purpose",
+      "type": "story",
+      "prompt": "What is it for?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right) V"
+          }
+        ]
+      },
+      "body": [
+        "With this equation each token collects what it needs from the other tokens. The model needs no other way to pass information between places. That is what the title of the paper says.",
+        "The paper also says why there is a root: without it, large scores push softmax to a place where its slopes are tiny."
+      ]
+    },
+    {
+      "id": "step.no-root",
+      "type": "mcq",
+      "prompt": "A program leaves out the root. $d_k$ is $64$. What happens at the start of training?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V. Marked is: the square root of d sub k.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\operatorname{Attention}(Q, K, V) ="
+          },
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^T}{\\boxed{\\sqrt{d_k}}}\\right) V"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "shape",
+          "label": "The shapes do not fit any more.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Dividing by a number changes no shape.",
+            "misconception": "You may have thought that each part is there for the shapes.",
+            "hint": "How large do scores of long lists get, and what does softmax do then?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Softmax gives one token almost everything, and little is learned.",
+          "correct": true
+        },
+        {
+          "id": "equal",
+          "label": "All tokens get the same share.",
+          "correct": false,
+          "feedback": {
+            "explanation": "That happens with small scores.",
+            "misconception": "You may have turned it around.",
+            "hint": "How large do scores of long lists get, and what does softmax do then?"
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing, the root is only there for tidy numbers.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Softmax reacts strongly to the size of the scores.",
+            "misconception": "You may have thought that all scores shrink together, so nothing changes.",
+            "hint": "How large do scores of long lists get, and what does softmax do then?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a part is for. Nothing is calculated."
+      },
+      "whyCorrect": "The scores spread about $8$ times as wide. Then one share is close to $1$, and the slopes are close to $0$."
+    }
+  ]
+}

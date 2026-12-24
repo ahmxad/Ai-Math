@@ -1,0 +1,862 @@
+{
+  "id": "lesson.missing-lines",
+  "unitId": "unit.papers",
+  "nodeId": "node.missing-lines",
+  "metadata": {
+    "title": "The missing lines",
+    "summary": "What to write between two lines of a paper.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.slopes-for-theta"
+  ],
+  "objectives": [
+    {
+      "id": "objective.missing-lines-1",
+      "statement": "Find the rule that leads from one line to the next"
+    },
+    {
+      "id": "objective.missing-lines-2",
+      "statement": "Say which parts may be left out when the best $\\theta$ is searched"
+    },
+    {
+      "id": "objective.missing-lines-3",
+      "statement": "Test a line with small numbers"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.arg-max",
+    "symbol.brackets",
+    "symbol.distribution",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.theta"
+  ],
+  "aiApplications": [
+    {
+      "title": "Following a paper",
+      "explanation": "Papers about new losses often have five lines in the text and fifty at the end, in the appendix.",
+      "example": "When a jump is too large, look there: the missing lines often stand in the appendix."
+    }
+  ],
+  "bookSectionIds": [
+    "section.missing-lines"
+  ],
+  "steps": [
+    {
+      "id": "step.jump",
+      "type": "story",
+      "prompt": "A jump",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: negative log of a over b equals log of b minus log of a.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "-\\log \\frac{a}{b}"
+          },
+          {
+            "latex": "= \\log b - \\log a"
+          }
+        ]
+      },
+      "body": [
+        "Papers skip lines. The author thinks: “everybody sees this”. Then you sit there and do not see it.",
+        "A jump like this mostly hides one or two rules that you know. Your work is to write the missing line. Nobody is too good for that: authors do it on paper too."
+      ]
+    },
+    {
+      "id": "step.rules",
+      "type": "story",
+      "prompt": "The four usual rules",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with four rows of numbers for a = 2 and b = 3. log of 6 and log 2 plus log 3: 1.79, 1.79. log of two thirds and log 2 minus log 3: minus 0.41, minus 0.41.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "left, right",
+            "rows": [
+              [
+                1.79,
+                1.79
+              ],
+              [
+                -0.41,
+                -0.41
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "First ask: what has changed? Then look for the rule. These come most often: $\\log(ab) = \\log a + \\log b$ and $\\log \\frac{a}{b} = \\log a - \\log b$. The table shows both sides for $a = 2$ and $b = 3$, rounded.",
+        "Two more: $\\log a^k = k \\log a$, and a fixed number may move out of a sum.",
+        "So the missing line above is $-(\\log a - \\log b)$. The minus in front turns both signs."
+      ]
+    },
+    {
+      "id": "step.derive",
+      "type": "tap-build",
+      "prompt": "Softmax gives the chance $p = \\frac{e^s}{Z}$, where $Z$ is the sum of all powers. Build the way from the surprise to the short form.",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: p equals e to the power of s over Z.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "p = \\frac{e^s}{Z}"
+          }
+        ]
+      },
+      "tokens": [
+        {
+          "id": "start",
+          "label": "$-\\log \\frac{e^s}{Z}$"
+        },
+        {
+          "id": "split",
+          "label": "$= -(\\log e^s - \\log Z)$"
+        },
+        {
+          "id": "end",
+          "label": "$= -s + \\log Z$"
+        },
+        {
+          "id": "wrong",
+          "label": "$= -s - \\log Z$"
+        }
+      ],
+      "answers": [
+        [
+          "start",
+          "split",
+          "end"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "start",
+            "split",
+            "wrong"
+          ],
+          "feedback": {
+            "explanation": "The minus in front turns the sign of $\\log Z$ too.",
+            "misconception": "You may have used the minus only once.",
+            "hint": "What is $-(5 - 2)$?"
+          }
+        },
+        {
+          "order": [
+            "start",
+            "end",
+            "split"
+          ],
+          "feedback": {
+            "explanation": "The brackets must be there before they are opened.",
+            "misconception": "You may have changed the last two lines around.",
+            "hint": "Which line still has a bracket?"
+          }
+        },
+        {
+          "order": [
+            "end",
+            "split",
+            "start"
+          ],
+          "feedback": {
+            "explanation": "This is the way back.",
+            "misconception": "You may have started with the shortest line.",
+            "hint": "Which line is the surprise of the chance?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the way.",
+        "misconception": "One of the pieces is wrong and stays over.",
+        "hint": "Start with the surprise. Then split the fraction. Then open the brackets."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the order of the lines. Nothing is calculated."
+      },
+      "whyCorrect": "The logarithm of a fraction is a difference, and $\\log e^s$ is $s$. The minus turns both signs."
+    },
+    {
+      "id": "step.which-rule",
+      "type": "mcq",
+      "prompt": "A paper goes from $\\log(p q^2)$ to $\\log p + 2 \\log q$ in one jump. Which rules are hidden there?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: log of, open bracket, p q squared, close bracket equals log of p plus 2 log of q.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\log(p q^2)"
+          },
+          {
+            "latex": "= \\log p + 2 \\log q"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "sum",
+          "label": "The logarithm of a sum",
+          "correct": false,
+          "feedback": {
+            "explanation": "There is no sum inside the logarithm.",
+            "misconception": "You may have looked at the plus sign on the right.",
+            "hint": "What stands between $p$ and $q^2$?"
+          }
+        },
+        {
+          "id": "product",
+          "label": "Only the logarithm of a product",
+          "correct": false,
+          "feedback": {
+            "explanation": "That gives $\\log p + \\log q^2$. The $2$ still has to come down.",
+            "misconception": "You may have stopped after the first rule.",
+            "hint": "How does the $2$ get in front?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The logarithm of a product, then of a power",
+          "correct": true
+        },
+        {
+          "id": "exp",
+          "label": "The logarithm takes a power of $e$ away, then a product",
+          "correct": false,
+          "feedback": {
+            "explanation": "There is no $e$ in this line.",
+            "misconception": "You may have thought of the example before.",
+            "hint": "What stands between $p$ and $q^2$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the names of rules. Nothing is calculated."
+      },
+      "whyCorrect": "The missing line is $\\log p + \\log q^2$."
+    },
+    {
+      "id": "step.constant",
+      "type": "story",
+      "prompt": "What may be left out",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the arg min, over theta, of, open bracket, 3 L of theta plus 5, close bracket equals the arg min, over theta, of L of theta.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\argmin_\\theta \\left( 3 L(\\theta) + 5 \\right)"
+          },
+          {
+            "latex": "= \\argmin_\\theta L(\\theta)"
+          }
+        ]
+      },
+      "body": [
+        "Papers also leave out parts that do not matter. If you look for the best $\\theta$, a number that is added moves the whole valley up. The lowest place stays where it is.",
+        "The same is true for a fixed factor above zero. In papers you read “plus a constant”: a part without $\\theta$."
+      ]
+    },
+    {
+      "id": "step.drop",
+      "type": "mcq",
+      "prompt": "A paper looks for the best $\\theta$ in $2(\\theta - 1)^2 + a^2 + 7$. Which part may it leave out?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 2, open bracket, theta minus 1, close bracket squared plus a squared plus 7.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "2(\\theta - 1)^2 + a^2 + 7"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "seven",
+          "label": "Only $7$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$a^2$ has no $\\theta$ in it either.",
+            "misconception": "You may have thought that only numbers are constant.",
+            "hint": "Which parts change when $\\theta$ changes?"
+          }
+        },
+        {
+          "id": "square",
+          "label": "$(\\theta - 1)^2$, because it can be $0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This is the only part that says where the best place is.",
+            "misconception": "You may have thought that zero means unimportant.",
+            "hint": "Which parts change when $\\theta$ changes?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "Nothing, or the result is wrong",
+          "correct": false,
+          "feedback": {
+            "explanation": "The smallest value changes, but the best $\\theta$ does not.",
+            "misconception": "You may have thought of $\\min$ and not of $\\argmin$.",
+            "hint": "Which parts change when $\\theta$ changes?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$a^2 + 7$",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which part does not depend on theta. Nothing is calculated."
+      },
+      "whyCorrect": "Neither $a^2$ nor $7$ changes with $\\theta$. The factor $2$ could go as well."
+    },
+    {
+      "id": "step.test",
+      "type": "story",
+      "prompt": "Test a line with numbers",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists for a = 1 and b = 2. Left side: 9. Right side: 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "left",
+            "rows": [
+              [
+                9
+              ]
+            ]
+          },
+          {
+            "label": "right",
+            "rows": [
+              [
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Sometimes you do not find the rule. Then put in small numbers on both sides. Is $(a + b)^2$ the same as $a^2 + b^2$? Take $a = 1$ and $b = 2$: left $9$, right $5$. So it is not.",
+        "One case that does not fit is enough: the line is wrong. A case that fits is no proof, but it is a good sign. Avoid $0$ and $1$ for all letters: with them, too much fits by chance."
+      ]
+    },
+    {
+      "id": "step.square",
+      "type": "mcq",
+      "prompt": "A paper replaces $(a + b)^2$ by something else. Which one is right? Test it with numbers.",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: open bracket, a plus b, close bracket squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "(a + b)^2"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "two",
+          "label": "$2(a + b)$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "For $a = 1$ and $b = 2$ this is $6$, and the left side is $9$.",
+            "misconception": "You may have read the square as “times $2$”.",
+            "hint": "What is $3^2$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$a^2 + 2ab + b^2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "a"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "b"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "sum",
+          "label": "$a^2 + ab + b^2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "a"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "b"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "For $a = 1$ and $b = 2$ this is $7$, and the left side is $9$.",
+            "misconception": "You may have counted $ab$ only once.",
+            "hint": "Work out both sides for $a = 1$ and $b = 2$."
+          }
+        },
+        {
+          "id": "product",
+          "label": "$a^2 b^2$",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "a"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "b"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "For $a = 1$ and $b = 2$ this is $4$, and the left side is $9$.",
+            "misconception": "You may have used the rule for a product.",
+            "hint": "Work out both sides for $a = 1$ and $b = 2$."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "pow",
+            "base": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "a"
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "a"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "a"
+                  },
+                  {
+                    "op": "var",
+                    "name": "b"
+                  }
+                ]
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "var",
+                  "name": "b"
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "For $a = 1$ and $b = 2$: $1 + 4 + 4 = 9$. $(a + b)(a + b)$ gives $a^2$, $ab$, $ba$ and $b^2$."
+    },
+    {
+      "id": "step.error",
+      "type": "spot-error",
+      "prompt": "Somebody filled in the missing lines. $p$ and $q$ are chances above zero. Which row is wrong?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: L equals negative log of, open bracket, p q, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "L = -\\log(pq)"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "id": "split",
+          "latex": "-\\log(pq) = -(\\log p + \\log q)",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "p"
+                    },
+                    {
+                      "op": "var",
+                      "name": "q"
+                    }
+                  ]
+                }
+              }
+            },
+            "expected": {
+              "op": "neg",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "var",
+                      "name": "p"
+                    }
+                  },
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "var",
+                      "name": "q"
+                    }
+                  }
+                ]
+              }
+            },
+            "positive": [
+              "p",
+              "q"
+            ]
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. A product becomes a sum.",
+            "misconception": "You may have expected a product of logarithms.",
+            "hint": "What does the logarithm do with a product?"
+          }
+        },
+        {
+          "id": "open",
+          "latex": "-(\\log p + \\log q) = -\\log p + \\log q",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "var",
+                      "name": "p"
+                    }
+                  },
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "var",
+                      "name": "q"
+                    }
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "neg",
+                  "arg": {
+                    "op": "log",
+                    "arg": {
+                      "op": "var",
+                      "name": "p"
+                    }
+                  }
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "q"
+                  }
+                }
+              ]
+            },
+            "positive": [
+              "p",
+              "q"
+            ]
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "-(\\log p + \\log q) = -\\log p - \\log q",
+            "check": {
+              "kind": "symbolic",
+              "expression": {
+                "op": "neg",
+                "arg": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "log",
+                      "arg": {
+                        "op": "var",
+                        "name": "p"
+                      }
+                    },
+                    {
+                      "op": "log",
+                      "arg": {
+                        "op": "var",
+                        "name": "q"
+                      }
+                    }
+                  ]
+                }
+              },
+              "expected": {
+                "op": "sub",
+                "left": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "log",
+                    "arg": {
+                      "op": "var",
+                      "name": "p"
+                    }
+                  }
+                },
+                "right": {
+                  "op": "log",
+                  "arg": {
+                    "op": "var",
+                    "name": "q"
+                  }
+                }
+              },
+              "positive": [
+                "p",
+                "q"
+              ]
+            }
+          }
+        },
+        {
+          "id": "turn",
+          "latex": "-\\log p = \\log \\frac{1}{p}",
+          "check": {
+            "kind": "symbolic",
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "p"
+                }
+              }
+            },
+            "expected": {
+              "op": "log",
+              "arg": {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                "right": {
+                  "op": "var",
+                  "name": "p"
+                }
+              }
+            },
+            "positive": [
+              "p",
+              "q"
+            ]
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. $\\log 1$ is $0$, so only $-\\log p$ is left.",
+            "misconception": "You may have thought that a minus cannot become a fraction.",
+            "hint": "What is $\\log 1 - \\log p$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "The minus in front of the bracket turns both signs, also the one of $\\log q$."
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "id": "lesson.slopes-for-theta",
+  "unitId": "unit.papers",
+  "nodeId": "node.slopes-for-theta",
+  "metadata": {
+    "title": "Slopes for which letter?",
+    "summary": "The small letter below the gradient sign.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.order-matters"
+  ],
+  "objectives": [
+    {
+      "id": "objective.slopes-for-theta-1",
+      "statement": "Read $\\nabla_\\theta L$"
+    },
+    {
+      "id": "objective.slopes-for-theta-2",
+      "statement": "Say how many entries it has"
+    },
+    {
+      "id": "objective.slopes-for-theta-3",
+      "statement": "Say what stays fixed when only a part of a model is trained"
+    }
+  ],
+  "introducesSymbolId": "symbol.gradient-for",
+  "usesSymbolIds": [
+    "symbol.becomes",
+    "symbol.brackets",
+    "symbol.dot-product",
+    "symbol.dot",
+    "symbol.drawn",
+    "symbol.equals",
+    "symbol.expected",
+    "symbol.function",
+    "symbol.gradient",
+    "symbol.index",
+    "symbol.learning-rate",
+    "symbol.loss",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.theta-now",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Training only a part",
+      "explanation": "A large model can learn a new task while most of its weights are frozen.",
+      "example": "A paper then writes the gradient with the letters of the small new part only. This saves much memory. You will read such a paper soon."
+    }
+  ],
+  "bookSectionIds": [
+    "section.slopes-for-theta"
+  ],
+  "steps": [
+    {
+      "id": "step.two",
+      "type": "story",
+      "prompt": "Two letters, two slopes",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow from zero: 3 right, 2 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 6
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 2,
+            "label": "$\\nabla f$"
+          }
+        ]
+      },
+      "body": [
+        "Take the function $f(w, x) = w \\cdot x$ at $w = 2$ and $x = 3$. If only $w$ changes, the slope is $3$. If only $x$ changes, the slope is $2$.",
+        "The full gradient holds both slopes: $[3, 2]$. But in training, $x$ is data. Nobody wants to change it."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "Only the letter below",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the gradient, for w, of f.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\nabla_w f"
+          }
+        ]
+      },
+      "body": [
+        "A small letter below $\\nabla$ says which letter may change. All others are treated as fixed numbers.",
+        "So $\\nabla_w f$ is $3$ in the example. Read it aloud: the gradient of f for w. If the letter is a list, the result is a list with as many entries."
+      ]
+    },
+    {
+      "id": "step.for-w",
+      "type": "fill-number",
+      "prompt": "$f(w, x) = w \\cdot x^2$. What is $\\nabla_w f$ at $w = 4$ and $x = 3$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: f of the point w, x equals w times x squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "f(w, x) = w \\cdot x^2"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ is the slope for $x$.",
+            "misconception": "You may have let $x$ change.",
+            "hint": "Which letter stands below the sign?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$36$ is the value of $f$.",
+            "misconception": "You may have put in the numbers without taking a slope.",
+            "hint": "How much does $f$ grow when $w$ grows by $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the slope of $x^2$.",
+            "misconception": "You may have worked with $x$ alone.",
+            "hint": "Which letter stands below the sign?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for $w$.",
+        "misconception": "$x$ is fixed here, so $x^2$ is a fixed number.",
+        "hint": "$f$ is $w$ times a number. What is its slope?"
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "x"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "at": {
+          "x": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$x^2$ is $9$, so $f = 9w$, and its slope is $9$."
+    },
+    {
+      "id": "step.entries",
+      "type": "fill-number",
+      "prompt": "$\\theta$ has $5$ entries and the input $x$ has $3$. $L(\\theta, x)$ is one number. How many entries does $\\nabla_\\theta L(\\theta, x)$ have?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the gradient, for theta, of L of the point theta, x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\nabla_\\theta L(\\theta, x)"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ counts the slopes for both letters.",
+            "misconception": "You may have thought of the full gradient.",
+            "hint": "Which letter stands below the sign?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ would be the slopes for $x$.",
+            "misconception": "You may have taken the wrong letter.",
+            "hint": "Which letter stands below the sign?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$L$ is one number, but it has a slope for each weight.",
+            "misconception": "You may have given the shape of $L$.",
+            "hint": "How many numbers in $\\theta$ can change?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of entries.",
+        "misconception": "There is one slope for each number that may change.",
+        "hint": "Count the entries of the letter below the sign."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "There is one slope for each entry of $\\theta$."
+    },
+    {
+      "id": "step.expected",
+      "type": "story",
+      "prompt": "A gradient of a mean",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the gradient, for theta, of the expected value, where x is drawn from curly D, of L of the point theta, x equals the expected value, where x is drawn from curly D, of the gradient, for theta, of L of the point theta, x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\nabla_\\theta \\mathbb{E}_{x \\sim \\mathcal{D}}[L(\\theta, x)] ="
+          },
+          {
+            "latex": "\\mathbb{E}_{x \\sim \\mathcal{D}}[\\nabla_\\theta L(\\theta, x)]"
+          }
+        ]
+      },
+      "body": [
+        "The slope of a mean is the mean of the slopes. So the sign may move into the brackets, and papers do this without a word.",
+        "It has one condition: the data must not depend on $\\theta$. If the model itself draws $x$, this step is not allowed."
+      ]
+    },
+    {
+      "id": "step.mean",
+      "type": "fill-number",
+      "prompt": "For one weight, three examples give the slopes $2$, $-4$ and $8$. What is the slope of their mean loss for this weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the sum of the slopes.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "How many examples share the loss?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "Here the minus sign got lost.",
+            "misconception": "You may have added $4$.",
+            "hint": "What is $2 - 4 + 8$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is the largest slope.",
+            "misconception": "You may have taken only one example.",
+            "hint": "What happens to a sum of losses when you take the slope?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope of the mean.",
+        "misconception": "The slope of a mean is the mean of the slopes.",
+        "hint": "Add the three slopes with their signs. Divide by $3$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              },
+              {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$2 - 4 + 8$ is $6$, and $6$ divided by $3$ is $2$."
+    },
+    {
+      "id": "step.frozen",
+      "type": "story",
+      "prompt": "Some weights stay fixed",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: y equals W sub 0 x plus B x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "y = W_0 x + Bx"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "W_0",
+            "meaning": "trained before, stays fixed"
+          },
+          {
+            "latex": "B",
+            "meaning": "new, is trained"
+          }
+        ]
+      },
+      "body": [
+        "The letter below can also name only a part of the weights. With $\\nabla_B L$, only $B$ gets slopes.",
+        "$W_0$ is used to work out $y$, but no move changes it. Papers say: $W_0$ is frozen."
+      ]
+    },
+    {
+      "id": "step.update",
+      "type": "mcq",
+      "prompt": "$W_0$ is frozen, and only $B$ is trained. Which line is the move?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: y equals W sub 0 x plus B x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "y = W_0 x + Bx"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "w",
+          "label": "$W_0 \\leftarrow W_0 - \\eta \\nabla_{W_0} L$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This line changes $W_0$.",
+            "misconception": "You may have mixed up the two tables.",
+            "hint": "Which letter may stand on the left of the arrow?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$B \\leftarrow B - \\eta \\nabla_B L$",
+          "correct": true
+        },
+        {
+          "id": "mixed",
+          "label": "$B \\leftarrow B - \\eta \\nabla_x L$",
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the slopes for the input.",
+            "misconception": "You may have overlooked the small letter.",
+            "hint": "For which letter are the slopes needed?"
+          }
+        },
+        {
+          "id": "all",
+          "label": "$B \\leftarrow B - \\eta \\nabla_{W_0} L$",
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the slopes for $W_0$, but $B$ is moved.",
+            "misconception": "You may have looked only at the left side.",
+            "hint": "For which letter are the slopes needed?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which letters fit together. Nothing is calculated."
+      },
+      "whyCorrect": "What moves needs its own slopes. So $B$ stands on the left and below the sign."
+    },
+    {
+      "id": "step.place",
+      "type": "story",
+      "prompt": "For theta, at a place",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the gradient, for theta, of L of, open bracket, theta sub t minus 1, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\nabla_\\theta L(\\theta_{t-1})"
+          }
+        ]
+      },
+      "body": [
+        "Here $\\theta$ comes twice, with two jobs. Below the sign it says which letter may change. In the brackets stands the place where the slope is taken: the weights after move $t - 1$.",
+        "First take the slope as a rule. Then put in the place."
+      ]
+    },
+    {
+      "id": "step.at-place",
+      "type": "fill-number",
+      "prompt": "$L(w) = w^2$. The weight was $w_1 = 5$ and is now $w_2 = 3$. What is $\\nabla_w L(w_2)$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the gradient, for w, of L of w sub 2.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\nabla_w L(w_2)"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the slope at $w_1$.",
+            "misconception": "You may have taken the old place.",
+            "hint": "Which number stands in the brackets?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the loss at this place.",
+            "misconception": "You may have put in the number without taking a slope.",
+            "hint": "What is the derivative of $w^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the slope at $w = 1$.",
+            "misconception": "You may have read the small $2$ or the exponent as the result.",
+            "hint": "Which number is $w_2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope.",
+        "misconception": "You may have mixed up the two jobs of $w$.",
+        "hint": "The derivative of $w^2$ is $2w$. Which number goes in?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "at": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The derivative is $2w$, and at $w_2 = 3$ it is $6$."
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "id": "lesson.under-the-e",
+  "unitId": "unit.papers",
+  "nodeId": "node.under-the-e",
+  "metadata": {
+    "title": "What stands under the E",
+    "summary": "Who is drawn, from where, and in which order.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.in-proportion"
+  ],
+  "objectives": [
+    {
+      "id": "objective.under-the-e-1",
+      "statement": "Say what is drawn below an $\\mathbb{E}$"
+    },
+    {
+      "id": "objective.under-the-e-2",
+      "statement": "Work out an expected value over a small data set"
+    },
+    {
+      "id": "objective.under-the-e-3",
+      "statement": "Say how a program guesses an expected value"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.drawn",
+    "symbol.equals",
+    "symbol.example-number",
+    "symbol.expected",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.given",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.sum",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "The goal of a whole paper",
+      "explanation": "The goal of training mostly stands in one line with an E: the mean loss over all data.",
+      "example": "$\\mathbb{E}_{x \\sim \\mathcal{D}}[L(x, \\theta)]$ in the paper is a mean over some examples in the program, for each move."
+    }
+  ],
+  "bookSectionIds": [
+    "section.under-the-e"
+  ],
+  "steps": [
+    {
+      "id": "step.recall",
+      "type": "story",
+      "prompt": "The mean in the long run",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "A chart of three outcomes. 1: 0.5, 2: 0.25, 4: 0.25.",
+        "interactive": true,
+        "outcomes": [
+          {
+            "label": "1",
+            "probability": 0.5
+          },
+          {
+            "label": "2",
+            "probability": 0.25
+          },
+          {
+            "label": "4",
+            "probability": 0.25
+          }
+        ]
+      },
+      "body": [
+        "Draw one of these numbers, again and again. The mean of what you draw gets close to $1 \\cdot 0.5 + 2 \\cdot 0.25 + 4 \\cdot 0.25 = 2$.",
+        "This is the expected value. Below the E stands what is drawn, and from where."
+      ],
+      "latex": "\\mathbb{E}_{x \\sim p}[x] = 2"
+    },
+    {
+      "id": "step.pairs",
+      "type": "story",
+      "prompt": "Drawing from data",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where the pair x, y is drawn from curly D, of y minus x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{(x, y) \\sim \\mathcal{D}}[y - x]"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "\\mathcal{D}",
+            "meaning": "the data: a set of pairs"
+          }
+        ]
+      },
+      "body": [
+        "In papers, things are often drawn from the data. Then each pair has the same chance.",
+        "Read it aloud: the expected value, where the pair x, y is drawn from D, of y minus x. In short: the mean of $y - x$ over the data."
+      ]
+    },
+    {
+      "id": "step.data-mean",
+      "type": "fill-number",
+      "prompt": "$\\mathcal{D} = \\{(1, 4), (3, 3), (2, 8)\\}$, and each pair has the same chance. What is the expected value?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where the pair x, y is drawn from curly D, of y minus x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{(x, y) \\sim \\mathcal{D}}[y - x]"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the sum.",
+            "misconception": "You may have forgotten that each pair has the chance $\\frac{1}{3}$.",
+            "hint": "How many pairs are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the mean of all $y$.",
+            "misconception": "You may have forgotten to take $x$ away.",
+            "hint": "What stands in the square brackets?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ belongs to the last pair.",
+            "misconception": "You may have taken the largest one.",
+            "hint": "What do the other two pairs give?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected value.",
+        "misconception": "You may have left out a pair, also the one that gives $0$.",
+        "hint": "Work out $y - x$ for each pair. Then take the mean."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The pairs give $3$, $0$ and $6$. $9$ divided by $3$ is $3$."
+    },
+    {
+      "id": "step.order",
+      "type": "story",
+      "prompt": "One after the other",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where x is drawn from curly D, y is drawn from p of y given x, of r.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{x \\sim \\mathcal{D}, \\; y \\sim p(y \\mid x)}[r]"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "r",
+            "meaning": "a score for the pair $x$ and $y$"
+          }
+        ]
+      },
+      "body": [
+        "A comma below the E separates two draws. Read them from left to right.",
+        "First a question $x$ is drawn from the data. Then an answer $y$ is drawn from $p(y \\mid x)$, so it depends on the question. The score of both goes into the mean."
+      ]
+    },
+    {
+      "id": "step.average",
+      "type": "mcq",
+      "prompt": "$\\mathcal{D}$ is a set of questions, and $p(y \\mid x)$ is a chatbot. Over what is the mean taken here?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where x is drawn from curly D, y is drawn from p of y given x, of r.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{x \\sim \\mathcal{D}, \\; y \\sim p(y \\mid x)}[r]"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "fixed",
+          "label": "Over all questions, each with the right answer from the data",
+          "correct": false,
+          "feedback": {
+            "explanation": "$y$ is not drawn from $\\mathcal{D}$.",
+            "misconception": "You may have thought of pairs.",
+            "hint": "What stands behind the second wave?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Over questions from the data, with answers that the chatbot gives",
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "Over many answers that the chatbot gives to one single question",
+          "correct": false,
+          "feedback": {
+            "explanation": "The question is drawn too.",
+            "misconception": "You may have overlooked the first part.",
+            "hint": "What stands behind the first wave?"
+          }
+        },
+        {
+          "id": "models",
+          "label": "Over many chatbots",
+          "correct": false,
+          "feedback": {
+            "explanation": "There is only one $p$.",
+            "misconception": "You may have looked for something that is not there.",
+            "hint": "Which two letters are drawn?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what is drawn. Nothing is calculated."
+      },
+      "whyCorrect": "$x$ comes from the data, and $y$ comes from the chatbot. So the mean changes when the chatbot changes."
+    },
+    {
+      "id": "step.short",
+      "type": "story",
+      "prompt": "Only a letter below",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where t, of t squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_t[t^2]"
+          }
+        ]
+      },
+      "body": [
+        "Sometimes only a letter stands there, or nothing at all. Then the text says from where it is drawn: “$t$ is drawn evenly from $1$ to $4$”.",
+        "Evenly means: each one has the same chance. So look for the sentence that belongs to the letter."
+      ]
+    },
+    {
+      "id": "step.even",
+      "type": "fill-number",
+      "prompt": "$t$ is drawn evenly from $1$, $2$, $3$ and $4$. What is $\\mathbb{E}_t[t^2]$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 15,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ is the sum of the four squares.",
+            "misconception": "You may have forgotten the chances.",
+            "hint": "Which chance does each $t$ have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$6.25$ is the square of the mean.",
+            "misconception": "You may have squared at the end.",
+            "hint": "What stands in the brackets: $t$ or $t^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$2.5$ is the mean of $t$.",
+            "misconception": "You may have overlooked the square.",
+            "hint": "What stands in the brackets?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected value.",
+        "misconception": "Each of the four squares counts one quarter.",
+        "hint": "Square first. Then take the mean."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 15,
+          "den": 2
+        }
+      },
+      "whyCorrect": "$1 + 4 + 9 + 16$ is $30$, and a quarter of it is $7.5$."
+    },
+    {
+      "id": "step.guess",
+      "type": "story",
+      "prompt": "How a program does it",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where x is drawn from p, of f of x is about 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{x \\sim p}[f(x)] \\approx"
+          },
+          {
+            "latex": "\\frac{1}{n} \\sum_{i=1}^{n} f(x^{(i)})"
+          }
+        ]
+      },
+      "body": [
+        "Nobody can go through all possible pictures or texts. So a program draws $n$ examples and takes their mean.",
+        "This is a guess for the expected value. In a paper you see the E, and in the program a mean over a batch."
+      ]
+    },
+    {
+      "id": "step.batch",
+      "type": "fill-number",
+      "prompt": "A program draws four examples from $p$. $f$ gives $4$, $10$, $1$ and $5$ for them. What is its guess for $\\mathbb{E}_{x \\sim p}[f(x)]$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\frac{1}{n} \\sum_{i=1}^{n} f(x^{(i)})"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is the sum.",
+            "misconception": "You may have forgotten the fraction in front.",
+            "hint": "What is $n$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the largest value.",
+            "misconception": "You may have mixed up mean and maximum.",
+            "hint": "What does the formula do with all four numbers?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the guess.",
+        "misconception": "You may have left out one of the numbers.",
+        "hint": "Add the four numbers. Divide by $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$20$ divided by $4$ is $5$."
+    },
+    {
+      "id": "step.better",
+      "type": "mcq",
+      "prompt": "Another batch of four examples gives $7$ and not $5$. What should you think?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where x is drawn from p, of f of x is about 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{x \\sim p}[f(x)] \\approx"
+          },
+          {
+            "latex": "\\frac{1}{n} \\sum_{i=1}^{n} f(x^{(i)})"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "wrong",
+          "label": "One of the two calculations is wrong.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both can be right. The examples were different ones.",
+            "misconception": "You may have thought that a mean is always the same.",
+            "hint": "What was drawn anew?"
+          }
+        },
+        {
+          "id": "changed",
+          "label": "The expected value has changed between the first batch and the second.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$p$ and $f$ are the same as before.",
+            "misconception": "You may have mixed up the guess and the true value.",
+            "hint": "Which of the two depends on the batch?"
+          }
+        },
+        {
+          "id": "last",
+          "label": "The newer one is the better one.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Both batches have the same size.",
+            "misconception": "You may have thought that later means better.",
+            "hint": "What would make a guess more exact?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Both are guesses, and more examples would bring them closer together.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks about guesses and true values. Nothing is calculated."
+      },
+      "whyCorrect": "Each batch is a new draw. With larger batches, the guesses usually lie closer together."
+    }
+  ]
+}

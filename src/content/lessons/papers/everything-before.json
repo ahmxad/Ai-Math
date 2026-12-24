@@ -1,0 +1,547 @@
+{
+  "id": "lesson.everything-before",
+  "unitId": "unit.papers",
+  "nodeId": "node.everything-before",
+  "metadata": {
+    "title": "Everything before",
+    "summary": "A short sign for the text so far.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.sums-over-sets"
+  ],
+  "objectives": [
+    {
+      "id": "objective.everything-before-1",
+      "statement": "Read $x_{<t}$ and $x_{2:4}$"
+    },
+    {
+      "id": "objective.everything-before-2",
+      "statement": "Say what is known in $p(y_t \\mid x, y_{<t})$"
+    },
+    {
+      "id": "objective.everything-before-3",
+      "statement": "Work out the chance of an answer, token by token"
+    }
+  ],
+  "introducesSymbolId": "symbol.before",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.given",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.model",
+    "symbol.plus",
+    "symbol.product",
+    "symbol.size",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "How a chatbot is described",
+      "explanation": "Papers about language models write the whole work of the model with this one sign.",
+      "example": "$p_\\theta(x_t \\mid x_{<t})$ says: a model with the weights $\\theta$ gives chances for token $t$, and it has read all tokens before it."
+    }
+  ],
+  "bookSectionIds": [
+    "section.everything-before"
+  ],
+  "steps": [
+    {
+      "id": "step.so-far",
+      "type": "story",
+      "prompt": "The text so far",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with four numbers of tokens: 1, 3, 2, 5.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                1,
+                3,
+                2,
+                5
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "body": [
+        "A text is a list of tokens. A model that writes token $4$ may use the tokens $1$, $2$ and $3$.",
+        "In a formula you could write $x_1, x_2, \\dots, x_{t-1}$ each time. Papers have a shorter way."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "Smaller than t",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: x before 4 equals the vector x sub 1, x sub 2, x sub 3.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "x_{<4} = [x_1, x_2, x_3]"
+          }
+        ]
+      },
+      "body": [
+        "Below the letter stands a condition: all places smaller than $4$. Place $4$ itself does not belong to it.",
+        "Read it aloud: x before four. With a letter, $x_{<t}$ is everything before place $t$."
+      ]
+    },
+    {
+      "id": "step.words",
+      "type": "mcq",
+      "prompt": "The text is “the cat sat on the mat”, with one token for each word. What is $x_{<4}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "at",
+          "label": "“the cat sat on”",
+          "correct": false,
+          "feedback": {
+            "explanation": "This also holds token $4$.",
+            "misconception": "You may have read the sign as “up to $4$”.",
+            "hint": "Is $4$ smaller than $4$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "“the cat sat”",
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "“sat”",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is only the last token before place $4$.",
+            "misconception": "You may have looked for a single token.",
+            "hint": "How many places are smaller than $4$?"
+          }
+        },
+        {
+          "id": "after",
+          "label": "“the mat”",
+          "correct": false,
+          "feedback": {
+            "explanation": "These tokens come later.",
+            "misconception": "You may have turned the sign around.",
+            "hint": "Which places are smaller than $4$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for a part of a text. Nothing is calculated."
+      },
+      "whyCorrect": "The places $1$, $2$ and $3$ are smaller than $4$."
+    },
+    {
+      "id": "step.first",
+      "type": "fill-number",
+      "prompt": "How many tokens does $x_{<1}$ hold?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 0,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then place $1$ would be before itself.",
+            "misconception": "You may have counted the token that comes next.",
+            "hint": "Is there a place smaller than $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of tokens.",
+        "misconception": "You may have thought that there is always something before.",
+        "hint": "Which places are smaller than $1$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Nothing comes before the first token. The list is empty, and papers use this without saying it."
+    },
+    {
+      "id": "step.range",
+      "type": "story",
+      "prompt": "From here to there",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: x sub 2 to 4 equals the vector x sub 2, x sub 3, x sub 4.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "x_{2:4} = [x_2, x_3, x_4]"
+          }
+        ]
+      },
+      "body": [
+        "A colon gives two ends. In papers, both ends mostly belong to it. Read it aloud: x two to four.",
+        "Be careful in programs: there the last place is often left out."
+      ]
+    },
+    {
+      "id": "step.range-sum",
+      "type": "fill-number",
+      "prompt": "$x = [3, 8, 1, 6, 2]$. Both ends belong to the part. What is the sum of $x_{2:4}$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with five numbers: 3, 8, 1, 6, 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                3,
+                8,
+                1,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 15,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $8 + 1$.",
+            "misconception": "You may have left out the last place.",
+            "hint": "Does place $4$ belong to it?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $3 + 8 + 1$.",
+            "misconception": "You may have started at place $1$.",
+            "hint": "Which entry stands at place $2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $8 + 6$.",
+            "misconception": "You may have taken only the two ends.",
+            "hint": "Which places lie from $2$ to $4$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the sum.",
+        "misconception": "You may have taken other places.",
+        "hint": "Write down the entries at the places $2$, $3$ and $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 15,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The part is $[8, 1, 6]$."
+    },
+    {
+      "id": "step.given",
+      "type": "story",
+      "prompt": "Two things that are known",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: p of y sub t given x and y before t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "p(y_t \\mid x, y_{<t})"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "x",
+            "meaning": "the question"
+          },
+          {
+            "latex": "y",
+            "meaning": "the answer"
+          }
+        ]
+      },
+      "body": [
+        "Behind the upright line stands what is known. Here it is two things: the whole question $x$, and the answer up to now, $y_{<t}$.",
+        "Read it aloud: p of y t, given x and y before t. It is the chance of the next token of the answer."
+      ]
+    },
+    {
+      "id": "step.meaning",
+      "type": "mcq",
+      "prompt": "The question is “Who calls?” The answer is “Leo calls Mia”, with one token for each word. What is $p(y_3 \\mid x, y_{<3})$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: p of y sub t given x and y before t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "p(y_t \\mid x, y_{<t})"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "all",
+          "label": "The chance of the whole answer",
+          "correct": false,
+          "feedback": {
+            "explanation": "$y_3$ is one token.",
+            "misconception": "You may have overlooked the small number.",
+            "hint": "Which token does $y_3$ stand for?"
+          }
+        },
+        {
+          "id": "question",
+          "label": "The chance of the question",
+          "correct": false,
+          "feedback": {
+            "explanation": "The question stands behind the line. It is known.",
+            "misconception": "You may have mixed up the two sides of the line.",
+            "hint": "What stands in front of the line?"
+          }
+        },
+        {
+          "id": "two",
+          "label": "The chance of “Leo calls”, when “Mia” is known",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the two sides have changed places.",
+            "misconception": "You may have read the line from right to left.",
+            "hint": "What stands behind the line?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The chance of “Mia”, when the question and “Leo calls” are known",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks how a formula is read. Nothing is calculated."
+      },
+      "whyCorrect": "$y_3$ is “Mia”. Known are the question and the first two tokens of the answer."
+    },
+    {
+      "id": "step.whole",
+      "type": "story",
+      "prompt": "The whole answer",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: p of y given x equals the product from t equals 1 to the size of y of p of y sub t given x and y before t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "p(y \\mid x) = \\prod_{t=1}^{\\lvert y \\rvert} p(y_t \\mid x, y_{<t})"
+          }
+        ]
+      },
+      "body": [
+        "Token after token, the chances are multiplied. The product goes up to the last token, so it stops at $\\lvert y \\rvert$.",
+        "You know this rule from level 3. The new sign makes it short enough for one line."
+      ]
+    },
+    {
+      "id": "step.product",
+      "type": "fill-number",
+      "prompt": "An answer has three tokens. Their chances, each with everything before it known, are $0.5$, $0.8$ and $0.5$. What is the chance of the whole answer?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 5
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "A chance is never above $1$.",
+            "misconception": "You may have added the chances.",
+            "hint": "What does the sign $\\prod$ ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "That is the mean of the three chances.",
+            "misconception": "You may have thought of the mean loss.",
+            "hint": "What does the sign $\\prod$ ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "That is the chance of the first two tokens.",
+            "misconception": "You may have stopped too early.",
+            "hint": "What is $\\lvert y \\rvert$ here?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of the answer.",
+        "misconception": "You may have left out a token.",
+        "hint": "Multiply all three chances."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 5
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 5
+        }
+      },
+      "whyCorrect": "$0.5 \\cdot 0.8$ is $0.4$, and half of it is $0.2$."
+    }
+  ]
+}
