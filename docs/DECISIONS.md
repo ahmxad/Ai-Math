@@ -104,7 +104,7 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Its 146 weights are small whole numbers, found by a search and chosen for clear roles, not by training.** The lessons say so.
   Every output of a head and every hidden neuron has a job that can be said in one sentence. Taking away any part makes the loss worse.
 - **The picture is live.** A lesson names a text and tables, never numbers. A test compares all tables with a reference from a second program
-  (numpy), and another one compares the numbers in the texts of the lessons with the model.
+  (numpy), and another one compares the description of every picture with the model.
 - **The norm comes after each addition, as in the first transformer.** So each lesson can add a part behind the others, without changing the
   numbers before it, and level 7 reads the same paper. Most newer models put the norm first; one lesson says so.
 - **The vectors for the places come right after the embeddings**, before attention and not after it. Otherwise all numbers of the attention

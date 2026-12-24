@@ -21,7 +21,9 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/\\sigma\^2/g, '\\variance'],
   // With an input behind it, sigma is the sigmoid.
   [/\\sigma(?=['(])/g, '\\sigmoid'],
-  [/\\operatorname\{softmax\}/g, '\\softmax'],
+  // A name written in upright letters is one sign: its letters say nothing.
+  [/\\operatorname\{(\w+)\}/g, '\\$1'],
+  [/\\mathbb\{E\}/g, '\\expected'],
   [/\\mathcal\{B\}/g, '\\batch'],
   [/\\hat\{y\}/g, '\\prediction'],
 ];
