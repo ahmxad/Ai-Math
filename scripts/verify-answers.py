@@ -8,8 +8,10 @@ through a fixed table of operations; content is never evaluated as code.
 """
 
 import json
+import os
 import random
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -402,14 +404,26 @@ def questions(content):
                     yield path, chapter["unitId"], section["id"], f"blocks/{index}", verify_example, block
 
 
+def attempt(job):
+    """Runs one verifier. Returns the number of verified answers, and what went wrong."""
+    verify, data = job
+    try:
+        return verify(data), None
+    except Exception as error:  # Whatever goes wrong, report it and keep checking the rest.
+        return 0, str(error) if isinstance(error, (SpecError, Mismatch)) else f"{type(error).__name__}: {error}"
+
+
 def verify_content(content, strict):
     verified = failures = 0
-    for path, unit_id, lesson_id, question_id, verify, data in questions(content):
-        try:
-            verified += verify(data)
-        except Exception as error:  # Whatever goes wrong, report it and keep checking the rest.
+    asked = list(questions(content))
+    # Each question stands alone, so they are shared between the cores. `imap` keeps their order.
+    with Pool(min(4, os.cpu_count() or 1)) as pool:
+        results = pool.imap(attempt, [(verify, data) for *_, verify, data in asked], chunksize=4)
+        for (path, unit_id, lesson_id, question_id, *_), (count, reason) in zip(asked, results):
+            verified += count
+            if reason is None:
+                continue
             failures += 1
-            reason = str(error) if isinstance(error, (SpecError, Mismatch)) else f"{type(error).__name__}: {error}"
             print(
                 f"error {path.relative_to(content)}\n"
                 f"  unit {unit_id}, lesson {lesson_id}, question {question_id}\n"
