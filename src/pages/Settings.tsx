@@ -87,7 +87,7 @@ function Start() {
               </>
             )}
           </Show>{' '}
-          Every lesson stays open.
+          Every lesson stays open, and finished lessons stay finished.
         </p>
         <div class="mt-4 grid gap-3">
           <a href={links.placement} class="button button-quiet">
@@ -95,7 +95,7 @@ function Start() {
           </a>
           <Show when={chosen()}>
             <button type="button" class="button button-quiet" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
-              Start from the beginning
+              Suggest the first lesson again
             </button>
           </Show>
         </div>

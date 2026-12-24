@@ -61,7 +61,7 @@ No empty, loading or error state.
 | Part | States |
 |---|---|
 | Colours | One of three is chosen |
-| Where you start | First lesson; a chosen lesson, then with *Start from the beginning* |
+| Where you start | First lesson; a chosen lesson, then with *Suggest the first lesson again* |
 | Your progress: storage | Nothing said; the browser has agreed to keep the data; the device is almost out of space. Loading: nothing is shown until the browser has answered |
 | Restore a backup | Nothing chosen; error: not a backup, damaged, or from a newer version; found: compare and *Replace* or *Keep*; done: "Your progress was restored"; saving failed: the notice at the top |
 | Offline and private | Text, link to the install guide |

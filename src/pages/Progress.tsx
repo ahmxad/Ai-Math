@@ -31,6 +31,10 @@ export function Progress() {
           <Fact name="Days in a row">{row()}. A day off does not end it.</Fact>
         </Show>
       </dl>
+      <p class="mt-3 text-base text-muted">
+        You get points for finished lessons and for answers that are right on the first try. They open nothing: everything is open
+        already.
+      </p>
       <Badges title="Your badges" badges={earned()} empty="You get the first badge for your first lesson." />
       <Show when={open().length > 0}>
         <Badges title="Still to get" badges={open()} />
