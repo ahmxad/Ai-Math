@@ -54,6 +54,8 @@ test('formulas are read the way a teacher reads them', () => {
     ['P(\\text{rain}) = 0.3', 'P of rain equals 0.3'],
     ['p(x \\mid y)', 'p of x given y'],
     ['P(A, B)', 'P of A and B'],
+    ['f(w, x)', 'f of w and x'],
+    ['P_{\\Phi}(y_t \\mid x, y_{<t})', 'P sub Phi of y sub t given x and y before t'],
     ['-\\log p(x)', 'negative log of p of x'],
     ['\\prod_{i=1}^{n} p(x_i)', 'the product from i equals 1 to n of p of x sub i'],
     ['x \\sim p', 'x is drawn from p'],

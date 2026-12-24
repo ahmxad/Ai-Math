@@ -132,7 +132,7 @@ export function speak(latex: string): string {
         const opening = at - 1;
         // The name of a function can carry a stroke, as in f'(x), or its weights, as in f_θ(x).
         const before = (back: number) => tokens[opening - back] ?? '';
-        const isWord = before(1) === '}' && before(2).startsWith('\\text') && before(4) === '_';
+        const isWord = before(1) === '}' && (before(2).startsWith('\\text') || WEIGHTS.test(before(2))) && before(4) === '_';
         const hasWeights = WEIGHTS.test(before(1)) && before(2) === '_';
         // A bold name stands in curly brackets of its own.
         const name = before(before(1) === "'" ? 2 : isWord ? 5 : hasWeights ? (before(3) === '}' ? 6 : 3) : 1);
@@ -150,7 +150,7 @@ export function speak(latex: string): string {
           continue;
         }
         if (inner.includes(', ')) {
-          value(`the point ${inner}`);
+          value(isInput ? inner.replace(',', ' and') : `the point ${inner}`);
           continue;
         }
         // Brackets around a single number only keep two signs apart.
