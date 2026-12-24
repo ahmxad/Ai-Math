@@ -229,3 +229,15 @@ Decided while the user slept, always the braver choice that can be undone. All o
 
 - **Loose glass gathers into a 0**, because the course starts from zero, and it gathers by the bytes that have really arrived. `vite.config.ts` writes the files and their sizes into `index.html`.
 - **Browser tests run at Still**, because the test browser computes live glass on the processor. `graphics.spec.ts` goes through every level, a crash and a browser without WebGL.
+
+**What the second and third version changed**
+
+- **Unlit glass stays near its letter.** The user asked for a scattered nebula at the start; two reviewers saw only rubble. Now 12 of 100 pieces are far out and the others tremble around their place, so the
+  formula can be guessed from the first day. The numbers are in `spread()` in `src/world/space.ts` and in `light()` in `world.ts`: larger ones bring the nebula back.
+- **The formula burns only at the end.** Heat is the finished share to the power of five: hardly anything for a long time, then everything in the last level. "Show me the finished picture" on Today shows it to anybody.
+- **At the end of each lesson a ring of fire runs outwards from its pieces**, once for each distance to which the view flies back.
+- **"Try again" instead of "Check" after a wrong answer.** It leads back to the question. The same wrong answer can no longer be checked twice, so "Show me the answer" comes after two real tries.
+- **The first load never lies over a page**, and on later visits it is left out.
+- **The shaders are built beside the page.** Before that the page froze for about three seconds on the laptop. The longest pause is now 0.1 s, and 0.3 s with the processor slowed four times.
+- **Tried and rejected:** the soft light of the learner's own letter on top of Practice, Settings and Library, an idea of the art director. It looked like a stain. These pages stay plain.
+- **Not taken from the reviews:** new names for levels and units ("Lists and tables of numbers"). Lesson texts and titles are frozen; the proposals are worth a look when they are opened again.
