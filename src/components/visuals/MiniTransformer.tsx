@@ -42,10 +42,12 @@ export function MiniTransformer(props: { readonly visual: VisualOf<'mini-transfo
 function MiniTable(props: { readonly table: Traced; readonly row?: number; readonly column?: number }) {
   const hasRowNames = () => props.table.rowNames.some(name => name !== '');
   const isShortened = () => props.table.rows.some(row => row.some(isRounded));
-  /** Room for “−0.73”. A table with a column for each token needs smaller digits, to fit a small phone. */
+  /** Room for “−0.73”. A table with a column for each token of the vocabulary needs small digits then, to fit a small phone. */
   const width = () => {
-    if (!props.table.rows.some(row => row.some(value => isRounded(value) && value < 0))) return props.table.columnNames || isShortened() ? 'w-10.5' : 'w-9';
-    return props.table.rows[0]!.length > 4 ? 'w-10.5 text-sm' : 'w-12';
+    const isWide = props.table.rows.some(row => row.some(value => isRounded(value) && value < 0));
+    if (props.table.rows[0]!.length > 4) return isWide ? 'w-10 text-sm' : 'w-10';
+    if (isWide) return 'w-12';
+    return props.table.columnNames || isShortened() ? 'w-10.5' : 'w-9';
   };
   return (
     <div class="grid justify-items-center gap-1 text-base" data-testid="mini-table">
@@ -59,7 +61,7 @@ function MiniTable(props: { readonly table: Traced; readonly row?: number; reado
         <Show when={props.table.columnNames}>
           {names => (
             <div class="col-start-2 flex px-1.5">
-              <For each={names()}>{name => <span class="w-10.5 text-center text-muted">{shown(name)}</span>}</For>
+              <For each={names()}>{name => <span class={['text-center text-muted', names().length > 4 ? 'w-10' : 'w-10.5']}>{shown(name)}</span>}</For>
             </div>
           )}
         </Show>
