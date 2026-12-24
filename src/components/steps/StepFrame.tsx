@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onSettled, Show, useContext } from 'solid-js';
+import { createEffect, createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { LessonStep, MistakeFeedback } from '../../contracts/curriculum.ts';
 import { scrollBehavior } from '../../services/motion.ts';
@@ -59,6 +59,8 @@ export function StepFrame(props: StepFrameProps) {
   let end!: HTMLDivElement;
   let overSince = -Infinity;
   const [hasMore, setMore] = createSignal(false);
+  /** The answer on the screen is still the wrong one, so there is nothing new to check. */
+  const [isStale, setStale] = createSignal(false);
   onSettled(() => {
     heading.focus();
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
@@ -79,8 +81,13 @@ export function StepFrame(props: StepFrameProps) {
     },
   );
 
+  // As a memo, because `question` is a new object after every key, and only a new grade counts.
+  const grade = createMemo(() => props.question?.attempt.grade() ?? null);
+  createEffect(grade, now => {
+    setStale(now?.correct === false);
+  });
   createEffect(
-    () => (props.question?.attempt.grade()?.correct ? props.onRight : undefined),
+    () => (grade()?.correct ? props.onRight : undefined),
     // In braces: what an effect returns is its cleanup.
     onRight => {
       onRight?.();
@@ -90,6 +97,11 @@ export function StepFrame(props: StepFrameProps) {
   const next = () => {
     const { question } = props;
     if (!question) return props.onDone(null);
+    if (!isOver() && isStale()) {
+      setStale(false);
+      heading.focus({ preventScroll: true });
+      return window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    }
     if (!isOver()) return question.onCheck();
     if (performance.now() - overSince < DOUBLE_TAP) return;
     const tries = question.attempt.tries();
@@ -102,8 +114,11 @@ export function StepFrame(props: StepFrameProps) {
         <h1 ref={heading} tabindex="-1" class={props.question ? 'mb-3 text-xl' : 'mb-4 text-2xl'}>
           <RichText text={props.step.prompt} />
         </h1>
-        {props.picture ?? <Picture visual={props.step.visual} />}
-        <div class="mt-4">{props.children}</div>
+        {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. */}
+        <div onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
+          {props.picture ?? <Picture visual={props.step.visual} />}
+          <div class="mt-4">{props.children}</div>
+        </div>
         <Show when={help()}>
           {text => (
             <OnRequest label="Help me with this step">
@@ -143,7 +158,7 @@ export function StepFrame(props: StepFrameProps) {
           </button>
         </Show>
         <button ref={button} data-testid="main-button" type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
-          {isOver() ? 'Continue' : 'Check'}
+          {isOver() ? 'Continue' : isStale() && props.question?.canCheck ? 'Try again' : 'Check'}
         </button>
         <Show when={hasMore()}>
           <button

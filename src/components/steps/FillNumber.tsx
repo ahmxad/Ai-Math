@@ -55,7 +55,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
           inputmode="none"
           autocomplete="off"
           aria-label="Your answer"
-          class="h-14 w-full rounded-card border-2 border-edge bg-surface text-center text-3xl"
+          class="h-12 w-full rounded-card border-2 border-edge bg-surface text-center text-3xl"
           value={typed()}
           onInput={event => setTyped(event.currentTarget.value)}
           onKeyDown={event => event.key === 'Enter' && check()}
@@ -84,7 +84,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
               mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
             />
             <Show when={lit(found().parts.length) > 0}>
-              <p class="text-center text-base text-muted">Only the shadow counts. It ends at the sum.</p>
+              <p class="text-center text-base text-muted">The shadow ends at the sum.</p>
             </Show>
           </div>
         )}

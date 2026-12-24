@@ -65,6 +65,11 @@ test('the answer is offered after two wrong tries, and using it is not counted a
   choose('7');
   next();
   expect(status()).not.toContain('Show me the answer');
+  // The same answer is not checked twice: the button leads back to the question.
+  expect(mainButton().textContent).toBe('Try again');
+  next();
+  expect(mainButton().textContent).toBe('Check');
+  expect(document.activeElement?.tagName).toBe('H1');
   next();
   click('Show me the answer');
   expect(document.querySelector('[data-testid=right-answer]')?.textContent).toContain('3');
