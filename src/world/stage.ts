@@ -29,7 +29,8 @@ export interface Drawing {
   readonly mark: (lessons: readonly LessonId[]) => void;
   /** Shows the end of the way: everything lit. */
   readonly ahead: (isOn: boolean) => void;
-  readonly cheer: () => void;
+  /** A ring of fire runs through the glass, from this lesson outwards. */
+  readonly cheer: (from: LessonId) => void;
 }
 
 let drawing: Drawing | null = null;
@@ -71,5 +72,5 @@ export const stage = {
     drawing?.mark(lessons);
   },
   ahead: (isOn: boolean) => drawing?.ahead(isOn),
-  cheer: () => drawing?.cheer(),
+  cheer: (from: LessonId) => drawing?.cheer(from),
 };

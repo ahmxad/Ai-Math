@@ -35,6 +35,10 @@ export interface Shot {
   readonly quiet: readonly [number, number];
   /** False when only the lamp has moved. */
   readonly isNew: boolean;
+  /** From 0 to 1: how much of the whole formula is lit. */
+  readonly heat: number;
+  /** A ring of fire that runs through the glass: its middle, how far it is, how strong. */
+  readonly fire: readonly [number, number, number, number];
 }
 
 const LIGHT = 384;
@@ -182,6 +186,7 @@ export class Live {
     gl.uniform3fv(this.at(p, 'GROUND'), colours.ground);
     gl.uniform1f(this.at(p, 'DAY'), colours.isDay ? 1 : 0);
     gl.uniform1f(this.at(p, 'RICH'), shot.rich);
+    gl.uniform1f(this.at(p, 'HEAT'), shot.heat);
     gl.uniform4f(
       this.at(p, 'SPOT'),
       shot.lamp ? shot.lamp.x * pixels : -9999,
@@ -284,6 +289,8 @@ export class Live {
     common(p, width, height);
     gl.uniform1f(this.at(p, 'CAST'), 0);
     gl.uniform1f(this.at(p, 'RICH'), rich);
+    gl.uniform1f(this.at(p, 'HEAT'), shot.heat);
+    gl.uniform4fv(this.at(p, 'FIRE'), shot.fire);
     this.bind(p, 'BEHIND', targets.behind.texture, 2);
     shards(p);
     gl.depthMask(false);

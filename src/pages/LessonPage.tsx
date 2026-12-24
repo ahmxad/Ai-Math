@@ -123,8 +123,12 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
     heading.focus({ preventScroll: true });
     // First its own pieces, then what they belong to.
     const way = ({ course: ['level', 'course'], level: ['level'], part: ['part', 'level'], lesson: ['level'] } as const)[completed() ?? 'lesson'];
-    const timers = way.map((stop, index) => setTimeout(() => setDistance(stop), 2600 + index * 2200));
-    stage.cheer();
+    const { id } = props.lesson;
+    const timers = way.flatMap((stop, index) => {
+      const start = 2600 + index * 2200;
+      return [setTimeout(() => setDistance(stop), start), setTimeout(() => stage.cheer(id), start + 700)];
+    });
+    stage.cheer(id);
     return () => timers.forEach(clearTimeout);
   });
   /** Undefined for the whole formula. Everything is read here, because the glass asks for its pieces later. */

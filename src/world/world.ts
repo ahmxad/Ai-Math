@@ -42,6 +42,9 @@ const BREATH_FRAME = 31;
 const SLEEP_AFTER = 14_000;
 /** Pixels in which the picture turns into plain ground. */
 const FADE = 40;
+/** The ring of fire: screens each second, and seconds. */
+const FIRE_SPEED = 0.55;
+const FIRE_LASTS = 2.4;
 const MARGIN = 18;
 
 const colourOf = (name: string): Vec => {
@@ -98,6 +101,9 @@ export class World implements Drawing {
   private readonly awake = new Spring(1, 30);
   private readonly joy = new Spring(0, 24);
   private readonly rich = new Spring(0, 14);
+  private readonly heat = new Spring(0, 5);
+  /** Where the ring of fire began, and how many seconds ago. */
+  private fire = { x: 0, y: 0, age: Infinity };
   private readonly scale = new Spring(0.5, 14);
   private gaze: readonly [number, number] = [0, 0];
   private frame = 0;
@@ -217,7 +223,12 @@ export class World implements Drawing {
     }
     // At the beginning a wide nebula, near the end only a little dust beside the letters.
     this.drift.target = this.isAhead ? 0.6 : 0.6 + 0.9 * Math.exp((-6 * sum) / count);
-    if (isFirst) this.drift.jump();
+    // Hardly anything for a long time, and then everything: the last level makes the glass burn.
+    this.heat.target = this.isAhead ? 1 : (sum / count) ** 5;
+    if (isFirst) {
+      this.drift.jump();
+      this.heat.jump();
+    }
     this.repaint();
     this.wake();
   }
@@ -231,8 +242,10 @@ export class World implements Drawing {
     this.isAhead = isOn;
     this.light(this.lit);
   }
-  cheer() {
+  cheer(from: LessonId) {
     this.joy.value = 1;
+    const box = boxOf(this.glass.shards, this.places.lesson(from));
+    this.fire = { x: box.x, y: box.y, age: 0 };
     this.wake();
   }
 
@@ -444,6 +457,7 @@ export class World implements Drawing {
     const dt = Math.min(0.05, since / 1000);
     this.clock += dt;
     if (time - this.touched > SLEEP_AFTER) this.awake.target = 0;
+    this.fire.age += dt;
     const isNew = moving || this.isFresh;
     if (isNew) this.step(dt);
     for (const spring of [this.awake, this.joy, this.body, ...this.lampSpots]) spring.step(dt);
@@ -468,6 +482,8 @@ export class World implements Drawing {
           scale: Math.round(this.scale.value * steps) / steps,
           quiet: [this.quiet[0].value, this.quiet[1].value],
           isNew,
+          heat: this.heat.value,
+          fire: [this.fire.x, this.fire.y, this.fire.age * FIRE_SPEED * Math.exp(this.eye[2].value), this.fire.age < FIRE_LASTS ? 1 - (this.fire.age / FIRE_LASTS) ** 2 : 0],
         },
         this.screen,
       );
@@ -480,11 +496,11 @@ export class World implements Drawing {
     if (moving || this.awake.value > 0.01 || !this.awake.rests) next();
   }
   private isMoving() {
-    const springs = [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.drift, this.rich, this.scale, ...this.lampSpots.slice(2)];
-    return this.isFresh || springs.some(spring => !spring.rests) || this.now.some((value, i) => value !== this.want[i]);
+    const springs = [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.drift, this.rich, this.heat, this.scale, ...this.lampSpots.slice(2)];
+    return this.isFresh || this.fire.age < FIRE_LASTS || springs.some(spring => !spring.rests) || this.now.some((value, i) => value !== this.want[i]);
   }
   private step(dt: number) {
-    for (const spring of [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.drift, this.rich, this.scale]) {
+    for (const spring of [...this.spot, ...this.eye, ...this.look, ...this.shift, ...this.quiet, this.drift, this.rich, this.heat, this.scale]) {
       spring.step(dt);
       if (spring.rests) spring.jump();
     }

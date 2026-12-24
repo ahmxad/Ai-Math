@@ -65,7 +65,7 @@ export function Home() {
                 <p class="mt-2">Each step lights a piece of glass. At the end you can read what it says.</p>
               </Show>
               <a href={links.lesson(lesson())} class={['block rounded-card', isNew() ? 'mt-4' : 'mt-1']}>
-                <span ref={lamp} class="mx-auto block size-24" aria-hidden="true" />
+                <span ref={lamp} class="mx-auto mb-2 block size-24" aria-hidden="true" />
                 <Show
                   when={isNew()}
                   fallback={
