@@ -6,10 +6,18 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 5B, the directions for the look, is built and waits for the user on the branch `stage-5b`. 5A, the structure, is in `main`: 36 units, what each lesson rests on, six goals and search words, in `src/content/course-map.json` and
-  `search-words.json`. The app does not show them yet; that is stage 5C and later. The course has 178 lessons, 890 questions and 1840 steps.
-- **Next action:** the user chooses between Cloth, Light and Tape: `npx vite prototypes`, `adb reverse tcp:4200 tcp:4200`, then `http://localhost:4200` on
-  the phone. What they are, what was measured and what is weak: [design/DIRECTIONS.md](design/DIRECTIONS.md). 5C and everything after it is **not approved**.
+- **The user chose Light** for the new look, on 2026-12-24. Stage 5B is finished. Everything about Light, also how to run the three prototypes on the
+  phone, what the reviewers said and what is still open: **[design/LIGHT.md](design/LIGHT.md)**. Read it first.
+- **Next action:** stage 5C of [PLAN.md](../PLAN.md), one perfect slice with Light. **It is not approved: ask the user before starting it, also before its branch.**
+  Start it with the question [2, −1, 4] · [3, 5, −2] = −7, because Light cannot show numbers below zero yet and the direction depends on it.
+- **Branch:** `stage-5b` holds all of this and is **not merged**. `main` ends with stage 5A (`bd1edde`). Before the merge the full check, the browser tests and
+  Lean must pass; since 5A only `prototypes/` and documents changed, nothing in `src`. The phone's Linux VM was off on the evening of 2026-12-24.
+- **The three prototypes** are `prototypes/worlds/light.ts`, `cloth.ts` and `tape.ts`: `npx vite prototypes`, `adb reverse tcp:4200 tcp:4200`, then
+  `http://localhost:4200` on the phone. Nothing in `prototypes/` ships.
+- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1840 steps. Six
+  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app does not show any of it yet. Rules, taps and
+  what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
+- **The app in `src` keeps its old look until 5C.** Its lessons, answers and ids are finished and frozen.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
 - **On GitHub:** `main` up to `9e8f943`, and `authoring-tools` at `c93ebb3`, both pushed on 2026-12-24. Everything after that is only here, the design files
   too, until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the
@@ -273,6 +281,10 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
     read the new pages: 3 Medium and 3 Low, all fixed except the level name "Papers" (in REDESIGN-NOTES). The new wording was not read again.
 
 ## Known problems
+
+- The open problems of the new look are in [design/LIGHT.md](design/LIGHT.md), those of the structure at the end of [design/STRUCTURE.md](design/STRUCTURE.md).
+
+- The link that lets the phone open the prototypes (`adb reverse`) is lost whenever the USB cable reconnects. Run it again.
 
 - The phone answers only while its Linux VM runs, and only the user can start it, in the Terminal app of the phone. "Connection closed by
   127.0.0.1 port 8022" means that it is off.

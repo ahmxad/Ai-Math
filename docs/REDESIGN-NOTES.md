@@ -1,6 +1,7 @@
 # Notes for the redesign
 
 The redesign has started, and [design/APP-VISION.md](design/APP-VISION.md) leads it: where this file differs, the vision wins.
+The chosen look is [Light](design/LIGHT.md).
 This file collects what the redesign needs to know about the code. Until stage 5C of [PLAN.md](../PLAN.md) the app keeps its look, so
 fix nothing from it before then.
 

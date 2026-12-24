@@ -179,4 +179,5 @@ Structure and test results: [design/STRUCTURE.md](design/STRUCTURE.md).
 - **Speed is measured in the Chrome of the user's phone**, over USB, not in a simulated one. The script fails when a page throws an error, because an empty page
   is always fast.
 - **Contrast is measured against the pixels behind the words.** Over a moving picture the colours in the CSS say nothing.
+- **Light is the look of the app.** The user's choice, after the three were open on their phone. Cloth had been recommended. The user gave no reason.
 - **The three share no layout on purpose.** The reviewers called the first nine "the same app with a different picture in the hole".

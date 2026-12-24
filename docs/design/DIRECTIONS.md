@@ -1,5 +1,7 @@
 # Directions for the look
 
+**The user chose Light on 2026-12-24.** How it works and what is open: [LIGHT.md](LIGHT.md). This file is the record of how it was found.
+
 Stage 5B. The rule: something with the scale of a night sky and the precision of a Swiss watch, in which a scared 14-year-old feels at home.
 
 ## Banned, because everybody would think of them first
@@ -95,14 +97,16 @@ day and night. The bar is not part of the design.
 
 ### What is still weak
 
-- Only one question exists. **Rule 5 is a plan, not a proof:** for [2, −1, 4] · [3, 5, −2] the tape walks back and the shadow turns back, which needs nothing
-  new. The cloth needs a sign for "less than zero": threads twisted the other way, plus a minus on the block.
+- Only one question exists. **Rule 5 is a plan, not a proof:** for [2, −1, 4] · [3, 5, −2] the tape walks back, which needs nothing new. The shadow turns back too, but
+  a list of three numbers needs a third direction. The cloth needs a sign for "less than zero": threads twisted the other way, plus a minus on the block.
 - Cloth: the handwriting has only the letters of this one title, and the woven names are coarse at 320 px.
 - Light: it is the emptiest of the three, and its level says the least about single lessons.
 - Tape: from level 2 on much of the course is about tables, and a tape is not a table.
 - The rebuilds were not shown to fresh reviewers. Only the nine first drafts were.
 
-### Recommendation: Cloth
+### What was recommended: Cloth
+
+The user chose Light instead.
 
 It is the only one in which the picture *is* the mathematics of the whole course: a table of numbers, rows meeting columns, and in the end attention, are all threads that
 cross. It is the only one that a right answer changes for good. And it is the one that nobody would mistake for another app. Its risk is the minus sign, so stage 5C should
