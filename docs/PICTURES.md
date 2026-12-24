@@ -42,7 +42,10 @@ columns fit next to each other at 320 px.
 such as `$x_1$` or `4`. `weights` has one table for each gap: a row for each neuron on the right, a column for each on
 the left. A weight below zero has a dashed line. Biases are not drawn. Up to three layers of three neurons fit.
 
-`attention` is not drawn yet.
+`mini-transformer` shows tables of the model of level 6 (`src/services/mini-transformer.ts`). The lesson names only the text and the
+tables, and the app works out every number when it draws them. "rounded" stands beside each table that has a number with more
+than two decimals. With `interactive: true` the learner chooses an entry of the last table, by `row` and `column`, and the sentence
+shows how it was worked out. With several `texts` the learner switches between them instead, and the last table must be `next`.
 
 ## Slider labs
 

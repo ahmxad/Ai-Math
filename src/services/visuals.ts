@@ -1,5 +1,6 @@
-import type { AxisRange, Expr, Matrix, VisualSpec } from '../contracts/curriculum.ts';
+import type { AxisRange, Expr, Matrix, MiniToken, VisualSpec } from '../contracts/curriculum.ts';
 import { decimalsFor, evaluate, formatFraction, formatNumber, slopeAt, variablesIn, type Values } from './math.ts';
+import { traceMini, type Traced } from './mini-transformer.ts';
 
 export type VisualOf<K extends VisualSpec['kind']> = Extract<VisualSpec, { kind: K }>;
 
@@ -87,6 +88,13 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
     }
     case 'probability-chart':
       return [{ id: 'outcome', label: 'Outcome', min: 1, max: visual.outcomes.length, step: 1, initial: 1 }];
+    case 'mini-transformer': {
+      if (visual.texts.length > 1) return [{ id: 'text', label: 'Text', min: 1, max: visual.texts.length, step: 1, initial: 1 }];
+      const { rows } = miniTables(visual, {}).at(-1)!;
+      const choice = (id: 'row' | 'column', label: string, max: number): Parameter[] =>
+        max > 1 ? [{ id, label, min: 1, max, step: 1, initial: visual.selected?.[id] ?? 1 }] : [];
+      return [...choice('row', 'Row', rows.length), ...choice('column', 'Column', rows[0]!.length)];
+    }
     default:
       return [];
   }
@@ -116,6 +124,16 @@ export function machineOutputs(visual: VisualOf<'function-machine'>, values: Val
 /** Every row of the first table meets every column of the second. */
 export const matrixProduct = (left: Matrix['rows'], right: Matrix['rows']): number[][] =>
   left.map(row => right[0].map((_, column) => row.reduce((sum, entry, index) => sum + entry * right[index]![column]!, 0)));
+
+/** The text that the mini transformer reads now. */
+export const miniText = (visual: VisualOf<'mini-transformer'>, values: Values): MiniToken[] =>
+  visual.texts[(values.text ?? 1) - 1]!.filter(token => token !== undefined);
+
+/** The tables in the picture, worked out for the text that is chosen. */
+export function miniTables(visual: VisualOf<'mini-transformer'>, values: Values): Traced[] {
+  const trace = traceMini(miniText(visual, values), { unmasked: visual.unmasked });
+  return visual.tables.map(table => trace[table]);
+}
 
 /** Positions of the ball, from the start to the last step taken. */
 export function descentPath(visual: VisualOf<'gradient-descent'>, values: Values): number[] {
@@ -214,6 +232,18 @@ export function describe(visual: VisualSpec, values: Values): string {
     case 'probability-chart': {
       const { label, probability } = visual.outcomes[(values.outcome ?? 1) - 1]!;
       return `${label}: ${chance(probability)}`;
+    }
+    case 'mini-transformer': {
+      const { rows, rowNames, columnNames, how } = miniTables(visual, values).at(-1)!;
+      if (visual.texts.length > 1) {
+        const chances = rows.map(([value]) => value!);
+        const best = chances.indexOf(Math.max(...chances));
+        return `The largest chance: “${rowNames[best]}”, about $${formatNumber(chances[best]!)}$`;
+      }
+      const row = (values.row ?? visual.selected?.row ?? 1) - 1;
+      const column = (values.column ?? visual.selected?.column ?? 1) - 1;
+      const name = [rowNames[row], columnNames?.[column]].filter(Boolean).map(token => `“${token}”`).join(', ');
+      return `${name ? `${name}: ` : ''}$${how ? how(row, column) : formatNumber(rows[row]![column]!)}$`;
     }
     default:
       return '';

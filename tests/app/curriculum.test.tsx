@@ -9,26 +9,9 @@ import { controllableIds } from '../../src/services/visuals.ts';
 import { CurriculumContext } from '../../src/state/curriculum.ts';
 import { fixtureLessons } from './render-app.tsx';
 
-const DRAWN: readonly VisualSpec['kind'][] = [
-  'number-line',
-  'arithmetic-groups',
-  'fraction',
-  'equation-balance',
-  'coordinate-plane',
-  'vector-plane',
-  'function-graph',
-  'derivative-tangent',
-  'gradient-descent',
-  'function-machine',
-  'matrix-grid',
-  'probability-chart',
-  'neural-network',
-];
-
 /** What is wrong with a step, in words for the person who writes lessons. */
 function problems(step: LessonStep): string[] {
   const found: string[] = [];
-  if (!DRAWN.includes(step.visual.kind)) found.push(`the app cannot draw ${step.visual.kind}`);
   if (step.type === 'slider-lab') {
     const ids = controllableIds(step.visual);
     for (const { id } of step.parameters) {
@@ -47,6 +30,7 @@ function problems(step: LessonStep): string[] {
   );
   flush();
   if (!root.querySelector('h1')?.textContent) found.push('nothing is shown');
+  if (!root.querySelector('[role=img]')) found.push('there is no picture');
   if (root.querySelector('[title^=ParseError]')) found.push('a formula cannot be drawn');
   if (/NaN|undefined|Infinity/.test(root.innerHTML)) found.push('a value is missing in the picture');
   dispose();
@@ -60,11 +44,9 @@ test.each(lessons.map(lesson => [lesson.id, lesson] as const))('the app can show
   expect(steps.flatMap(step => problems(step).map(problem => `${step.id}: ${problem}`))).toEqual([]);
 });
 
-test('the check notices a slider that moves nothing and a picture that cannot be drawn', () => {
+test('the check notices a slider that moves nothing and a picture that is not drawn', () => {
   const slider = fixtureLessons.flatMap(({ steps }) => steps).find(step => step.type === 'slider-lab')!;
   expect(problems(slider)).toEqual(['parameter x moves nothing, use one of: value']);
-  const visual = { kind: 'attention', tokens: ['a'], weights: [[1]], altText: 'x', interactive: false } as const;
-  expect(problems({ id: 'step.x', type: 'story', prompt: 'Hello', body: [], visual })).toEqual([
-    'the app cannot draw attention',
-  ]);
+  const visual = { kind: 'unknown', altText: 'x', interactive: false } as unknown as VisualSpec; // The contract forbids it.
+  expect(problems({ id: 'step.x', type: 'story', prompt: 'Hello', body: [], visual })).toEqual(['there is no picture']);
 });

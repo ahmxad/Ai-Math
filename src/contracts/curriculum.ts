@@ -142,6 +142,23 @@ export interface Matrix {
   readonly rows: readonly [readonly number[], ...(readonly number[])[]];
 }
 
+/** The whole vocabulary of the mini transformer. */
+export type MiniToken = 'Mia' | 'Tom' | 'calls' | 'helps' | '.';
+
+/** It has three place vectors, so it reads at most three tokens. */
+export type MiniText = readonly [MiniToken, MiniToken?, MiniToken?];
+
+/** A table of the mini transformer: weights first, then the calculation in its order. A number names the head. */
+export type MiniTable =
+  | 'E' | 'P' | 'W-O' | 'W-1' | 'b-1' | 'W-2'
+  | `W-${'Q' | 'K' | 'V'}${1 | 2}`
+  | 'tokens' | 'places' | 'x'
+  /** Queries, keys, values, scores, divided scores, masked scores, shares, results. */
+  | `${'q' | 'k' | 'v' | 's' | 'd' | 'm' | 'a' | 'z'}${1 | 2}`
+  | 'concat' | 'o' | 'added' | 'normed'
+  | 'before' | 'h' | 'f' | 'added-again' | 'y'
+  | 'scores' | 'p' | 'next';
+
 /** Data for a reusable renderer. Numbers here position drawings; they are not answers. */
 export type VisualSpec = VisualBase &
   (
@@ -254,10 +271,16 @@ export type VisualSpec = VisualBase &
         readonly weights?: readonly (readonly (readonly number[])[])[];
       }
     | {
-        readonly kind: 'attention';
-        readonly tokens: readonly string[];
-        /** One row per token; each row sums to 1. */
-        readonly weights: readonly (readonly number[])[];
+        /** Tables of the mini transformer of level 6. The app works out every number when it draws them. */
+        readonly kind: 'mini-transformer';
+        /** The first one is shown. If there are more, the learner can switch between them. */
+        readonly texts: readonly [MiniText, ...MiniText[]];
+        /** From top to bottom. An `interactive` picture explains the entries of the last one. */
+        readonly tables: readonly [MiniTable, ...MiniTable[]];
+        /** Each token also sees the later ones, as in the lessons before the mask. */
+        readonly unmasked?: true;
+        /** The entry of the last table to start with, counted from 1. */
+        readonly selected?: { readonly row: number; readonly column: number };
       }
   );
 

@@ -111,9 +111,26 @@ test('a picture that is not interactive has no controls and gives nothing away',
   expect(document.querySelectorAll('button, input, [role=status]')).toHaveLength(0);
 });
 
-test('a picture that cannot be drawn yet shows its description instead', () => {
-  dispose = render(() => <Picture visual={{ ...base, kind: 'attention', tokens: ['a'], weights: [[1]] }} />, document.body);
-  expect(document.body.textContent).toBe('What the picture shows');
+test('the mini transformer shows its tables, says which numbers are rounded, and explains an entry', () => {
+  const visual = { ...base, kind: 'mini-transformer', texts: [['Mia', 'calls', 'Tom']], tables: ['s1', 'm1', 'a1'], selected: { row: 2, column: 1 } } as const;
+  dispose = render(() => <Picture visual={visual} />, document.body);
+  const tables = [...document.querySelectorAll('[data-testid=mini-table]')];
+  expect(tables.map(table => table.textContent.includes('rounded'))).toEqual([false, false, true]);
+  expect(tables[1]!.textContent).toContain('−∞');
+  expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“calls”, “Mia”: e cubed over e cubed plus .* is about 0.95$/);
+  document.querySelector<HTMLElement>('[aria-label="Row: more"]')!.click();
+  flush();
+  expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“Tom”, “Mia”: .* is about 0.11$/);
+});
+
+test('the learner can give the mini transformer another text', () => {
+  const visual = { ...base, kind: 'mini-transformer', texts: [['Mia', 'calls'], ['Mia', 'calls', 'Tom']], tables: ['next'] } as const;
+  dispose = render(() => <Picture visual={visual} />, document.body);
+  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The largest chance: “Tom”, about 0.85');
+  document.querySelector<HTMLElement>('[aria-label="Text: more"]')!.click();
+  flush();
+  expect(document.querySelector('[data-testid=mini-text]')!.textContent).toBe('“Mia calls Tom”');
+  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The largest chance: “.”, about 0.84');
 });
 
 test('a network shows its neurons and each weight, and a graph shows the examples', () => {
