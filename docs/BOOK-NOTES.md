@@ -101,3 +101,24 @@ Written before this rule and longer already. Nothing noted.
 | The steepest way | Why the dot product decides the steepness (the proof in words); other ways to measure a step |
 | The lowest place | Convex functions, where each local minimum is the global one |
 | All slopes zero | Second derivatives in several directions (Hessian): how to tell a saddle from a valley |
+
+## Level 5, Learning
+
+| Section | Needs more depth |
+|---|---|
+| A prediction | Models with many inputs; data that a model has not seen: training and test data, and overfitting |
+| The loss | Mean absolute error; why the squared error belongs to normally distributed mistakes |
+| All parameters | How the first values are chosen; how many bytes a number takes (precision) |
+| The model and its numbers | Architecture, parameters and hyperparameters side by side; fine-tuning |
+| Gradient descent | When it finds the lowest place, and when it does not |
+| The learning rate | Schedules with warm-up; momentum and Adam, the rule most papers use |
+| Batches | Noise as a help; how gradients from many chips are put together |
+| The sigmoid | The logit as the log of p over 1 − p; tanh; the cross-entropy for yes or no |
+| Why a bend | GELU and SiLU; what a network with one hidden layer can draw |
+| Forward | A batch as a table: many examples at the same time |
+| Backward | The slopes of a whole weight table as signal times input |
+| Softmax | Very large scores in a computer, and the trick of taking the largest one away first |
+| The temperature | Top-k and top-p: drawing only from the likely words |
+| One-hot lists | Label smoothing: a right answer that is not quite one |
+| Cross-entropy | Entropy, and the Kullback-Leibler divergence as the difference of both; perplexity |
+| Prediction minus truth | The proof for any number of words; the same rule for sigmoid with its cross-entropy |

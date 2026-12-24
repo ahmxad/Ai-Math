@@ -19,7 +19,7 @@ nothing from it before then.
 | `src/services/theme.ts`, `index.html`, `vite.config.ts` | Colours of the phone's status bar, the splash screen and the installed app | A manifest cannot read CSS. Change them together with `--color-ground` |
 | `src/styles/index.css`, `.button` to `.sheet` | Heights, paddings and corners in `rem`, borders of 1.5 and 2 px, the shade behind a dialog, weights 650 and 680 | Written once per component. Replace them with the components |
 | `src/styles/index.css`, `body` and headings | Text size 1.125 rem, line heights 1.6 and 1.25 | Same |
-| `Plane.tsx`, `basics.tsx`, `graphs.tsx` | Measures inside an SVG that is 300 wide: margins, dots with radius 4 to 9, arrow heads, dash patterns, distances of labels | They are coordinates of a drawing. Radii and dashes can become tokens |
+| `Plane.tsx`, `basics.tsx`, `graphs.tsx`, `NeuralNetwork.tsx` | Measures inside an SVG that is 300 wide: margins, dots with radius 4 to 9, arrow heads, dash patterns, distances of labels | They are coordinates of a drawing. Radii and dashes can become tokens |
 | `Plane.tsx`, `basics.tsx` | Estimated widths of digits, 7 and 9 units each, decide which axis numbers fit | Belongs to `--text-tick` and `--font-tick`: check it when the font changes |
 | `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high, and at least 11 rem | A choice of layout |
 | `ProgressCurve.tsx`, `Icon.tsx` | Line widths and radii | Own small drawings |
@@ -34,3 +34,6 @@ measures of the drawings do.
 - Some number lines beside a question say nothing about it. They are there because every step has a picture.
 - The general feedback of some number questions stands after "An easy mix-up:" but names none.
 - Buttons for symbols can offer a meaning that is taught later.
+- The numbers of the upright axis stand on the curve where a graph crosses the axis, such as in `squash`.
+- In a network, the number of a weight near a neuron can hide a part of its line.
+- Long words in a function machine, such as in `small-network-back`, need up to three lines.
