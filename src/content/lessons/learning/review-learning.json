@@ -1,0 +1,1412 @@
+{
+  "id": "lesson.review-learning",
+  "unitId": "unit.learning",
+  "nodeId": "node.review-learning",
+  "metadata": {
+    "title": "Mixed review: learning",
+    "summary": "Losses, moves, networks and chances, in mixed order.",
+    "estimatedMinutes": 12
+  },
+  "prerequisiteLessonIds": [
+    "lesson.prediction-minus-truth"
+  ],
+  "objectives": [
+    {
+      "id": "objective.review-learning-1",
+      "statement": "Work through one step of training"
+    },
+    {
+      "id": "objective.review-learning-2",
+      "statement": "Work with sigmoid, softmax and cross-entropy"
+    },
+    {
+      "id": "objective.review-learning-3",
+      "statement": "Read how a paper describes a training"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.batch",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.gradient",
+    "symbol.hidden",
+    "symbol.in",
+    "symbol.index",
+    "symbol.learning-rate",
+    "symbol.log",
+    "symbol.loss",
+    "symbol.max",
+    "symbol.minus",
+    "symbol.model",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.sigmoid",
+    "symbol.sum",
+    "symbol.temperature",
+    "symbol.theta-now",
+    "symbol.theta",
+    "symbol.times-ten",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "What you can read now",
+      "explanation": "You now know how a neural network learns: forward, loss, backward, move. Most papers about AI take this for granted. The next level shows what stands inside a chatbot.",
+      "example": "“$\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$” is one move of training."
+    }
+  ],
+  "bookSectionIds": [
+    "section.review-learning"
+  ],
+  "steps": [
+    {
+      "id": "step.loss",
+      "type": "fill-number",
+      "prompt": "A model gives the predictions $[8, 5]$. The real values are $[4, 7]$. What is the mean squared error?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 10,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is the sum of the squared errors.",
+            "misconception": "You may have forgotten to take the mean.",
+            "hint": "How many examples are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is $\\frac{(4 - 2)^2}{2}$.",
+            "misconception": "You may have added the errors before squaring.",
+            "hint": "Square each error on its own."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the mean of the errors without a sign.",
+            "misconception": "You may have forgotten the squares.",
+            "hint": "What happens to each error first?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the mean of the errors.",
+            "misconception": "You may have forgotten the squares.",
+            "hint": "What happens to each error first?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean squared error.",
+        "misconception": "There are three steps.",
+        "hint": "Find each error, square it, and take the mean."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 8,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  }
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 10,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The errors are $4$ and $-2$. Their squares are $16$ and $4$. The mean is $\\frac{20}{2} = 10$."
+    },
+    {
+      "id": "step.move",
+      "type": "fill-number",
+      "prompt": "A weight is $w = 4$. The slope of the loss there is $-6$, and the learning rate is $\\eta = 0.5$. What is $w$ after one move?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is $4 - 3$.",
+            "misconception": "You may have lost the minus sign of the slope.",
+            "hint": "What happens when you take away a number below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $4 + 6$.",
+            "misconception": "You may have left out the learning rate.",
+            "hint": "Which part of the slope does this move use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ is $0.5 \\cdot (-6)$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Where does the move start?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "Two minus signs meet here.",
+        "hint": "Multiply the learning rate by the slope. Take the result away from $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              {
+                "op": "rat",
+                "num": -6,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$0.5 \\cdot (-6)$ is $-3$, and $4 - (-3)$ is $7$. The slope is below zero, so the weight grows."
+    },
+    {
+      "id": "step.names",
+      "type": "mcq",
+      "prompt": "Which sign stands for all parameters of a model after $3$ moves of training?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of one parameter after 0, 1, 2 and 3 moves: 9, 6, 4, 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$\\theta$",
+            "rows": [
+              [
+                9,
+                6,
+                4,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "one-weight",
+          "label": "$w_3$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the third weight in a list.",
+            "misconception": "You may have thought that a small number always counts moves.",
+            "hint": "Which letter stands for all parameters at once?"
+          }
+        },
+        {
+          "id": "model",
+          "label": "$f_\\theta$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the model with its parameters inside.",
+            "misconception": "You may have mixed up the numbers and the function.",
+            "hint": "Which letter stands for all parameters at once?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\theta_3$",
+          "correct": true
+        },
+        {
+          "id": "eta",
+          "label": "$\\eta$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the learning rate.",
+            "misconception": "The two Greek letters look a bit alike.",
+            "hint": "Which letter stands for all parameters at once?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a sign means. Nothing is calculated."
+      },
+      "whyCorrect": "$\\theta$ stands for all parameters, and the small number counts the moves."
+    },
+    {
+      "id": "step.batch",
+      "type": "fill-number",
+      "prompt": "The losses of five examples are $[4, 6, 2, 8, 5]$. The batch is $\\mathcal{B} = \\{2, 4\\}$. What is $\\frac{1}{2} \\sum_{i \\in \\mathcal{B}} L_i$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is only the sum.",
+            "misconception": "You may have overlooked the fraction in front.",
+            "hint": "What does the $\\frac{1}{2}$ ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the mean of $2$ and $4$.",
+            "misconception": "You may have used the places as losses.",
+            "hint": "The numbers in $\\mathcal{B}$ are places. What stands there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the mean of all five losses.",
+            "misconception": "You may have used all examples.",
+            "hint": "Which examples are in the batch?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean loss of the batch.",
+        "misconception": "Places and losses are easy to mix up.",
+        "hint": "Look up the places $2$ and $4$. Then work out the mean."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "At the places $2$ and $4$ stand $6$ and $8$. Half of $14$ is $7$."
+    },
+    {
+      "id": "step.sigmoid",
+      "type": "fill-number",
+      "prompt": "For a score $x$, a calculator says that $e^{-x}$ is $0.25$. What is $\\sigma(x)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.2$ is $\\frac{0.25}{1.25}$.",
+            "misconception": "You may have put $e^{-x}$ on top.",
+            "hint": "What stands above the bar in the formula?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 75,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.75$ is $1 - 0.25$.",
+            "misconception": "You may have treated $e^{-x}$ as a chance.",
+            "hint": "What stands below the bar in the formula?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A sigmoid never goes above $1$.",
+            "misconception": "You may have forgotten the $1$ below the bar.",
+            "hint": "What is added to $e^{-x}$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the value of the sigmoid.",
+        "misconception": "It is easy to forget a part of the formula.",
+        "hint": "Put $0.25$ in the place of $e^{-x}$ and work out what stands below the bar."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 4
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 10
+        }
+      },
+      "whyCorrect": "Below the bar stands $1.25$. One divided by $1.25$ is $0.8$, because $0.8 \\cdot 1.25$ is $1$."
+    },
+    {
+      "id": "step.forward",
+      "type": "spot-error",
+      "prompt": "The input is $x = [1, 2]$, and the hidden neurons use ReLU. Which row has the mistake?",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 3 and minus 2. To h 2: 1 and 2. To the output: 4 and 2. No neuron has a bias.",
+        "interactive": false,
+        "layers": [
+          [
+            "$x_1$",
+            "$x_2$"
+          ],
+          [
+            "$h_1$",
+            "$h_2$"
+          ],
+          [
+            "$\\hat{y}$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              3,
+              -2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              4,
+              2
+            ]
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "id": "one",
+          "latex": "h_1 = \\max(0, 3 \\cdot 1 - 2 \\cdot 2) = 1",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 3,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "h_1 = \\max(0, 3 \\cdot 1 - 2 \\cdot 2) = 0",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "sub",
+                    "left": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 3,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      ]
+                    },
+                    "right": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "expected": {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "two",
+          "latex": "h_2 = \\max(0, 1 \\cdot 1 + 2 \\cdot 2) = 5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: $1 + 4$ is $5$, and ReLU keeps it.",
+            "misconception": "You may have looked for the mistake in the larger numbers.",
+            "hint": "Work out the number inside each bracket."
+          }
+        },
+        {
+          "id": "three",
+          "latex": "\\hat{y} = 4 \\cdot 0 + 2 \\cdot 5 = 10",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right for the hidden layer $[0, 5]$.",
+            "misconception": "You may have compared it only with the row above.",
+            "hint": "Work out both hidden numbers yourself."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "$3 \\cdot 1 - 2 \\cdot 2$ is $-1$. ReLU does not turn it into $1$. It cuts it off to $0$."
+    },
+    {
+      "id": "step.gate",
+      "type": "mcq",
+      "prompt": "In the way back, the signal at a hidden neuron is $6$ before its ReLU. The number that went into this ReLU was $-2$. Which signal goes further back?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The ReLU graph: 0 left of zero, and climbing by 1 for each step right of zero.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "ReLU"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "six",
+          "label": "$6$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That would need an open gate.",
+            "misconception": "You may have forgotten the slope of ReLU.",
+            "hint": "Which slope does ReLU have at $-2$?"
+          }
+        },
+        {
+          "id": "product",
+          "label": "$-12$",
+          "value": {
+            "op": "rat",
+            "num": -12,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-12$ is $6 \\cdot (-2)$.",
+            "misconception": "You may have multiplied by the number itself, not by the slope.",
+            "hint": "Which slope does ReLU have at $-2$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "minus",
+          "label": "$-6$",
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "ReLU never turns a signal around.",
+            "misconception": "You may have taken over the minus sign of $-2$.",
+            "hint": "Which slope does ReLU have at $-2$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "At $-2$ the graph of ReLU is flat, so its slope is $0$. $6 \\cdot 0$ is $0$: the neuron does not learn from this example."
+    },
+    {
+      "id": "step.softmax",
+      "type": "fill-number",
+      "prompt": "For three words, $e$ to the power of the scores is $[2, 5, 3]$. Which chance does softmax give to the third word?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of the three powers of e: 2, 5, 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$e^s$",
+            "rows": [
+              [
+                2,
+                5,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.6$ is $\\frac{3}{5}$.",
+            "misconception": "You may have divided by the largest number.",
+            "hint": "By what do you divide, so that all chances make $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "That would be the same share for each word.",
+            "misconception": "You may have shared equally.",
+            "hint": "Do the three words have the same number?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 7
+          },
+          "feedback": {
+            "explanation": "$\\frac{3}{7}$ compares the word with the two others.",
+            "misconception": "You may have left the word itself out of the sum.",
+            "hint": "The sum goes over all words."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of the third word.",
+        "misconception": "It is easy to divide by the wrong number.",
+        "hint": "Add up all three powers. Which part of it is the $3$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The sum is $10$, and $\\frac{3}{10}$ is $0.3$."
+    },
+    {
+      "id": "step.temperature",
+      "type": "mcq",
+      "prompt": "A chatbot should give almost the same answer each time. Which temperature do you choose?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$T = 0.1$",
+          "correct": true
+        },
+        {
+          "id": "one",
+          "label": "$T = 1$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the chances stay as they are, and other words are drawn quite often.",
+            "misconception": "You may have thought that $1$ means “no chance involved”.",
+            "hint": "Does a sharper or a flatter distribution help here?"
+          }
+        },
+        {
+          "id": "ten",
+          "label": "$T = 10$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the chances become nearly equal, and the answers vary a lot.",
+            "misconception": "You may have thought that a high value means a sure answer.",
+            "hint": "Does a sharper or a flatter distribution help here?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$T = -1$",
+          "correct": false,
+          "feedback": {
+            "explanation": "A temperature is above zero. Below zero, the worst word would win.",
+            "misconception": "You may have looked for the lowest number.",
+            "hint": "Which numbers may $T$ be?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which choice fits a goal. Nothing is calculated."
+      },
+      "whyCorrect": "A temperature close to $0$ makes the distribution sharp. Then nearly always the word with the largest score is taken."
+    },
+    {
+      "id": "step.entropy",
+      "type": "mcq",
+      "prompt": "The right answer is $y = [0, 0, 1]$, and the model gives $p = [0.5, 0.3, 0.2]$. What is the slope of the cross-entropy for the third score?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars from the model. First: 0.5. Second: 0.3. Third: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "first",
+            "probability": 0.5
+          },
+          {
+            "label": "second",
+            "probability": 0.3
+          },
+          {
+            "label": "third",
+            "probability": 0.2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "loss",
+          "label": "$-\\log 0.2$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the loss itself, not its slope.",
+            "misconception": "You may have answered another question.",
+            "hint": "Which short rule gives the slope for a score?"
+          }
+        },
+        {
+          "id": "plain",
+          "label": "$0.2$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the chance alone.",
+            "misconception": "You may have forgotten the right answer $y$.",
+            "hint": "What is taken away from the chance?"
+          }
+        },
+        {
+          "id": "turned",
+          "label": "$0.8$",
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.8$ is $1 - 0.2$.",
+            "misconception": "You may have worked out truth minus prediction.",
+            "hint": "Which one comes first in the rule?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$-0.8$",
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 10
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 2,
+              "den": 10
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": -8,
+            "den": 10
+          }
+        }
+      },
+      "whyCorrect": "The slope is the prediction minus the truth: $0.2 - 1 = -0.8$. So one move raises this score."
+    },
+    {
+      "id": "step.one-step",
+      "type": "tap-build",
+      "prompt": "Put one step of training into the right order. Begin with the first one.",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with four example numbers from a batch: 3, 8, 1, 5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "batch",
+            "rows": [
+              [
+                3,
+                8,
+                1,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "tokens": [
+        {
+          "id": "draw",
+          "label": "draw a batch"
+        },
+        {
+          "id": "forward",
+          "label": "run forward"
+        },
+        {
+          "id": "loss",
+          "label": "work out the loss"
+        },
+        {
+          "id": "back",
+          "label": "walk back to all slopes"
+        },
+        {
+          "id": "move",
+          "label": "move the weights"
+        }
+      ],
+      "answers": [
+        [
+          "draw",
+          "forward",
+          "loss",
+          "back",
+          "move"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "draw",
+            "forward",
+            "loss",
+            "move",
+            "back"
+          ],
+          "feedback": {
+            "explanation": "To move, you need the slopes first.",
+            "misconception": "You may have thought that the loss alone shows the way.",
+            "hint": "What does the rule for a move take away from the weights?"
+          }
+        },
+        {
+          "order": [
+            "draw",
+            "loss",
+            "forward",
+            "back",
+            "move"
+          ],
+          "feedback": {
+            "explanation": "The loss compares the prediction with the truth.",
+            "misconception": "You may have put the loss first, because it matters most.",
+            "hint": "What must exist before you can work out the loss?"
+          }
+        },
+        {
+          "order": [
+            "draw",
+            "back",
+            "forward",
+            "loss",
+            "move"
+          ],
+          "feedback": {
+            "explanation": "The way back starts at the loss.",
+            "misconception": "You may have swapped the two directions.",
+            "hint": "Where does the signal of the way back begin?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This order does not work yet.",
+        "misconception": "Each part needs the result of the one before.",
+        "hint": "Without examples there is nothing to do. What does each part need?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order of the parts is what the level teaches. Nothing is calculated."
+      },
+      "whyCorrect": "Draw a batch, run forward, work out the loss, walk back to the slopes, and move the weights. Then start again with the next batch."
+    },
+    {
+      "id": "step.paper",
+      "type": "mcq",
+      "prompt": "A paper says: “We train $p_\\theta$ with cross-entropy, a batch size of $64$ and $\\eta = 3 \\times 10^{-4}$.” What does that tell you?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 with a dot very close to 0: the learning rate.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.0003,
+            "label": "$\\eta$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "params",
+          "label": "The model has $64$ parameters.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The parameters are $\\theta$. Their number is not given here.",
+            "misconception": "You may have mixed up the batch and the model.",
+            "hint": "What does a batch hold?"
+          }
+        },
+        {
+          "id": "moves",
+          "label": "The training has $64$ moves.",
+          "correct": false,
+          "feedback": {
+            "explanation": "How many moves there are is not said here.",
+            "misconception": "You may have mixed up the size of a batch and the number of batches.",
+            "hint": "What does a batch hold?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Each move uses $64$ examples.",
+          "correct": true
+        },
+        {
+          "id": "large",
+          "label": "The model moves $64$ steps and then rests.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The $64$ is about examples, not about moves.",
+            "misconception": "You may have mixed up the size of a batch and the number of moves.",
+            "hint": "What does a batch hold?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a sentence means. Nothing is calculated."
+      },
+      "whyCorrect": "The model gives chances, $\\theta$ are its parameters. The loss is the surprise about the right answer. Each move uses $64$ examples and $0.0003$ of the slope."
+    }
+  ]
+}

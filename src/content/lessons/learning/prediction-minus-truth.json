@@ -1,0 +1,955 @@
+{
+  "id": "lesson.prediction-minus-truth",
+  "unitId": "unit.learning",
+  "nodeId": "node.prediction-minus-truth",
+  "metadata": {
+    "title": "Prediction minus truth",
+    "summary": "The slope for each score is surprisingly short.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.cross-entropy"
+  ],
+  "objectives": [
+    {
+      "id": "objective.prediction-minus-truth-1",
+      "statement": "Work out the slope of the loss for each score: $p_i - y_i$"
+    },
+    {
+      "id": "objective.prediction-minus-truth-2",
+      "statement": "Say which scores go up and which go down in one move"
+    },
+    {
+      "id": "objective.prediction-minus-truth-3",
+      "statement": "Say why a model that is sure and wrong learns fast"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.learning-rate",
+    "symbol.log",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.partial",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "The first step backwards",
+      "explanation": "Each time a language model learns from a word, the way back begins with this list: the chances minus the one-hot answer. From there backpropagation goes through all layers.",
+      "example": "For $p = [0.6, 0.3, 0.1]$ and the right word “milk”, the way back begins with $[0.6, -0.7, 0.1]$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.prediction-minus-truth"
+  ],
+  "rules": [
+    {
+      "latex": "\\frac{\\partial L}{\\partial s_1} = p_1 - 1",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "log",
+            "arg": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "a"
+                  }
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "b"
+                  }
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "c"
+                  }
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "var",
+            "name": "a"
+          }
+        },
+        "variable": "a",
+        "expected": {
+          "op": "sub",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "exp",
+              "arg": {
+                "op": "var",
+                "name": "a"
+              }
+            },
+            "right": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "a"
+                  }
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "b"
+                  }
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "c"
+                  }
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      }
+    },
+    {
+      "latex": "\\frac{\\partial L}{\\partial s_2} = p_2",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "log",
+            "arg": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "a"
+                  }
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "b"
+                  }
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "var",
+                    "name": "c"
+                  }
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "var",
+            "name": "a"
+          }
+        },
+        "variable": "b",
+        "expected": {
+          "op": "div",
+          "left": {
+            "op": "exp",
+            "arg": {
+              "op": "var",
+              "name": "b"
+            }
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "a"
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "b"
+                }
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "c"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.question",
+      "type": "story",
+      "prompt": "Where do we begin?",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Three machines in a row. The score 0 of the right word goes in. Softmax against one other word with the score 0 gives 0.5. Minus the log gives about 0.69.",
+        "interactive": false,
+        "variable": "s",
+        "input": 0,
+        "machines": [
+          {
+            "label": "softmax",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "s"
+                }
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "var",
+                      "name": "s"
+                    }
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "$-\\log$",
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "s"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "A chatbot works out scores. Softmax turns them into chances, and the cross-entropy turns the chance of the right word into the loss.",
+        "For training we walk back. So the first question is: how does the loss change when one of the scores $s_i$ grows a little?"
+      ]
+    },
+    {
+      "id": "step.answer",
+      "type": "story",
+      "prompt": "The answer is short",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists for tea, milk, salt. The chances p: 0.6, 0.3, 0.1. The right answer y: 0, 1, 0. The slopes p minus y: 0.6, minus 0.7, 0.1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.6,
+                0.3,
+                0.1
+              ]
+            ]
+          },
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "slopes",
+            "rows": [
+              [
+                0.6,
+                -0.7,
+                0.1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The chain through softmax and log looks long. But almost everything cancels. What is left is the chance minus the right answer.",
+        "You know this list: it says how much each word got too much or too little.",
+        "Read it aloud: the slope of the loss for the score s i equals p i minus y i."
+      ],
+      "latex": "\\frac{\\partial L}{\\partial s_i} = p_i - y_i"
+    },
+    {
+      "id": "step.right-word",
+      "type": "fill-number",
+      "prompt": "A model gives $p = [0.3, 0.6, 0.1]$. The right answer is $y = [1, 0, 0]$. What is the slope of the loss for the first score?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -7,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.7$ is $1 - 0.3$.",
+            "misconception": "You may have worked out truth minus prediction.",
+            "hint": "Which one comes first in the rule?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.3$ is the chance alone.",
+            "misconception": "You may have taken $0$ away.",
+            "hint": "What stands at the first place of $y$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.6$ is the slope for the second score.",
+            "misconception": "You may have looked at the largest chance.",
+            "hint": "Look at the first place of both lists."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for the first score.",
+        "misconception": "It is easy to turn the order around.",
+        "hint": "Take the first entry of $y$ away from the first entry of $p$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 3,
+            "den": 10
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.3 - 1$ is $-0.7$. The slope is below zero: when the score of the right word grows, the loss falls."
+    },
+    {
+      "id": "step.wrong-word",
+      "type": "mcq",
+      "prompt": "The slope for the score of a wrong word is $0.6$. What does gradient descent do with this score?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The chances p: 0.3, 0.6, 0.1. The right answer y: 1, 0, 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.3,
+                0.6,
+                0.1
+              ]
+            ]
+          },
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "raise",
+          "label": "It makes the score larger.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the wrong word would get an even larger chance.",
+            "misconception": "You may have followed the slope instead of going against it.",
+            "hint": "Which sign stands in the rule of gradient descent?"
+          }
+        },
+        {
+          "id": "zero",
+          "label": "It sets the score to $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "One move changes a score only by a part of the slope.",
+            "misconception": "You may have thought that a wrong word is removed.",
+            "hint": "What does the rule take away from the old number?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "It makes the score smaller.",
+          "correct": true
+        },
+        {
+          "id": "keep",
+          "label": "It leaves the score as it is.",
+          "correct": false,
+          "feedback": {
+            "explanation": "That happens only with the slope $0$.",
+            "misconception": "You may have thought that only the right word is trained.",
+            "hint": "What does the rule take away from the old number?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the direction of a move. Nothing is calculated."
+      },
+      "whyCorrect": "The rule goes against the slope. The slope is above zero, so the score gets smaller, and with it the chance of the wrong word."
+    },
+    {
+      "id": "step.push",
+      "type": "story",
+      "prompt": "A push for each score",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists for tea, milk, salt. The chances p: 0.6, 0.3, 0.1. The right answer y: 0, 1, 0. The push y minus p: minus 0.6, 0.7, minus 0.1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.6,
+                0.3,
+                0.1
+              ]
+            ]
+          },
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "push",
+            "rows": [
+              [
+                -0.6,
+                0.7,
+                -0.1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "So in one move the score of the right word is pushed up, and all others are pushed down. A word with a large wrong chance is pushed down the most.",
+        "All pushes together make $0$: the right word goes up by as much as the others go down together.",
+        "In a network the scores themselves are worked out from weights. So the push goes further back, to the weights."
+      ]
+    },
+    {
+      "id": "step.new-score",
+      "type": "fill-number",
+      "prompt": "The right word has the score $2$ and the chance $0.4$. Treat the score like a weight, and make one move with $\\eta = 0.5$. What is the new score?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 23,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 17,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.7$ is $2 - 0.3$.",
+            "misconception": "You may have lost the minus sign of the slope.",
+            "hint": "Should the score of the right word go up or down?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 26,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2.6$ is $2 + 0.6$.",
+            "misconception": "You may have left out the learning rate.",
+            "hint": "Which part of the slope does this move use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.8$ is $2 - 0.5 \\cdot 0.4$.",
+            "misconception": "You may have used the chance as the slope.",
+            "hint": "The slope is $p_i - y_i$. What is $y_i$ for the right word?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new score.",
+        "misconception": "There are two steps, and a minus sign in each.",
+        "hint": "First the slope: the chance minus $1$. Then take half of the slope away from $2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 10
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 23,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The slope is $0.4 - 1 = -0.6$, and half of it is $-0.3$. $2 - (-0.3)$ is $2.3$. The score goes up."
+    },
+    {
+      "id": "step.why",
+      "type": "story",
+      "prompt": "Why so much cancels",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The curve of the loss for one score, the right one, against another word with the score 0. It falls from the left to the right and gets flat near 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "log",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "loss"
+          }
+        ]
+      },
+      "body": [
+        "Say the first word is the right one. The loss is minus the log of a fraction, and the log turns it into a difference: minus the score $s_1$, plus the log of the sum.",
+        "The slope of the log of the sum is exactly the chance of the word. For the right word, the part $-s_1$ adds $-1$: $\\frac{\\partial L}{\\partial s_1} = p_1 - 1$.",
+        "For another word, such as the second one, nothing is added: $\\frac{\\partial L}{\\partial s_2} = p_2$. Both are $p_i - y_i$."
+      ],
+      "latex": "L = -s_1 + \\log \\sum_j e^{s_j}"
+    },
+    {
+      "id": "step.least",
+      "type": "mcq",
+      "prompt": "The right answer is $y = [0, 1, 0]$. For which chances is the slope for the second score closest to $0$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "equal",
+          "label": "$[0.3, 0.4, 0.3]$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 4,
+              "den": 10
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the slope is $0.4 - 1 = -0.6$.",
+            "misconception": "You may have thought that equal chances mean balance.",
+            "hint": "When does the model have nothing left to learn from this example?"
+          }
+        },
+        {
+          "id": "wrong-sure",
+          "label": "$[0.98, 0.01, 0.01]$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 100
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the slope is $0.01 - 1 = -0.99$.",
+            "misconception": "You may have looked only for a chance near $0$.",
+            "hint": "The slope is the chance minus $1$. When is that small?"
+          }
+        },
+        {
+          "id": "half",
+          "label": "$[0.49, 0.5, 0.01]$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 5,
+              "den": 10
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the slope is $0.5 - 1 = -0.5$.",
+            "misconception": "You may have thought of the middle.",
+            "hint": "When does the model have nothing left to learn from this example?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[0.02, 0.96, 0.02]$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 96,
+              "den": 100
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 96,
+              "den": 100
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": -4,
+            "den": 100
+          }
+        }
+      },
+      "whyCorrect": "$0.96 - 1$ is $-0.04$, almost $0$. The model already knows this answer, so the example hardly changes it."
+    },
+    {
+      "id": "step.fast",
+      "type": "story",
+      "prompt": "Sure and wrong learns fast",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for the size of the slope. Sure and right: 0.02. Sure and wrong: 0.98.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "sure and right",
+            "probability": 0.02
+          },
+          {
+            "label": "sure and wrong",
+            "probability": 0.98
+          }
+        ]
+      },
+      "body": [
+        "If the model is sure and right, the slopes are almost $0$, and nothing changes. If it is sure and wrong, they are almost $1$ and $-1$. That is the strongest push there is.",
+        "With the squared error after a softmax, a model that is sure and wrong would learn slowly, because softmax is flat there. This is one reason why people use the cross-entropy."
+      ]
+    },
+    {
+      "id": "step.one-weight",
+      "type": "fill-number",
+      "prompt": "A score is worked out with $s_1 = w \\cdot h$, and now $h = 4$. This is the right word, and its chance is $p_1 = 0.3$. What is the slope of the loss for $w$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -28,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.2$ is $0.3 \\cdot 4$.",
+            "misconception": "You may have treated the word as a wrong one.",
+            "hint": "What is $y_1$ for the right word?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -7,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$-0.7$ is the slope for the score.",
+            "misconception": "You may have stopped one step too early.",
+            "hint": "How much does the score change when $w$ grows?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 28,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2.8$ is $(1 - 0.3) \\cdot 4$.",
+            "misconception": "You may have worked out truth minus prediction.",
+            "hint": "Which one comes first in the rule?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for $w$.",
+        "misconception": "One link of the chain is still missing.",
+        "hint": "First the slope for the score: $p_1 - y_1$. Then multiply by the slope of $w \\cdot h$ for $w$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 3,
+                "den": 10
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -28,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The slope for the score is $0.3 - 1 = -0.7$. The weight is multiplied by $4$, so the slope for $w$ is $-0.7 \\cdot 4 = -2.8$."
+    }
+  ]
+}

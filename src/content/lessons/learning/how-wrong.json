@@ -1,0 +1,878 @@
+{
+  "id": "lesson.how-wrong",
+  "unitId": "unit.learning",
+  "nodeId": "node.how-wrong",
+  "metadata": {
+    "title": "How wrong is the model?",
+    "summary": "One number for all errors: the loss.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.prediction"
+  ],
+  "objectives": [
+    {
+      "id": "objective.how-wrong-1",
+      "statement": "Say why errors are squared before they are added"
+    },
+    {
+      "id": "objective.how-wrong-2",
+      "statement": "Work out the mean squared error"
+    },
+    {
+      "id": "objective.how-wrong-3",
+      "statement": "Say what a loss of zero means"
+    }
+  ],
+  "introducesSymbolId": "symbol.loss",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.sum",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "One number to make smaller",
+      "explanation": "Training needs one number that says how wrong the model is. Then it can ask for each weight: does the loss go up or down if this weight grows a little?",
+      "example": "Many programs that make pictures learn to guess the noise in a picture. Their loss is the mean squared error between the guess and the real noise."
+    }
+  ],
+  "bookSectionIds": [
+    "section.how-wrong"
+  ],
+  "rules": [
+    {
+      "latex": "L = (w - 3)^2",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "w"
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.cancel",
+      "type": "story",
+      "prompt": "Errors that hide each other",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Four dots at the heights 3, 3, 5 and 5, for 0, 1, 2 and 3 to the right. The line starts at 1 and climbs 2 for each step. It is 2 below the first dot, meets the second and the third, and is 2 above the last one.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 8
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$2x + 1$"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ]
+      },
+      "body": [
+        "The model $2x + 1$ predicts $1$, $3$, $5$ and $7$. Really it was $3$, $3$, $5$ and $5$. So the errors are $-2$, $0$, $0$ and $2$.",
+        "Add them up: $-2 + 0 + 0 + 2 = 0$. That looks perfect. But the model is wrong two times. Too much and too little cancel."
+      ]
+    },
+    {
+      "id": "step.square",
+      "type": "story",
+      "prompt": "Square first",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The errors: minus 2, 0, 0, 2. Their squares: 4, 0, 0, 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "error",
+            "rows": [
+              [
+                -2,
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "squared",
+            "rows": [
+              [
+                4,
+                0,
+                0,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "So square each error first. A square is never below zero, so nothing cancels any more.",
+        "Squaring also makes large errors count much more: an error of $10$ gives $100$, an error of $1$ gives $1$."
+      ]
+    },
+    {
+      "id": "step.mean",
+      "type": "story",
+      "prompt": "Then take the mean",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The errors: minus 2, 0, 0, 2. Their squares: 4, 0, 0, 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "error",
+            "rows": [
+              [
+                -2,
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "squared",
+            "rows": [
+              [
+                4,
+                0,
+                0,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The more examples, the larger the sum. So divide by how many examples there are.",
+        "The result is called the loss, with the letter $L$. This loss is the mean squared error. Papers write MSE."
+      ],
+      "latex": "L = \\frac{4 + 0 + 0 + 4}{4} = 2"
+    },
+    {
+      "id": "step.four-errors",
+      "type": "fill-number",
+      "prompt": "A model has the errors $5$, $-1$, $-3$ and $-3$. What is its mean squared error?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 11,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 44,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$44$ is the sum of the squares.",
+            "misconception": "You may have forgotten the mean.",
+            "hint": "How many examples are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$-\\frac{1}{2}$ is the mean of the errors without squaring.",
+            "misconception": "You may have left out the squares.",
+            "hint": "Too much and too little cancel here. What do you do with each error first?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the mean of the distances from zero.",
+            "misconception": "You may have dropped the minus signs instead of squaring.",
+            "hint": "Multiply each error by itself."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "Then the errors below zero had squares below zero.",
+            "misconception": "You may have kept the minus sign after squaring.",
+            "hint": "What is $-3$ times $-3$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean of the four squares.",
+        "misconception": "It is easy to lose one of the steps.",
+        "hint": "Square each error, add the squares, and divide by how many there are."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 11,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The squares are $25$, $1$, $9$ and $9$. Together they are $44$, and $\\frac{44}{4}$ is $11$."
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "The formula from papers",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Four dots and the line that starts at 1 and climbs 2 for each step.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 8
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$2x + 1$"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ]
+      },
+      "body": [
+        "The small $i$ says which example is meant: $\\hat{y}_i$ is the prediction for example $i$, and $y_i$ is its real value. There are $n$ examples.",
+        "From right to left it says: take the error, square it, add over all examples, divide by $n$.",
+        "Read it aloud: L equals one over n, times the sum from i equals one to n of y hat i minus y i, squared."
+      ],
+      "latex": "L = \\frac{1}{n} \\sum_{i=1}^{n} (\\hat{y}_i - y_i)^2"
+    },
+    {
+      "id": "step.three-times",
+      "type": "mcq",
+      "prompt": "One error becomes three times as large. How many times as large does its square become?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "three",
+          "label": "$3$ times",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the square would grow just like the error.",
+            "misconception": "You may have forgotten that the error is multiplied by itself.",
+            "hint": "Try it: an error of $1$, and then an error of $3$."
+          }
+        },
+        {
+          "id": "six",
+          "label": "$6$ times",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$6$ is $3 + 3$.",
+            "misconception": "You may have added instead of multiplying.",
+            "hint": "Try it: an error of $1$, and then an error of $3$."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$9$ times",
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "same",
+          "label": "It stays the same",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A larger error has a larger square.",
+            "misconception": "You may have thought that the mean hides it.",
+            "hint": "Try it: an error of $1$, and then an error of $3$."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "pow",
+              "base": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "right": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "positive": [
+            "x"
+          ]
+        }
+      },
+      "whyCorrect": "The factor is squared too: $3 \\cdot 3 = 9$. So one large error can weigh more than many small ones."
+    },
+    {
+      "id": "step.landscape",
+      "type": "story",
+      "prompt": "Each weight has its loss",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A valley curve: the loss for each weight w. The height is 9 at w = 0, 0 at w = 3 and 9 at w = 6.",
+        "interactive": true,
+        "variable": "w",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "w"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$L$"
+          }
+        ]
+      },
+      "body": [
+        "Take a model with one weight: $\\hat{y} = wx$. There is one example: $x = 1$ and $y = 3$. Then the loss is $(w - 3)^2$.",
+        "The data stays fixed. Only $w$ moves. Each place on this curve is another model, and its height says how wrong that model is.",
+        "Move the ball. The lowest place is the best weight."
+      ],
+      "latex": "L = (w - 3)^2"
+    },
+    {
+      "id": "step.one-example",
+      "type": "fill-number",
+      "prompt": "A model is $\\hat{y} = wx$ with the weight $w = 3$. There is one example: $x = 2$, $y = 10$. What is the loss, the squared error?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 16,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-4$ is the error.",
+            "misconception": "You may have stopped before squaring.",
+            "hint": "The loss is never below zero. What is still missing?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the size of the error.",
+            "misconception": "You may have only dropped the minus sign.",
+            "hint": "Squaring means: times itself."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "A square is never below zero.",
+            "misconception": "You may have kept the minus sign.",
+            "hint": "What is a number below zero times a number below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 64,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$64$ is $10^2 - 6^2$.",
+            "misconception": "You may have squared both values before taking the difference.",
+            "hint": "First the difference, then the square."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the squared error.",
+        "misconception": "It is easy to mix up the order.",
+        "hint": "First the prediction for $x = 2$. Then the error. Then its square."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 16,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The prediction is $3 \\cdot 2 = 6$. The error is $6 - 10 = -4$, and its square is $16$."
+    },
+    {
+      "id": "step.zero",
+      "type": "mcq",
+      "prompt": "The mean squared error of a model is $0$ on its $20$ examples. What does that tell you?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "cancel",
+          "label": "Its errors cancel each other.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Squares are never below zero, so nothing can cancel.",
+            "misconception": "You may have thought of the plain sum of the errors.",
+            "hint": "Which numbers can add up to $0$, if none of them is below zero?"
+          }
+        },
+        {
+          "id": "weights",
+          "label": "All its weights are zero.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The loss speaks about errors, not about weights.",
+            "misconception": "You may have mixed up the loss and the weights.",
+            "hint": "What is squared and added in the loss?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Each of the $20$ predictions is exact.",
+          "correct": true
+        },
+        {
+          "id": "future",
+          "label": "It is right for every new input too.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The loss only looks at these $20$ examples.",
+            "misconception": "You may have thought that known examples prove everything.",
+            "hint": "What was counted here?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a sum of squares can say. Nothing is calculated."
+      },
+      "whyCorrect": "A mean of squares is $0$ only when each square is $0$. So all $20$ errors are $0$. New examples can still surprise the model."
+    },
+    {
+      "id": "step.many-losses",
+      "type": "story",
+      "prompt": "Which loss?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A valley curve: the loss for each weight. Its lowest place is at w = 3 with the height 0.",
+        "interactive": false,
+        "variable": "w",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 9
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "w"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$L$"
+          }
+        ]
+      },
+      "body": [
+        "The squared error fits when a model predicts numbers, such as a time or a price. Many programs that make pictures are trained with it too.",
+        "For words there is another loss: minus the log of a chance. You know it from the levels before, and it comes back later in this level."
+      ]
+    }
+  ]
+}

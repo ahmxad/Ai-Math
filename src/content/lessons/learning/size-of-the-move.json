@@ -1,0 +1,769 @@
+{
+  "id": "lesson.size-of-the-move",
+  "unitId": "unit.learning",
+  "nodeId": "node.size-of-the-move",
+  "metadata": {
+    "title": "How big should a move be?",
+    "summary": "The learning rate: too small, good, or too big.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.downhill"
+  ],
+  "objectives": [
+    {
+      "id": "objective.size-of-the-move-1",
+      "statement": "Say what the learning rate does"
+    },
+    {
+      "id": "objective.size-of-the-move-2",
+      "statement": "Say what happens when it is too small or too big"
+    },
+    {
+      "id": "objective.size-of-the-move-3",
+      "statement": "Make a move with a given learning rate"
+    }
+  ],
+  "introducesSymbolId": "symbol.learning-rate",
+  "usesSymbolIds": [
+    "symbol.becomes",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.times-ten",
+    "symbol.w"
+  ],
+  "aiApplications": [
+    {
+      "title": "The first setting to try",
+      "explanation": "Before a long training, people often test a few learning rates on short runs. If the loss climbs or jumps wildly, the rate is too big. If it hardly moves, the rate may be too small.",
+      "example": "A learning rate of $3 \\times 10^{-4}$ is a common first try for many networks."
+    }
+  ],
+  "bookSectionIds": [
+    "section.size-of-the-move"
+  ],
+  "steps": [
+    {
+      "id": "step.try",
+      "type": "slider-lab",
+      "prompt": "Five moves from $w = 4$. Change the part of the slope that each move uses. When does the ball get close to the bottom? When does it get away?",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 0. Five moves start at w = 4. With the part 0.1 they come down only a bit.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 4,
+        "learningRate": 0.1,
+        "steps": 5,
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "parameters": [
+        {
+          "id": "learning-rate",
+          "label": "the part",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "max": {
+            "op": "rat",
+            "num": 11,
+            "den": 10
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.eta",
+      "type": "story",
+      "prompt": "The learning rate",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 0. Five moves of the size 0.1 come down only a part of the way.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 4,
+        "learningRate": 0.1,
+        "steps": 5,
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "body": [
+        "The number in front of the slope decides how far each move goes. It is called the learning rate. Its sign is the Greek letter eta.",
+        "Eta belongs to the settings of training, not to the model. People choose it.",
+        "Read it aloud: w becomes w minus eta times L prime of w."
+      ],
+      "latex": "w \\leftarrow w - \\eta \\cdot L'(w)"
+    },
+    {
+      "id": "step.half",
+      "type": "fill-number",
+      "prompt": "A weight is $4$, and the slope there is $6$. The learning rate is $\\eta = 0.5$. What is the new weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $4 + 3$.",
+            "misconception": "You may have moved uphill.",
+            "hint": "Which way does the minus sign lead?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-2$ is $4 - 6$.",
+            "misconception": "You may have left out the learning rate.",
+            "hint": "Which part of the slope does this move use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 35,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$3.5$ is $4 - 0.5$.",
+            "misconception": "You may have taken away the learning rate itself.",
+            "hint": "The learning rate is multiplied by something first."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the length of the move.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Take it away from the old weight."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "The rule has two steps.",
+        "hint": "First multiply the learning rate by the slope. Then take the result away from $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$0.5 \\cdot 6$ is $3$, and $4 - 3$ is $1$."
+    },
+    {
+      "id": "step.small",
+      "type": "story",
+      "prompt": "Too small",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve. Five moves with the learning rate 0.05 start at w = 4 and hardly come down.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 4,
+        "learningRate": 0.05,
+        "steps": 5,
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "body": [
+        "With a tiny learning rate each move goes the right way. But it is so short that training takes far too long.",
+        "For a large model that costs a lot of money and energy."
+      ]
+    },
+    {
+      "id": "step.big",
+      "type": "story",
+      "prompt": "Too big",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of the weight after each move, with the learning rate 1.5: 1, minus 2, 4, minus 8.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$w$",
+            "rows": [
+              [
+                1,
+                -2,
+                4,
+                -8
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The slope is only true close to where you stand. Whoever jumps too far lands on the other side of the valley, and perhaps higher up.",
+        "For $L(w) = w^2$ the slope is $2w$. Take $\\eta = 1.5$ and start at $1$. The move is $1.5 \\cdot 2 = 3$, so you land at $-2$. The next move leads to $4$, and then to $-8$.",
+        "Each time the ball lies further from the bottom. The loss grows without end."
+      ],
+      "latex": "1 - 1.5 \\cdot 2 = -2"
+    },
+    {
+      "id": "step.jump",
+      "type": "fill-number",
+      "prompt": "The loss is $L(w) = w^2$, so the slope is $2w$. You are at $w = 5$, and the learning rate is $\\eta = 1$. Where do you land?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ would be a move of the length $5$.",
+            "misconception": "You may have used $w$ as the slope.",
+            "hint": "The slope is $2w$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is where you start.",
+            "misconception": "You may have dropped the minus sign of the result.",
+            "hint": "Which number do you take away from $5$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is $5 + 10$.",
+            "misconception": "You may have moved uphill.",
+            "hint": "The rule takes the slope away."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-20$ is $5 - 25$.",
+            "misconception": "You may have used the height instead of the slope.",
+            "hint": "Which formula gives the slope?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not where you land.",
+        "misconception": "It is easy to skip one of the steps.",
+        "hint": "Find the slope at $5$, multiply it by $1$, and take it away from $5$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The slope at $5$ is $10$. $5 - 10$ is $-5$. That is the other side of the valley, just as high. The next move leads back to $5$, and so on."
+    },
+    {
+      "id": "step.climbs",
+      "type": "mcq",
+      "prompt": "In training, the loss climbs with almost every move, and faster and faster. What do you try first?",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve. The moves jump from side to side and get higher and higher.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 1,
+        "learningRate": 1.1,
+        "steps": 6,
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "choices": [
+        {
+          "id": "more",
+          "label": "Make more moves of the same size.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the loss would climb even further.",
+            "misconception": "You may have thought that patience always helps.",
+            "hint": "Do the moves go too far, or not far enough?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Make the learning rate smaller.",
+          "correct": true
+        },
+        {
+          "id": "larger",
+          "label": "Make the learning rate larger.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the moves jump even further over the valley.",
+            "misconception": "You may have thought that a larger move brings you down faster.",
+            "hint": "Do the moves go too far, or not far enough?"
+          }
+        },
+        {
+          "id": "start",
+          "label": "Start with larger weights.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then you start even higher on the hill.",
+            "misconception": "You may have thought that the start is the problem.",
+            "hint": "Do the moves go too far, or not far enough?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which choice fits a description. Nothing is calculated."
+      },
+      "whyCorrect": "A loss that climbs faster and faster is the typical picture of moves that jump over the valley. Shorter moves can stay on the way down."
+    },
+    {
+      "id": "step.exact",
+      "type": "slider-lab",
+      "prompt": "The loss is $L(w) = w^2$, its slope is $2w$, and you are at $w = 4$. Choose the learning rate so that one move lands exactly at the bottom.",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 0. One move starts at w = 4.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 4,
+        "learningRate": 0.1,
+        "steps": 1,
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "parameters": [
+        {
+          "id": "learning-rate",
+          "label": "the learning rate $\\eta$",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "max": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          }
+        }
+      ],
+      "goal": {
+        "targets": [
+          {
+            "parameterId": "learning-rate",
+            "target": {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            },
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 4,
+                      "den": 1
+                    }
+                  ]
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              }
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "values": {
+              "learning-rate": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "With $1$ you jump over the valley to $-4$.",
+              "misconception": "You may have thought that the whole slope is needed.",
+              "hint": "How long must the move be? How long is the slope?"
+            }
+          },
+          {
+            "values": {
+              "learning-rate": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            },
+            "feedback": {
+              "explanation": "With $0.2$ you only get to $2.4$.",
+              "misconception": "You may have thought of the length of the way.",
+              "hint": "How long must the move be? How long is the slope?"
+            }
+          }
+        ],
+        "fallbackFeedback": {
+          "explanation": "This move does not end at the bottom.",
+          "misconception": "It is easy to guess here. You can also work it out.",
+          "hint": "The move must be $4$ long, and the slope is $8$."
+        },
+        "whyCorrect": "The slope at $4$ is $8$. Half of it is $4$, and $4 - 4$ is $0$. On a real loss nobody can hit the bottom with one move: its shape is unknown."
+      }
+    },
+    {
+      "id": "step.typical",
+      "type": "story",
+      "prompt": "What people choose",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 with a dot very close to 0: a typical learning rate.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": [
+          {
+            "value": 0.0003,
+            "label": "$\\eta$"
+          }
+        ]
+      },
+      "body": [
+        "For large networks the learning rate is mostly tiny, for example $0.0003$. The best one is found by trying.",
+        "Many trainings do not keep it fixed. It starts small, grows for a while, and then slowly gets smaller. Close to the bottom, small moves are better."
+      ],
+      "latex": "\\eta = 3 \\times 10^{-4}"
+    },
+    {
+      "id": "step.tiny",
+      "type": "fill-number",
+      "prompt": "A weight is $0.5$, and its slope is $2$. The learning rate is $\\eta = 0.01$. What is the new weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 48,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 52,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.52$ is $0.5 + 0.02$.",
+            "misconception": "You may have added.",
+            "hint": "Which way does the minus sign lead?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.3$ is $0.5 - 0.2$.",
+            "misconception": "You may have moved the point one place too few.",
+            "hint": "What is one hundredth of $2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -15,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$-1.5$ is $0.5 - 2$.",
+            "misconception": "You may have left out the learning rate.",
+            "hint": "Which part of the slope does this move use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 49,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.49$ is $0.5 - 0.01$.",
+            "misconception": "You may have taken away the learning rate itself.",
+            "hint": "The learning rate is multiplied by the slope first."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "The places after the point are easy to mix up.",
+        "hint": "First work out $0.01 \\cdot 2$. Then take it away from $0.5$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 100
+              },
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 48,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$0.01 \\cdot 2$ is $0.02$, and $0.5 - 0.02$ is $0.48$."
+    }
+  ]
+}

@@ -165,8 +165,9 @@ earlier levels.
 | `small-network` | A whole network by hand, forward | $h$ | Hidden layers |
 | `small-network-back` | The same network, backward. The slope of ReLU is 0 or 1 |  | One training step by hand |
 | `scores-to-shares` | Softmax | $\operatorname{softmax}$ | The last layer of a chatbot |
+| `sharper-or-flatter` | Larger scores make softmax sharper; the temperature | $T$ | Careful or varied answers. Why attention divides its scores |
 | `right-answer-as-list` | One-hot vectors | | The target of training |
-| `cross-entropy` | Loss: the surprise about the right answer | $H$ | The loss of language models |
+| `cross-entropy` | Loss: the surprise about the right answer | $H(y, p)$ | The loss of language models |
 | `prediction-minus-truth` | The gradient of softmax with cross-entropy | | The first step backwards |
 | `review-learning` | Mixed review | | |
 

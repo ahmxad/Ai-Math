@@ -1,0 +1,947 @@
+{
+  "id": "lesson.now-and-next",
+  "unitId": "unit.learning",
+  "nodeId": "node.now-and-next",
+  "metadata": {
+    "title": "Now and next",
+    "summary": "Numbering the moves of training.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.size-of-the-move"
+  ],
+  "objectives": [
+    {
+      "id": "objective.now-and-next-1",
+      "statement": "Read $\\theta_t$ and $\\theta_{t+1}$"
+    },
+    {
+      "id": "objective.now-and-next-2",
+      "statement": "Read and use $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$"
+    },
+    {
+      "id": "objective.now-and-next-3",
+      "statement": "Say why each move needs a new gradient"
+    }
+  ],
+  "introducesSymbolId": "symbol.theta-now",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.gradient",
+    "symbol.index",
+    "symbol.learning-rate",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.theta",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Saving the way",
+      "explanation": "A long training makes many thousand moves. Programs save $\\theta_t$ from time to time. Such a saved state is called a checkpoint. If the computer stops, training goes on from there.",
+      "example": "For some open models you can download several checkpoints, for example after $1000$ and after $100\\,000$ moves."
+    }
+  ],
+  "bookSectionIds": [
+    "section.now-and-next"
+  ],
+  "steps": [
+    {
+      "id": "step.diary",
+      "type": "story",
+      "prompt": "A diary of training",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of one parameter after 0, 1, 2 and 3 moves: 8, 4, 2, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$\\theta$",
+            "rows": [
+              [
+                8,
+                4,
+                2,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Somebody writes down one parameter before the first move, and then after each move. It was $8$, then $4$, $2$ and $1$.",
+        "To talk about it, we need names: the parameter now, and the parameter after the next move."
+      ]
+    },
+    {
+      "id": "step.names",
+      "type": "story",
+      "prompt": "A small t",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of one parameter after 0, 1, 2 and 3 moves: 8, 4, 2, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$\\theta$",
+            "rows": [
+              [
+                8,
+                4,
+                2,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The small number says how many moves were made. $\\theta_0$ is the start, before any move. $\\theta_1$ comes after the first move.",
+        "Be careful: $x_2$ was the second entry of a list. $\\theta_2$ is the whole $\\theta$ after two moves. The text around a formula tells which one is meant.",
+        "For any move, papers write $\\theta_t$. The letter $t$ stands for time."
+      ],
+      "latex": "\\theta_0 = 8, \\quad \\theta_1 = 4"
+    },
+    {
+      "id": "step.after-two",
+      "type": "fill-number",
+      "prompt": "One parameter was written down before the first move and after each move: $20$, $14$, $9$, $6$. What is $\\theta_2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is $\\theta_1$.",
+            "misconception": "You may have started to count at $1$.",
+            "hint": "What is the name of the number before the first move?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $\\theta_3$.",
+            "misconception": "You may have counted one move too many.",
+            "hint": "How many moves were made before each number?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is $\\theta_0$.",
+            "misconception": "You may have looked at the start.",
+            "hint": "How many moves were made before each number?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the parameter after two moves.",
+        "misconception": "It is easy to count one too many or one too few.",
+        "hint": "The first number is $\\theta_0$. Count from there."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 20,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$20$ is $\\theta_0$, $14$ is $\\theta_1$ and $9$ is $\\theta_2$."
+    },
+    {
+      "id": "step.equation",
+      "type": "story",
+      "prompt": "Now an equals sign fits",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at 0. The dots show 8, 4, 2 and 1 on the way down.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 8,
+        "learningRate": 0.25,
+        "steps": 3,
+        "x": {
+          "min": -9,
+          "max": 9
+        }
+      },
+      "body": [
+        "Now the old and the new $\\theta$ have different names. So the rule can be written as an equation.",
+        "$\\theta_{t+1}$ is the next one. $\\theta_t$ is the one now. The gradient is taken at $\\theta_t$, where you stand now.",
+        "Read it aloud: theta t plus one equals theta t minus eta times the gradient of L of theta t."
+      ],
+      "latex": "\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)"
+    },
+    {
+      "id": "step.next-name",
+      "type": "mcq",
+      "prompt": "You are at $\\theta_4$ and make one more move. Which name does the new $\\theta$ have?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of one parameter after 0, 1, 2 and 3 moves: 8, 4, 2, 1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$\\theta$",
+            "rows": [
+              [
+                8,
+                4,
+                2,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "$\\theta_4$",
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is where you stand now.",
+            "misconception": "You may have thought that the name stays, as with the arrow.",
+            "hint": "How many moves were made after the next one?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\theta_5$",
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "before",
+          "label": "$\\theta_3$",
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That was one move earlier.",
+            "misconception": "You may have counted down, because the ball goes down.",
+            "hint": "The small number counts moves."
+          }
+        },
+        {
+          "id": "forty",
+          "label": "$\\theta_{41}$",
+          "value": {
+            "op": "rat",
+            "num": 41,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That would be after $41$ moves.",
+            "misconception": "You may have written the $1$ behind the $4$.",
+            "hint": "In $t + 1$, you add."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "Now $t$ is $4$. The next one is $\\theta_{t+1}$, and $4 + 1$ is $5$."
+    },
+    {
+      "id": "step.next",
+      "type": "fill-number",
+      "prompt": "A model has one parameter, $\\theta_t = 9$. The slope of the loss there is $4$, and $\\eta = 0.5$. What is $\\theta_{t+1}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is $9 + 2$.",
+            "misconception": "You may have moved uphill.",
+            "hint": "Which way does the minus sign lead?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is $9 - 4$.",
+            "misconception": "You may have left out the learning rate.",
+            "hint": "Which part of the slope does this move use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $9 + 1$.",
+            "misconception": "You may have read $t + 1$ as “add one to the parameter”.",
+            "hint": "The $1$ counts moves. It is not added to $\\theta$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the length of the move.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Take it away from the old parameter."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the next parameter.",
+        "misconception": "The small letters can be confusing.",
+        "hint": "Put the numbers into the rule: $9$, minus $0.5$ times $4$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$0.5 \\cdot 4$ is $2$, and $9 - 2$ is $7$."
+    },
+    {
+      "id": "step.fresh",
+      "type": "story",
+      "prompt": "A new gradient each time",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for three moves. Row 1, the parameter: 8, 4, 2. Row 2, the slope there: 16, 8, 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$\\theta$",
+            "rows": [
+              [
+                8,
+                4,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "slope",
+            "rows": [
+              [
+                16,
+                8,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Here is how the diary came about. The loss is $\\theta^2$, so the slope is $2\\theta$, and $\\eta$ is $0.25$.",
+        "At $8$ the slope is $16$, and the first move leads to $4$. There the slope is only $8$. So the second move must use $8$, not $16$.",
+        "That is why $\\theta_t$ stands inside the brackets: the gradient belongs to the place where you stand now."
+      ],
+      "latex": "\\theta_2 = 4 - 0.25 \\cdot 8 = 2"
+    },
+    {
+      "id": "step.old-slope",
+      "type": "spot-error",
+      "prompt": "The loss is $L(\\theta) = \\theta^2$ with the slope $2\\theta$. The learning rate is $\\eta = 0.25$, and $\\theta_0 = 12$. Which row has the mistake?",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at 0.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 0,
+        "learningRate": 0.25,
+        "steps": 0,
+        "x": {
+          "min": -13,
+          "max": 13
+        }
+      },
+      "lines": [
+        {
+          "id": "first",
+          "latex": "\\theta_1 = 12 - 0.25 \\cdot 24 = 6",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 4
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 12,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: the slope at $12$ is $24$.",
+            "misconception": "You may have expected the slope $12$.",
+            "hint": "The slope is $2\\theta$."
+          }
+        },
+        {
+          "id": "second",
+          "latex": "\\theta_2 = 6 - 0.25 \\cdot 24 = 0",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 4
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 6,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 0,
+              "den": 1
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\theta_2 = 6 - 0.25 \\cdot 12 = 3",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 4
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 6,
+                          "den": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "third",
+          "latex": "\\theta_3 = 3 - 0.25 \\cdot 6 = 1.5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 4
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 3,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 15,
+              "den": 10
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "For $\\theta_2 = 3$ this row is right: the slope there is $6$.",
+            "misconception": "You may have looked only at whether it follows from the row above.",
+            "hint": "Check the slope in each row: is it twice the place where the move starts?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "After the first move you stand at $6$. There the slope is $12$, not $24$. The row used the old slope."
+    },
+    {
+      "id": "step.order",
+      "type": "tap-build",
+      "prompt": "What stands to the right of $\\theta_{t+1} =$ ? Build it.",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at 0. The dots show the way down.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 8,
+        "learningRate": 0.25,
+        "steps": 3,
+        "x": {
+          "min": -9,
+          "max": 9
+        }
+      },
+      "tokens": [
+        {
+          "id": "now",
+          "label": "$\\theta_t$"
+        },
+        {
+          "id": "minus",
+          "label": "$-$"
+        },
+        {
+          "id": "plus",
+          "label": "$+$"
+        },
+        {
+          "id": "move",
+          "label": "$\\eta \\nabla L(\\theta_t)$"
+        },
+        {
+          "id": "wrong",
+          "label": "$\\eta \\nabla L(\\theta_{t+1})$"
+        }
+      ],
+      "answers": [
+        [
+          "now",
+          "minus",
+          "move"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "now",
+            "minus",
+            "wrong"
+          ],
+          "feedback": {
+            "explanation": "You are not at $\\theta_{t+1}$ yet, so you do not know the gradient there.",
+            "misconception": "You may have thought that the gradient belongs to the goal.",
+            "hint": "Where do you stand when you work out the gradient?"
+          }
+        },
+        {
+          "order": [
+            "now",
+            "plus",
+            "move"
+          ],
+          "feedback": {
+            "explanation": "This rule walks uphill.",
+            "misconception": "You may have thought of making something larger.",
+            "hint": "The gradient points to where the loss climbs. Where do you want to go?"
+          }
+        },
+        {
+          "order": [
+            "move",
+            "minus",
+            "now"
+          ],
+          "feedback": {
+            "explanation": "Then the old $\\theta$ would be taken away from the move.",
+            "misconception": "You may have swapped the two parts.",
+            "hint": "A move starts where you stand now. Which piece says where that is?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "These pieces do not make the rule yet.",
+        "misconception": "Now and next are easy to swap.",
+        "hint": "Start with where you stand now. What is taken away from it?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order of the pieces is the rule of the lesson. Nothing is calculated."
+      },
+      "whyCorrect": "The next $\\theta$ is the one now, minus the learning rate times the gradient at the place where you stand now."
+    },
+    {
+      "id": "step.three-moves",
+      "type": "fill-number",
+      "prompt": "For one parameter the slope is $8$ everywhere, because the loss is a straight line. $\\theta_0$ is $10$, and $\\eta$ is $0.25$. What is $\\theta_3$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $\\theta_1$.",
+            "misconception": "You may have made only one move.",
+            "hint": "How many moves are there from $\\theta_0$ to $\\theta_3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $\\theta_2$.",
+            "misconception": "You may have counted the start as a move.",
+            "hint": "How many moves are there from $\\theta_0$ to $\\theta_3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-14$ is $10 - 24$.",
+            "misconception": "You may have left out the learning rate.",
+            "hint": "Which part of the slope does each move use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $10 - 3$.",
+            "misconception": "You may have taken away $1$ for each move.",
+            "hint": "How long is one move?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the parameter after three moves.",
+        "misconception": "It is easy to miss a move.",
+        "hint": "How long is one move? Make three of them."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 4
+                  },
+                  {
+                    "op": "rat",
+                    "num": 8,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Each move takes away $0.25 \\cdot 8 = 2$. After three moves $6$ is gone, and $10 - 6$ is $4$."
+    }
+  ]
+}

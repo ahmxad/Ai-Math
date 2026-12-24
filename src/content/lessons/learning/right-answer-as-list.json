@@ -1,0 +1,718 @@
+{
+  "id": "lesson.right-answer-as-list",
+  "unitId": "unit.learning",
+  "nodeId": "node.right-answer-as-list",
+  "metadata": {
+    "title": "The right answer as a list",
+    "summary": "One place is 1, all others are 0.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.sharper-or-flatter"
+  ],
+  "objectives": [
+    {
+      "id": "objective.right-answer-as-list-1",
+      "statement": "Write a right answer as a one-hot list"
+    },
+    {
+      "id": "objective.right-answer-as-list-2",
+      "statement": "Pick the chance of the right answer with a dot product"
+    },
+    {
+      "id": "objective.right-answer-as-list-3",
+      "statement": "Compare the chances with the right answer, place by place"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.vector",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "What the model should have said",
+      "explanation": "For each piece of text in the training data, the right answer is a one-hot list over all pieces the model knows.",
+      "example": "If “milk” is the second of three words, its list is $[0, 1, 0]$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.right-answer-as-list"
+  ],
+  "steps": [
+    {
+      "id": "step.two-forms",
+      "type": "story",
+      "prompt": "Two different forms",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars from the model. Tea: 0.6. Milk: 0.3. Salt: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "tea",
+            "probability": 0.6
+          },
+          {
+            "label": "milk",
+            "probability": 0.3
+          },
+          {
+            "label": "salt",
+            "probability": 0.1
+          }
+        ]
+      },
+      "body": [
+        "The model has given three words their chances. Then the real text goes on with “milk”.",
+        "So on one side there is a list of numbers, and on the other side a word. To compare them, we need the same form."
+      ]
+    },
+    {
+      "id": "step.one-hot",
+      "type": "story",
+      "prompt": "One place is hot",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists for the words tea, milk, salt. The chances p: 0.6, 0.3, 0.1. The right answer y: 0, 1, 0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.6,
+                0.3,
+                0.1
+              ]
+            ]
+          },
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Write the right answer as a list too: $1$ at the place of the right word, and $0$ everywhere else. This is called a one-hot list.",
+        "It is a distribution as well: nothing is below zero, and all together make $1$. All of the chance lies on one word."
+      ],
+      "latex": "y = [0, 1, 0]"
+    },
+    {
+      "id": "step.write-it",
+      "type": "mcq",
+      "prompt": "A model knows four animals, in this order: cat, dog, bird, fish. The right answer is “bird”. Which list is $y$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with four chances from the model: 0.4, 0.1, 0.2, 0.3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.4,
+                0.1,
+                0.2,
+                0.3
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "zero-based",
+          "label": "$[0, 1, 0, 0]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the list for “dog”.",
+            "misconception": "You may have counted the first place as zero.",
+            "hint": "At which place does “bird” stand?"
+          }
+        },
+        {
+          "id": "largest",
+          "label": "$[1, 0, 0, 0]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the list for “cat”, the guess of the model.",
+            "misconception": "You may have looked for the largest chance.",
+            "hint": "$y$ says what is true, not what the model thinks."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[0, 0, 1, 0]$",
+          "correct": true
+        },
+        {
+          "id": "place",
+          "label": "$[0, 0, 3, 0]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The entries of a distribution make $1$ together.",
+            "misconception": "You may have written the number of the place into the list.",
+            "hint": "Which number stands at the hot place?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The list follows from the order of the names. Nothing is calculated."
+      },
+      "whyCorrect": "“bird” stands at place $3$. So the third entry is $1$, and all others are $0$."
+    },
+    {
+      "id": "step.zeros",
+      "type": "fill-number",
+      "prompt": "A chatbot knows $50\\,000$ pieces of text. For each real next piece, $y$ is a one-hot list. How many zeros does it have?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 49999,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 50000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "One of the entries is not zero.",
+            "misconception": "You may have forgotten the hot place.",
+            "hint": "How many entries are $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the number of ones.",
+            "misconception": "You may have counted the hot place.",
+            "hint": "How many places are left?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 49998,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$49\\,998$ is two less than $50\\,000$.",
+            "misconception": "You may have taken away one too many.",
+            "hint": "How many entries are $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of zeros.",
+        "misconception": "The list is long, but its form is simple.",
+        "hint": "The list has $50\\,000$ entries. How many of them are not zero?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 50000,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 49999,
+          "den": 1
+        }
+      },
+      "whyCorrect": "One entry is $1$, and all others are $0$. $50\\,000 - 1$ is $49\\,999$."
+    },
+    {
+      "id": "step.pick",
+      "type": "story",
+      "prompt": "It picks one chance",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. y: 0, 1, 0. p: 0.6, 0.3, 0.1. Only the second places give a product that is not zero.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.6,
+                0.3,
+                0.1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Take the dot product of $y$ and $p$. Each zero removes one entry. Only the entry at the hot place is left.",
+        "So the result is the chance that the model gave to the right answer. The next lesson uses this."
+      ],
+      "latex": "0 \\cdot 0.6 + 1 \\cdot 0.3 + 0 \\cdot 0.1 = 0.3"
+    },
+    {
+      "id": "step.dot",
+      "type": "fill-number",
+      "prompt": "A model gives $p = [0.25, 0.6, 0.15]$. The right answer is $y = [0, 0, 1]$. What is the dot product of $y$ and $p$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 15,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the sum of all chances.",
+            "misconception": "You may have added all entries of $p$.",
+            "hint": "What do the zeros in $y$ do?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.6$ is the largest chance.",
+            "misconception": "You may have looked at the guess of the model.",
+            "hint": "At which place is $y$ hot?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 85,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.85$ is the chance of the two other answers.",
+            "misconception": "You may have looked at the places with the zeros.",
+            "hint": "What do the zeros in $y$ do?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the dot product.",
+        "misconception": "It is easy to look at the wrong place.",
+        "hint": "Multiply place by place. Which product is not zero?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "div",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 25,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 100,
+                "den": 1
+              }
+            },
+            {
+              "op": "div",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            },
+            {
+              "op": "div",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 15,
+                    "den": 1
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 100,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 15,
+          "den": 100
+        }
+      },
+      "whyCorrect": "The first two products are zero. The third one is $1 \\cdot 0.15 = 0.15$. That is the chance of the right answer."
+    },
+    {
+      "id": "step.differences",
+      "type": "story",
+      "prompt": "Too much, too little",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists. p: 0.6, 0.3, 0.1. y: 0, 1, 0. The difference p minus y: 0.6, minus 0.7, 0.1.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.6,
+                0.3,
+                0.1
+              ]
+            ]
+          },
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$p - y$",
+            "rows": [
+              [
+                0.6,
+                -0.7,
+                0.1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Now take $y$ away from $p$, place by place. That is the error for each word.",
+        "“tea” got $0.6$ too much, “salt” $0.1$ too much. “milk” got $0.7$ too little, so its error is below zero."
+      ],
+      "latex": "p - y = [0.6, -0.7, 0.1]"
+    },
+    {
+      "id": "step.one-error",
+      "type": "fill-number",
+      "prompt": "A model gives $p = [0.2, 0.5, 0.3]$. The right answer is $y = [1, 0, 0]$. What is the first entry of $p - y$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -8,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.8$ is $1 - 0.2$.",
+            "misconception": "You may have taken $p$ away from $y$.",
+            "hint": "Which list comes first in $p - y$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.2$ is the first entry of $p$.",
+            "misconception": "You may have taken $0$ away.",
+            "hint": "What stands at the first place of $y$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.2$ is $0.2 + 1$.",
+            "misconception": "You may have added.",
+            "hint": "What does the minus sign ask for?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the first entry of the difference.",
+        "misconception": "It is easy to mix up the order.",
+        "hint": "Take the first entry of $y$ away from the first entry of $p$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -8,
+          "den": 10
+        }
+      },
+      "whyCorrect": "$0.2 - 1$ is $-0.8$. The right answer got $0.8$ too little."
+    },
+    {
+      "id": "step.sum",
+      "type": "mcq",
+      "prompt": "You add up all entries of $p - y$. What do you get, whatever the model says?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Three bars from the model. Tea: 0.6. Milk: 0.3. Salt: 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "tea",
+            "probability": 0.6
+          },
+          {
+            "label": "milk",
+            "probability": 0.3
+          },
+          {
+            "label": "salt",
+            "probability": 0.1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "one",
+          "label": "$1$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$1$ is the sum of $p$ alone.",
+            "misconception": "You may have forgotten to take $y$ away.",
+            "hint": "What is the sum of $y$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "two",
+          "label": "$2$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then both lists would be added.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What is the sum of $p$, and what is the sum of $y$?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$-1$",
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$-1$ is what taking $y$ away does.",
+            "misconception": "You may have forgotten the sum of $p$.",
+            "hint": "What is the sum of $p$, and what is the sum of $y$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "The entries of $p$ make $1$ together, and those of $y$ too. $1 - 1$ is $0$. What the right word has too little, the others have too much."
+    },
+    {
+      "id": "step.stored",
+      "type": "story",
+      "prompt": "Nobody writes all the zeros",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the places of the right words in a text: 17, 4, 230, 9.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "places",
+            "rows": [
+              [
+                17,
+                4,
+                230,
+                9
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A list with $49\\,999$ zeros for each word would waste a lot of memory. So programs store only the place of the right word, such as $17$.",
+        "In papers you still read “one-hot”, because the formulas are shorter with it."
+      ]
+    }
+  ]
+}

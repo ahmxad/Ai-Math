@@ -1,0 +1,1013 @@
+{
+  "id": "lesson.downhill",
+  "unitId": "unit.learning",
+  "nodeId": "node.downhill",
+  "metadata": {
+    "title": "Downhill",
+    "summary": "Gradient descent: move against the slope, again and again.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.model-with-its-weights"
+  ],
+  "objectives": [
+    {
+      "id": "objective.downhill-1",
+      "statement": "Say in which direction a weight must move"
+    },
+    {
+      "id": "objective.downhill-2",
+      "statement": "Make one move of gradient descent"
+    },
+    {
+      "id": "objective.downhill-3",
+      "statement": "Say why the moves get smaller near the lowest place"
+    }
+  ],
+  "introducesSymbolId": "symbol.becomes",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.gradient",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.w"
+  ],
+  "aiApplications": [
+    {
+      "title": "This is training",
+      "explanation": "Almost all neural networks are trained with this idea: work out the loss, get the gradient, move all parameters a little against it, and start again. Most programs use a rule that adds a few tricks.",
+      "example": "A large language model makes such moves many thousand times. Each one changes billions of parameters at once."
+    }
+  ],
+  "bookSectionIds": [
+    "section.downhill"
+  ],
+  "rules": [
+    {
+      "latex": "2(w - 4)",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "w"
+              },
+              "right": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.fog",
+      "type": "story",
+      "prompt": "In the fog",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 4. A ball lies high up on the right side, at w = 9.",
+        "interactive": true,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 9,
+        "learningRate": 0.1,
+        "steps": 8,
+        "x": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "body": [
+        "You stand on a hill in thick fog and want to get down. You cannot see the valley. But you can feel how the ground climbs under your feet.",
+        "So you make a move downhill, feel again, and make the next move. Move the slider and watch the ball.",
+        "The height is the loss. The ground is the weight $w$."
+      ]
+    },
+    {
+      "id": "step.against",
+      "type": "story",
+      "prompt": "Against the slope",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "A valley curve with its lowest place at w = 4. The ball is at 6, and the tangent there climbs.",
+        "interactive": true,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "at": 6,
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": -1,
+          "max": 16
+        }
+      },
+      "body": [
+        "Move the ball to the right of the valley: the slope is above zero. The curve climbs to the right, so go left. Make $w$ smaller.",
+        "Left of the valley the slope is below zero. So go right, and make $w$ larger.",
+        "Both times you move against the slope: you take a part of the slope away from $w$."
+      ]
+    },
+    {
+      "id": "step.rule",
+      "type": "story",
+      "prompt": "The rule for one move",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 4. The first moves from w = 9 downhill are drawn as dots.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 9,
+        "learningRate": 0.1,
+        "steps": 3,
+        "x": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "body": [
+        "Here the part is one tenth, $0.1$. The arrow is new. It says: work out the right side with the old $w$. Then put the result in the place of $w$.",
+        "It is no equals sign, because the new $w$ is another number.",
+        "Read it aloud: w becomes w minus zero point one times L prime of w."
+      ],
+      "latex": "w \\leftarrow w - 0.1 \\cdot L'(w)"
+    },
+    {
+      "id": "step.one-move",
+      "type": "fill-number",
+      "prompt": "A weight is $w = 5$, and the slope of the loss there is $20$. Use the rule with $0.1$. What is the new weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $5 + 2$.",
+            "misconception": "You may have moved up the hill.",
+            "hint": "The rule takes a part of the slope away."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-15$ is $5 - 20$.",
+            "misconception": "You may have used the whole slope.",
+            "hint": "Which part of the slope does the rule use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$2$ is the part of the slope.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Where does the weight stand after this move?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 48,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$4.8$ is $5 - 0.2$.",
+            "misconception": "You may have moved the point one place too far.",
+            "hint": "What is one tenth of $20$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "The rule has two steps.",
+        "hint": "First take one tenth of the slope. Then take it away from the old weight."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 20,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "One tenth of $20$ is $2$. The new weight is $5 - 2 = 3$."
+    },
+    {
+      "id": "step.left-side",
+      "type": "fill-number",
+      "prompt": "Now $w = 2$, and the slope there is $-8$. Use the rule with $0.1$. What is the new weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 28,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.2$ is $2 - 0.8$.",
+            "misconception": "You may have lost the minus sign of the slope.",
+            "hint": "What happens when you take away a number below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is $2 + 8$.",
+            "misconception": "You may have used the whole slope.",
+            "hint": "Which part of the slope does the rule use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$-0.8$ is one tenth of the slope.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Take this number away from the old weight."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "Two minus signs meet here.",
+        "hint": "One tenth of the slope is below zero. Take it away from $2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": -8,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 28,
+          "den": 10
+        }
+      },
+      "whyCorrect": "One tenth of $-8$ is $-0.8$. Then $2 - (-0.8)$ is $2.8$. The curve falls to the right here, so the weight must grow."
+    },
+    {
+      "id": "step.shorter",
+      "type": "story",
+      "prompt": "The moves get shorter",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table for the first moves. Row 1, the weight w: 9, 8, 7.2. Row 2, the slope: 10, 8, 6.4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$w$",
+            "rows": [
+              [
+                9,
+                8,
+                7.2
+              ]
+            ]
+          },
+          {
+            "label": "slope",
+            "rows": [
+              [
+                10,
+                8,
+                6.4
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Take the loss $(w - 4)^2$. Its slope is $2(w - 4)$. Start at $w = 9$. The slope is $10$, so the first move is $1$ long.",
+        "At $w = 8$ the slope is only $8$, so the next move is $0.8$ long. Close to the bottom the curve is flatter.",
+        "So the moves get shorter by themselves, although the part stays one tenth."
+      ],
+      "latex": "9 - 0.1 \\cdot 10 = 8"
+    },
+    {
+      "id": "step.square-move",
+      "type": "fill-number",
+      "prompt": "The loss is $L(w) = w^2$, so its slope is $L'(w) = 2w$. You are at $w = 6$. Make one move with $0.1$. Where are you now?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 48,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2.4$ is $6 - 3.6$.",
+            "misconception": "You may have used the height $36$ instead of the slope.",
+            "hint": "The rule needs the slope at $6$. Which formula gives it?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 72,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$7.2$ is $6 + 1.2$.",
+            "misconception": "You may have moved uphill.",
+            "hint": "Which way does the minus sign in the rule lead?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 54,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$5.4$ is $6 - 0.6$.",
+            "misconception": "You may have used $w$ as the slope.",
+            "hint": "The slope is $2w$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $6 - 12$.",
+            "misconception": "You may have used the whole slope.",
+            "hint": "Which part of the slope does the rule use?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new place.",
+        "misconception": "It is easy to skip one of the steps.",
+        "hint": "Find the slope at $6$. Take one tenth of it away from $6$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 48,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The slope at $6$ is $12$. One tenth of it is $1.2$, and $6 - 1.2$ is $4.8$."
+    },
+    {
+      "id": "step.flat",
+      "type": "mcq",
+      "prompt": "At some place $w$ the slope is exactly $0$. What does the rule make of $w$?",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 4. The ball lies at the lowest place.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 4,
+        "learningRate": 0.1,
+        "steps": 0,
+        "x": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "choices": [
+        {
+          "id": "zero",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The slope is zero, not the weight.",
+            "misconception": "You may have mixed up the slope and the place.",
+            "hint": "What do you take away from $w$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$w$",
+          "value": {
+            "op": "var",
+            "name": "w"
+          },
+          "correct": true
+        },
+        {
+          "id": "minus",
+          "label": "$w - 0.1$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 10
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the slope would be $1$.",
+            "misconception": "You may have thought that a move always has the length $0.1$.",
+            "hint": "What is one tenth of $0$?"
+          }
+        },
+        {
+          "id": "other",
+          "label": "$-w$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "var",
+              "name": "w"
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Nothing in the rule turns the weight around.",
+            "misconception": "You may have thought of the other side of the valley.",
+            "hint": "What do you take away from $w$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          "expected": {
+            "op": "var",
+            "name": "w"
+          }
+        }
+      },
+      "whyCorrect": "One tenth of $0$ is $0$. So nothing is taken away, and $w$ stays. That is right at the lowest place. But it also happens on a flat step."
+    },
+    {
+      "id": "step.build",
+      "type": "tap-build",
+      "prompt": "Build the rule for one move.",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 4. The first moves from w = 9 downhill are drawn as dots.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 9,
+        "learningRate": 0.1,
+        "steps": 3,
+        "x": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "tokens": [
+        {
+          "id": "new",
+          "label": "$w$"
+        },
+        {
+          "id": "arrow",
+          "label": "$\\leftarrow$"
+        },
+        {
+          "id": "old",
+          "label": "$w$"
+        },
+        {
+          "id": "minus",
+          "label": "$-$"
+        },
+        {
+          "id": "plus",
+          "label": "$+$"
+        },
+        {
+          "id": "part",
+          "label": "$0.1 \\cdot L'(w)$"
+        }
+      ],
+      "answers": [
+        [
+          "new",
+          "arrow",
+          "old",
+          "minus",
+          "part"
+        ],
+        [
+          "old",
+          "arrow",
+          "new",
+          "minus",
+          "part"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "new",
+            "arrow",
+            "old",
+            "plus",
+            "part"
+          ],
+          "feedback": {
+            "explanation": "This rule walks uphill: the loss would grow.",
+            "misconception": "You may have thought of making something larger.",
+            "hint": "The slope says where the curve climbs. Where do you want to go?"
+          }
+        },
+        {
+          "order": [
+            "old",
+            "arrow",
+            "new",
+            "plus",
+            "part"
+          ],
+          "feedback": {
+            "explanation": "This rule walks uphill: the loss would grow.",
+            "misconception": "You may have thought of making something larger.",
+            "hint": "The slope says where the curve climbs. Where do you want to go?"
+          }
+        },
+        {
+          "order": [
+            "new",
+            "arrow",
+            "part"
+          ],
+          "feedback": {
+            "explanation": "Then the old place would be forgotten.",
+            "misconception": "You may have written only the move.",
+            "hint": "A move starts where you stand. Which piece says where that is?"
+          }
+        },
+        {
+          "order": [
+            "old",
+            "arrow",
+            "part"
+          ],
+          "feedback": {
+            "explanation": "Then the old place would be forgotten.",
+            "misconception": "You may have written only the move.",
+            "hint": "A move starts where you stand. Which piece says where that is?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "These pieces do not make the rule yet.",
+        "misconception": "The arrow points to the number that changes.",
+        "hint": "What changes? Start with it, then the arrow. Behind the arrow: the old place, and the move."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order of the pieces is the rule of the lesson. Nothing is calculated."
+      },
+      "whyCorrect": "The weight becomes the old weight minus a part of the slope. The minus sign leads downhill."
+    },
+    {
+      "id": "step.all",
+      "type": "story",
+      "prompt": "All weights at once",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow and its opposite. The gradient points 3 to the right and 4 up. The way down points 3 to the left and 4 down.",
+        "interactive": false,
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 4,
+            "label": "$\\nabla L$"
+          },
+          {
+            "x": -3,
+            "y": -4,
+            "label": "down"
+          }
+        ]
+      },
+      "body": [
+        "A real model has many weights. The rule stays the same, with whole lists: $\\theta$ in the place of $w$, and the gradient in the place of the slope.",
+        "Each parameter gets its own part taken away, and all of them move together. This is called gradient descent. Descent means: going down."
+      ],
+      "latex": "\\theta \\leftarrow \\theta - 0.1 \\cdot \\nabla L(\\theta)"
+    },
+    {
+      "id": "step.second",
+      "type": "fill-number",
+      "prompt": "A model has $\\theta = [1, 2]$, and the gradient there is $[10, -5]$. Make one move with $0.1$. What is the new second parameter?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 25,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.5$ is $2 - 0.5$.",
+            "misconception": "You may have lost the minus sign in the gradient.",
+            "hint": "What happens when you take away a number below zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ is the new first parameter.",
+            "misconception": "You may have looked at the wrong place in the list.",
+            "hint": "The second parameter has its own slope."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is $2 + 5$.",
+            "misconception": "You may have used the whole slope.",
+            "hint": "Which part of the slope does the rule use?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new second parameter.",
+        "misconception": "It is easy to mix up the two places.",
+        "hint": "Look only at the second places: the parameter $2$ and the slope $-5$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": -5,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 25,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The second slope is $-5$, and one tenth of it is $-0.5$. $2 - (-0.5)$ is $2.5$."
+    }
+  ]
+}

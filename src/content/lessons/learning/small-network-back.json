@@ -1,0 +1,849 @@
+{
+  "id": "lesson.small-network-back",
+  "unitId": "unit.learning",
+  "nodeId": "node.small-network-back",
+  "metadata": {
+    "title": "The same network, backward",
+    "summary": "One training step by hand.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.small-network"
+  ],
+  "objectives": [
+    {
+      "id": "objective.small-network-back-1",
+      "statement": "Say what a bend does to a slope"
+    },
+    {
+      "id": "objective.small-network-back-2",
+      "statement": "Work out the slope of the loss for a weight in each layer"
+    },
+    {
+      "id": "objective.small-network-back-3",
+      "statement": "Move a weight of the first layer"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.hidden",
+    "symbol.index",
+    "symbol.learning-rate",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.partial",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Nobody does this by hand",
+      "explanation": "Programs such as PyTorch remember each step of the forward pass. Then they walk back and work out all slopes by themselves. This is called automatic differentiation.",
+      "example": "For the small network, one backward pass gives the slopes of all $9$ parameters at once. It takes only a few times as long as the forward pass."
+    }
+  ],
+  "bookSectionIds": [
+    "section.small-network-back"
+  ],
+  "steps": [
+    {
+      "id": "step.start",
+      "type": "story",
+      "prompt": "Where we stand",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "A small network. The inputs are 3 and 1. Two neurons in the middle: 4 and 0. The output is 9. Weights to the first neuron: 2 and minus 1. To the second neuron: minus 1 and 2. To the output: 2 and 3. The right answer is 8.",
+        "interactive": false,
+        "layers": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "9"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2,
+              -1
+            ],
+            [
+              -1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      "body": [
+        "The network got the input $[3, 1]$ and gave $\\hat{y} = 9$. The right answer was $y = 8$. So the error is $1$, and the squared error is $L = 1$.",
+        "Now each weight asks: if I grow a little, does the loss go up or down? You know the way: start at the end, and walk back."
+      ]
+    },
+    {
+      "id": "step.relu-slope",
+      "type": "story",
+      "prompt": "The slope of a bend",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The ReLU graph: 0 left of zero, and climbing by 1 for each step right of zero.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "ReLU"
+          }
+        ]
+      },
+      "body": [
+        "Left of zero the graph of ReLU is flat: slope $0$. Right of zero it climbs with the slope $1$.",
+        "So ReLU works like a gate. It lets a slope through unchanged, or it stops it completely.",
+        "Exactly at $0$ there is a corner. There programs choose one of the two, mostly $0$."
+      ]
+    },
+    {
+      "id": "step.last-layer",
+      "type": "story",
+      "prompt": "The weights at the end",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "A small network. The inputs are 3 and 1. Two neurons in the middle: 4 and 0. The output is 9. Weights to the first neuron: 2 and minus 1. To the second neuron: minus 1 and 2. To the output: 2 and 3. The right answer is 8.",
+        "interactive": false,
+        "layers": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "9"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2,
+              -1
+            ],
+            [
+              -1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      "body": [
+        "The slope of the squared error for the output is $2(\\hat{y} - y) = 2 \\cdot 1 = 2$. We call this the signal.",
+        "Let $v_1$ be the weight from $h_1$ to the output. It is multiplied by $h_1 = 4$. So its slope is the signal times $4$.",
+        "The other weight is multiplied by $h_2 = 0$. Its slope is $2 \\cdot 0 = 0$."
+      ],
+      "latex": "\\frac{\\partial L}{\\partial v_1} = 2 \\cdot 4 = 8"
+    },
+    {
+      "id": "step.end-weight",
+      "type": "fill-number",
+      "prompt": "In another run the output is $\\hat{y} = 5$, the right answer is $y = 8$, and $h_1$ is $2$. What is the slope of the squared error for the weight $v_1$ behind $h_1$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -12,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ has lost a minus sign.",
+            "misconception": "You may have worked out $8 - 5$.",
+            "hint": "The error is the prediction minus the right answer."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $2 \\cdot (-3)$ or $-3 \\cdot 2$: one factor is missing.",
+            "misconception": "You may have forgotten the $2$ from the square, or the $h_1$.",
+            "hint": "There are three factors: the $2$ from the square, the error, and $h_1$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is $(-3)^2 \\cdot 2$.",
+            "misconception": "You may have used the loss instead of its slope.",
+            "hint": "What is the slope of a square?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ is the error.",
+            "misconception": "You may have stopped too early.",
+            "hint": "There are three factors: the $2$ from the square, the error, and $h_1$."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for this weight.",
+        "misconception": "It is easy to lose a factor.",
+        "hint": "First the signal: $2$ times the error. Then multiply by the number that goes through this weight."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -12,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The error is $5 - 8 = -3$, so the signal is $-6$. The weight is multiplied by $h_1 = 2$: $-6 \\cdot 2$ is $-12$."
+    },
+    {
+      "id": "step.through",
+      "type": "story",
+      "prompt": "Further back, through the gate",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Four machines in a row. From the end to the start the signal is multiplied: 1 goes in, times 2 is 2, times 2 is 4, times 1 is 4, times 3 is 12.",
+        "interactive": false,
+        "variable": "x",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$\\cdot\\ 2$ signal",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$\\cdot\\ 2$ weight $v_1$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$\\cdot\\ 1$ gate",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$\\cdot\\ 3$ input $x_1$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Now a weight in the first layer: $w_1$, from $x_1$ to $h_1$. Its change goes through the gate, then through $v_1$, and then to the loss.",
+        "Walk back and multiply. The signal is $2$. The weight $v_1$ is $2$. The gate of $h_1$ is open: $1$. And $w_1$ is multiplied by $x_1 = 3$."
+      ],
+      "latex": "\\frac{\\partial L}{\\partial w_1} = 2 \\cdot 2 \\cdot 1 \\cdot 3 = 12"
+    },
+    {
+      "id": "step.closed-gate",
+      "type": "mcq",
+      "prompt": "The second hidden neuron got $-1$, so ReLU cut it off. Its weight to the output is $3$. What is the slope of the loss for its weight from $x_1 = 3$? The signal is $2$.",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "A small network. The inputs are 3 and 1. Two neurons in the middle: 4 and 0. The output is 9. Weights to the first neuron: 2 and minus 1. To the second neuron: minus 1 and 2. To the output: 2 and 3. The right answer is 8.",
+        "interactive": false,
+        "layers": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "9"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2,
+              -1
+            ],
+            [
+              -1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      "choices": [
+        {
+          "id": "eighteen",
+          "label": "$18$",
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$18$ is $2 \\cdot 3 \\cdot 3$. The gate is missing.",
+            "misconception": "You may have forgotten the slope of ReLU.",
+            "hint": "Which slope does ReLU have left of zero?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$-18$",
+          "value": {
+            "op": "rat",
+            "num": -18,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "ReLU does not pass on the minus either.",
+            "misconception": "You may have multiplied by the $-1$ that went in.",
+            "hint": "Which slope does ReLU have left of zero?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": true
+        },
+        {
+          "id": "six",
+          "label": "$6$",
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$6$ is $2 \\cdot 3$. Two factors are missing.",
+            "misconception": "You may have stopped at the weight to the output.",
+            "hint": "What comes further back: the gate, and the input. Which slope does the gate have?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            ]
+          },
+          "expected": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        }
+      },
+      "whyCorrect": "Left of zero the slope of ReLU is $0$. One factor $0$ makes the whole product $0$. This weight does not change at all for this example."
+    },
+    {
+      "id": "step.silent",
+      "type": "story",
+      "prompt": "A silent neuron",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "A small network. The inputs are 3 and 1. Two neurons in the middle: 4 and 0. The output is 9. Weights to the first neuron: 2 and minus 1. To the second neuron: minus 1 and 2. To the output: 2 and 3. The right answer is 8.",
+        "interactive": false,
+        "layers": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "9"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2,
+              -1
+            ],
+            [
+              -1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      "body": [
+        "The second neuron is cut off, so nothing it does reaches the output. A tiny change of its weights changes nothing. That is why the slope is $0$.",
+        "For another input it may be above zero, and then it learns. If a neuron is cut off for all examples, it does not learn any more. Such a neuron is called dead."
+      ]
+    },
+    {
+      "id": "step.update",
+      "type": "fill-number",
+      "prompt": "The weight $w_1$ is $2$, and its slope is $12$. The learning rate is $\\eta = 0.01$. What is the new weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 188,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 212,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$2.12$ is $2 + 0.12$.",
+            "misconception": "You may have moved uphill.",
+            "hint": "Which way does the minus sign in the rule lead?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.8$ is $2 - 1.2$.",
+            "misconception": "You may have moved the point one place too few.",
+            "hint": "What is one hundredth of $12$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-10$ is $2 - 12$.",
+            "misconception": "You may have left out the learning rate.",
+            "hint": "Which part of the slope does this move use?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.12$ is the length of the move.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Take it away from the old weight."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "The rule has two steps.",
+        "hint": "First $0.01 \\cdot 12$. Then take the result away from $2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 100
+              },
+              {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 188,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$0.01 \\cdot 12$ is $0.12$, and $2 - 0.12$ is $1.88$."
+    },
+    {
+      "id": "step.better",
+      "type": "story",
+      "prompt": "Did it help?",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "The small network after one move. The inputs are 3 and 1. The middle neurons give 3.64 and 0. The output is 8.28. The first weight is now 1.88. All others are as before: minus 1, minus 1, 2, and 2 and 3 to the output.",
+        "interactive": false,
+        "layers": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3.64",
+            "0"
+          ],
+          [
+            "8.28"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              1.88,
+              -1
+            ],
+            [
+              -1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      "body": [
+        "Change only this one weight, from $2$ to $1.88$, and run forward again. Now $h_1$ is $1.88 \\cdot 3 - 1 - 1 = 3.64$, and the output is $2 \\cdot 3.64 + 1 = 8.28$.",
+        "The right answer is $8$. The error was $1$, and now it is $0.28$. So the loss fell from $1$ to about $0.08$.",
+        "Real training moves all weights together, and then takes the next examples."
+      ],
+      "latex": "(8.28 - 8)^2 \\approx 0.08"
+    },
+    {
+      "id": "step.order-back",
+      "type": "tap-build",
+      "prompt": "In which order does the backward way work out the slopes? Begin with the first one.",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "A small network. The inputs are 3 and 1. Two neurons in the middle: 4 and 0. The output is 9. Weights to the first neuron: 2 and minus 1. To the second neuron: minus 1 and 2. To the output: 2 and 3. The right answer is 8.",
+        "interactive": false,
+        "layers": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "9"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2,
+              -1
+            ],
+            [
+              -1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      "tokens": [
+        {
+          "id": "loss",
+          "label": "loss"
+        },
+        {
+          "id": "out",
+          "label": "weights to the output"
+        },
+        {
+          "id": "gate",
+          "label": "gate of the hidden layer"
+        },
+        {
+          "id": "first",
+          "label": "weights from the input"
+        }
+      ],
+      "answers": [
+        [
+          "loss",
+          "out",
+          "gate",
+          "first"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "first",
+            "gate",
+            "out",
+            "loss"
+          ],
+          "feedback": {
+            "explanation": "This is the way forward.",
+            "misconception": "You may have started at the input.",
+            "hint": "The slope for an early weight needs the slopes behind it."
+          }
+        },
+        {
+          "order": [
+            "loss",
+            "first",
+            "gate",
+            "out"
+          ],
+          "feedback": {
+            "explanation": "The first weights are the furthest from the loss.",
+            "misconception": "You may have jumped to the start.",
+            "hint": "Which part does the signal pass first on its way back?"
+          }
+        },
+        {
+          "order": [
+            "out",
+            "gate",
+            "first",
+            "loss"
+          ],
+          "feedback": {
+            "explanation": "Without the loss there is no signal yet.",
+            "misconception": "You may have put the loss at the end, as in the way forward.",
+            "hint": "Where does the signal come from?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The signal does not walk in this order.",
+        "misconception": "It is easy to mix up forward and backward.",
+        "hint": "Start at the end of the network and go back, layer by layer."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order of the parts is what the lesson teaches. Nothing is calculated."
+      },
+      "whyCorrect": "The signal starts at the loss. It reaches the weights to the output, then goes through the gate, and at last reaches the weights from the input."
+    }
+  ]
+}
