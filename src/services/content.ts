@@ -1,7 +1,7 @@
-import type { Badge, BookChapter, CurriculumManifest, Lesson, LessonId, PlacementTest, SymbolEntry, Unit } from '../contracts/curriculum.ts';
+import type { Badge, BookChapter, CourseMap, CurriculumManifest, Lesson, LessonId, PlacementTest, SearchWords, SymbolEntry, Unit } from '../contracts/curriculum.ts';
 
 /** What the app knows about every lesson without loading it. */
-export type LessonInfo = Pick<Lesson, 'id' | 'unitId' | 'nodeId' | 'metadata'>;
+export type LessonInfo = Pick<Lesson, 'id' | 'unitId' | 'nodeId' | 'metadata' | 'introducesSymbolId'>;
 
 export interface CurriculumUnit {
   readonly unit: Unit;
@@ -18,6 +18,9 @@ export interface Curriculum {
   readonly chapters: readonly BookChapter[];
   readonly badges: readonly Badge[];
   readonly placement: PlacementTest | undefined;
+  /** The units inside the levels, what each lesson rests on, and the goals. */
+  readonly map: CourseMap;
+  readonly words: SearchWords;
   /** Rejects when the lesson cannot be read, for example on a first visit that lost the network. */
   readonly loadLesson: (id: LessonId) => Lesson | Promise<Lesson>;
 }
@@ -50,6 +53,9 @@ export function buildCurriculum(
     chapters,
     symbols: folder('glossary') as SymbolEntry[],
     badges: folder('badges') as Badge[],
+    // The validator makes sure that both files are there.
+    map: named('course-map.json') as CourseMap,
+    words: named('search-words.json') as SearchWords,
     placement: named('placement-test.json') as PlacementTest | undefined,
     loadLesson,
   };
@@ -60,16 +66,17 @@ const ids = import.meta.glob<LessonId>('../content/lessons/**/*.json', { eager: 
 const unitIds = import.meta.glob<Lesson['unitId']>('../content/lessons/**/*.json', { eager: true, import: 'unitId' });
 const nodeIds = import.meta.glob<Lesson['nodeId']>('../content/lessons/**/*.json', { eager: true, import: 'nodeId' });
 const metadata = import.meta.glob<Lesson['metadata']>('../content/lessons/**/*.json', { eager: true, import: 'metadata' });
+const newSymbols = import.meta.glob<Lesson['introducesSymbolId']>('../content/lessons/**/*.json', { eager: true, import: 'introducesSymbolId' });
 const urls = import.meta.glob<string>('../content/lessons/**/*.json', { eager: true, query: '?url', import: 'default' });
 
 const infos = Object.keys(ids).map((path): [string, LessonInfo] => [
   path,
-  { id: ids[path]!, unitId: unitIds[path]!, nodeId: nodeIds[path]!, metadata: metadata[path]! },
+  { id: ids[path]!, unitId: unitIds[path]!, nodeId: nodeIds[path]!, metadata: metadata[path]!, introducesSymbolId: newSymbols[path] ?? null },
 ]);
 
 export const curriculum = buildCurriculum(
   {
-    ...import.meta.glob(['../content/{units,glossary,book,badges}/**/*.json', '../content/{manifest,placement-test}.json'], {
+    ...import.meta.glob(['../content/{units,glossary,book,badges}/**/*.json', '../content/{manifest,placement-test,course-map,search-words}.json'], {
       eager: true,
       import: 'default',
     }),
