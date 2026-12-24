@@ -153,5 +153,8 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Migration 3 → 4** works out points, level and days from the saved answers, so nobody starts again at zero.
 - **No coins, chests or boss battles** (the user's decision). Their fields stay in the contract and in saved progress, always empty: taking them
   out would need a migration and would gain nothing. `validate:content:strict` no longer asks for a boss battle.
+- **The iPhone guide says two things that are easy to miss**, both checked on 2026-12-24: an app on the Home Screen has a storage of its own and
+  shares nothing with Safari ([web.dev](https://web.dev/articles/storage-for-the-web), WebKit bug 181849), and Safari's limit of seven days without
+  a visit does not hold for it. The steps follow iOS 26. Nobody has tried them on a real iPhone.
 - **The navigation keeps four tabs.** Progress is opened from the first page and from the end of a lesson, the install guide
   from the settings, and the placement test from both the first page and the settings.
