@@ -49,6 +49,8 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/\\(?:mathbf|boldsymbol)\{[^{}]*\}/g, '\\bold'],
   // Around a set or a text, the lines count. Around a number, they take away the sign.
   [/\\lvert(?= *(?:\\batch|\\mathcal|S|y \\rvert))/g, '\\size'],
+  // Any other curly letter is a name that its paper explains.
+  [/\\mathcal\{\w\}/g, '\\curly'],
 ];
 
 const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.replaceAll(whole, token), latex).match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
@@ -62,12 +64,16 @@ const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{(?
 /** The transposed table of older papers: a raised T behind a capital letter. */
 export const RAISED_T = /(?<=[A-Z])\^(?:T(?![a-zA-Z])|\{T\})/g;
 
+/** The pieces that symbols are found by, as they stand in a formula. They never change, so each is read once. */
+const PIECES = new Map<string, string>();
+const pieceOf = (latex: string) => PIECES.get(latex) ?? PIECES.set(latex, ` ${tokens(latex).join(' ')} `).get(latex)!;
+
 /** The symbols that appear in a formula, in the order given. */
 export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): SymbolEntry[] {
   // The space at the end tells a formula from the piece that a symbol is found by.
   const formula = tokens(`${latex.replace(RAISED_T, '^{\\top}').replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')} `).join(' ');
   return symbols.filter(symbol =>
-    (symbol.foundIn ?? [symbol.latex]).some(piece => ` ${formula} `.includes(` ${tokens(piece).join(' ')} `)),
+    (symbol.foundIn ?? [symbol.latex]).some(piece => ` ${formula} `.includes(pieceOf(piece))),
   );
 }
 
