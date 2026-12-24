@@ -47,9 +47,51 @@ interface Target {
   height: number;
 }
 
+type ProgramName = 'glass' | 'cast' | 'sky' | 'dust' | 'blur' | 'finish' | 'creature';
+const SOURCES: Readonly<Record<ProgramName, readonly [string, string]>> = {
+  glass: [GLASS_VERTEX, GLASS_FRAGMENT],
+  cast: [GLASS_VERTEX, CAST_FRAGMENT],
+  sky: [SCREEN_VERTEX, SKY_FRAGMENT],
+  dust: [DUST_VERTEX, DUST_FRAGMENT],
+  blur: [SCREEN_VERTEX, BLUR_FRAGMENT],
+  finish: [SCREEN_VERTEX, FINISH_FRAGMENT],
+  creature: [SCREEN_VERTEX, CREATURE_FRAGMENT],
+};
+const LOOK_AGAIN = 40;
+const pause = () => new Promise(done => setTimeout(done, LOOK_AGAIN));
+
+/** Starts a program without asking how it went: asking makes the browser wait. */
+function startProgram(gl: WebGL2RenderingContext, sources: readonly [string, string]): WebGLProgram {
+  const program = gl.createProgram();
+  sources.forEach((source, index) => {
+    const shader = gl.createShader(index === 0 ? gl.VERTEX_SHADER : gl.FRAGMENT_SHADER)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  });
+  gl.bindAttribLocation(program, 0, 'v');
+  gl.linkProgram(program);
+  return program;
+}
+
+/** Builds the shaders beside the page, which stays usable. On a weak device this takes seconds. Rejects when the device cannot do it. */
+export async function buildPrograms(gl: WebGL2RenderingContext): Promise<Record<ProgramName, WebGLProgram>> {
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  const programs = {} as Record<ProgramName, WebGLProgram>; // Every name is filled in by the loop.
+  for (const name of Object.keys(SOURCES) as ProgramName[]) {
+    const program = (programs[name] = startProgram(gl, SOURCES[name]));
+    // One after the other, so that the page gets a turn in between even where the browser cannot build beside it.
+    do await pause();
+    while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR));
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      const logs = (gl.getAttachedShaders(program) ?? []).map(shader => gl.getShaderInfoLog(shader));
+      throw new Error([gl.getProgramInfoLog(program), ...logs].filter(Boolean).join('\n') || 'shader');
+    }
+  }
+  return programs;
+}
+
 export class Live {
-  private readonly gl: WebGL2RenderingContext;
-  private readonly programs: Record<'glass' | 'cast' | 'sky' | 'dust' | 'blur' | 'finish' | 'creature', WebGLProgram>;
   private readonly places = new Map<WebGLProgram, Map<string, WebGLUniformLocation | null>>();
   private readonly mesh: { readonly array: WebGLVertexArrayObject; readonly count: number };
   private readonly empty: WebGLVertexArrayObject;
@@ -62,23 +104,13 @@ export class Live {
   /** Throws when the device cannot do it. */
   constructor(
     readonly canvas: HTMLCanvasElement,
+    private readonly gl: WebGL2RenderingContext,
+    private readonly programs: Record<ProgramName, WebGLProgram>,
     shards: readonly Shard[],
     home: Float32Array,
     sky: TexImageSource,
     private readonly colours: Colours,
   ) {
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, powerPreference: 'high-performance' });
-    if (!gl) throw new Error('No WebGL 2');
-    this.gl = gl;
-    this.programs = {
-      glass: this.program(GLASS_VERTEX, GLASS_FRAGMENT),
-      cast: this.program(GLASS_VERTEX, CAST_FRAGMENT),
-      sky: this.program(SCREEN_VERTEX, SKY_FRAGMENT),
-      dust: this.program(DUST_VERTEX, DUST_FRAGMENT),
-      blur: this.program(SCREEN_VERTEX, BLUR_FRAGMENT),
-      finish: this.program(SCREEN_VERTEX, FINISH_FRAGMENT),
-      creature: this.program(SCREEN_VERTEX, CREATURE_FRAGMENT),
-    };
     this.empty = gl.createVertexArray();
     this.mesh = this.build(shards);
     this.home = this.texture(gl.NEAREST);
@@ -326,27 +358,7 @@ export class Live {
     return { array, count: corners.length };
   }
 
-  private program(vertex: string, fragment: string) {
-    const { gl } = this;
-    const program = gl.createProgram();
-    for (const [type, source] of [
-      [gl.VERTEX_SHADER, vertex],
-      [gl.FRAGMENT_SHADER, fragment],
-    ] as const) {
-      const shader = gl.createShader(type)!;
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-    }
-    gl.bindAttribLocation(program, 0, 'v');
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      const logs = (gl.getAttachedShaders(program) ?? []).map(shader => gl.getShaderInfoLog(shader));
-      throw new Error([gl.getProgramInfoLog(program), ...logs].filter(Boolean).join('\n') || 'shader');
-    }
-    return program;
-  }
-  private use(name: keyof Live['programs']) {
+  private use(name: ProgramName) {
     this.gl.useProgram(this.programs[name]);
     this.gl.bindVertexArray(this.empty);
     return this.programs[name];

@@ -365,14 +365,20 @@ export class World implements Drawing {
     }
     if (!this.live) {
       try {
-        const { Live } = await import('./live.ts');
+        const { buildPrograms, Live } = await import('./live.ts');
+        const { sky } = this;
         const canvas = document.createElement('canvas');
         canvas.className = 'world-canvas world-live';
         canvas.addEventListener('webglcontextlost', event => {
           event.preventDefault();
-          this.fall();
+          if (this.canvas === canvas) this.fall();
         }, { once: true });
-        const live = new Live(canvas, this.glass.shards, this.home, this.sky, this.colours);
+        const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, powerPreference: 'high-performance' });
+        if (!gl) throw new Error('No WebGL 2');
+        const programs = await buildPrograms(gl);
+        // The theme or the choice of graphics changed meanwhile: that change waits behind this one and builds again.
+        if (sky !== this.sky || this.level === 'still' || this.off.signal.aborted) return void gl.getExtension('WEBGL_lose_context')?.loseContext();
+        const live = new Live(canvas, gl, programs, this.glass.shards, this.home, this.sky, this.colours);
         this.canvas = canvas;
         this.live = live;
         // It continues the painted picture: what is lit there is lit here from the first frame.
