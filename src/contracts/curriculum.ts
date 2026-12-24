@@ -23,6 +23,8 @@ export type SectionId = `section.${string}`;
 export type BossId = `boss.${string}`;
 export type ChestId = `chest.${string}`;
 export type BadgeId = `badge.${string}`;
+export type PartId = `part.${string}`;
+export type GoalId = `goal.${string}`;
 
 // ---------------------------------------------------------- expression grammar
 
@@ -567,6 +569,45 @@ export interface CurriculumManifest {
   readonly nodes: readonly MapNode[];
   readonly branches: readonly Branch[];
   readonly chests: readonly LootChest[];
+}
+
+// ------------------------------------------------------------- the course map
+
+/** Four to eight lessons that belong together. The learner knows it as a unit, and a `Unit` as a level. */
+export interface CoursePart {
+  readonly id: PartId;
+  readonly unitId: UnitId;
+  readonly title: string;
+  /** What the learner does here, in one sentence. */
+  readonly purpose: string;
+  /** In teaching order. */
+  readonly lessonIds: readonly [LessonId, ...LessonId[]];
+}
+
+/** Something a learner may want to read. The path to it is every lesson that `lessonId` rests on. */
+export interface CourseGoal {
+  readonly id: GoalId;
+  /** The lesson that reads it. */
+  readonly lessonId: LessonId;
+  readonly title: string;
+  readonly paper: string;
+  readonly authors: string;
+  readonly summary: string;
+}
+
+/** `src/content/course-map.json` */
+export interface CourseMap {
+  /** Together they hold every lesson exactly once, in teaching order. */
+  readonly parts: readonly [CoursePart, ...CoursePart[]];
+  /** What a lesson really rests on, only the nearest lessons. `prerequisiteLessonIds` is just the teaching order. */
+  readonly needs: Readonly<Record<LessonId, readonly LessonId[]>>;
+  readonly goals: readonly CourseGoal[];
+}
+
+/** `src/content/search-words.json`: other words for things, and how a symbol looks to somebody who has no name for it. */
+export interface SearchWords {
+  readonly symbols: Readonly<Record<SymbolId, string>>;
+  readonly lessons: Readonly<Record<LessonId, string>>;
 }
 
 // ------------------------------------------------------------ bosses and chests

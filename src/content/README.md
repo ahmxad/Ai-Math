@@ -6,7 +6,9 @@ Plain JSON, one entity per file.
 |---|---|
 | `manifest.json` | `CurriculumManifest`: unit order, map, branches, chests |
 | `placement-test.json` | `PlacementTest`: topics in the order of the map. Its questions are questions of lessons, named by lesson and step |
-| `units/*.json` | `Unit` |
+| `course-map.json` | `CourseMap`: units of four to eight lessons (called parts here), what each lesson really rests on, and the goals |
+| `search-words.json` | `SearchWords`: other words for lessons, and how each symbol looks |
+| `units/*.json` | `Unit`. The learner knows it as a level |
 | `lessons/**/*.json` | `Lesson` |
 | `bosses/*.json` | `BossBattle` |
 | `book/*.json` | `BookChapter` with its sections |
