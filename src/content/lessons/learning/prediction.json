@@ -1,0 +1,855 @@
+{
+  "id": "lesson.prediction",
+  "unitId": "unit.learning",
+  "nodeId": "node.prediction",
+  "metadata": {
+    "title": "A guess with a hat",
+    "summary": "A model takes an input and gives a prediction.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.review-change"
+  ],
+  "objectives": [
+    {
+      "id": "objective.prediction-1",
+      "statement": "Say what a model is"
+    },
+    {
+      "id": "objective.prediction-2",
+      "statement": "Tell the prediction $\\hat{y}$ from the real value $y$"
+    },
+    {
+      "id": "objective.prediction-3",
+      "statement": "Work out a prediction and its error"
+    }
+  ],
+  "introducesSymbolId": "symbol.prediction",
+  "usesSymbolIds": [
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.w",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Predictions everywhere",
+      "explanation": "A map app predicts when you arrive. A program for photos predicts what a picture shows. A chatbot predicts which word comes next. Each time, a function with many weights turns an input into a prediction.",
+      "example": "For a distance of $4$ kilometres, the small shop model $2x + 1$ predicts $9$ minutes. The driver needed $8$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.prediction"
+  ],
+  "steps": [
+    {
+      "id": "step.deliveries",
+      "type": "story",
+      "prompt": "Three deliveries",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Graph paper with three dots. At 1 to the right the height is 4, at 2 it is 5, at 4 it is 8.",
+        "interactive": false,
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 8
+          }
+        ]
+      },
+      "body": [
+        "A pizza shop writes down its deliveries. Each dot is one delivery. To the right stands the distance in kilometres, and upwards the time in minutes.",
+        "The dots lie nearly on a straight line. So the shop could guess the time for a new distance."
+      ]
+    },
+    {
+      "id": "step.model",
+      "type": "story",
+      "prompt": "A model",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Three dots at the heights 4, 5 and 8, for 1, 2 and 4 to the right. A straight line runs close to them. It starts at 1 and climbs 2 for each step.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$2x + 1$"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 8
+          }
+        ]
+      },
+      "body": [
+        "A model is a function that should come close to real data. This one takes the distance $x$, times two, plus one.",
+        "The $2$ and the $1$ are the numbers inside the model: its weight and its bias. The line misses two of the dots by a little. Most models do."
+      ],
+      "latex": "2x + 1"
+    },
+    {
+      "id": "step.hat",
+      "type": "story",
+      "prompt": "The hat",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Three dots and the line that starts at 1 and climbs 2 for each step. For 4 to the right the line is at 9, and the dot is at 8.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$2x + 1$"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 8
+          }
+        ]
+      },
+      "body": [
+        "What the model says is not the real time. So it gets a sign of its own: $y$ with a hat. It is called the prediction.",
+        "Without the hat, $y$ is what really happened. In the last level, the prediction was called $z$ and the right answer $t$. Papers mostly write it with the hat.",
+        "Read it aloud: y hat equals w x plus b."
+      ],
+      "latex": "\\hat{y} = wx + b"
+    },
+    {
+      "id": "step.four",
+      "type": "fill-number",
+      "prompt": "A model is $\\hat{y} = 3x + 2$. What does it predict for $x = 4$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 14,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is $3 \\cdot 6$: the $2$ was added too early.",
+            "misconception": "You may have added before multiplying.",
+            "hint": "There are no brackets. What comes first: times, or plus?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is only $3 \\cdot 4$.",
+            "misconception": "You may have left out the bias.",
+            "hint": "What is still added at the end?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is $3 + 4 + 2$.",
+            "misconception": "You may have read $3x$ as $3 + x$.",
+            "hint": "What does it mean when a number stands right before a letter?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the prediction for $x = 4$.",
+        "misconception": "It is easy to mix up the two numbers of the model.",
+        "hint": "Put $4$ in the place of $x$. First times, then plus."
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          ]
+        },
+        "at": {
+          "x": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 14,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$3 \\cdot 4$ is $12$, and $12 + 2$ is $14$."
+    },
+    {
+      "id": "step.which-hat",
+      "type": "mcq",
+      "prompt": "A driver needs $10$ minutes for a trip. The shop model had said $11$ minutes. How do you write this?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "swapped",
+          "label": "$\\hat{y} = 10$ and $y = 11$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the hat stands on the real time.",
+            "misconception": "You may have mixed up the two signs.",
+            "hint": "Which of the two numbers comes from the model? That one gets the hat."
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\hat{y} = 11$ and $y = 10$",
+          "correct": true
+        },
+        {
+          "id": "both-model",
+          "label": "$\\hat{y} = 11$ and $y = 11$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the model would be exactly right. But the driver needs $10$ minutes.",
+            "misconception": "You may have thought that both signs stand for the model.",
+            "hint": "What does the sign without a hat stand for?"
+          }
+        },
+        {
+          "id": "both-real",
+          "label": "$\\hat{y} = 10$ and $y = 10$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the model would be exactly right. But it says $11$.",
+            "misconception": "You may have thought that both signs stand for the real time.",
+            "hint": "What does the sign with the hat stand for?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "Two given numbers get their names. Nothing is calculated."
+      },
+      "whyCorrect": "The model says $11$, so $\\hat{y}$ is $11$. The real time is $10$, so $y$ is $10$."
+    },
+    {
+      "id": "step.error",
+      "type": "story",
+      "prompt": "How far off?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Three dots and the line. For 4 to the right the line is at 9, and the dot is at 8. For 1 to the right the line is at 3, and the dot is at 4.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$2x + 1$"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 8
+          }
+        ]
+      },
+      "body": [
+        "The error is the prediction minus the real value. For the distance of $4$ kilometres it is $9 - 8 = 1$: the model says one minute too much.",
+        "For $1$ kilometre the model says $3$, and $4$ is real. The error is $3 - 4 = -1$: one minute too little."
+      ],
+      "latex": "\\hat{y} - y"
+    },
+    {
+      "id": "step.error-three",
+      "type": "fill-number",
+      "prompt": "The model is $\\hat{y} = 2x + 1$. For $x = 3$ the real value is $y = 10$. What is the error $\\hat{y} - y$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is $10 - 7$, the other way round.",
+            "misconception": "You may have taken the prediction away from the real value.",
+            "hint": "What stands in front of the minus sign?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is the prediction.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How far is that from the real value?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 17,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$17$ is $7 + 10$.",
+            "misconception": "You may have added the two values.",
+            "hint": "The error is a difference."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the error.",
+        "misconception": "It is easy to swap the two values.",
+        "hint": "First work out the prediction for $x = 3$. Then take the real value away."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The prediction is $2 \\cdot 3 + 1 = 7$. The error is $7 - 10 = -3$: the model says $3$ too little."
+    },
+    {
+      "id": "step.fit",
+      "type": "slider-lab",
+      "prompt": "Now the bias is fixed at $1$. Move the weight $w$ until the line runs through both dots.",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A line that starts at 1 and climbs 1 for each step. Two dots do not lie on it: at 1 to the right with the height 4, and at 2 to the right with the height 7.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$wx + 1$"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 7
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "w",
+          "label": "the weight $w$",
+          "min": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": {
+        "targets": [
+          {
+            "parameterId": "w",
+            "target": {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "div",
+                "left": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                },
+                "right": {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "values": {
+              "w": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "With $2$ the line runs below both dots.",
+              "misconception": "You may have stopped a little too early.",
+              "hint": "The line must climb faster."
+            }
+          },
+          {
+            "values": {
+              "w": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            },
+            "feedback": {
+              "explanation": "With $4$ the line runs above both dots.",
+              "misconception": "You may have moved too far.",
+              "hint": "The line must climb more slowly."
+            }
+          }
+        ],
+        "fallbackFeedback": {
+          "explanation": "The line does not run through the dots.",
+          "misconception": "It is easy to look at one dot only.",
+          "hint": "Compare the height of the line with the height of each dot."
+        },
+        "whyCorrect": "From the first dot to the second one it is $1$ to the right and $3$ up. So the weight is $3$. $3 \\cdot 1 + 1$ is $4$, and $3 \\cdot 2 + 1$ is $7$."
+      }
+    },
+    {
+      "id": "step.other-models",
+      "type": "story",
+      "prompt": "Bigger models, same idea",
+      "visual": {
+        "kind": "neural-network",
+        "altText": "A small network: two circles on the left, three in the middle and one on the right. Each circle is joined with each circle of the next column.",
+        "interactive": false,
+        "layers": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            ""
+          ]
+        ]
+      },
+      "body": [
+        "A model for pictures takes thousands of numbers, one or more for each point of the picture. A model for language takes a text. Such models have many more weights.",
+        "But the idea stays: an input goes in, the numbers inside do their work, and a prediction comes out."
+      ]
+    },
+    {
+      "id": "step.what-changes",
+      "type": "mcq",
+      "prompt": "A shop trains its model with $500$ old deliveries. What does the training change?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Three dots and a straight line close to them.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$2x + 1$"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 8
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "data",
+          "label": "The real values $y$",
+          "correct": false,
+          "feedback": {
+            "explanation": "They already happened. Training must not touch them.",
+            "misconception": "You may have thought that the data should fit the model.",
+            "hint": "Should the model fit the world, or the world the model?"
+          }
+        },
+        {
+          "id": "ways",
+          "label": "The inputs $x$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The distances are part of the examples, and they stay.",
+            "misconception": "You may have mixed up inputs and weights.",
+            "hint": "Which numbers are inside the model?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The weight and the bias",
+          "correct": true
+        },
+        {
+          "id": "count",
+          "label": "The number of examples",
+          "correct": false,
+          "feedback": {
+            "explanation": "The $500$ examples are given.",
+            "misconception": "You may have thought of collecting more data. That can help too, but it is not training.",
+            "hint": "Which numbers are inside the model?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which numbers belong to the model. Nothing is calculated."
+      },
+      "whyCorrect": "The examples stay as they are. Training changes the numbers inside the model until its predictions fit better."
+    }
+  ]
+}

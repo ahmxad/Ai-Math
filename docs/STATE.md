@@ -6,10 +6,9 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0 to 4 are merged and passed the whole gate.
-- **Next action:** level 5 (gradient descent, softmax, cross-entropy) on the branch `level-5`. It is approved. When it is finished:
-  report, then stop. Levels 6 and 7 and Stages 4 to 6 of [PLAN.md](../PLAN.md) are **not approved** yet. The plan wants a
-  sample chapter of the textbook first.
+- **Stage:** 3, build the course. Levels 0 to 5 passed the whole gate.
+- **Next action:** wait for the user. Level 5 is finished and reported. The sample chapter of the textbook, levels 6 and 7 and
+  Stages 4 to 6 of [PLAN.md](../PLAN.md) are **not approved** yet. The plan has the sample chapter next.
 - **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
   read something in the form it has now. So the beginner comes last, after solver and examiner are done.
@@ -175,7 +174,27 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Left on purpose, all Low: in `turn-it-around` step 10 the right choice is the only one without a number; `all-slopes-zero`
     step 9 says "these directions" before it names any; `slope-at-a-place` step 5 asks how steep the curve is, and the answer has a sign.
 
+- **Level 5, Learning.** 18 lessons with 99 questions, their summaries in the Book, and a drawing of small networks as a new picture. No
+  new Lean rule was needed.
+  - Checks, all on the laptop, because the Linux VM of the phone was off: `npm run check`: 10 of 10 with 309 tests, 618 answers proved by SymPy,
+    8720 wrong methods tried on the 613 questions of all levels, 24 Lean rules. `npm run test:e2e`: 172 of 172 with one worker,
+    12.7 minutes.
+  - Solver: six rounds. Fresh ones answered every question in the form it has now, and every answer matched.
+  - Examiner: five rounds. No Critical finding. One High (the summary of `sharper-or-flatter` was too general) and all Medium ones are fixed.
+  - Beginner: a first pair read all 18 lessons: no High, 12 Medium, answered in `cd6d8ed`. Then a fresh one read all 18 again: no High and no Medium. Five story steps
+    changed after that, and another fresh one read them: only Low ones. `npm run check:reviews`: 0 missing.
+  - Wrong methods: fresh teachers listed them for all questions. Numbers that a wrong method could reach were changed; where that is not
+    possible, the reason stands in `gate/wrong-methods`.
+  - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed lesson again.
+  - Left on purpose, all Low: `prediction-minus-truth` step 7 is the densest step of the course so far, and `a-few-at-a-time` step 9 gives the square
+    root without its reason; "all the same" in `sharper-or-flatter` step 8 is an idiom, and the hints of its step 5 say "the differences" without "between the
+    scores"; the wrong rows of `small-network` step 7 and `review-learning` step 6 can be found by arithmetic alone; a feedback in
+    `small-network-back` step 11 says almost the whole correction; some number lines beside a question say nothing about it.
+
 ## Known problems
+
+- The phone answers only while its Linux VM runs, and only the user can start it, in the Terminal app of the phone. "Connection closed by
+  127.0.0.1 port 8022" means that it is off.
 
 - Stopping a browser test run by hand can leave its server on the phone. The next run then ends at once with
   "http://localhost:4183 is already used". Find it there with `ss -ltnp` and end only that process.

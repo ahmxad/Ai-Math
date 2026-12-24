@@ -1,0 +1,991 @@
+{
+  "id": "lesson.squash",
+  "unitId": "unit.learning",
+  "nodeId": "node.squash",
+  "metadata": {
+    "title": "Squash a score",
+    "summary": "The sigmoid turns any score into a chance.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.a-few-at-a-time"
+  ],
+  "objectives": [
+    {
+      "id": "objective.squash-1",
+      "statement": "Say what the sigmoid does with large and small scores"
+    },
+    {
+      "id": "objective.squash-2",
+      "statement": "Work out $\\sigma(x)$ from $e^{-x}$"
+    },
+    {
+      "id": "objective.squash-3",
+      "statement": "Work out its slope from its height"
+    }
+  ],
+  "introducesSymbolId": "symbol.sigmoid",
+  "usesSymbolIds": [
+    "symbol.at-most",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.deviation",
+    "symbol.dot",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prime",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Yes or no",
+      "explanation": "Whenever an AI has to say yes or no, the last step is often a sigmoid: spam or not, ill or healthy, will you click or not. It turns the score into a chance.",
+      "example": "A score of $2$ becomes a chance of about $0.88$ for “spam”. Inside large networks the sigmoid is rare today, because it is so flat far out."
+    }
+  ],
+  "bookSectionIds": [
+    "section.squash"
+  ],
+  "rules": [
+    {
+      "latex": "\\sigma(-x) = 1 - \\sigma(x)",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "exp",
+                  "arg": {
+                    "op": "neg",
+                    "arg": {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "latex": "\\sigma'(x) = \\sigma(x) \\cdot (1 - \\sigma(x))",
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "var",
+                    "name": "x"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "variable": "x",
+        "expected": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                "right": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "exp",
+                      "arg": {
+                        "op": "neg",
+                        "arg": {
+                          "op": "var",
+                          "name": "x"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.any-score",
+      "type": "story",
+      "prompt": "Any score, but a chance",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve like a stretched letter S. Far left it is almost 0, at x = 0 it is one half, far right it is almost 1.",
+        "interactive": true,
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\sigma(x)$"
+          }
+        ]
+      },
+      "body": [
+        "A program looks at an email and gives a score: is it spam? The score can be any number, such as $4$ or $-3$. But we want a chance, from $0$ to $1$.",
+        "This curve squashes all numbers into this small space. Move the ball. Large scores come close to $1$, scores far below zero come close to $0$."
+      ]
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "How it is made",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The same curve: almost 0 on the left, one half at x = 0, almost 1 on the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\sigma(x)$"
+          }
+        ]
+      },
+      "body": [
+        "$e^{-x}$ is always above zero. So the number below the bar is always larger than $1$, and the fraction lies between $0$ and $1$.",
+        "The function is called the sigmoid. Its letter is $\\sigma$, like the standard deviation. The brackets with a number show that the function is meant.",
+        "Read it aloud: sigma of x equals one over one plus e to the power of negative x."
+      ],
+      "latex": "\\sigma(x) = \\frac{1}{1 + e^{-x}}"
+    },
+    {
+      "id": "step.two-places",
+      "type": "story",
+      "prompt": "Two places",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The curve again. At x = 0 its height is 0.5, at x = 2 it is about 0.88.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\sigma(x)$"
+          }
+        ]
+      },
+      "body": [
+        "At $x = 0$: $e^0$ is $1$, so you get $\\frac{1}{1 + 1}$. That is $0.5$, as likely as not.",
+        "At $x = 2$: a calculator says that $e^{-2}$ is about $0.14$. So you get $\\frac{1}{1.14}$, about $0.88$."
+      ],
+      "latex": "\\sigma(0) = \\frac{1}{1 + 1} = 0.5"
+    },
+    {
+      "id": "step.from-four",
+      "type": "fill-number",
+      "prompt": "For some score $x$, a calculator says that $e^{-x}$ is $4$. What is $\\sigma(x)$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.25$ is $\\frac{1}{4}$.",
+            "misconception": "You may have forgotten the $1$ below the bar.",
+            "hint": "What is added to $e^{-x}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.8$ is $\\frac{4}{5}$.",
+            "misconception": "You may have put $e^{-x}$ on top.",
+            "hint": "What stands above the bar in the formula?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the number below the bar.",
+            "misconception": "You may have stopped too early.",
+            "hint": "The result is a chance. Can it be above $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the value of the sigmoid.",
+        "misconception": "It is easy to forget a part of the formula.",
+        "hint": "Put $4$ in the place of $e^{-x}$. First work out what stands below the bar."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 10
+        }
+      },
+      "whyCorrect": "Below the bar stands $1 + 4 = 5$, and $\\frac{1}{5}$ is $0.2$. The score itself is below zero, about $-1.4$."
+    },
+    {
+      "id": "step.far-left",
+      "type": "mcq",
+      "prompt": "What is $\\sigma(-50)$?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The curve from x = minus 6 to 6: almost 0 on the left, one half at x = 0, almost 1 on the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\sigma(x)$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "zero",
+          "label": "Exactly $0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is extremely close to $0$, but never there.",
+            "misconception": "You may have thought that the curve reaches the height $0$.",
+            "hint": "Can one divided by a number ever be exactly $0$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "A tiny bit above $0$",
+          "correct": true
+        },
+        {
+          "id": "below",
+          "label": "Below $0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The number below the bar is above zero, so the result is too.",
+            "misconception": "You may have thought that a score below zero gives a result below zero.",
+            "hint": "What are the smallest and the largest results of this function?"
+          }
+        },
+        {
+          "id": "half",
+          "label": "Very close to one half",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only scores near $0$ give about one half.",
+            "misconception": "You may have thought of the middle of the curve.",
+            "hint": "Where on the curve does $-50$ lie?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks how the curve behaves far to the left. Nobody works out a number."
+      },
+      "whyCorrect": "$-(-50)$ is $50$, so below the bar stands $1 + e^{50}$. That is gigantic. One divided by it is almost $0$, but still above it."
+    },
+    {
+      "id": "step.mirror",
+      "type": "story",
+      "prompt": "Yes and no together",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The curve again. At x = 2 its height is about 0.88, at x = minus 2 it is about 0.12.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\sigma(x)$"
+          }
+        ]
+      },
+      "body": [
+        "Give the picture half a turn, and the curve looks the same. At $2$ it is about $0.88$, and at $-2$ about $0.12$. Together they are $1$.",
+        "That fits: if $\\sigma(x)$ is the chance of “yes”, then $\\sigma(-x)$ is the chance of “no”."
+      ],
+      "latex": "\\sigma(-x) = 1 - \\sigma(x)"
+    },
+    {
+      "id": "step.other-side",
+      "type": "fill-number",
+      "prompt": "Use only this number: $\\sigma(3)$ is about $0.95$. What is $\\sigma(-3)$, about?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -95,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "A sigmoid never goes below zero.",
+            "misconception": "You may have taken the minus sign outside.",
+            "hint": "Both chances together make $1$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 95,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "Then the curve would have the same height on both sides.",
+            "misconception": "You may have ignored the minus sign.",
+            "hint": "Is the curve high or low at $-3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.5$ is the height in the middle, at $0$.",
+            "misconception": "You may have worked out $1 - 0.95$ and put the point in the wrong place.",
+            "hint": "What is still missing from $0.95$ to $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the height at $-3$.",
+        "misconception": "It is easy to mix up the two sides of the curve.",
+        "hint": "At $3$ and at $-3$, the two heights together make $1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 95,
+            "den": 100
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$1 - 0.95$ is $0.05$."
+    },
+    {
+      "id": "step.slope",
+      "type": "story",
+      "prompt": "Steep in the middle, flat far out",
+      "visual": {
+        "kind": "derivative-tangent",
+        "altText": "The curve with a ball at x = 0. The tangent there climbs one quarter for one step to the right.",
+        "interactive": true,
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "exp",
+                "arg": {
+                  "op": "neg",
+                  "arg": {
+                    "op": "var",
+                    "name": "x"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "variable": "x",
+        "at": 0,
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": -0.2,
+          "max": 1.2
+        }
+      },
+      "body": [
+        "Move the ball. In the middle the slope is largest: $0.25$. Far out, the curve is almost flat.",
+        "You can get the slope from the height alone: multiply the height by what is missing to $1$. In the middle that is $0.5 \\cdot 0.5$. The chain rule gives this. You do not need to work it out here.",
+        "In a chain, slopes are multiplied. If this one is almost $0$, the slopes for the weights in earlier layers are almost $0$ too. Then these weights hardly move."
+      ],
+      "latex": "\\sigma'(x) = \\sigma(x) \\cdot (1 - \\sigma(x))"
+    },
+    {
+      "id": "step.slope-eight",
+      "type": "fill-number",
+      "prompt": "At some place $x$ the height is $\\sigma(x) = 0.8$. What is the slope of the sigmoid there?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A line from 0 to 1 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 16,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 64,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.64$ is $0.8 \\cdot 0.8$.",
+            "misconception": "You may have multiplied the height by itself.",
+            "hint": "The second factor is what is missing to $1$."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.2$ is what is missing to $1$.",
+            "misconception": "You may have stopped too early.",
+            "hint": "Which two numbers are multiplied?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -16,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "The curve climbs everywhere, so its slope is above zero.",
+            "misconception": "You may have worked out $0.8 - 1$.",
+            "hint": "What is missing from $0.8$ to $1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is $0.8 + 0.2$.",
+            "misconception": "You may have added.",
+            "hint": "The two numbers are multiplied."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope at this place.",
+        "misconception": "It is easy to mix up the height and the slope.",
+        "hint": "What is missing from $0.8$ to $1$? Multiply it by $0.8$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 8,
+              "den": 10
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 8,
+                "den": 10
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 16,
+          "den": 100
+        }
+      },
+      "whyCorrect": "From $0.8$ to $1$, $0.2$ is missing. $0.8 \\cdot 0.2$ is $0.16$."
+    },
+    {
+      "id": "step.threshold",
+      "type": "mcq",
+      "prompt": "A program says “spam” when $\\sigma(x)$ is at least $0.5$. For which scores $x$ does it say “spam”?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "The curve: almost 0 on the left, one half at x = 0, almost 1 on the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\sigma(x)$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "half",
+          "label": "$x \\ge 0.5$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.5$ is the height of the curve, not the score.",
+            "misconception": "You may have mixed up the score and the chance.",
+            "hint": "At which score does the curve have the height $0.5$?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "$x \\ge 1$",
+          "correct": false,
+          "feedback": {
+            "explanation": "At $1$ the curve is already higher than $0.5$.",
+            "misconception": "You may have thought that $1$ means “surely”.",
+            "hint": "At which score does the curve have the height $0.5$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$x \\ge 0$",
+          "correct": true
+        },
+        {
+          "id": "below",
+          "label": "$x \\le 0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "There the curve is at $0.5$ or lower.",
+            "misconception": "You may have turned the sign around.",
+            "hint": "On which side is the curve high?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The answer is read from the curve. Nothing is calculated."
+      },
+      "whyCorrect": "At the score $0$ the height is exactly $0.5$, and to the right it only climbs. So all scores from $0$ on count as spam."
+    }
+  ]
+}

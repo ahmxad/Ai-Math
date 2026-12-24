@@ -1,0 +1,946 @@
+{
+  "id": "lesson.why-a-bend",
+  "unitId": "unit.learning",
+  "nodeId": "node.why-a-bend",
+  "metadata": {
+    "title": "Why a network needs a bend",
+    "summary": "Layers without a bend melt into one.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.squash"
+  ],
+  "objectives": [
+    {
+      "id": "objective.why-a-bend-1",
+      "statement": "Turn two layers without a bend into one"
+    },
+    {
+      "id": "objective.why-a-bend-2",
+      "statement": "Say what a bend makes possible"
+    },
+    {
+      "id": "objective.why-a-bend-3",
+      "statement": "Say what an activation function is"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.absolute",
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.max",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.sigmoid",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "A bend between the layers",
+      "explanation": "In a neural network, layers that multiply and add take turns with activation functions. That is what makes deep networks possible: with bends, more layers can really do more.",
+      "example": "In the network of a chatbot there are many small networks with a bend in the middle. You will build one in the next level."
+    }
+  ],
+  "bookSectionIds": [
+    "section.why-a-bend"
+  ],
+  "rules": [
+    {
+      "latex": "3(2x + 1) - 2 = 6x + 1",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.two-machines",
+      "type": "story",
+      "prompt": "Two layers in a row",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "Two machines in a row. The first one is times 2, plus 1. The second one is times 3, minus 2. The number 1 goes in, 3 comes out of the first machine, and 7 of the second.",
+        "interactive": true,
+        "variable": "x",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$2x + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$3x - 2$",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
+      },
+      "body": [
+        "Each layer here only multiplies and adds. Try some inputs. Do two such layers really do more than one?"
+      ]
+    },
+    {
+      "id": "step.melt",
+      "type": "story",
+      "prompt": "They melt into one",
+      "visual": {
+        "kind": "function-machine",
+        "altText": "One machine: times 6, plus 1. The number 1 goes in, and 7 comes out.",
+        "interactive": true,
+        "variable": "x",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$6x + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "body": [
+        "Put the first layer into the second one: $3(2x + 1) - 2$. Open the brackets: $6x + 3 - 2$, so $6x + 1$.",
+        "That is a straight line again. One single layer with the weight $6$ and the bias $1$ does the same work."
+      ],
+      "latex": "3(2x + 1) - 2 = 6x + 1"
+    },
+    {
+      "id": "step.one-weight",
+      "type": "fill-number",
+      "prompt": "Layer $1$ is $4x + 1$. Its output goes into layer $2$, which is $2x + 3$. One single layer does the same. What is its weight?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $4 + 2$.",
+            "misconception": "You may have added the weights.",
+            "hint": "Put the first layer into the second one. By what is $4x$ multiplied?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the weight of the first layer.",
+            "misconception": "You may have left out the second layer.",
+            "hint": "What does the second layer do to $4x$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the bias of the new layer.",
+            "misconception": "You may have mixed up weight and bias.",
+            "hint": "Which number stands in front of $x$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the weight of the new layer.",
+        "misconception": "It is easy to look at one layer only.",
+        "hint": "Work out $2(4x + 1) + 3$. Which number stands in front of $x$?"
+      },
+      "check": {
+        "kind": "derivative",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 4,
+                          "den": 1
+                        },
+                        {
+                          "op": "var",
+                          "name": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "variable": "x",
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$2(4x + 1) + 3$ is $8x + 2 + 3$, so $8x + 5$. The weight is $8$."
+    },
+    {
+      "id": "step.one-bias",
+      "type": "fill-number",
+      "prompt": "Layer $1$ is $3x - 2$. Its output goes into layer $2$, which is $4x + 17$. One single layer does the same. What is its bias?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is $-2 + 17$.",
+            "misconception": "You may have added the two biases.",
+            "hint": "The first bias goes through the second layer too."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 17,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$17$ is the bias of the second layer.",
+            "misconception": "You may have forgotten the first bias.",
+            "hint": "What does the second layer do to $-2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25$ is $8 + 17$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is $4 \\cdot (-2)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the weight of the new layer.",
+            "misconception": "You may have mixed up weight and bias.",
+            "hint": "Which number stands without $x$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the bias of the new layer.",
+        "misconception": "It is easy to forget that the first bias is multiplied too.",
+        "hint": "Work out $4(3x - 2) + 17$. Which number stands without $x$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 17,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$4(3x - 2) + 17$ is $12x - 8 + 17$, so $12x + 9$. The bias is $9$."
+    },
+    {
+      "id": "step.hundred",
+      "type": "story",
+      "prompt": "A hundred layers",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "One straight line. It starts at 1 and climbs 1 for two steps to the right.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": 0,
+          "max": 8
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "div",
+                  "left": {
+                    "op": "var",
+                    "name": "x"
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$y$"
+          }
+        ]
+      },
+      "body": [
+        "This works again and again. So a hundred layers without a bend are still one straight line. All the extra weights would be wasted.",
+        "With tables it is the same: multiply all the tables, and one single table is left."
+      ]
+    },
+    {
+      "id": "step.bend",
+      "type": "story",
+      "prompt": "Put a bend between",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A graph like a letter V. From the left it falls to 0 at x = 0, and then it climbs.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "label": "$y$"
+          }
+        ]
+      },
+      "body": [
+        "Now let two neurons cut off below zero. The first one gives $\\max(0, x)$, the second one $\\max(0, -x)$. Add both.",
+        "Left of zero only the second one works, right of zero only the first one. Together they draw a V. No straight line can do that."
+      ],
+      "latex": "y = \\max(0, x) + \\max(0, -x)"
+    },
+    {
+      "id": "step.two-bends",
+      "type": "fill-number",
+      "prompt": "A tiny network adds $\\max(0, 2x - 1)$, $\\max(0, 4 - x)$ and $\\max(0, x - 3)$. What comes out for $x = 6$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 14,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is $11 + (-2) + 3$.",
+            "misconception": "You may have forgotten to cut off the second part.",
+            "hint": "What is the larger one of $0$ and $-2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is $11 + 2 + 3$.",
+            "misconception": "You may have lost a minus sign.",
+            "hint": "What is $4 - 6$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is only the first part.",
+            "misconception": "You may have taken the largest part.",
+            "hint": "What happens to the results of the three parts?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Only one of the three parts is $0$.",
+            "misconception": "You may have cut off all parts.",
+            "hint": "Look at each part alone."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the output for $6$.",
+        "misconception": "Each part has its own cut.",
+        "hint": "Work out each part alone. Cut off what is below zero. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 6,
+                        "den": 1
+                      }
+                    ]
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 14,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The first part is $2 \\cdot 6 - 1 = 11$. The second one is $4 - 6 = -2$, so it is cut off to $0$. The third one is $3$. Together they are $14$."
+    },
+    {
+      "id": "step.activation",
+      "type": "story",
+      "prompt": "The name for a bend",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two graphs. ReLU is 0 on the left and climbs like x on the right. The sigmoid is a flat curve between 0 and 1.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 4
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "ReLU"
+          },
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "neg",
+                      "arg": {
+                        "op": "var",
+                        "name": "x"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\sigma(x)$"
+          }
+        ]
+      },
+      "body": [
+        "The function between two layers is called the activation function. It must not be a straight line, or the layers melt into one.",
+        "ReLU is one, the sigmoid is another. Newer networks often use functions that look like ReLU with a round corner."
+      ]
+    },
+    {
+      "id": "step.which-graph",
+      "type": "mcq",
+      "prompt": "A network has two layers, and no bend at all. Which of these can it draw?",
+      "visual": {
+        "kind": "coordinate-plane",
+        "altText": "Empty graph paper from minus 4 to 4.",
+        "interactive": false,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        },
+        "points": []
+      },
+      "choices": [
+        {
+          "id": "relu",
+          "label": "$y = \\max(0, 9x)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This graph has a bend at $0$.",
+            "misconception": "You may have thought that two layers can make one bend.",
+            "hint": "What do you get when you put one line into another one?"
+          }
+        },
+        {
+          "id": "square",
+          "label": "$y = x^2$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This is a curve, a valley.",
+            "misconception": "You may have thought that two layers multiply $x$ by itself. Weights multiply $x$ only by numbers.",
+            "hint": "What do you get when you put one line into another one?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$y = -4x + 7$",
+          "correct": true
+        },
+        {
+          "id": "abs",
+          "label": "$y = \\lvert x \\rvert$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This graph looks like a V, with a bend at $0$.",
+            "misconception": "You may have thought of the network with two cuts.",
+            "hint": "What do you get when you put one line into another one?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which graph is a straight line. Nothing is calculated."
+      },
+      "whyCorrect": "Without a bend, two layers are one straight line. Only $-4x + 7$ is a straight line."
+    },
+    {
+      "id": "step.remove",
+      "type": "mcq",
+      "prompt": "Somebody removes every activation function from a trained network with $10$ layers. What is the smallest number of layers that can do the same work as what is left?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "ten",
+          "label": "$10$ layers",
+          "correct": false,
+          "feedback": {
+            "explanation": "The layers are still there, but nothing keeps them apart.",
+            "misconception": "You may have counted the layers instead of asking what they do.",
+            "hint": "What happens to two layers without a bend between them?"
+          }
+        },
+        {
+          "id": "five",
+          "label": "$5$ layers",
+          "correct": false,
+          "feedback": {
+            "explanation": "Two layers melt into one, but it does not stop there.",
+            "misconception": "You may have joined the layers only once.",
+            "hint": "What happens when you join the results again?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "no layer at all",
+          "correct": false,
+          "feedback": {
+            "explanation": "The numbers are still multiplied and added.",
+            "misconception": "You may have thought that the activation functions do all the work.",
+            "hint": "What do the weights and biases still do?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "a single layer",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what happens to layers without a bend. Nothing is calculated."
+      },
+      "whyCorrect": "Two layers without a bend melt into one. Then this one melts with the next, and so on. In the end a single layer is left."
+    }
+  ]
+}

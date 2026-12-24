@@ -1,0 +1,707 @@
+{
+  "id": "lesson.a-few-at-a-time",
+  "unitId": "unit.learning",
+  "nodeId": "node.a-few-at-a-time",
+  "metadata": {
+    "title": "A few examples at a time",
+    "summary": "A rough gradient is quick, and good enough.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.now-and-next"
+  ],
+  "objectives": [
+    {
+      "id": "objective.a-few-at-a-time-1",
+      "statement": "Say what a batch is"
+    },
+    {
+      "id": "objective.a-few-at-a-time-2",
+      "statement": "Work out the loss of a batch"
+    },
+    {
+      "id": "objective.a-few-at-a-time-3",
+      "statement": "Say what a larger batch changes"
+    }
+  ],
+  "introducesSymbolId": "symbol.batch",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
+    "symbol.decimal-point",
+    "symbol.deviation",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.given",
+    "symbol.in",
+    "symbol.index",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.root",
+    "symbol.sum",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "Why training needs special chips",
+      "explanation": "A graphics chip can work on many examples at the same time. So a batch of $64$ examples often takes not much longer than a single one, as long as it fits into the memory.",
+      "example": "When a paper says “batch size $4096$”, each move used $4096$ examples. Very large batches are shared among many chips."
+    }
+  ],
+  "bookSectionIds": [
+    "section.a-few-at-a-time"
+  ],
+  "rules": [
+    {
+      "latex": "\\frac{\\sigma}{\\sqrt{n}}",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "div",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "n"
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "var",
+                    "name": "s"
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "n"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        },
+        "expected": {
+          "op": "div",
+          "left": {
+            "op": "var",
+            "name": "s"
+          },
+          "right": {
+            "op": "sqrt",
+            "arg": {
+              "op": "var",
+              "name": "n"
+            }
+          }
+        },
+        "positive": [
+          "s",
+          "n"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.all",
+      "type": "story",
+      "prompt": "Asking everybody",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of eight slopes, one for each example: 2, 6, 3, 5, 4, 4, 1, 7.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "slope",
+            "rows": [
+              [
+                2,
+                6,
+                3,
+                5,
+                4,
+                4,
+                1,
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The loss is a mean over all examples. So its slope is the mean of the slopes of the single examples. Here are eight of them. Together they are $32$, so the mean is $4$.",
+        "Real data has millions of examples or more. To look at all of them for one single move would take far too long."
+      ]
+    },
+    {
+      "id": "step.some",
+      "type": "story",
+      "prompt": "Ask only a few",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of eight slopes, one for each example: 2, 6, 3, 5, 4, 4, 1, 7.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "slope",
+            "rows": [
+              [
+                2,
+                6,
+                3,
+                5,
+                4,
+                4,
+                1,
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "So draw a few examples and use their mean. From the examples $1$, $4$ and $6$ you get $\\frac{2 + 5 + 4}{3}$, about $3.7$. That is not exactly $4$, but the direction is right.",
+        "It is a rough answer, and it came much faster. In the time for one exact move, you can make many rough ones."
+      ]
+    },
+    {
+      "id": "step.name",
+      "type": "story",
+      "prompt": "A curly B",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of eight losses, one for each example: 5, 1, 4, 2, 6, 3, 0, 7.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "loss",
+            "rows": [
+              [
+                5,
+                1,
+                4,
+                2,
+                6,
+                3,
+                0,
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "The examples for one move are called a batch. Its sign is a curly letter B. In $P(A \\mid B)$ the plain letter was an event. This one is a set: the places of the examples that were drawn. $L_i$ is the loss of example $i$ alone.",
+        "With three examples in the batch, their mean loss is the loss for this move. Its slope is the mean of the three slopes. Read it aloud: one third of the sum, over all i in the batch B, of L i."
+      ],
+      "latex": "\\frac{1}{3} \\sum_{i \\in \\mathcal{B}} L_i"
+    },
+    {
+      "id": "step.batch-loss",
+      "type": "fill-number",
+      "prompt": "The losses of six examples are $[3, 8, 1, 5, 10, 3]$. The batch is $\\mathcal{B} = \\{1, 4, 5\\}$. What is the mean loss of the batch?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 6,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is the sum.",
+            "misconception": "You may have forgotten the mean.",
+            "hint": "How many examples are in the batch?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is $\\frac{18}{6}$.",
+            "misconception": "You may have divided by the number of all examples.",
+            "hint": "How many examples are in the batch?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the mean of all six losses.",
+            "misconception": "You may have used every example.",
+            "hint": "Which examples are in the batch?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the mean of the first three losses.",
+            "misconception": "You may have taken three examples from the front.",
+            "hint": "The numbers in $\\mathcal{B}$ are places."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "$\\frac{10}{3}$ is the mean of $1$, $4$ and $5$.",
+            "misconception": "You may have used the places as losses.",
+            "hint": "The numbers in $\\mathcal{B}$ are places. What stands there?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean loss of the batch.",
+        "misconception": "Places and losses are easy to mix up.",
+        "hint": "Look up the places $1$, $4$ and $5$ in the list. Then take the mean."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 10,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 6,
+          "den": 1
+        }
+      },
+      "whyCorrect": "At the places $1$, $4$ and $5$ stand $3$, $5$ and $10$. Together they are $18$, and $\\frac{18}{3}$ is $6$."
+    },
+    {
+      "id": "step.random",
+      "type": "story",
+      "prompt": "Draw them at random",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists of three slopes. The first batch: 2, 5, 4. The second batch: 6, 3, 7.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "first batch",
+            "rows": [
+              [
+                2,
+                5,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "second batch",
+            "rows": [
+              [
+                6,
+                3,
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "One batch says a bit too little, another one a bit too much. If the examples are drawn at random, this evens out: the expected value of the rough slope is the exact slope.",
+        "If all photos of cats came first, and then all photos of dogs, the model would first learn to say “cat” each time, and then “dog”.",
+        "This way of training is called stochastic gradient descent, or SGD. Stochastic means: with chance."
+      ]
+    },
+    {
+      "id": "step.why-random",
+      "type": "mcq",
+      "prompt": "Why are the examples of a batch drawn at random?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list of eight slopes, one for each example: 2, 6, 3, 5, 4, 4, 1, 7.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "slope",
+            "rows": [
+              [
+                2,
+                6,
+                3,
+                5,
+                4,
+                4,
+                1,
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "exact",
+          "label": "So that each batch gives the exact gradient of all the data",
+          "correct": false,
+          "feedback": {
+            "explanation": "A few examples almost never give the exact gradient.",
+            "misconception": "You may have expected too much from a small batch.",
+            "hint": "What is true for one batch, and what is true for many batches together?"
+          }
+        },
+        {
+          "id": "zero",
+          "label": "So that the loss of the batch is zero",
+          "correct": false,
+          "feedback": {
+            "explanation": "Drawing examples does not make the model right.",
+            "misconception": "You may have mixed up the batch and the goal of training.",
+            "hint": "What should a few examples tell you about all the others?"
+          }
+        },
+        {
+          "id": "no-gradient",
+          "label": "So that training needs no gradient any more",
+          "correct": false,
+          "feedback": {
+            "explanation": "Each move still needs a gradient. It only comes from fewer examples.",
+            "misconception": "You may have thought that chance replaces the calculation.",
+            "hint": "What do you do with the examples in the batch?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "So that a batch is like all the data, on average",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for a reason. Nothing is calculated."
+      },
+      "whyCorrect": "One batch may lie a bit too high or too low. But with random examples no direction is preferred, so the mistakes even out over many moves."
+    },
+    {
+      "id": "step.epoch",
+      "type": "story",
+      "prompt": "Once through the data",
+      "visual": {
+        "kind": "fraction",
+        "altText": "One bar with 5 equal parts. The first part is filled: one batch out of five.",
+        "interactive": false,
+        "bars": [
+          {
+            "numerator": 1,
+            "denominator": 5
+          }
+        ]
+      },
+      "body": [
+        "Often the examples are mixed and then cut into batches. When each example was used once, one epoch is over.",
+        "With $1000$ examples and batches of $200$, an epoch has $5$ moves. Then the examples are mixed again."
+      ],
+      "latex": "\\frac{1000}{200} = 5"
+    },
+    {
+      "id": "step.moves",
+      "type": "fill-number",
+      "prompt": "A data set has $12\\,000$ examples. Each batch holds $40$ examples. How many moves does one epoch have?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 400
+        },
+        "tick": 100,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 300,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 480000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$480\\,000$ is $12\\,000$ times $40$.",
+            "misconception": "You may have multiplied.",
+            "hint": "How many batches of $40$ fit into $12\\,000$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 30,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$30$ has one zero too few.",
+            "misconception": "You may have lost a zero.",
+            "hint": "Check it: how many examples are $30$ batches of $40$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3000$ has one zero too many.",
+            "misconception": "You may have added a zero.",
+            "hint": "Check it: how many examples are $3000$ batches of $40$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11960,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11\\,960$ is $12\\,000 - 40$.",
+            "misconception": "You may have taken only one batch away.",
+            "hint": "How many batches of $40$ fit into $12\\,000$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of moves.",
+        "misconception": "Large numbers are easy to mix up.",
+        "hint": "Each move uses $40$ new examples. How often does $40$ fit into $12\\,000$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 12000,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 40,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 300,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$40$ fits $300$ times into $12\\,000$. So one epoch has $300$ moves."
+    },
+    {
+      "id": "step.larger",
+      "type": "story",
+      "prompt": "How rough is it?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for the usual mistake of a batch. With 25 examples: 0.4. With 100 examples: 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "25 examples",
+            "probability": 0.4
+          },
+          {
+            "label": "100 examples",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "More examples in a batch give a better mean, because mistakes up and down partly cancel. But it gets better slowly.",
+        "Say the slope of one example is usually off by $\\sigma$ from the exact slope. Then the mean of $n$ independent ones is usually off by $\\sigma$ over the square root of $n$. In the picture $\\sigma$ is $2$: with $25$ examples you get $\\frac{2}{5} = 0.4$.",
+        "Four times as many examples make the mistake only half as large. So at some point an even larger batch is hardly worth its time."
+      ],
+      "latex": "\\frac{\\sigma}{\\sqrt{n}}"
+    },
+    {
+      "id": "step.nine-times",
+      "type": "fill-number",
+      "prompt": "The slope of a batch with $100$ independent examples is usually off by $12$. You take $900$ examples instead. By how much is it usually off now?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "$\\frac{4}{3}$ is $12$ divided by $9$.",
+            "misconception": "You may have left out the square root.",
+            "hint": "The mistake shrinks more slowly than the number of examples grows."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 108,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$108$ is $12 \\cdot 9$.",
+            "misconception": "You may have thought that more examples add more mistakes.",
+            "hint": "A mean of more examples is less rough."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$36$ is $12 \\cdot 3$.",
+            "misconception": "You may have gone in the wrong direction.",
+            "hint": "A mean of more examples is less rough."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the old value.",
+            "misconception": "You may have thought that the size of the batch changes nothing.",
+            "hint": "A mean of more examples is less rough."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the usual mistake with $900$ examples.",
+        "misconception": "The square root is easy to forget.",
+        "hint": "How many times as many examples are there? Which root do you need?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 12,
+              "den": 1
+            },
+            {
+              "op": "div",
+              "left": {
+                "op": "sqrt",
+                "arg": {
+                  "op": "rat",
+                  "num": 100,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "sqrt",
+                "arg": {
+                  "op": "rat",
+                  "num": 900,
+                  "den": 1
+                }
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "There are $9$ times as many examples, and the root of $9$ is $3$. So the mistake is a third as large: $4$."
+    }
+  ]
+}

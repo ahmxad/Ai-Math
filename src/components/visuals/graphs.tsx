@@ -259,6 +259,9 @@ export function FunctionGraph(props: PictureProps<'function-graph'>) {
                 />
               )}
             </For>
+            <For each={props.visual.points ?? []}>
+              {point => <circle data-testid="data-point" cx={scale.x(point.x)} cy={scale.y(point.y)} r="5" fill="var(--color-ink)" />}
+            </For>
           </>
         )}
       </Plane>

@@ -112,8 +112,17 @@ test('a picture that is not interactive has no controls and gives nothing away',
 });
 
 test('a picture that cannot be drawn yet shows its description instead', () => {
-  dispose = render(() => <Picture visual={{ ...base, kind: 'neural-network', layers: [2, 1] }} />, document.body);
+  dispose = render(() => <Picture visual={{ ...base, kind: 'attention', tokens: ['a'], weights: [[1]] }} />, document.body);
   expect(document.body.textContent).toBe('What the picture shows');
+});
+
+test('a network shows its neurons and each weight, and a graph shows the examples', () => {
+  const network = { ...base, interactive: false, kind: 'neural-network', layers: [['3', '1'], ['$h_1$']], weights: [[[2, -1]]] } as const;
+  const graph = { ...base, interactive: false, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }], points: [{ x: 1, y: 2 }, { x: 2, y: 3 }] } as const;
+  dispose = render(() => <><Picture visual={network} /><Picture visual={graph} /></>, document.body);
+  expect([...document.querySelectorAll('[data-testid=weight]')].map(weight => weight.textContent)).toEqual(['2', '−1']);
+  expect(document.querySelectorAll('[role=img][aria-label="What the picture shows"]')).toHaveLength(2);
+  expect(document.querySelectorAll('[data-testid=data-point]')).toHaveLength(2);
 });
 
 test('labels on a number line that would touch are put in two rows', () => {

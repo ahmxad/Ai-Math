@@ -1,0 +1,111 @@
+{
+  "step.one-weight": {
+    "methods": [
+      {
+        "method": "adds the two weights, 4 + 2",
+        "answer": "6"
+      },
+      {
+        "method": "takes only the weight of the last layer",
+        "answer": "2"
+      },
+      {
+        "method": "feeds the layers in the wrong order: 4(2x + 3) + 1 = 8x + 13",
+        "answer": "8",
+        "reason": "The weights multiply in any order. step.one-bias catches the wrong order: 49 instead of 9."
+      },
+      {
+        "method": "mixes up weight and bias, gives 2*1 + 3",
+        "answer": "5"
+      }
+    ],
+    "exceptions": [
+      {
+        "slip": "multiplies 4 and 2 from the question",
+        "reason": "That is the right way: the weights of layers in a row are multiplied."
+      }
+    ]
+  },
+  "step.one-bias": {
+    "methods": [
+      {
+        "method": "adds the two biases, -2 + 17",
+        "answer": "15"
+      },
+      {
+        "method": "loses the minus, 4*2 + 17",
+        "answer": "25"
+      },
+      {
+        "method": "feeds the layers in the wrong order, 3*17 - 2",
+        "answer": "49"
+      },
+      {
+        "method": "multiplies the two biases",
+        "answer": "-34"
+      }
+    ]
+  },
+  "step.two-bends": {
+    "methods": [
+      {
+        "method": "forgets the bend, 11 + (-2) + 3",
+        "answer": "12"
+      },
+      {
+        "method": "loses the minus of 4 - 6, so 11 + 2 + 3",
+        "answer": "16"
+      },
+      {
+        "method": "takes the largest of the results instead of adding them",
+        "answer": "11"
+      },
+      {
+        "method": "works out only the first bend and stops",
+        "answer": "11"
+      }
+    ],
+    "exceptions": [
+      {
+        "slip": "leaves out part 2 of a sum",
+        "reason": "The part is zero, so leaving it out is not a mistake. To know that it is zero, the learner has to cut off."
+      },
+      {
+        "slip": "forgets to cut off",
+        "reason": "It forgets only a cut where there is nothing to cut off. Forgetting the one at -2 gives 12."
+      }
+    ]
+  },
+  "step.which-graph": {
+    "methods": [
+      {
+        "method": "thinks every network can draw a bend, picks the ReLU it knows; also the largest number and the longest formula",
+        "answer": "relu"
+      },
+      {
+        "method": "two layers, so something with x times x",
+        "answer": "square"
+      },
+      {
+        "method": "thinks straight pieces are enough, so the V counts as straight",
+        "answer": "abs"
+      }
+    ]
+  },
+  "step.remove": {
+    "methods": [
+      {
+        "method": "the layers are still there, repeats the 10 of the question",
+        "answer": "ten"
+      },
+      {
+        "method": "nothing useful is left without activations; also the longest choice",
+        "answer": "none"
+      },
+      {
+        "method": "half of the network is gone",
+        "answer": "five"
+      }
+    ]
+  }
+}

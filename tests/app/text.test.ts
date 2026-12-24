@@ -55,3 +55,12 @@ test('the variance is one symbol, and holds neither the standard deviation nor a
   expect(found('\\sigma = \\sqrt{\\sigma^2}')).toEqual(['\\sigma^2', '\\sigma']);
   expect(found('\\mu + 2 \\sigma')).toEqual(['\\sigma']);
 });
+
+test('sigma with an input is the sigmoid, and softmax, a batch and a prediction hold no letters', () => {
+  const symbols = ['\\sigma', '\\sigma(', "\\sigma'", '\\operatorname{softmax}', '\\mathcal{B}', '\\hat{y}', 'x', 'y', 'B'].map(latex => ({ latex }) as unknown as SymbolEntry);
+  const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
+  expect(found('\\sigma(2) = 0.88')).toEqual(['\\sigma(']);
+  expect(found("\\sigma'(2)")).toEqual(["\\sigma'"]);
+  expect(found('\\sigma = 3')).toEqual(['\\sigma']);
+  expect(found('\\operatorname{softmax}(s) + \\mathcal{B} + \\hat{y}')).toEqual(['\\operatorname{softmax}', '\\mathcal{B}', '\\hat{y}']);
+});

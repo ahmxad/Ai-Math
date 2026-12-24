@@ -1,0 +1,959 @@
+{
+  "id": "lesson.cross-entropy",
+  "unitId": "unit.learning",
+  "nodeId": "node.cross-entropy",
+  "metadata": {
+    "title": "One number for a wrong guess",
+    "summary": "The cross-entropy: how surprised is the model by the right answer?",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.right-answer-as-list"
+  ],
+  "objectives": [
+    {
+      "id": "objective.cross-entropy-1",
+      "statement": "Work out the cross-entropy for a one-hot answer"
+    },
+    {
+      "id": "objective.cross-entropy-2",
+      "statement": "Read $H(y, p) = -\\sum_i y_i \\log p_i$"
+    },
+    {
+      "id": "objective.cross-entropy-3",
+      "statement": "Say which loss a model has that only guesses"
+    }
+  ],
+  "introducesSymbolId": "symbol.cross-entropy",
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.log",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "The loss of language models",
+      "explanation": "Almost all language models are trained with the cross-entropy between the real next piece of text and the chances of the model. A paper may write “loss” or $\\mathcal{L}$.",
+      "example": "If the model gave the real word the chance $0.5$, its loss for this word is $\\log 2$, about $0.7$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.cross-entropy"
+  ],
+  "rules": [
+    {
+      "latex": "-\\log \\frac{1}{n} = \\log n",
+      "check": {
+        "kind": "symbolic",
+        "expression": {
+          "op": "neg",
+          "arg": {
+            "op": "log",
+            "arg": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "var",
+                "name": "n"
+              }
+            }
+          }
+        },
+        "expected": {
+          "op": "log",
+          "arg": {
+            "op": "var",
+            "name": "n"
+          }
+        },
+        "positive": [
+          "n"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step.two-models",
+      "type": "story",
+      "prompt": "Which model is better?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for the chance of the right word. Model A: 0.5. Model B: 0.25.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "model A",
+            "probability": 0.5
+          },
+          {
+            "label": "model B",
+            "probability": 0.25
+          }
+        ]
+      },
+      "body": [
+        "The right word was “milk”. Model A gave it the chance $0.5$, model B only $0.25$. To train a model we need one number that says how wrong it was.",
+        "You already know a good one: the surprise about what really happened, $-\\log p$. For A it is about $0.7$, for B about $1.4$."
+      ]
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "The formula",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists for tea, milk, salt. The right answer y: 0, 1, 0. The chances p of model A: 0.3, 0.5, 0.2. The surprises, rounded: 1.2, 0.7, 1.6.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$y$",
+            "rows": [
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.3,
+                0.5,
+                0.2
+              ]
+            ]
+          },
+          {
+            "label": "$-\\log p$",
+            "rows": [
+              [
+                1.2,
+                0.7,
+                1.6
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Papers write it with the one-hot list $y$. For each word $i$, multiply $y_i$ by the log of $p_i$, add up, and turn the sign.",
+        "All zeros of $y$ remove their part. Only the surprise of the right word is left: about $0.7$.",
+        "This is called the cross-entropy. Read it aloud: H of y and p equals minus the sum over i of y i times log p i."
+      ],
+      "latex": "H(y, p) = -\\sum_i y_i \\log p_i"
+    },
+    {
+      "id": "step.which-log",
+      "type": "mcq",
+      "prompt": "A model gives $p = [0.7, 0.2, 0.1]$. The right answer is $y = [0, 1, 0]$. What is $H(y, p)$?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 0.25 its height is about 1.4, at 0.5 about 0.7. At 1 it reaches 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "label": "$-\\log x$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "largest",
+          "label": "$-\\log 0.7$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 7,
+                "den": 10
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.7$ is the largest chance, but not that of the right answer.",
+            "misconception": "You may have used the guess of the model.",
+            "hint": "At which place is $y$ hot?"
+          }
+        },
+        {
+          "id": "all",
+          "label": "$-\\log 0.7 - \\log 0.2 - \\log 0.1$",
+          "value": {
+            "op": "sub",
+            "left": {
+              "op": "sub",
+              "left": {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 7,
+                    "den": 10
+                  }
+                }
+              },
+              "right": {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 10
+                }
+              }
+            },
+            "right": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then all three surprises would count.",
+            "misconception": "You may have forgotten to multiply by $y_i$.",
+            "hint": "What do the zeros in $y$ do?"
+          }
+        },
+        {
+          "id": "sign",
+          "label": "$\\log 0.2$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 2,
+              "den": 10
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The log of a chance below $1$ is below zero. A loss is not.",
+            "misconception": "You may have lost the minus in front of the sum.",
+            "hint": "What stands in front of the sum sign?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$-\\log 0.2$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "neg",
+            "arg": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "log",
+                      "arg": {
+                        "op": "rat",
+                        "num": 7,
+                        "den": 10
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "log",
+                      "arg": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 10
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "log",
+                      "arg": {
+                        "op": "rat",
+                        "num": 1,
+                        "den": 10
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "expected": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
+          }
+        }
+      },
+      "whyCorrect": "Only the second place counts. So $H(y, p)$ is $-\\log 0.2$, about $1.6$."
+    },
+    {
+      "id": "step.sure",
+      "type": "fill-number",
+      "prompt": "The loss of a model for one word is $H(y, p) = 0$. Which chance did it give to the right word?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the loss would grow without end.",
+            "misconception": "You may have mixed up the loss and the chance.",
+            "hint": "$-\\log p$ is $0$. What is $p$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "Then the loss would be $\\log 2$, about $0.7$.",
+            "misconception": "You may have thought that $0$ means “no idea”.",
+            "hint": "$-\\log p$ is $0$. What is $p$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of the right word.",
+        "misconception": "The chance and the loss are two numbers.",
+        "hint": "For which number is the log $0$?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "exp",
+          "arg": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\log 1$ is $0$. So the right word had the chance $1$, and all others $0$. With softmax the loss only comes very close to $0$."
+    },
+    {
+      "id": "step.wrong-and-sure",
+      "type": "story",
+      "prompt": "Sure, but wrong",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 0.25 its height is about 1.4, at 0.5 about 0.7. At 1 it reaches 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "label": "$-\\log x$"
+          }
+        ]
+      },
+      "body": [
+        "Look at the curve near $0$. If a model gives the right answer only the chance $0.01$, the loss is about $4.6$. With $0.0001$ it is about $9.2$.",
+        "So the worst thing is to be sure of something wrong. A model that says “I am not sure” loses less."
+      ]
+    },
+    {
+      "id": "step.halves",
+      "type": "mcq",
+      "prompt": "For the same right word, model A gives the chance $0.4$, and model B only half of it, $0.2$. How much larger is the loss of B?",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 0.25 its height is about 1.4, at 0.5 about 0.7. At 1 it reaches 0.",
+        "interactive": false,
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "neg",
+              "arg": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            },
+            "label": "$-\\log x$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "double",
+          "label": "twice as large",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": -2,
+                "den": 1
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 10
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Twice the loss of A is about $1.8$, but the loss of B is about $1.6$.",
+            "misconception": "You may have thought: half the chance, twice the loss.",
+            "hint": "What does the log make of “divided by $2$”?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "larger by $\\log 2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 10
+                  }
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "point-two",
+          "label": "larger by $0.2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 10
+                  }
+                }
+              },
+              {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.2$ is the difference of the two chances.",
+            "misconception": "You may have compared the chances instead of the losses.",
+            "hint": "What does the log make of “divided by $2$”?"
+          }
+        },
+        {
+          "id": "half",
+          "label": "larger by $\\log 0.2$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 10
+                  }
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 10
+                }
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\log 0.2$ is below zero, so the loss would shrink.",
+            "misconception": "You may have mixed up the new chance with the change.",
+            "hint": "What does the log make of “divided by $2$”?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "neg",
+                "arg": {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 10
+                  }
+                }
+              },
+              {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "Dividing the chance by $2$ adds $\\log 2$ to the loss, about $0.7$. From about $0.9$ it goes up to about $1.6$."
+    },
+    {
+      "id": "step.mean",
+      "type": "story",
+      "prompt": "A whole text",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the losses for five words: 0.5, 2.1, 0.1, 1.3, 1.0.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "loss",
+            "rows": [
+              [
+                0.5,
+                2.1,
+                0.1,
+                1.3,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A text has many words. For each one the model gives its chances, and gets a loss. The loss of the text is the mean.",
+        "Here the five losses make $5$ together, so the mean is $1$. This number goes down during training."
+      ]
+    },
+    {
+      "id": "step.text-loss",
+      "type": "fill-number",
+      "prompt": "For a text with four words, the losses are $[1, 1, 5, 1]$. What is the loss of the text?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is the sum.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "How many words does the text have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the largest loss.",
+            "misconception": "You may have looked only at the worst word.",
+            "hint": "Each word counts the same."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1$ is the loss of most words here.",
+            "misconception": "You may have taken the number that comes up most often.",
+            "hint": "How do you work out a mean?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the loss of the text.",
+        "misconception": "It is the mean of all four.",
+        "hint": "Add up the four losses. Then divide by the number of words."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$1 + 1 + 5 + 1$ is $8$, and $\\frac{8}{4}$ is $2$. One word that surprised the model a lot raises the mean."
+    },
+    {
+      "id": "step.start",
+      "type": "story",
+      "prompt": "Before any training",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 12. A dot labelled start sits on about 10.8, a dot labelled trained on 2.5.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 12
+        },
+        "tick": 1,
+        "marks": [
+          {
+            "value": 2.5,
+            "label": "trained"
+          },
+          {
+            "value": 10.82,
+            "label": "start"
+          }
+        ]
+      },
+      "body": [
+        "The weights of an untrained model are random. It gives about the same chance to each of its $50\\,000$ pieces of text, so $\\frac{1}{50\\,000}$. The surprise is $\\log 50\\,000$, about $10.8$.",
+        "People check this first. With $n$ pieces it is always the same: $-\\log \\frac{1}{n} = \\log n$. If the training does not start near this number, something in the program is probably wrong.",
+        "For a trained model, a loss of about $2$ to $3$ on everyday text is usual. Very large models get lower."
+      ],
+      "latex": "-\\log \\frac{1}{50\\,000} = \\log 50\\,000 \\approx 10.8"
+    },
+    {
+      "id": "step.guessing",
+      "type": "mcq",
+      "prompt": "A model only guesses between $8$ answers, each with the same chance. What is its cross-entropy?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "eighth",
+          "label": "$\\frac{1}{8}$",
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 8
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$\\frac{1}{8}$ is the chance of the right answer.",
+            "misconception": "You may have stopped before the log.",
+            "hint": "What is the surprise of this chance?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$-\\log 8$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "This is below zero. A surprise never is.",
+            "misconception": "You may have put the number of answers in the place of the chance.",
+            "hint": "What is the surprise of the chance $\\frac{1}{8}$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\log 8$",
+          "value": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "zero",
+          "label": "$0$",
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0$ needs the chance $1$ for the right answer.",
+            "misconception": "You may have thought that equal chances cancel.",
+            "hint": "What is the surprise of the chance $\\frac{1}{8}$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 8
+              }
+            }
+          },
+          "expected": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "The right answer has the chance $\\frac{1}{8}$. Its surprise is $-\\log \\frac{1}{8} = \\log 8$, about $2.1$."
+    }
+  ]
+}
