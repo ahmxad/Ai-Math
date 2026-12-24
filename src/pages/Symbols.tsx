@@ -27,7 +27,7 @@ export function Symbols() {
         <p role="status" class="mt-3 text-base text-muted">
           {found().length === 0 ? 'No symbol has this name. Try another word.' : `${found().length} of ${symbols.length} symbols`}
         </p>
-        <div class="mt-3 grid gap-3">
+        <div class="mt-3 grid grid-cols-1 gap-3">
           <For each={found()}>
             {symbol => (
               <details class="card group">

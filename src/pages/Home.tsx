@@ -72,7 +72,7 @@ export function Home() {
         </Show>
 
         <h2 class="mt-10 text-2xl">All lessons</h2>
-        <div class="mt-4 grid gap-3">
+        <div class="mt-4 grid grid-cols-1 gap-3">
           <For each={units}>{level => <Level level={level} next={next()} />}</For>
         </div>
       </Show>

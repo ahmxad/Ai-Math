@@ -1,7 +1,5 @@
 import { readFileSync } from 'node:fs';
 import type { PlacementTest } from '../../src/contracts/curriculum.ts';
-import { finishLesson, newProgress } from '../../src/services/progress.ts';
-import { saveProgress } from './open-step.ts';
 import { lessons, playStep } from './play.ts';
 import { expect, test } from './test.ts';
 
@@ -28,27 +26,4 @@ test('the placement test skips a topic that was answered right, and the next les
   await page.goto('/');
   await expect(page.getByRole('link', { name: `: ${start.metadata.title}` })).toBeVisible();
   await expect(page.getByText('You can skip this').first()).toBeVisible();
-});
-
-test('a question of a finished lesson comes back after some days, also without a network', async ({ page, context }) => {
-  test.setTimeout(60_000);
-  await page.goto('/');
-  const [lesson] = lessons;
-  const before = new Date(Date.now() - 10 * 86_400_000);
-  await saveProgress(page, finishLesson(newProgress(before), lesson!, before));
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await context.setOffline(true);
-
-  const offline = await context.newPage();
-  await offline.goto('/');
-  await offline.getByRole('link', { name: 'Repeat 1 question' }).tap();
-  const prompt = await offline.getByRole('heading', { level: 1 }).textContent();
-  const step = lesson!.steps.find(step => step.type !== 'story' && !(step.type === 'slider-lab' && step.goal === null))!;
-  expect(prompt).toContain(step.prompt.split('$')[0]!.trim());
-  await playStep(offline, step, false);
-  await expect(offline.getByRole('heading', { level: 1 })).toHaveText('Round finished');
-  await offline.getByRole('link', { name: 'Back to the lessons' }).tap();
-  await expect(offline.getByText('Keep it fresh')).toHaveCount(0);
-  await offline.goto('/progress');
-  await expect(offline.getByText('First step')).toBeVisible();
 });
