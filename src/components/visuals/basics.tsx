@@ -292,11 +292,13 @@ export function MatrixGrid(props: BasicProps<'matrix-grid'>) {
   const second = () => (props.visual.product ? props.visual.matrices[1] : undefined);
   /** Lists stand below each other, so that entries at the same place meet. */
   const isStack = () => props.visual.matrices.length > 1 && props.visual.matrices.every(({ rows }) => rows.length === 1);
+  /** Four numbers such as 12.25 beside a name are wider than a small phone in the normal size. */
+  const isDense = () => isStack() && !second() && props.visual.matrices.some(({ rows }) => rows.some(row => row.map(entry => formatNumber(entry)).join('').length > 12));
   return (
     <div
       role="img"
       aria-label={props.visual.altText}
-      class={['gap-y-3 py-1', isStack() && !second() ? 'grid grid-cols-[auto_auto] items-center justify-center gap-x-3' : 'flex flex-wrap items-center justify-center', second() ? 'gap-x-2' : 'gap-x-6']}
+      class={['gap-y-3 py-1', isStack() && !second() ? `grid grid-cols-[auto_auto] items-center justify-center ${isDense() ? 'gap-x-2' : 'gap-x-3'}` : 'flex flex-wrap items-center justify-center', second() ? 'gap-x-2' : 'gap-x-6']}
     >
       <For each={props.visual.matrices}>
         {(matrix, index) => (
@@ -306,6 +308,7 @@ export function MatrixGrid(props: BasicProps<'matrix-grid'>) {
             row={index() === 0 ? row() : undefined}
             column={index() === (second() ? 1 : 0) ? column() : undefined}
             isBeside={isStack() && !second()}
+            isDense={isDense()}
           />
         )}
       </For>
@@ -331,15 +334,17 @@ function MatrixTable(props: {
   readonly isBeside?: boolean;
   /** Only the entry where row and column meet is marked. */
   readonly isResult?: boolean;
+  /** Long rows get smaller, closer signs, so that they fit a phone. */
+  readonly isDense?: boolean;
 }) {
   const isEntry = (row: number, column: number) => row + 1 === props.row && column + 1 === props.column;
   const isTinted = (row: number, column: number) => !props.isResult && (row + 1 === props.row || column + 1 === props.column);
   return (
-    <div class={['text-lg', props.isBeside ? 'contents' : 'grid justify-items-center gap-1']}>
+    <div class={[props.isDense ? 'text-base' : 'text-lg', props.isBeside ? 'contents' : 'grid justify-items-center gap-1']}>
       <span class="min-h-6 text-end leading-6">
         <RichText text={props.label} />
       </span>
-      <div class="matrix-brackets grid gap-y-1 px-1.5 py-1">
+      <div class={['matrix-brackets grid gap-y-1 py-1', props.isDense ? 'px-0.5' : 'px-1.5']}>
         <For each={props.rows}>
           {(entries, row) => (
             <div class="flex">
@@ -347,8 +352,9 @@ function MatrixTable(props: {
                 {(entry, column) => (
                   <span
                     class={[
-                      'grid h-8 place-items-center border-3 px-0.5 tabular-nums',
-                      props.isBeside ? 'min-w-10' : 'min-w-8',
+                      'grid h-8 place-items-center tabular-nums',
+                      props.isDense ? 'min-w-10 border-2 font-(family-name:--font-tick)' : 'border-3',
+                      props.isDense ? '' : props.isBeside ? 'min-w-10 px-0.5' : 'min-w-8 px-0.5',
                       isEntry(row(), column()) ? 'rounded-full border-ball font-semibold' : 'border-transparent',
                       { 'bg-primary-soft': isTinted(row(), column()) },
                     ]}
