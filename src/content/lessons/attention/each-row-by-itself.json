@@ -42,7 +42,7 @@
   "aiApplications": [
     {
       "title": "Where most of the weights are",
-      "explanation": "In the first transformer the hidden layer is four times as wide as $d$. In a block with one attention, that is about two thirds of all weights.",
+      "explanation": "In the first transformer the hidden layer is four times as wide as $d$. When there is one attention for each feed-forward layer, that is about two thirds of all weights.",
       "example": "There, $d = 512$, and the hidden layer has $2048$ neurons. Our model has only $2$ neurons, because its language is so small."
     }
   ],
@@ -131,7 +131,8 @@
       },
       "body": [
         "Look at the row “Mia” and at the second column of $W_1$: $2$, $-1$, $0$, $0$.",
-        "This neuron asks: a name, but no verb so far? For “Mia” it gives about $2 \\cdot 1.7 + 0.24$, so about $3.64$. The answer is a clear yes."
+        "This neuron asks: a name, but no verb so far? For “Mia” it gives about $2 \\cdot 1.7 + 0.24$, so about $3.64$. The answer is a clear yes.",
+        "“Tom” is a name too, but it gets only $0.3$. Attention has found a verb, and has made the first entry of “Tom” small."
       ]
     },
     {
@@ -160,7 +161,8 @@
         }
       },
       "body": [
-        "Then ReLU cuts off everything below zero. Here you see the text “Tom helps Mia”.",
+        "The bias $b_1$ is added to every row. Then ReLU cuts off everything below zero.",
+        "The picture shows another text, “Tom helps Mia”, because here some numbers are below zero.",
         "For “helps” and “Mia” the second neuron is below zero, so it becomes $0$. A verb is there already, and this neuron is silent."
       ],
       "latex": "H = \\max(0, N W_1 + b_1)"
