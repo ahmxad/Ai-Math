@@ -2,7 +2,7 @@
 import type { Shard } from './glass.ts';
 import { BLUR_FRAGMENT, CAST_FRAGMENT, DUST_FRAGMENT, DUST_VERTEX, FINISH_FRAGMENT, GLASS_FRAGMENT, GLASS_VERTEX, SCREEN_VERTEX, SKY_FRAGMENT } from './shaders.ts';
 import { CREATURE_FRAGMENT } from './creature.ts';
-import { FOCUS, half, ROW, type Pose, type Screen, type Vec } from './space.ts';
+import { FOCUS, half, ROW, ROWS, type Pose, type Screen, type Vec } from './space.ts';
 
 export interface Colours {
   readonly isDay: boolean;
@@ -118,7 +118,7 @@ export class Live {
     this.empty = gl.createVertexArray();
     this.mesh = this.build(shards);
     this.home = this.texture(gl.NEAREST);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, ROW, ROW, 0, gl.RGBA, gl.FLOAT, home);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, ROW, ROWS, 0, gl.RGBA, gl.FLOAT, home);
     this.states = this.texture(gl.NEAREST);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, ROW, ROW, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     this.sky = this.texture(gl.LINEAR, gl.MIRRORED_REPEAT);
@@ -221,6 +221,7 @@ export class Live {
       gl.uniform1f(this.at(p, 'DAY'), day);
       gl.uniform1f(this.at(p, 'T'), shot.time);
       gl.uniform1f(this.at(p, 'DRIFT'), pose.drift);
+      gl.uniform1f(this.at(p, 'GALAXY'), pose.galaxy);
       gl.uniform1f(this.at(p, 'STORM'), pose.storm);
       gl.uniform3fv(this.at(p, 'LAMP'), lamp);
       gl.uniform3fv(this.at(p, 'TINT'), colours.tints.flat());

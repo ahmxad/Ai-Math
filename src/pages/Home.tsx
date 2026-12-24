@@ -42,6 +42,7 @@ export function Home() {
         class="-mx-5 h-[36svh] min-h-48"
         label={`${isAhead() ? 'The whole formula of glass, lit' : `A formula made of many small pieces of glass. ${done()} of ${lessons.length} lessons are lit`}. It says: Q times K with its rows made into columns, divided by the root of d k. Softmax of all that, then times V.`}
         body={next() ? level() : 7}
+        isGalaxy
         lamp={() => lamp}
       />
       <Show when={lessons.length > 0} fallback={<p class="card mt-8 p-5">There are no lessons in this version yet.</p>}>
@@ -62,7 +63,7 @@ export function Home() {
             <section class="text-center">
               <Show when={isNew()}>
                 <h1 class="text-title">The maths behind AI, from zero</h1>
-                <p class="mt-2">Each step lights a piece of glass. At the end you can read what it says.</p>
+                <p class="mt-2">Each step lights a piece of glass. You do not need to understand the picture yet. At the end you can read it.</p>
               </Show>
               <a href={links.lesson(lesson())} class={['block rounded-card', isNew() ? 'mt-4' : 'mt-1']}>
                 <span ref={lamp} class="mx-auto mb-2 block size-24" aria-hidden="true" />

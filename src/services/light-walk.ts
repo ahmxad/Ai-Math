@@ -53,3 +53,12 @@ export function walkOf(expr: Expr, others: readonly number[] = []): Walk | null 
   const rods = parts.reduce((sum, { count }) => sum + count, 0);
   return max - min > LONGEST || rods > MOST_RODS ? null : { parts, min, max };
 }
+
+const number = (value: number) => `${value}`.replace('-', '−');
+/** Says in words what is drawn when this many parts are lit. After a mistake it names the next part, but never the end. */
+export function walkInWords({ parts }: Walk, lit: number): string {
+  const moves = parts.slice(0, lit).map(({ from, to }, index) => `${index === 0 ? '' : to < from ? 'back ' : to > from ? 'on ' : 'still '}to ${number(to)}`);
+  const next = parts[lit];
+  if (!next) return `The shadows go ${moves.join(', ')}. There they end.`;
+  return `${parts[lit - 1]!.written}: the shadow goes to ${number(parts[lit - 1]!.to)}. Now ${next.written}.`;
+}

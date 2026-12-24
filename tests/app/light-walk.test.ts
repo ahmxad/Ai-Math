@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Expr, FillNumberStep, Lesson } from '../../src/contracts/curriculum.ts';
-import { walkOf } from '../../src/services/light-walk.ts';
+import { walkInWords, walkOf } from '../../src/services/light-walk.ts';
 import { evaluate } from '../../src/services/math.ts';
 
 const rat = (num: number, den = 1): Expr => ({ op: 'rat', num, den });
@@ -16,6 +16,13 @@ test('[2, −1, 4] · [3, 5, −2] goes right, then left past zero, and ends at 
   ]);
   expect(walk.parts.map(({ written }) => written)).toEqual(['2 · 3', '−1 · 5', '4 · (−2)']);
   expect([walk.min, walk.max]).toEqual([-9, 21]);
+});
+
+test('the words say what is drawn, and before the end only the next part', () => {
+  const walk = walkOf({ op: 'add', args: [mul(2, 5), mul(-3, 2), rat(7)] })!;
+  expect(walkInWords(walk, 1)).toBe('2 · 5: the shadow goes to 10. Now −3 · 2.');
+  expect(walkInWords(walk, 2)).toBe('−3 · 2: the shadow goes to 4. Now 7.');
+  expect(walkInWords(walk, 3)).toBe('The shadows go to 10, back to 4, on to 11. There they end.');
 });
 
 test('two numbers below zero lead to the right', () => {

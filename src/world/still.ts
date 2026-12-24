@@ -85,8 +85,11 @@ export function paint(
   /** 1 when the whole formula is in view, 0 close to a few pieces. */
   const far = Math.min(1, Math.max(0, (pose.spot[2] - 0.35) / 1.05));
   for (const shard of seen) {
-    const { lit, near, mark, seed, x, y, unit, level } = shard;
-    const tint = mix(tints[level]!, WHITE, (seed - 0.5) * 0.24 + mark * 0.4);
+    const { lit, near, mark, seed, slope, x, y, unit, level } = shard;
+    // The upper edge of a lit letter catches the light, its lower edge lies in the shade.
+    const body = lit * slope * (0.12 + 0.24 * far);
+    const own = mix(tints[level]!, WHITE, (seed - 0.5) * 0.24 + mark * 0.4 + Math.max(0, body));
+    const tint = body < 0 ? mix(own, isDay ? [0.1, 0.02, 0.05] : ground, -body) : own;
     const flash = flashes[level]!;
     // Near the words nothing is left of what the page is not about.
     const low = Math.min(1, Math.max(0, (quiet[2] - 0.02 - y / screen.height) / 0.18));

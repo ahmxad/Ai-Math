@@ -352,8 +352,8 @@ function MatrixTable(props: {
                 {(entry, column) => (
                   <span
                     class={[
-                      'grid h-8 place-items-center tabular-nums',
-                      props.isDense ? 'min-w-10 border-2 font-(family-name:--font-tick)' : 'border-3',
+                      'grid h-8 place-items-center font-(family-name:--font-tick) tabular-nums',
+                      props.isDense ? 'min-w-10 border-2' : 'border-3',
                       props.isDense ? '' : props.isBeside ? 'min-w-10 px-0.5' : 'min-w-8 px-0.5',
                       isEntry(row(), column()) ? 'rounded-full border-ball font-semibold' : 'border-transparent',
                       { 'bg-primary-soft': isTinted(row(), column()) },

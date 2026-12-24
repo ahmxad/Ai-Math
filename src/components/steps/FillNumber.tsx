@@ -1,6 +1,6 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { FillNumberStep } from '../../contracts/curriculum.ts';
-import { walkOf } from '../../services/light-walk.ts';
+import { walkInWords, walkOf } from '../../services/light-walk.ts';
 import { gradeNumber } from '../../services/grading.ts';
 import { evaluate, formatNumber, parseNumber, toLatex } from '../../services/math.ts';
 import { createAttempt } from '../../state/attempt.ts';
@@ -60,7 +60,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
           onInput={event => setTyped(event.currentTarget.value)}
           onKeyDown={event => event.key === 'Enter' && check()}
         />
-        <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px]">
+        <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px] group-data-stale:hidden">
           <For each={keys()}>
             {key => (
               <button type="button" class="token min-w-0 px-0" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
@@ -84,7 +84,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
               mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
             />
             <Show when={lit(found().parts.length) > 0}>
-              <p class="text-center text-base text-muted">The shadow ends at the sum.</p>
+              <p class="text-center text-base text-muted">{walkInWords(found(), lit(found().parts.length))}</p>
             </Show>
           </div>
         )}

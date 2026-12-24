@@ -29,7 +29,8 @@ test('from the right spot, lit glass at any depth stands exactly at its place in
   const run = placesOf(curriculum.map, glass.counts).lesson(curriculum.lessons[60]!.id);
   const [home, screen] = [spread(glass.shards), { width: 390, height: 844 }];
   const { spot, shift } = standFor(boxOf(glass.shards, run), { left: 40, top: 80, width: 300, height: 200 }, screen);
-  const seen = (id: number) => onScreen(home, id, 1, 1, { spot, eye: spot, shift, drift: 1, storm: 0 }, screen);
+  // Also on the first day, when everything that is not lit is a galaxy.
+  const seen = (id: number) => onScreen(home, id, 1, 1, { spot, eye: spot, shift, drift: 1, galaxy: 1, storm: 0 }, screen);
   const [a, b, c] = [run.from, run.from + 1, run.to - 1].map(id => ({ ...seen(id), shard: glass.shards[id]! }));
   // Distances on the screen have the same ratio as in the formula, although the three hang at different depths.
   const ratio = (one: typeof a, two: typeof a) => (one!.x - two!.x) / (one!.shard.x - two!.shard.x);
@@ -40,6 +41,17 @@ test('from the right spot, lit glass at any depth stands exactly at its place in
     expect(y).toBeGreaterThan(79);
     expect(y).toBeLessThan(281);
   }
+});
+
+test('the galaxy has the order of the course: the first step in the middle, the last far outside', () => {
+  const [home, screen] = [spread(glass.shards), { width: 390, height: 844 }];
+  const { spot, shift } = standFor(boxOf(glass.shards, { from: 0, to: glass.shards.length }), { left: 20, top: 80, width: 350, height: 280 }, screen);
+  const away = (from: number, to: number) => {
+    const all = Array.from({ length: to - from }, (_, i) => onScreen(home, from + i, 0, 1, { spot, eye: spot, shift, drift: 1, galaxy: 1, storm: 0 }, screen)).map(({ x, y }) => Math.hypot(x - 195, y - 220));
+    return all.reduce((sum, one) => sum + one, 0) / all.length;
+  };
+  expect(away(0, 100)).toBeLessThan(60);
+  expect(away(1700, 1840)).toBeGreaterThan(2 * away(0, 100));
 });
 
 const run = <T,>(times: number, look: () => T | null) => Array.from({ length: times }, look).filter(Boolean);

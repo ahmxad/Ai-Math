@@ -114,10 +114,11 @@ function Lit(props: {
           const at = (share: number) => `${props.x(from() + share * props.part.rod)} ${low() - share * props.rise}`;
           return (
             <>
+              {/* The light itself, only for the moment in which it falls: left there, it would change the colours of the shadows. */}
               <path
                 d={`M${props.x(from())} ${low()}L${props.x(to())} ${low() - props.rise}V${lane()}H${props.x(from())}z`}
+                class="light-beam"
                 fill={colour()}
-                opacity="0.13"
               />
               <path
                 d={`M${at(0.06)}L${at(0.94)}`}

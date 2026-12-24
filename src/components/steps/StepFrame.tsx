@@ -117,8 +117,8 @@ export function StepFrame(props: StepFrameProps) {
         <h1 ref={heading} tabindex="-1" class={props.question ? 'mb-3 text-xl' : 'mb-4 text-2xl'}>
           <RichText text={props.step.prompt} />
         </h1>
-        {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. */}
-        <div onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
+        {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. Until then number keys are away, so that the question and the explanation fit on one screen. */}
+        <div class="group" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
           {props.picture ?? <Picture visual={props.step.visual} />}
           <div class="mt-4">{props.children}</div>
         </div>
