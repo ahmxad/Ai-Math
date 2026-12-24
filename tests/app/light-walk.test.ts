@@ -9,12 +9,18 @@ const mul = (a: number, b: number): Expr => ({ op: 'mul', args: [rat(a), rat(b)]
 test('[2, −1, 4] · [3, 5, −2] goes right, then left past zero, and ends at −7', () => {
   const walk = walkOf({ op: 'add', args: [mul(2, 3), mul(-1, 5), mul(4, -2)] }, [19, 9, 1])!;
   expect(walk.parts.map(({ rod, count, from, to }) => [rod, count, from, to])).toEqual([
-    [2, 3, 0, 6],
+    // Two groups of 3, as in the first lessons. Then five times −1, and four times −2.
+    [3, 2, 0, 6],
     [-1, 5, 6, 1],
-    [-4, 2, 1, -7],
+    [-2, 4, 1, -7],
   ]);
   expect(walk.parts.map(({ written }) => written)).toEqual(['2 · 3', '−1 · 5', '4 · (−2)']);
   expect([walk.min, walk.max]).toEqual([-9, 21]);
+});
+
+test('two numbers below zero lead to the right', () => {
+  const [part] = walkOf({ op: 'add', args: [mul(-3, -2), mul(1, 1)] })!.parts;
+  expect(part).toMatchObject({ rod: 2, count: 3, from: 0, to: 6, written: '−3 · (−2)' });
 });
 
 test('a bias is one rod, and other calculations have no walk', () => {

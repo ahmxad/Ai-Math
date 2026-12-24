@@ -1,6 +1,7 @@
 /**
  * A sum of products as light: for each place, rods of glass hang one after the other, and their shadow on a ruler is as long as the product.
- * `2 · 3` is three rods with a shadow of 2 each. A rod with a number below zero leads to the left.
+ * `2 · 3` is two rods with a shadow of 3 each, as the first lessons teach it: the first number counts the groups. A rod with a number below zero
+ * leads to the left, and −3 · 2 is two rods of −3, because there cannot be −3 rods.
  */
 import type { Expr } from '../contracts/curriculum.ts';
 
@@ -33,15 +34,16 @@ export function walkOf(expr: Expr, others: readonly number[] = []): Walk | null 
   const parts: WalkPart[] = [];
   let at = 0;
   for (const arg of expr.args) {
-    const [rod, times] = arg.op === 'mul' && arg.args.length === 2 ? arg.args.map(wholeNumber) : [wholeNumber(arg), 1];
-    if (rod == null || times == null) return null;
-    const to = at + rod * times;
+    const [first, second] = arg.op === 'mul' && arg.args.length === 2 ? arg.args.map(wholeNumber) : [1, wholeNumber(arg)];
+    if (first == null || second == null) return null;
+    const to = at + first * second;
+    const [count, rod] = first >= 0 ? [first, second] : second >= 0 ? [second, first] : [-first, -second];
     parts.push({
-      rod: times < 0 ? -rod : rod,
-      count: Math.abs(times),
+      rod,
+      count,
       from: at,
       to,
-      written: arg.op === 'mul' ? `${sign(rod).replace(/[()]/g, '')} · ${sign(times)}` : sign(rod).replace(/[()]/g, ''),
+      written: arg.op === 'mul' ? `${sign(first).replace(/[()]/g, '')} · ${sign(second)}` : sign(second).replace(/[()]/g, ''),
     });
     at = to;
   }

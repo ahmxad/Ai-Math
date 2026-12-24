@@ -38,13 +38,14 @@ export function LightWalk(props: {
     });
   });
   const y = (rodsBelow: number) => top() - rodsBelow * rise();
-  /** The mark stays on the ruler, however large the number is. */
-  const markAt = () => x(Math.max(props.walk.min, Math.min(props.walk.max, props.mark ?? 0)));
+  /** A number beyond the ruler has no place on it. */
+  const mark = () => (props.mark !== null && props.mark >= props.walk.min && props.mark <= props.walk.max ? props.mark : null);
   const label = () => {
     const shown = props.walk.parts.slice(0, props.lit);
+    const own = mark() === null ? '' : ` Your number is at ${formatNumber(mark()!)}.`;
     return shown.length === 0
-      ? 'A ruler for the sum. The light is off.'
-      : `Light falls on rods of glass. ${shown.map(({ written, from, to }) => `${written}: the shadow goes from ${formatNumber(from)} to ${formatNumber(to)}.`).join(' ')}`;
+      ? `A ruler for the sum. The light is off.${own}`
+      : `Light falls on rods of glass. ${shown.map(({ written, from, to }) => `${written}: the shadow goes from ${formatNumber(from)} to ${formatNumber(to)}.`).join(' ')}${own}`;
   };
   return (
     <svg viewBox={`0 0 ${WIDTH} ${ruler() + 26}`} class="mx-auto block w-full max-w-md" role="img" aria-label={label()}>
@@ -66,12 +67,12 @@ export function LightWalk(props: {
           )}
         </For>
       </g>
-      <Show when={props.mark !== null}>
+      <Show when={mark() !== null}>
         <path
           data-testid="mark"
           class="light-mark"
           d="M0 1l-9 -14h18z"
-          style={{ transform: `translate(${markAt()}px, ${ruler()}px)` }}
+          style={{ transform: `translate(${x(mark() ?? 0)}px, ${ruler()}px)` }}
           fill="var(--color-ball)"
           stroke="var(--color-ball-edge)"
         />
@@ -97,9 +98,9 @@ function Lit(props: {
   const left = () => props.x(Math.min(props.part.from, props.part.to));
   const right = () => props.x(Math.max(props.part.from, props.part.to));
   const places = () => Array.from({ length: props.part.count }, (_, index) => index);
-  /** The words stand inside a long shadow, and beside a short one where there is more room. */
+  /** The words stand beside the shadow where there is more room, and inside it only when it fills the picture. */
   const words = (): { readonly at: number; readonly anchor: 'start' | 'middle' | 'end' } => {
-    if (right() - left() > 64) return { at: (left() + right()) / 2, anchor: 'middle' };
+    if (Math.max(WIDTH - right(), left()) < 44) return { at: (left() + right()) / 2, anchor: 'middle' };
     return WIDTH - right() > left() ? { at: right() + 6, anchor: 'start' } : { at: left() - 6, anchor: 'end' };
   };
   return (
@@ -145,7 +146,7 @@ function Lit(props: {
         x={words().at}
         y={lane() + 11}
         text-anchor={words().anchor}
-        class={['light-word', { 'light-word-inside': words().anchor === 'middle' }]}
+        class="light-word"
       >
         {props.part.written}
       </text>

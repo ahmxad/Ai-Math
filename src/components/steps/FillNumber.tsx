@@ -27,28 +27,20 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
   );
   /** Every wrong try lights one more product, but never the last one: that would show the answer. */
   const lit = (parts: number) => (attempt.isOver() ? parts : Math.min(attempt.tries(), parts - 1));
+  const [said, setSaid] = createSignal<string>();
   const press = (key: string) => setTyped(text => (key === 'delete' ? text.slice(0, -1) : text + key));
   const check = () => {
     const number = value();
-    if (number !== null) attempt.submit(gradeNumber(props.step, number));
+    if (number === null) return;
+    setSaid(typed());
+    attempt.submit(gradeNumber(props.step, number));
   };
 
   return (
     <StepFrame
       {...props}
-      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), waiting: 'Enter a number' }}
+      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), said: said() }}
     >
-      <Show when={walk()}>
-        {found => (
-          <div class="mb-4">
-            <LightWalk
-              walk={found()}
-              lit={lit(found().parts.length)}
-              mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
-            />
-          </div>
-        )}
-      </Show>
       <Show
         when={!attempt.isOver()}
         fallback={
@@ -82,6 +74,20 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
             The key / writes a fraction: 3/4 is three quarters.
           </p>
         </Show>
+      </Show>
+      <Show when={walk()}>
+        {found => (
+          <div class="mt-5">
+            <LightWalk
+              walk={found()}
+              lit={lit(found().parts.length)}
+              mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
+            />
+            <Show when={lit(found().parts.length) > 0}>
+              <p class="text-center text-base text-muted">Only the shadow counts. It ends at the sum.</p>
+            </Show>
+          </div>
+        )}
       </Show>
     </StepFrame>
   );
