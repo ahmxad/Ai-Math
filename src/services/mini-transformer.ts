@@ -70,8 +70,14 @@ const dot = (left: readonly number[], right: readonly number[], bias?: number) =
   return `${[...parts, ...(bias === undefined ? [] : [inBrackets(bias)])].join(' + ')} ${equals(...left, ...right, result)} ${written(result)}`;
 };
 
+export interface MiniOptions {
+  readonly unmasked?: boolean;
+  /** The names of the tables of a head carry its number. Before the lesson about several heads there is only one. */
+  readonly numbered?: boolean;
+}
+
 /** Runs the model on a text and keeps every table on the way. Without the mask, each token also sees the later ones. */
-export function traceMini(text: readonly MiniToken[], options: { readonly unmasked?: boolean } = {}): Record<MiniTable, Traced> {
+export function traceMini(text: readonly MiniToken[], options: MiniOptions = {}): Record<MiniTable, Traced> {
   const rowNames = text;
   const places = text.map((_, index) => `${index + 1}`);
   const weights = (name: string, rows: Rows, names: readonly string[] = rows.map(() => '')): Traced => ({ name, rows, rowNames: names });
@@ -117,14 +123,16 @@ export function traceMini(text: readonly MiniToken[], options: { readonly unmask
   const looked = text.map(token => WEIGHTS.E[TOKENS.indexOf(token)]!);
   const x = sum('X', looked, WEIGHTS.P);
 
+  const mark = (n: 1 | 2) => (options.numbered || n === 2 ? `_${n}` : '');
   const head = (n: 1 | 2) => {
-    const q = product(`Q_${n}`, x.rows, WEIGHTS[`Q${n}`]);
-    const k = product(`K_${n}`, x.rows, WEIGHTS[`K${n}`]);
-    const v = product(`V_${n}`, x.rows, WEIGHTS[`V${n}`]);
-    const s = product(`Q_${n} K_${n}^{\\top}`, q.rows, transpose(k.rows), { columnNames: text });
+    const at = mark(n);
+    const q = product(`Q${at}`, x.rows, WEIGHTS[`Q${n}`]);
+    const k = product(`K${at}`, x.rows, WEIGHTS[`K${n}`]);
+    const v = product(`V${at}`, x.rows, WEIGHTS[`V${n}`]);
+    const s = product(`Q${at}K${at}^{\\top}`, q.rows, transpose(k.rows), { columnNames: text });
     const divided = s.rows.map(row => row.map(score => score / Math.sqrt(KEY_SIZE)));
     const d: Traced = {
-      name: `\\frac{Q_${n} K_${n}^{\\top}}{\\sqrt{d_k}}`,
+      name: `\\frac{Q${at}K${at}^{\\top}}{\\sqrt{d_k}}`,
       rows: divided,
       rowNames,
       columnNames: text,
@@ -132,8 +140,8 @@ export function traceMini(text: readonly MiniToken[], options: { readonly unmask
     };
     const hidden = divided.map((row, i) => row.map((score, j) => (j > i && !options.unmasked ? -Infinity : score)));
     const m: Traced = { name: d.name, rows: hidden, rowNames, columnNames: text };
-    const a = shares(n === 1 ? 'A_1' : 'A_2', hidden, text);
-    const z = product(`Z_${n}`, a.rows, v.rows);
+    const a = shares(`A${at}`, hidden, text);
+    const z = product(`Z${at}`, a.rows, v.rows);
     return { q, k, v, s, d, m, a, z };
   };
   const [one, two] = [head(1), head(2)];
@@ -169,13 +177,25 @@ export function traceMini(text: readonly MiniToken[], options: { readonly unmask
     rowNames: TOKENS,
     how: row => p.how!(text.length - 1, row),
   };
+  // What really comes next. After the last token of a whole sentence that is the full stop.
+  const rightChances = p.rows.map((row, i) => row[TOKENS.indexOf(text[i + 1] ?? '.')]!);
+  const loss: Traced = {
+    name: '\\text{loss}',
+    rows: rightChances.map(chance => [-Math.log(chance)]),
+    rowNames,
+    how: row => `-\\log ${written(rightChances[row]!)} \\approx ${written(-Math.log(rightChances[row]!))}`,
+  };
 
+  const numberOf = (token: MiniToken) => [TOKENS.indexOf(token) + 1];
   return {
+    vocabulary: weights('\\text{number}', TOKENS.map(numberOf), TOKENS),
+    numbers: weights('\\text{number}', text.map(numberOf), rowNames),
+    similar: product('E E^{\\top}', WEIGHTS.E, transpose(WEIGHTS.E), { rowNames: TOKENS, columnNames: TOKENS }),
     E: weights('E', WEIGHTS.E, TOKENS),
     P: weights('\\text{places}', WEIGHTS.P, ['1', '2', '3']),
-    'W-Q1': weights('W_1^Q', WEIGHTS.Q1),
-    'W-K1': weights('W_1^K', WEIGHTS.K1),
-    'W-V1': weights('W_1^V', WEIGHTS.V1),
+    'W-Q1': weights(`W${mark(1)}^Q`, WEIGHTS.Q1),
+    'W-K1': weights(`W${mark(1)}^K`, WEIGHTS.K1),
+    'W-V1': weights(`W${mark(1)}^V`, WEIGHTS.V1),
     'W-Q2': weights('W_2^Q', WEIGHTS.Q2),
     'W-K2': weights('W_2^K', WEIGHTS.K2),
     'W-V2': weights('W_2^V', WEIGHTS.V2),
@@ -214,5 +234,6 @@ export function traceMini(text: readonly MiniToken[], options: { readonly unmask
     scores,
     p,
     next,
+    loss,
   };
 }

@@ -57,3 +57,8 @@ test('an entry is explained with the numbers that it was made of', () => {
   expect(trace.normed.how!(0, 0)).toBe('\\frac{4 - 0.5}{2.06} \\approx 1.7');
   expect(trace.x.how!(0, 3)).toBe('0 + (-1) = -1');
 });
+
+test('the loss is the surprise about the token that really comes next', () => {
+  const { p, loss } = traceMini(['Mia', 'calls', 'Tom']);
+  [p.rows[0]![2]!, p.rows[1]![1]!, p.rows[2]![4]!].forEach((chance, i) => expect(loss.rows[i]![0]).toBeCloseTo(-Math.log(chance), 9));
+});

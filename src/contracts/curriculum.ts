@@ -150,6 +150,8 @@ export type MiniText = readonly [MiniToken, MiniToken?, MiniToken?];
 
 /** A table of the mini transformer: weights first, then the calculation in its order. A number names the head. */
 export type MiniTable =
+  /** The number of each token, for the vocabulary and for the text. All embeddings compared with each other. */
+  | 'vocabulary' | 'numbers' | 'similar'
   | 'E' | 'P' | 'W-O' | 'W-1' | 'b-1' | 'W-2'
   | `W-${'Q' | 'K' | 'V'}${1 | 2}`
   | 'tokens' | 'places' | 'x'
@@ -157,7 +159,8 @@ export type MiniTable =
   | `${'q' | 'k' | 'v' | 's' | 'd' | 'm' | 'a' | 'z'}${1 | 2}`
   | 'concat' | 'o' | 'added' | 'normed'
   | 'before' | 'h' | 'f' | 'added-again' | 'y'
-  | 'scores' | 'p' | 'next';
+  /** `loss` takes the text as a whole sentence, with a full stop behind it. */
+  | 'scores' | 'p' | 'next' | 'loss';
 
 /** Data for a reusable renderer. Numbers here position drawings; they are not answers. */
 export type VisualSpec = VisualBase &
@@ -279,6 +282,8 @@ export type VisualSpec = VisualBase &
         readonly tables: readonly [MiniTable, ...MiniTable[]];
         /** Each token also sees the later ones, as in the lessons before the mask. */
         readonly unmasked?: true;
+        /** The tables of a head carry its number, from the lesson about several heads on. */
+        readonly numbered?: true;
         /** The entry of the last table to start with, counted from 1. */
         readonly selected?: { readonly row: number; readonly column: number };
       }

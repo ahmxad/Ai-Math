@@ -131,7 +131,7 @@ export const miniText = (visual: VisualOf<'mini-transformer'>, values: Values): 
 
 /** The tables in the picture, worked out for the text that is chosen. */
 export function miniTables(visual: VisualOf<'mini-transformer'>, values: Values): Traced[] {
-  const trace = traceMini(miniText(visual, values), { unmasked: visual.unmasked });
+  const trace = traceMini(miniText(visual, values), visual);
   return visual.tables.map(table => trace[table]);
 }
 
