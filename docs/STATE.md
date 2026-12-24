@@ -6,10 +6,10 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 5A, the structure, is finished: 36 units, what each lesson rests on, six goals and search words, in `src/content/course-map.json` and
+- **Stage:** 5B, the directions for the look, is built and waits for the user on the branch `stage-5b`. 5A, the structure, is in `main`: 36 units, what each lesson rests on, six goals and search words, in `src/content/course-map.json` and
   `search-words.json`. The app does not show them yet; that is stage 5C and later. The course has 178 lessons, 890 questions and 1840 steps.
-- **Next action:** stage 5B of [PLAN.md](../PLAN.md): directions for the look in `prototypes/`, see [design/DIRECTIONS.md](design/DIRECTIONS.md). Then stop, and the
-  user chooses one of three. 5C and everything after it is **not approved**.
+- **Next action:** the user chooses between Cloth, Light and Tape: `npx vite prototypes`, `adb reverse tcp:4200 tcp:4200`, then `http://localhost:4200` on
+  the phone. What they are, what was measured and what is weak: [design/DIRECTIONS.md](design/DIRECTIONS.md). 5C and everything after it is **not approved**.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
 - **On GitHub:** `main` up to `9e8f943`, and `authoring-tools` at `c93ebb3`, both pushed on 2026-12-24. Everything after that is only here, the design files
   too, until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the

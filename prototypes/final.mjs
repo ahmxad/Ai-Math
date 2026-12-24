@@ -5,7 +5,7 @@ const flag = name => rest.find(a => a.startsWith(`--${name}`))?.split('=')[1];
 const names = rest.filter(a => !a.startsWith('--')), width = Number(flag('w') ?? 390), only = flag('only')?.split(',');
 const tag = `${width === 320 ? '-320' : ''}${rest.includes('--light') ? '-light' : ''}${rest.includes('--still') ? '-still' : ''}`;
 const press = async (page, ...labels) => { for (const name of labels) await page.getByRole('button', { name, exact: typeof name === 'string' }).click({ timeout: 4000, force: true }); };
-const slide = async (page, value) => { await page.getByRole('slider').evaluate((s, v) => { s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }, String(value)); await press(page, 'Check'); };
+const slide = async (page, value) => { await page.getByRole('slider').evaluate((s, v) => { s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }, String(value)); await press(page, /^(Check|Light|Walk it)$/); };
 const wrong = { cloth: page => press(page, /3 by 5/, /2 by 1/, 'Check') }, right = { cloth: page => press(page, /3 by 5/, /2 by 1/, /3 by 1/, /2 by 5/, 'Check') };
 const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=gl-egl', '--ignore-gpu-blocklist'] });
 await Promise.all(names.map(async name => {

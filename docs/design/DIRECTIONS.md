@@ -62,3 +62,48 @@ the answer away, a right answer changed nothing, and only the mistake 17 had a p
 5. The same idea must hold for the next question, [2, −1, 4] · [3, 5, −2] = −7.
 6. The three share no layout, no colour and no way of moving.
 7. At rest, everything is still.
+
+## The three that are left
+
+`npx vite prototypes`, then `http://localhost:4200`, on the phone through `adb reverse tcp:4200 tcp:4200`. The black bar switches between them, and between
+day and night. The bar is not part of the design.
+
+| | Cloth (was loom) | Light (was shadow) | Tape (was line) |
+|---|---|---|---|
+| **The idea** | The course is one cloth. What you know is dyed, the rest is still undyed | 1840 pieces of coloured glass, one for each step. The lamp shows what they mean | One tape measure with 178 marks, bent into the curves of the course |
+| **Today** | The threads open, and one loose thread writes the name of the next lesson | The glass becomes the formula of the Attention paper, in colour as far as you have learned | The tape runs away from you, with a red tag at your place |
+| **The level** | You scroll along the cloth. Each unit has its name and its own mathematics woven in | You move the lamp, and the same glass becomes the sign of each unit | The tape hangs straight and is the list of all lessons |
+| **The question** | Touch the blocks where a colour crosses itself, and count the crossings | Set the mark where the shadow will end, then switch on the light | Pull the tape out to where you will stand, then walk the steps |
+| **After it** | The new rows are dyed into the cloth | Back to the units | Back to the list |
+| **The mathematics** | A dot product is a number of crossings. A table is a cloth | A dot product is a shadow: a projection onto a line | A dot product is a walk on the number line |
+
+### Found and fixed in the rounds of criticism
+
+- **Cloth:** steps in the threads where they cross a gap; a hairline over the question; the flag covered the name of the unit; the weave did not say
+  anything. Now a colour lies on top exactly where it meets itself.
+- **Light:** the formula ran into the words; future glass was too grey to be read; the shadow of 17 fell upwards.
+- **Tape:** the far end lay over the text; the curves were hidden behind each other; the hook left the screen at 17; a red was too weak.
+- **All three:** nothing for somebody who does not know how to begin (now "Show me how"); no visible focus; collisions at 320 px.
+
+### Measured on 2026-12-24
+
+- **Phone, the Chrome of the Pixel 6 Pro** (`prototypes/fps.mjs`): 60 frames a second in all nine screens, the slowest 1% at 16.8 ms. The first cloth of the
+  last round did not run there at all, although the laptop showed it: the Pixel's graphics compiler refuses arrays that are made in place. So every change to a shader is tried
+  on the phone.
+- **Laptop** (`prototypes/check.mjs`): both themes, 390 and 320 px, reduced motion. 1152 lines of text against the pixels behind them, 564 controls, the way from Today to
+  a wrong and a right answer with the keyboard alone: no problems. The names woven into the cloth are pictures and were judged by eye only.
+
+### What is still weak
+
+- Only one question exists. **Rule 5 is a plan, not a proof:** for [2, −1, 4] · [3, 5, −2] the tape walks back and the shadow turns back, which needs nothing
+  new. The cloth needs a sign for "less than zero": threads twisted the other way, plus a minus on the block.
+- Cloth: the handwriting has only the letters of this one title, and the woven names are coarse at 320 px.
+- Light: it is the emptiest of the three, and its level says the least about single lessons.
+- Tape: from level 2 on much of the course is about tables, and a tape is not a table.
+- The rebuilds were not shown to fresh reviewers. Only the nine first drafts were.
+
+### Recommendation: Cloth
+
+It is the only one in which the picture *is* the mathematics of the whole course: a table of numbers, rows meeting columns, and in the end attention, are all threads that
+cross. It is the only one that a right answer changes for good. And it is the one that nobody would mistake for another app. Its risk is the minus sign, so stage 5C should
+start with that question. If it fails there, Light is the second choice: its projection is exact also below zero.

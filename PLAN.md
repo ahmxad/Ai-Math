@@ -28,7 +28,7 @@ A box is ticked only after the work was checked.
 - [ ] **5. New design.** The whole app after [docs/design/APP-VISION.md](docs/design/APP-VISION.md). Older notes that still help:
   [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md).
   - [x] 5A Structure: audit, named units, places, search, goals, the map of what each lesson needs. Tested with a plain skeleton.
-  - [ ] 5B Exploration: at least 8 running directions, the best 3 rebuilt. **Then stop: the user chooses.**
+  - [x] 5B Exploration: at least 8 running directions, the best 3 rebuilt. **Then stop: the user chooses.**
   - [ ] 5C One perfect slice of the chosen direction, measured on the phone. **Then stop.**
   - [ ] 5D Everything: all places, states, step kinds, Lab, map of ideas, downloads, icons, pictures, sound, wide screens.
   - [ ] 5E Attack it with fresh reviewers until they run out of real complaints.

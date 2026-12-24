@@ -79,6 +79,8 @@ export const make: MakeWorld = (stage, go) => {
   .lig .check{min-height:56px;padding:0 30px;border-radius:28px;font:600 19px Geologica;background:${theme.ink};color:${theme.paper}}
   .lig .x{right:8px;top:12px;width:48px;height:48px;font-size:28px;font-weight:250}
   @media (max-height:640px){.lig .t h1{font-size:32px}.lig p{font-size:16px;line-height:1.34}.lig .l h1,.lig>h1.l{font-size:25px!important}.lig .unit{min-height:46px;font-size:17px;white-space:nowrap}.lig .unit small{font-size:14px;margin:0}.lig .lamp{width:92px;height:92px;margin:-46px}.lig .check{min-height:48px}.lig .low{display:none}}
+  .lig[data-was=right] .help{display:none}
+  .lig .check:disabled{background:none;color:${theme.ink};border:2px solid ${theme.ink}}
   .lig b.r{color:${dark ? '#ff7a6e' : '#c81d12'};font-weight:600}.lig b.b{color:${dark ? '#8db0ff' : '#1a4fd6'};font-weight:600}`);
 
   // ---- the pieces ------------------------------------------------------------------------------------------------
@@ -146,7 +148,7 @@ export const make: MakeWorld = (stage, go) => {
     if (moment === 'today') {
       // The glass fills the formula in the order in which it is read, so colour ends where the learner is.
       const read = ({ x, y }: { x: number; y: number }) => (y < 262 ? x : 2000 + (x > 735 ? 3000 : x)) + Math.sin(x * 12.9 + y * 78.2) * 26, index = formula.shards.map((_, i) => i).sort((p, q) => read(formula.shards[p]!) - read(formula.shards[q]!));
-      const words = head.offsetTop + head.offsetHeight, low = words + 6, size = Math.min(1.94, (2 * (h * 0.63 - low)) / w / 0.82);
+      const words = head.offsetTop + head.offsetHeight, low = words + (h < 640 ? 6 : 20), size = Math.min(1.94, (2 * (h * 0.63 - low)) / w / 0.82);
       for (let i = 0; i < N; i++) hang(i, formula, index[i]!, 0, yOf(low + (size * 0.82 * w) / 4), size, 0, ly, 0.2 + 0.24 * ((late[i]! * 7.7) % 1), colourOf(i), owner[i]! < DONE ? 1 : 0.9);
       shown = formula;
     } else if (moment === 'level') {
@@ -171,21 +173,21 @@ export const make: MakeWorld = (stage, go) => {
     }
     from.set(now); at = 0; fresh = true;
   }
-  const unitY = (i: number) => root.clientHeight * (0.485 + i * 0.076);
+  const unitY = (i: number) => root.clientHeight * (root.clientHeight < 640 ? 0.45 + i * 0.076 : 0.485 + i * 0.076);
   let taken = 0, fresh = false;
   const panes = { map: new Uint8Array(4), width: 1, height: 1, shards: [] } as { map: Uint8Array; width: number; height: number; shards: [] };
 
   const say = el('p', { role: 'status' });
   const tell = (html: string) => { say.innerHTML = html; };
   const ask = `A red step throws a shadow of <b class="r">3</b>, a blue step a shadow of <b class="b">2</b>. There is <b class="r">1</b> red step and there are <b class="b">5</b> blue ones. Drag the mark: where will the shadow end?`;
-  const slider = el('input', { type: 'range', class: 'in s', min: FROM, max: TO, step: 1, value: 0, 'aria-label': 'Where the shadow ends', oninput: () => { guess = Number(slider.value); if (was) { was = ''; lit = 0; tell(ask); check.textContent = 'Light'; place(); } check.removeAttribute('disabled'); } });
-  const check = el('button', { class: 'in s check', 'aria-label': 'Check', style: 'right:20px;bottom:22px', onclick: () => {
+  const slider = el('input', { type: 'range', class: 'in s', min: FROM, max: TO, step: 1, value: 0, 'aria-label': 'Where the shadow ends', oninput: () => { guess = Number(slider.value); if (was) { was = ''; root.dataset.was = ''; lit = 0; tell(ask); check.textContent = 'Light'; place(); } check.removeAttribute('disabled'); } });
+  const check = el('button', { class: 'in s check', style: 'right:20px;bottom:22px', onclick: () => {
     if (was === 'right') return go('level');
-    const { right, text, hint } = judge(guess); was = right ? 'right' : 'wrong'; lit = 0.001; place();
+    const { right, text, hint } = judge(guess); was = right ? 'right' : 'wrong'; root.dataset.was = was; lit = 0.001; place();
     tell(right ? `<b>That’s right.</b> ${text}` : `<b>Not yet.</b> ${text} ${hint}${guess === 17 ? '' : ' Look at the first shadow and go on from there.'}`);
     check.textContent = right ? 'Next' : 'Light';
   } }, 'Light');
-  const help = el('button', { class: 'in s plain', style: 'left:18px;bottom:28px', onclick: () => { if (was === 'right') return; was = 'wrong'; guess = 0; slider.value = '0'; lit = 0.001; place(); tell('Here is the shadow of the <b class="r">red</b> step: it ends at <b class="r">3</b>. Now add <b class="b">2</b> for each of the five <b class="b">blue</b> steps.'); } }, 'Show me how');
+  const help = el('button', { class: 'in s plain help', style: 'left:18px;bottom:26px', onclick: () => { if (was === 'right') return; was = 'wrong'; guess = 0; slider.value = '0'; lit = 0.001; place(); tell('Here is the shadow of the <b class="r">red</b> step: it ends at <b class="r">3</b>. Now add <b class="b">2</b> for each of the five <b class="b">blue</b> steps.'); } }, 'Show me how');
   const lamp = el('button', { class: 'in tl lamp', onclick: () => { if (!dragged) go('lesson'); } });
   const units = level.parts.map((part, i) => el('button', { class: 'in l unit', onclick: () => { if (stop === i) go('lesson'); stop = i; aim.target = STOPS[i]!; } }, part.title, el('small', {}, part.about)));
   const pieces = el('p', { class: 'in t low', style: 'right:18px;bottom:12px;width:44%;text-align:right;font-size:15px;line-height:1.3' }, `The formula in today’s chatbots. ${goalLeft} lessons until you can read it.`);
@@ -272,7 +274,7 @@ export const make: MakeWorld = (stage, go) => {
   void Promise.all([document.fonts.load('40px KaTeX_Main'), document.fonts.load('italic 40px KaTeX_Math')]).then(() => { draw(); place(); now.set(want); from.set(want); at = 0.999; });
   return {
     show(to) {
-      moment = to; root.dataset.at = to; was = ''; lit = 0; guess = 0; slider.value = '0'; tell(ask); check.textContent = 'Light'; check.setAttribute('disabled', '');
+      moment = to; root.dataset.at = to; root.dataset.was = was = ''; lit = 0; guess = 0; slider.value = '0'; tell(ask); check.textContent = 'Light'; check.setAttribute('disabled', '');
       lamp.innerHTML = to === 'today' ? `Start<small>${next.minutes} min</small>` : 'Open'; lamp.setAttribute('aria-label', to === 'today' ? `Start the lesson ${next.title}, ${next.minutes} minutes. Drag to move the lamp` : 'Open the lit unit. Drag to move the lamp');
       stop = 1; aim.target = to === 'level' ? STOPS[1]! : 0; if (formula) place();
     },

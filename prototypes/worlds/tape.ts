@@ -76,17 +76,17 @@ export const make: MakeWorld = (stage, go) => {
   .tap .in{position:absolute;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.tap[data-at=today] .t,.tap[data-at=level] .l,.tap[data-at=lesson] .s{opacity:1;visibility:visible;transition-delay:.5s}
   .tap h1{font:900 58px/.88 Shoulders,sans-serif;letter-spacing:-.005em;text-wrap:balance}
   .tap .tag{background:#e8232f;color:#fff;font:800 22px/1 Shoulders;letter-spacing:.02em;min-height:60px;padding:0 22px 0 18px;transform:translate(0,-50%);clip-path:polygon(0 50%,14px 0,100% 0,100% 100%,14px 100%);padding-left:28px;padding-right:14px;white-space:nowrap}
-  .tap .link{font:800 19px/1.1 Shoulders;letter-spacing:.02em;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  .tap .tag:focus-visible{outline:3px solid #fff;outline-offset:-9px}.tap .link{font:800 19px/1.1 Shoulders;letter-spacing:.02em;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
   .tap .row{left:0;right:0;padding-left:22px;min-height:44px;text-align:left;font:500 17px/1.15 Hanken;transform:translateY(-50%);padding-right:96px}.tap .row.now{font-weight:800}
   .tap .unit{left:22px;right:92px;pointer-events:none}.tap .unit b{display:block;font:900 23px/1 Shoulders;white-space:nowrap}.tap .unit span{font:500 15px/1.2 Hanken}
   .tap .mark{font:800 18px/1 Shoulders;transform:translate(-50%,-50%)}.tap .hook{font:900 30px/50px Shoulders;min-width:54px;text-align:center;background:#e8232f;color:#fff;transform:translateX(-50%);pointer-events:none}.tap .hook::before{content:'';position:absolute;left:50%;top:-22px;margin-left:-4px;width:8px;height:23px;background:#e8232f}
   .tap .x{right:6px;top:10px;width:48px;height:48px;font-size:28px}
   .tap input[type=range]{appearance:none;background:none;margin:0;height:120px;cursor:grab}.tap input[type=range]::-webkit-slider-thumb{appearance:none;width:44px;height:120px;background:none}.tap input[type=range]:focus-visible{outline:3px solid ${theme.ink}}
-  .tap .check{left:20px;right:20px;bottom:20px;height:58px;background:${theme.ink};color:${theme.sky};font:800 22px Shoulders;letter-spacing:.02em}.tap .check:disabled{opacity:.45}
+  .tap .check{left:20px;right:20px;bottom:20px;height:58px;background:${theme.ink};color:${theme.sky};font:800 22px Shoulders;letter-spacing:.02em}.tap .check:disabled{background:none;color:${theme.ink};border:2px solid ${theme.ink}}
   @media (max-height:640px){.tap h1{font-size:46px}.tap .s p,.tap p{font-size:16px}.tap .check{height:48px;bottom:14px}.tap .hook{line-height:40px;font-size:26px}}
   @media (max-width:360px){.tap .unit b{font-size:18px}}
-  .tap[data-was=right] .check{background:#e8232f;color:#fff}
-  .tap b.r{color:${dark ? '#ff8b8b' : '#b00a1c'}}.tap b.b{color:${dark ? '#9dbaff' : '#0b36b8'}}`);
+  .tap[data-was=right] .help{display:none}.tap[data-was=right] .check{background:#e8232f;color:#fff}
+  .tap b.r{color:${dark ? '#ff8b8b' : '#8f0014'}}.tap b.b{color:${dark ? '#9dbaff' : '#0b36b8'}}`);
 
   // ---- what is printed on it -------------------------------------------------------------------------------------
   const CELL = 128, COLS = 16, HIGH = 192, sheet = el('canvas', { width: CELL * COLS, height: HIGH * 14 });
@@ -104,13 +104,13 @@ export const make: MakeWorld = (stage, go) => {
   const say = el('p', { role: 'status' }), ask = `A step of <b class="r">3</b>, <b class="r">1</b> time. A step of <b class="b">2</b>, <b class="b">5</b> times. Pull the tape out to where you will stand.`;
   const tell = (html: string) => { say.innerHTML = html; };
   const slider = el('input', { type: 'range', class: 'in s', min: -2, max: 18, step: 1, value: 0, 'aria-label': 'How far the tape is pulled out', oninput: () => { guess = Number(slider.value); if (was) { was = ''; jump = 0; root.dataset.was = ''; tell(ask); check.textContent = 'Walk it'; } check.removeAttribute('disabled'); } });
-  const check = el('button', { class: 'in s check', 'aria-label': 'Check', onclick: () => {
+  const check = el('button', { class: 'in s check', onclick: () => {
     if (was === 'right') return go('level');
     const { right, text, hint } = judge(guess); was = right ? 'right' : 'wrong'; root.dataset.was = was; jump = 0.001;
     tell(right ? `<b>That’s right.</b> ${text}` : `<b>Not yet.</b> ${text} ${hint}${guess === 17 ? '' : ' The first two steps are there. Go on from them.'}`); check.textContent = right ? 'Next' : 'Walk it';
     if (!right) check.setAttribute('disabled', '');
   } }, 'Walk it');
-  const help = el('button', { class: 'in s link', style: 'left:20px;top:16px', onclick: () => { if (was === 'right') return; was = 'wrong'; guess = 0; slider.value = '0'; jump = 0.001; tell('Here are the first two steps: <b class="r">3</b>, then <b class="b">2</b>. Four more steps of <b class="b">2</b> follow. Where do you stand then?'); } }, 'Show me how');
+  const help = el('button', { class: 'in s link help', style: 'left:20px;top:12px', onclick: () => { if (was === 'right') return; was = 'wrong'; guess = 0; slider.value = '0'; jump = 0.001; tell('Here are the first two steps: <b class="r">3</b>, then <b class="b">2</b>. Four more steps of <b class="b">2</b> follow. Where do you stand then?'); } }, 'Show me how');
   const tag = el('button', { class: 'in t tag', onclick: () => go('lesson') }, `Start, ${next.minutes} min`);
   const rows = level.lessons.map(lesson => el('button', { class: `in l row${lesson.index === DONE ? ' now' : ''}`, 'aria-label': `${lesson.title}${lesson.index < DONE ? ', finished' : ''}`, onclick: () => { if (!moved) go('lesson'); } }, lesson.title));
   const heads = level.parts.map(part => el('div', { class: 'in l unit' }, el('b', {}, part.title), el('span', {}, part.about)));
@@ -120,7 +120,7 @@ export const make: MakeWorld = (stage, go) => {
   const marks = [0, 5, 10, 15].map(n => el('span', { class: 'in s mark', 'aria-hidden': 'true' }, String(n))), hook = el('span', { class: 'in s hook', 'aria-hidden': 'true' });
   const root = el('div', { class: 'tap' }, ...marks, hook,
     el('div', { class: 'in t', style: 'left:22px;right:22px;top:24px' }, el('h1', {}, next.title), el('p', { style: 'margin-top:10px' }, next.summary), el('p', { style: 'margin-top:4px;max-width:14em;font-size:16px;line-height:1.25' }, `${goalLeft} more until you can read the paper behind today’s chatbots`)), tag,
-    el('button', { class: 'in t link', style: 'left:22px;bottom:18px', onclick: () => go('level') }, 'All lessons'),
+    el('button', { class: 'in t link', style: `left:14px;bottom:14px;padding:0 8px;background:${theme.sky}`, onclick: () => go('level') }, 'All lessons'),
     ...rows, ...heads, el('button', { class: 'in l x', 'aria-label': 'Back to today', style: `background:${theme.sky}`, onclick: () => go('today') }, '×'),
     formula, total, el('button', { class: 'in s x', 'aria-label': 'Close the lesson', onclick: () => go('today') }, '×'), slider, el('div', { class: 'in s', style: 'left:20px;right:20px;bottom:clamp(70px,11.4vh,96px);min-height:clamp(62px,9.5vh,80px)' }, say), help, check);
   stage.append(root); tell(ask);
@@ -152,7 +152,7 @@ export const make: MakeWorld = (stage, go) => {
     c.bend.target = moment === 'today' ? 1 : 0; c.bend.step(dt); if (Math.abs(c.bend.value - bent) > 0.0004) { bent = c.bend.value; bend(bent); }
     c.ride.target = 0; const ride = c.ride.step(dt);
     let eye: V3, look: V3, up: V3 = [0, 1, 0];
-    if (moment === 'today') { const a = spot(DONE + ride); eye = [a[0] - 4.6, a[1] + 6.6, a[2] + 9.2]; look = [a[0] - 0.4, a[1] + 6.2, a[2] - 5]; }
+    if (moment === 'today') { const a = spot(DONE + ride); eye = [a[0] - 4.6, a[1] + 6.6, a[2] + 9.2]; look = [a[0] - 0.4, a[1] + (h < 640 ? 9.4 : 6.2), a[2] - 5]; }
     else if (moment === 'level') { const total_ = level.lessons.length * LESSON; pan = clamp(pan, -(total_ - h + 190), 90); const d = (w / 2 / LESSON) * FOV, x = (w * 0.5 - 62) / LESSON, z = -(first - DONE) - (h / 2 - 118 - pan) / LESSON; eye = [-x, d, z]; look = [-x, 0, z]; up = [0, 0, 1]; eye = [-(w / 2 - 46) / LESSON * -1, d, z]; look = [eye[0], 0, z]; }
     else { const mark = (w - 40) / 20, d = (w / 2 / mark) * FOV; eye = [6.2 + 1, d * 0.62, -8 - 0]; look = [0, 0, 0]; const lift = (h < 640 ? h * 0.05 : -h * 0.03) / mark; eye = [d * 0.93, d * 0.36 - lift * 0.4, -8]; look = [0, -lift, -8]; }
     // Level: later lessons hang lower. Question: numbers grow to the right.

@@ -171,3 +171,12 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Points no longer make a "level".** The word belongs to the course. The points stay saved.
 
 Structure and test results: [design/STRUCTURE.md](design/STRUCTURE.md).
+
+## Stage 5B, 2026-12-24
+
+- **Prototypes are plain TypeScript and WebGL, without a library.** A direction must show what is possible on the user's phone, and a 3D library would have been the
+  largest file of the app. No dependency was added.
+- **Speed is measured in the Chrome of the user's phone**, over USB, not in a simulated one. The script fails when a page throws an error, because an empty page
+  is always fast.
+- **Contrast is measured against the pixels behind the words.** Over a moving picture the colours in the CSS say nothing.
+- **The three share no layout on purpose.** The reviewers called the first nine "the same app with a different picture in the hole".

@@ -83,8 +83,8 @@ void main(){
   float hgt=C.z*f*cp, t=hgt/-d.z; vec2 p=vec2(C.x,C.y-hgt*sp/cp)+t*d.xy; haze=smoothstep(1.5,9.,t*f/C.z);
   // the cloth hangs in soft folds, stronger from far away
   float am=F*(1.-L); float fo=sin(p.x*.045+p.y*.013)+.55*sin(p.x*.083-p.y*.021+1.7); vec2 df=vec2(.045*cos(p.x*.045+p.y*.013)+.55*.083*cos(p.x*.083-p.y*.021+1.7),.013*cos(p.x*.045+p.y*.013)-.55*.021*cos(p.x*.083-p.y*.021+1.7));
-  p+=am*vec2(fo*.8,fo*.5);
-  bool open=p.y>W0&&p.y<W0+G; float row=p.y>W0+G?p.y-G:p.y; float k=1.,dimm=1.;
+  p+=am*vec2(fo*.8,fo*.5); vec2 pw=fwidth(p); // before the cloth is cut: across a cut this would jump
+  bool open=G>.02&&p.y>W0&&p.y<W0+G; float row=p.y>W0+G?p.y-G:p.y; float k=1.,dimm=1.;
   if(open){ float q=(p.y-W0)/G; float a=O*pow(sin(3.14159*q),.62); float dx=p.x-N.x*.5; float half_=C.z*.72; if(abs(dx)<a){ float e=(a-abs(dx)); o=vec4(g*(1.-.35*exp(-e*.35)*step(.3,g.r)),1.); return; } k=half_/(half_-a); p.x=N.x*.5+sign(dx)*(abs(dx)-a)*k; dimm=.55+.45*smoothstep(.0,.12,min(q,1.-q)); }
   if(p.x<0.||p.x>N.x||row<0.||row>N.y){ o=vec4(g,1.); return; }
   // loosened for the question: the two groups move apart
@@ -94,7 +94,7 @@ void main(){
   c.y=rel.y<5.?rel.y:rel.y-gap; if(rel.y>5.&&rel.y<5.+gap) gy=true;
   if(L<.001){ c=rel; gx=gy=false; }
   vec2 id=floor(c); vec2 q=c-id-.5; bool inX=id.x>-.5&&id.x<4.5, inY=id.y>-.5&&id.y<5.5; float ends=1.; vec2 cell=id+vec2(KX,KY);
-  vec2 fw=vec2(fwidth(rel.x)*k,fwidth(rel.y)); float px=max(fw.x,fw.y); if(open) px=max(dFdx(gl_FragCoord.x)*C.z/R.x*k,.0);
+  vec2 fw=vec2(pw.x*k,pw.y); float px=max(fw.x,fw.y); if(open) px=max(dFdx(gl_FragCoord.x)*C.z/R.x*k,.0);
   float fine=smoothstep(.42,.16,px);
   float wick=W0+DY*(3.*n1(cell.x*.37)+1.4*h1(vec2(cell.x,3.))); bool dyed=!open&&row<wick;
   vec2 uv=vec2(p.x,row)/N; vec3 flat_=dyed?texture(A,uv).rgb:texture(B,uv).rgb;
@@ -110,7 +110,7 @@ void main(){
     vec2 hx=vec2(0.), hy=vec2(0.); fw.x=1.;
     if(L>0.){ // the threads end at their numbers
       float o1=id.y>4.5||gy?-.34:.34, o2=-o1; // a thread across lies under its own colour and over the other
-hx=climb(rel.x,-.4,.5,o1)+climb(rel.x,2.5,3.+gap*.5,-o1)+climb(rel.x,3.+gap*.5,3.5+gap,o2)+climb(rel.x,4.5+gap,5.5+gap,-o2);
+      hx=climb(rel.x,-.4,.5,o1)+climb(rel.x,2.5,3.+gap*.5,-o1)+climb(rel.x,3.+gap*.5,3.5+gap,o2)+climb(rel.x,4.5+gap,5.5+gap,-o2);
       float v1=id.x>2.5?.34:-.34; hy=climb(rel.y,-.5,.5,v1)+climb(rel.y,4.5,5.+gap*.5,-v1)+climb(rel.y,5.+gap*.5,5.5+gap,-v1);
       ends=mix(1.,smoothstep(-.34,-.24,rel.x)*(1.-smoothstep(5.86,5.96,rel.x)),L); fw.x=mix(1.,smoothstep(-1.15,-.35,rel.y)*(1.-smoothstep(6.86,6.96,rel.y)),L); }
     float hw=mix(A1,B1,ty*ty*(3.-2.*ty)), hf=mix(A2,B2,tx*tx*(3.-2.*tx)), sw=(B1-A1)*6.*ty*(1.-ty)*sign(q.y), sf=(B2-A2)*6.*tx*(1.-tx)*sign(q.x); hw=mix(hw,hy.x,L); hf=mix(hf,hx.x,L); sw=mix(sw,hy.y,L); sf=mix(sf,hx.y,L); float best=-9.; vec3 n=vec3(0.,0.,1.); col=g; float bz=-9.,shadow=1.;
@@ -184,11 +184,11 @@ export const make: MakeWorld = (stage, go) => {
   .clo .here{left:0;height:30px;padding:0 14px 0 16px;background:#f39a1b;color:#1b1206;font:700 16px/30px Familjen;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
   .clo .tab{background:${theme.ground};color:${theme.ink};min-height:44px;min-width:44px;padding:0 14px;font:600 17px Familjen}
   .clo .num{position:absolute;font:500 40px/1 KaTeX_Main;transform:translate(-50%,-50%)}
-  .clo .block{position:absolute;outline-offset:4px}
+  .clo .block{position:absolute;outline-offset:4px}.clo .shuttle:focus-visible{outline:3px solid #1b1206;outline-offset:-16px}
   .clo .foot{left:20px;right:20px;bottom:18px}.clo .sum{font:500 27px/1.2 KaTeX_Main;min-height:34px}
   .clo .check{width:100%;height:56px;margin-top:10px;background:${theme.ink};color:${theme.ground};font:700 19px Familjen;border-radius:2px}.clo .check:disabled{background:none;color:${theme.ink};border:1px solid ${theme.ink}66}
-  @media (max-height:640px){.clo p{font-size:16px;line-height:1.3}.clo .t span{display:none}.clo .foot{bottom:12px}.clo .check{height:48px;margin-top:4px}.clo .sum{font-size:23px;min-height:28px}}
-  .clo[data-was=right] .check{background:#f39a1b;color:#1b1206}`);
+  @media (max-height:640px){.clo p{font-size:16px;line-height:1.3}.clo .t span{display:none}.clo .num{font-size:32px}.clo .foot{bottom:12px}.clo .check{height:48px;margin-top:4px}.clo .sum{font-size:23px;min-height:28px}}
+  .clo[data-was=right] .help{display:none}.clo[data-was=right] .check{background:#f39a1b;color:#1b1206}`);
 
   // ---- the cloth -------------------------------------------------------------------------------------------------
   const parts = levels.flatMap(({ parts }) => parts);
@@ -228,7 +228,7 @@ export const make: MakeWorld = (stage, go) => {
   let was: '' | 'right' | 'wrong' = '';
   const say = el('p', { role: 'status', style: 'min-height:66px' }), sum = el('p', { class: 'sum', 'aria-live': 'polite' });
   const check = el('button', { class: 'check', onclick: () => (was === 'right' ? finish() : answer()) }, 'Check');
-  const help = el('button', { class: 'in s', style: 'right:20px;bottom:clamp(58px,10vh,78px);font:600 17px Familjen;text-decoration:underline;text-underline-offset:4px', onclick: () => { if (was === 'right') return; picked.fill(false); picked[0] = true; was = ''; tell('First with first: 3 orange threads cross 1 orange thread. That makes 3 crossings. Which block is second with second?'); } }, 'Show me how');
+  const help = el('button', { class: 'in s help', style: 'right:20px;bottom:clamp(60px,9.4vh,78px);min-height:44px;font:600 17px Familjen;text-decoration:underline;text-underline-offset:4px', onclick: () => { if (was === 'right') return; picked.fill(false); picked[0] = true; was = ''; tell('First with first: 3 orange threads cross 1 orange thread. That makes 3 crossings. Which block is second with second?'); } }, 'Show me how');
   const blocks = COUNT.map((count, b) => el('button', { class: 'in s block', 'aria-label': `The block ${NAMES[b]}, ${count} crossings`, 'aria-pressed': false, onclick: () => { if (was === 'right') return; picked[b] = !picked[b]; was = ''; tell(); } }));
   const total = () => COUNT.reduce((all, count, b) => all + (picked[b] ? count : 0), 0);
   function tell(text = 'First place meets first place, second meets second. Only those crossings count. Touch their blocks.') {
@@ -334,10 +334,10 @@ export const make: MakeWorld = (stage, go) => {
     if (moment === 'today') { written = Math.min(1, written + (cam.tilt.value < 0.25 ? dt / 2.2 : 0)); const calm = written > 0.02 ? 1 : 0; about.style.opacity = shuttle.style.opacity = String(calm); about.style.top = `${far + (fell - far) * 0.57}px`; shuttle.style.top = `${fell - 82}px`; }
     thread(moment === 'today' ? smooth(0.5, 0, cam.tilt.value) * smooth(0.6, 1, cam.gap.value / G) : 0, fell, far);
     level.parts.forEach((part, i) => { const p = parts.indexOf(part), high = Y(hems[p]! + HEM), below = Y(hems[p]!); names[i]!.style.cssText = `top:${high}px;height:${below - high}px`; names[i]!.classList.toggle('raw', part.lessons[0]!.index > done); (names[i]!.firstChild as HTMLElement).style.top = `${((lineOf(part.title).length > 1 ? 41.5 : 31) / HEM) * 100}%`; });
-    here.style.top = `${fell - 15}px`;
+    here.style.top = `${fell - 32}px`;
     if (moment === 'lesson') {
       const x0 = X(KX), one = w / zoom, y6 = Y(KY + 6.62); const g = 0.62;
-      const spots = [[1.5, 7.42], [4 + g, 7.42], [-0.72, 5.5 + g], [-0.72, 2.5]] as const;
+      const over = h < 640 ? 7.62 : 7.42, spots = [[1.5, over], [4 + g, over], [-0.72, 5.5 + g], [-0.72, 2.5]] as const;
       nums.forEach((n, i) => { n.style.left = `${x0 + spots[i]![0] * one}px`; n.style.top = `${Y(KY + spots[i]![1])}px`; });
       const box = [[0, 3, 0, 1], [3 + g, 2, 0, 1], [0, 3, 1 + g, 5], [3 + g, 2, 1 + g, 5]] as const;
       blocks.forEach((block, b) => { const [x, bw, y, bh] = box[b]!; Object.assign(block.style, { left: `${x0 + x * one}px`, top: `${y6 + y * one}px`, width: `${bw * one}px`, height: `${bh * one}px` }); });
