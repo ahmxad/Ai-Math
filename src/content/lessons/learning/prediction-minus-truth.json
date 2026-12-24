@@ -537,7 +537,7 @@
         ]
       },
       "body": [
-        "So in one move the score of the right word is pushed up, and all others are pushed down. A word with a large wrong chance is pushed down the most.",
+        "So in one move the score of the right word is pushed up, and all others are pushed down. A wrong word with a large chance is pushed down the most. The push is the slope with the other sign: $y_i - p_i$.",
         "All pushes together make $0$: the right word goes up by as much as the others go down together.",
         "In a network the scores themselves are worked out from weights. So the push goes further back, to the weights."
       ]
@@ -694,7 +694,7 @@
         ]
       },
       "body": [
-        "Say the first word is the right one. The loss is minus the log of a fraction, and the log turns it into a difference: minus the score $s_1$, plus the log of the sum.",
+        "Say the first word is the right one. The loss is $-\\log \\frac{e^{s_1}}{\\sum_j e^{s_j}}$. The log of a fraction is a difference, and $\\log e^{s_1}$ is $s_1$. With the minus in front you get $-s_1$, plus the log of the sum.",
         "The slope of the log of the sum is one over the sum, times the slope of the sum. For $s_1$ the sum has the slope $e^{s_1}$. So you get $\\frac{e^{s_1}}{\\sum_j e^{s_j}}$: the chance $p_1$.",
         "The part $-s_1$ adds $-1$: $\\frac{\\partial L}{\\partial s_1} = p_1 - 1$. For another word, such as the second one, nothing is added: $\\frac{\\partial L}{\\partial s_2} = p_2$. Both are $p_i - y_i$."
       ],
@@ -851,7 +851,7 @@
       },
       "body": [
         "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ and $-1$. That is the strongest push there is.",
-        "With the squared error after a softmax, a model that is sure and wrong would learn slowly, because softmax is flat there. This is one reason why people use the cross-entropy."
+        "With the squared error after a softmax, a model that is sure and wrong would learn slowly. Far out softmax is flat, like the sigmoid. This is one reason why people use the cross-entropy."
       ]
     },
     {

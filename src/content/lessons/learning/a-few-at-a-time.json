@@ -187,20 +187,20 @@
       "prompt": "A curly B",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list of eight slopes, one for each example: 2, 6, 3, 5, 4, 4, 1, 7.",
+        "altText": "A list of eight losses, one for each example: 5, 1, 4, 2, 6, 3, 0, 7.",
         "interactive": false,
         "matrices": [
           {
-            "label": "slope",
+            "label": "loss",
             "rows": [
               [
+                5,
+                1,
+                4,
                 2,
                 6,
                 3,
-                5,
-                4,
-                4,
-                1,
+                0,
                 7
               ]
             ]
@@ -209,7 +209,7 @@
       },
       "body": [
         "The examples for one move are called a batch. Its sign is a curly letter B. In $P(A \\mid B)$ the plain letter was an event. This one is a set: the places of the examples that were drawn. $L_i$ is the loss of example $i$ alone.",
-        "With three examples in the batch, their mean is the loss for this move. Read it aloud: one third of the sum, over all i in the batch B, of L i."
+        "With three examples in the batch, their mean loss is the loss for this move. Its slope is the mean of the three slopes. Read it aloud: one third of the sum, over all i in the batch B, of L i."
       ],
       "latex": "\\frac{1}{3} \\sum_{i \\in \\mathcal{B}} L_i"
     },
@@ -344,11 +344,11 @@
       "prompt": "Draw them at random",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists of three slopes. Batch A: 2, 5, 4. Batch B: 6, 3, 7.",
+        "altText": "Two lists of three slopes. The first batch: 2, 5, 4. The second batch: 6, 3, 7.",
         "interactive": false,
         "matrices": [
           {
-            "label": "batch A",
+            "label": "first batch",
             "rows": [
               [
                 2,
@@ -358,7 +358,7 @@
             ]
           },
           {
-            "label": "batch B",
+            "label": "second batch",
             "rows": [
               [
                 6,
@@ -371,7 +371,7 @@
       },
       "body": [
         "One batch says a bit too little, another one a bit too much. If the examples are drawn at random, this evens out: the expected value of the rough slope is the exact slope.",
-        "If all photos of cats came first, and then all photos of dogs, the model would lean to one side, and then to the other.",
+        "If all photos of cats came first, and then all photos of dogs, the model would first learn to say “cat” each time, and then “dog”.",
         "This way of training is called stochastic gradient descent, or SGD. Stochastic means: with chance."
       ]
     },
@@ -583,7 +583,8 @@
         ]
       },
       "body": [
-        "More examples in a batch give a better mean. But it gets better slowly. If one example is usually off by $\\sigma$, the mean of $n$ independent ones is usually off by $\\sigma$ over the square root of $n$. In the picture $\\sigma$ is $2$.",
+        "More examples in a batch give a better mean, because mistakes up and down partly cancel. But it gets better slowly.",
+        "Say the slope of one example is usually off by $\\sigma$ from the exact slope. Then the mean of $n$ independent ones is usually off by $\\sigma$ over the square root of $n$. In the picture $\\sigma$ is $2$: with $25$ examples you get $\\frac{2}{5} = 0.4$.",
         "Four times as many examples make the mistake only half as large. So at some point an even larger batch is hardly worth its time."
       ],
       "latex": "\\frac{\\sigma}{\\sqrt{n}}"
