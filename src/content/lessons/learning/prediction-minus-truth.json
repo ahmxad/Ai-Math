@@ -797,9 +797,32 @@
         ]
       },
       "body": [
-        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ for the wrong word and $-1$ for the right one. That is the strongest push there is.",
-        "Here one score is much larger than the others. Then softmax is almost flat, like the sigmoid far from zero. In a chain the slopes are multiplied. So with the squared error the slope for the score would be almost $0$. Learning would be slow.",
-        "The cross-entropy has a log. For a tiny chance the slope of the log is very large. This cancels the effect of the flat softmax."
+        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ for the wrong word and $-1$ for the right one. That is the strongest push there is."
+      ]
+    },
+    {
+      "id": "step.flat",
+      "type": "story",
+      "prompt": "Why the log helps",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for the size of the slope. Softmax alone: 0.02. With the log: 0.98.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "softmax alone",
+            "probability": 0.02
+          },
+          {
+            "label": "with the log",
+            "probability": 0.98
+          }
+        ]
+      },
+      "body": [
+        "Say the right word has only the chance $0.02$. There softmax is almost flat, like the sigmoid far from zero. Its slope is $0.02 \\cdot 0.98$, so about $0.02$.",
+        "With the squared error, the slope for the score would stay close to $0$. Learning would be slow.",
+        "The slope of $-\\log p$ at $0.02$ is $-\\frac{1}{0.02} = -50$. In a chain the slopes are multiplied: $-50 \\cdot 0.02$ is about $-1$. So learning is fast."
       ]
     },
     {
@@ -928,7 +951,7 @@
         }
       },
       "body": [
-        "Take the second part alone. The log gives one over the sum. The chain rule multiplies this by the slope of the sum.",
+        "Take the second part alone. The slope of a log is one over what stands inside, here the sum. The chain rule multiplies this by the slope of the sum.",
         "When $s_1$ grows, only $e^{s_1}$ changes in the sum, and $e^{s_1}$ is its own slope. So we get $e^{s_1}$ over the sum. That is the chance $p_1$.",
         "Move the ball. The picture has one other word with the score $0$. The slope is always the chance of the first word: $0.5$ at the score $0$, and close to $1$ far to the right."
       ],
