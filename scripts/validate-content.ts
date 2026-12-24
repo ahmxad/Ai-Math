@@ -28,6 +28,7 @@ import type {
   Unit,
   VisualSpec,
 } from '../src/contracts/curriculum.ts';
+import { isQuestion } from '../src/services/grading.ts';
 import { symbolsIn } from '../src/services/text.ts';
 import { unspokenCommands } from '../src/services/speech.ts';
 
@@ -331,24 +332,25 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
 
   if (placement) {
     const { file, data } = placement;
-    refer(data.zeroStartNodeId, file, '/zeroStartNodeId');
-    refer(data.allPassedStartNodeId, file, '/allPassedStartNodeId');
-    if (!manifest?.data.rootNodeIds.includes(data.zeroStartNodeId)) {
-      report(file, '/zeroStartNodeId', 'must be a root node, so a complete beginner can always start');
-    }
-    checkSteps(
-      data.groups.flatMap(group => group.questions.map(question => question.step)),
-      file,
-      i => `/groups (question ${i + 1})`,
-    );
+    const order = nodes.flatMap(({ id, content }) => (content.kind === 'lesson' ? [id] : []));
+    const starts = [...data.groups.map(({ startNodeId }) => startNodeId), data.allPassedStartNodeId].map(id => order.indexOf(id));
+    starts.forEach((start, g) => {
+      const at = g < data.groups.length ? `/groups/${g}/startNodeId` : '/allPassedStartNodeId';
+      if (start < 0) report(file, at, 'is not the node of a lesson');
+      else if (g === 0 && start !== 0) report(file, at, 'must be the first lesson, so that a complete beginner can always start');
+      else if (g > 0 && start <= starts[g - 1]!) report(file, at, 'must come after the start of the topic before it');
+    });
     data.groups.forEach((group, g) => {
-      refer(group.startNodeId, file, `/groups/${g}/startNodeId`);
-      group.questions.forEach((question, q) =>
-        referAll(question.diagnosesObjectiveIds, file, `/groups/${g}/questions/${q}/diagnosesObjectiveIds`),
-      );
-      const total = group.questions.reduce((sum, question) => sum + question.points, 0);
-      if (group.passPoints < 1 || group.passPoints > total) {
-        report(file, `/groups/${g}/passPoints`, `must be between 1 and ${total}`);
+      group.questions.forEach(({ lessonId, stepId }, q) => {
+        const at = `/groups/${g}/questions/${q}`;
+        const lesson = lessons.find(({ data }) => data.id === lessonId)?.data;
+        const step = lesson?.steps.find(({ id }) => id === stepId);
+        const place = order.indexOf(lesson?.nodeId ?? 'node.none');
+        if (!step || !isQuestion(step)) report(file, at, `"${lessonId}" has no question "${stepId}"`);
+        else if (place < starts[g]! || place >= starts[g + 1]!) report(file, at, `"${lessonId}" does not belong to this topic`);
+      });
+      if (group.passPoints < 1 || group.passPoints > group.questions.length) {
+        report(file, `/groups/${g}/passPoints`, `must be between 1 and ${group.questions.length}`);
       }
     });
   }

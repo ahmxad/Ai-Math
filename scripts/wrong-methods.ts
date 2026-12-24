@@ -12,7 +12,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AnswerCheck, Expr, Lesson, LessonStep } from '../src/contracts/curriculum.ts';
-import { gradeMcq, gradeNumber, gradePair, gradeSlider, gradeSpotError, gradeTapBuild } from '../src/services/grading.ts';
+import { gradeMcq, gradeNumber, gradePair, gradeSlider, gradeSpotError, gradeTapBuild, isQuestion } from '../src/services/grading.ts';
 import { evaluate, parseNumber } from '../src/services/math.ts';
 
 export interface Method {
@@ -310,7 +310,6 @@ const rightNumber = (step: LessonStep): number | null => {
   return value ? evaluate(value) : null;
 };
 
-const isQuestion = (step: LessonStep) => step.type !== 'story' && !(step.type === 'slider-lab' && step.goal === null);
 
 function isRight(step: LessonStep, answer: any): boolean { // any: it comes from a file; a shape that does not fit throws
   const known = (ids: readonly string[], id: unknown) => {

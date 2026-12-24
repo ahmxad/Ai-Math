@@ -393,10 +393,6 @@ def questions(content):
     for path, boss in read("bosses/**/*.json"):
         for step in boss["steps"]:
             yield path, "-", boss["id"], step["id"], verify_step, step
-    for path, test in read("placement-test.json"):
-        for group in test["groups"]:
-            for question in group["questions"]:
-                yield path, "-", "placement-test", question["step"]["id"], verify_step, question["step"]
     for path, chapter in read("book/**/*.json"):
         for section in chapter["sections"]:
             for index, block in enumerate(section["blocks"]):

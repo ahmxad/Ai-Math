@@ -37,9 +37,9 @@ test.concurrent('rejects every invalid answer and says where it is', async () =>
   expect(result.status).toBe(1);
 });
 
-test.concurrent('covers boss battles, the placement test and book examples', async () => {
+test.concurrent('covers boss battles and book examples', async () => {
   const result = await verify('tests/fixtures/content/valid');
-  expect(result.stdout).toContain('passed: 10 answer(s)');
+  expect(result.stdout).toContain('passed: 9 answer(s)');
 });
 
 test.concurrent('empty content passes normally and fails in strict mode', async () => {

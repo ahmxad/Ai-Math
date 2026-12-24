@@ -596,30 +596,26 @@ export interface LootChest {
 
 // -------------------------------------------------------------- placement test
 
+/** A question that a lesson already has, so that it was reviewed there. */
 export interface PlacementQuestion {
-  readonly step: ObjectiveStep;
-  readonly points: number;
-  /** What a wrong answer tells us the learner still needs. */
-  readonly diagnosesObjectiveIds: readonly [ObjectiveId, ...ObjectiveId[]];
+  readonly lessonId: LessonId;
+  readonly stepId: StepId;
 }
 
-/** Questions about one mathematical foundation, for example fractions. */
+/** One topic: the lessons from `startNodeId` up to the start of the next topic. */
 export interface PlacementGroup {
   readonly id: string;
-  readonly foundation: string;
-  readonly questions: readonly [PlacementQuestion, ...PlacementQuestion[]];
-  /** Points needed to skip this foundation. */
-  readonly passPoints: number;
-  /** Suggested start when this is the first group not passed. */
+  readonly title: string;
+  /** Suggested start when this is the first topic not passed. */
   readonly startNodeId: NodeId;
+  readonly questions: readonly [PlacementQuestion, ...PlacementQuestion[]];
+  /** Right answers needed to skip this topic. */
+  readonly passPoints: number;
 }
 
-/** `src/content/placement-test.json`. The learner may always skip it and start at zero. */
+/** `src/content/placement-test.json`. The learner may always skip it and start at the first lesson. */
 export interface PlacementTest {
-  readonly intro: string;
-  /** Always offered, whatever the score. Must be a root node. */
-  readonly zeroStartNodeId: NodeId;
-  /** Ordered from most basic to most advanced. */
+  /** In the order of the map. The first one starts with the first lesson. */
   readonly groups: readonly [PlacementGroup, ...PlacementGroup[]];
   readonly allPassedStartNodeId: NodeId;
 }
@@ -678,7 +674,8 @@ export type BadgeCriterion =
   | { readonly kind: 'boss-defeated'; readonly bossId: BossId }
   | { readonly kind: 'branch-completed'; readonly branchId: BranchId }
   | { readonly kind: 'lessons-completed'; readonly count: number }
-  | { readonly kind: 'streak-days'; readonly days: number };
+  /** Days with at least one answer. They need not follow each other. */
+  | { readonly kind: 'days-learned'; readonly days: number };
 
 /** `src/content/badges/*.json` */
 export interface Badge {
