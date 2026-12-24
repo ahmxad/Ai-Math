@@ -678,25 +678,66 @@
       "type": "story",
       "prompt": "Newer models rescale first",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "kind": "function-machine",
+        "altText": "Three machines. 4 goes in. The first one divides by 2, and 2 comes out. The second one multiplies by 3, and 6 comes out. The third one adds the old 4, and 10 comes out.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "added",
-          "normed"
-        ],
-        "numbered": true
+        "variable": "x",
+        "input": 4,
+        "machines": [
+          {
+            "label": "$\\text{norm}$: half of it",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "var",
+                "name": "x"
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          },
+          {
+            "label": "$f$: times $3$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "label": "plus the old $4$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "body": [
         "Our model is built like the first transformer: add, then rescale. Most newer models rescale the input of each part, and add at the end.",
-        "Here $f$ is attention or the feed-forward layer. Only the copy that goes into $f$ is rescaled. The $x$ that is added stays as it is. Very deep models are easier to train like this.",
+        "Here $f$ is attention or the feed-forward layer. Only the copy that goes into $f$ is rescaled. The $x$ that is added stays as it is. In the picture $x$ is $4$, the norm only halves, and $f$ is times $3$. Very deep models are easier to train like this.",
         "Read it aloud: x plus f of norm of x."
       ],
       "latex": "x + f(\\text{norm}(x))"
