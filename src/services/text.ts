@@ -15,8 +15,18 @@ export function parseText(source: string): TextPart[] {
 export const renderLatex = (latex: string, displayMode = false) =>
   katex.renderToString(latex, { displayMode, throwOnError: false, output: 'html' });
 
-/** A table, a power of ten and the variance are one token each: "bmatrix", "10" or the sigma alone say something else. */
-const tokens = (latex: string) => latex.replaceAll('\\times 10^', '\\tentimes^').replaceAll('\\sigma^2', '\\variance').match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
+/** What means one thing as a whole. Its letters alone would say something else. */
+const WHOLE: readonly (readonly [RegExp, string])[] = [
+  [/\\times 10\^/g, '\\tentimes^'],
+  [/\\sigma\^2/g, '\\variance'],
+  // With an input behind it, sigma is the sigmoid.
+  [/\\sigma(?=['(])/g, '\\sigmoid'],
+  [/\\operatorname\{softmax\}/g, '\\softmax'],
+  [/\\mathcal\{B\}/g, '\\batch'],
+  [/\\hat\{y\}/g, '\\prediction'],
+];
+
+const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.replaceAll(whole, token), latex).match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
 
 /** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. */
 const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)/g;

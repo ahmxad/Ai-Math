@@ -22,6 +22,7 @@ const DRAWN: readonly VisualSpec['kind'][] = [
   'function-machine',
   'matrix-grid',
   'probability-chart',
+  'neural-network',
 ];
 
 /** What is wrong with a step, in words for the person who writes lessons. */
@@ -62,8 +63,8 @@ test.each(lessons.map(lesson => [lesson.id, lesson] as const))('the app can show
 test('the check notices a slider that moves nothing and a picture that cannot be drawn', () => {
   const slider = fixtureLessons.flatMap(({ steps }) => steps).find(step => step.type === 'slider-lab')!;
   expect(problems(slider)).toEqual(['parameter x moves nothing, use one of: value']);
-  const visual = { kind: 'neural-network', layers: [1], altText: 'x', interactive: false } as const;
+  const visual = { kind: 'attention', tokens: ['a'], weights: [[1]], altText: 'x', interactive: false } as const;
   expect(problems({ id: 'step.x', type: 'story', prompt: 'Hello', body: [], visual })).toEqual([
-    'the app cannot draw neural-network',
+    'the app cannot draw attention',
   ]);
 });

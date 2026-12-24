@@ -177,6 +177,8 @@ export type VisualSpec = VisualBase &
         readonly y: AxisRange;
         /** Fills the space between the first function and the axis, from `min` to `max`. */
         readonly area?: AxisRange;
+        /** Examples from the data, drawn as dots. */
+        readonly points?: readonly { readonly x: number; readonly y: number }[];
       }
     | {
         readonly kind: 'coordinate-plane';
@@ -244,7 +246,13 @@ export type VisualSpec = VisualBase &
         readonly input: number;
         readonly machines: readonly [FunctionMachine, ...FunctionMachine[]];
       }
-    | { readonly kind: 'neural-network'; readonly layers: readonly number[] }
+    | {
+        readonly kind: 'neural-network';
+        /** What stands in each neuron, layer by layer from the input to the output. */
+        readonly layers: readonly (readonly string[])[];
+        /** One table for each gap between two layers: a row for each neuron on the right, a column for each on the left. */
+        readonly weights?: readonly (readonly (readonly number[])[])[];
+      }
     | {
         readonly kind: 'attention';
         readonly tokens: readonly string[];

@@ -484,6 +484,12 @@ function matrixProblems({ matrices, product, selected }: Extract<VisualSpec, { k
   return problems;
 }
 
+/** A weight without its line, or a line without its weight, would be left out of the picture without a word. */
+function networkProblems({ layers, weights }: Extract<VisualSpec, { kind: 'neural-network' }>): string[] {
+  const fits = weights?.every((table, gap) => table.length === layers[gap + 1]?.length && table.every(row => row.length === layers[gap]!.length));
+  return !weights || (fits && weights.length === layers.length - 1) ? [] : ['the weights must have a row for each neuron and a column for each input'];
+}
+
 /** Checks that a step has one unambiguous answer key, and a machine check if it is calculable. */
 function stepProblems(step: LessonStep): string[] {
   const problems: string[] = [];
@@ -492,6 +498,7 @@ function stepProblems(step: LessonStep): string[] {
     if (new Set(items.map(item => item.id)).size !== items.length) problems.push(`${what} ids must be unique`);
   };
   if (step.visual.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
+  if (step.visual.kind === 'neural-network') problems.push(...networkProblems(step.visual));
   switch (step.type) {
     case 'story':
     case 'fill-number': // Its `check` is mandatory in the contract.
