@@ -40,7 +40,7 @@ void main(){
 }`;
 
 export const GLASS_FRAGMENT = `${HEAD}
-in vec3 at, own; flat in vec4 how; flat in int me; uniform sampler2D HOME, BEHIND; uniform vec3 A, C, LAMP; uniform vec2 R; uniform float DAY, RICH, T, HEAT; uniform vec4 FIRE; uniform vec3 TINT[8]; uniform vec3 FLASH[8]; out vec4 o;
+in vec3 at, own; flat in vec4 how; flat in int me; uniform sampler2D HOME, BEHIND; uniform vec3 A, C, LAMP; uniform vec2 R; uniform float DAY, RICH, T, HEAT; uniform vec4 FIRE; uniform vec3 QUIET; uniform vec3 TINT[8]; uniform vec3 FLASH[8]; out vec4 o;
 float hash(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 room(vec3 r){ // what the glass reflects: two long lamps and a cold sky
   float a=smoothstep(.10,.0,abs(r.x*.8+r.y*.35-.42)),b=smoothstep(.05,.0,abs(r.y*.9-r.x*.3+.55));
@@ -62,8 +62,9 @@ void main(){
   float far2=smoothstep(.35,1.4,A.z); float ring=(distance(at.xy,FIRE.xy)-FIRE.z)/(.16*A.z), wave=FIRE.w*exp(-ring*ring);
   vec3 c;
   if(DAY<.5){
-    // Unlit glass has the colour that it will have, only dark, with a pale edge that shows its shape.
-    vec3 dead=back*mix(vec3(1.),tint,.15+.40*far2)*(.95-.05*far2)+tint*(.035+.03*far2+.05*glow*through+.40*wave)+mix(tint,vec3(1.),.30)*rim*(.055+.12*far2+.55*pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.)+.05*glow+.4*wave);
+    // Unlit glass is clear: the sky shows through it, and its sides, where you look through more glass, already have the colour. Far away only that colour is left.
+    float moon=pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.);
+    vec3 dead=back*mix(vec3(1.),tint,.10+.45*far2+.25*rim)*(1.10-.20*far2)+tint*(.012+.053*far2+.05*glow*through+.40*wave)+mix(mix(vec3(.50,.74,.86),tint,.35),mix(tint,vec3(1.),.30),far2)*rim*(.030+.145*far2+(.30+.25*far2)*moon+.05*glow+.4*wave);
     float core=.52+.48*through; core*=1.12-.50*smoothstep(.0,.045,length(own.xy));
     vec3 live=min(back,vec3(.5))*tint*.8+tint*(.42+.62*glow)*core+mix(tint,vec3(1.),.35)*pow(core,6.)*glow*.34+flash*rim*(.03+.10*glow);
     // The sides are deep and dark in the same colour. Only a side that faces the lamp is pale: otherwise the joints look like mortar.
@@ -75,12 +76,14 @@ void main(){
     float most=max(live.r,max(live.g,live.b)); live=pow(live/max(1.,most),vec3(1.+.45*far2))+vec3(1.,.86,.70)*(.05+.30*wave)*smoothstep(1.,2.2,most);
     c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.45,1.,lit)+flash*f*(.05+.30*lit);
   } else {
-    float thick=1.05+.9*rim+.35*h; vec3 clear=back*mix(vec3(.80,.87,.88),pow(tint,vec3(.55)),.82)*(1.-.30*rim);
+    float thick=1.05+.9*rim+.35*h; // Clear glass by day: pale in the middle, and the colour stands in the sides.
+    vec3 clear=back*mix(vec3(.94,.97,.98),pow(tint,vec3(mix(.38,.55,far2))),mix(.08+.30*rim,.74,far2))*(1.-(.04+.13*far2)*rim)+tint*vec3(.13,.07,.10)*rim*(1.-far2);
     vec3 live=back*pow(tint,vec3(thick))*(.92+.30*through)+tint*tint*(.12+.03*HEAT)+flash*rim*.10+mix(tint,vec3(1.),.6)*wave*.55;
-    c=mix(clear,live,lit)+room(r)*f*.9+vec3(1.)*spark*.55-rim*.05*(1.-lit);
+    c=mix(clear,live,lit)+room(r)*f*.9+vec3(1.)*spark*.55-rim*.05*(1.-lit)*far2;
   }
   // What the page is not about fades into the sky, not into black.
-  c=mix(mix(back,c,DAY>.5?.42:.30),c,near);
+  // Near the words nothing of it is left: a letter that is cut off there looks like a mistake.
+  c=mix(mix(back,c,(DAY>.5?.42:.30)*smoothstep(QUIET.z-.02,QUIET.z-.20,1.-uv.y)),c,near);
   // The pieces that the next lesson will light glimmer already.
   c+=mix(tint,vec3(1.,.9,.7),.3)*how.z*(1.-lit)*(DAY<.5?.42+.5*rim:-.10)+tint*how.z*lit*.4;
   o=vec4(c,1.);

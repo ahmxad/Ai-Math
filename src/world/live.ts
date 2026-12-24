@@ -291,6 +291,7 @@ export class Live {
     gl.uniform1f(this.at(p, 'RICH'), rich);
     gl.uniform1f(this.at(p, 'HEAT'), shot.heat);
     gl.uniform4fv(this.at(p, 'FIRE'), shot.fire);
+    gl.uniform3fv(this.at(p, 'QUIET'), shot.quiet);
     this.bind(p, 'BEHIND', targets.behind.texture, 2);
     shards(p);
     gl.depthMask(false);

@@ -82,21 +82,27 @@ export function paint(
     c.globalCompositeOperation = 'source-over';
   }
   c.lineJoin = 'round';
+  /** 1 when the whole formula is in view, 0 close to a few pieces. */
+  const far = Math.min(1, Math.max(0, (pose.spot[2] - 0.35) / 1.05));
   for (const shard of seen) {
     const { lit, near, mark, seed, x, y, unit, level } = shard;
     const tint = mix(tints[level]!, WHITE, (seed - 0.5) * 0.24 + mark * 0.4);
     const flash = flashes[level]!;
-    const show = isDay ? 0.4 + 0.6 * near : 0.35 + 0.65 * near;
+    // Near the words nothing is left of what the page is not about.
+    const low = Math.min(1, Math.max(0, (quiet[2] - 0.02 - y / screen.height) / 0.18));
+    const show = near + (1 - near) * (isDay ? 0.4 : 0.35) * low;
+    // Unlit glass is clear when it is near. From far away only its colour is left.
+    const pale: Vec = isDay ? mix(tint, [0.8, 0.88, 0.9], 0.62 * (1 - far)) : mix(tint, [0.36, 0.56, 0.6], 0.72 * (1 - far));
     // The light comes in at one of three angles, as if the pieces were cut by hand.
     const angle = 0.4 + Math.floor(seed * 3) * 0.7;
     const [across, down] = [Math.cos(angle) * unit * 0.05, Math.sin(angle) * unit * 0.05];
     const fill = c.createLinearGradient(x - across, y - down, x + across, y + down);
     if (isDay) {
-      fill.addColorStop(0, css(mix(tint, WHITE, 0.35), (0.16 + 0.6 * lit) * show));
-      fill.addColorStop(1, css(mix(tint, [0, 0.05, 0.08], 0.16), (0.2 + 0.68 * lit) * show));
+      fill.addColorStop(0, css(mix(mix(pale, WHITE, 0.35), mix(tint, WHITE, 0.16), lit), (0.16 + 0.72 * lit) * show));
+      fill.addColorStop(1, css(mix(mix(pale, [0, 0.05, 0.08], 0.16), mix(tint, flash, 0.06), lit), (0.2 + 0.74 * lit) * show));
     } else {
-      fill.addColorStop(0, css(mix(mix(ground, tint, 0.42), mix(tint, WHITE, 0.22), lit), show * (0.65 + 0.35 * lit)));
-      fill.addColorStop(1, css(mix(mix(ground, tint, 0.2), mix(tint, ground, 0.34), lit), show * (0.65 + 0.35 * lit)));
+      fill.addColorStop(0, css(mix(mix(ground, pale, 0.42), mix(tint, WHITE, 0.22), lit), show * (0.65 + 0.35 * lit)));
+      fill.addColorStop(1, css(mix(mix(ground, pale, 0.2), mix(tint, ground, 0.34 - 0.2 * (1 - far)), lit), show * (0.65 + 0.35 * lit)));
     }
     outline(c, shard);
     c.fillStyle = fill;
@@ -104,7 +110,7 @@ export function paint(
     // The slanted rim: light on one side, a breath of the other colour of the glass on the other.
     outline(c, shard, 0.88);
     c.lineWidth = Math.min(1.4, Math.max(0.4, unit * 0.004));
-    c.strokeStyle = !isDay && lit > 0.5 && seed < 0.88 ? css(mix(tint, ground, 0.5), show * 0.7) : seed > 0.45 ? css(mix(tint, WHITE, 0.3 + 0.42 * lit), show * (0.42 + 0.2 * lit)) : css(mix(tint, flash, 0.35 * lit), show * (0.4 + 0.16 * lit));
+    c.strokeStyle = !isDay && lit > 0.5 && seed < 0.88 ? css(mix(tint, ground, 0.5), show * 0.7) : seed > 0.45 ? css(mix(mix(pale, tint, lit), WHITE, 0.3 + 0.42 * lit), show * (0.42 + 0.2 * lit)) : css(mix(mix(pale, tint, Math.max(lit, isDay ? 0.7 : 0)), flash, 0.35 * lit), show * (0.4 + 0.16 * lit));
     c.stroke();
   }
   // The buttons on top stand on calmer ground, as in the live glass.

@@ -143,7 +143,12 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
                 <span class="flex-1 leading-snug">
                   <span class={{ 'font-bold': part.lessonIds.some(id => id === next()?.id) }}>{part.title}</span>
                   <span class="block text-base text-muted">
-                    {part.about}. {count(progress(), lessonsOf(part))}
+                    {part.about}.{' '}
+                    <Show when={doneIn(progress(), { lessons: lessonsOf(part) }) === part.lessonIds.length} fallback={count(progress(), lessonsOf(part))}>
+                      <span class="flex items-center gap-1 text-right-ink">
+                        <Icon name="check" /> All {part.lessonIds.length} lessons
+                      </span>
+                    </Show>
                   </span>
                 </span>
                 <Icon name="right" />
