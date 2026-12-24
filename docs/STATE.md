@@ -9,7 +9,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage:** 3, build the course. Levels 0 to 5 passed the whole gate.
 - **Next action:** level 6, Attention, is approved and in progress on the branch `level-6`. All 25 lessons are written. The
   first solver matched all 109 answers, and the examiners' false or unclear explanations are corrected. Still open:
-  36 questions with a shortcut to the right answer, listed by `npm run check:methods`; a few questions that the examiners want
+  34 questions with a shortcut to the right answer, listed by `npm run check:methods`; a few questions that the examiners want
   changed (records 085 to 089); then a new solver and examiner for them, the beginners, the full checks and the merge.
   Afterwards: report and stop. Level 7 and Stages 4 to 7 of [PLAN.md](../PLAN.md) are **not approved** yet.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
