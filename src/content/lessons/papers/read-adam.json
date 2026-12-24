@@ -1,0 +1,820 @@
+{
+  "id": "lesson.read-adam",
+  "unitId": "unit.papers",
+  "nodeId": "node.read-adam",
+  "metadata": {
+    "title": "Reading: Adam",
+    "summary": "Six lines that train most large models.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.memory-of-squares"
+  ],
+  "objectives": [
+    {
+      "id": "objective.read-adam-1",
+      "statement": "Read the update in “Adam: A Method for Stochastic Optimization”"
+    },
+    {
+      "id": "objective.read-adam-2",
+      "statement": "Follow one weight through the first move"
+    },
+    {
+      "id": "objective.read-adam-3",
+      "statement": "Say what each of its numbers is for"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.becomes",
+    "symbol.beta",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.epsilon",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.gradient-for",
+    "symbol.gradient",
+    "symbol.index",
+    "symbol.learning-rate",
+    "symbol.marks",
+    "symbol.minus",
+    "symbol.place-by-place",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root",
+    "symbol.theta-now",
+    "symbol.theta"
+  ],
+  "aiApplications": [
+    {
+      "title": "Training settings in papers",
+      "explanation": "Look for a section called “Training” or “Implementation details”. There you find the learning rate and both $\\beta$.",
+      "example": "“Attention Is All You Need” uses Adam too. Its learning rate first grows and then falls during the training."
+    }
+  ],
+  "bookSectionIds": [
+    "section.read-adam"
+  ],
+  "steps": [
+    {
+      "id": "step.paper",
+      "type": "story",
+      "prompt": "Six lines from the paper",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: g sub t becomes the gradient, for theta, of f sub t, open bracket, theta sub t minus 1, close bracket m sub t becomes beta sub 1 times m sub t minus 1 plus, open bracket, 1 minus beta sub 1, close bracket times g sub t v sub t becomes beta sub 2 times v sub t minus 1 plus, open bracket, 1 minus beta sub 2, close bracket times g sub t squared m hat sub t becomes m sub t over, open bracket, 1 minus beta sub 1 to the power of t, close bracket v hat sub t becomes v sub t over, open bracket, 1 minus beta sub 2 to the power of t, close bracket theta sub t becomes theta sub t minus 1 minus alpha times m hat sub t over, open bracket, the square root of v hat sub t plus epsilon, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "g_t \\leftarrow \\nabla_\\theta f_t(\\theta_{t-1})"
+          },
+          {
+            "latex": "m_t \\leftarrow \\beta_1 \\cdot m_{t-1} + (1 - \\beta_1) \\cdot g_t"
+          },
+          {
+            "latex": "v_t \\leftarrow \\beta_2 \\cdot v_{t-1} + (1 - \\beta_2) \\cdot g_t^2"
+          },
+          {
+            "latex": "\\hat{m}_t \\leftarrow m_t / (1 - \\beta_1^t)"
+          },
+          {
+            "latex": "\\hat{v}_t \\leftarrow v_t / (1 - \\beta_2^t)"
+          },
+          {
+            "latex": "\\theta_t \\leftarrow \\theta_{t-1} - \\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\epsilon)"
+          }
+        ],
+        "paper": {
+          "title": "Adam: A Method for Stochastic Optimization",
+          "by": "Kingma and Ba, 2014",
+          "place": "algorithm 1",
+          "url": "https://arxiv.org/abs/1412.6980"
+        }
+      },
+      "body": [
+        "A training program repeats these six lines, thousands of times. They stand in the paper as you see them here.",
+        "You know both memories already. So this is mostly a question of reading. Take the five questions."
+      ]
+    },
+    {
+      "id": "step.letters",
+      "type": "story",
+      "prompt": "What do the letters mean?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: theta sub t becomes theta sub t minus 1 minus alpha times m hat sub t over, open bracket, the square root of v hat sub t plus epsilon, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\theta_t \\leftarrow \\theta_{t-1} - \\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\epsilon)"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "f_t",
+            "meaning": "the loss of the batch at move $t$"
+          },
+          {
+            "latex": "\\alpha",
+            "meaning": "the learning rate, $0.001$ in the paper"
+          },
+          {
+            "latex": "\\beta_1, \\beta_2",
+            "meaning": "the kept shares, $0.9$ and $0.999$"
+          },
+          {
+            "latex": "\\epsilon",
+            "meaning": "a tiny number, $10^{-8}$"
+          }
+        ]
+      },
+      "body": [
+        "The paper lists its letters above the lines. $\\alpha$ is the learning rate here: another letter for $\\eta$.",
+        "$\\beta$ has a small number, because there are two of them: one for each memory. The hat means “corrected”."
+      ]
+    },
+    {
+      "id": "step.lines",
+      "type": "match-pairs",
+      "prompt": "Match each line with what it does.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "slope",
+          "left": "$g_t \\leftarrow \\nabla_\\theta f_t(\\theta_{t-1})$",
+          "right": "find the slopes"
+        },
+        {
+          "id": "memory",
+          "left": "$m_t \\leftarrow \\beta_1 \\cdot m_{t-1} + (1 - \\beta_1) \\cdot g_t$",
+          "right": "update a memory"
+        },
+        {
+          "id": "correct",
+          "left": "$\\hat{m}_t \\leftarrow m_t / (1 - \\beta_1^t)$",
+          "right": "repair the start at zero"
+        },
+        {
+          "id": "move",
+          "left": "$\\theta_t \\leftarrow \\theta_{t-1} - \\dots$",
+          "right": "move the weights"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "memory",
+          "rightPairId": "correct",
+          "feedback": {
+            "explanation": "A correction divides by a share. This line mixes old and new.",
+            "misconception": "You may have looked only for $\\beta$.",
+            "hint": "Which line has a mark on its left side?"
+          }
+        },
+        {
+          "leftPairId": "slope",
+          "rightPairId": "move",
+          "feedback": {
+            "explanation": "This line only finds out where it goes down.",
+            "misconception": "You may have seen the $\\theta$ on the right side.",
+            "hint": "Which letter stands on the left of the arrow?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "You may have looked only at the right sides.",
+        "hint": "What stands on the left of each arrow? That is what the line changes."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what lines do. Nothing is calculated."
+      },
+      "whyCorrect": "The left side says what a line changes: the slopes, a memory, a corrected value, or the weights."
+    },
+    {
+      "id": "step.shapes",
+      "type": "story",
+      "prompt": "Which shapes do they have?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: v sub t becomes beta sub 2 times v sub t minus 1 plus, open bracket, 1 minus beta sub 2, close bracket times g sub t squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "v_t \\leftarrow \\beta_2 \\cdot v_{t-1} + (1 - \\beta_2) \\cdot g_t^2"
+          }
+        ]
+      },
+      "body": [
+        "$\\theta$ is a list with all weights. So $g$, $m$ and $v$ are lists of the same length: one entry for each weight.",
+        "Everything happens place by place. The paper says that $g_t^2$ means $g_t \\odot g_t$. So for each weight, the program must also store two memories."
+      ]
+    },
+    {
+      "id": "step.stored",
+      "type": "fill-number",
+      "prompt": "A model has $20$ million weights. How many million numbers do the lists $\\theta$, $m$ and $v$ hold together?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 60,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 40,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That counts only two of the lists.",
+            "misconception": "You may have forgotten the weights or one memory.",
+            "hint": "How many lists are named?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is one list.",
+            "misconception": "You may have thought that the memories are single numbers.",
+            "hint": "How many entries does $m$ have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 22,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here each memory is one number, or one million.",
+            "misconception": "You may have thought that the memories are shorter than $\\theta$.",
+            "hint": "How many entries does $m$ have?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number.",
+        "misconception": "Each list has one entry for each weight.",
+        "hint": "How many lists are there, and how long is each one?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 20,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 60,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Three lists with $20$ million entries each. This is why training needs much more memory than using a model."
+    },
+    {
+      "id": "step.order",
+      "type": "tap-build",
+      "prompt": "Say it in words. Build the order of one move.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "tokens": [
+        {
+          "id": "slope",
+          "label": "find the slope"
+        },
+        {
+          "id": "memories",
+          "label": "update both memories"
+        },
+        {
+          "id": "correct",
+          "label": "correct both"
+        },
+        {
+          "id": "move",
+          "label": "move the weight"
+        },
+        {
+          "id": "square",
+          "label": "square the weight"
+        }
+      ],
+      "answers": [
+        [
+          "slope",
+          "memories",
+          "correct",
+          "move"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "memories",
+            "slope",
+            "correct",
+            "move"
+          ],
+          "feedback": {
+            "explanation": "The memories need the new slope.",
+            "misconception": "You may have started with the longest line.",
+            "hint": "What must be known before something can be mixed in?"
+          }
+        },
+        {
+          "order": [
+            "slope",
+            "correct",
+            "memories",
+            "move"
+          ],
+          "feedback": {
+            "explanation": "The new slope has to be in the memories first.",
+            "misconception": "You may have thought that the correction repairs the slope.",
+            "hint": "What is corrected?"
+          }
+        },
+        {
+          "order": [
+            "slope",
+            "memories",
+            "correct",
+            "move",
+            "square"
+          ],
+          "feedback": {
+            "explanation": "The slope is squared, not the weight, and that belongs to a memory.",
+            "misconception": "You may have looked for a place for each piece.",
+            "hint": "Which piece does not stand in the paper?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the order.",
+        "misconception": "One of the pieces does not belong to Adam.",
+        "hint": "Go through the six lines from top to bottom."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for an order. Nothing is calculated."
+      },
+      "whyCorrect": "Slope, memories, correction, move. Then the next batch comes."
+    },
+    {
+      "id": "step.numbers",
+      "type": "story",
+      "prompt": "Try small numbers: the first move",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t becomes m sub t over, open bracket, 1 minus beta sub 1 to the power of t, close bracket v hat sub t becomes v sub t over, open bracket, 1 minus beta sub 2 to the power of t, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t \\leftarrow m_t / (1 - \\beta_1^t)"
+          },
+          {
+            "latex": "\\hat{v}_t \\leftarrow v_t / (1 - \\beta_2^t)"
+          }
+        ]
+      },
+      "body": [
+        "Take the slope $4$ at the first move. $m_1 = 0.1 \\cdot 4 = 0.4$, and $v_1 = 0.001 \\cdot 16 = 0.016$.",
+        "Corrected: $0.4$ divided by $0.1$ is $4$, and $0.016$ divided by $0.001$ is $16$. The root of $16$ is $4$.",
+        "So the weight moves by $\\alpha \\cdot \\frac{4}{4} = \\alpha$. The tiny $\\epsilon$ changes nothing that you could see."
+      ]
+    },
+    {
+      "id": "step.first",
+      "type": "fill-number",
+      "prompt": "The slope of a weight is $-300$ at the first move. $\\alpha$ is $0.001$. The weight is $2$ before the move. What is it afterwards? Leave out $\\epsilon$.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2001,
+        "den": 1000
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1999,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "Here the move went the wrong way.",
+            "misconception": "You may have lost one of two minus signs.",
+            "hint": "The slope is negative. In which direction does the loss fall?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "That is the plain move with the slope $300$.",
+            "misconception": "You may have used the rule without the memories.",
+            "hint": "What is $\\hat{m}$ divided by $\\sqrt{\\hat{v}}$ at the first move?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The weight does move.",
+            "misconception": "You may have thought that the change is too small to count.",
+            "hint": "How large is the first move for each weight?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "At the first move, the size of the slope does not matter.",
+        "hint": "What is $-300$ divided by the root of $300^2$? Multiply by $\\alpha$, then take it away from $2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1000
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": -300,
+                  "den": 1
+                },
+                "right": {
+                  "op": "sqrt",
+                  "arg": {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": -300,
+                      "den": 1
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2001,
+          "den": 1000
+        }
+      },
+      "whyCorrect": "$\\hat{m}$ divided by $\\sqrt{\\hat{v}}$ is $-1$. $2 + 0.001$ is $2.001$."
+    },
+    {
+      "id": "step.later",
+      "type": "fill-number",
+      "prompt": "Later in the training, a weight is $1$, with $\\hat{m}_t = 6$ and $\\hat{v}_t = 9$. The learning rate is $\\alpha = 0.01$. What is the weight after this move? Leave out $\\epsilon$.",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: theta sub t becomes theta sub t minus 1 minus alpha times m hat sub t over, open bracket, the square root of v hat sub t plus epsilon, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\theta_t \\leftarrow \\theta_{t-1} - \\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\epsilon)"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 49,
+        "den": 50
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 51,
+            "den": 50
+          },
+          "feedback": {
+            "explanation": "Here the move was added.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "Which sign stands in front of $\\alpha$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 47,
+            "den": 50
+          },
+          "feedback": {
+            "explanation": "Here $0.01$ was multiplied by $6$ only.",
+            "misconception": "You may have left out the part below the line.",
+            "hint": "What is $6$ divided by $\\sqrt{9}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 50
+          },
+          "feedback": {
+            "explanation": "$0.02$ is the size of the move.",
+            "misconception": "You may have forgotten the old weight.",
+            "hint": "From which number is the move taken away?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new weight.",
+        "misconception": "You may have left out the root.",
+        "hint": "Divide $6$ by $\\sqrt{9}$. Multiply by $\\alpha$. Take this away from $1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 100
+              },
+              {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                "right": {
+                  "op": "sqrt",
+                  "arg": {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 49,
+          "den": 50
+        }
+      },
+      "whyCorrect": "$\\frac{6}{3}$ is $2$, and $1 - 0.02$ is $0.98$."
+    },
+    {
+      "id": "step.epsilon",
+      "type": "mcq",
+      "prompt": "Why is $\\epsilon$ there?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: theta sub t becomes theta sub t minus 1 minus alpha times m hat sub t over, open bracket, the square root of v hat sub t plus epsilon, close bracket. Marked is: epsilon.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\theta_t \\leftarrow \\theta_{t-1} - \\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\boxed{\\epsilon})"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "faster",
+          "label": "It makes the moves larger.",
+          "correct": false,
+          "feedback": {
+            "explanation": "It makes the lower part larger, so the move gets a bit smaller.",
+            "misconception": "You may have thought that adding always makes more.",
+            "hint": "What if all slopes of a weight were $0$ up to now?"
+          }
+        },
+        {
+          "id": "noise",
+          "label": "It adds a bit of chance to the training.",
+          "correct": false,
+          "feedback": {
+            "explanation": "It is a fixed number.",
+            "misconception": "You may have thought of $\\epsilon$ as noise.",
+            "hint": "What if all slopes of a weight were $0$ up to now?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "So that nobody divides by zero.",
+          "correct": true
+        },
+        {
+          "id": "start",
+          "label": "It repairs the start at zero.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The hats do that.",
+            "misconception": "You may have mixed up two repairs.",
+            "hint": "What if all slopes of a weight were $0$ up to now?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a part is for. Nothing is calculated."
+      },
+      "whyCorrect": "If the slopes of a weight were always $0$, then $\\hat{v}$ is $0$ too, and the root would be $0$."
+    },
+    {
+      "id": "step.power",
+      "type": "fill-number",
+      "prompt": "What is $\\beta_1^2$ in the line of $\\hat{m}_t$ for $t = 2$, with $\\beta_1 = 0.9$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t becomes m sub t over, open bracket, 1 minus beta sub 1 to the power of t, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t \\leftarrow m_t / (1 - \\beta_1^t)"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 81,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "$1.8$ is $2 \\cdot 0.9$.",
+            "misconception": "You may have multiplied by $t$.",
+            "hint": "What does a raised number at a plain number mean?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "Then $t$ would be only a label.",
+            "misconception": "You may have read both small numbers as labels.",
+            "hint": "What does the paper say about $t$: is it used for counting moves?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 999,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.999$ is $\\beta_2$.",
+            "misconception": "You may have read the $2$ as the number of the memory.",
+            "hint": "Where does the number of the memory stand: above or below?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number.",
+        "misconception": "The lower $1$ is a label, and the upper $2$ is a power.",
+        "hint": "Multiply $0.9$ by itself."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "rat",
+            "num": 9,
+            "den": 10
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 81,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$0.9 \\cdot 0.9$ is $0.81$. The paper says itself that $t$ is a power here."
+    },
+    {
+      "id": "step.purpose",
+      "type": "story",
+      "prompt": "What is it for?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: theta sub t becomes theta sub t minus 1 minus alpha times m hat sub t over, open bracket, the square root of v hat sub t plus epsilon, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\theta_t \\leftarrow \\theta_{t-1} - \\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\epsilon)"
+          }
+        ]
+      },
+      "body": [
+        "Adam gives each weight a move of a fitting size, in a direction that is not too shaky. People need less time to find a good learning rate.",
+        "Many papers have only half a sentence about it: “We use Adam with $\\beta_1 = 0.9$ and $\\beta_2 = 0.98$.” Now you know what these two numbers do."
+      ]
+    }
+  ]
+}
