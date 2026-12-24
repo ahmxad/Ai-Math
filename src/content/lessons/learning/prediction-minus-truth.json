@@ -723,7 +723,7 @@
           "correct": false,
           "feedback": {
             "explanation": "Here the push is $1 - 0.5 = 0.5$.",
-            "misconception": "You may have thought that a close race gives the strongest push.",
+            "misconception": "You may have thought that two almost equal chances give the strongest push.",
             "hint": "The push is what is missing to $1$. Where is that the largest?"
           }
         },
@@ -797,8 +797,9 @@
         ]
       },
       "body": [
-        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ and $-1$. That is the strongest push there is.",
-        "With the squared error after a softmax, a model that is sure and wrong would learn slowly. Far out softmax is flat, like the sigmoid. This is one reason why people use the cross-entropy."
+        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ for the wrong word and $-1$ for the right one. That is the strongest push there is.",
+        "Far out softmax is almost flat, like the sigmoid. In a chain the slopes are multiplied. So with the squared error the slope would be almost $0$ here, and learning would be slow.",
+        "The cross-entropy has a log. For a tiny chance the slope of the log is very large. This makes up for the flat softmax."
       ]
     },
     {
@@ -882,7 +883,7 @@
       },
       "body": [
         "Where does the rule $p_i - y_i$ come from? Say the first word is the right one. Its chance $p_1$ is $e^{s_1}$ over the sum of all powers. The loss is $-\\log p_1$.",
-        "The log of a fraction is a difference: $\\log p_1 = \\log e^{s_1} - \\log \\sum_j e^{s_j}$. And $\\log e^{s_1}$ is $s_1$.",
+        "The log of a fraction is a difference: $\\log p_1 = \\log e^{s_1} - \\log \\sum_j e^{s_j}$. And $\\log e^{s_1}$ is $s_1$. So $\\log p_1 = s_1 - \\log \\sum_j e^{s_j}$.",
         "The minus in front of $\\log p_1$ turns both signs around. So the loss has two parts: minus the score, plus the log of the sum. The picture shows them for one other word with the score $0$."
       ],
       "latex": "L = -s_1 + \\log \\sum_j e^{s_j}"
@@ -927,9 +928,9 @@
         }
       },
       "body": [
-        "Take the second part alone. The chain rule says: one over the sum, times the slope of the sum.",
+        "Take the second part alone. The log gives one over the sum. The chain rule multiplies this by the slope of the sum.",
         "When $s_1$ grows, only $e^{s_1}$ changes in the sum, and $e^{s_1}$ is its own slope. So we get $e^{s_1}$ over the sum. That is the chance $p_1$.",
-        "Move the point. The picture has one other word with the score $0$. The slope is always the chance of the first word: $0.5$ at the score $0$, and close to $1$ far to the right."
+        "Move the ball. The picture has one other word with the score $0$. The slope is always the chance of the first word: $0.5$ at the score $0$, and close to $1$ far to the right."
       ],
       "latex": "\\frac{e^{s_1}}{\\sum_j e^{s_j}} = p_1"
     },
