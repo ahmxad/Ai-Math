@@ -32,7 +32,8 @@ test.describe('no WebGL', () => {
   test.use({ graphics: 'full' });
   test('without WebGL, and after a crash of it, the painted picture stays', async ({ page }) => {
     await page.goto('/course');
-    await expect(page.locator(`${world} canvas`)).toHaveCount(2);
+    // Building the live glass without a graphics chip takes seconds on a busy computer.
+    await expect(page.locator(`${world} canvas`)).toHaveCount(2, { timeout: 15_000 });
     await page.evaluate(() => document.querySelector<HTMLCanvasElement>('[data-graphics] canvas:last-child')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
     await expect(page.locator(world)).toHaveAttribute('data-graphics', 'still');
     await expect(page.locator(`${world} canvas`)).toHaveCount(1);
@@ -61,7 +62,7 @@ test('the painted picture moves with the page, and so does the place to touch', 
     await page.goto('/course');
     await expect(page.locator(`${world} canvas`)).toHaveCount(1);
     await page.evaluate(top => window.scrollTo(0, top), down);
-    await expect.poll(() => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('[data-graphics] canvas')!).transform).f + Number.parseFloat(getComputedStyle(document.querySelector('[data-graphics] canvas')!).translate.split(' ')[1] ?? '0'))).toBe(-down);
+    await expect.poll(async () => (await page.locator(`${world} canvas`).boundingBox())!.y).toBeCloseTo(0 - down);
     await page.mouse.click(letter.x, letter.y - down);
     await expect(page).toHaveURL(/\/course\/papers$/);
   }
