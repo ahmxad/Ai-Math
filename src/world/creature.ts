@@ -24,7 +24,7 @@ float form(float i,vec3 p){
  vec3 b=q;b.yz*=r2(-1.05);b.xz*=r2(T*.3);d=sm(d,length(vec2(length(b.xz)-1.06,b.y))-.06,.12);return d*.62;}
 // The loops here and below are for the compiler: it would copy all eight bodies to every place that calls them, and need seconds for it.
 // \`min(STEPS,0)\` is always 0, but the compiler does not know that and leaves the loop alone.
-float map(vec3 p){ p/=1.+.03*sin(T*1.6)+.10*J; float i=floor(L),f=smoothstep(0.,1.,L-i),d=0.; for(int k=min(STEPS,0);k<2;k++){ float part=k==0?1.-f:f; if(part>.001) d+=part*form(i+float(k),p); } if(J>.01)d-=.12*J*spk(p/max(length(p),.01),9.); return d; }
+float map(vec3 p){ p/=1.+.03*sin(T*1.6)+.10*J; float i=floor(L),f=smoothstep(0.,1.,L-i),d=0.; for(int k=min(STEPS,0);k<2;k++){ float part=k==0?1.-f:f; if(part>.001) d+=part*form(i+float(k),p); } if(J>.01)d-=.06*J*spk(p/max(length(p),.01),9.); return d; }
 vec3 env(vec3 r){ float u=r.y*.5+.5; vec3 c=DAY>.5?mix(mix(vec3(.93,.95,.95),G,.22),mix(vec3(.36,.44,.47),G,.25),smoothstep(.10,.62,u)):mix(G*.42,vec3(.012),smoothstep(.05,.55,u));
  c+=vec3(1.,.97,.9)*smoothstep(.70,.79,r.y+.12*sin(r.x*3.+1.))*smoothstep(1.03,.9,r.y)*1.3;
  c+=vec3(1.)*smoothstep(.07,0.,abs(r.x+.62+.12*r.y))*smoothstep(.0,.4,r.y); c+=F*1.1*smoothstep(.13,0.,abs(r.x-.70))*smoothstep(-.05,.35,r.y); return c; }
@@ -37,7 +37,7 @@ void main(){ vec2 w=(gl_FragCoord.xy/R*2.-1.)*1.62; o=vec4(0.); if(length(w)>1.6
  vec3 film=.5+.5*cos(6.283*(vec3(0.,.33,.67)+f*1.1+n.y*.35+n.x*.2+T*.04)); vec3 c=env(r);
  if(DAY>.5) c=mix(c,film*.75+G*.25,f*.55);
  else { float hot=pow(max(n.z,0.),1.5); vec3 fire=mix(G,vec3(1.,.96,.88),.25+.6*hot); c=fire*(.42+.62*hot)+c*.62+film*f*.35+F*f*.30; c*=mix(.45,1.,AWAKE); }
- float open=AWAKE*mix(1.,.06,step(.972,fract(T*.23)));
+ float open=AWAKE*mix(1.,.06,step(.972,fract(T*.23))*step(J,.1));
  for(int k=0;k<2;k++){ vec2 q=w-vec2(0.,.08)-vec2(k==0?-.21:.21,0.)-E*min(1.,1./max(length(E),.01))*.055; float ball=length(q*vec2(1.25,.80/max(open,.07)))-.125, m=1.-smoothstep(-.015,.015,ball);
   vec3 eye=vec3(.015,.025,.03)+F*.22*smoothstep(.02,-.10,length(q-vec2(.0,-.075))-.05); eye=mix(eye,vec3(1.),(1.-smoothstep(-.012,.012,length(q-vec2(-.032,.052))-.034))*step(.3,open)); c=mix(c,eye,m); }
  o=vec4(min(c,vec3(1.))*a,a); }`;

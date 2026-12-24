@@ -74,7 +74,7 @@ function galaxyAt(share: number, isOther: boolean, chance: () => number): Vec {
   const [x, y] = [Math.cos(turn) * reach + 0.06 * wild(), Math.sin(turn) * reach + 0.06 * wild()];
   // The disc is tilted, so its lower half is nearer. A few pieces fly close past the eye.
   const near = chance() < 0.02 ? 0.35 + 0.2 * chance() : 0;
-  return [0.95 * x + 0.12 * y, 0.52 * y - 0.18 * x, -0.8 * y + 0.05 * wild() + near];
+  return [0.95 * x + 0.12 * y, 0.46 * y - 0.16 * x, -0.8 * y + 0.05 * wild() + near];
 }
 /**
  * A texture of 64 by 96. For each shard its place, depth and seed; 32 rows later the way it drifts; and 32 rows later its place in the galaxy. The last

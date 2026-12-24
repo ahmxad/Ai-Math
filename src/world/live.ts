@@ -222,6 +222,7 @@ export class Live {
       gl.uniform1f(this.at(p, 'T'), shot.time);
       gl.uniform1f(this.at(p, 'DRIFT'), pose.drift);
       gl.uniform1f(this.at(p, 'GALAXY'), pose.galaxy);
+      gl.uniform1f(this.at(p, 'HEAT'), shot.heat);
       gl.uniform1f(this.at(p, 'STORM'), pose.storm);
       gl.uniform3fv(this.at(p, 'LAMP'), lamp);
       gl.uniform3fv(this.at(p, 'TINT'), colours.tints.flat());
@@ -290,7 +291,6 @@ export class Live {
     common(p, width, height);
     gl.uniform1f(this.at(p, 'CAST'), 0);
     gl.uniform1f(this.at(p, 'RICH'), rich);
-    gl.uniform1f(this.at(p, 'HEAT'), shot.heat);
     gl.uniform4fv(this.at(p, 'FIRE'), shot.fire);
     gl.uniform3fv(this.at(p, 'QUIET'), shot.quiet);
     this.bind(p, 'BEHIND', targets.behind.texture, 2);
@@ -312,7 +312,7 @@ export class Live {
     // 4. What burns has a glow around it.
     if (rich > 0 && !day) {
       const blur = (from: Target, to: Target, w: number, h: number, dx: number, dy: number, cut: number) => {
-        this.resize(to, w, h);
+        this.resize(to, w, h, to === targets.bloom);
         gl.bindFramebuffer(gl.FRAMEBUFFER, to.frame);
         gl.viewport(0, 0, w, h);
         const p = this.use('blur');
@@ -325,6 +325,9 @@ export class Live {
       const [w, h] = [Math.max(8, Math.round(screen.width / 3)), Math.max(8, Math.round(screen.height / 3))];
       blur(targets.scene, targets.half, w, h, 1.2, 0, 0.55);
       blur(targets.half, targets.bloom, w, h, 0, 1.2, 0);
+      // The next picture is four times smaller. Without smaller copies in between it would skip pixels, and a grid would be seen.
+      gl.bindTexture(gl.TEXTURE_2D, targets.bloom.texture);
+      gl.generateMipmap(gl.TEXTURE_2D);
       blur(targets.bloom, targets.half2, w >> 2, h >> 2, 1.4, 0, 0);
       blur(targets.half2, targets.bloom2, w >> 2, h >> 2, 0, 1.4, 0);
     }
@@ -347,7 +350,8 @@ export class Live {
       ring(0.9, -0.42);
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n;
-        if (i > 1) corners.push(first, first + i - 1, first + i);
+        // The front, and the back: a piece that has turned away would be an open shell without it.
+        if (i > 1) for (const side of [first, first + 2 * n]) corners.push(side, side + i - 1, side + i);
         for (const base of [0, n]) corners.push(first + base + i, first + base + n + i, first + base + j, first + base + j, first + base + n + i, first + base + n + j);
       }
       first += n * 3;

@@ -113,8 +113,11 @@ export function paint(
     // The slanted rim: light on one side, a breath of the other colour of the glass on the other.
     outline(c, shard, 0.88);
     c.lineWidth = Math.min(1.4, Math.max(0.4, unit * 0.004));
+    // From far away many lines would turn a letter into a net.
+    c.globalAlpha = 1 - 0.55 * far * lit;
     c.strokeStyle = !isDay && lit > 0.5 && seed < 0.88 ? css(mix(tint, ground, 0.5), show * 0.7) : seed > 0.45 ? css(mix(mix(pale, tint, lit), WHITE, 0.3 + 0.42 * lit), show * (0.42 + 0.2 * lit)) : css(mix(mix(pale, tint, Math.max(lit, isDay ? 0.7 : 0)), flash, 0.35 * lit), show * (0.4 + 0.16 * lit));
     c.stroke();
+    c.globalAlpha = 1;
   }
   // The buttons on top stand on calmer ground, as in the live glass.
   const top = c.createLinearGradient(0, 0, 0, screen.height * 0.1);
