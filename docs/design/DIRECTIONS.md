@@ -33,3 +33,32 @@ Each shows the same three moments with the real content: Today, the level "Vecto
 | dive | Depth is error, and learning is sinking to the lowest place |
 | tiles | Two small tiles and one rule fill an endless plane |
 | note | A banknote, engraved with nothing but functions |
+
+## What three hostile reviewers said
+
+Three fresh AI reviewers played a famous art director, a tired beginner with a cheap phone, and a mathematician. Places from 1 to 9:
+
+| World | Beginner | Art director | Mathematician | |
+|---|---|---|---|---|
+| loom | 6 | 1 | 1 | rebuilt |
+| shadow | 7 | 2 | 2 | rebuilt |
+| line | 1 | 3 | 3 | rebuilt |
+| pebbles | 4 | 4 | 6 | dead: no negative numbers, no fractions, and sand under the words |
+| tiles | 2 | 5 | 7 | dead: teaches only itself |
+| movement | 5 | 6 | 4 | dead: a cliché, and its wheels calculate nothing |
+| dive | 3 | 7 | 5 | dead: "you are sinking" is the wrong feeling, and deep was both good and bad |
+| note | 8 | 8 | 9 | dead: about money |
+| ferro | 9 | 9 | 8 | dead: nobody can count black on black, and it cannot show a sign |
+
+**What was wrong with all nine:** "the same app with a different picture in the hole". The same three layers, a button at the bottom, a keypad. The picture gave
+the answer away, a right answer changed nothing, and only the mistake 17 had a picture.
+
+## Rules for the three rebuilds
+
+1. Take the picture away. If a working app is left, it failed.
+2. Take the words out of the question. If a stranger cannot tell right from wrong, it failed.
+3. The learner answers in the picture, and the picture does not show the answer first.
+4. Every wrong number gets a true picture, not only 17.
+5. The same idea must hold for the next question, [2, −1, 4] · [3, 5, −2] = −7.
+6. The three share no layout, no colour and no way of moving.
+7. At rest, everything is still.

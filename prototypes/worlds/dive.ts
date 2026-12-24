@@ -1,0 +1,31 @@
+/** DIVE. One idea: depth is error. The sea floor is a real loss, and learning is sinking to its lowest place. */
+import { DONE, goalLeft, judge, level, lessons, next, U, V } from '../shared/content.ts';
+import { el, keypad, loop, Shader, Spring, style, type MakeWorld, type Moment } from '../shared/kit.ts';
+const FRAG = `
+uniform float Z,X,L,G; 
+float h1(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);} float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float loss(vec2 p){ return .11*dot(p-vec2(.4,.6),p-vec2(.4,.6))+.34*sin(p.x*1.7)*cos(p.y*1.4)+.10*sin(p.x*4.1+p.y*2.); }
+void main(){ vec2 s=(gl_FragCoord.xy-.5*R)/R.x; float depth=Z; vec3 top=mix(vec3(.35,.93,.86),vec3(.0,.03,.09),smoothstep(0.,1.,depth)), low=mix(vec3(.02,.42,.62),vec3(.0,.005,.03),smoothstep(0.,1.,depth));
+ vec3 c=mix(low,top,clamp(s.y*.45+.5,0.,1.)); float ray=0.; for(int i=0;i<4;i++){float f=float(i); ray+=smoothstep(.55,1.,n2(vec2((s.x+s.y*.28)*(3.+f*2.)+f*9.+T*.06,T*.08+f)));} c+=ray*.10*(1.-depth)*smoothstep(-1.,1.,s.y);
+ vec3 ro=vec3(.4+.7*sin(T*.05),3.1,-2.6), rd=normalize(vec3(s.x,s.y-.62,.95)); float t=0.; float hit=0.; vec3 p;
+ for(int i=0;i<60;i++){p=ro+rd*t; float d=p.y-loss(p.xz)*1.25+.2; if(d<.01*t){hit=1.;break;} t+=d*.55; if(t>16.)break;}
+ if(hit>.5&&L<.99){ vec2 e=vec2(.02,0.); vec3 n=normalize(vec3(loss(p.xz-e.xy)-loss(p.xz+e.xy),2.*e.x,loss(p.xz-e.yx)-loss(p.xz+e.yx))); float l=loss(p.xz); float line=abs(fract(l*7.)-.5); float w=fwidth(l*7.); float iso=1.-smoothstep(w*.7,w*1.8,.5-line);
+  vec3 g=mix(vec3(.02,.10,.16),vec3(.05,.35,.38),max(n.y,0.)*.6)*(1.1-depth*.6); g+=iso*vec3(.2,1.,.8)*.55*exp(-t*.14); vec2 b=vec2(.95,.75); float glow=exp(-9.*dot(p.xz-b,p.xz-b)); g+=vec3(1.,.55,.15)*glow*2.; c=mix(c*.6,g,exp(-t*.13)); }
+ for(int i=0;i<3;i++){ float f=float(i); vec2 q=s*(9.+f*8.)+vec2(T*.12,T*(.25+f*.1)); vec2 id=floor(q); vec2 r=fract(q)-.5-(vec2(h1(id),h1(id+7.))-.5)*.7; c+=smoothstep(.09,.0,length(r))*.35*h1(id+3.)*vec3(.7,1.,.95); }
+ if(L>.01){ // glowing creatures: 3x1 and 2x5, or crossed
+  vec2 a=G<.5?vec2(3.,1.):vec2(3.,5.),b=G<.5?vec2(2.,5.):vec2(2.,1.); float k=.105; vec2 q=(s-vec2(-.37,.36))/vec2(k,-k),i=clamp(floor(q+.5),vec2(0.),a-1.); vec2 w=.10*vec2(sin(T+i.y*2.+i.x),cos(T*.8+i.x*2.)); float d=length(q-i-w); c+=L*vec3(1.,.42,.25)*(smoothstep(.30,.22,d)+.35*exp(-d*3.));
+  q=(s-vec2(.16,.36))/vec2(k,-k); i=clamp(floor(q+.5),vec2(0.),b-1.); w=.10*vec2(sin(T+i.y*2.+i.x),cos(T*.8+i.x*2.)); d=length(q-i-w); c+=L*vec3(.35,.95,1.)*(smoothstep(.30,.22,d)+.35*exp(-d*3.)); }
+ o=vec4(c,1.); }`;
+export const make: MakeWorld = (stage, go) => {
+  const off = style(`.div{position:absolute;inset:0;color:#eafffb;font:500 18px/1.36 Recursive,sans-serif;background:#02101c}.div section{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s;pointer-events:none}.div section>*{pointer-events:auto}.div[data-at=today] .t,.div[data-at=level] .l,.div[data-at=lesson] .s{opacity:1;visibility:visible}
+  .div h1{font:750 41px/1 Recursive;letter-spacing:-.03em}.div .go{width:100%;height:62px;background:#ff9d3c;color:#1b0d00;font:750 20px Recursive;border-radius:31px}.div .foot{position:absolute;left:22px;right:22px;bottom:24px}
+  .div .dep{display:flex;gap:14px;width:100%;min-height:60px;text-align:left;font-weight:700;align-items:center}.div .dep i{font-style:normal;font-weight:400;width:58px;opacity:.85}.div .keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.div .key{height:50px;border-radius:25px;background:#0c3346;font:650 21px Recursive}.div .key:last-child{background:#ff9d3c;color:#1b0d00;font-size:14px}.div .x{position:absolute;right:6px;top:6px;width:48px;height:48px;font-size:27px;z-index:1}`);
+  const say = el('p', { role: 'status', style: 'min-height:72px' }, 'Three lights once, two lights five times. How many glow?'), answer = el('output', { 'aria-label': 'Your answer', style: 'display:block;height:54px;font:750 48px/1 Recursive' }, ''); let cross = 0;
+  const root = el('div', { class: 'div' },
+    el('section', { class: 't' }, el('div', { style: 'position:absolute;left:22px;right:22px;top:30px' }, el('p', {}, `Depth ${DONE} of ${lessons.length}`), el('h1', { style: 'margin-top:6px' }, next.title), el('p', { style: 'margin-top:8px' }, next.summary)), el('div', { class: 'foot' }, el('p', { style: 'margin-bottom:12px' }, `The Attention paper lies ${goalLeft} lessons deeper. `, el('button', { style: 'text-decoration:underline;min-height:0', onclick: () => go('level') }, 'Look down')), el('button', { class: 'go', onclick: () => go('lesson') }, `Dive, ${next.minutes} minutes`))),
+    el('section', { class: 'l' }, el('button', { class: 'x', 'aria-label': 'Back', onclick: () => go('today') }, '×'), el('h1', { style: 'position:absolute;left:22px;right:60px;top:30px' }, level.title), el('div', { style: 'position:absolute;left:22px;right:22px;top:20%' }, ...level.parts.map(p => el('button', { class: 'dep', onclick: () => go('lesson') }, el('i', {}, String(p.lessons[0]!.index)), p.title)))),
+    el('section', { class: 's' }, el('button', { class: 'x', 'aria-label': 'Close the lesson', onclick: () => go('today') }, '×'), el('h1', { style: 'position:absolute;left:22px;right:40px;top:30px;font-size:33px' }, 'What is ', el('span', { class: 'm' }, `[${U.join(', ')}] · [${V.join(', ')}]`), '?'), el('div', { class: 'foot', style: 'left:16px;right:16px;bottom:18px' }, say, answer, keypad(t => { answer.textContent = t; }, value => { const { right, text, hint } = judge(value); say.textContent = right ? `That’s right. ${text}` : `Not yet. ${text} ${hint}`; cross = value === 17 ? 1 : 0; }))));
+  stage.append(root); const shader = new Shader(root, FRAG, { scale: 1.3 }); let moment: Moment = 'today'; const z = new Spring(0.3, 14), l = new Spring(0, 30);
+  const stop = loop((dt, time) => { z.target = { today: 0.28, level: 0.55, lesson: 0.95 }[moment]; l.target = moment === 'lesson' ? 1 : 0; shader.set('Z', z.step(dt)); shader.set('L', l.step(dt)); shader.set('G', cross); shader.draw(dt, time); });
+  return { show(m) { moment = m; root.dataset.at = m; if (m !== 'lesson') cross = 0; }, destroy() { stop(); off(); } };
+};
