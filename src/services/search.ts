@@ -30,10 +30,16 @@ const PAGES = [
   ['All lessons as a list', 'course map overview', links.allLessons],
 ] as const;
 const EMPTY = new Set('a the of is what to in does mean symbol with an and how do i work works'.split(' '));
+/** Signs that somebody can type or paste, as the words that their symbols are found by. */
+const SPOKEN: Readonly<Record<string, string>> = {
+  '%': 'percent', '=': 'equals', '+': 'plus', '−': 'minus', '<': 'less', '≤': 'less', '√': 'root', '∑': 'sum', '≈': 'about equal', '∇': 'gradient', '∂': 'partial',
+  '∈': '\\in', '∞': 'infinity', '·': 'times', '×': 'times', '⊙': 'place by place', 'α': 'alpha', 'β': 'beta', 'δ': 'delta', 'ε': 'epsilon', 'η': 'eta', 'θ': 'theta',
+  'μ': 'mu', 'σ': 'sigma',
+};
 const plain = (text: string) =>
   text
     .toLowerCase()
-    .replaceAll('%', ' percent ')
+    .replace(/./gu, sign => (SPOKEN[sign] ? ` ${SPOKEN[sign]} ` : sign))
     .normalize('NFKD')
     .replace(/[^\p{L}\p{N}\\ ]+/gu, ' ')
     .trim();
@@ -76,7 +82,8 @@ function score(asked: readonly string[], name: string, more: string): number {
 
 /** Everything in the app that fits these words, the best first. Signs can be described: “upside-down triangle”. */
 export function find({ symbols, lessons, map, words, chapters }: Curriculum, wanted: string): readonly Found[] {
-  const all = plain(wanted).split(/\s+/).filter(Boolean);
+  // A hyphen inside a word is no minus.
+  const all = plain(wanted.trim().replace(/^[-–]$/, '−')).split(/\s+/).filter(Boolean);
   // “a” alone is a search for the letter.
   const asked = all.some(word => !EMPTY.has(word)) ? all.filter(word => !EMPTY.has(word)) : all;
   if (asked.length === 0) return [];

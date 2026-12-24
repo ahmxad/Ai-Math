@@ -12,6 +12,12 @@ test('things are found by name, by how they look, and with a typing mistake', ()
   expect(names('night').join()).toContain('Page: Colours');
 });
 
+test('a sign that is typed or pasted finds its symbol', () => {
+  const missing = ['=', '+', '-', '−', '<', '≤', '√', '∑', 'Σ', '≈', '∇', '∂', '∈', '∞', '·', '×', 'α', 'β', 'Δ', 'ε', 'η', 'θ', 'μ', 'σ', '⊙'].filter(sign => !find(curriculum, sign).some(({ kind }) => kind === 'Symbol'));
+  expect(missing).toEqual([]);
+  expect(find(curriculum, '=')[0]!.name).toBe('equals sign');
+});
+
 test('nothing is invented, and every hit leads to an address of the app', () => {
   expect(names('xylophone')).toEqual([]);
   expect(names('   ')).toEqual([]);
