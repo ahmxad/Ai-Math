@@ -7,8 +7,12 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 ## Now
 
 - **Stage:** 3, build the course. Levels 0 to 4 are merged and passed the whole gate.
-- **Next action:** wait for the user. Level 4 is reported; level 5 (gradient descent, softmax, cross-entropy), levels 6 and 7
-  and Stages 4 and 5 of [PLAN.md](../PLAN.md) are **not approved** yet. The plan wants a sample chapter of the textbook first.
+- **Next action:** level 5 (gradient descent, softmax, cross-entropy) on the branch `level-5`. It is approved. When it is finished:
+  report, then stop. Levels 6 and 7 and Stages 4 to 6 of [PLAN.md](../PLAN.md) are **not approved** yet. The plan wants a
+  sample chapter of the textbook first.
+- **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
+- **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
+  read something in the form it has now. So the beginner comes last, after solver and examiner are done.
 - **Feedback comes first:** the user tests three lessons on a phone. Their findings go before everything else.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
@@ -165,10 +169,13 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
     to the step before it; the feedback for -48 in `review-change` step 4 shows the whole
     calculation; option B and the last explanation of `backwards` step 9 could be more exact.
 
-## Known problems
+- **Bayes' rule and the last reading of levels 0 to 4.** `turn-it-around` in level 3: 11 steps with 5 questions, no new symbol, no new Lean rule.
+  - Solver: four rounds, every answer matched. Examiner: four rounds, no Critical and no High finding; all Medium ones are fixed.
+  - Beginner: fresh ones read all 103 lessons, and then the 18 lessons that changed. The last reading found no Medium one. Every page is read in the form it has now.
+  - Left on purpose, all Low: in `turn-it-around` step 10 the right choice is the only one without a number; `all-slopes-zero`
+    step 9 says "these directions" before it names any; `slope-at-a-place` step 5 asks how steep the curve is, and the answer has a sign.
 
-- Bayes' rule is not taught. `when-we-know` shows only that the two directions of a condition differ. Levels 4 to 6 do not need it.
-  It is a note in [BOOK-NOTES.md](BOOK-NOTES.md).
+## Known problems
 
 - Stopping a browser test run by hand can leave its server on the phone. The next run then ends at once with
   "http://localhost:4183 is already used". Find it there with `ss -ltnp` and end only that process.
