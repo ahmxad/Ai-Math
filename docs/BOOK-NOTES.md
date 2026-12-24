@@ -122,3 +122,27 @@ Written before this rule and longer already. Nothing noted.
 | One-hot lists | Label smoothing: a right answer that is not quite one |
 | Cross-entropy | Entropy, and the Kullback-Leibler divergence as the difference of both; perplexity |
 | Prediction minus truth | The proof for any number of words; the same rule for sigmoid with its cross-entropy |
+
+## Level 6, Attention
+
+| Section | Needs more depth |
+|---|---|
+| Tokens | How a tokenizer is made (byte pair encoding); why spelling and long numbers are hard for a model |
+| The next token | Models that fill gaps instead of going on (BERT); beam search |
+| Embeddings | Famous examples of directions between words, and why they are often overstated |
+| Similar tokens | Bias that comes from the texts |
+| Places | The formula with sines and cosines; rotary positions |
+| Attention as shares | What pictures of attention can and cannot show |
+| Queries, keys and values | A worked example with d_k smaller than d; cross-attention for translation |
+| The table of scores | Cheaper forms: sliding windows; keeping keys and values while writing (KV cache) |
+| Dividing by the root | The variance of a product, with its proof; the slopes of softmax for the other scores: −pᵢpⱼ |
+| The mask | Padding for texts of different length in one batch |
+| Heads | Fewer keys than queries (grouped-query attention) |
+| Residual connections | The view of one long stream to which every part adds |
+| Layer norm | RMSNorm; batch norm and why it does not suit text |
+| The feed-forward layer | GELU and gated layers; mixture of experts |
+| Blocks | Why the norm first is easier to train; how depth and width are chosen |
+| Shapes | How batches add a third number to each shape |
+| The whole path | The complete model once on two pages, all tables with exact and rounded numbers |
+| The loss of a text | Perplexity; how the 146 weights would change in one step of training |
+| Writing | Drawing only from the most likely tokens (top-k, top-p) |
