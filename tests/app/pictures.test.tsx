@@ -105,6 +105,24 @@ test('an area is closed along the axis, below its own part of the curve', () => 
   expect(start![0]).toBeCloseTo(points[0]![0]!, 0);
 });
 
+test('an equation shows its letters, and links to its paper without loading anything', () => {
+  const visual = {
+    ...base,
+    interactive: false,
+    kind: 'equation',
+    lines: [{ latex: 'a = b' }, { latex: '+ \\boxed{c}' }],
+    letters: [{ latex: 'c', meaning: 'the last part' }],
+    paper: { title: 'A paper', by: 'Someone, 2020', place: 'equation (1)', url: 'https://arxiv.org/abs/0000.00000' },
+  } as const;
+  dispose = render(() => <Picture visual={visual} />, document.body);
+  expect(document.querySelector('[role=img]')!.getAttribute('aria-label')).toBe('What the picture shows');
+  expect(document.querySelectorAll('[role=img] [data-testid=formula-block]')).toHaveLength(2);
+  expect(document.querySelector('dd')!.textContent).toBe('the last part');
+  const link = document.querySelector('a')!;
+  expect([link.textContent, link.href, link.rel]).toEqual(['A paper', visual.paper.url, 'noopener noreferrer']);
+  expect(document.querySelectorAll('img, iframe, script')).toHaveLength(0);
+});
+
 test('a picture that is not interactive has no controls and gives nothing away', () => {
   dispose = render(() => <Picture visual={{ ...PICTURES[6]![0], interactive: false }} />, document.body);
   expect(document.querySelector('[role=img]')).not.toBeNull();

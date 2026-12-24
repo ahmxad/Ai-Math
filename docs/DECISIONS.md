@@ -112,3 +112,16 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **The last table is the embedding table again**, turned: the score of a token is its dot product with the final vector. The first
   transformer does the same, and it needs no new numbers.
 - **The picture kind `attention` was removed from the contract.** No lesson used it and the app never drew it.
+
+## Level 7, 2026-12-24
+
+- **The level starts from the papers.** The signs of eight papers were counted in their sources before the first lesson was planned, see
+  [PAPER-NOTATION.md](PAPER-NOTATION.md). The planned lesson for $\forall$ was dropped, because none of the papers uses the sign.
+- **An equation is a picture kind of its own** (`equation`): the equation, what the letters mean, and the paper with a link. The app loads
+  nothing from the link, it only opens it when tapped, and it says that this needs the internet.
+- **One equation is broken into lines by hand.** A long equation of a paper does not fit a phone, and a line that scrolls sideways hides its end.
+- **In the final review, help waits.** `help` opens only on request, and after a wrong answer the mix-up and the hint wait too. The explanation
+  still comes at once: a wrong answer without any reason would teach nothing.
+- **Quoted are only equations.** What the letters mean is said in the words of this course, never in sentences of a paper.
+- **The final review reads equation (14) of the diffusion paper.** It holds almost every sign of the level, no lesson shows it before, and it is
+  no equation about text, so the learner cannot answer from memory.

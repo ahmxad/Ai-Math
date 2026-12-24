@@ -142,6 +142,16 @@ export interface Matrix {
   readonly rows: readonly [readonly number[], ...(readonly number[])[]];
 }
 
+/** A published paper. The app only links to it: nothing is loaded from there. */
+export interface Paper {
+  readonly title: string;
+  /** Such as "Vaswani et al., 2017". */
+  readonly by: string;
+  /** Where the equation stands, such as "equation (1)". */
+  readonly place: string;
+  readonly url: `https://arxiv.org/abs/${string}`;
+}
+
 /** The whole vocabulary of the mini transformer. */
 export type MiniToken = 'Mia' | 'Tom' | 'calls' | 'helps' | '.';
 
@@ -288,6 +298,16 @@ export type VisualSpec = VisualBase &
         /** Without a column, the whole row is marked. */
         readonly selected?: { readonly row: number; readonly column?: number };
       }
+    | {
+        /** An equation to read. `\\boxed{...}` marks the part that the step is about. */
+        readonly kind: 'equation';
+        /** One equation, broken where a phone is too narrow for it. */
+        readonly lines: readonly [{ readonly latex: string }, ...{ readonly latex: string }[]];
+        /** What the letters stand for, as a paper says it around its equation. */
+        readonly letters?: readonly { readonly latex: string; readonly meaning: string }[];
+        /** Required when the equation is quoted. */
+        readonly paper?: Paper;
+      }
   );
 
 // ---------------------------------------------------------------- lesson steps
@@ -301,6 +321,8 @@ interface StepBase {
 /** Every question says why its answer is right, after a right answer and after showing it. */
 interface QuestionBase extends StepBase {
   readonly whyCorrect: string;
+  /** Opens only when the learner asks. After a wrong answer, its hint then also waits until it is asked for. */
+  readonly help?: string;
 }
 
 /** Explanation without a question. */

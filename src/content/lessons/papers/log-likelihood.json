@@ -1,0 +1,588 @@
+{
+  "id": "lesson.log-likelihood",
+  "unitId": "unit.papers",
+  "nodeId": "node.log-likelihood",
+  "metadata": {
+    "title": "How well does the model fit?",
+    "summary": "One number for all the data: the log-likelihood.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.under-the-e"
+  ],
+  "objectives": [
+    {
+      "id": "objective.log-likelihood-1",
+      "statement": "Work out the likelihood of a few examples"
+    },
+    {
+      "id": "objective.log-likelihood-2",
+      "statement": "Say why papers take the logarithm"
+    },
+    {
+      "id": "objective.log-likelihood-3",
+      "statement": "Read “maximum likelihood” and “negative log-likelihood”"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.arg-max",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.example-number",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.loss",
+    "symbol.marks",
+    "symbol.minus",
+    "symbol.model",
+    "symbol.product",
+    "symbol.sum",
+    "symbol.theta",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Training a language model",
+      "explanation": "“We train by maximum likelihood” is a common sentence in papers about language models.",
+      "example": "It says: the weights are moved so that the real next tokens get larger chances. That is the same as making the cross-entropy loss small."
+    }
+  ],
+  "bookSectionIds": [
+    "section.log-likelihood"
+  ],
+  "steps": [
+    {
+      "id": "step.coin",
+      "type": "story",
+      "prompt": "Which model fits?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "The model says: sun 0.8, rain 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "sun",
+            "probability": 0.8
+          },
+          {
+            "label": "rain",
+            "probability": 0.2
+          }
+        ]
+      },
+      "body": [
+        "A model says: sun has the chance $0.8$. Then you see three days: sun, sun, rain.",
+        "How well does the model fit these days? Work out which chance it gave to exactly this: $0.8 \\cdot 0.8 \\cdot 0.2 = 0.128$. The days are independent here."
+      ]
+    },
+    {
+      "id": "step.word",
+      "type": "story",
+      "prompt": "A word for this chance",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the product from i equals 1 to n of p sub theta of x number i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\prod_{i=1}^{n} p_\\theta(x^{(i)})"
+          }
+        ]
+      },
+      "body": [
+        "This number is called the likelihood. The data is fixed: it has happened. What you change is the model, so $\\theta$.",
+        "Read it aloud: the product, for i from one to n, of p theta of x i. A large likelihood says: under this model, the data is no surprise."
+      ]
+    },
+    {
+      "id": "step.other",
+      "type": "fill-number",
+      "prompt": "Another model says: sun $0.6$, rain $0.4$. Which likelihood does it give to sun, sun, rain?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "The model says: sun 0.6, rain 0.4.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "sun",
+            "probability": 0.6
+          },
+          {
+            "label": "rain",
+            "probability": 0.4
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 18,
+        "den": 125
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "A chance is never above $1$.",
+            "misconception": "You may have added.",
+            "hint": "What does $\\prod$ ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 27,
+            "den": 125
+          },
+          "feedback": {
+            "explanation": "That belongs to three days with sun.",
+            "misconception": "You may have counted the rain as sun.",
+            "hint": "Which chance does the model give to the third day?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 25
+          },
+          "feedback": {
+            "explanation": "That belongs to the two days with sun.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How many days are there?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the likelihood.",
+        "misconception": "Each day has a chance of its own.",
+        "hint": "Multiply the chances of all three days."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 10
+            },
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 10
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 10
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 18,
+          "den": 125
+        }
+      },
+      "whyCorrect": "$0.6 \\cdot 0.6 \\cdot 0.4$ is $0.144$. The first model had $0.128$, so this one fits a little better."
+    },
+    {
+      "id": "step.logs",
+      "type": "story",
+      "prompt": "Why the logarithm",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the sum from i equals 1 to n of log of p sub theta of x number i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sum_{i=1}^{n} \\log p_\\theta(x^{(i)})"
+          }
+        ]
+      },
+      "body": [
+        "With a million examples, the product becomes so small that a computer rounds it to $0$. The logarithm helps: it turns the product into a sum.",
+        "The result is called the log-likelihood. The best model stays the best one, because a larger number has a larger logarithm."
+      ]
+    },
+    {
+      "id": "step.log-two",
+      "type": "fill-number",
+      "prompt": "A model gives three examples the chances $\\frac{1}{2}$, $\\frac{1}{4}$ and $\\frac{1}{16}$. Take logarithms with base $2$. What is the log-likelihood?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The logarithm of a number below $1$ is negative.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "$2$ to which power is $\\frac{1}{4}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 128
+          },
+          "feedback": {
+            "explanation": "That is the likelihood without logarithm.",
+            "misconception": "You may have multiplied the chances.",
+            "hint": "What is $\\log_2$ of each chance?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -7,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "That is the mean of the three logarithms.",
+            "misconception": "You may have divided at the end.",
+            "hint": "Does the formula have a fraction in front?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the log-likelihood.",
+        "misconception": "Each example gives one logarithm.",
+        "hint": "Work out three logarithms with base $2$. Then add them."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 4
+              },
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 1,
+                "den": 16
+              },
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The logarithms are $-1$, $-2$ and $-4$."
+    },
+    {
+      "id": "step.maximum",
+      "type": "story",
+      "prompt": "Maximum likelihood",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: theta star equals the arg max, over theta, of the sum from i equals 1 to n of log of p sub theta of x number i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\theta^* = \\argmax_\\theta \\sum_{i=1}^{n} \\log p_\\theta(x^{(i)})"
+          }
+        ]
+      },
+      "body": [
+        "Now the goal: choose the weights that make the log-likelihood as large as possible. Papers call this maximum likelihood.",
+        "It means: choose the model for which the data is least surprising. All parts of this line are signs that you know."
+      ]
+    },
+    {
+      "id": "step.compare",
+      "type": "mcq",
+      "prompt": "Two models are tested on the same texts. Model A has the log-likelihood $-12$, model B has $-30$. Which one fits better?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 0, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 0
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "b",
+          "label": "Model B, because $30$ is more than $12$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The minus signs count.",
+            "misconception": "You may have compared the numbers without their signs.",
+            "hint": "Which number lies further to the right on the number line?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "Nobody can say, because both are below zero",
+          "correct": false,
+          "feedback": {
+            "explanation": "Logarithms of chances are never above zero.",
+            "misconception": "You may have thought that a good result must be positive.",
+            "hint": "Which chance has the logarithm $0$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Model A, because $-12$ is larger",
+          "correct": true
+        },
+        {
+          "id": "small",
+          "label": "Model B, because its loss is smaller",
+          "correct": false,
+          "feedback": {
+            "explanation": "A log-likelihood is no loss: here larger is better.",
+            "misconception": "You may have used the rule for losses.",
+            "hint": "What do you get when you put a minus sign in front of both?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which number is better. Nothing is calculated."
+      },
+      "whyCorrect": "$-12$ is larger than $-30$. Model A gave the texts larger chances."
+    },
+    {
+      "id": "step.negative",
+      "type": "story",
+      "prompt": "With a minus sign: a loss",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: L of theta equals negative 1 over n the sum from i equals 1 to n of log of p sub theta of x number i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "L(\\theta) = -\\frac{1}{n} \\sum_{i=1}^{n} \\log p_\\theta(x^{(i)})"
+          }
+        ]
+      },
+      "body": [
+        "Training makes a loss small. So a minus sign goes in front, and mostly the mean is taken. This is the negative log-likelihood, or NLL.",
+        "For a language model it is the cross-entropy loss that you know: the mean surprise about the right tokens."
+      ]
+    },
+    {
+      "id": "step.nll",
+      "type": "fill-number",
+      "prompt": "A text has $5$ tokens. Its log-likelihood is $-10$. What is the mean negative log-likelihood?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The minus sign in front turns the sign.",
+            "misconception": "You may have only divided.",
+            "hint": "What does “negative” ask for?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is not divided yet.",
+            "misconception": "You may have only turned the sign.",
+            "hint": "How many tokens share the sum?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 50,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here $10$ and $5$ were multiplied.",
+            "misconception": "You may have turned the fraction around.",
+            "hint": "What does $\\frac{1}{n}$ do?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean.",
+        "misconception": "Two things happen: the sign turns, and the sum is divided.",
+        "hint": "Turn the sign. Then divide by the number of tokens."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": -1,
+              "den": 5
+            },
+            {
+              "op": "rat",
+              "num": -10,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$10$ divided by $5$ is $2$: the mean surprise of a token."
+    },
+    {
+      "id": "step.names",
+      "type": "match-pairs",
+      "prompt": "Match each name with what it is.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "likelihood",
+          "left": "likelihood",
+          "right": "product of the chances"
+        },
+        {
+          "id": "log",
+          "left": "log-likelihood",
+          "right": "sum of the logarithms"
+        },
+        {
+          "id": "nll",
+          "left": "negative log-likelihood",
+          "right": "a loss: smaller is better"
+        },
+        {
+          "id": "ml",
+          "left": "maximum likelihood",
+          "right": "a goal: choose the best weights"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "likelihood",
+          "rightPairId": "log",
+          "feedback": {
+            "explanation": "A logarithm turns a product into a sum.",
+            "misconception": "You may have mixed up the first two.",
+            "hint": "Which name has “log” in it?"
+          }
+        },
+        {
+          "leftPairId": "nll",
+          "rightPairId": "ml",
+          "feedback": {
+            "explanation": "One of them is a number, the other one is a goal.",
+            "misconception": "You may have looked only at the word likelihood.",
+            "hint": "Which name says that something should become as large as possible?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "The four names sound alike.",
+        "hint": "Look for the extra word: log, negative or maximum."
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what names mean. Nothing is calculated."
+      },
+      "whyCorrect": "“Log” turns the product into a sum, “negative” makes a loss of it, and “maximum” is the goal."
+    }
+  ]
+}

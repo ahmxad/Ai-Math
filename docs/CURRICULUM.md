@@ -205,20 +205,37 @@ One mini transformer runs through the whole level. Each lesson adds one part. Wh
 
 ## Level 7. Papers (`unit.papers`)
 
+Planned from the notation of eight papers, see [PAPER-NOTATION.md](PAPER-NOTATION.md). The method of the first lesson
+comes back in every lesson: find what the letters mean, check the shapes, say it in words, try small numbers, ask what it is for.
+
 | Lesson | Idea | New symbol | AI |
 |---|---|---|---|
-| `how-to-read-a-formula` | Name, shape, aim: three passes over a formula | $:=$ | |
-| `for-all-in-a-set` | Sets | $\forall$ | |
-| `where-the-best-is` | The input that gives the most or the least, not the value itself | $\arg\max$ | Picking a word. Picking weights |
-| `under-the-e` | Expected value with its source written below | $\mathbb{E}_{x \sim p}$ | Losses in papers |
-| `far-apart` | Relative entropy: the extra surprise from using the wrong distribution. Swapping the two changes it, so it is no distance | $D_{\mathrm{KL}}$ | Learning from a larger model |
-| `how-it-grows` | Cost when the input grows | $\mathcal{O}$ | Why long texts are expensive |
-| `read-attention` | From "Attention Is All You Need" | | |
+| `five-questions` | A method for any formula, tried on one the learner knows | | Reading a paper |
+| `is-defined-as` | “Let”, “where”, “denotes”: the sentence around a formula says what the letters mean | $\coloneqq$ | Loss of a batch |
+| `small-letters` | Place, power, label, time, number of an example: five jobs for a small letter | $x^{(i)}$ | Training data |
+| `bold-letters` | Bold for lists and tables, thin for one number | $\mathbf{x}$ | A layer in a paper |
+| `shapes-in-papers` | Shapes out of a sentence, and which product can exist | | Two thin tables |
+| `sums-over-sets` | A sum over a set, two sums in a row, the size of a set | $\lvert S \rvert$ | Mean loss of a batch |
+| `everything-before` | All tokens before place $t$ | $x_{<t}$ | What a language model may see |
+| `which-length` | The squared length, and the small 2 | $\lVert x \rVert_2$ | Error of a predicted list |
+| `where-the-best-is` | The input that gives the most or the least, not the value | $\arg\max$ | Picking a token. Picking weights |
+| `hats-and-stars` | Marks on a letter: best, guessed, corrected, mean | $\theta^*$ | Best weights |
+| `other-ways-to-write` | The same thing in other signs | $\exp$ | Softmax in papers |
+| `in-proportion` | The same up to a fixed factor, and “about” | $\propto$ | Loss and size of a model |
+| `under-the-e` | What is drawn stands below the E. A mean of a batch is a guess for it | | Goals in papers |
+| `log-likelihood` | One number for how well a model fits all data | | Training a language model |
+| `extra-surprise` | The extra surprise from using the wrong distribution | $D_{\mathrm{KL}}$ | Learning from a larger model |
+| `order-matters` | Swapping the two changes it, so it is no distance | | Which model is held near which |
+| `slopes-for-theta` | Which letters change, and which stay fixed | $\nabla_\theta$ | Freezing part of a model |
+| `missing-lines` | What to write between two lines of a paper | | From product to sum of logs |
+| `what-is-assumed` | “Assume”, “independent”, “for large $n$” | | Why attention divides by $\sqrt{d_k}$ |
+| `how-it-grows` | Cost when the input grows | $O$ | Why long texts are expensive |
+| `read-the-results` | Mean, $\pm$, and what a table does not show | $\pm$ | Comparing models |
+| `read-attention` | Guided reading: “Attention Is All You Need”, equation (1) | | |
+| `read-lora` | Guided reading: “LoRA”, equation (3). A big change as a product of two thin tables | $\ll$ | |
+| `read-a-loss` | Guided reading: “LoRA”, equation (1). The goal of a language model | $\Phi$ | |
 | `memory-of-slopes` | A moving average: mostly the old value, a bit of the new | $\beta$ | Smoother moves |
-| `memory-of-squares` | The same for squares, entry by entry | $v_t$ | Each weight gets its own size of move |
-| `read-adam` | Both memories in one update rule. A hat can also mean "corrected" | $m_t$ |  |
-| `read-lora` | A big change as a product of two thin matrices | | |
-| `everything-before` | All tokens before place $t$ | $x_{<t}$ | What the model may see |
-| `read-a-loss` | The loss of a language model, as papers write it |  |  |
-| `read-the-results` | Tables, $\pm$, and what a result does not show | $\pm$ | |
-| `review-papers` | Final review | | |
+| `memory-of-squares` | The same for squares, place by place, and the correction at the start | $\odot$ | Each weight gets its own move |
+| `read-adam` | Guided reading: “Adam”, algorithm 1 | | |
+| `read-a-reward` | Guided reading: “Direct Preference Optimization”, equation (3) | $\pi_\theta$ | |
+| `review-papers` | Final review: an equation from “Denoising Diffusion Probabilistic Models” that the course never showed. Help only on request | | |

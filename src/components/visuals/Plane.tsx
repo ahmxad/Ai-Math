@@ -123,7 +123,7 @@ export function Plane(props: PlaneProps) {
 
   return (
     <div class="relative mx-auto select-none" style={fitScreen(WIDTH, height())}>
-      <svg ref={svg} viewBox={`0 0 ${WIDTH} ${height()}`} class="w-full" role="img" aria-label={props.altText}>
+      <svg ref={svg} viewBox={`0 0 ${WIDTH} ${height()}`} class="w-full overflow-visible" role="img" aria-label={props.altText}>
         <defs>
           <clipPath id={clip}>
             <rect x={PAD - 6} y={PAD - 6} width={WIDTH - 2 * PAD + 12} height={height() - 2 * PAD + 12} />

@@ -26,6 +26,26 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/\\mathbb\{E\}/g, '\\expected'],
   [/\\mathcal\{B\}/g, '\\batch'],
   [/\\hat\{y\}/g, '\\prediction'],
+  // The curly O of some papers and the plain one of others count the same work.
+  [/\\mathcal\{O\}/g, 'O'],
+  [/(?:D|\\mathbb\{D\})_\{\\mathrm\{KL\}\}/g, '\\kl'],
+  // Tokens before place t, or from 1 to T. The small sign compares nothing.
+  [/_\{(?:<\w|\w:\w)\}/g, '_\\range'],
+  // A number of an example, neither a power nor a calculation.
+  [/\^\{\(\w\)\}/g, '\\example'],
+  // In front of a number alone, the wave says “about”.
+  [/^\\sim(?= *\d)/g, '\\approx'],
+  // The same letters one move earlier are no places of a list.
+  [/(?<=[mvg])_\{t-1\}/g, '_\\last'],
+  // A star, a bar or a hat makes a new name. Only the hat on y is the prediction.
+  [/\^\*/g, '\\star'],
+  [/\\(?:hat|bar|tilde)\{[^{}]*\}/g, '\\mark'],
+  // Inside a formula, alpha without small letters is a learning rate and no share of attention.
+  [/\\alpha(?!_|$)/g, '\\eta'],
+  // A bold letter is a list or a table, whatever the thin letter means.
+  [/\\(?:mathbf|boldsymbol)\{[^{}]*\}/g, '\\bold'],
+  // Around a set or a text, the lines count. Around a number, they take away the sign.
+  [/\\lvert(?= *(?:\\batch|\\mathcal|S|y \\rvert))/g, '\\size'],
 ];
 
 const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.replaceAll(whole, token), latex).match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
@@ -34,11 +54,15 @@ const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.re
 const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])/g;
 
 /** Letters of a word, the events in `P(A, B)` and the bracket after an E look like symbols that they are not. */
-const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{[^{}]*\})?)\[/g;
+const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?)\[|(?<=\\mathbb\{D\}_\{\\mathrm\{KL\}\})\[/g;
+
+/** The transposed table of older papers: a raised T behind a capital letter. */
+export const RAISED_T = /(?<=[A-Z])\^(?:T(?![a-zA-Z])|\{T\})/g;
 
 /** The symbols that appear in a formula, in the order given. */
 export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): SymbolEntry[] {
-  const formula = tokens(latex.replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')).join(' ');
+  // The space at the end tells a formula from the piece that a symbol is found by.
+  const formula = tokens(`${latex.replace(RAISED_T, '^{\\top}').replace(NO_SYMBOL, ' ').replace(NO_POWER, ' ')} `).join(' ');
   return symbols.filter(symbol =>
     (symbol.foundIn ?? [symbol.latex]).some(piece => ` ${formula} `.includes(` ${tokens(piece).join(' ')} `)),
   );
@@ -47,6 +71,7 @@ export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): Symbo
 /** Every formula in a step that the learner sees before answering. */
 export function formulasIn(step: LessonStep): string[] {
   const own = 'latex' in step && step.latex ? [step.latex] : [];
+  const shown = step.visual.kind === 'equation' ? step.visual.lines.map(({ latex }) => latex) : [];
   const lines = step.type === 'spot-error' ? step.lines.map(({ latex }) => latex) : [];
   const texts = [
     step.prompt,
@@ -56,5 +81,5 @@ export function formulasIn(step: LessonStep): string[] {
     ...(step.type === 'match-pairs' ? step.pairs.flatMap(({ left, right }) => [left, right]) : []),
   ];
   const inline = texts.flatMap(parseText).flatMap(part => ('latex' in part ? [part.latex] : []));
-  return [...own, ...lines, ...inline];
+  return [...own, ...shown, ...lines, ...inline];
 }

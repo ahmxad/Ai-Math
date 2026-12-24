@@ -174,7 +174,14 @@ export async function playStep(page: Page, step: LessonStep, mistakes: boolean, 
       await enter();
       await submit();
       await expect(status).toContainText('Not yet');
+      // In a review the hint waits. Once opened, it stays open for the next wrong answer.
+      const closed = status.locator('details:not([open]) summary');
+      if ((await closed.count()) > 0) await closed.tap();
       if (feedback) for (const text of Object.values(feedback)) await expect(status).toContainText(opening(text));
+    }
+    if ('help' in step && step.help) {
+      await page.getByText('Help me with this step').tap();
+      await expect(page.locator('main')).toContainText(opening(step.help));
     }
     await known.right.enter();
     await submit();

@@ -1,0 +1,625 @@
+{
+  "id": "lesson.where-the-best-is",
+  "unitId": "unit.papers",
+  "nodeId": "node.where-the-best-is",
+  "metadata": {
+    "title": "Where the best is",
+    "summary": "The largest value, and the place where it comes from.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.which-length"
+  ],
+  "objectives": [
+    {
+      "id": "objective.where-the-best-is-1",
+      "statement": "Tell $\\max$ from $\\argmax$"
+    },
+    {
+      "id": "objective.where-the-best-is-2",
+      "statement": "Find $\\argmin$ on a curve"
+    },
+    {
+      "id": "objective.where-the-best-is-3",
+      "statement": "Read what a paper wants to make small or large"
+    }
+  ],
+  "introducesSymbolId": "symbol.arg-max",
+  "usesSymbolIds": [
+    "symbol.before",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.equals",
+    "symbol.function",
+    "symbol.given",
+    "symbol.index",
+    "symbol.log",
+    "symbol.loss",
+    "symbol.max",
+    "symbol.minus",
+    "symbol.model",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.w",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Picking a token",
+      "explanation": "Some chatbots always take the token with the highest chance.",
+      "example": "In papers this is $\\argmax_x p_\\theta(x \\mid x_{<t})$. It is also called greedy decoding."
+    }
+  ],
+  "bookSectionIds": [
+    "section.where-the-best-is"
+  ],
+  "steps": [
+    {
+      "id": "step.two-questions",
+      "type": "story",
+      "prompt": "Two questions",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Chances for the next token: Tom 0.6, Mia 0.3, Leo 0.1.",
+        "interactive": true,
+        "outcomes": [
+          {
+            "label": "Tom",
+            "probability": 0.6
+          },
+          {
+            "label": "Mia",
+            "probability": 0.3
+          },
+          {
+            "label": "Leo",
+            "probability": 0.1
+          }
+        ]
+      },
+      "body": [
+        "A model gives chances for the next token. Look at the longest bar. You can ask two things about it.",
+        "How large is the largest chance? $0.6$. And which token has it? “Tom”. A program that writes needs the second answer."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "A sign for the place",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the largest value, over x, of p of x equals 0.6 the arg max, over x, of p of x equals Tom.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\max_x p(x) = 0.6"
+          },
+          {
+            "latex": "\\argmax_x p(x) = \\text{Tom}"
+          }
+        ]
+      },
+      "body": [
+        "$\\max$ asks for the largest value. $\\argmax$ asks which input gives it. The letter below says what you may choose.",
+        "Read it aloud: the arg max, over x, of p of x. “Arg” is short for argument, another word for input."
+      ]
+    },
+    {
+      "id": "step.place",
+      "type": "fill-number",
+      "prompt": "$s = [4, 9, 3, 7]$. What is $\\argmax_i s_i$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the arg max, over i, of s sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\argmax_i s_i"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the largest value.",
+            "misconception": "You may have worked out $\\max$.",
+            "hint": "At which place does the $9$ stand?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Place $3$ holds the smallest value.",
+            "misconception": "You may have looked for the minimum.",
+            "hint": "Which entry is the largest?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Place $1$ holds a $4$.",
+            "misconception": "You may have started to count at zero.",
+            "hint": "Which place has the $9$, when the first place is $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the arg max.",
+        "misconception": "You may have given a value and not a place.",
+        "hint": "Find the largest entry. Then say its place."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The largest entry is $9$, and it stands at place $2$."
+    },
+    {
+      "id": "step.min",
+      "type": "story",
+      "prompt": "The smallest, too",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve like a valley. Its lowest point is at w equals 3, with the height 2.",
+        "interactive": true,
+        "variable": "w",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 12
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "sub",
+                    "left": {
+                      "op": "var",
+                      "name": "w"
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$L$"
+          }
+        ]
+      },
+      "body": [
+        "The same words exist for the smallest value. Move the ball to the lowest point of this loss.",
+        "The lowest height is $2$: that is the $\\min$. It is reached at $w = 3$: that is the $\\argmin$."
+      ],
+      "latex": "\\argmin_w L(w) = 3"
+    },
+    {
+      "id": "step.arg-min",
+      "type": "fill-number",
+      "prompt": "$L(w) = (w - 5)^2 + 3$. What is $\\argmin_w L(w)$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: L of w equals, open bracket, w minus 5, close bracket squared plus 3.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "L(w) = (w - 5)^2 + 3"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is the smallest loss.",
+            "misconception": "You may have worked out $\\min$.",
+            "hint": "For which $w$ is the square $0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "For $w = -5$ the square is $100$.",
+            "misconception": "You may have copied the minus sign.",
+            "hint": "For which $w$ is $w - 5$ equal to $0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "For $w = 0$ the loss is $28$.",
+            "misconception": "You may have thought that the smallest input is the best one.",
+            "hint": "For which $w$ is the square $0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the arg min.",
+        "misconception": "A square is smallest when it is $0$.",
+        "hint": "Which $w$ makes the bracket $0$?"
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "w"
+              },
+              "right": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 0,
+          "den": 1
+        },
+        "variable": "w",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "The square is $0$ at $w = 5$, and it is larger everywhere else."
+    },
+    {
+      "id": "step.min-value",
+      "type": "fill-number",
+      "prompt": "Now $L(w) = (w + 4)^2 + 7$. What is $\\min_w L(w)$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: L of w equals, open bracket, w plus 4, close bracket squared plus 7.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "L(w) = (w + 4)^2 + 7"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-4$ is the place.",
+            "misconception": "You may have worked out $\\argmin$.",
+            "hint": "How large is the loss at this place?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the loss at $w = 0$.",
+            "misconception": "You may have put in zero.",
+            "hint": "For which $w$ is the square $0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The square can be $0$, but something is added to it.",
+            "misconception": "You may have forgotten the $7$.",
+            "hint": "What is left when the square is $0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the smallest value.",
+        "misconception": "You may have looked for the place.",
+        "hint": "Find the $w$ that makes the square $0$. Then work out the loss there."
+      },
+      "check": {
+        "kind": "substitution",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "w"
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 7,
+              "den": 1
+            }
+          ]
+        },
+        "at": {
+          "w": {
+            "op": "rat",
+            "num": -4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "At $w = -4$ the square is $0$, and $7$ is left."
+    },
+    {
+      "id": "step.goal",
+      "type": "story",
+      "prompt": "The goal of a paper",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the smallest value, over theta, of L of theta.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\min_\\theta L(\\theta)"
+          }
+        ]
+      },
+      "body": [
+        "Many papers have one line like this. It is not a calculation. It is a wish: choose the weights $\\theta$ so that the loss becomes as small as possible.",
+        "Read it aloud: the minimum, over theta, of L of theta. What we want to have in the end are the weights, so some papers write $\\argmin$ here."
+      ]
+    },
+    {
+      "id": "step.times",
+      "type": "mcq",
+      "prompt": "All scores of a list are above zero. Each one is multiplied by $10$. What happens?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the arg max, over i, of s sub i, the largest value, over i, of s sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\argmax_i s_i, \\quad \\max_i s_i"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "both",
+          "label": "Both the max and the arg max become ten times as large.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The arg max is a place. The list does not get longer.",
+            "misconception": "You may have treated both signs alike.",
+            "hint": "Where does the largest entry stand afterwards?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Only the max changes.",
+          "correct": true
+        },
+        {
+          "id": "arg",
+          "label": "Only the arg max changes.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The largest entry stays where it is.",
+            "misconception": "You may have mixed up value and place.",
+            "hint": "Which of the two is a value?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "Neither of them changes.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The largest value is ten times as large now.",
+            "misconception": "You may have looked only at the place.",
+            "hint": "What is the largest entry of $[10, 90]$, and of $[1, 9]$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what stays the same. Nothing is calculated."
+      },
+      "whyCorrect": "The largest entry stays at its place, but its value grows."
+    },
+    {
+      "id": "step.turn",
+      "type": "story",
+      "prompt": "Large or small: one minus sign",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the arg max, over x, of f of x equals the arg min, over x, of, open bracket, negative f of x, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\argmax_x f(x) ="
+          },
+          {
+            "latex": "\\argmin_x \\left( -f(x) \\right)"
+          }
+        ]
+      },
+      "body": [
+        "A minus sign turns a hill into a valley. The highest point becomes the lowest one, at the same place.",
+        "So a paper can say “we maximize this” and use a program that makes something small. To maximize means: to make as large as possible."
+      ]
+    },
+    {
+      "id": "step.loss",
+      "type": "mcq",
+      "prompt": "A paper wants the $\\theta$ with the largest $\\log p_\\theta(x)$. Its program makes a loss as small as possible. Which loss fits?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the arg max, over theta, of log of p sub theta of x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\argmax_\\theta \\log p_\\theta(x)"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "$\\log p_\\theta(x)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the program would look for the smallest logarithm.",
+            "misconception": "You may have forgotten that a loss gets smaller.",
+            "hint": "What does the minus sign do with a hill?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "$1 + \\log p_\\theta(x)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Adding $1$ moves the hill up. It is still a hill.",
+            "misconception": "You may have thought of $1 - p$.",
+            "hint": "What turns the largest value into the smallest one?"
+          }
+        },
+        {
+          "id": "theta",
+          "label": "$-\\theta$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This loss would not look at the data at all.",
+            "misconception": "You may have taken the letter below the sign.",
+            "hint": "What should become large?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$-\\log p_\\theta(x)$",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which loss has the same best place. Nothing is calculated."
+      },
+      "whyCorrect": "With the minus sign, the largest logarithm becomes the smallest loss. It is the surprise that you know."
+    }
+  ]
+}

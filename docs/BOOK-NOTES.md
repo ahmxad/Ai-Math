@@ -146,3 +146,21 @@ Written before this rule and longer already. Nothing noted.
 | The whole path | The complete model once on two pages, all tables with exact and rounded numbers |
 | The loss of a text | Perplexity; how the 146 weights would change in one step of training |
 | Writing | Drawing only from the most likely tokens (top-k, top-p) |
+
+## Level 7, Papers
+
+| Section | Needs more depth |
+|---|---|
+| The five questions | A whole page of a paper read slowly, not only one equation; what to skip at the first reading |
+| Letters and shapes | The identity matrix, if it does not get a lesson; tables of covariances |
+| Length | The norm of a table; weight decay as a squared length |
+| Marks | Letters that mean different things in different papers, side by side |
+| Best place | Several best places; why training looks for a good place and not for the best |
+| Log-likelihood | Why the log changes the value and not the best place; maximum a posteriori |
+| KL divergence | Why it is never below zero, with a proof; forward and reverse in training |
+| Slopes for some letters | When the slope may not move into the expected value, and what is done then |
+| How it grows | Memory and time apart; what the constant factor hides on a real chip |
+| Results | Standard error and confidence intervals; tests on many data sets |
+| Adam | Weight decay (AdamW); the correction at the start with its full calculation |
+| Learning from a reward | The step from the goal to the loss of the paper; PPO in one page |
+| Pictures from noise | The way from noise back to a picture; integrals, which the course leaves out |

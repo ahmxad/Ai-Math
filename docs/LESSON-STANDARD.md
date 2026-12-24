@@ -68,6 +68,7 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 - A right answer says why it is right (`whyCorrect`), with the numbers of this question. Do not repeat it
   in the next step.
 - Never blame, take something away, lock anything, or limit tries.
+- Only in a final review that reads something new: `help` opens when the learner asks, and the hint then waits as well.
 
 ### AI
 

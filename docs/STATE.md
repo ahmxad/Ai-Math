@@ -6,8 +6,10 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 3, build the course. Levels 0 to 6 passed the whole gate.
-- **Next action:** wait for the user. Level 7 and Stages 4 to 7 of [PLAN.md](../PLAN.md) are **not approved** yet.
+- **Stage:** 3, build the course, is finished: levels 0 to 7 passed the whole gate and are in `main`. 175 lessons, 876 questions, 1805 steps.
+- **Next action:** wait for the user. Stage 4, complete the app, is the next one. Stages 4 to 7 of [PLAN.md](../PLAN.md) are **not approved** yet.
+- **For the user, not added:** two gaps in earlier levels, the identity matrix and the curves of sine and cosine, see
+  [PAPER-NOTATION.md](PAPER-NOTATION.md). Level 7 works without them.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
@@ -18,7 +20,8 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Work that is not in `main`:** the branch `authoring-tools`, with the scripts that write the lessons from a
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
-  committing it. Read its README first.
+  committing it. Read its README first. **The scripts of levels 0, 2 and 3 are older than 15 of their lessons:
+  running them undoes corrections. Change the JSON there, and look at `git status` after every run.**
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
@@ -204,10 +207,37 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   - Wrong methods: fresh teachers listed them for all questions. 34 questions that a wrong method could solve were changed, or have
     their reason in `gate/wrong-methods`.
   - Dark and light theme: every step was looked at in screenshots at 390 px, and every lesson that changed later again.
-  - Left on purpose, all Low: choice D of `review-attention` step 7 does not quite fit its question, and the explanation of step 6 says "keeps the scale";
-    `several-heads` step 9 divides the entries among the heads, while step 8 says that each head reads the whole row; "residual" is only a name
-    in `keep-and-correct`; the last page of `query-and-key` mentions databases; the picture of `one-block` step 8 shows only the older order;
-    `side-by-side` step 8 does not explain the first column.
+  - The Low points were fixed at the start of level 7. A fresh solver, examiner and beginner read the changed lessons, `side-by-side` too.
+  - Left on purpose, all Low: the table X in `side-by-side` step 3 does not belong to the question, and step 4 has two letters O;
+    the rounded shares of `several-heads` add up to 1.01; symbol help has no entry for A, Z, O, W^O, N, F and Y; the help for p(x) in `drawing` is general.
+
+- **Level 7, Papers.** 29 lessons with 154 questions, and their summaries in the Book. It starts from the notation of eight papers
+  ([PAPER-NOTATION.md](PAPER-NOTATION.md)), teaches one method of five questions, reads five equations of four papers with the learner, and ends with
+  an equation that the course never showed. There the help opens only on request. No new Lean rule was needed.
+  - Every quoted equation was compared with the source and with the printed page of its paper.
+  - Checks: on the phone, `npm run check` without Lean: 9 of 9 with 543 tests, 782 answers proved by SymPy, 12421 wrong methods tried on the
+    876 questions of all levels. `npm run test:e2e`: 232 of 232 in 10 minutes. Lean on the laptop: 24 rules.
+  - Solver: fresh ones answered every question in the form it has now, and every answer matched.
+  - Examiner: the first round found one Critical and five High problems, later rounds one more of each. All are fixed. The last
+    round found nothing.
+  - Beginner: fresh ones read all 29 lessons, and later every changed text: no Critical and no High problem. All ten questions of the final review
+    were answered without help. `npm run check:reviews`: 0 missing.
+  - Wrong methods: fresh teachers listed them. Numbers that a wrong method could reach were changed, or the reason stands in `gate/wrong-methods`.
+  - Dark and light theme: every step was looked at in screenshots at 390 px, and every changed lesson again. The type in the function machine is
+    smaller now, so that it fits 320 px: of the 17 lessons with this picture, 8 were looked at again in light and 2 in dark.
+  - Left on purpose, Medium: `memory-of-squares` has a second idea, the correction at the start.
+  - Left on purpose, Low:
+    - *Many things at once:* `sums-over-sets` 8, `memory-of-slopes` 8, `review-papers` 4 and 11, and some sentences of 17 or 18 words.
+    - *Steps or reasons that are not said:* `extra-surprise` 3 and 6, `read-adam` 2 and 7, `under-the-e` 6, `how-it-grows` 5, `review-papers` 1, 2 and 5.
+    - *Questions that are a bit easy or a bit unclear:* `read-lora` 3 and `read-a-reward` 4 (the answer stands one step before), `read-a-reward` 10,
+      `read-a-loss` 7, `read-the-results` 3 (n or n − 1), `order-matters` 4 and 7, `memory-of-slopes` 10, `is-defined-as` 10, `small-letters` 4, 6
+      and 7, `bold-letters` 10, `what-is-assumed` 6 and 9, `review-papers` 9 and 10.
+    - *Feedback:* `how-it-grows` 6 has none of its own for 0.2, the comparison the wrong way round; the hint of `read-adam` 10 stops one step early;
+      the general feedback of some questions names no mistake.
+    - *Symbol help:* p(x) and w are explained by their usual meaning also where they are a price or a size; T in `read-attention`; no entry for ε in
+      `review-papers`; `cut-off` mentions max with a letter below early.
+    - *Read aloud:* one sentence in `memory-of-slopes` 2 can be misheard.
+    - Some number lines beside a question say nothing about it.
 
 ## Known problems
 

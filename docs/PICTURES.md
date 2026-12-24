@@ -38,6 +38,11 @@ columns fit next to each other at 320 px.
 `subtract` crosses out dots of the first group: `[7, 2]` is seven dots with two crossed out.
 `multiply` and `divide` show equal groups: `[3, 3]` is two groups of three.
 
+`equation` shows an equation to read. It cannot be moved. `lines` breaks one equation where a phone is too narrow
+(about 25 signs in one line at 320 px), `letters` says what the letters mean, and `\boxed{...}` marks the part that the step is
+about. With `paper`, the source and a link stand below. The app loads nothing from there. A quoted equation is compared
+with the paper itself, see [PAPER-NOTATION.md](PAPER-NOTATION.md).
+
 `neural-network` draws the layers from left to right and cannot be moved. `layers` says what stands in each neuron,
 such as `$x_1$` or `4`. `weights` has one table for each gap: a row for each neuron on the right, a column for each on
 the left. A weight below zero has a dashed line. Biases are not drawn. Up to three layers of three neurons fit.

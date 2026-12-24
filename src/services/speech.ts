@@ -1,5 +1,5 @@
 /** Formulas in words, for screen readers. KaTeX's own MathML gives buttons and answers no name. */
-import { parseText } from './text.ts';
+import { parseText, RAISED_T } from './text.ts';
 
 /** What a command is called. Commands that only arrange a formula are empty. */
 const NAMES: Readonly<Record<string, string>> = {
@@ -34,6 +34,19 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\sim': 'is drawn from',
   '\\infty': 'infinity',
   '\\leftarrow': 'becomes',
+  '\\coloneqq': 'is defined as',
+  '\\triangleq': 'is defined as',
+  '\\equiv': 'is defined as',
+  '\\propto': 'is proportional to',
+  '\\pm': 'plus or minus',
+  '\\ll': 'is much less than',
+  '\\gg': 'is much greater than',
+  '\\odot': 'times, place by place,',
+  '\\exp': 'exp',
+  '\\min': 'the smaller of',
+  '\\boxed': '',
+  '\\|': 'and',
+  '*': 'star',
   '/': 'over',
   '&': ',',
   '\\\\': ', then',
@@ -44,17 +57,22 @@ const PARTS = ['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 
 
 const TOKEN = /\\(?:text|operatorname)\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|\d+(?:\.\d+)?|\S/g;
 /** Commands that `read` handles itself, because what follows belongs to them. */
-const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\prod', '\\lim', '\\mathbb', '\\mathcal', '\\hat', '\\begin', '\\end', '\\{', '\\}']);
+const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\prod', '\\lim', '\\mathbb', '\\mathcal', '\\hat', '\\bar', '\\tilde', '\\mathbf', '\\boldsymbol', '\\argmax', '\\argmin', '\\kl', '\\begin', '\\end', '\\{', '\\}']);
 /** Letters that name a vector: the dot between two of them is the dot product. */
-const VECTORS = new Set(['u', 'v']);
+const VECTORS = new Set(['u', 'v', 'q', 'k']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
-const FUNCTIONS = new Set(['f', 'g', 'L', 'H', 'P', 'p', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
+const FUNCTIONS = new Set(['f', 'g', 'r', 'L', 'H', 'P', 'p', 'O', '\\pi', '\\exp', '\\kl', '\\boldsymbol', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
 /** Greek letters that stand for a number. */
-const LETTERS = new Set(['\\mu', '\\sigma', '\\theta', '\\eta', '\\alpha', '\\epsilon']);
+const LETTERS = new Set(['\\mu', '\\sigma', '\\theta', '\\eta', '\\alpha', '\\epsilon', '\\beta', '\\phi', '\\Phi', '\\pi']);
+
+/** The divergence is one sign, whatever its letter looks like. */
+const KL = /(?:D|\\mathbb\{D\})_\{\\mathrm\{KL\}\}/g;
+/** Behind the name of a function: letters for its weights. */
+const WEIGHTS = /^\\(?:theta|phi|Phi)$/;
 
 const isKnown = (token: string) => !token.startsWith('\\') || token.startsWith('\\text') || token.startsWith('\\operatorname{') || token in NAMES || STRUCTURES.has(token) || LETTERS.has(token);
 
-export const unspokenCommands = (latex: string): string[] => (latex.match(TOKEN) ?? []).filter(token => !isKnown(token));
+export const unspokenCommands = (latex: string): string[] => (latex.replace(KL, '\\kl').match(TOKEN) ?? []).filter(token => !isKnown(token));
 
 function fraction(top: string, bottom: string): string {
   const [part, whole] = [Number(top), Number(bottom)];
@@ -68,15 +86,18 @@ function fraction(top: string, bottom: string): string {
 
 function power(exponent: string): string {
   // A raised capital letter is a label: W^Q is "W Q".
-  if (exponent === NAMES['\\top'] || /^[A-Z]$/.test(exponent)) return exponent;
+  if (exponent === NAMES['\\top'] || exponent === NAMES['*'] || /^[A-Z]$/.test(exponent)) return exponent;
   if (exponent === '2') return 'squared';
   return exponent === '3' ? 'cubed' : `to the power of ${exponent}`;
 }
 
 /** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
+/** A plus or minus outside of spoken brackets: without brackets, nobody hears where such a part ends. */
+const isOpenSum = (spoken: string) => / (plus|minus) /.test(spoken.replace(/open bracket .*? close bracket/g, ''));
+
 export function speak(latex: string): string {
   // Large brackets are read like small ones.
-  const tokens = (latex.match(TOKEN) ?? []).filter(token => token !== '\\left' && token !== '\\right');
+  const tokens = (latex.replace(KL, '\\kl').replace(RAISED_T, '^{\\top}').match(TOKEN) ?? []).filter(token => token !== '\\left' && token !== '\\right');
   let at = 0;
 
   /** One token, or everything between curly brackets. */
@@ -113,12 +134,20 @@ export function speak(latex: string): string {
       } else if (token === '(') {
         const opening = at - 1;
         // The name of a function can carry a stroke, as in f'(x), or its weights, as in f_θ(x).
-        const name = tokens[opening - (tokens[opening - 1] === "'" ? 2 : tokens[opening - 1] === '\\theta' && tokens[opening - 2] === '_' ? 3 : 1)] ?? '';
+        const before = (back: number) => tokens[opening - back] ?? '';
+        const isWord = before(1) === '}' && (before(2).startsWith('\\text') || WEIGHTS.test(before(2))) && before(4) === '_';
+        const hasWeights = WEIGHTS.test(before(1)) && before(2) === '_';
+        // A bold name stands in curly brackets of its own.
+        const name = before(before(1) === "'" ? 2 : isWord ? 5 : hasWeights ? (before(3) === '}' ? 6 : 3) : 1);
         const isInput = FUNCTIONS.has(name);
         const inner = read(tokens.length, ')');
         at++;
         if (isInput) words.push('of');
-        if (['\\max', '\\cos', 'P', 'p', 'H'].includes(name)) {
+        if (isInput && inner.includes(', ') && isOpenSum(inner)) {
+          value(`, open bracket, ${inner}, close bracket`);
+          continue;
+        }
+        if (['\\max', '\\min', '\\cos', '\\kl', '\\boldsymbol', '\\pi', 'r', 'P', 'p', 'H'].includes(name)) {
           // A list with dots reads well with its commas.
           value(inner.includes(NAMES['\\dots']!) ? inner : inner.replace(',', ' and'));
           continue;
@@ -128,7 +157,7 @@ export function speak(latex: string): string {
           continue;
         }
         if (inner.includes(', ')) {
-          value(`the point ${inner}`);
+          value(isInput ? inner.replace(',', ' and') : `the point ${inner}`);
           continue;
         }
         // Brackets around a single number only keep two signs apart.
@@ -139,14 +168,48 @@ export function speak(latex: string): string {
       } else if (token === '\\frac') {
         const top = argument();
         value(fraction(top, argument()));
-      } else if (token === '\\hat') value(`${argument()} hat`);
-      else if (token === '\\sqrt') value(`the square root of ${argument()}`);
+      } else if (['\\hat', '\\bar', '\\tilde'].includes(token)) value(`${argument()} ${token.slice(1)}`);
+      else if (token === '\\mathbf' || token === '\\boldsymbol') {
+        value(`bold ${argument()}`);
+        isAfterVector = true;
+      }
+      else if (token === '\\kl') {
+        words.push('the K L divergence');
+        if (tokens[at] !== '[') continue;
+        at++;
+        value(`of ${read(tokens.length, ']')}`);
+        at++;
+      } else if (['\\argmax', '\\argmin', '\\max', '\\min'].includes(token) && tokens[at] === '_') {
+        at++;
+        const best = { '\\argmax': 'the arg max', '\\argmin': 'the arg min', '\\max': 'the largest value', '\\min': 'the smallest value' }[token];
+        words.push(`${best}, over ${argument()}, of`);
+        isAfterValue = false;
+      } else if (token === '\\nabla' && tokens[at] === '_') {
+        at++;
+        words.push(`the gradient, for ${argument()}, of`);
+        isAfterValue = false;
+      } else if (token === '\\sqrt') {
+        const inner = argument();
+        // Otherwise nobody hears where the root ends. Commas would split the inputs of a function.
+        const needsEnd = inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
+        value(`the square root of ${needsEnd ? `open bracket ${inner} close bracket` : inner}`);
+      }
       else if (token === '\\lvert') {
-        value(`the absolute value of ${read(tokens.length, '\\rvert')}`);
+        const isSize = ['\\mathcal', 'S'].includes(tokens[at]!) || (tokens[at] === 'y' && tokens[at + 1] === '\\rvert');
+        value(`${isSize ? 'the size of' : 'the absolute value of'} ${read(tokens.length, '\\rvert')}`);
         at++;
       } else if (token === '\\lVert') {
-        value(`the length of ${read(tokens.length, '\\rVert')}`);
+        const inner = read(tokens.length, '\\rVert');
         at++;
+        let name = 'length';
+        if (tokens[at] === '_') {
+          at++;
+          name = `${argument()} norm`;
+        }
+        // "The length of x squared" could mean the length of x².
+        const isSquared = tokens[at] === '^' && tokens[at + 1] === '2';
+        if (isSquared) at += 2;
+        value(`the ${isSquared ? 'squared ' : ''}${name} of ${isOpenSum(inner) ? `, open bracket, ${inner}, close bracket` : inner}`);
       } else if (token === '\\{') {
         value(`the set of ${read(tokens.length, '\\}')}`);
         at++;
@@ -156,9 +219,9 @@ export function speak(latex: string): string {
         at++;
         argument();
       } else if (token === '\\mathcal') {
-        // The curly letters of the course are the N of the normal distribution and the B of a batch.
-        if (argument() === 'B') {
-          value('the batch B');
+        const letter = argument();
+        if (letter !== 'N') {
+          value(letter === 'B' ? 'the batch B' : letter === 'O' ? 'O' : `curly ${letter}`);
           continue;
         }
         value('the normal distribution');
@@ -174,7 +237,8 @@ export function speak(latex: string): string {
           // Below the E stands where the numbers come from.
           if (tokens[at] === '_') {
             at++;
-            words.push(`, where ${argument()},`);
+            const drawn = argument().replaceAll('the point', 'the pair');
+            words.push(drawn.includes('is drawn from') ? `, where ${drawn},` : `over ${drawn},`);
           }
           words.push('of');
           at++;
@@ -193,9 +257,9 @@ export function speak(latex: string): string {
         for (const [sign, word] of [['_', 'from'], ['^', 'to']] as const) {
           if (tokens[at] !== sign) continue;
           at++;
-          const limit = argument();
+          const limit = argument().replaceAll('the point', 'the pair');
           // A single letter or a set below names what is counted, without a start.
-          words.push(sign === '_' && /^[a-z]( is in .*)?$/.test(limit) ? `over ${limit.replace(' is in ', ' in ')}` : `${word} ${limit}`);
+          words.push(sign === '_' && /^([a-z]|the pair \w, \w)( is in .*)?$/.test(limit) ? `over ${limit.replace(' is in ', ' in ')}` : `${word} ${limit}`);
         }
         words.push('of');
         isAfterValue = false;
@@ -212,16 +276,32 @@ export function speak(latex: string): string {
         if (hasBase) at++;
         words.push(hasBase ? `log base ${argument()} of` : 'log of');
         isAfterValue = false;
-      } else if (token === '^') words.push(power(argument()));
-      else if (token === '_') words.push(`sub ${argument()}`);
-      else if (token === '\\cdot' && wasAfterVector && (tokens[at] === '[' || VECTORS.has(tokens[at]!))) {
+      } else if (token === '^') {
+        // A raised letter in brackets is the number of an example, or of a layer.
+        if (tokens[at] === '{' && tokens[at + 1] === '(') {
+          at += 2;
+          words.push(`number ${read(tokens.length, ')')}`);
+          at += 2;
+        } else words.push(power(argument()));
+      } else if (token === '_') {
+        if (tokens[at] === '{' && tokens[at + 1] === '<') {
+          at += 2;
+          words.push(`before ${read(tokens.length, '}')}`);
+          at++;
+        } else {
+          const place = argument().replace(/ ?: ?/, ' to ');
+          words.push(`sub ${isOpenSum(place) ? `open bracket ${place} close bracket` : place}`);
+        }
+      }
+      else if (token === '\\cdot' && wasAfterVector && (['[', '\\mathbf'].includes(tokens[at]!) || VECTORS.has(tokens[at]!))) {
         words.push('dot');
         isAfterValue = false;
-      } else if (token === '\\times' && /^(\d+|[a-z])$/.test(tokens[at] ?? '') && tokens[at + 1] !== '^') {
+      } else if (token === '\\times' && /^(\d+|[a-z?])$/.test(tokens[at] ?? '') && tokens[at + 1] !== '^') {
         // A shape such as 2 × 3. In 3 × 10^4 the sign means times.
         words.push('by');
         isAfterValue = false;
-      } else if (LETTERS.has(token)) value(token.slice(1));
+      } else if (token === '\\sim' && (words.length === 0 || /^\d/.test(tokens[at] ?? ''))) words.push('about');
+      else if (LETTERS.has(token)) value(token.slice(1));
       else if (/^[a-zA-Z\d]/.test(token)) {
         value(token);
         isAfterVector = VECTORS.has(token);

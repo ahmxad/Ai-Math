@@ -1,0 +1,893 @@
+{
+  "id": "lesson.memory-of-squares",
+  "unitId": "unit.papers",
+  "nodeId": "node.memory-of-squares",
+  "metadata": {
+    "title": "A memory of squares",
+    "summary": "Each weight gets a move that fits it.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.memory-of-slopes"
+  ],
+  "objectives": [
+    {
+      "id": "objective.memory-of-squares-1",
+      "statement": "Multiply two lists place by place"
+    },
+    {
+      "id": "objective.memory-of-squares-2",
+      "statement": "Say why slopes are divided by $\\sqrt{v}$"
+    },
+    {
+      "id": "objective.memory-of-squares-3",
+      "statement": "Correct a memory that started at zero"
+    }
+  ],
+  "introducesSymbolId": "symbol.place-by-place",
+  "usesSymbolIds": [
+    "symbol.becomes",
+    "symbol.beta",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.marks",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "Embeddings of rare words",
+      "explanation": "The vector of a rare word gets a slope other than zero only in a few batches. Its memory of squares stays small.",
+      "example": "Divided by a small number, its rare slopes lead to larger moves than they would without this memory."
+    }
+  ],
+  "bookSectionIds": [
+    "section.memory-of-squares"
+  ],
+  "steps": [
+    {
+      "id": "step.sizes",
+      "type": "story",
+      "prompt": "One learning rate for all?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two slopes: 100 and 0.01.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "slopes",
+            "rows": [
+              [
+                100,
+                0.01
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Two weights of the same model have the slopes $100$ and $0.01$. With the learning rate $0.1$, one moves by $10$, the other one by $0.001$.",
+        "The first move is far too large, and the second one is hardly a move. One learning rate does not fit both. So the size of the usual slope should be known for each weight."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "Place by place",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the vector 2, 3 times, place by place, the vector 4, negative 1 equals the vector 8, negative 3.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "[2, 3] \\odot [4, -1] = [8, -3]"
+          }
+        ]
+      },
+      "body": [
+        "For this we work with each entry by itself. A circle with a dot says: multiply the entries at the same place.",
+        "Read it aloud: times, place by place. The result is a list. In a dot product, you would also add up: $8 - 3 = 5$."
+      ]
+    },
+    {
+      "id": "step.square",
+      "type": "mcq",
+      "prompt": "$g = [3, -2]$. What is $g \\odot g$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: g times, place by place, g.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "g \\odot g"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "dot",
+          "label": "$[13, 13]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 13,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 13,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$13$ is the dot product of $g$ with itself.",
+            "misconception": "You may have added up both places.",
+            "hint": "Does this sign add anything?"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "$[9, -4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "A square is never below zero.",
+            "misconception": "You may have kept the minus sign.",
+            "hint": "What is $-2$ times $-2$?"
+          }
+        },
+        {
+          "id": "double",
+          "label": "$[6, -4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is $g + g$.",
+            "misconception": "You may have doubled the entries.",
+            "hint": "What is $3$ times $3$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[9, 4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": -2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$3 \\cdot 3$ is $9$, and $-2 \\cdot (-2)$ is $4$. Some papers write $g^2$ for this."
+    },
+    {
+      "id": "step.second",
+      "type": "story",
+      "prompt": "The second memory",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: v sub t becomes beta v sub open bracket t minus 1 close bracket plus, open bracket, 1 minus beta, close bracket g sub t squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "v_t \\leftarrow \\beta \\, v_{t-1} + (1 - \\beta) \\, g_t^2"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "g_t^2",
+            "meaning": "each slope squared by itself"
+          },
+          {
+            "latex": "v_t",
+            "meaning": "the memory of the squares"
+          }
+        ]
+      },
+      "body": [
+        "Now the same moving average again, but for the squares. Squares have no sign, so nothing cancels.",
+        "$v$ says how large the slopes of a weight usually are, squared. Its root is on the old scale again."
+      ]
+    },
+    {
+      "id": "step.memory",
+      "type": "fill-number",
+      "prompt": "$\\beta = 0.9$. The memory of squares is $10$, and the new slope is $-5$. What is the new memory?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: v sub t becomes beta v sub open bracket t minus 1 close bracket plus, open bracket, 1 minus beta, close bracket g sub t squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "v_t \\leftarrow \\beta \\, v_{t-1} + (1 - \\beta) \\, g_t^2"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 23,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 17,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "Here the slope was not squared, and it kept its sign.",
+            "misconception": "You may have overlooked the small $2$.",
+            "hint": "What is $(-5)^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "Here the square became negative.",
+            "misconception": "You may have made $-25$ out of $(-5)^2$.",
+            "hint": "What is $-5$ times $-5$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 35,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the sum without shares.",
+            "misconception": "You may have left out $\\beta$.",
+            "hint": "How large is the share of the new square?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the new memory.",
+        "misconception": "The new part is a square, with a small share.",
+        "hint": "Take $0.9$ of the old value and $0.1$ of the square. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 10
+                },
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": -5,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 23,
+          "den": 2
+        }
+      },
+      "whyCorrect": "$9 + 2.5$ is $11.5$."
+    },
+    {
+      "id": "step.divide",
+      "type": "story",
+      "prompt": "Divide by the usual size",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m over the square root of v.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\frac{m}{\\sqrt{v}}"
+          }
+        ]
+      },
+      "body": [
+        "Now divide the memory of slopes by the root of the memory of squares, for each weight by itself.",
+        "If the slope is always $100$, then $m = 100$ and $\\sqrt{v} = 100$: the result is $1$. If the slope is always $0.01$, the result is $1$ too. So both weights make moves of the same size."
+      ]
+    },
+    {
+      "id": "step.ratio",
+      "type": "fill-number",
+      "prompt": "A weight has the memories $m = -6$ and $v = 9$. What is $\\frac{m}{\\sqrt{v}}$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -2,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "That is $-6$ divided by $9$.",
+            "misconception": "You may have forgotten the root.",
+            "hint": "What is $\\sqrt{9}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The direction got lost.",
+            "misconception": "You may have thought that everything is positive after squaring.",
+            "hint": "Which of the two memories still has a sign?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ is $-6$ divided by $2$.",
+            "misconception": "You may have halved it.",
+            "hint": "What is $\\sqrt{9}$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the result.",
+        "misconception": "$v$ is a square, so its root is needed.",
+        "hint": "Take the root of $9$. Then divide $-6$ by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "right": {
+            "op": "sqrt",
+            "arg": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\sqrt{9}$ is $3$, and $-6$ divided by $3$ is $-2$. The sign comes from $m$."
+    },
+    {
+      "id": "step.start",
+      "type": "story",
+      "prompt": "The first values are too small",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t equals m sub t over 1 minus beta to the power of t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta^t}"
+          }
+        ]
+      },
+      "body": [
+        "Both memories start at $0$. With $\\beta = 0.9$ and a first slope of $5$, $m_1$ is only $0.1 \\cdot 5 = 0.5$. That is ten times too small.",
+        "The reason: up to now, the slopes only have the share $1 - 0.9 = 0.1$. So divide by this share: $0.5$ divided by $0.1$ is $5$.",
+        "The second move keeps $0.9$ of this share and adds $0.1$: that is $0.19$, or $1 - 0.9^2$. After $t$ moves the share is $1 - \\beta^t$. The hat means “corrected” here."
+      ]
+    },
+    {
+      "id": "step.correct",
+      "type": "fill-number",
+      "prompt": "$\\beta = 0.5$, and after two moves $m_2 = 3$. What is the corrected value $\\hat{m}_2$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t equals m sub t over 1 minus beta to the power of t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta^t}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That would be the correction after one move.",
+            "misconception": "You may have divided by $1 - \\beta$.",
+            "hint": "What is $\\beta^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here $3$ was divided by $\\beta^2$.",
+            "misconception": "You may have forgotten the $1 - {}$ below the line.",
+            "hint": "What is $1 - 0.25$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "Here $3$ was multiplied by the share.",
+            "misconception": "You may have turned the fraction around.",
+            "hint": "Should the corrected value be larger or smaller than $3$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the corrected value.",
+        "misconception": "The small $t$ is a power here.",
+        "hint": "Work out $\\beta^2$, then $1 - \\beta^2$. Divide $3$ by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$1 - 0.25$ is $0.75$, and $3$ divided by $0.75$ is $4$."
+    },
+    {
+      "id": "step.later",
+      "type": "mcq",
+      "prompt": "What does the correction do after a thousand moves, with $\\beta = 0.9$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t equals m sub t over 1 minus beta to the power of t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta^t}"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "Almost nothing.",
+          "correct": true
+        },
+        {
+          "id": "ten",
+          "label": "It still makes the value ten times larger.",
+          "correct": false,
+          "feedback": {
+            "explanation": "That was true for the first move.",
+            "misconception": "You may have thought that $t$ is a label.",
+            "hint": "What happens to $0.9^t$ when $t$ is large?"
+          }
+        },
+        {
+          "id": "zero",
+          "label": "It makes the value almost $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The part below the line does not get large.",
+            "misconception": "You may have thought of $\\beta^t$ alone.",
+            "hint": "What happens to $1 - 0.9^t$ when $t$ is large?"
+          }
+        },
+        {
+          "id": "endless",
+          "label": "It makes the value larger without end.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the part below the line would have to come close to $0$.",
+            "misconception": "You may have mixed up $\\beta^t$ and $1 - \\beta^t$.",
+            "hint": "What happens to $1 - 0.9^t$ when $t$ is large?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what happens for a large number of moves. Nothing is calculated."
+      },
+      "whyCorrect": "$0.9^t$ is almost $0$ then, so the value is divided by almost $1$."
+    }
+  ]
+}

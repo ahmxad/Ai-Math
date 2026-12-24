@@ -1,0 +1,594 @@
+{
+  "id": "lesson.order-matters",
+  "unitId": "unit.papers",
+  "nodeId": "node.order-matters",
+  "metadata": {
+    "title": "The order matters",
+    "summary": "Why the KL divergence is no distance.",
+    "estimatedMinutes": 7
+  },
+  "prerequisiteLessonIds": [
+    "lesson.extra-surprise"
+  ],
+  "objectives": [
+    {
+      "id": "objective.order-matters-1",
+      "statement": "Say which of the two distributions draws the outcomes"
+    },
+    {
+      "id": "objective.order-matters-2",
+      "statement": "Say when the divergence has no limit"
+    },
+    {
+      "id": "objective.order-matters-3",
+      "statement": "Read the order in a paper"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.divergence",
+    "symbol.drawn",
+    "symbol.e",
+    "symbol.equals",
+    "symbol.expected",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Holding a chatbot near its old self",
+      "explanation": "When a chatbot learns from the choices of people, it could forget how to write normal texts.",
+      "example": "So a divergence from the old model becomes a part of the goal. In the last readings of this level you see this formula in a paper."
+    }
+  ],
+  "bookSectionIds": [
+    "section.order-matters"
+  ],
+  "steps": [
+    {
+      "id": "step.two",
+      "type": "story",
+      "prompt": "Swap them",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Chances of q: heads 0.9, tails 0.1.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "heads",
+            "probability": 0.9
+          },
+          {
+            "label": "tails",
+            "probability": 0.1
+          }
+        ]
+      },
+      "body": [
+        "$p$ is a fair coin: $[0.5, 0.5]$. $q$ is a coin that mostly shows heads: $[0.9, 0.1]$.",
+        "With base $e$, $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ is about $0.51$. If you swap them, $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ is about $0.37$.",
+        "A distance is the same in both directions. So this is no distance, although some texts call it one."
+      ]
+    },
+    {
+      "id": "step.who",
+      "type": "story",
+      "prompt": "The first one draws",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of p and q equals the expected value, where x is drawn from p, of log of p of x over q x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(p \\,\\|\\, q) ="
+          },
+          {
+            "latex": "\\mathbb{E}_{x \\sim p}\\left[ \\log \\frac{p(x)}{q(x)} \\right]"
+          }
+        ]
+      },
+      "body": [
+        "Why are they different? The sum with $p(x)$ in front is an expected value. The outcomes come from $p$, the first letter.",
+        "So the first letter says what really happens. The second letter says what was expected."
+      ]
+    },
+    {
+      "id": "step.draws",
+      "type": "mcq",
+      "prompt": "Now look at $D_{\\mathrm{KL}}(q \\,\\|\\, p)$. Where do the outcomes come from?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of q and p.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(q \\,\\|\\, p)"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "p",
+          "label": "From $p$, because $p$ is always the truth",
+          "correct": false,
+          "feedback": {
+            "explanation": "The letter alone says nothing. The place counts.",
+            "misconception": "You may have learned “$p$ is the truth”.",
+            "hint": "Which letter stands first here?"
+          }
+        },
+        {
+          "id": "both",
+          "label": "Half from $p$ and half from $q$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only one of them draws.",
+            "misconception": "You may have thought that both count the same.",
+            "hint": "What stands below the E in the formula?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "From $q$, because it stands first",
+          "correct": true
+        },
+        {
+          "id": "data",
+          "label": "From the data, whatever the letters say",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only if the first letter stands for the data.",
+            "misconception": "You may have thought of training.",
+            "hint": "Which letter stands first here?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks how a formula is read. Nothing is calculated."
+      },
+      "whyCorrect": "The first letter draws. Here it is $q$."
+    },
+    {
+      "id": "step.work",
+      "type": "fill-number",
+      "prompt": "Another coin: $p = [0.5, 0.5]$ and $q = [0.8, 0.2]$. The logarithm of $\\frac{p(x)}{q(x)}$ is about $-0.47$ for heads and $0.92$ for tails. With these numbers, what is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Chances of q: heads 0.8, tails 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "heads",
+            "probability": 0.8
+          },
+          {
+            "label": "tails",
+            "probability": 0.2
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 225,
+        "den": 1000
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 45,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "That is the sum of the two logarithms.",
+            "misconception": "You may have forgotten the chances in front.",
+            "hint": "How often does each side of the coin $p$ come?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 695,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "Here the minus sign got lost.",
+            "misconception": "You may have added $0.47$.",
+            "hint": "What is $0.92 - 0.47$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -192,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "Here the logarithms were multiplied by the chances of $q$.",
+            "misconception": "You may have taken the second letter for the draws.",
+            "hint": "Which coin is really thrown?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the divergence.",
+        "misconception": "The coin $p$ is thrown, and $q$ was expected.",
+        "hint": "Multiply each logarithm by the chance in $p$. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": -47,
+                  "den": 100
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": 92,
+                  "den": 100
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 225,
+          "den": 1000
+        }
+      },
+      "whyCorrect": "The two logarithms add up to $0.45$, and half of it is $0.225$."
+    },
+    {
+      "id": "step.never",
+      "type": "story",
+      "prompt": "When somebody says “never”",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Chances of q: sun 0.5, rain 0.5, snow 0.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "sun",
+            "probability": 0.5
+          },
+          {
+            "label": "rain",
+            "probability": 0.5
+          },
+          {
+            "label": "snow",
+            "probability": 0
+          }
+        ]
+      },
+      "body": [
+        "$q$ says that snow never comes. But with $p$ it comes sometimes. The smaller the chance in $q$, the larger the surprise, without end. So for the chance $0$, papers say: $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ is infinite.",
+        "The other way around: if $q$ draws, snow never comes, so it adds $0$. Then $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ is a usual number, because $p$ gives sun and rain some chance."
+      ]
+    },
+    {
+      "id": "step.infinite",
+      "type": "mcq",
+      "prompt": "$p = [0.5, 0.5, 0]$ and $q = [0.25, 0.25, 0.5]$. Which divergence is infinite?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. p: 0.5, 0.5, 0. q: 0.25, 0.25, 0.5.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.5,
+                0.5,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "$q$",
+            "rows": [
+              [
+                0.25,
+                0.25,
+                0.5
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "$D_{\\mathrm{KL}}(q \\,\\|\\, p)$",
+          "correct": true
+        },
+        {
+          "id": "pq",
+          "label": "$D_{\\mathrm{KL}}(p \\,\\|\\, q)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here $p$ draws, and $q$ expects everything that can come.",
+            "misconception": "You may have looked for a zero in the first list.",
+            "hint": "Who says “never”, and who draws this outcome all the same?"
+          }
+        },
+        {
+          "id": "both",
+          "label": "Both of them",
+          "correct": false,
+          "feedback": {
+            "explanation": "One zero is no trouble: an outcome that is never drawn costs nothing.",
+            "misconception": "You may have thought that a zero is always bad.",
+            "hint": "Who says “never”, and who draws this outcome all the same?"
+          }
+        },
+        {
+          "id": "none",
+          "label": "None of them",
+          "correct": false,
+          "feedback": {
+            "explanation": "One of the lists says “never” about something that happens.",
+            "misconception": "You may have overlooked the $0$.",
+            "hint": "Who says “never”, and who draws this outcome all the same?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks where “never” meets an outcome that is drawn. Nothing is calculated."
+      },
+      "whyCorrect": "$q$ draws the third outcome in half of all cases, and $p$ says that it never comes."
+    },
+    {
+      "id": "step.finite",
+      "type": "fill-number",
+      "prompt": "Now $p = [0.5, 0.5, 0]$ and $q = \\left[\\frac{1}{32}, \\frac{1}{8}, \\frac{27}{32}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the sum over x of p of x log base 2 of p of x over q x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sum_x p(x) \\log_2 \\frac{p(x)}{q(x)}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the sum of two logarithms.",
+            "misconception": "You may have forgotten the chances in front.",
+            "hint": "How often does each outcome come with $p$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the part of the first outcome.",
+            "misconception": "You may have stopped too early.",
+            "hint": "What does the second outcome add?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the fraction was turned around.",
+            "misconception": "You may have put $q$ on top.",
+            "hint": "Which letter stands first?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the divergence.",
+        "misconception": "The third outcome never comes with $p$, so it adds $0$.",
+        "hint": "For the first two outcomes, work out $\\frac{p(x)}{q(x)}$ and its logarithm with base $2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 2
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 32
+                    }
+                  },
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 2
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 8
+                    }
+                  },
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The fractions are $16$ and $4$, so the logarithms are $4$ and $2$. Half of $4$ plus half of $2$ is $3$."
+    },
+    {
+      "id": "step.papers",
+      "type": "story",
+      "prompt": "Which order do papers use?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of data and model, the K L divergence of new and old.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(\\text{data} \\,\\|\\, \\text{model}), \\quad"
+          },
+          {
+            "latex": "D_{\\mathrm{KL}}(\\text{new} \\,\\|\\, \\text{old})"
+          }
+        ]
+      },
+      "body": [
+        "Data first: the model must expect everything that the data shows. This is what training with cross-entropy does.",
+        "The new model first: a new model is held near an old one. It costs much when the new one often writes what the old one finds almost impossible.",
+        "So always look which one stands first."
+      ]
+    },
+    {
+      "id": "step.silent",
+      "type": "mcq",
+      "prompt": "A new model is held near an old one with $D_{\\mathrm{KL}}(\\text{new} \\,\\|\\, \\text{old})$. A text has a good chance in the old model, but the new model never writes it. What does this text add to the sum?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of new and old.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "D_{\\mathrm{KL}}(\\text{new} \\,\\|\\, \\text{old})"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "much",
+          "label": "Very much, because the two models disagree",
+          "correct": false,
+          "feedback": {
+            "explanation": "The new model stands first, and it never draws this text.",
+            "misconception": "You may have thought of the other order.",
+            "hint": "How often does the first model write this text?"
+          }
+        },
+        {
+          "id": "infinite",
+          "label": "Infinitely much, because of the zero",
+          "correct": false,
+          "feedback": {
+            "explanation": "Trouble comes when the second one says “never”.",
+            "misconception": "You may have thought that every zero is trouble.",
+            "hint": "How often does the first model write this text?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Nothing",
+          "correct": true
+        },
+        {
+          "id": "minus",
+          "label": "Something below zero, because the old model is better",
+          "correct": false,
+          "feedback": {
+            "explanation": "The formula does not know which model is better.",
+            "misconception": "You may have thought of a reward.",
+            "hint": "How often does the first model write this text?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which part of a sum counts. Nothing is calculated."
+      },
+      "whyCorrect": "What the first model never writes is never drawn. It counts nothing, so in this order a model may become silent about things."
+    }
+  ]
+}

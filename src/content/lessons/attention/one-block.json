@@ -72,7 +72,7 @@
         }
       },
       "body": [
-        "The feed-forward layer gives a correction $F$. As before, it is added to the input: $N + F$. Then each row is rescaled.",
+        "The feed-forward layer gives a correction $F$, the second table. As before, it is added to the input: $N + F$. Then each row is rescaled.",
         "The result is called $Y$ here. It has one row for each token and $d$ columns. In the formula, “norm” means layer norm.",
         "Read it aloud: Y equals norm of N plus F."
       ],
@@ -678,26 +678,67 @@
       "type": "story",
       "prompt": "Newer models rescale first",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "kind": "function-machine",
+        "altText": "Three machines. 4 goes in. The first one divides by 2, and 2 comes out. The second one multiplies by 3, and 6 comes out. The third one adds the old 4, and 10 comes out.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "added",
-          "normed"
-        ],
-        "numbered": true
+        "variable": "x",
+        "input": 4,
+        "machines": [
+          {
+            "label": "$\\text{norm}$: half of it",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "var",
+                "name": "x"
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          },
+          {
+            "label": "$f$: times $3$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "label": "plus the old $4$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "body": [
         "Our model is built like the first transformer: add, then rescale. Most newer models rescale the input of each part, and add at the end.",
-        "Here $f$ is attention or the feed-forward layer. Only the copy that goes into $f$ is rescaled. The $x$ that is added stays as it is. Very deep models are easier to train like this.",
-        "Read it aloud: x plus f of norm of x."
+        "Here $f$ is attention or the feed-forward layer. Only the copy that goes into $f$ is rescaled. The $x$ that is added stays as it is. Very deep models are easier to train in this order.",
+        "The picture shows the order with one number and two made-up rules. The norm halves, and $f$ is times $3$. Read the formula aloud: x plus f of norm of x."
       ],
       "latex": "x + f(\\text{norm}(x))"
     },
@@ -824,7 +865,7 @@
     {
       "id": "step.all-blocks",
       "type": "fill-number",
-      "prompt": "A model has $5$ blocks with $3000$ weights each. The tables for tokens and places have $2000$ weights together. How many weights are that in all?",
+      "prompt": "A model has $5$ blocks with $3000$ weights each. The tables for tokens and places have $2000$ weights together. How many weights is that in all?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20000, with a number at every five thousandth step. There are no dots.",

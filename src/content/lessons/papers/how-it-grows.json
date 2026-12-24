@@ -1,0 +1,670 @@
+{
+  "id": "lesson.how-it-grows",
+  "unitId": "unit.papers",
+  "nodeId": "node.how-it-grows",
+  "metadata": {
+    "title": "How the work grows",
+    "summary": "What a paper says about cost, without any seconds.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.what-is-assumed"
+  ],
+  "objectives": [
+    {
+      "id": "objective.how-it-grows-1",
+      "statement": "Read $O(n^2)$"
+    },
+    {
+      "id": "objective.how-it-grows-2",
+      "statement": "Say what happens to the work when $n$ doubles"
+    },
+    {
+      "id": "objective.how-it-grows-3",
+      "statement": "Say what $O$ leaves out"
+    }
+  ],
+  "introducesSymbolId": "symbol.order",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root"
+  ],
+  "aiApplications": [
+    {
+      "title": "Why long texts cost more",
+      "explanation": "A chatbot can only read a limited number of tokens at once. One reason is the square in attention.",
+      "example": "Many papers promise attention with $O(n)$. They leave out some of the scores, or work out only a rough result."
+    }
+  ],
+  "bookSectionIds": [
+    "section.how-it-grows"
+  ],
+  "steps": [
+    {
+      "id": "step.curves",
+      "type": "story",
+      "prompt": "Two ways to grow",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two curves. One is 4 times n. The other is n squared. They meet at n equals 4, with the height 16.",
+        "interactive": true,
+        "variable": "n",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": 0,
+          "max": 60
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "n"
+                }
+              ]
+            },
+            "label": "$4n$"
+          },
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "n"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$n^2$"
+          }
+        ]
+      },
+      "body": [
+        "A program works on $n$ tokens. One program needs $4n$ steps of work, another one needs $n^2$.",
+        "Move the ball. For a short text, $n^2$ is less. After $n = 4$ it is more, and the gap grows and grows."
+      ]
+    },
+    {
+      "id": "step.sign",
+      "type": "story",
+      "prompt": "Only the way it grows",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 5 n squared plus 30 n plus 8 is O of, open bracket, n squared, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "5n^2 + 30n + 8 \\text{ is } O(n^2)"
+          }
+        ]
+      },
+      "body": [
+        "For $n = 1000$, the part $5n^2$ is five million, and $30n$ is only thirty thousand. So for large $n$, only the part with the square counts.",
+        "The factor $5$ does not change the way it grows, so it is left out as well. What is left is the way it grows: $O(n^2)$. Read it aloud: O of n squared."
+      ]
+    },
+    {
+      "id": "step.which",
+      "type": "mcq",
+      "prompt": "A program needs $4n + 900$ steps of work. Which sign says most exactly how this grows?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 4 n plus 900.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "4n + 900"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "square",
+          "label": "$O(n^2)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Nothing here is squared.",
+            "misconception": "You may have thought of attention.",
+            "hint": "Which part grows with $n$?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "$O(1)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That would mean that the work never grows.",
+            "misconception": "You may have looked at the large number $900$.",
+            "hint": "What happens to $4n$ when $n$ is a million?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$O(n)$",
+          "correct": true
+        },
+        {
+          "id": "root",
+          "label": "$O(\\sqrt{n})$",
+          "correct": false,
+          "feedback": {
+            "explanation": "A root grows more slowly than $4n$.",
+            "misconception": "You may have looked for something small.",
+            "hint": "What happens to $4n$ when $n$ doubles?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which part matters for large n. Nothing is calculated."
+      },
+      "whyCorrect": "For large $n$, $900$ no longer matters, and the factor $4$ is left out."
+    },
+    {
+      "id": "step.double",
+      "type": "fill-number",
+      "prompt": "The work is $O(n^2)$, and $n$ is large. The text gets three times as long. By which factor does the work grow, about?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That would be $O(n)$.",
+            "misconception": "You may have overlooked the square.",
+            "hint": "What is $(3n)^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $3 \\cdot 2$.",
+            "misconception": "You may have multiplied by the exponent.",
+            "hint": "What is $(3n)^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $2^3$.",
+            "misconception": "You may have changed the two numbers around.",
+            "hint": "What is $3 \\cdot 3$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the factor.",
+        "misconception": "The factor of $n$ is squared.",
+        "hint": "Put $3n$ in the place of $n$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 100,
+                  "den": 1
+                }
+              ]
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "pow",
+            "base": {
+              "op": "rat",
+              "num": 100,
+              "den": 1
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$(3n)^2$ is $9n^2$."
+    },
+    {
+      "id": "step.attention",
+      "type": "story",
+      "prompt": "Two letters at once",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: O of, open bracket, n squared times d, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "O(n^2 \\cdot d)"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "n",
+            "meaning": "the number of tokens"
+          },
+          {
+            "latex": "d",
+            "meaning": "the number of entries in the vector of a token"
+          }
+        ]
+      },
+      "body": [
+        "Attention compares each token with each token: $n \\cdot n$ pairs. With all heads together, each pair needs about $d$ products. So this part of the work is $O(n^2 \\cdot d)$. The tables for $q$, $k$ and $v$ cost extra. Many papers leave them out here.",
+        "A feed-forward layer handles each token by itself. Its tables have a few times $d \\cdot d$ weights, and each weight is used once for each token. O leaves out the fixed factor: $O(n \\cdot d^2)$. Now look at which letter is larger."
+      ]
+    },
+    {
+      "id": "step.compare",
+      "type": "fill-number",
+      "prompt": "A text has $n = 100$ tokens, and $d = 500$. The number $n \\cdot d^2$ is how many times as large as $n^2 \\cdot d$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: n squared times d, n times d squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "n^2 \\cdot d, \\quad n \\cdot d^2"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25$ is $5^2$.",
+            "misconception": "You may have squared the factor.",
+            "hint": "Both have $n \\cdot d$ in common. What is left on each side?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The square stands at another letter.",
+            "misconception": "You may have thought that both are the same.",
+            "hint": "Both have $n \\cdot d$ in common. What is left on each side?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 50000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $n \\cdot d$.",
+            "misconception": "You may have worked out the common part.",
+            "hint": "What is left when you divide both by $n \\cdot d$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the factor.",
+        "misconception": "You may have compared the wrong parts.",
+        "hint": "Divide both by $n \\cdot d$. Then compare what is left."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 100,
+                "den": 1
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 500,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 100,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "rat",
+                "num": 500,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Without the common part $n \\cdot d$, $d = 500$ and $n = 100$ are left, and $500$ divided by $100$ is $5$. For this short text, comparing the tokens is the cheaper part."
+    },
+    {
+      "id": "step.not-said",
+      "type": "story",
+      "prompt": "What O does not say",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "Two curves. 4 times n is above n squared up to n equals 4.",
+        "interactive": true,
+        "variable": "n",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": 0,
+          "max": 60
+        },
+        "functions": [
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "n"
+                }
+              ]
+            },
+            "label": "$4n$"
+          },
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "n"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$n^2$"
+          }
+        ]
+      },
+      "body": [
+        "It says nothing about seconds, and nothing about small $n$. $O(n)$ can hide a factor of a million.",
+        "“Our method is $O(n)$ and the old one is $O(n^2)$”: for your short text, the old one can still be faster."
+      ]
+    },
+    {
+      "id": "step.small",
+      "type": "fill-number",
+      "prompt": "Method A needs $100n$ steps of work, method B needs $n^2$. How many steps of work does the faster one need for $n = 20$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 100 n, n squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "100n, \\quad n^2"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 400,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 2000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is method A.",
+            "misconception": "You may have thought that $O(n)$ is always faster.",
+            "hint": "What does B need for $n = 20$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 40,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$40$ is $20 \\cdot 2$.",
+            "misconception": "You may have multiplied by the exponent.",
+            "hint": "What is $20 \\cdot 20$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the smaller number of steps.",
+        "misconception": "You may have worked out only one of the methods.",
+        "hint": "Put $n = 20$ into both. Take the smaller result."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "min",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 100,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 20,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 20,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 400,
+          "den": 1
+        }
+      },
+      "whyCorrect": "B needs $20^2 = 400$ and A needs $2000$. Only above $n = 100$ is A faster."
+    },
+    {
+      "id": "step.one",
+      "type": "story",
+      "prompt": "When nothing grows",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: O of 1, O of n, O of, open bracket, n squared, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "O(1), \\quad O(n), \\quad O(n^2)"
+          }
+        ]
+      },
+      "body": [
+        "$O(1)$ means: the work does not grow with $n$. Read it aloud: O of one. Looking at the first token is the same work for a short message and for a book.",
+        "In tables of papers, the columns often have names like “time” and “memory”, and signs like these stand below them."
+      ]
+    },
+    {
+      "id": "step.long",
+      "type": "mcq",
+      "prompt": "A company wants to work with texts that are $10$ times as long. Which part of its model will make trouble first?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "embed",
+          "label": "Looking up the vector of each token: $O(n)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This grows only ten times.",
+            "misconception": "You may have looked for the first part of the model.",
+            "hint": "Which one grows a hundred times?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The scores of attention: $O(n^2)$",
+          "correct": true
+        },
+        {
+          "id": "ffn",
+          "label": "The feed-forward layers: $O(n)$ for a fixed $d$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This grows only ten times.",
+            "misconception": "You may have thought of its many weights.",
+            "hint": "Which one grows a hundred times?"
+          }
+        },
+        {
+          "id": "one",
+          "label": "Choosing the next token from the last row: $O(1)$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This does not grow at all.",
+            "misconception": "You may have mixed up small and large growth.",
+            "hint": "Which one grows a hundred times?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which growth is the largest. Nothing is calculated."
+      },
+      "whyCorrect": "The text grows by the factor $10$, and the number of scores by $10^2 = 100$."
+    }
+  ]
+}

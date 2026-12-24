@@ -1,0 +1,872 @@
+{
+  "id": "lesson.which-length",
+  "unitId": "unit.papers",
+  "nodeId": "node.which-length",
+  "metadata": {
+    "title": "Which length?",
+    "summary": "Squared lengths, and a small number that says which length.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.everything-before"
+  ],
+  "objectives": [
+    {
+      "id": "objective.which-length-1",
+      "statement": "Work out $\\lVert x \\rVert^2$ without a root"
+    },
+    {
+      "id": "objective.which-length-2",
+      "statement": "Tell $\\lVert x \\rVert_1$ from $\\lVert x \\rVert_2$"
+    },
+    {
+      "id": "objective.which-length-3",
+      "statement": "Read a squared length as an error"
+    }
+  ],
+  "introducesSymbolId": "symbol.which-norm",
+  "usesSymbolIds": [
+    "symbol.bold",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.equals",
+    "symbol.index",
+    "symbol.minus",
+    "symbol.norm",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.prediction",
+    "symbol.root",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Models that make pictures",
+      "explanation": "Such a model often learns by comparing two long lists: the right one and its own.",
+      "example": "For a picture with $3072$ numbers, $\\lVert \\mathbf{y} - \\hat{\\mathbf{y}} \\rVert^2$ is a sum of $3072$ squares."
+    }
+  ],
+  "bookSectionIds": [
+    "section.which-length"
+  ],
+  "steps": [
+    {
+      "id": "step.arrow",
+      "type": "story",
+      "prompt": "The length of a list",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow from zero to 3 right, 4 up.",
+        "interactive": true,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 6
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 4,
+            "label": "$x$"
+          }
+        ]
+      },
+      "body": [
+        "Move the arrow. Its length comes from its two entries: square them, add up, take the root.",
+        "For $[3, 4]$ this is $\\sqrt{9 + 16} = 5$."
+      ],
+      "latex": "\\lVert x \\rVert = 5"
+    },
+    {
+      "id": "step.squared",
+      "type": "story",
+      "prompt": "Squared, without the root",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the squared length of x equals x sub 1 squared plus x sub 2 squared plus and so on plus x sub n squared.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\lVert x \\rVert^2 = x_1^2 + x_2^2 + \\dots + x_n^2"
+          }
+        ]
+      },
+      "body": [
+        "Papers like the squared length. Squaring takes the root away again, and what is left is a sum of squares.",
+        "Read it aloud: the squared length of x. For $[3, 4]$ it is $25$. A sum of squares also has simple slopes, and that helps in training."
+      ]
+    },
+    {
+      "id": "step.square",
+      "type": "fill-number",
+      "prompt": "$x = [1, -4, 2]$. What is $\\lVert x \\rVert^2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 21,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the sum of the entries without signs.",
+            "misconception": "You may have forgotten to square.",
+            "hint": "What does the formula do with each entry before adding?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $1 - 16 + 4$.",
+            "misconception": "You may have made $(-4)^2$ negative.",
+            "hint": "What is $-4$ times $-4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the sum of the entries.",
+            "misconception": "You may have added without squaring.",
+            "hint": "What does the formula do with each entry before adding?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the squared length.",
+        "misconception": "You may have left out an entry.",
+        "hint": "Square each entry, then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": -4,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 21,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$1 + 16 + 4$ is $21$. No root is needed."
+    },
+    {
+      "id": "step.one",
+      "type": "story",
+      "prompt": "Another way to measure",
+      "visual": {
+        "kind": "vector-plane",
+        "altText": "An arrow from zero to 3 right, 4 up. A second one goes 3 right, and a third one from there 4 up.",
+        "interactive": false,
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 6
+        },
+        "vectors": [
+          {
+            "x": 3,
+            "y": 4,
+            "label": "$x$"
+          },
+          {
+            "x": 3,
+            "y": 0,
+            "label": ""
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "label": "",
+            "from": {
+              "x": 3,
+              "y": 0
+            }
+          }
+        ]
+      },
+      "body": [
+        "In a city you cannot walk straight through the houses. You go $3$ blocks and then $4$ blocks: $7$ in all. That is a length too.",
+        "A small number at the bottom says which length is meant. $2$ is the straight one, and $1$ adds the entries without their signs. If there is no number, it is mostly the straight one."
+      ],
+      "latex": "\\lVert x \\rVert_2 = 5, \\quad \\lVert x \\rVert_1 = 7"
+    },
+    {
+      "id": "step.both",
+      "type": "story",
+      "prompt": "Two small numbers at once",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the squared 2 norm of x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\lVert x \\rVert_2^2"
+          }
+        ]
+      },
+      "body": [
+        "Here a $2$ stands below and another one above. The lower one says which length. The upper one squares it.",
+        "Read it aloud: the squared two norm of x. “Norm” is the word for a length of a list."
+      ]
+    },
+    {
+      "id": "step.three",
+      "type": "match-pairs",
+      "prompt": "$x = [6, -8]$. Match each sign with its number.",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: x equals the vector 6, negative 8.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "x = [6, -8]"
+          }
+        ]
+      },
+      "pairs": [
+        {
+          "id": "one",
+          "left": "$\\lVert x \\rVert_1$",
+          "right": "$14$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          }
+        },
+        {
+          "id": "two",
+          "left": "$\\lVert x \\rVert_2$",
+          "right": "$10$",
+          "leftValue": {
+            "op": "sqrt",
+            "arg": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                },
+                {
+                  "op": "pow",
+                  "base": {
+                    "op": "rat",
+                    "num": -8,
+                    "den": 1
+                  },
+                  "exponent": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            }
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        },
+        {
+          "id": "square",
+          "left": "$\\lVert x \\rVert_2^2$",
+          "right": "$100$",
+          "leftValue": {
+            "op": "add",
+            "args": [
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": -8,
+                  "den": 1
+                },
+                "exponent": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            ]
+          },
+          "rightValue": {
+            "op": "rat",
+            "num": 100,
+            "den": 1
+          }
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "one",
+          "rightPairId": "two",
+          "feedback": {
+            "explanation": "$10$ needs squares and a root.",
+            "misconception": "You may have mixed up the small numbers.",
+            "hint": "Which length only adds the entries without their signs?"
+          }
+        },
+        {
+          "leftPairId": "two",
+          "rightPairId": "square",
+          "feedback": {
+            "explanation": "$100$ is the sum of the squares. The root is still missing.",
+            "misconception": "You may have stopped before the root.",
+            "hint": "Which of the signs has a raised $2$?"
+          }
+        },
+        {
+          "leftPairId": "square",
+          "rightPairId": "two",
+          "feedback": {
+            "explanation": "$10$ is the length itself.",
+            "misconception": "You may have overlooked the raised $2$.",
+            "hint": "What is the length, times itself?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "You may have lost track of the small numbers.",
+        "hint": "Work out $6^2 + 8^2$ first. Then ask which sign takes the root."
+      },
+      "verification": {
+        "kind": "pairs"
+      },
+      "whyCorrect": "$6 + 8$ is $14$. $36 + 64$ is $100$, and its root is $10$."
+    },
+    {
+      "id": "step.error",
+      "type": "story",
+      "prompt": "The distance as an error",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the squared length of, open bracket, bold y minus bold y hat, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\lVert \\mathbf{y} - \\hat{\\mathbf{y}} \\rVert^2"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "\\mathbf{y}",
+            "meaning": "the right list"
+          },
+          {
+            "latex": "\\hat{\\mathbf{y}}",
+            "meaning": "the predicted list"
+          }
+        ]
+      },
+      "body": [
+        "Take two lists away from each other, and you get an arrow between them. Its squared length says how far the prediction is off.",
+        "Read it aloud: the squared length of bold y minus bold y hat. If every entry is right, it is $0$."
+      ]
+    },
+    {
+      "id": "step.distance",
+      "type": "fill-number",
+      "prompt": "$\\mathbf{y} = [4, 1, 2]$ and $\\hat{\\mathbf{y}} = [1, 3, 8]$. What is the squared error?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the squared length of, open bracket, bold y minus bold y hat, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\lVert \\mathbf{y} - \\hat{\\mathbf{y}} \\rVert^2"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 49,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ is the length of the difference.",
+            "misconception": "You may have taken the root.",
+            "hint": "What does the raised $2$ say?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $(3 - 2 - 6)^2$.",
+            "misconception": "You may have added before you squared.",
+            "hint": "What do you square: each entry or their sum?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the sum without signs.",
+            "misconception": "You may have used the other length.",
+            "hint": "Which length needs squares?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the squared error.",
+        "misconception": "You may have used one of the two lists alone.",
+        "hint": "First take the lists away from each other, place by place."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 49,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The difference is $[3, -2, -6]$, and $9 + 4 + 36$ is $49$."
+    },
+    {
+      "id": "step.zero",
+      "type": "mcq",
+      "prompt": "For which lists is $\\lVert x \\rVert^2 = 0$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "sum",
+          "label": "For every list whose entries add up to $0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$[3, -3]$ is such a list, and its squared length is $18$.",
+            "misconception": "You may have thought that entries can cancel.",
+            "hint": "Can a square be below zero?"
+          }
+        },
+        {
+          "id": "empty",
+          "label": "For no list, because each list has a length above $0$",
+          "correct": false,
+          "feedback": {
+            "explanation": "One list has the length $0$.",
+            "misconception": "You may have thought only of arrows that you can see.",
+            "hint": "Which number has the square $0$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Only for lists in which every entry is $0$",
+          "correct": true
+        },
+        {
+          "id": "small",
+          "label": "For every list with entries from $-0.1$ to $0.1$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The squares of small numbers are small, but mostly not $0$.",
+            "misconception": "You may have thought of a rounded number.",
+            "hint": "Which numbers have a square of exactly $0$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what follows from a statement. Nothing is calculated."
+      },
+      "whyCorrect": "Squares are never below zero, so nothing can cancel. Only zeros give the sum $0$."
+    },
+    {
+      "id": "step.rows",
+      "type": "spot-error",
+      "prompt": "$x = [1, -2, 2]$. Which row is wrong?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: x equals the vector 1, negative 2, 2.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "x = [1, -2, 2]"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "id": "one",
+          "latex": "\\lVert x \\rVert_1 = 1 + 2 + 2 = 5",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. The signs do not count.",
+            "misconception": "You may have expected $1 - 2 + 2$.",
+            "hint": "What does the small $1$ mean?"
+          }
+        },
+        {
+          "id": "square",
+          "latex": "\\lVert x \\rVert_2^2 = 1 + 4 + 4 = 9",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. $(-2)^2$ is $4$.",
+            "misconception": "You may have expected a minus sign.",
+            "hint": "What is $-2$ times $-2$?"
+          }
+        },
+        {
+          "id": "two",
+          "latex": "\\lVert x \\rVert_2 = \\sqrt{1 + 2 + 2} = \\sqrt{5}",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "sqrt",
+              "arg": {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              }
+            },
+            "expected": {
+              "op": "sqrt",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              }
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\lVert x \\rVert_2 = \\sqrt{9} = 3",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "sqrt",
+                "arg": {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 1
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "double",
+          "latex": "\\lVert 2x \\rVert_2 = \\sqrt{4 + 16 + 16} = 6",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "sqrt",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. If every entry is doubled, the length is doubled too.",
+            "misconception": "You may have expected $3$.",
+            "hint": "What are the entries of $2x$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "The squares add up to $9$, and the root of $9$ is $3$. The row took the root of $5$, the sum without squares."
+    }
+  ]
+}

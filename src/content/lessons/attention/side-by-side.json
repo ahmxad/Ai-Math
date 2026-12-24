@@ -685,264 +685,6 @@
       "latex": "O = \\operatorname{Concat}(Z_1, Z_2) W^O"
     },
     {
-      "id": "step.follow",
-      "type": "story",
-      "prompt": "The row “Mia” by hand",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "concat",
-          "W-O",
-          "o"
-        ],
-        "numbered": true,
-        "selected": {
-          "row": 1,
-          "column": 3
-        }
-      },
-      "body": [
-        "Side by side, “Mia” has $[0, 1, 2, 1]$. Take the third column of $W^O$: $0$, $-1$, $0$, $-1$.",
-        "The dot product is $-1 - 1 = -2$. This is the third entry of the new row “Mia”. The other three columns give the other entries. What these numbers say comes in step $8$."
-      ],
-      "latex": "1 \\cdot (-1) + 1 \\cdot (-1) = -2"
-    },
-    {
-      "id": "step.entry",
-      "type": "fill-number",
-      "prompt": "Side by side, a token has $[4, -3, 2, -1]$. A column of $W^O$ is $[0, -2, -5, 3]$. What is this entry of the result?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -20,
-          "max": 20
-        },
-        "tick": 10,
-        "marks": []
-      },
-      "answer": {
-        "op": "rat",
-        "num": -7,
-        "den": 1
-      },
-      "mistakes": [
-        {
-          "value": {
-            "op": "rat",
-            "num": -19,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$-19$ is $-6 - 10 - 3$.",
-            "misconception": "You may have made the second product a number below zero.",
-            "hint": "What is $-3 \\cdot (-2)$?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 19,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$19$ is $6 + 10 + 3$.",
-            "misconception": "You may have lost all minus signs.",
-            "hint": "Which of the products have one minus sign, and which have two?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": -3,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$-3$ counts the $4$ as well.",
-            "misconception": "You may have treated $4 \\cdot 0$ as $4$.",
-            "hint": "What is $4 \\cdot 0$?"
-          }
-        }
-      ],
-      "fallbackFeedback": {
-        "explanation": "That is not the entry.",
-        "misconception": "Watch the signs of the products.",
-        "hint": "Multiply place by place, then add up."
-      },
-      "check": {
-        "kind": "numeric",
-        "expression": {
-          "op": "add",
-          "args": [
-            {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": -3,
-                  "den": 1
-                },
-                {
-                  "op": "rat",
-                  "num": -2,
-                  "den": 1
-                }
-              ]
-            },
-            {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 2,
-                  "den": 1
-                },
-                {
-                  "op": "rat",
-                  "num": -5,
-                  "den": 1
-                }
-              ]
-            },
-            {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": -1,
-                  "den": 1
-                },
-                {
-                  "op": "rat",
-                  "num": 3,
-                  "den": 1
-                }
-              ]
-            }
-          ]
-        },
-        "expected": {
-          "op": "rat",
-          "num": -7,
-          "den": 1
-        }
-      },
-      "whyCorrect": "The products are $0$, $6$, $-10$ and $-3$. Together they make $-7$."
-    },
-    {
-      "id": "step.explore",
-      "type": "slider-lab",
-      "prompt": "Choose an entry of the result. Which entries of the heads does it use?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
-        "interactive": true,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "concat",
-          "W-O",
-          "o"
-        ],
-        "numbered": true,
-        "selected": {
-          "row": 2,
-          "column": 1
-        }
-      },
-      "parameters": [
-        {
-          "id": "row",
-          "label": "Row",
-          "min": {
-            "op": "rat",
-            "num": 1,
-            "den": 1
-          },
-          "max": {
-            "op": "rat",
-            "num": 3,
-            "den": 1
-          },
-          "step": {
-            "op": "rat",
-            "num": 1,
-            "den": 1
-          },
-          "initial": {
-            "op": "rat",
-            "num": 2,
-            "den": 1
-          }
-        },
-        {
-          "id": "column",
-          "label": "Column",
-          "min": {
-            "op": "rat",
-            "num": 1,
-            "den": 1
-          },
-          "max": {
-            "op": "rat",
-            "num": 4,
-            "den": 1
-          },
-          "step": {
-            "op": "rat",
-            "num": 1,
-            "den": 1
-          },
-          "initial": {
-            "op": "rat",
-            "num": 1,
-            "den": 1
-          }
-        }
-      ],
-      "goal": null
-    },
-    {
-      "id": "step.jobs",
-      "type": "story",
-      "prompt": "What our $W^O$ prepares",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "o"
-        ],
-        "numbered": true
-      },
-      "body": [
-        "Look at the third column. As in the embeddings, below zero stands for “Tom”, and above zero for “Mia”. The first name was “Mia”. So the rows “Mia” and “calls” prepare “Tom”.",
-        "In the last column, “Tom” has about $3.15$. A verb was there, so the sentence can end now."
-      ]
-    },
-    {
       "id": "step.shape-o",
       "type": "mcq",
       "prompt": "A model has $3$ heads, and each one gives rows with $4$ entries. The rest of the model works with $d = 10$. Which shape does $W^O$ have?",
@@ -1393,6 +1135,291 @@
         }
       },
       "whyCorrect": "$16 \\cdot 64$ is $1024$."
+    },
+    {
+      "id": "step.follow",
+      "type": "story",
+      "prompt": "The row “Mia” by hand",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "concat",
+          "W-O",
+          "o"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1,
+          "column": 3
+        }
+      },
+      "body": [
+        "Side by side, “Mia” has $[0, 1, 2, 1]$. Take the third column of $W^O$: $0$, $-1$, $0$, $-1$.",
+        "The dot product is $-1 - 1 = -2$. This is the third entry of the new row “Mia”. The other three columns give the other entries. What these numbers say comes in step $10$."
+      ],
+      "latex": "1 \\cdot (-1) + 1 \\cdot (-1) = -2"
+    },
+    {
+      "id": "step.entry",
+      "type": "fill-number",
+      "prompt": "Side by side, a token has $[4, -3, 2, -1]$. A column of $W^O$ is $[0, -2, -5, 3]$. What is this entry of the result?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -20,
+          "max": 20
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-19$ is $-6 - 10 - 3$.",
+            "misconception": "You may have made the second product a number below zero.",
+            "hint": "What is $-3 \\cdot (-2)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$19$ is $6 + 10 + 3$.",
+            "misconception": "You may have lost all minus signs.",
+            "hint": "Which of the products have one minus sign, and which have two?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-3$ counts the $4$ as well.",
+            "misconception": "You may have treated $4 \\cdot 0$ as $4$.",
+            "hint": "What is $4 \\cdot 0$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the entry.",
+        "misconception": "Watch the signs of the products.",
+        "hint": "Multiply place by place, then add up."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The products are $0$, $6$, $-10$ and $-3$. Together they make $-7$."
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Choose an entry of the result. Which entries of the heads does it use?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "concat",
+          "W-O",
+          "o"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.jobs",
+      "type": "story",
+      "prompt": "What our $W^O$ prepares",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "o"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "In $X$, the columns say what a token is and where it stands. Here they say what may come next. The third column says which name: above zero for “Mia”, below zero for “Tom”.",
+        "In our language the second name is always the other one. So the rows “Mia” and “calls” prepare “Tom”. The row “Tom” has $-1.76$ too. But no name comes after it, as the next step shows.",
+        "As in the embeddings, the last column stands for the full stop. “Tom” has about $3.15$ there. A verb was there already, so the sentence can end now."
+      ]
+    },
+    {
+      "id": "step.first-column",
+      "type": "story",
+      "prompt": "The first column: is a name next?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "o"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "As in the embeddings, the first column stands for “a name”. After “calls” a name comes next: this row has about $1.57$. After “Tom” no name comes next: this row is below zero.",
+        "Only the $2$ in the row “Mia” does not fit. After “Mia” a verb comes next, not a name. A later part of the model corrects this.",
+        "The second column stands for “a verb”. The heads leave it at $0$."
+      ]
     }
   ]
 }

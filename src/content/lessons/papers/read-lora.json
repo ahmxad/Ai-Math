@@ -1,0 +1,703 @@
+{
+  "id": "lesson.read-lora",
+  "unitId": "unit.papers",
+  "nodeId": "node.read-lora",
+  "metadata": {
+    "title": "Reading: LoRA",
+    "summary": "A large change from two thin tables.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.read-attention"
+  ],
+  "objectives": [
+    {
+      "id": "objective.read-lora-1",
+      "statement": "Read equation (3) of the LoRA paper"
+    },
+    {
+      "id": "objective.read-lora-2",
+      "statement": "Count the weights that are trained"
+    },
+    {
+      "id": "objective.read-lora-3",
+      "statement": "Say why the model is unchanged at the start"
+    }
+  ],
+  "introducesSymbolId": "symbol.much-less",
+  "usesSymbolIds": [
+    "symbol.arg-max",
+    "symbol.brackets",
+    "symbol.delta",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.in",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.real",
+    "symbol.shape",
+    "symbol.vector",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "Many small changes for one model",
+      "explanation": "With LoRA, one large model can stay in memory, together with many small pairs $B$ and $A$.",
+      "example": "Some pairs are for the language of doctors, others for law texts. Such files are often a hundred times smaller than the model."
+    }
+  ],
+  "bookSectionIds": [
+    "section.read-lora"
+  ],
+  "steps": [
+    {
+      "id": "step.paper",
+      "type": "story",
+      "prompt": "Teach a large model something new",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "h = W_0 x + \\Delta W x"
+          },
+          {
+            "latex": "= W_0 x + BAx"
+          }
+        ],
+        "paper": {
+          "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "by": "Hu et al., 2021",
+          "place": "equation (3)",
+          "url": "https://arxiv.org/abs/2106.09685"
+        }
+      },
+      "body": [
+        "A company has a trained model with billions of weights. It should learn the language of doctors. To move all weights again costs very much.",
+        "The paper called LoRA has an idea for this. Here is its equation, as it stands there. Take the five questions."
+      ]
+    },
+    {
+      "id": "step.letters",
+      "type": "story",
+      "prompt": "What do the letters mean?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "h = W_0 x + \\Delta W x"
+          },
+          {
+            "latex": "= W_0 x + BAx"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "W_0",
+            "meaning": "a table of the trained model, frozen"
+          },
+          {
+            "latex": "\\Delta W",
+            "meaning": "the change of this table"
+          },
+          {
+            "latex": "B, A",
+            "meaning": "two thin tables, these are trained"
+          },
+          {
+            "latex": "h",
+            "meaning": "the output of the layer"
+          }
+        ]
+      },
+      "body": [
+        "The sentence before the equation names them. $W_0$ is the old table. It is frozen: no move changes it.",
+        "You know $\\Delta$: a change, new minus old. So $\\Delta W$ is a table too, with the same shape as $W_0$. The second line replaces it by a product, $BA$."
+      ]
+    },
+    {
+      "id": "step.trained",
+      "type": "mcq",
+      "prompt": "What does training change here?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "h = W_0 x + \\Delta W x"
+          },
+          {
+            "latex": "= W_0 x + BAx"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "W_0",
+            "meaning": "a table of the trained model"
+          },
+          {
+            "latex": "B, A",
+            "meaning": "two thin tables"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "w",
+          "label": "$W_0$, because it holds the most weights",
+          "correct": false,
+          "feedback": {
+            "explanation": "$W_0$ is frozen.",
+            "misconception": "You may have thought that training always moves everything.",
+            "hint": "What did the last step say about each letter?"
+          }
+        },
+        {
+          "id": "x",
+          "label": "$x$, because it is the input",
+          "correct": false,
+          "feedback": {
+            "explanation": "The input is data.",
+            "misconception": "You may have mixed up data and weights.",
+            "hint": "What did the last step say about each letter?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Only $B$ and $A$",
+          "correct": true
+        },
+        {
+          "id": "all",
+          "label": "$W_0$, $B$ and $A$ together",
+          "correct": false,
+          "feedback": {
+            "explanation": "One of these three is frozen.",
+            "misconception": "You may have overlooked a word.",
+            "hint": "What did the last step say about each letter?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what the letters stand for. Nothing is calculated."
+      },
+      "whyCorrect": "$W_0$ stays as it is. The change comes only from the two thin tables."
+    },
+    {
+      "id": "step.shapes",
+      "type": "story",
+      "prompt": "Which shapes do they have?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: W sub 0 is in R d by k, B is in R d by r A is in R r by k, r is much less than the smaller of d and k.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "W_0 \\in \\mathbb{R}^{d \\times k}, \\quad B \\in \\mathbb{R}^{d \\times r}"
+          },
+          {
+            "latex": "A \\in \\mathbb{R}^{r \\times k}, \\quad r \\ll \\min(d, k)"
+          }
+        ]
+      },
+      "body": [
+        "The paper gives these shapes. In $BA$ the two $r$ meet, and $d \\times k$ is left: the shape of $W_0$. So the two tables can be added.",
+        "The new sign says: $r$ is much less than the smaller one of $d$ and $k$. Read it aloud: r is much less than the smaller of d and k. How much is “much”? The sign has no exact border."
+      ]
+    },
+    {
+      "id": "step.count",
+      "type": "fill-number",
+      "prompt": "$d = 1000$, $k = 1000$ and $r = 5$. How many weights do $B$ and $A$ hold together?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: B is in R d by r, A is in R r by k.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "B \\in \\mathbb{R}^{d \\times r}, \\quad A \\in \\mathbb{R}^{r \\times k}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 10000,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $B$ alone.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How many weights does $A$ hold?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1000000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the number of weights in $W_0$.",
+            "misconception": "You may have counted the product.",
+            "hint": "How many columns does $B$ have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2005,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the sum of the sizes.",
+            "misconception": "You may have added and not multiplied.",
+            "hint": "How many weights does a $1000 \\times 5$ table hold?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of weights.",
+        "misconception": "A table holds rows times columns.",
+        "hint": "Count $B$, count $A$, then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1000,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 1000,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 10000,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Each table holds $5000$ weights. $W_0$ holds a million, so only one hundredth of that is trained."
+    },
+    {
+      "id": "step.words",
+      "type": "story",
+      "prompt": "Say it in words",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "h = W_0 x + \\Delta W x"
+          },
+          {
+            "latex": "= W_0 x + BAx"
+          }
+        ]
+      },
+      "body": [
+        "New output = old output + a small correction.",
+        "And the correction? First $A$ makes a short list with $r$ entries out of $x$. Then $B$ makes a long list out of it again. So all that is new must pass through $r$ numbers. The paper calls $r$ the rank: that is the “low rank” in its title."
+      ]
+    },
+    {
+      "id": "step.numbers",
+      "type": "story",
+      "prompt": "Try small numbers",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A product. B is a column: 1, 2. A is a row: 3, 1.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "$B$",
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        ],
+        "product": true,
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "body": [
+        "Take $x = [2, 1]$ and $r = 1$. First $Ax = 3 \\cdot 2 + 1 \\cdot 1 = 7$: one number. Then $B$ times $7$ gives $[7, 14]$.",
+        "The old model may give $W_0 x = [5, 5]$. So $h = [5, 5] + [7, 14] = [12, 19]$. The table $BA$ was never needed for this."
+      ]
+    },
+    {
+      "id": "step.output",
+      "type": "fill-number",
+      "prompt": "$W_0 x = [5, 5]$. $A = [3, 1]$ is a row, $B = [2, -1]$ stands as a column, and $x = [1, 2]$. What is the first entry of $h$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "h = W_0 x + \\Delta W x"
+          },
+          {
+            "latex": "= W_0 x + BAx"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 15,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the correction alone.",
+            "misconception": "You may have forgotten the old output.",
+            "hint": "What is added to $BAx$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ is the second entry of $h$.",
+            "misconception": "You may have taken the wrong place.",
+            "hint": "Which entry of $B$ belongs to the first place?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is $5 + 2$.",
+            "misconception": "You may have left out $Ax$.",
+            "hint": "What is $3 \\cdot 1 + 1 \\cdot 2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the first entry.",
+        "misconception": "You may have left out one of the two tables.",
+        "hint": "Work out $Ax$ first. Multiply it by the first entry of $B$. Then add the old output."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 3,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 15,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$Ax$ is $5$, $2 \\cdot 5$ is $10$, and $5 + 10$ is $15$."
+    },
+    {
+      "id": "step.start",
+      "type": "mcq",
+      "prompt": "The paper starts training with $B = 0$, a table with only zeros. What does the model do before the first move?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "h = W_0 x + \\Delta W x"
+          },
+          {
+            "latex": "= W_0 x + BAx"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "zero",
+          "label": "It gives only zeros.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the second part becomes $0$.",
+            "misconception": "You may have thought that everything is multiplied by $B$.",
+            "hint": "What is left of the sum when $BAx$ is $0$?"
+          }
+        },
+        {
+          "id": "random",
+          "label": "It gives random results.",
+          "correct": false,
+          "feedback": {
+            "explanation": "$A$ starts with random numbers, but they are multiplied by $0$.",
+            "misconception": "You may have thought of a new model.",
+            "hint": "What is left of the sum when $BAx$ is $0$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "Exactly the same as the old model.",
+          "correct": true
+        },
+        {
+          "id": "stuck",
+          "label": "Nothing can be learned, because all is $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The slope for $B$ is not $0$, because $A$ is not $0$.",
+            "misconception": "You may have thought that a zero stays zero.",
+            "hint": "What is left of the sum when $BAx$ is $0$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what is left of a sum. Nothing is calculated."
+      },
+      "whyCorrect": "$BAx$ is $0$, so $h = W_0 x$. Training starts from the old model and not from nothing."
+    },
+    {
+      "id": "step.purpose",
+      "type": "story",
+      "prompt": "What is it for?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: W sub 0 plus B A.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "W_0 + BA"
+          }
+        ]
+      },
+      "body": [
+        "Only few weights are trained and saved. For another task you take another $B$ and $A$, and $W_0$ stays.",
+        "After training, $BA$ can be added to $W_0$ once. Then the model has its old size and is as fast as before. The paper also multiplies $BA$ by a fixed number, which the equation leaves out."
+      ]
+    },
+    {
+      "id": "step.merge",
+      "type": "fill-number",
+      "prompt": "$W_0$ has the rows $[1, 2]$ and $[12, 4]$. $B$ is the column $[2, -1]$, and $A$ is the row $[3, 1]$. The tables are added after training. Which number stands in row $2$, column $1$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: W sub 0 plus B A.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "W_0 + BA"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ stands in row $1$.",
+            "misconception": "You may have taken the wrong row.",
+            "hint": "Which entry of $B$ belongs to row $2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the minus sign got lost.",
+            "misconception": "You may have read $-1$ as $1$.",
+            "hint": "What is $-1 \\cdot 3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the entry of $BA$ alone.",
+            "misconception": "You may have forgotten the old table.",
+            "hint": "Which entry of $W_0$ stands at this place?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ stands in column $2$.",
+            "misconception": "You may have taken the wrong column.",
+            "hint": "Which entry of $A$ belongs to column $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the entry.",
+        "misconception": "You may have taken an entry from another place.",
+        "hint": "Multiply row $2$ of $B$ by column $1$ of $A$. Then add the entry of $W_0$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 12,
+              "den": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$-1 \\cdot 3$ is $-3$, and $12 - 3$ is $9$."
+    }
+  ]
+}

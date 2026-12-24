@@ -1,0 +1,604 @@
+{
+  "id": "lesson.read-a-reward",
+  "unitId": "unit.papers",
+  "nodeId": "node.read-a-reward",
+  "metadata": {
+    "title": "Reading: a reward",
+    "summary": "How a chatbot learns what people like.",
+    "estimatedMinutes": 10
+  },
+  "prerequisiteLessonIds": [
+    "lesson.read-adam"
+  ],
+  "objectives": [
+    {
+      "id": "objective.read-a-reward-1",
+      "statement": "Read equation (3) of the DPO paper"
+    },
+    {
+      "id": "objective.read-a-reward-2",
+      "statement": "Say what each of its two parts wants"
+    },
+    {
+      "id": "objective.read-a-reward-3",
+      "statement": "Work out the goal with small numbers"
+    }
+  ],
+  "introducesSymbolId": "symbol.policy",
+  "usesSymbolIds": [
+    "symbol.beta",
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.distribution",
+    "symbol.divergence",
+    "symbol.dot",
+    "symbol.drawn",
+    "symbol.equals",
+    "symbol.expected",
+    "symbol.given",
+    "symbol.max",
+    "symbol.minus",
+    "symbol.model",
+    "symbol.other-weights",
+    "symbol.plus",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "What people like is not always right",
+      "explanation": "The reward comes from comparisons by people. If they like long and friendly answers, the chatbot learns to write long and friendly answers.",
+      "example": "A high reward does not say that an answer is true. That is why other tests are needed as well."
+    }
+  ],
+  "bookSectionIds": [
+    "section.read-a-reward"
+  ],
+  "steps": [
+    {
+      "id": "step.paper",
+      "type": "story",
+      "prompt": "Learning from what people like",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the largest value, over pi sub theta, of the expected value, where x is drawn from curly D, y is drawn from pi sub theta of y given x, of r sub phi of x and y minus beta the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\max_{\\pi_\\theta} \\; \\mathbb{E}_{x \\sim \\mathcal{D}, \\, y \\sim \\pi_\\theta(y \\mid x)} [r_\\phi(x, y)]"
+          },
+          {
+            "latex": "- \\beta \\, \\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ],
+        "paper": {
+          "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "by": "Rafailov et al., 2023",
+          "place": "equation (3)",
+          "url": "https://arxiv.org/abs/2305.18290"
+        }
+      },
+      "body": [
+        "People compare answers of a chatbot and say which one they like more. From this, a second model learns to score answers. Then the chatbot is trained to get high scores.",
+        "This equation is the goal of that training. The paper shows it to explain what others did before, and then finds a shorter way."
+      ]
+    },
+    {
+      "id": "step.pi",
+      "type": "story",
+      "prompt": "This pi is not 3.14",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: pi sub theta of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\pi_\\theta(y \\mid x)"
+          }
+        ]
+      },
+      "body": [
+        "Here $\\pi$ is a model that chooses. Papers call it a policy. It is what you know as $p_\\theta(y \\mid x)$: the chance of the answer $y$ to the question $x$.",
+        "Read it aloud: pi theta of y, given x. As always, the definition in the paper counts, and not what you know from school."
+      ]
+    },
+    {
+      "id": "step.letters",
+      "type": "story",
+      "prompt": "What do the letters mean?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the largest value, over pi sub theta, of the expected value, where x is drawn from curly D, y is drawn from pi sub theta of y given x, of r sub phi of x and y minus beta the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\max_{\\pi_\\theta} \\; \\mathbb{E}_{x \\sim \\mathcal{D}, \\, y \\sim \\pi_\\theta(y \\mid x)} [r_\\phi(x, y)]"
+          },
+          {
+            "latex": "- \\beta \\, \\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "\\pi_\\theta",
+            "meaning": "the chatbot that is trained"
+          },
+          {
+            "latex": "\\pi_{\\text{ref}}",
+            "meaning": "the chatbot as it was before"
+          },
+          {
+            "latex": "r_\\phi",
+            "meaning": "a second model that scores answers"
+          },
+          {
+            "latex": "\\mathcal{D}",
+            "meaning": "a set of questions"
+          }
+        ]
+      },
+      "body": [
+        "There are three models here. So the small letters matter: $\\theta$ are the weights of the chatbot, and $\\phi$ those of the model that gives scores. “ref” is a label, short for reference.",
+        "The score is called the reward. $\\beta$ is a number that people choose. Here it is no share of a memory."
+      ]
+    },
+    {
+      "id": "step.changes",
+      "type": "mcq",
+      "prompt": "Which of the models is changed by this training?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the largest value, over pi sub theta, of the expected value, where x is drawn from curly D, y is drawn from pi sub theta of y given x, of r sub phi of x and y minus beta the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\max_{\\pi_\\theta} \\; \\mathbb{E}_{x \\sim \\mathcal{D}, \\, y \\sim \\pi_\\theta(y \\mid x)} [r_\\phi(x, y)]"
+          },
+          {
+            "latex": "- \\beta \\, \\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "ref",
+          "label": "$\\pi_{\\text{ref}}$",
+          "correct": false,
+          "feedback": {
+            "explanation": "It stays as it was, to compare with.",
+            "misconception": "You may have thought that every $\\pi$ is trained.",
+            "hint": "Which letter stands below the $\\max$?"
+          }
+        },
+        {
+          "id": "reward",
+          "label": "$r_\\phi$",
+          "correct": false,
+          "feedback": {
+            "explanation": "It was trained before, and is fixed now.",
+            "misconception": "You may have thought that the scores should get better.",
+            "hint": "Which letter stands below the $\\max$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\pi_\\theta$",
+          "correct": true
+        },
+        {
+          "id": "all",
+          "label": "All three",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only one letter stands below the $\\max$.",
+            "misconception": "You may have thought of the whole equation.",
+            "hint": "Which letter stands below the $\\max$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what may be changed. Nothing is calculated."
+      },
+      "whyCorrect": "Below the $\\max$ stands what may be chosen: the chatbot $\\pi_\\theta$."
+    },
+    {
+      "id": "step.first",
+      "type": "story",
+      "prompt": "The first part: get a high reward",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where x is drawn from curly D, y is drawn from pi sub theta of y given x, of r sub phi of x and y.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{x \\sim \\mathcal{D}, \\, y \\sim \\pi_\\theta(y \\mid x)} [r_\\phi(x, y)]"
+          }
+        ]
+      },
+      "body": [
+        "Draw a question from the set. Let the chatbot answer it. Score the answer. The mean of these scores should be large.",
+        "The answers are drawn from the chatbot itself. So it can raise the mean only by writing good answers more often."
+      ]
+    },
+    {
+      "id": "step.reward",
+      "type": "fill-number",
+      "prompt": "To a question, the chatbot gives answer A with the chance $0.75$ and answer B with $0.25$. A has the reward $4$, B has the reward $8$. What is the expected reward?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Chances of the two answers: A 0.75, B 0.25.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "A",
+            "probability": 0.75
+          },
+          {
+            "label": "B",
+            "probability": 0.25
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 5,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the plain mean of $4$ and $8$.",
+            "misconception": "You may have given both answers the same chance.",
+            "hint": "Which answer comes more often?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the chances have changed places.",
+            "misconception": "You may have given $0.75$ to B.",
+            "hint": "Which chance belongs to the reward $4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the sum of the rewards.",
+            "misconception": "You may have left out the chances.",
+            "hint": "How often does each answer come?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected reward.",
+        "misconception": "Each reward counts as often as its answer comes.",
+        "hint": "Multiply each reward by its chance. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 4
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 4
+                },
+                {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 5,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$3 + 2$ is $5$. If B came more often, the mean would grow."
+    },
+    {
+      "id": "step.second",
+      "type": "story",
+      "prompt": "The second part: stay near the old model",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: negative beta the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "- \\beta \\, \\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ]
+      },
+      "body": [
+        "You know this sign, only the D and the brackets look different. It is the extra surprise of the old model about the answers of the new one.",
+        "It is taken away from the reward. So the chatbot has to pay when it moves far from its old self. $\\beta$ says how much it pays.",
+        "Nothing here says which question $x$ is meant. It is the mean over all questions, as in the first part. The paper leaves that out."
+      ]
+    },
+    {
+      "id": "step.goal",
+      "type": "fill-number",
+      "prompt": "The mean reward is $7$, the divergence is $1.5$ and $\\beta = 2$. What is the value of the goal?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the largest value, over pi sub theta, of the expected value, where x is drawn from curly D, y is drawn from pi sub theta of y given x, of r sub phi of x and y minus beta the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\max_{\\pi_\\theta} \\; \\mathbb{E}_{x \\sim \\mathcal{D}, \\, y \\sim \\pi_\\theta(y \\mid x)} [r_\\phi(x, y)]"
+          },
+          {
+            "latex": "- \\beta \\, \\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the second part was added.",
+            "misconception": "You may have overlooked the minus sign.",
+            "hint": "What happens to the goal when the divergence is large?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "Here $\\beta$ is missing.",
+            "misconception": "You may have taken away the divergence itself.",
+            "hint": "What stands in front of the divergence?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is only the second part.",
+            "misconception": "You may have stopped too early.",
+            "hint": "From which number is it taken away?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the value.",
+        "misconception": "The goal has two parts, and one of them is taken away.",
+        "hint": "Multiply the divergence by $\\beta$. Take this away from the reward."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "right": {
+            "op": "div",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$2 \\cdot 1.5$ is $3$, and $7 - 3$ is $4$."
+    },
+    {
+      "id": "step.no-beta",
+      "type": "mcq",
+      "prompt": "What could happen with $\\beta = 0$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the largest value, over pi sub theta, of the expected value, where x is drawn from curly D, y is drawn from pi sub theta of y given x, of r sub phi of x and y minus beta the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\max_{\\pi_\\theta} \\; \\mathbb{E}_{x \\sim \\mathcal{D}, \\, y \\sim \\pi_\\theta(y \\mid x)} [r_\\phi(x, y)]"
+          },
+          {
+            "latex": "- \\beta \\, \\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "nothing",
+          "label": "Nothing is learned, because a product with $0$ is $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the second part becomes $0$.",
+            "misconception": "You may have multiplied the whole line.",
+            "hint": "What is still wanted, and what is no longer paid for?"
+          }
+        },
+        {
+          "id": "same",
+          "label": "The chatbot stays exactly as it was.",
+          "correct": false,
+          "feedback": {
+            "explanation": "That would need a very large $\\beta$.",
+            "misconception": "You may have turned the two ends around.",
+            "hint": "What is still wanted, and what is no longer paid for?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The chatbot writes strange texts that get high scores.",
+          "correct": true
+        },
+        {
+          "id": "best",
+          "label": "The chatbot becomes as good as it can be.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The scores come from a model, and a model makes mistakes.",
+            "misconception": "You may have thought that a high score is always a good answer.",
+            "hint": "What is still wanted, and what is no longer paid for?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a part prevents. Nothing is calculated."
+      },
+      "whyCorrect": "Only the score counts then. A chatbot can find answers that the scoring model likes and people do not."
+    },
+    {
+      "id": "step.order",
+      "type": "mcq",
+      "prompt": "In the divergence, $\\pi_\\theta$ stands first. When does the chatbot pay a lot?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "When it often writes what the old one found almost impossible",
+          "correct": true
+        },
+        {
+          "id": "silent",
+          "label": "When it no longer writes a few answers that the old one rarely gave",
+          "correct": false,
+          "feedback": {
+            "explanation": "Such answers are never drawn. Only their small chances move to the others, and that costs little.",
+            "misconception": "You may have thought of the other order.",
+            "hint": "Which of the two models draws the answers?"
+          }
+        },
+        {
+          "id": "long",
+          "label": "When its answers are longer than the old ones",
+          "correct": false,
+          "feedback": {
+            "explanation": "The divergence compares chances, not lengths.",
+            "misconception": "You may have thought that far means long.",
+            "hint": "What do the two $\\pi$ stand for?"
+          }
+        },
+        {
+          "id": "reward",
+          "label": "When its reward is low",
+          "correct": false,
+          "feedback": {
+            "explanation": "The reward belongs to the first part of the goal.",
+            "misconception": "You may have mixed up the two parts.",
+            "hint": "Is there an $r_\\phi$ in the divergence?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks how the order is read. Nothing is calculated."
+      },
+      "whyCorrect": "The first one draws the answers, and the second one is surprised by them."
+    },
+    {
+      "id": "step.purpose",
+      "type": "story",
+      "prompt": "What is it for?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the largest value, over pi sub theta, of the expected value, where x is drawn from curly D, y is drawn from pi sub theta of y given x, of r sub phi of x and y minus beta the K L divergence of pi sub theta of y given x and pi sub ref of y given x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\max_{\\pi_\\theta} \\; \\mathbb{E}_{x \\sim \\mathcal{D}, \\, y \\sim \\pi_\\theta(y \\mid x)} [r_\\phi(x, y)]"
+          },
+          {
+            "latex": "- \\beta \\, \\mathbb{D}_{\\mathrm{KL}} [\\pi_\\theta(y \\mid x) \\,\\|\\, \\pi_{\\text{ref}}(y \\mid x)]"
+          }
+        ]
+      },
+      "body": [
+        "With goals like this, chatbots learn to be polite and useful, after they have read many texts. The first part pulls, the second part holds.",
+        "The shorter way of the paper needs no second model for scores. With the five questions you can start to read on there."
+      ]
+    }
+  ]
+}

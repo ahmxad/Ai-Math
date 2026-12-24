@@ -40,3 +40,6 @@ measures of the drawings do.
 - Long words in a function machine, such as in `small-network-back`, need up to three lines.
 - Three or four tables of the mini transformer below each other push the text under the fold of a small phone, such as in `whole-formula`.
 - The fraction with powers of e that explains a share is small.
+- The ball on a graph can hide a number of the axis: "0" at the start of `how-it-grows`, "4" and "6" in `hats-and-stars`.
+- Fractions in a question that runs over two lines nearly touch each other, such as in `extra-surprise` step 6.
+- A step of a guided reading offers up to 14 buttons for symbols, such as in `review-papers`. The answers can then stand below the fold.

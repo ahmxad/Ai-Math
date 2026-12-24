@@ -1,0 +1,754 @@
+{
+  "id": "lesson.sums-over-sets",
+  "unitId": "unit.papers",
+  "nodeId": "node.sums-over-sets",
+  "metadata": {
+    "title": "Sums over sets",
+    "summary": "Which things are added, and how many there are.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.shapes-in-papers"
+  ],
+  "objectives": [
+    {
+      "id": "objective.sums-over-sets-1",
+      "statement": "Read $\\lvert S \\rvert$ and work out a mean over a set"
+    },
+    {
+      "id": "objective.sums-over-sets-2",
+      "statement": "Read a sum over pairs"
+    },
+    {
+      "id": "objective.sums-over-sets-3",
+      "statement": "Work out two sums in a row"
+    }
+  ],
+  "introducesSymbolId": "symbol.size",
+  "usesSymbolIds": [
+    "symbol.batch",
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.in",
+    "symbol.index",
+    "symbol.loss",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.product",
+    "symbol.sum",
+    "symbol.vector",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "The loss of a batch",
+      "explanation": "For each move of training, the losses of a batch are added and divided by its size.",
+      "example": "Papers write $\\frac{1}{\\lvert \\mathcal{B} \\rvert} \\sum_{i \\in \\mathcal{B}} L_i$. With $64$ examples in the batch, $\\lvert \\mathcal{B} \\rvert = 64$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.sums-over-sets"
+  ],
+  "steps": [
+    {
+      "id": "step.places",
+      "type": "story",
+      "prompt": "Only the places in the set",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with five losses: 2, 9, 4, 6, 1.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "$L$",
+            "rows": [
+              [
+                2,
+                9,
+                4,
+                6,
+                1
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 1,
+          "column": 1
+        }
+      },
+      "body": [
+        "Here are five losses. Move through the list.",
+        "Below a sum sign can stand a set of places. For $S = \\{1, 3, 4\\}$, only the places $1$, $3$ and $4$ are added: $2 + 4 + 6 = 12$."
+      ],
+      "latex": "\\sum_{i \\in S} L_i = 12"
+    },
+    {
+      "id": "step.size",
+      "type": "story",
+      "prompt": "How many are there?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: S equals the set of 1, 3, 4, the size of S equals 3.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "S = \\{1, 3, 4\\}, \\quad \\lvert S \\rvert = 3"
+          }
+        ]
+      },
+      "body": [
+        "For a mean, you must also know how many things were added. The sign for it is two upright lines around the set. Read it aloud: the size of S.",
+        "You know these lines from the absolute value. Around one number, they take away the sign. Around a set, they count."
+      ]
+    },
+    {
+      "id": "step.count",
+      "type": "fill-number",
+      "prompt": "$S = \\{5, 7, 10, 20\\}$. What is $\\lvert S \\rvert$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 42,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$42$ is the sum of the numbers.",
+            "misconception": "You may have added what is in the set.",
+            "hint": "What do the lines count?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 20,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$20$ is the largest number in the set.",
+            "misconception": "You may have thought of the size of a number.",
+            "hint": "How many numbers stand in the curly brackets?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is the distance from $5$ to $20$.",
+            "misconception": "You may have thought of the length of a line.",
+            "hint": "How many numbers stand in the curly brackets?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the size of the set.",
+        "misconception": "You may have worked with the numbers themselves.",
+        "hint": "Do not calculate. Count."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Four numbers belong to $S$."
+    },
+    {
+      "id": "step.mean",
+      "type": "story",
+      "prompt": "The mean over a set",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 1 over the size of S the sum over i in S of L sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\frac{1}{\\lvert S \\rvert} \\sum_{i \\in S} L_i"
+          }
+        ]
+      },
+      "body": [
+        "Add the losses at the places in $S$, then divide by their number. With $S = \\{1, 3, 4\\}$ from before, this gives $\\frac{12}{3} = 4$.",
+        "Read it aloud: one over the size of S, times the sum over i in S, of L i."
+      ]
+    },
+    {
+      "id": "step.mean-over",
+      "type": "fill-number",
+      "prompt": "$L = [3, 1, 30, 5, 13]$ and $S = \\{1, 4, 5\\}$. What is the mean over $S$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with five losses: 3, 1, 30, 5, 13.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$L$",
+            "rows": [
+              [
+                3,
+                1,
+                30,
+                5,
+                13
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 21,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$21$ is the sum.",
+            "misconception": "You may have left out the fraction in front.",
+            "hint": "What is $\\lvert S \\rvert$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 21,
+            "den": 5
+          },
+          "feedback": {
+            "explanation": "You divided by all $5$ places.",
+            "misconception": "You may have counted the whole list.",
+            "hint": "How many places belong to $S$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "That is the mean of $1$, $4$ and $5$.",
+            "misconception": "You may have added the places themselves.",
+            "hint": "Which losses stand at these places?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the mean over $S$.",
+        "misconception": "You may have used other places.",
+        "hint": "Find the losses at the places $1$, $4$ and $5$. Then take their mean."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 13,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The losses are $3$, $5$ and $13$. Their sum is $21$, and $\\lvert S \\rvert$ is $3$."
+    },
+    {
+      "id": "step.pairs",
+      "type": "story",
+      "prompt": "A set of pairs",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the sum over the pair x, y in curly D of, open bracket, y minus x, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sum_{(x, y) \\in \\mathcal{D}} (y - x)"
+          }
+        ]
+      },
+      "body": [
+        "Data often comes in pairs: a question $x$ and its right answer $y$. The set of all pairs mostly has a curly letter, such as $\\mathcal{D}$ for data.",
+        "The sum goes through the set, one pair after the other. For the pair $(2, 5)$ it adds $5 - 2$."
+      ]
+    },
+    {
+      "id": "step.pairs-sum",
+      "type": "fill-number",
+      "prompt": "$\\mathcal{D} = \\{(1, 4), (2, 6), (5, 7)\\}$. What is the sum?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the sum over the pair x, y in curly D of, open bracket, y minus x, close bracket.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sum_{(x, y) \\in \\mathcal{D}} (y - x)"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 17,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$17$ is the sum of all $y$.",
+            "misconception": "You may have forgotten to take $x$ away.",
+            "hint": "What does the bracket say for one pair?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "The sign is turned.",
+            "misconception": "You may have worked out $x - y$.",
+            "hint": "Which number of the pair is $y$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25$ is the sum of all six numbers.",
+            "misconception": "You may have read the minus as a plus.",
+            "hint": "What does the bracket say for one pair?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the sum.",
+        "misconception": "You may have left out a pair.",
+        "hint": "Work out $y - x$ for each pair. Then add the three results."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 7,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The three pairs give $3$, $4$ and $2$."
+    },
+    {
+      "id": "step.two",
+      "type": "story",
+      "prompt": "Two sums in a row",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the sum over y in curly D of the sum from t equals 1 to the size of y of L sub t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sum_{y \\in \\mathcal{D}} \\sum_{t=1}^{\\lvert y \\rvert} L_t"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "L_t",
+            "meaning": "the loss of token $t$ in the text $y$"
+          }
+        ]
+      },
+      "body": [
+        "Here the data $\\mathcal{D}$ holds texts. Start with the left sum: it takes one text $y$ out of the data. For this text, the right one goes through all its tokens. Then comes the next text.",
+        "$\\lvert y \\rvert$ is the number of tokens in the text $y$. So a long text adds more numbers than a short one."
+      ]
+    },
+    {
+      "id": "step.two-sums",
+      "type": "fill-number",
+      "prompt": "What is this double sum?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the sum from i equals 1 to 2 of the sum from j equals 2 to 3 of i times j.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sum_{i=1}^{2} \\sum_{j=2}^{3} i \\cdot j"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 15,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the part for $i = 1$.",
+            "misconception": "You may have stopped after the first round of $j$.",
+            "hint": "What comes for $i = 2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the part for $i = 2$.",
+            "misconception": "You may have used only the last $i$.",
+            "hint": "What comes for $i = 1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is $1 \\cdot 2 + 2 \\cdot 3$.",
+            "misconception": "You may have moved both letters at the same time.",
+            "hint": "How many values of $j$ belong to $i = 1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here $i$ and $j$ were added.",
+            "misconception": "You may have overlooked the dot.",
+            "hint": "What stands between $i$ and $j$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the double sum.",
+        "misconception": "You may have left out some of the four products.",
+        "hint": "Take $i = 1$ and go through all $j$. Then do the same with $i = 2$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 15,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$i = 1$ gives $2 + 3 = 5$. $i = 2$ gives $4 + 6 = 10$."
+    },
+    {
+      "id": "step.product",
+      "type": "story",
+      "prompt": "Products work the same way",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the product over i in S of a sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\prod_{i \\in S} a_i"
+          }
+        ]
+      },
+      "body": [
+        "With the sign $\\prod$ you multiply instead of adding. The part below says again which places count."
+      ]
+    },
+    {
+      "id": "step.product-over",
+      "type": "fill-number",
+      "prompt": "$a = [5, 2, 4, 3]$ and $S = \\{2, 3\\}$. What is the product over $S$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the product over i in S of a sub i.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\prod_{i \\in S} a_i"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $2 + 4$, or $2 \\cdot 3$.",
+            "misconception": "You may have added, or multiplied the places.",
+            "hint": "Which entries stand at the places $2$ and $3$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 120,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$120$ is the product of all entries.",
+            "misconception": "You may have overlooked the set.",
+            "hint": "Which places belong to $S$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is $4 \\cdot 3$.",
+            "misconception": "You may have started to count at zero.",
+            "hint": "Which entry stands at place $2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the product over $S$.",
+        "misconception": "You may have used other places.",
+        "hint": "Find the entries at the two places. Then multiply them."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The entries are $2$ and $4$, and their product is $8$."
+    }
+  ]
+}
