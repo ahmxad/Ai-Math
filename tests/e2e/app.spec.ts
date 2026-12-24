@@ -34,7 +34,7 @@ test('text is drawn with the bundled font', async ({ page }) => {
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family);
   });
-  expect(loaded.join()).toContain('Figtree Variable');
+  expect(loaded.join()).toContain('Geologica');
 });
 
 test('Dexie stores and reads data in this browser', async ({ page }) => {

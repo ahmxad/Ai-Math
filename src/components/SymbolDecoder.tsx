@@ -49,7 +49,7 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
             <li>
               <button
                 type="button"
-                class="flex min-h-11 items-center gap-2 rounded-full bg-primary-soft px-4 text-base"
+                class="flex min-h-11 items-center gap-2 rounded-card bg-primary-soft px-3.5 text-base"
                 onClick={() => setOpen(symbol)}
               >
                 <span aria-hidden="true">

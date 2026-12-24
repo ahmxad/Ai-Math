@@ -41,6 +41,8 @@ interface StepFrameProps extends StepProps<LessonStep> {
 
 /** After this many wrong tries, the learner may look at the answer. */
 const TRIES_BEFORE_ANSWER = 2;
+/** More symbol buttons than this would push everything else off a phone. They wait behind one line. */
+const MANY_SIGNS = 4;
 /** Milliseconds in which a second tap still belongs to the tap on "Check". */
 export const DOUBLE_TAP = 400;
 
@@ -114,7 +116,11 @@ export function StepFrame(props: StepFrameProps) {
         </Show>
         <Show when={used().length > 0}>
           <div class="mt-6">
-            <SymbolChips symbols={used()} />
+            <Show when={used().length > MANY_SIGNS} fallback={<SymbolChips symbols={used()} />}>
+              <OnRequest label="What do the signs mean?">
+                <SymbolChips symbols={used()} />
+              </OnRequest>
+            </Show>
           </div>
         </Show>
         <div ref={end} />

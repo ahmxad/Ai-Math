@@ -24,7 +24,6 @@ Versions in `package.json` are exact, and `npm ls` reports no invalid or missing
 | `dexie` | 4.4.7 | | |
 | `katex` | 0.19.1 | | brings its own types |
 | `ts-fsrs` | 6.0.1 | **>=24** | |
-| `@fontsource-variable/figtree` | 5.3.1 | | none; font files and CSS only, OFL-1.1 |
 
 Runtime tools: Node.js 24.24.0 (LTS) with npm 11.21.3, Python 3.15.3, SymPy 1.14.0 with mpmath 1.3.0,
 Lean 4.37.1 with Mathlib v4.37.1.
@@ -51,9 +50,8 @@ for, not as a rule. Check the peer range on every update.
 
 ## Why each addition
 
-- **`@fontsource-variable/figtree`** (2026-12-23): the text font, bundled so that no request leaves the
-  device. One file covers all weights. Atkinson Hyperlegible Next was tried first and rejected: its zero
-  is always slashed, which a beginner can mistake for another symbol.
+- **Fonts are files, not packages** (2026-12-25): Geologica, the text font of Light, is one variable file in `src/assets/fonts`, 48 KB with all
+  weights, only Latin. It replaced `@fontsource-variable/figtree`. Its licence, OFL-1.1, is `public/licenses/geologica.txt` and ships with the app.
 
 ## Known limitations
 

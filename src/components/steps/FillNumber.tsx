@@ -1,10 +1,12 @@
-import { createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { FillNumberStep } from '../../contracts/curriculum.ts';
+import { walkOf } from '../../services/light-walk.ts';
 import { gradeNumber } from '../../services/grading.ts';
 import { evaluate, formatNumber, parseNumber, toLatex } from '../../services/math.ts';
 import { createAttempt } from '../../state/attempt.ts';
 import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
+import { LightWalk } from '../visuals/LightWalk.tsx';
 import { StepFrame, type StepProps } from './StepFrame.tsx';
 
 export function FillNumber(props: StepProps<FillNumberStep>) {
@@ -17,8 +19,14 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
     const possible = [props.step.answer, ...props.step.mistakes.map(mistake => mistake.value)].map(expr => evaluate(expr));
     const minus = possible.some(number => number < 0) ? '−' : '';
     const part = possible.some(number => !Number.isInteger(number)) ? (isDecimal() ? '.' : '/') : '';
-    return [...'123456789', minus || part, '0', 'delete', minus && part];
+    return [...'1234567890', minus, part, 'delete'].filter(Boolean);
   };
+  /** A sum of products has a second picture: its rods of glass and their shadow. */
+  const walk = createMemo(() =>
+    props.step.check.kind === 'numeric' ? walkOf(props.step.check.expression, props.step.mistakes.map(({ value }) => evaluate(value))) : null,
+  );
+  /** Every wrong try lights one more product, but never the last one: that would show the answer. */
+  const lit = (parts: number) => (attempt.isOver() ? parts : Math.min(attempt.tries(), parts - 1));
   const press = (key: string) => setTyped(text => (key === 'delete' ? text.slice(0, -1) : text + key));
   const check = () => {
     const number = value();
@@ -30,6 +38,17 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
       {...props}
       question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), waiting: 'Enter a number' }}
     >
+      <Show when={walk()}>
+        {found => (
+          <div class="mb-4">
+            <LightWalk
+              walk={found()}
+              lit={lit(found().parts.length)}
+              mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
+            />
+          </div>
+        )}
+      </Show>
       <Show
         when={!attempt.isOver()}
         fallback={
@@ -44,19 +63,17 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
           inputmode="none"
           autocomplete="off"
           aria-label="Your answer"
-          class="h-16 w-full rounded-card border-2 border-edge bg-surface text-center text-3xl"
+          class="h-14 w-full rounded-card border-2 border-edge bg-surface text-center text-3xl"
           value={typed()}
           onInput={event => setTyped(event.currentTarget.value)}
           onKeyDown={event => event.key === 'Enter' && check()}
         />
-        <div role="group" aria-label="Number keys" class="mx-auto mt-3 grid max-w-xs grid-cols-3 gap-2">
+        <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px]">
           <For each={keys()}>
             {key => (
-              <Show when={key} fallback={<span />}>
-                <button type="button" class="token" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
-                  {key === 'delete' ? <Icon name="delete" /> : key}
-                </button>
-              </Show>
+              <button type="button" class="token min-w-0 px-0" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
+                {key === 'delete' ? <Icon name="delete" /> : key}
+              </button>
             )}
           </For>
         </div>

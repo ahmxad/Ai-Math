@@ -1,10 +1,17 @@
 /* Scan only this app's own sources, never .claude/worktrees or build output. */
 @import 'tailwindcss' source(none);
-@import '@fontsource-variable/figtree/wght.css';
 @source '../../index.html';
 @source '../**/*.{ts,tsx}';
 
-/* `data-theme` is set only when the learner overrides the system setting. */
+/* SIL Open Font License 1.1: public/licenses/geologica.txt */
+@font-face {
+  font-family: Geologica;
+  src: url('../assets/fonts/geologica.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Night comes first. `data-theme` holds the learner's choice; "same as my device" removes it. */
 :root {
   color-scheme: light dark;
 }
@@ -16,32 +23,44 @@
 }
 
 @theme {
-  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-sans: Geologica, system-ui, sans-serif;
 
-  --color-ground: light-dark(#f3f4fa, #12141f);
-  --color-surface: light-dark(#ffffff, #1b2030);
-  --color-ink: light-dark(#1b1d33, #eceef7);
-  --color-muted: light-dark(#565a75, #a9aec6);
+  /* Each pair is day, night. By day glass swallows light, at night it gives light. */
+  --color-ground: light-dark(#f1f5f4, #070c0f);
+  --color-surface: light-dark(#ffffff, #111b20);
+  --color-ink: light-dark(#0d1b20, #f4eee3);
+  --color-muted: light-dark(#4a5b61, #a8b6ba);
   /* Decoration and dividers. Controls use `edge`, which has 3:1 contrast. */
-  --color-line: light-dark(#dfe1ee, #30364a);
-  --color-edge: light-dark(#83879f, #727893);
+  --color-line: light-dark(#d3dddc, #22333a);
+  --color-edge: light-dark(#6f8287, #6f858c);
 
-  --color-primary: light-dark(#323f9e, #a9b8ff);
-  --color-on-primary: light-dark(#ffffff, #151a3a);
-  --color-primary-soft: light-dark(#e8ebfb, #262d4d);
+  /* The colour of the lamp: whatever is lit can be pressed. */
+  --color-primary: light-dark(#0f3440, #ffdc93);
+  --color-on-primary: light-dark(#ffffff, #1c1503);
+  --color-primary-soft: light-dark(#dbe7e7, #192930);
 
-  --color-right-ink: light-dark(#0b6843, #7ddcae);
-  --color-right-soft: light-dark(#e2f5ea, #15352a);
-  --color-hint-ink: light-dark(#7d4600, #f7c877);
-  --color-hint-soft: light-dark(#fdf1dc, #38290f);
+  --color-right-ink: light-dark(#07614c, #8df0cf);
+  --color-right-soft: light-dark(#d8f0e6, #0f2f2a);
+  --color-hint-ink: light-dark(#8c3310, #ffb594);
+  --color-hint-soft: light-dark(#fbe6db, #35201a);
 
-  /* Pictures. Amber always marks the thing the learner can move. */
-  --color-ball: #fbbf24;
-  --color-ball-edge: light-dark(#7d4600, #12141f);
-  --color-series-1: light-dark(#257de0, #5c9df5);
-  --color-series-2: light-dark(#d9541a, #e8702f);
-  --color-series-3: #00a888;
-  --color-series-4: light-dark(#8a4fd6, #b08cf0);
+  /* Pictures. The colour of light always marks the thing the learner can move. */
+  --color-ball: #ffc94d;
+  --color-ball-edge: light-dark(#6b4200, #070c0f);
+  --color-series-1: light-dark(#d2331b, #ff7350);
+  --color-series-2: light-dark(#1b61cf, #74b4ff);
+  --color-series-3: light-dark(#00856c, #3fd6b4);
+  --color-series-4: light-dark(#7a3bdc, #bd9cff);
+
+  /* The glass of the eight levels, by how hot it burns, as with stars: from ember to white and on to violet. */
+  --color-level-1: light-dark(#d62a17, #ff4a2b);
+  --color-level-2: light-dark(#e8590a, #ff8428);
+  --color-level-3: light-dark(#e39400, #ffb63a);
+  --color-level-4: light-dark(#c4a24a, #ffdf8f);
+  --color-level-5: light-dark(#7f9aa6, #fff3dc);
+  --color-level-6: light-dark(#1f9fd0, #9be4ff);
+  --color-level-7: light-dark(#1c4fe0, #4f8dff);
+  --color-level-8: light-dark(#6a2bdc, #9a5bff);
 
   /* Widths of lines, in the units of a picture, which is 300 wide. */
   --stroke-axis: 1.5;
@@ -55,7 +74,7 @@
   --text-title: 2rem;
   --text-tick: 14px;
   --font-tick: KaTeX_Main, serif;
-  --radius-card: 1.25rem;
+  --radius-card: 0.875rem;
 }
 
 @layer base {
@@ -68,6 +87,7 @@
   }
   body {
     font-size: 1.125rem;
+    font-weight: 360;
     line-height: 1.6;
   }
   h1,
@@ -75,7 +95,17 @@
   h3 {
     text-wrap: balance;
     line-height: 1.25;
-    font-weight: 680;
+    font-weight: 340;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-weight: 270;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+  strong,
+  b {
+    font-weight: 640;
   }
   p {
     text-wrap: pretty;
@@ -99,13 +129,22 @@
 }
 
 @layer components {
+  /* Everything that can be pressed is cut like glass: corners are facets. Browsers without `corner-shape` round them. */
+  .button,
+  .icon-button,
+  .card,
+  .token,
+  .choice,
+  .rounded-card {
+    corner-shape: bevel;
+  }
   .button {
     display: inline-flex;
     min-height: 3.25rem;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 999px;
+    border-radius: 0.875rem;
     padding: 0.5rem 1.5rem;
     text-align: center;
     font-weight: 650;
@@ -131,11 +170,11 @@
     height: 2.75rem;
     flex: none;
     place-items: center;
-    border-radius: 999px;
+    border-radius: 0.75rem;
     color: var(--color-ink);
   }
+  /* A quiet plate: one tone, no frame. */
   .card {
-    border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
     background: var(--color-surface);
   }
@@ -147,7 +186,7 @@
     align-items: center;
     justify-content: center;
     border: 1.5px solid var(--color-edge);
-    border-radius: 0.875rem;
+    border-radius: 0.625rem;
     padding: 0.5rem 0.875rem;
     background: var(--color-surface);
     font-size: 1.25rem;
@@ -227,6 +266,24 @@
     font: var(--text-tick) var(--font-tick);
     fill: var(--color-muted);
   }
+  /* Light that is switched on falls from above. */
+  .light {
+    clip-path: inset(0 -20% 100% -20%);
+  }
+  .light-on {
+    clip-path: inset(0 -20%);
+    transition: clip-path 700ms cubic-bezier(0.3, 0, 0.2, 1) var(--delay, 0ms);
+  }
+  .light-mark {
+    transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .light-word {
+    font: 13px var(--font-tick);
+    fill: var(--color-ink);
+  }
+  .light-word-inside {
+    fill: var(--color-ground);
+  }
   .slider {
     height: 2.75rem;
     min-width: 0;
@@ -262,7 +319,7 @@
     animation: rise 220ms ease-out;
   }
   .sheet::backdrop {
-    background: rgb(10 12 24 / 0.55);
+    background: rgb(3 8 10 / 0.6);
   }
 }
 
