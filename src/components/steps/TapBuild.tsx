@@ -41,7 +41,9 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
           {id => (
             <button type="button" class="token" onClick={() => toggle(id)}>
               <span class="sr-only">Take back </span>
-              <RichText text={label(id)} />
+              <span>
+                <RichText text={label(id)} />
+              </span>
             </button>
           )}
         </For>
@@ -58,7 +60,9 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
                 aria-pressed={order().includes(token.id) ? 'true' : 'false'}
                 onClick={() => toggle(token.id)}
               >
-                <RichText text={token.label} />
+                <span>
+                  <RichText text={token.label} />
+                </span>
               </button>
             )}
           </For>
