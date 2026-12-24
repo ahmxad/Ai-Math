@@ -80,6 +80,17 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 | Sums of products as light and shadow | Built, 20 questions |
 | Judgement of the user, and a test on a phone by the user | Open. **No human has seen it yet** |
 
+**Checks of the last version of the code, `1b73028`, on 2026-12-25, all on the laptop:**
+
+| Check | Result |
+|---|---|
+| `npm run check` | 10 of 10 passed: 626 tests, 793 answers, 24 Lean claims |
+| Browser tests | **Not finished when this was written.** The version before the last changes, `d436582`, passed 269 of 269. Run them again before a merge |
+| The phone | Not connected since about 01:10. It has never drawn the new shaders |
+
+**For the morning:** pictures of all screens and units are in `reports/stage-5c/` on the laptop (not in Git). To open the app on the phone: cable, `npm run build`, `npx vite preview --port 5191 --strictPort`,
+`adb reverse tcp:5191 tcp:5191`, then `http://localhost:5191` in Chrome on the phone.
+
 **Weak, known, and not hidden:**
 
 1. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
