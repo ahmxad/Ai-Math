@@ -87,6 +87,7 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
   ['lesson that rests on a later one', 'course-map.json', 'needs/lesson.adding', ['lesson.dots'], /"lesson\.dots" does not come before this lesson/],
   ['lesson that rests on nothing, but shows a symbol', 'course-map.json', 'needs/lesson.dots', [], /shows "symbol\.plus", but does not rest on "lesson\.adding"/],
   ['lesson that is missing in the course map', 'course-map.json', 'needs/lesson.dots', undefined, /is missing "lesson\.dots"/],
+  ['sign that a lesson explains but does not show', 'course-map.json', 'explains', { 'lesson.adding': ['symbol.cdot'] }, /does not show "symbol\.cdot"/],
   ['goal without a lesson', 'course-map.json', 'goals/0/lessonId', 'lesson.none', /"lesson\.none" does not exist/],
   ['symbol that nobody can describe', 'search-words.json', 'symbols/symbol.plus', undefined, /is missing "symbol\.plus"/],
   // F. answer specifications

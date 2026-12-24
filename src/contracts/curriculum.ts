@@ -578,6 +578,8 @@ export interface CoursePart {
   readonly id: PartId;
   readonly unitId: UnitId;
   readonly title: string;
+  /** The words that school and AI use for it, for people who come with one of them. Always shown beside the title. */
+  readonly about: string;
   /** What the learner does here, in one sentence. */
   readonly purpose: string;
   /** In teaching order. */
@@ -601,6 +603,8 @@ export interface CourseMap {
   readonly parts: readonly [CoursePart, ...CoursePart[]];
   /** What a lesson really rests on, only the nearest lessons. `prerequisiteLessonIds` is just the teaching order. */
   readonly needs: Readonly<Record<LessonId, readonly LessonId[]>>;
+  /** Signs that a lesson uses in a sense it explains itself, so that it does not rest on the lesson that teaches them. */
+  readonly explains: Readonly<Record<LessonId, readonly SymbolId[]>>;
   readonly goals: readonly CourseGoal[];
 }
 

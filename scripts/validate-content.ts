@@ -407,7 +407,7 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
 
 /** Every lesson is in one part, in teaching order, and rests only on earlier ones that teach every symbol it shows. */
 function checkCourseMap(
-  { parts, needs, goals }: CourseMap,
+  { parts, needs, explains, goals }: CourseMap,
   lessons: readonly Located<Lesson>[],
   nodes: readonly MapNode[],
   report: (at: string, message: string) => void,
@@ -438,8 +438,13 @@ function checkCourseMap(
     const path = restsOn(needs, id);
     for (const symbol of byId.get(id)?.usesSymbolIds ?? []) {
       const teacher = taughtBy.get(symbol);
+      if (explains[id]?.includes(symbol)) continue;
       if (teacher && teacher !== id && !path.has(teacher)) report(`/needs/${id}`, `shows "${symbol}", but does not rest on "${teacher}"`);
     }
+  }
+  for (const [id, own] of Object.entries(explains)) {
+    const used = byId.get(id as Lesson['id'])?.usesSymbolIds;
+    for (const symbol of own) if (!used?.includes(symbol)) report(`/explains/${id}`, `does not show "${symbol}"`);
   }
   goals.forEach(({ lessonId }, i) => {
     if (!byId.has(lessonId)) report(`/goals/${i}/lessonId`, `"${lessonId}" does not exist`);
