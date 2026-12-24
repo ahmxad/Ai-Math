@@ -1,0 +1,1069 @@
+{
+  "id": "lesson.whole-formula",
+  "unitId": "unit.attention",
+  "nodeId": "node.whole-formula",
+  "metadata": {
+    "title": "The whole formula",
+    "summary": "You know all parts. Now read them together.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.mix-the-values"
+  ],
+  "objectives": [
+    {
+      "id": "objective.whole-formula-1",
+      "statement": "Read the formula of attention aloud"
+    },
+    {
+      "id": "objective.whole-formula-2",
+      "statement": "Say which part is worked out first"
+    },
+    {
+      "id": "objective.whole-formula-3",
+      "statement": "Follow one token through the whole formula"
+    }
+  ],
+  "introducesSymbolId": "symbol.attention",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.key-size",
+    "symbol.keys",
+    "symbol.plus",
+    "symbol.queries",
+    "symbol.root",
+    "symbol.shape",
+    "symbol.softmax",
+    "symbol.transpose",
+    "symbol.values",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "One line behind many models",
+      "explanation": "Models for text, pictures, speech and proteins use this formula. What changes is where the rows of the tables come from.",
+      "example": "For a picture, a row can stand for a small square of the picture instead of a token."
+    }
+  ],
+  "bookSectionIds": [
+    "section.whole-formula"
+  ],
+  "steps": [
+    {
+      "id": "step.read",
+      "type": "story",
+      "prompt": "A famous line",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "k1",
+          "v1"
+        ]
+      },
+      "body": [
+        "This is the formula of attention. You have met every sign in it. Papers write $\\operatorname{Attention}(Q, K, V)$ for the whole.",
+        "Read it aloud: softmax of, Q times K transposed, over the root of d k. Then times V."
+      ],
+      "latex": "\\operatorname{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right) V"
+    },
+    {
+      "id": "step.order",
+      "type": "story",
+      "prompt": "From the inside to the outside",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "s1",
+          "d1",
+          "a1",
+          "z1"
+        ],
+        "unmasked": true
+      },
+      "body": [
+        "Read such a formula from the inside. There are four parts.",
+        "Compare: $QK^{\\top}$ gives the scores. Divide by $\\sqrt{d_k}$. Softmax makes shares in every row. Then the shares mix the values $V$.",
+        "The picture shows the four tables, one after the other."
+      ]
+    },
+    {
+      "id": "step.sort",
+      "type": "tap-build",
+      "prompt": "Put the four parts of the calculation in order.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "q1",
+          "k1",
+          "v1"
+        ]
+      },
+      "tokens": [
+        {
+          "id": "mix",
+          "label": "mix the values"
+        },
+        {
+          "id": "compare",
+          "label": "compare queries with keys"
+        },
+        {
+          "id": "shares",
+          "label": "make shares in every row"
+        },
+        {
+          "id": "divide",
+          "label": "divide by the root"
+        }
+      ],
+      "answers": [
+        [
+          "compare",
+          "divide",
+          "shares",
+          "mix"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "compare",
+            "shares",
+            "divide",
+            "mix"
+          ],
+          "feedback": {
+            "explanation": "Softmax needs the smaller scores.",
+            "misconception": "You may have divided the shares. Then they would not make $1$.",
+            "hint": "What must happen before softmax, so that it does not get too sharp?"
+          }
+        },
+        {
+          "order": [
+            "compare",
+            "divide",
+            "mix",
+            "shares"
+          ],
+          "feedback": {
+            "explanation": "The values are mixed by the shares.",
+            "misconception": "You may have used the raw scores for the mix.",
+            "hint": "What do the scores become before they mix anything?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The order does not work yet.",
+        "misconception": "The inside of the brackets comes first.",
+        "hint": "Look at the formula. What stands deepest inside?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order follows from the brackets of the formula. Nothing is calculated."
+      },
+      "whyCorrect": "First the scores, then the root, then softmax, and at the end $V$."
+    },
+    {
+      "id": "step.one-token",
+      "type": "story",
+      "prompt": "One token all the way",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Four lists for the token Tom. Scores: 0, 4, 0. Divided: 0, 2, 0. Shares, rounded: 0.11, 0.79, 0.11. Result, rounded: 1.57, 0.79.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "scores",
+            "rows": [
+              [
+                0,
+                4,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "divided",
+            "rows": [
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "shares",
+            "rows": [
+              [
+                0.11,
+                0.79,
+                0.11
+              ]
+            ]
+          },
+          {
+            "label": "result",
+            "rows": [
+              [
+                1.57,
+                0.79
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Follow the row “Tom” in our model. The scores $0$, $4$, $0$ are halved to $0$, $2$, $0$.",
+        "Softmax gives about $0.11$, $0.79$, $0.11$. These shares mix the three values. The result is about $[1.57, 0.79]$."
+      ]
+    },
+    {
+      "id": "step.all-equal",
+      "type": "fill-number",
+      "prompt": "A query gets the same score with both keys of a text. The two values are $[14]$ and $[4]$. What is the result?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is the sum.",
+            "misconception": "You may have added both values without shares.",
+            "hint": "How large is each share when the scores are equal?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 14,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$14$ is the larger value.",
+            "misconception": "You may have thought that the larger value wins.",
+            "hint": "The shares depend on the scores, not on the values."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is half of the difference.",
+            "misconception": "You may have taken one value away from the other.",
+            "hint": "Take a half of each value, and add."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the result.",
+        "misconception": "The scores decide the shares.",
+        "hint": "Equal scores give equal shares. How large is each one?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": 14,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Equal scores give the shares $0.5$ and $0.5$. $7 + 2$ is $9$."
+    },
+    {
+      "id": "step.first-wrong",
+      "type": "spot-error",
+      "prompt": "Here $d_k = 4$, and one query meets two keys. Every row is calculated correctly. But not every row fits the formula. Which is the first row that does not fit?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "The query 2, 0, 1, 1. Two keys, both 3, 5, 0, 2. Two values: 6 and 10.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "query",
+            "rows": [
+              [
+                2,
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "$K$",
+            "rows": [
+              [
+                3,
+                5,
+                0,
+                2
+              ],
+              [
+                3,
+                5,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "$V$",
+            "rows": [
+              [
+                6
+              ],
+              [
+                10
+              ]
+            ]
+          }
+        ]
+      },
+      "lines": [
+        {
+          "id": "scores",
+          "latex": "2 \\cdot 3 + 0 \\cdot 5 + 1 \\cdot 0 + 1 \\cdot 2 = 8",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. It is the dot product of the query with a key.",
+            "misconception": "You may have expected the $5$ to count. It meets a $0$.",
+            "hint": "Which part of the formula comes next?"
+          }
+        },
+        {
+          "id": "divide",
+          "latex": "\\frac{8}{4} = 2",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              },
+              "right": {
+                "op": "sqrt",
+                "arg": {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                }
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "isError": true,
+          "corrected": {
+            "latex": "\\frac{8}{\\sqrt{4}} = 4",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "div",
+                "left": {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                },
+                "right": {
+                  "op": "sqrt",
+                  "arg": {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 4,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "shares",
+          "latex": "\\operatorname{softmax}([2, 2]) = [0.5, 0.5]",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              },
+              "right": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "exp",
+                    "arg": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 1,
+              "den": 2
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row does what the formula says: softmax of the two numbers above.",
+            "misconception": "You may have thought that shares must differ.",
+            "hint": "Check the rows before it. Do they do what the formula says?"
+          }
+        },
+        {
+          "id": "mix",
+          "latex": "0.5 \\cdot 6 + 0.5 \\cdot 10 = 8",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 2
+                    },
+                    {
+                      "op": "rat",
+                      "num": 6,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 2
+                    },
+                    {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right. The shares mix the two values.",
+            "misconception": "You may have noticed that $8$ comes up twice. That is by chance.",
+            "hint": "Check the rows before it. Do they do what the formula says?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "lines"
+      },
+      "whyCorrect": "The formula divides by $\\sqrt{d_k}$, and $\\sqrt{4}$ is $2$. So $\\frac{8}{2} = 4$ goes into softmax. Here the shares stay equal, but with different scores the result would change."
+    },
+    {
+      "id": "step.shapes",
+      "type": "story",
+      "prompt": "The shapes fit together",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "z1"
+        ],
+        "unmasked": true
+      },
+      "body": [
+        "With $3$ tokens, $Q$ is $3 \\times 4$ and $K^{\\top}$ is $4 \\times 3$. The scores are $3 \\times 3$.",
+        "Dividing and softmax keep this shape. Then $3 \\times 3$ meets $V$ with $3 \\times 2$, and the result is $3 \\times 2$."
+      ],
+      "latex": "(3 \\times 4) \\cdot (4 \\times 3) \\cdot (3 \\times 2)"
+    },
+    {
+      "id": "step.result-shape",
+      "type": "mcq",
+      "prompt": "A text has $9$ tokens. $Q$ and $K$ are $9 \\times 64$, and $V$ is $9 \\times 32$. Which shape does the result of attention have?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "choices": [
+        {
+          "id": "queries",
+          "label": "$9 \\times 64$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 64,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the shape of $Q$.",
+            "misconception": "You may have thought that the result looks like the queries.",
+            "hint": "Which table stands last in the product?"
+          }
+        },
+        {
+          "id": "scores",
+          "label": "$9 \\times 9$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the shape of the scores.",
+            "misconception": "You may have stopped before the values.",
+            "hint": "What are the shares multiplied by?"
+          }
+        },
+        {
+          "id": "inner",
+          "label": "$64 \\times 32$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 64,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the numbers of columns.",
+            "misconception": "You may have lost the tokens.",
+            "hint": "How many tokens get a result?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$9 \\times 32$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 9,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "The shares are $9 \\times 9$. Multiplied by $V$ with $9 \\times 32$, they give $9 \\times 32$: one row for each token."
+    },
+    {
+      "id": "step.self",
+      "type": "story",
+      "prompt": "Attention to itself",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "body": [
+        "In our model $Q$, $K$ and $V$ all come from the same text. This is called self-attention.",
+        "The first transformer was made for translation. There, the text that is written also asks the text that is read. Then $Q$ comes from one text, and $K$ and $V$ come from the other. The formula stays the same."
+      ]
+    }
+  ]
+}

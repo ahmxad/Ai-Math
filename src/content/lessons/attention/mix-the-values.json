@@ -1,0 +1,940 @@
+{
+  "id": "lesson.mix-the-values",
+  "unitId": "unit.attention",
+  "nodeId": "node.mix-the-values",
+  "metadata": {
+    "title": "Mix the values",
+    "summary": "The shares say from where. The values say what.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.shares-in-every-row"
+  ],
+  "objectives": [
+    {
+      "id": "objective.mix-the-values-1",
+      "statement": "Work out a row of $AV$"
+    },
+    {
+      "id": "objective.mix-the-values-2",
+      "statement": "Say what a value is for"
+    },
+    {
+      "id": "objective.mix-the-values-3",
+      "statement": "Work out the shape of the result"
+    }
+  ],
+  "introducesSymbolId": "symbol.values",
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.in",
+    "symbol.index",
+    "symbol.input",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.real",
+    "symbol.shape",
+    "symbol.vector",
+    "symbol.view-weights"
+  ],
+  "aiApplications": [
+    {
+      "title": "Reading from the text",
+      "explanation": "When a chatbot answers a question about a text that you gave it, the needed words stand somewhere before. Attention can bring their values to the place where the answer is written.",
+      "example": "If the share is $0.9$ for the token with the date, the result is mostly the value of the date."
+    }
+  ],
+  "bookSectionIds": [
+    "section.mix-the-values"
+  ],
+  "steps": [
+    {
+      "id": "step.values",
+      "type": "story",
+      "prompt": "What a token hands over",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "v1"
+        ]
+      },
+      "body": [
+        "The shares say how much a token takes from each token. What does it take? The values. They stand in the table $V$.",
+        "In our model a value has two numbers. The first says “I am a verb”. The second says which of the two it is.",
+        "Compare the rows: “Tom” hands over $[0, -1]$, no verb, and the second name."
+      ],
+      "latex": "V \\in \\mathbb{R}^{3 \\times 2}"
+    },
+    {
+      "id": "step.product",
+      "type": "story",
+      "prompt": "Shares times values",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1",
+          "v1",
+          "z1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 3
+        }
+      },
+      "body": [
+        "You know the formula: $z_i$ is the sum of the shares times the vectors. For all tokens at once this is a product of two tables.",
+        "Row “Tom” of $A$ meets the columns of $V$. The first entry is about $0.11 \\cdot 0 + 0.79 \\cdot 2 + 0.11 \\cdot 0$, so about $1.57$.",
+        "Read it aloud: Z equals A times V."
+      ],
+      "latex": "Z = A V"
+    },
+    {
+      "id": "step.two-values",
+      "type": "mcq",
+      "prompt": "A token takes $0.75$ from the first token and $0.25$ from the second one. The values are $[8, 0]$ and $[0, 4]$. What does it get?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two values as rows: 8, 0 and 0, 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$V$",
+            "rows": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "sum",
+          "label": "$[8, 4]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 8,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the sum of both values.",
+            "misconception": "You may have left out the shares.",
+            "hint": "Multiply each value by its share first."
+          }
+        },
+        {
+          "id": "turned",
+          "label": "$[2, 3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the shares have changed places.",
+            "misconception": "You may have given $0.25$ to the first token.",
+            "hint": "Which share belongs to the value $[8, 0]$?"
+          }
+        },
+        {
+          "id": "mean",
+          "label": "$[4, 2]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the mean of both values.",
+            "misconception": "You may have given both tokens the same share.",
+            "hint": "Is a half taken from each?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[6, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 4
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 8,
+                            "den": 1
+                          },
+                          {
+                            "op": "pow",
+                            "base": {
+                              "op": "var",
+                              "name": "t"
+                            },
+                            "exponent": {
+                              "op": "rat",
+                              "num": 0,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          },
+                          {
+                            "op": "pow",
+                            "base": {
+                              "op": "var",
+                              "name": "t"
+                            },
+                            "exponent": {
+                              "op": "rat",
+                              "num": 1,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 4
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 0,
+                            "den": 1
+                          },
+                          {
+                            "op": "pow",
+                            "base": {
+                              "op": "var",
+                              "name": "t"
+                            },
+                            "exponent": {
+                              "op": "rat",
+                              "num": 0,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "rat",
+                            "num": 4,
+                            "den": 1
+                          },
+                          {
+                            "op": "pow",
+                            "base": {
+                              "op": "var",
+                              "name": "t"
+                            },
+                            "exponent": {
+                              "op": "rat",
+                              "num": 1,
+                              "den": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$0.75 \\cdot [8, 0]$ is $[6, 0]$, and $0.25 \\cdot [0, 4]$ is $[0, 1]$. Together that is $[6, 1]$."
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Choose an entry of $Z$ and see how it is mixed.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1",
+          "v1",
+          "z1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 3,
+          "column": 1
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.new-knowledge",
+      "type": "story",
+      "prompt": "What “Tom” has learned",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "z1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 3
+        }
+      },
+      "body": [
+        "The first number in the row “Tom” is now about $1.57$. It nearly says: there was a verb.",
+        "Before, this row only said: a name, Tom, late. Now it also holds something about the rest of the text. This helps to choose the full stop, and not another verb."
+      ]
+    },
+    {
+      "id": "step.two-tokens",
+      "type": "fill-number",
+      "prompt": "The values of three tokens have $7$, $-4$ and $12$ as their first entry. A token takes $0.5$, $0.5$ and $0$ from them. What is the first entry of its row in $Z$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -10,
+          "max": 10
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is $7 - 4$.",
+            "misconception": "You may have left out the shares.",
+            "hint": "Take a half of each number."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$5.5$ is $3.5 + 2$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "What is half of $-4$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the mean of all three numbers.",
+            "misconception": "You may have given each token the same share.",
+            "hint": "What does the share $0$ mean?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the entry.",
+        "misconception": "Each number counts by its share.",
+        "hint": "Take a half of $7$ and a half of $-4$. The third token gives nothing."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": 7,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 2
+                },
+                {
+                  "op": "rat",
+                  "num": -4,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 2
+        }
+      },
+      "whyCorrect": "$3.5 - 2$ is $1.5$. The large $12$ does not count, because its share is $0$."
+    },
+    {
+      "id": "step.why-not-keys",
+      "type": "story",
+      "prompt": "Why not take the keys?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "k1",
+          "v1"
+        ]
+      },
+      "body": [
+        "The key is there to be found. It must fit the queries. The value is there to be used. It must fit what comes after.",
+        "“calls” is found because its key says “verb”. But it hands over more: a verb, and which one. With two tables, training can improve both on their own."
+      ]
+    },
+    {
+      "id": "step.only-values",
+      "type": "mcq",
+      "prompt": "During training only the table $W^V$ changes. What stays as it was for the same text?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "the shares of all tokens",
+          "correct": true
+        },
+        {
+          "id": "result",
+          "label": "the results $Z$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$Z$ is made from the values.",
+            "misconception": "You may have thought that the shares alone make $Z$.",
+            "hint": "Which tables are used for the scores?"
+          }
+        },
+        {
+          "id": "values",
+          "label": "the values $V$",
+          "correct": false,
+          "feedback": {
+            "explanation": "$V = X W^V$ changes together with $W^V$.",
+            "misconception": "You may have thought that only $X$ matters.",
+            "hint": "Which tables are used for the scores?"
+          }
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing stays the same.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The scores come from $Q$ and $K$ only.",
+            "misconception": "You may have thought that every table depends on every other one.",
+            "hint": "Which tables are used for the scores?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what depends on what. Nothing is calculated."
+      },
+      "whyCorrect": "The shares come from the queries and the keys. $W^V$ has no part in them."
+    },
+    {
+      "id": "step.entries",
+      "type": "fill-number",
+      "prompt": "A text has $5$ tokens. The table $A$ has $5$ rows and $5$ columns, and each value has $8$ entries. How many numbers does $Z = AV$ hold?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 40,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25$ is the number of shares.",
+            "misconception": "You may have counted the table $A$.",
+            "hint": "How many entries does one result have?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 200,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$200$ is $5 \\cdot 5 \\cdot 8$.",
+            "misconception": "You may have multiplied all three numbers.",
+            "hint": "The inner number disappears in a product."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 13,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$13$ is $5 + 8$.",
+            "misconception": "You may have added.",
+            "hint": "How many rows does $Z$ have, and how many columns?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not how many numbers $Z$ holds.",
+        "misconception": "$Z$ has one row for each token.",
+        "hint": "Each row of $Z$ is a mix of values. So how long is it?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 40,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$A$ is $5 \\times 5$, and $V$ is $5 \\times 8$. So $Z$ is $5 \\times 8$, and holds $40$ numbers."
+    }
+  ]
+}
