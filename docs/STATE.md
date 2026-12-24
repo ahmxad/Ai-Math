@@ -6,10 +6,14 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage 5C is approved and in work** on the branch `stage-5c`, since the night of 2026-12-24. The user chose Light. The slice is in `src` and works with all lessons: first load, Today,
-  course, level, unit, lesson, end of a lesson, search, plain list, and three levels of graphics. Why it is like this: the section "Stage 5C" in [DECISIONS.md](DECISIONS.md). What the look is:
-  [design/LIGHT.md](design/LIGHT.md).
-- **Next action:** see "Stage 5C: what is done and what is open" below. Stage 5D is **not approved**.
+- **Stage 5C is built and waits for the user.** It is on the branch `stage-5c`, not merged. The user chose the look Light. The slice is in `src` and works with all lessons: first load, Today, course, level,
+  unit, lesson, end of a lesson, search, plain list, and three levels of graphics. Why it is like this: the section "Stage 5C" in [DECISIONS.md](DECISIONS.md). What the look is: [design/LIGHT.md](design/LIGHT.md).
+- **Next action, in this order:**
+  1. The user opens the slice on the phone (see "Run the slice on the phone") and says what they think. **Their feedback comes before everything else.**
+  2. While the phone is connected, measure the final graphics there (the same section), and write the numbers into LIGHT.md.
+  3. Repair what the user and the phone show, and run all checks again.
+  4. Tick 5C in PLAN.md. Merge into local `main` only after that.
+  5. Stage 5D is **not approved**. Ask, then wait.
 - **Branches:** `stage-5b` and `stage-5c` are on GitHub as a backup, with the user's permission. Neither is merged. `main` ends with stage 5A (`bd1edde`).
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
@@ -75,34 +79,74 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 
 | Part | State |
 |---|---|
-| Glass, three levels of graphics, Automatic | Built. Measured in the phone's real Chrome on 2026-12-25, see [design/LIGHT.md](design/LIGHT.md). **The shaders changed after that**: try them on the phone again |
+| Glass, three levels of graphics, Automatic | Built. An earlier version was measured in the phone's real Chrome on 2026-12-25, see [design/LIGHT.md](design/LIGHT.md). **The final shaders have never run on the phone** |
 | First load, Today, course, level, unit, lesson, end, search, plain list | Built. Fifth version, after five rounds of reviews by AI: beginner, art director, mathematician, code |
 | Sums of products as light and shadow | Built, 20 questions |
-| Judgement of the user, and a test on a phone by the user | Open. **No human has seen it yet** |
+| Judgement of the user, and a test on a phone by the user | Open. **No human has judged it yet** |
 
-**Checks of the last version of the code, `1b73028`, on 2026-12-25, all on the laptop:**
+**Checks of the last version of the code, `1b73028`, on 2026-12-25, all on the laptop.** Only documents changed after it.
 
 | Check | Result |
 |---|---|
 | `npm run check` | 10 of 10 passed: 626 tests, 793 answers, 24 Lean claims |
 | Browser tests | 269 of 269 passed, in 17 minutes with two workers |
-| The phone | Not connected since about 01:10. It has never drawn the new shaders |
+| The phone | Not connected since about 01:10, so nothing of the final version ran there |
 
-**For the morning:** pictures of all screens and units are in `reports/stage-5c/` on the laptop (not in Git). To open the app on the phone: cable, `npm run build`, `npx vite preview --port 5191 --strictPort`,
-`adb reverse tcp:5191 tcp:5191`, then `http://localhost:5191` in Chrome on the phone.
+### Run the slice on the phone
 
-**Weak, known, and not hidden:**
+1. Connect the USB cable and unlock the phone. `adb devices` must show it. The Linux VM of the phone is not needed for this.
+2. On the laptop, in the project. The `env` part is needed in the user's own terminal, because Node.js 22 there is too old:
 
-1. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
-2. A slow processor was only pretended. A really weak phone has a slow graphics chip too, and that was never measured. Neither were heat, battery, Safari and Firefox.
-3. The painted and the live glass do not look the same. When live glass fades in after one to four seconds, the colours change a little.
-4. Practice, Settings, Library and the plain list are calm but plain. They do not belong to the world yet.
-5. "max" for the level about slopes is the weakest link between a level and its part of the formula.
-6. The last beginner (AI) gave 6 of 10 for "I want to come back tomorrow": "1 of 178 lessons" feels endless. The last art director (AI) still found the finished formula flat from far away, and lit glass at
-   night dull. Both were changed afterwards, and no fresh reviewer has seen that.
-7. On the first day the second button, "I know some maths already", is cut by the bar at the bottom. On a very small phone the first page needs scrolling for its second button.
-8. After some wrong answers the explanation says what is right, not what the learner did: "First comes the dot product, then the bias." A beginner (AI) still felt lost there. The words are frozen, so only the
-   picture became better.
+   ```sh
+   env PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH" npm run build
+   env PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH" npx vite preview --port 5191 --strictPort
+   ```
+
+   "Port 5191 is already in use" means that a server still runs. The one of the night serves its own copy of `1b73028` from `/tmp`, not `dist/`: after a change of the code, end it (`ss -ltnp` shows its number)
+   and start this one.
+3. In a second terminal: `adb reverse tcp:5191 tcp:5191`. **This link is lost whenever the cable reconnects.** If the page does not open, run it again.
+4. In Chrome on the phone: `http://localhost:5191`. The app stores itself on the phone. After a new build, load the page twice to see the new version.
+
+The first prototype, with the old lamp: `npx vite prototypes`, `adb reverse tcp:4200 tcp:4200`, then `http://localhost:4200/#light/today`.
+
+**Measure the final graphics there**, with the server and the unlocked phone from above:
+
+```sh
+node tools/stage-5c/phone.mjs reports/stage-5c/phone --graphics=full --slow=4 "course=/course|wait:6000|fps:rest|fly:/course/vectors|mem"
+```
+
+Do it for `--graphics=full`, `simple` and `still`, each with `--slow=1`, `4` and `6`, and look at the pictures it saves. A line with `ERROR`, or `still` where `full` was asked for, means that the shaders do not work there.
+It sets the theme and the graphics choice of the app in that Chrome: put them back afterwards.
+
+**Only on this laptop, not in Git:** pictures of all main screens and all 36 units, day and night, in `reports/stage-5c/`. The tools of this stage in `tools/stage-5c/`: `phone.mjs` (above), `units.sh` (pictures of all
+units), `glsl.mts` (builds every shader and says how long it takes), `stuck.mjs` (first load without a network, or with a slow one), `appear2.mjs` (when the live glass appears), `size.mjs` (download size). `scripts/.look.ts`
+takes pictures of any screen or step. All of them expect the app on port 5191.
+
+### Open problems
+
+**Never tested**
+
+1. The final glass on the phone. If its shaders fail there, the app shows Still instead.
+2. A really weak phone. A slow processor was only pretended, and that does not slow the graphics chip. Also heat, battery, Safari, Firefox and real screen readers.
+3. The glass was changed once more after the last review (AI): closed backs, light inside lit glass, no grid in the glow. No fresh reviewer has seen that. Before it, the art director found the finished formula flat
+   from far away and lit glass at night dull.
+
+**Weak**
+
+4. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
+5. The painted and the live glass do not look the same. When live glass fades in after one to four seconds, the colours change a little.
+6. Practice, Settings, Library and the plain list are calm but plain. They do not belong to the world yet.
+7. The last beginner (AI) gave 6 of 10 for "I want to come back tomorrow": "1 of 178 lessons" feels endless.
+8. On the first day the second button, "I know some maths already", is cut by the bar at the bottom.
+9. After a wrong answer, question, picture and explanation fit on one screen at 390 px, but not at 320 px.
+10. After some wrong answers the explanation says what is right, not what the learner did: "First comes the dot product, then the bias." A beginner (AI) still felt lost there. The words are frozen, so only the
+    picture became better.
+11. Nothing explains why the creature gets a new body with each level, or what points are for.
+12. "max" for the level about slopes is the weakest link between a level and its part of the formula.
+13. Red shadows by day still look slightly doubled.
+14. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
+
+**For the user to decide:** night is the default; the creature replaces the lamp; the galaxy is only on Today; Simple keeps all 1840 pieces. All four can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
 **The laptop is the place for browser tests now.** On 2026-12-25 the Linux machine of the phone stopped answering twice, each time when browsers ran in it. The full check without Lean ran there without
 trouble. A second copy of the project, `git worktree add --detach ~/.cache/ai-math-e2e`, lets tests run while the first one is being changed.
@@ -332,7 +376,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 - `/tmp` has a quota and was full once ("Unknown system error -122"). Tests then fail for no reason of their
   own. Run them with `TMPDIR=$PWD/node_modules/.tmp-check`.
 
-- iPhone, Safari, a real Android phone, Firefox and real screen readers are **untested**.
+- iPhone, Safari, Firefox and real screen readers are **untested**. On Android only speed and memory were measured, in Chrome on a Pixel 6 Pro. No person has tried the app there.
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.

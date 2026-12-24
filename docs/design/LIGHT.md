@@ -87,7 +87,7 @@ light on the ruler gives 3 and 2. So nobody has to multiply two roots, and the s
 ## What the reviewers said
 
 Three fresh AI reviewers, never human ones, read the **first draft**, called `shadow`: a wooden solid in a dark room that threw three signs. Places among nine: art director 2, mathematician 2, tired beginner 7.
-The rebuilt prototype was not reviewed; the app was, in four rounds, in stage 5C.
+The rebuilt prototype was not reviewed; the app was, in five rounds, in stage 5C.
 
 | They said about the first draft | In Light now |
 |---|---|
