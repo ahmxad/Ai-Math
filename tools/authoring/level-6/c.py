@@ -3,7 +3,7 @@ S010=nl('A number line from 0 to 10 without any dots.',0,10)
 L01=nl('A number line from 0 to 1, with a number at every tenth. There are no dots.',0,1,tick=0.1)
 N60=nl('A number line from 0 to 60, with a number at every tenth step. There are no dots.',0,60,tick=10)
 # ---------------------------------------------------------------- 10
-symbol('key-size','d_k','size of a key','d k','How many entries each query and each key has. The small $k$ stands for “key”.',('d_k = 9, \\quad \\sqrt{d_k} = 3','With keys of $9$ entries, scores are divided by $3$.'),'The first transformer had $d_k = 64$, so it divided its scores by $8$.',['keys','root'],['d_k'])
+symbol('key-size','d_k','size of a key','d k','How many entries each query and each key has. The small $k$ stands for “key”.',('d_k = 9, \\quad \\sqrt{d_k} = 3','With keys of $9$ entries, scores are divided by $3$.'),'With several heads, the keys of each head are short. So $d_k$ is much smaller than the number of entries of a token.',['keys','root'],['d_k'])
 U.lesson('why-the-root','Why divide by the root?','Long lists give large scores. Dividing by the root brings them back.',9,'key-size',
  ['Say how the spread of a score grows with $d_k$','Say why large scores are bad for training','Divide a score by $\\sqrt{d_k}$'],
  [story('sum-of-products','A score is a sum',mini('q1 k1 s1',row=2),['A score is a sum of products, one for each entry of the query. The number of these entries is called $d_k$. In our model it is $4$.','In a large model a query has many more entries. So a score has many more parts.','Read it aloud: d k equals four.'],'d_k = 4'),

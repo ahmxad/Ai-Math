@@ -37,5 +37,5 @@ else:
             return k[str(a)] if k else str(a)
         for s in questions(load(slug)):
             if s['id'] not in g: print('missing',slug,s['id']); continue
-            res[s['id']]={'methods':[{'method':m['method'],'answer':back(m['answer'],key[f"{slug}/{s['id']}"])} for m in g[s['id']]]}
+            res[s['id']]={'methods':[{'method':m['method'],'answer':back(m['answer'],key[f"{slug}/{s['id']}"]),**({'reason':m['reason']} if 'reason' in m else {})} for m in g[s['id']]]}
         json.dump(res,open(f'gate/wrong-methods/{slug}.json','w'),ensure_ascii=False,indent=2); open(f'gate/wrong-methods/{slug}.json','a').write('\n')

@@ -59,9 +59,12 @@ def symbol(slug,latex,name,spoken,meaning,ex,usage,related=(),found=None):
     d={'id':'symbol.'+slug,'latex':latex,**({'foundIn':found} if found else {}),'name':name,'spokenAs':spoken,'plainMeaning':meaning,'example':{'latex':ex[0],'explanation':ex[1]},'aiUsage':usage,'relatedSymbolIds':['symbol.'+r for r in related]}
     save(f'src/content/glossary/{slug}.json',d)
 TOKEN=re.compile(r'\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S')  # as tokens in src/services/text.ts
-def tokens(f):  # as WHOLE in src/services/text.ts
-    f=re.sub(r"\\sigma(?=['(])",r'\\sigmoid',f.replace('\\times 10^','\\tentimes^').replace('\\sigma^2','\\variance'))
-    return TOKEN.findall(re.sub(r'\\operatorname\{(\w+)\}',r'\\\1',f).replace('\\mathbb{E}','\\expected').replace('\\mathcal{B}','\\batch').replace('\\hat{y}','\\prediction'))
+TS=open('src/services/text.ts').read()  # the rules of the app are read from there, so both always agree
+def regex(s): return re.compile(s.replace(r'\/','/'))
+WHOLE=[(regex(a),b.replace('\\\\','\\')) for a,b in re.findall(r"^  \[/(.+)/g, '(.+)'\],$",TS[TS.index('const WHOLE'):TS.index('const tokens')],re.M)]
+def tokens(f):
+    for r,b in WHOLE: f=r.sub(lambda m,b=b:re.sub(r'\$1',lambda _:m[1],b),f)
+    return TOKEN.findall(f)
 def shown(o,key=''):
     if isinstance(o,str):
         if key=='latex': return [o]
@@ -69,18 +72,22 @@ def shown(o,key=''):
     if isinstance(o,dict): return [x for k,v in o.items() for x in shown(v,k)]
     if isinstance(o,list): return [x for v in o for x in shown(v,key)]
     return []
-NOPOW=re.compile(r'(\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])')  # as NO_POWER in src/services/text.ts
-EVENTS=re.compile(r'P\([^()]*\)'); NOSYM=re.compile(r'\\text\{[^{}]*\}|(?<=\\mathbb\{E\})\[')  # as NO_SYMBOL in src/services/text.ts
+SUMS=re.compile(r'(\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])')  # as NO_POWER, whose look back Python cannot do
+EVENTS=re.compile(r'P\([^()]*\)'); BRACKET=re.compile(r'(\\mathbb\{E\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?|\\mathbb\{D\}_\{\\mathrm\{KL\}\})\[')  # as NO_SYMBOL
+TURNED=re.compile(r'(?<=[A-Z])\^(?:T(?![a-zA-Z])|\{T\})')  # as RAISED_T
 def clean(f):
-    f=EVENTS.sub(lambda m:re.sub('[AB]',' ',m[0]),f); f=re.sub(r'(\\mathbb\{E\}_\{[^{}]*\})\[',r'\1 ',f)
-    return NOPOW.sub(lambda m:(m[1] or '')+' ',NOSYM.sub(' ',f))
+    f=TURNED.sub(r'^{\\top}',f); f=EVENTS.sub(lambda m:re.sub('[AB]',' ',m[0]),f); f=BRACKET.sub(r'\1 ',re.sub(r'\\text\{[^{}]*\}',' ',f))
+    return SUMS.sub(lambda m:(m[1] or '')+' ',f)+' '
+PIECES={}
+def pieces():  # read once for each state of the glossary
+    paths=sorted(glob.glob('src/content/glossary/*.json')); key=tuple((p,os.stat(p).st_mtime_ns) for p in paths)
+    if key not in PIECES:
+        PIECES.clear(); gs=[json.load(open(p)) for p in paths]
+        PIECES[key]=[(g['id'],[' '+' '.join(tokens(x))+' ' for x in g.get('foundIn',[g['latex']])]) for g in gs]
+    return PIECES[key]
 def used_symbols(o):
-    fs=[' '+' '.join(tokens(clean(f)))+' ' for f in shown(o)]; out=[]
-    for p in sorted(glob.glob('src/content/glossary/*.json')):
-        g=json.load(open(p))
-        for piece in g.get('foundIn',[g['latex']]):
-            if any(' '+' '.join(tokens(piece))+' ' in f for f in fs): out.append(g['id']); break
-    return out
+    text='\n'.join(' '+' '.join(tokens(clean(f)))+' ' for f in dict.fromkeys(shown(o)))
+    return [i for i,ps in pieces() if any(x in text for x in ps)]
 class Unit:
     """Collects the lessons of a level, in order, and writes lessons and book chapter."""
     def __init__(s,unit,chapter): s.unit=unit; s.chapter=chapter
