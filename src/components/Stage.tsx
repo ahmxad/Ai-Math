@@ -6,7 +6,7 @@ import { stage } from '../world/stage.ts';
 /** An empty place in a page. Behind it hang the shards that the page is about. Moving a finger sideways looks around them. */
 export function Stage(props: {
   /** Which shards. Without it, the whole formula. */
-  readonly run?: (places: Places) => Run;
+  readonly run?: ((places: Places) => Run) | undefined;
   /** Says the same as the picture. */
   readonly label: string;
   readonly class?: string;

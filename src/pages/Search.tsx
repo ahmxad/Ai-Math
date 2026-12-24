@@ -15,7 +15,7 @@ const ICON: Readonly<Record<FoundKind, IconName>> = {
   Book: 'book',
   Page: 'settings',
 };
-const EXAMPLES = ['chain rule', 'upside-down triangle', 'probability', 'attention is all you need'];
+const EXAMPLES = ['fraction', 'upside-down triangle', 'chain rule', 'chatbot'];
 
 /** One search for everything. What it finds also lights up in the glass. */
 export function Search() {
@@ -36,7 +36,7 @@ export function Search() {
         ref={input}
         type="search"
         aria-label="Search the whole course"
-        placeholder="A word, or how a sign looks"
+        placeholder="A word, or what a sign looks like"
         enterkeyhint="search"
         class="block min-h-13 w-full rounded-card border border-edge bg-surface px-4"
         value={words()}

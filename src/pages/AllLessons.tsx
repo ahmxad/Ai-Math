@@ -1,4 +1,5 @@
 import { createMemo, For, useContext } from 'solid-js';
+import { Icon } from '../components/Icon.tsx';
 import { LessonRow } from '../components/LessonRow.tsx';
 import { Title } from '../components/Title.tsx';
 import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
@@ -17,7 +18,7 @@ export function AllLessons() {
       <Title page="All lessons" />
       <h1 class="text-title">All lessons</h1>
       <p class="mt-2 text-muted">
-        {doneIn(progress(), { lessons })} of {lessons.length} lessons finished. Every one is open.
+        {doneIn(progress(), { lessons })} of {lessons.length} lessons finished. You can open any of them.
       </p>
       <div class="mt-4 grid grid-cols-1 gap-3">
         <For each={units}>{level => <Level level={level} next={next()} />}</For>
@@ -39,8 +40,8 @@ function Level(props: { readonly level: CurriculumUnit; readonly next: LessonInf
           {doneIn(progress(), props.level)} of {props.level.lessons.length}
           <span class="sr-only"> lessons finished</span>
         </span>
-        <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
-          +
+        <span class="text-muted group-open:rotate-180">
+          <Icon name="down" />
         </span>
       </summary>
       <div class="px-5 pb-5">

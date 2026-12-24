@@ -59,7 +59,7 @@ export function Course() {
           </p>
         }
       >
-        <p class="mt-1 text-center text-base text-muted">Each level lights one part. Touch a part of the glass to fly there.</p>
+        <p class="mt-1 text-center text-base text-muted">Each level lights one part. Touch a part to open its lessons.</p>
       </Show>
       <ol class="mt-4 grid gap-px">
         <For each={units}>
@@ -128,7 +128,7 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
       </p>
       <h1 class="text-title">{props.level.unit.metadata.title}</h1>
       <p class="mt-2">{props.level.unit.metadata.summary}</p>
-      <Show when={formulaPart(props.level.unit.id)}>
+      <Show when={doneIn(progress(), props.level) > 0 && formulaPart(props.level.unit.id)}>
         {part => (
           <p class="mt-2 text-base text-muted">
             In the formula it lights {part().name}. {part().why}

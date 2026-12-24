@@ -127,16 +127,17 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
     stage.cheer();
     return () => timers.forEach(clearTimeout);
   });
-  const run = (places: Places) => {
-    const now = distance();
-    if (now === 'lesson') return places.lesson(props.lesson.id);
-    return now === 'part' ? places.part(part()!) : places.level(part()!.unitId);
-  };
+  /** Undefined for the whole formula. Everything is read here, because the glass asks for its pieces later. */
+  const run = createMemo(() => {
+    const [now, own, { id }] = [distance(), part(), props.lesson];
+    if (now === 'course' || !own) return undefined;
+    return (places: Places) => (now === 'lesson' ? places.lesson(id) : now === 'part' ? places.part(own) : places.level(own.unitId));
+  });
   return (
     <main class="flex-1 px-5 pb-10">
       <Stage
         class="-mx-5 -mt-8 h-[44svh] min-h-52"
-        {...(distance() === 'course' || !part() ? {} : { run })}
+        run={run()}
         label="The pieces of glass of this lesson are lit."
         body={Math.max(0, level())}
         lamp={() => lamp}
@@ -152,7 +153,14 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
         <Show when={answers().length > 0}>
           {answers().filter(({ correct }) => correct).length} of {answers().length} right on the first try.{' '}
         </Show>
-        {doneIn(progress(), { lessons })} of {lessons.length} lessons are lit.
+        {doneIn(progress(), { lessons })} of {lessons.length} lessons finished.
+        <Show when={rewards().points > 0}>
+          {' '}
+          <a href={links.progress} class="text-primary underline">
+            You got {rewards().points} points
+          </a>
+          .
+        </Show>
       </p>
       <div class="mt-5 grid gap-3">
         <Show
@@ -170,13 +178,6 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
           )}
         </Show>
       </div>
-      <Show when={rewards().points > 0}>
-        <p class="mt-6">
-          <a href={links.progress} class="font-semibold text-primary underline">
-            {rewards().points} points
-          </a>
-        </p>
-      </Show>
       <For each={rewards().badges}>
         {badge => (
           <p class="mt-3 flex gap-3 rounded-card bg-right-soft p-5">

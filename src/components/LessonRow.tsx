@@ -34,7 +34,10 @@ export function LessonRow(props: { readonly lesson: LessonInfo; readonly href: s
           <Show when={state() === 'done'}>
             <span class="sr-only">Done. </span>
           </Show>
-          {ACTION[state()]}
+          <Show when={state() === 'done'} fallback={ACTION[state()]}>
+            <span class="sr-only">{ACTION.done}</span>
+            <Icon name="practice" />
+          </Show>
         </span>
       </a>
     </li>

@@ -24,11 +24,11 @@ export function PlayerHeader(props: {
         <Show
           when={props.pieces}
           fallback={
-            props.share < 1 && (
-            <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
-              <div class="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${props.share * 100}%` }} />
-            </div>
-            )
+            <Show when={props.share < 1}>
+              <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+                <div class="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${props.share * 100}%` }} />
+              </div>
+            </Show>
           }
         >
           {pieces => <Pieces lessonId={pieces().lessonId} total={pieces().total} lit={pieces().lit} isRight={pieces().isRight} />}

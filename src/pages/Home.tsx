@@ -62,7 +62,7 @@ export function Home() {
             <section class="text-center">
               <Show when={isNew()}>
                 <h1 class="text-title">The maths behind AI, from zero</h1>
-                <p class="mt-2">Every step you finish lights one piece of glass. At the end you can read what they say.</p>
+                <p class="mt-2">Each step lights a piece of glass. At the end you can read what it says.</p>
               </Show>
               <a href={links.lesson(lesson())} class={['block rounded-card', isNew() ? 'mt-4' : 'mt-1']}>
                 <span ref={lamp} class="mx-auto block size-24" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function Home() {
           </Show>
         </p>
         <button type="button" class="button button-quiet mt-4" onClick={showEnd}>
-          {isAhead() ? 'Back to where I am' : 'Show me how it ends'}
+          {isAhead() ? 'Back to where I am' : 'Show me the finished picture'}
         </button>
         <p class="mt-8 text-base text-muted">
           No maths needed to start. This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
