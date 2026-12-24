@@ -132,8 +132,10 @@
           };
         }).sort((a, b) => a.z - b.z);
         const COLOURS = isDay ? ['#e39400', '#e8590a', '#d62a17'] : ['#ffe3a0', '#ff9a34', '#f0432a'];
+        let isDrawing = false;
         const draw = () => {
-          if (!first.isConnected || first.classList.contains('gone')) return;
+          isDrawing = first.isConnected && !first.classList.contains('gone') && (again.hidden || from !== null || Math.abs(turn) > 0.001);
+          if (!isDrawing) return;
           const [width, height, dense] = [innerWidth, innerHeight, Math.min(devicePixelRatio, 2)];
           if (canvas.width !== Math.round(width * dense)) canvas.width = Math.round(width * dense);
           if (canvas.height !== Math.round(height * dense)) canvas.height = Math.round(height * dense);
@@ -174,8 +176,9 @@
           }
           requestAnimationFrame(draw);
         };
+        const wake = () => isDrawing || draw();
         draw();
-        first.addEventListener('pointerdown', event => (from = event.clientX - aim * innerWidth));
+        first.addEventListener('pointerdown', event => ((from = event.clientX - aim * innerWidth), wake()));
         addEventListener('pointermove', event => from !== null && (aim = Math.max(-0.6, Math.min(0.6, (event.clientX - from) / innerWidth))));
         for (const name of ['pointerup', 'pointercancel']) addEventListener(name, () => ((from = null), (aim = 0)));
         // Everything is on the device already: the ground alone is enough for a moment.
@@ -185,10 +188,13 @@
         const say = (words, isStuck) => {
           says.textContent = words;
           again.hidden = !isStuck;
+          wake();
         };
+        let last = 0;
         const load = async () => {
           say('Getting the course ready. Afterwards it works without the internet.', false);
           got = 0;
+          last = Date.now();
           try {
             await Promise.all(
               FILES.map(async ([url]) => {
@@ -197,6 +203,7 @@
                 const reader = answer.body.getReader();
                 for (let part = await reader.read(); !part.done; part = await reader.read()) {
                   got += part.value.length;
+                  last = Date.now();
                   share = Math.max(share, got / all);
                 }
               }),
@@ -208,14 +215,17 @@
           } catch {
             if (navigator.onLine === false) {
               say('You are offline. The first visit needs the internet once. Afterwards everything works without it.', true);
-              addEventListener('online', load, { once: true });
+              addEventListener('online', () => location.reload(), { once: true });
             } else say('The course could not be loaded. The connection may be slow, or this device may be full.', true);
           }
         };
-        again.addEventListener('click', load);
+        // The page itself may be old: a new version has files with other names.
+        again.addEventListener('click', () => (navigator.onLine === false ? load() : location.reload()));
         load();
         const isSlow = () => again.hidden && share < 1 && say('Still coming. It is only slow this first time.', false);
         setTimeout(isSlow, 6000);
+        const isStuck = () => again.hidden && share < 1 && Date.now() - last > 12000 && say('Nothing has arrived for a while.', true);
+        const watch = setInterval(() => (first.isConnected ? isStuck() : clearInterval(watch)), 2000);
       })();
     </script>
     <div id="world"></div>

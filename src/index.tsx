@@ -53,4 +53,6 @@ flush();
 void Promise.race([stage.isUp, new Promise(done => setTimeout(done, stage.isWanted() ? 900 : 0))]).then(() => {
   first?.classList.add('gone');
   setTimeout(() => first?.remove(), 600);
+  // Everything for offline use comes only now, so that it does not compete with the first page.
+  if (import.meta.env.PROD) void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {});
 });
