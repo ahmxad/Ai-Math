@@ -375,6 +375,8 @@ export class World implements Drawing {
         const live = new Live(canvas, this.glass.shards, this.home, this.sky, this.colours);
         this.canvas = canvas;
         this.live = live;
+        // It continues the painted picture: what is lit there is lit here from the first frame.
+        this.now.set(this.want);
         this.host.append(canvas);
       } catch {
         return this.fall();

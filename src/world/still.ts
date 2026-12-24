@@ -99,12 +99,18 @@ export function paint(
     outline(c, shard);
     c.fillStyle = fill;
     c.fill();
-    // The slanted rim: light on one side, the other colour of the glass on the other.
+    // The slanted rim: light on one side, a breath of the other colour of the glass on the other.
     outline(c, shard, 0.88);
     c.lineWidth = Math.min(1.4, Math.max(0.4, unit * 0.004));
-    c.strokeStyle = seed > 0.45 ? css(mix(tint, WHITE, 0.72), show * (0.3 + 0.32 * lit)) : css(flash, show * (0.34 + 0.22 * lit));
+    c.strokeStyle = seed > 0.45 ? css(mix(tint, WHITE, 0.3 + 0.42 * lit), show * (0.3 + 0.32 * lit)) : css(mix(tint, flash, 0.35 * lit), show * (0.34 + 0.22 * lit));
     c.stroke();
   }
+  // The buttons on top stand on calmer ground, as in the live glass.
+  const top = c.createLinearGradient(0, 0, 0, screen.height * 0.1);
+  top.addColorStop(0, css(ground, 0.62));
+  top.addColorStop(1, css(ground, 0));
+  c.fillStyle = top;
+  c.fillRect(0, 0, screen.width, screen.height * 0.1);
   // Below the picture there is plain ground, where words stand.
   const fade = c.createLinearGradient(0, quiet[0] * screen.height, 0, Math.max(quiet[0] + 0.001, quiet[1]) * screen.height);
   fade.addColorStop(0, css(ground, 0));

@@ -74,7 +74,11 @@ export function Course() {
                 <span class="flex-1 leading-snug">
                   <span class={{ 'font-bold': next()?.unitId === level.unit.id }}>{level.unit.metadata.title}</span>
                   <span class="block text-base text-muted">
-                    {count(progress(), level.lessons)}
+                    <Show when={doneIn(progress(), level) === level.lessons.length} fallback={count(progress(), level.lessons)}>
+                      <span class="flex items-center gap-1 text-right-ink">
+                        <Icon name="check" /> All {level.lessons.length} lessons
+                      </span>
+                    </Show>
                     <Show when={next()?.unitId === level.unit.id}>, you are here</Show>
                   </span>
                 </span>
