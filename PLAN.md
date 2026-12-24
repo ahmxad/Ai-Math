@@ -21,7 +21,7 @@ A box is ticked only after the work was checked.
   - [x] 3 Probability, mean, variance, distributions. Merge `514bdac`.
   - [x] 4 Derivatives, chain rule, gradients. Merge `f42658f`.
   - [x] 5 Gradient descent, softmax, cross-entropy. Merge `dc83475`.
-  - [ ] 6 Attention and a mini transformer
+  - [x] 6 Attention and a mini transformer. Merge `22a9e23`.
   - [ ] 7 Reading research paper notation
 - [ ] **4. Complete the app, with a simple interface.** Map, book, decoder, progress, placement test, spaced review, XP,
   light streak, badges, export and import, iPhone guide. No visual polish.
