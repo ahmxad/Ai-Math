@@ -59,8 +59,10 @@ export function StepFrame(props: StepFrameProps) {
   let end!: HTMLDivElement;
   let overSince = -Infinity;
   const [hasMore, setMore] = createSignal(false);
-  /** The answer on the screen is still the wrong one, so there is nothing new to check. */
-  const [isStale, setStale] = createSignal(false);
+  // As a memo, because `question` is a new object after every key, and only a new grade counts.
+  const grade = createMemo(() => props.question?.attempt.grade() ?? null);
+  /** The answer on the screen is still the wrong one, so there is nothing new to check. Every new grade sets it, and touching the answer clears it. */
+  const [isStale, setStale] = createSignal(() => grade()?.correct === false);
   let staleSince = -Infinity;
   onSettled(() => {
     heading.focus();
@@ -82,10 +84,7 @@ export function StepFrame(props: StepFrameProps) {
     },
   );
 
-  // As a memo, because `question` is a new object after every key, and only a new grade counts.
-  const grade = createMemo(() => props.question?.attempt.grade() ?? null);
   createEffect(grade, now => {
-    setStale(now?.correct === false);
     staleSince = performance.now();
     // The field that had the focus is away now.
     if (now?.correct === false && document.activeElement instanceof HTMLInputElement) button.focus({ preventScroll: true });
@@ -207,8 +206,7 @@ function Feedback(props: {
   createEffect(
     () => props.attempt.grade() !== null || props.attempt.isRevealed(),
     isShown => {
-      // One frame later, when the field for the number is away and the page has its new height.
-      if (isShown) requestAnimationFrame(() => panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() }));
+      if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
     },
   );
   return (
