@@ -26,6 +26,15 @@ const expectFit = (page: Page, where: string) =>
     )
     .toEqual({ pixelsTooWide: 0, isEndHiddenSilently: false });
 
+for (const path of ['', 'book', 'symbols', 'settings', 'progress', 'install', 'placement', 'review']) {
+  test(`the page /${path} fits a 320 pixel phone`, async ({ page }) => {
+    await page.goto(`/${path}`);
+    await page.locator('h1').waitFor();
+    await page.evaluate(() => document.querySelectorAll('details').forEach(part => (part.open = true)));
+    await expectFit(page, path);
+  });
+}
+
 for (const lesson of lessons) {
   test(`every step of ${lesson.id} fits a 320 pixel phone`, async ({ page }) => {
     await page.goto('/');

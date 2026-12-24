@@ -3,18 +3,18 @@ import { finishLesson, newProgress, recordAnswer } from '../../src/services/prog
 import { fixtureLessons, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
-const buttons = () => [...document.querySelectorAll('main li a')].map(link => link.firstChild?.textContent);
+const rows = () => [...document.querySelectorAll('main li a')].map(link => link.lastElementChild?.textContent);
 
 test('home lists the lessons in map order, and all of them can be opened', () => {
   renderApp('/');
-  expect(text('h2')).toBe('Basics');
-  expect([...document.querySelectorAll('h3')].map(({ textContent }) => textContent)).toEqual([
-    'Fixture adding',
-    'Fixture dots',
-    'Fixture extra',
-  ]);
-  expect(buttons()).toEqual(['Start', 'Start', 'Start']);
-  expect(document.querySelector('main li a')?.getAttribute('href')).toBe('/lesson/adding');
+  expect([...document.querySelectorAll('h2')].map(({ textContent }) => textContent)).toEqual(['The first lesson', 'All lessons']);
+  expect(text('details h3')).toBe('Basics');
+  const links = [...document.querySelectorAll('main li a')];
+  expect(links.map(link => link.getAttribute('href'))).toEqual(['/lesson/adding', '/lesson/dots', '/lesson/extra']);
+  expect(links[1]!.textContent).toContain('Fixture dots');
+  expect(rows()).toEqual(['Start', 'Start', 'Start']);
+  // The level with the next lesson is open.
+  expect(document.querySelector('details')!.open).toBe(true);
 });
 
 test('home says how the course was made, and does not claim that people checked it', () => {
@@ -28,7 +28,8 @@ test('home shows what is finished and what was started', () => {
   const finished = finishLesson(newProgress(now), adding!, now);
   renderApp('/', recordAnswer(finished, dots!, { stepId: 'step.dot', correct: true, tries: 1 }, now));
   expect(document.body.textContent).toContain('1 of 3 lessons finished');
-  expect(buttons()).toEqual(['Practise again', 'Continue', 'Start']);
+  expect(rows()).toEqual(['Done. Practise again', 'Continue', 'Start']);
+  expect(text('section')).toContain('Your next lessonFixture dots');
 });
 
 test('an unknown address explains itself and leads back', () => {

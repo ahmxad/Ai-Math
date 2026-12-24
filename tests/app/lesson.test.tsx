@@ -150,6 +150,8 @@ test('spot-error: the right line shows its correction, and the lesson ends', () 
   next();
   expect(text('h1')).toBe('Lesson finished');
   expect(text('main')).toContain('2 of 2 right on the first try.');
+  expect(text('main')).toContain('14 points');
+  expect(text('main')).toContain('New badge: First lesson.');
   expect(text('main')).toContain('Fixture objective.');
   expect(progress().nodes['node.adding']?.status).toBe('completed');
   click('Next: Fixture dots');

@@ -1,0 +1,145 @@
+import { flush } from 'solid-js';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import type { LearnerProgress } from '../../src/contracts/progress.ts';
+import { finishLesson, newProgress, startAt } from '../../src/services/progress.ts';
+import { click, fixtureCurriculum, fixtureLessons, renderApp, text } from './render-app.tsx';
+
+const now = new Date('2026-01-31T09:30:00.000Z');
+const [adding, dots, extra] = fixtureLessons;
+const empty = newProgress(now);
+const one = finishLesson(empty, adding!, now);
+const main = () => document.querySelector('main')!.textContent;
+// Each look at the clock is a second later, so no tap counts as the second half of a double tap.
+let clock = 0;
+beforeEach(() => void vi.spyOn(performance, 'now').mockImplementation(() => (clock += 1000)));
+afterEach(() => void vi.restoreAllMocks());
+/** Answers the question about 1 + 2 in the first lesson. */
+const answer = (label: string) => {
+  const option = [...document.querySelectorAll('label')].find(({ textContent }) => textContent.includes(label));
+  option!.querySelector('input')!.click();
+  flush();
+  document.querySelector<HTMLButtonElement>('[data-testid=main-button]')!.click();
+  flush();
+};
+const goOn = () => {
+  document.querySelector<HTMLButtonElement>('[data-testid=main-button]')!.click();
+  flush();
+};
+
+test('home offers the test to a new learner only, and questions to repeat only when there are any', () => {
+  const today = finishLesson(newProgress(new Date()), adding!, new Date());
+  renderApp('/');
+  expect(main()).toContain('I know some maths already');
+  expect(main()).not.toContain('Keep it fresh');
+  document.body.innerHTML = '';
+  renderApp('/', today);
+  expect(main()).not.toContain('I know some maths already');
+  expect(main()).not.toContain('Keep it fresh');
+  document.body.innerHTML = '';
+  renderApp('/', one);
+  expect(main()).toContain('Repeat 1 question');
+});
+
+test('home with everything finished has no next lesson, and still opens every lesson', () => {
+  renderApp('/', [adding!, dots!, extra!].reduce((progress, lesson) => finishLesson(progress, lesson, now), empty));
+  expect(main()).toContain('You have finished every lesson');
+  expect(document.querySelectorAll('main li a')).toHaveLength(3);
+});
+
+test('the placement test ends at the first new topic and locks nothing', () => {
+  const { progress } = renderApp('/placement');
+  expect(text('h1')).toBe('Do you know some of this already?');
+  click('Start the test');
+  expect(document.body.textContent).toContain('Topic 1 of 2: Adding');
+  answer('3');
+  goOn();
+  expect(document.body.textContent).toContain('Topic 2 of 2: Dots');
+  click('I don’t know this yet');
+  expect(text('h1')).toBe('You can skip some lessons');
+  expect(main()).toContain('Adding');
+  click('Start with this lesson');
+  expect(progress().startNodeId).toBe(dots!.nodeId);
+  expect(progress().nodes).toEqual({});
+});
+
+test('whoever knows nothing yet starts at the beginning, after two questions', () => {
+  renderApp('/placement');
+  click('Start the test');
+  click('I don’t know this yet');
+  click('I don’t know this yet');
+  expect(text('h1')).toBe('Start at the beginning');
+  click('Take the test again');
+  expect(text('h1')).toBe('Do you know some of this already?');
+});
+
+test('without a placement test its page and its links are gone', () => {
+  const without = { ...fixtureCurriculum, placement: undefined };
+  const storage = { load: async () => empty, change: async () => {} };
+  renderApp('/placement', empty, storage, true, without);
+  expect(text('h1')).toBe('This page does not exist');
+  document.body.innerHTML = '';
+  renderApp('/', empty, storage, true, without);
+  expect(main()).not.toContain('I know some maths already');
+});
+
+test('a skipped lesson says so, and can still be opened', () => {
+  renderApp('/', startAt(empty, dots!.nodeId, now));
+  const [first] = document.querySelectorAll('main li a');
+  expect(first!.textContent).toContain('You can skip this');
+  expect(first!.getAttribute('href')).toBe('/lesson/adding');
+  expect(text('section')).toContain('Fixture dots');
+});
+
+test('the settings show the start and can take it back', () => {
+  const { progress } = renderApp('/settings', startAt(empty, dots!.nodeId, now));
+  expect(main()).toContain('You start with Fixture dots');
+  click('Start from the beginning');
+  expect(progress().startNodeId).toBeNull();
+  expect(main()).toContain('You start with the first lesson.');
+});
+
+test('a round of repeating: one question, then the result', () => {
+  const { progress } = renderApp('/review', one);
+  expect(document.body.textContent).toContain('Question 1 of 1, from “Fixture adding”');
+  answer('3');
+  goOn();
+  expect(text('h1')).toBe('Round finished');
+  expect(main()).toContain('1 of 1 right on the first try.');
+  expect(main()).toContain('The next question comes back on');
+  expect(progress().reviews).toHaveLength(1);
+});
+
+test('a wrong answer leads back to the lesson, without a reproach', () => {
+  renderApp('/review', one);
+  answer('7');
+  answer('3');
+  goOn();
+  expect(main()).toContain('Worth another look');
+  expect(document.querySelector('main li a')?.getAttribute('href')).toBe('/lesson/adding');
+});
+
+test('nothing to repeat: the page says when something comes back', () => {
+  renderApp('/review');
+  expect(text('h1')).toBe('Nothing to repeat now');
+  expect(main()).toContain('When you have finished a lesson');
+});
+
+test('the progress page: points, days and badges, and nothing about a row of days that ended', () => {
+  renderApp('/progress');
+  expect(main()).toContain('You get the first badge for your first lesson.');
+  expect(main()).toContain('Days you learned0');
+  document.body.innerHTML = '';
+  const long: LearnerProgress = { ...one, streak: { ...one.streak, currentDays: 9, longestDays: 9, daysLearned: 9 } };
+  renderApp('/progress', long);
+  expect(main()).toContain('Days you learned9');
+  expect(main()).not.toContain('Days in a row');
+  expect(main()).toContain('First lesson');
+  expect(main()).toContain('Yours');
+});
+
+test('the install guide has both kinds of phone', () => {
+  window.matchMedia = () => ({ matches: false }) as MediaQueryList; // jsdom has none.
+  renderApp('/install');
+  expect(main()).toContain('iPhone and iPad');
+  expect(main()).toContain('Android');
+});

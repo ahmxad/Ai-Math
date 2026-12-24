@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import type { Lesson } from '../../src/contracts/curriculum.ts';
+import type { LearnerProgress } from '../../src/contracts/progress.ts';
 import { newProgress, recordAnswer } from '../../src/services/progress.ts';
 
 /**
@@ -12,7 +13,14 @@ export async function openStep(page: Page, lesson: Lesson, index: number, base =
   const progress = before
     ? recordAnswer(newProgress(now), lesson, { stepId: before.id, correct: true, tries: 1 }, now)
     : newProgress(now);
-  await page.evaluate(
+  await saveProgress(page, progress);
+  await page.goto(`${base}/lesson/${lesson.id.replace('lesson.', '')}`);
+  await page.locator('h1').waitFor();
+}
+
+/** Replaces what is saved on this device. The page must have opened the app already. */
+export const saveProgress = (page: Page, progress: LearnerProgress) =>
+  page.evaluate(
     progress =>
       new Promise<void>((done, fail) => {
         const open = indexedDB.open('ai-math-quest');
@@ -25,6 +33,3 @@ export async function openStep(page: Page, lesson: Lesson, index: number, base =
       }),
     progress,
   );
-  await page.goto(`${base}/lesson/${lesson.id.replace('lesson.', '')}`);
-  await page.locator('h1').waitFor();
-}

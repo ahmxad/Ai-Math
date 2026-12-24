@@ -1,15 +1,17 @@
 import { useParams } from '@solidjs/router';
-import { createMemo, createSignal, Errored, For, Loading, onSettled, Show, useContext } from 'solid-js';
+import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
+import { LessonLoader } from '../components/LessonLoader.tsx';
+import { PlayerHeader } from '../components/PlayerHeader.tsx';
 import { ProgressCurve } from '../components/ProgressCurve.tsx';
 import { RichText } from '../components/RichText.tsx';
-import { SaveNotice } from '../components/SaveNotice.tsx';
 import { StepPlayer } from '../components/steps/StepPlayer.tsx';
 import { Title } from '../components/Title.tsx';
 import type { Lesson } from '../contracts/curriculum.ts';
+import { doneIn, nextLesson } from '../services/journey.ts';
 import { lessonSlug, links } from '../services/links.ts';
-import type { LessonInfo } from '../services/content.ts';
 import { finishLesson, recordAnswer, resumeIndex, type StepResult } from '../services/progress.ts';
+import { earnBadges, rewardsOf } from '../services/rewards.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 import { NotFound } from './NotFound.tsx';
@@ -28,44 +30,13 @@ export function LessonPage() {
         </main>
       }
     >
-      {found => (
-        <Errored fallback={(_, retry) => <Unavailable onRetry={retry} />}>
-          <Loading fallback={<p class="p-10 text-center text-muted">Opening the lesson…</p>}>
-            <LoadedLesson info={found} />
-          </Loading>
-        </Errored>
-      )}
+      {found => <LessonLoader id={found.id}>{lesson => <Player lesson={lesson} />}</LessonLoader>}
     </Show>
   );
 }
 
-function LoadedLesson(props: { readonly info: LessonInfo }) {
-  const { loadLesson } = useContext(CurriculumContext);
-  const lesson = createMemo(() => loadLesson(props.info.id));
-  return <Player lesson={lesson()} />;
-}
-
-function Unavailable(props: { readonly onRetry: () => void }) {
-  return (
-    <main class="mx-auto max-w-xl px-5 pt-10">
-      <h1 class="text-title">This lesson is not on your device yet</h1>
-      <p class="mt-2">
-        It could not be loaded just now. Your progress is safe. Connect to the internet once, and every lesson will work
-        without it afterwards.
-      </p>
-      <div class="mt-8 grid gap-3">
-        <button type="button" class="button" onClick={() => props.onRetry()}>
-          Try again
-        </button>
-        <a href={links.home} class="button button-quiet">
-          All lessons
-        </a>
-      </div>
-    </main>
-  );
-}
-
 function Player(props: { readonly lesson: Lesson }) {
+  const { badges, lessons } = useContext(CurriculumContext);
   const { progress, change } = useContext(ProgressContext);
   /** Null until the learner moves: then the saved progress decides where to start. */
   const [moved, setMoved] = createSignal<number | null>(null);
@@ -77,7 +48,7 @@ function Player(props: { readonly lesson: Lesson }) {
     const now = new Date();
     if (result) void change(saved => recordAnswer(saved, lesson, result, now));
     if (index() === total() - 1) {
-      void change(saved => finishLesson(saved, lesson, now));
+      void change(saved => earnBadges(finishLesson(saved, lesson, now), badges, lessons, now));
       // Browsers may delete saved data when space is short. Asking is allowed to fail.
       void navigator.storage?.persist?.();
     }
@@ -88,29 +59,17 @@ function Player(props: { readonly lesson: Lesson }) {
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
       <Title page={props.lesson.metadata.title} />
-      <header class="sticky top-0 z-10 bg-ground pt-[env(safe-area-inset-top)]">
-        <div class="flex h-16 items-center gap-3 px-3">
-          <a href={links.home} class="icon-button" aria-label="Close the lesson">
-            <Icon name="close" />
-          </a>
-          <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
-            <div
-              class="h-full rounded-full bg-primary transition-[width] duration-300"
-              style={{ width: `${(index() / total()) * 100}%` }}
-            />
-          </div>
-          <Show when={index() < total()}>
-            <span class="pr-2 text-base text-muted tabular-nums">
-              <span class="sr-only">Step </span>
-              {index() + 1}
-              <span aria-hidden="true"> / </span>
-              <span class="sr-only"> of </span>
-              {total()}
-            </span>
-          </Show>
-        </div>
-        <SaveNotice />
-      </header>
+      <PlayerHeader closeLabel="Close the lesson" share={index() / total()}>
+        <Show when={index() < total()}>
+          <span class="pr-2 text-base text-muted tabular-nums">
+            <span class="sr-only">Step </span>
+            {index() + 1}
+            <span aria-hidden="true"> / </span>
+            <span class="sr-only"> of </span>
+            {total()}
+          </span>
+        </Show>
+      </PlayerHeader>
       <Show
         when={props.lesson.steps[index()]}
         keyed
@@ -126,17 +85,17 @@ function Player(props: { readonly lesson: Lesson }) {
 
 /** The end of a lesson: what the learner can do now, and where AI uses it. */
 function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void }) {
-  const { lessons } = useContext(CurriculumContext);
+  const { lessons, badges } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
-  const isDone = (lesson: LessonInfo) => progress().nodes[lesson.nodeId]?.status === 'completed';
-  const next = () => lessons.find(lesson => !isDone(lesson));
+  const next = () => nextLesson(progress(), lessons);
+  const rewards = () => rewardsOf(progress(), props.lesson, badges);
   const answers = () =>
     progress().attempts.findLast(({ lessonId, finishedAt }) => lessonId === props.lesson.id && finishedAt)?.answers ?? [];
   let heading!: HTMLHeadingElement;
   onSettled(() => heading.focus());
   return (
     <main class="flex-1 px-5 pt-4 pb-10">
-      <ProgressCurve share={lessons.filter(isDone).length / lessons.length} />
+      <ProgressCurve share={doneIn(progress(), { lessons }) / lessons.length} />
       <h1 ref={heading} tabindex="-1" class="mt-4 text-title">
         Lesson finished
       </h1>
@@ -145,6 +104,25 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
           {answers().filter(({ correct }) => correct).length} of {answers().length} right on the first try.
         </p>
       </Show>
+      <Show when={rewards().points > 0}>
+        <p class="mt-1">
+          <a href={links.progress} class="font-semibold text-primary underline">
+            {rewards().points} points
+          </a>
+        </p>
+      </Show>
+      <For each={rewards().badges}>
+        {badge => (
+          <p class="mt-3 flex gap-3 rounded-card bg-right-soft p-5">
+            <span class="mt-0.5 text-right-ink">
+              <Icon name="check" />
+            </span>
+            <span>
+              <strong>New badge: {badge.title}.</strong> {badge.description}
+            </span>
+          </p>
+        )}
+      </For>
 
       <h2 class="mt-8 text-xl">You can now</h2>
       <ul class="mt-2 grid gap-2">
