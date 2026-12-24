@@ -12,6 +12,10 @@ of truth: a correction made there must also be made here, or the next run overwr
   `PYTHONPATH=tools/authoring:tools/authoring/level-4`.
 - `level-5/`: the lessons of level 5. Order: a, b, c, d; `h5.py` holds what they share. Run them with
   `PYTHONPATH=tools/authoring:tools/authoring/level-5`.
+- `level-6/`: the lessons of level 6. Order: a, b, c, d, e, f; `h6.py` holds what they share, and `model.py` is a second
+  version of the mini transformer, in numpy: it writes the numbers in the descriptions of the pictures. Run them with
+  `PYTHONPATH=tools/authoring:tools/authoring/level-6`.
+- `merge.py <folder>`: like `teacher.py take`, but for lists of single questions.
 - `check.sh <script ...> -- <slug ...>`: writes the lessons, validates and proves them, and puts gate sheets and
   screenshots of the named lessons into `tools/authoring/out` (or `$OUT`).
 - `stack.sh <name> light|dark <slug ...>`: joins the screenshots of a lesson into one picture. Needs ImageMagick.

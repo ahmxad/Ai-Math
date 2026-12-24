@@ -11,7 +11,7 @@ def g(alt,x,y,*fs,move=False,var='x'): return V('function-graph',alt,move,variab
 def plane(alt,x,y,*pts,move=False,joined=False): return V('coordinate-plane',alt,move,x=R(*x),y=R(*y),points=[{'x':p[0],'y':p[1],**({'label':p[2]} if len(p)>2 else {})} for p in pts],**({'joined':True} if joined else {}))
 def machine(alt,n,*ms,move=False): return V('function-machine',alt,move,variable='x',input=n,machines=[{'label':l,'expression':E(e)} for l,e in ms])
 def balance(alt,l,r,move=False): return V('equation-balance',alt,move,left=E(l),right=E(r),variable='x')
-def triangle(alt,e,at,x,y,move=False): return V('derivative-tangent',alt,move,expression=E(e),variable='x',at=at,x=R(*x),y=R(*y))
+def triangle(alt,e,at,x,y,move=False,var='x'): return V('derivative-tangent',alt,move,expression=E(e),variable=var,at=at,x=R(*x),y=R(*y))
 def put(e,x,to): return {'kind':'substitution','expression':E(e),'at':{'x':E(x)},'expected':E(to)}
 def solve(l,r,*s): return {'kind':'equation','left':E(l),'right':E(r),'variable':'x','solutions':[E(a) for a in s]}
 dec=lambda *a,**k: fill(*a,notation='decimal',**k)

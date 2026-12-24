@@ -61,7 +61,7 @@ def symbol(slug,latex,name,spoken,meaning,ex,usage,related=(),found=None):
 TOKEN=re.compile(r'\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S')  # as tokens in src/services/text.ts
 def tokens(f):  # as WHOLE in src/services/text.ts
     f=re.sub(r"\\sigma(?=['(])",r'\\sigmoid',f.replace('\\times 10^','\\tentimes^').replace('\\sigma^2','\\variance'))
-    return TOKEN.findall(f.replace('\\operatorname{softmax}','\\softmax').replace('\\mathcal{B}','\\batch').replace('\\hat{y}','\\prediction'))
+    return TOKEN.findall(re.sub(r'\\operatorname\{(\w+)\}',r'\\\1',f).replace('\\mathbb{E}','\\expected').replace('\\mathcal{B}','\\batch').replace('\\hat{y}','\\prediction'))
 def shown(o,key=''):
     if isinstance(o,str):
         if key=='latex': return [o]
@@ -69,7 +69,7 @@ def shown(o,key=''):
     if isinstance(o,dict): return [x for k,v in o.items() for x in shown(v,k)]
     if isinstance(o,list): return [x for v in o for x in shown(v,key)]
     return []
-NOPOW=re.compile(r'(\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top)')  # as NO_POWER in src/services/text.ts
+NOPOW=re.compile(r'(\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])')  # as NO_POWER in src/services/text.ts
 EVENTS=re.compile(r'P\([^()]*\)'); NOSYM=re.compile(r'\\text\{[^{}]*\}|(?<=\\mathbb\{E\})\[')  # as NO_SYMBOL in src/services/text.ts
 def clean(f):
     f=EVENTS.sub(lambda m:re.sub('[AB]',' ',m[0]),f); f=re.sub(r'(\\mathbb\{E\}_\{[^{}]*\})\[',r'\1 ',f)
