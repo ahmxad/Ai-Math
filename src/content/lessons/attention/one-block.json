@@ -1,0 +1,895 @@
+{
+  "id": "lesson.one-block",
+  "unitId": "unit.attention",
+  "nodeId": "node.one-block",
+  "metadata": {
+    "title": "One block, many blocks",
+    "summary": "The parts in their order. Then the same again.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.each-row-by-itself"
+  ],
+  "objectives": [
+    {
+      "id": "objective.one-block-1",
+      "statement": "Put the parts of a block in order"
+    },
+    {
+      "id": "objective.one-block-2",
+      "statement": "Say why blocks can be stacked"
+    },
+    {
+      "id": "objective.one-block-3",
+      "statement": "Tell the old order from the newer one"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.function",
+    "symbol.plus",
+    "symbol.shape",
+    "symbol.x"
+  ],
+  "aiApplications": [
+    {
+      "title": "The same box, again and again",
+      "explanation": "When a model is made larger, it mostly gets more blocks and a larger $d$. The parts inside stay the same.",
+      "example": "GPT-3 has $96$ blocks with $d = 12\\,288$, and about $175$ billion weights."
+    }
+  ],
+  "bookSectionIds": [
+    "section.one-block"
+  ],
+  "steps": [
+    {
+      "id": "step.again",
+      "type": "story",
+      "prompt": "Add and rescale once more",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. H times W 2, rounded. Mia: minus 3.64, 5.52, 0, minus 3.64. calls: minus 0.38, minus 2.34, 0, minus 0.38. Tom: minus 0.3, minus 1.2, 0, minus 0.3. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "normed",
+          "f",
+          "y"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "The feed-forward layer gives a correction $F$. As before, it is added to the input: $N + F$. Then each row is rescaled.",
+        "The result is called $Y$ here. In the formula, “norm” means layer norm. It has one row for each token and $d$ entries.",
+        "Read it aloud: Y equals norm of N plus F."
+      ],
+      "latex": "Y = \\text{norm}(N + F)"
+    },
+    {
+      "id": "step.block",
+      "type": "story",
+      "prompt": "These parts are one block",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "normed",
+          "y"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "Now the block is complete. First attention, then add and rescale. Then the feed-forward layer, and again add and rescale.",
+        "So $X$ becomes $N$, and $N$ becomes $Y$. In a drawing of a transformer this is the box that comes again and again."
+      ]
+    },
+    {
+      "id": "step.order",
+      "type": "tap-build",
+      "prompt": "Put the parts of our block in order.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x"
+        ]
+      },
+      "tokens": [
+        {
+          "id": "ffn",
+          "label": "feed-forward layer"
+        },
+        {
+          "id": "norm-a",
+          "label": "first add and rescale"
+        },
+        {
+          "id": "attention",
+          "label": "attention with all heads"
+        },
+        {
+          "id": "norm-b",
+          "label": "second add and rescale"
+        }
+      ],
+      "answers": [
+        [
+          "attention",
+          "norm-a",
+          "ffn",
+          "norm-b"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "ffn",
+            "norm-a",
+            "attention",
+            "norm-b"
+          ],
+          "feedback": {
+            "explanation": "First the tokens must collect something.",
+            "misconception": "You may have started with the small network.",
+            "hint": "Which part brings numbers from other rows?"
+          }
+        },
+        {
+          "order": [
+            "attention",
+            "ffn",
+            "norm-a",
+            "norm-b"
+          ],
+          "feedback": {
+            "explanation": "Each of the two parts is followed by its own addition.",
+            "misconception": "You may have put both additions at the end.",
+            "hint": "What happens with $O$ before the next part begins?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The order does not work yet.",
+        "misconception": "Each of the two parts has its own addition.",
+        "hint": "First collect, then work on it. What follows after each of them?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order was shown in the picture and the text. Nothing is calculated."
+      },
+      "whyCorrect": "Attention collects. The result is added and rescaled. Then the small network works on each row, and its result is added and rescaled too."
+    },
+    {
+      "id": "step.same-shape",
+      "type": "story",
+      "prompt": "What goes in has the shape of what comes out",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "y"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "$X$ has one row for each token and $d$ columns. $Y$ has the same shape. So $Y$ can go into a second block, and its result into a third one.",
+        "Our model has one block. The small GPT-2 has $12$, and GPT-3 has $96$. Each block has its own weights."
+      ]
+    },
+    {
+      "id": "step.after-six",
+      "type": "mcq",
+      "prompt": "A text has $10$ tokens and $d = 32$. It goes through $6$ blocks. Which shape does the table have at the end?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "x",
+          "y"
+        ],
+        "numbered": true
+      },
+      "choices": [
+        {
+          "id": "six",
+          "label": "$60 \\times 32$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 60,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "No block adds tokens.",
+            "misconception": "You may have multiplied the rows by the number of blocks.",
+            "hint": "What does one block do with the shape?"
+          }
+        },
+        {
+          "id": "wide",
+          "label": "$10 \\times 192$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 192,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "No block makes the rows longer.",
+            "misconception": "You may have put the results side by side.",
+            "hint": "What does one block do with the shape?"
+          }
+        },
+        {
+          "id": "scores",
+          "label": "$10 \\times 10$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the shape of the scores inside a head.",
+            "misconception": "You may have stopped in the middle of a block.",
+            "hint": "What does one block do with the shape?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$10 \\times 32$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 10,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 32,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "Each block gives back the shape that it got. So after $6$ blocks it is still $10 \\times 32$."
+    },
+    {
+      "id": "step.why-more",
+      "type": "story",
+      "prompt": "Why more than one block?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. A 1, rounded. Mia: 1, 0, 0. calls: 0.95, 0.05, 0. Tom: 0.11, 0.79, 0.11. A 2, rounded. Mia: 1, 0, 0. calls: 0.88, 0.12, 0. Tom: 0.87, 0.12, 0.02.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1",
+          "a2"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "In the first block each token collects from rows that know only one token and its place. In the second block the rows already hold something about the text.",
+        "So the second block can work with what the first one has found. This allows answers that need several moves."
+      ]
+    },
+    {
+      "id": "step.second-block",
+      "type": "mcq",
+      "prompt": "What is new for attention in the second block?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "y"
+        ],
+        "numbered": true
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "Its input rows already hold something from other tokens.",
+          "correct": true
+        },
+        {
+          "id": "tokens",
+          "label": "It gets new tokens to read.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The text stays the same.",
+            "misconception": "You may have thought that each block reads another part of the text.",
+            "hint": "Where does the input of the second block come from?"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "It may look at later tokens.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The mask holds in every block.",
+            "misconception": "You may have thought that the mask is needed only once.",
+            "hint": "Where does the input of the second block come from?"
+          }
+        },
+        {
+          "id": "weights",
+          "label": "It uses the same weights once more.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Each block has its own weights.",
+            "misconception": "You may have thought of a loop.",
+            "hint": "Where does the input of the second block come from?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what changes from block to block. Nothing is calculated."
+      },
+      "whyCorrect": "The second block gets $Y$ from the first one. In $Y$ each row has already collected something."
+    },
+    {
+      "id": "step.newer",
+      "type": "story",
+      "prompt": "Newer models rescale first",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "added",
+          "normed"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Our model is built like the first transformer: add, then rescale. Most newer models rescale the input of each part, and add at the end.",
+        "Then $x$ goes through all blocks without being rescaled on the way. Very deep models are easier to train like this.",
+        "Read it aloud: x plus f of norm of x."
+      ],
+      "latex": "x + f(\\text{norm}(x))"
+    },
+    {
+      "id": "step.old-order",
+      "type": "fill-number",
+      "prompt": "Take one single number to see the order. Say $x = 6$, $\\text{norm}(x) = \\frac{x}{2}$ and $f(x) = 5x$. What is $x + f(\\text{norm}(x))$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 60
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 21,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ is the old order: first add, then divide by $2$.",
+            "misconception": "You may have rescaled at the end.",
+            "hint": "What stands inside the inner brackets?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 36,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$36$ is $6 + 30$.",
+            "misconception": "You may have left out the norm.",
+            "hint": "What goes into $f$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 15,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15$ is only $f(\\text{norm}(x))$.",
+            "misconception": "You may have forgotten the direct way.",
+            "hint": "What is still added?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the result.",
+        "misconception": "Work from the inside to the outside.",
+        "hint": "First norm of $6$. Then $f$ of that. Then add $x$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 6,
+                  "den": 2
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 21,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\text{norm}(6)$ is $3$, and $f(3)$ is $15$. $6 + 15$ is $21$."
+    },
+    {
+      "id": "step.all-blocks",
+      "type": "fill-number",
+      "prompt": "A model has $5$ blocks with $3000$ weights each. The tables for tokens and places have $2000$ weights together. How many weights are that in all?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20000, with a number at every five thousandth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20000
+        },
+        "tick": 5000,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 17000,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 15000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$15\\,000$ is only the blocks.",
+            "misconception": "You may have forgotten the first tables.",
+            "hint": "Which weights are used before the first block?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5000$ counts one block only.",
+            "misconception": "You may have thought that all blocks share their weights.",
+            "hint": "How many blocks are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25\\,000$ gives each block its own first tables.",
+            "misconception": "You may have added before multiplying.",
+            "hint": "How often are the first tables needed?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of weights.",
+        "misconception": "Each block has its own weights.",
+        "hint": "First all blocks. Then add the two tables."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3000,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "rat",
+              "num": 2000,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 17000,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$5 \\cdot 3000$ is $15\\,000$. With $2000$ more it is $17\\,000$."
+    }
+  ]
+}

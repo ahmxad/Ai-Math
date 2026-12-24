@@ -1,0 +1,729 @@
+{
+  "id": "lesson.loss-at-every-place",
+  "unitId": "unit.attention",
+  "nodeId": "node.loss-at-every-place",
+  "metadata": {
+    "title": "A loss at every place",
+    "summary": "Each token of a text is one exercise. The loss is the mean surprise.",
+    "estimatedMinutes": 9
+  },
+  "prerequisiteLessonIds": [
+    "lesson.mini-transformer"
+  ],
+  "objectives": [
+    {
+      "id": "objective.loss-at-every-place-1",
+      "statement": "Say which token each row must predict"
+    },
+    {
+      "id": "objective.loss-at-every-place-2",
+      "statement": "Work out the loss of a text"
+    },
+    {
+      "id": "objective.loss-at-every-place-3",
+      "statement": "Say why the loss of a good model is not zero"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.approx",
+    "symbol.decimal-point",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.log",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "This is how language models are trained",
+      "explanation": "A large model reads billions of tokens from texts. At each place it predicts the next one, and the mean surprise goes back through all blocks.",
+      "example": "No person has to write the right answers. The next token of the text is the right answer."
+    }
+  ],
+  "bookSectionIds": [
+    "section.loss-at-every-place"
+  ],
+  "steps": [
+    {
+      "id": "step.three",
+      "type": "story",
+      "prompt": "Three predictions at once",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. P, rounded. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "p"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 1
+        }
+      },
+      "body": [
+        "In training the whole sentence is known: “Mia calls Tom.” So each row can be checked.",
+        "The row “Mia” should predict “calls”. The row “calls” should predict “Tom”. The row “Tom” should predict the full stop."
+      ]
+    },
+    {
+      "id": "step.targets",
+      "type": "mcq",
+      "prompt": "The sentence is “Tom helps Mia.” Which tokens should the three rows predict, in this order?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Tom helps Mia”. The number of each token in the text. Tom: 2. helps: 4. Mia: 1.",
+        "interactive": false,
+        "texts": [
+          [
+            "Tom",
+            "helps",
+            "Mia"
+          ]
+        ],
+        "tables": [
+          "numbers"
+        ]
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "Tom, helps, Mia",
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the tokens that go in.",
+            "misconception": "You may have thought that a row predicts itself.",
+            "hint": "What comes after “Tom”?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "helps, Mia, full stop",
+          "correct": true
+        },
+        {
+          "id": "last",
+          "label": "Mia, Mia, Mia",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the row “helps” must predict “Mia”.",
+            "misconception": "You may have thought that all rows predict the same.",
+            "hint": "Each row predicts the token right after it."
+          }
+        },
+        {
+          "id": "stop",
+          "label": "full stop, full stop, full stop",
+          "correct": false,
+          "feedback": {
+            "explanation": "Only the last row must predict the full stop.",
+            "misconception": "You may have thought of the end of the sentence.",
+            "hint": "Each row predicts the token right after it."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The tokens follow from the order of the sentence. Nothing is calculated."
+      },
+      "whyCorrect": "The right answers are the same sentence, moved by one place."
+    },
+    {
+      "id": "step.surprise",
+      "type": "story",
+      "prompt": "The surprise of each row",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. P, rounded. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84. The loss, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "p",
+          "loss"
+        ],
+        "numbered": true,
+        "selected": {
+          "row": 2
+        }
+      },
+      "body": [
+        "You know the loss for one prediction: minus the log of the chance of the right token.",
+        "The row “calls” gave “Tom” the chance $0.85$. So its loss is about $0.16$. The row “Mia” gave “calls” only $0.45$, and its loss is about $0.8$."
+      ],
+      "latex": "-\\log 0.85 \\approx 0.16"
+    },
+    {
+      "id": "step.one-loss",
+      "type": "mcq",
+      "prompt": "A row gives its tokens the chances $0.1$, $0.6$, $0.2$, $0.05$ and $0.05$. The right token is the third one. What is the loss of this row?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "choices": [
+        {
+          "id": "largest",
+          "label": "$-\\log 0.6$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 6,
+                "den": 10
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.6$ is the largest chance, but not that of the right token.",
+            "misconception": "You may have used the guess of the model.",
+            "hint": "Which chance did the right token get?"
+          }
+        },
+        {
+          "id": "rest",
+          "label": "$-\\log 0.8$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 8,
+                "den": 10
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.8$ is the chance of all wrong tokens.",
+            "misconception": "You may have used what is left.",
+            "hint": "Which chance did the right token get?"
+          }
+        },
+        {
+          "id": "plain",
+          "label": "$0.2$",
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "$0.2$ is the chance itself.",
+            "misconception": "You may have stopped before the log.",
+            "hint": "How do you turn a chance into a surprise?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$-\\log 0.2$",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
+          },
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
+          },
+          "expected": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 2,
+                "den": 10
+              }
+            }
+          }
+        }
+      },
+      "whyCorrect": "The third chance is $0.2$. Its surprise is $-\\log 0.2$, about $1.6$."
+    },
+    {
+      "id": "step.mean",
+      "type": "story",
+      "prompt": "The mean of all places",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The loss, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "loss"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "The loss of the text is the mean of the losses at all places. For our sentence it is about $\\frac{0.8 + 0.16 + 0.18}{3}$, so about $0.38$.",
+        "This is the cross-entropy that you know, over all tokens of the text."
+      ],
+      "latex": "\\frac{0.8 + 0.16 + 0.18}{3} \\approx 0.38"
+    },
+    {
+      "id": "step.text-loss",
+      "type": "fill-number",
+      "prompt": "A text has four predictions. Their losses are $0.3$, $1.9$, $0.1$ and $0.5$. What is the loss of the text?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 3, with a number at every half step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 3
+        },
+        "tick": 0.5,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 10
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 28,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2.8$ is the sum.",
+            "misconception": "You may have forgotten to divide.",
+            "hint": "How many predictions are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.4$ lies in the middle between $0.3$ and $0.5$.",
+            "misconception": "You may have left out the largest and the smallest loss.",
+            "hint": "Each place counts the same."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 19,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$1.9$ is the largest loss.",
+            "misconception": "You may have looked only at the worst place.",
+            "hint": "Each place counts the same."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the loss of the text.",
+        "misconception": "It is the mean of all four.",
+        "hint": "Add up the losses. Then divide by the number of predictions."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 19,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 10
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 10
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 10
+        }
+      },
+      "whyCorrect": "The sum is $2.8$, and $\\frac{2.8}{4}$ is $0.7$."
+    },
+    {
+      "id": "step.floor",
+      "type": "story",
+      "prompt": "Not zero, even for a good model",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia"
+          ]
+        ],
+        "tables": [
+          "next"
+        ]
+      },
+      "body": [
+        "After “Mia” nobody can know which verb comes. If both are equally common, the best a model can do is $0.5$ for each. Then the loss at this place is $\\log 2$, about $0.69$.",
+        "So a loss above zero does not mean that the model is bad. Language has places where many tokens fit."
+      ],
+      "latex": "-\\log 0.5 = \\log 2 \\approx 0.69"
+    },
+    {
+      "id": "step.sure-or-not",
+      "type": "mcq",
+      "prompt": "Two verbs come equally often. Model A gives each of them $0.5$. Model B gives one $0.8$ and the other $0.2$. Which one has the lower loss, on average over many sentences?",
+      "visual": {
+        "kind": "probability-chart",
+        "altText": "Two bars for each model. Model A: 0.5 and 0.5. Model B: 0.8 and 0.2.",
+        "interactive": false,
+        "outcomes": [
+          {
+            "label": "A",
+            "probability": 0.5
+          },
+          {
+            "label": "A",
+            "probability": 0.5
+          },
+          {
+            "label": "B",
+            "probability": 0.8
+          },
+          {
+            "label": "B",
+            "probability": 0.2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "Model A",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "label": "Model B",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "neg",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 10
+                    }
+                  },
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 10
+                    }
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Model B gains a little when it is right, and loses much when it is wrong.",
+            "misconception": "You may have looked only at the $0.8$.",
+            "hint": "Work out the surprise for $0.8$ and for $0.2$. What is their mean?"
+          }
+        },
+        {
+          "id": "same",
+          "label": "Both have the same loss.",
+          "value": {
+            "op": "neg",
+            "arg": {
+              "op": "log",
+              "arg": {
+                "op": "rat",
+                "num": 8,
+                "den": 10
+              }
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The two chances of B have the mean $0.5$, but their surprises do not have the mean of A.",
+            "misconception": "You may have taken the mean of the chances.",
+            "hint": "Work out the surprise for $0.8$ and for $0.2$. What is their mean?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "neg",
+              "arg": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 10
+                    }
+                  },
+                  {
+                    "op": "log",
+                    "arg": {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 10
+                    }
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "expected": {
+            "op": "log",
+            "arg": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          }
+        }
+      },
+      "whyCorrect": "A has about $0.69$. B has about $0.22$ or $1.61$, and the mean is about $0.92$. The loss is lowest when the chances are true."
+    },
+    {
+      "id": "step.training",
+      "type": "story",
+      "prompt": "And then backwards",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The loss, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "loss"
+        ],
+        "numbered": true
+      },
+      "body": [
+        "Training would now go back from this loss through all parts, and find a slope for each weight. You know the first slope: chance minus right answer.",
+        "Our weights were found in another way: a computer tried many small whole numbers, and kept those with a low loss. A model with billions of weights cannot be made like that."
+      ]
+    },
+    {
+      "id": "step.first-slope",
+      "type": "fill-number",
+      "prompt": "A row gives the right token the chance $0.35$. What is the slope of the loss for the score of this token?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -65,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 65,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.65$ is what is missing to $1$.",
+            "misconception": "You may have worked out truth minus prediction.",
+            "hint": "Which one comes first in the rule?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 35,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$0.35$ is the chance itself.",
+            "misconception": "You may have forgotten to take the right answer away.",
+            "hint": "What is $y$ for the right token?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 135,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "$1.35$ is $0.35 + 1$.",
+            "misconception": "You may have added.",
+            "hint": "The rule is chance minus right answer."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope.",
+        "misconception": "The rule is chance minus right answer.",
+        "hint": "For the right token, $y$ is $1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 35,
+            "den": 100
+          },
+          "right": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": -65,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$0.35 - 1$ is $-0.65$. The slope is below zero, so gradient descent makes this score larger."
+    }
+  ]
+}
