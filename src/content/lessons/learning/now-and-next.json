@@ -493,7 +493,7 @@
     {
       "id": "step.old-slope",
       "type": "spot-error",
-      "prompt": "The loss is $L(\\theta) = \\theta^2$ with the slope $2\\theta$. The learning rate is $\\eta = 0.25$, and $\\theta_0 = 12$. One row is wrong, and the next one goes on with the right value. Which row has the mistake?",
+      "prompt": "The loss is $L(\\theta) = \\theta^2$ with the slope $2\\theta$. The learning rate is $\\eta = 0.1$, and $\\theta_0 = 10$. Each row goes on with the result above it. Which row has the mistake?",
       "visual": {
         "kind": "gradient-descent",
         "altText": "A valley curve with its lowest place at 0.",
@@ -512,24 +512,24 @@
         },
         "variable": "w",
         "start": 0,
-        "learningRate": 0.25,
+        "learningRate": 0.1,
         "steps": 0,
         "x": {
-          "min": -13,
-          "max": 13
+          "min": -11,
+          "max": 11
         }
       },
       "lines": [
         {
           "id": "first",
-          "latex": "\\theta_1 = 12 - 0.25 \\cdot 24 = 6",
+          "latex": "\\theta_1 = 10 - 0.1 \\cdot 20 = 8",
           "check": {
             "kind": "numeric",
             "expression": {
               "op": "sub",
               "left": {
                 "op": "rat",
-                "num": 12,
+                "num": 10,
                 "den": 1
               },
               "right": {
@@ -538,7 +538,7 @@
                   {
                     "op": "rat",
                     "num": 1,
-                    "den": 4
+                    "den": 10
                   },
                   {
                     "op": "mul",
@@ -550,7 +550,58 @@
                       },
                       {
                         "op": "rat",
-                        "num": 12,
+                        "num": 10,
+                        "den": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "expected": {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          },
+          "isError": false,
+          "feedback": {
+            "explanation": "This row is right: the slope at $10$ is $20$.",
+            "misconception": "You may have expected the slope $10$.",
+            "hint": "The slope is $2\\theta$."
+          }
+        },
+        {
+          "id": "second",
+          "latex": "\\theta_2 = 8 - 0.1 \\cdot 20 = 6",
+          "check": {
+            "kind": "numeric",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 8,
+                "den": 1
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 10
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "rat",
+                        "num": 8,
                         "den": 1
                       }
                     ]
@@ -564,16 +615,55 @@
               "den": 1
             }
           },
-          "isError": false,
-          "feedback": {
-            "explanation": "This row is right: the slope at $12$ is $24$.",
-            "misconception": "You may have expected the slope $12$.",
-            "hint": "The slope is $2\\theta$."
+          "isError": true,
+          "corrected": {
+            "latex": "\\theta_2 = 8 - 0.1 \\cdot 16 = 6.4",
+            "check": {
+              "kind": "numeric",
+              "expression": {
+                "op": "sub",
+                "left": {
+                  "op": "rat",
+                  "num": 8,
+                  "den": 1
+                },
+                "right": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 10
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "rat",
+                          "num": 8,
+                          "den": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "expected": {
+                "op": "rat",
+                "num": 64,
+                "den": 10
+              }
+            }
           }
         },
         {
-          "id": "second",
-          "latex": "\\theta_2 = 6 - 0.25 \\cdot 24 = 0",
+          "id": "third",
+          "latex": "\\theta_3 = 6 - 0.1 \\cdot 12 = 4.8",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -589,7 +679,7 @@
                   {
                     "op": "rat",
                     "num": 1,
-                    "den": 4
+                    "den": 10
                   },
                   {
                     "op": "mul",
@@ -611,104 +701,14 @@
             },
             "expected": {
               "op": "rat",
-              "num": 0,
-              "den": 1
-            }
-          },
-          "isError": true,
-          "corrected": {
-            "latex": "\\theta_2 = 6 - 0.25 \\cdot 12 = 3",
-            "check": {
-              "kind": "numeric",
-              "expression": {
-                "op": "sub",
-                "left": {
-                  "op": "rat",
-                  "num": 6,
-                  "den": 1
-                },
-                "right": {
-                  "op": "mul",
-                  "args": [
-                    {
-                      "op": "rat",
-                      "num": 1,
-                      "den": 4
-                    },
-                    {
-                      "op": "mul",
-                      "args": [
-                        {
-                          "op": "rat",
-                          "num": 2,
-                          "den": 1
-                        },
-                        {
-                          "op": "rat",
-                          "num": 6,
-                          "den": 1
-                        }
-                      ]
-                    }
-                  ]
-                }
-              },
-              "expected": {
-                "op": "rat",
-                "num": 3,
-                "den": 1
-              }
-            }
-          }
-        },
-        {
-          "id": "third",
-          "latex": "\\theta_3 = 3 - 0.25 \\cdot 6 = 1.5",
-          "check": {
-            "kind": "numeric",
-            "expression": {
-              "op": "sub",
-              "left": {
-                "op": "rat",
-                "num": 3,
-                "den": 1
-              },
-              "right": {
-                "op": "mul",
-                "args": [
-                  {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 4
-                  },
-                  {
-                    "op": "mul",
-                    "args": [
-                      {
-                        "op": "rat",
-                        "num": 2,
-                        "den": 1
-                      },
-                      {
-                        "op": "rat",
-                        "num": 3,
-                        "den": 1
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "expected": {
-              "op": "rat",
-              "num": 15,
+              "num": 48,
               "den": 10
             }
           },
           "isError": false,
           "feedback": {
-            "explanation": "For $\\theta_2 = 3$ this row is right: the slope there is $6$.",
-            "misconception": "You may have looked only at whether it follows from the row above.",
+            "explanation": "This row starts at $6$, and the slope there is $12$. So the row itself is right.",
+            "misconception": "You may have wondered why the slope is another one here.",
             "hint": "Check the slope in each row: is it twice the place where the move starts?"
           }
         }
@@ -716,7 +716,7 @@
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "After the first move you stand at $6$. There the slope is $12$, not $24$. The row used the old slope."
+      "whyCorrect": "After the first move you stand at $8$. There the slope is $16$, not $20$. The row used the old slope."
     },
     {
       "id": "step.order",
