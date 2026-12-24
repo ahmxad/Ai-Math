@@ -23,15 +23,15 @@ A box is ticked only after the work was checked.
   - [x] 5 Gradient descent, softmax, cross-entropy. Merge `dc83475`.
   - [x] 6 Attention and a mini transformer. Merge `22a9e23`.
   - [x] 7 Reading research paper notation. Merge `58aa1f5`.
-- [ ] **4. Complete the app, with a simple interface.** Map, book, decoder, progress, placement test, spaced review, XP,
-  light streak, badges, export and import, iPhone guide. No visual polish.
+- [x] **4. Complete the app, with a simple interface.** Map, book, decoder, progress, placement test, spaced review, XP,
+  light streak, badges, export and import, iPhone guide. No visual polish. Merge `5ff1228`.
 - [ ] **5. New design.** The whole interface, by the user. Notes for it: [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md).
 - [ ] **6. Textbook.** One sample chapter, then wait for the user's approval. Not offered or started before this point.
 - [ ] **7. Release check.** Fresh audits, GitHub Pages workflow and README prepared, not pushed.
 
 This order is the user's decision of 2026-12-24.
 
-Coins, chests, boosters and boss battles wait until every level has passed.
+No coins, chests, boosters or boss battles: the user's decision of 2026-12-24.
 
 ## Needs the user
 
