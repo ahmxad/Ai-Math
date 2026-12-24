@@ -10,6 +10,8 @@ of truth: a correction made there must also be made here, or the next run overwr
 - `level-0/`: the lessons of level 0. Order of the files: a, b, c, e, d.
 - `level-4/`: the lessons of level 4. Order: a, b, c, d, e; `h4.py` holds what they share. Run them with
   `PYTHONPATH=tools/authoring:tools/authoring/level-4`.
+- `level-5/`: the lessons of level 5. Order: a, b, c, d; `h5.py` holds what they share. Run them with
+  `PYTHONPATH=tools/authoring:tools/authoring/level-5`.
 - `check.sh <script ...> -- <slug ...>`: writes the lessons, validates and proves them, and puts gate sheets and
   screenshots of the named lessons into `tools/authoring/out` (or `$OUT`).
 - `stack.sh <name> light|dark <slug ...>`: joins the screenshots of a lesson into one picture. Needs ImageMagick.
