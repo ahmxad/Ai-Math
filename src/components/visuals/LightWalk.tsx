@@ -6,7 +6,7 @@ const WIDTH = 300;
 const PAD = 12;
 const LANE = 20;
 const COLOURS = [1, 2, 3, 4].map(number => `var(--color-series-${number})`);
-const MOST_RISE = 14;
+const MOST_RISE = 11;
 
 /**
  * Rods of glass in the light from above, and their shadow on a ruler. Each product has its own rods, its own colour and its own lane, so a

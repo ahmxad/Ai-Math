@@ -51,7 +51,7 @@ export function Pieces(props: { readonly lessonId: LessonId; readonly total: num
         {({ shape, x, y, size }) => (
           <>
             <div class="fall-light" />
-            <svg viewBox="-1.15 -1.15 2.3 2.3" class="fall" style={{ left: `${x - size / 2}px`, top: `${y - size / 2}px`, width: `${size}px`, height: `${size}px`, '--x': `calc(50vw - ${x}px)` }} onAnimationEnd={() => setFall(null)}>
+            <svg viewBox="-1.15 -1.15 2.3 2.3" class="fall" style={{ left: `${x - size / 2}px`, top: `${y - size / 2}px`, width: `${size}px`, height: `${size}px`, '--x': `calc(80vw - ${x}px)` }} onAnimationEnd={() => setFall(null)}>
               <polygon points={shape} />
             </svg>
           </>

@@ -31,8 +31,8 @@ export interface Shot {
   readonly rich: number;
   /** Pixels drawn for each pixel of the canvas. */
   readonly scale: number;
-  /** Between these heights, from 0 to 1, the picture fades into the ground. */
-  readonly quiet: readonly [number, number];
+  /** Between the first two heights, from 0 to 1, the picture fades into the ground. From the third one on there are words, so it is darker. */
+  readonly quiet: readonly [number, number, number];
   /** False when only the lamp has moved. */
   readonly isNew: boolean;
   /** From 0 to 1: how much of the whole formula is lit. */
@@ -182,7 +182,7 @@ export class Live {
     this.bind(p, 'BLOOM2', targets.bloom2.texture, 2);
     this.bind(p, 'BODY', targets.body.texture, 3);
     gl.uniform2f(this.at(p, 'R'), width, height);
-    gl.uniform2f(this.at(p, 'QUIET'), shot.quiet[0], shot.quiet[1]);
+    gl.uniform3fv(this.at(p, 'QUIET'), shot.quiet);
     gl.uniform3fv(this.at(p, 'GROUND'), colours.ground);
     gl.uniform1f(this.at(p, 'DAY'), colours.isDay ? 1 : 0);
     gl.uniform1f(this.at(p, 'RICH'), shot.rich);
@@ -247,7 +247,7 @@ export class Live {
     else gl.blendFunc(gl.ONE, gl.ONE);
     let p = this.use('cast');
     common(p, targets.light.width, targets.light.height);
-    gl.uniform1f(this.at(p, 'WALL'), (day ? -0.24 : -0.75) * pose.spot[2]);
+    gl.uniform1f(this.at(p, 'WALL'), (day ? -0.24 + 0.15 * Math.min(1, pose.spot[2] / 1.4) : -0.75) * pose.spot[2]);
     gl.uniform1f(this.at(p, 'CAST'), 1);
     shards(p);
     gl.disable(gl.BLEND);

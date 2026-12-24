@@ -16,7 +16,7 @@ export function paint(
   { isDay, ground, tints, flashes }: Colours,
   pose: Pose,
   screen: Screen,
-  quiet: readonly [number, number],
+  quiet: readonly [number, number, number],
   /** The creature, and the sheet with its eight bodies. */
   lamp: { readonly x: number; readonly y: number; readonly size: number; readonly body: number; readonly sheet: HTMLImageElement } | null,
 ): void {
@@ -65,13 +65,13 @@ export function paint(
       const strength = shard.lit * (0.2 + 0.8 * shard.near);
       s.fillStyle = css(tints[shard.level]!, isDay ? 0.12 + 0.5 * strength : strength);
       if (!isDay && strength < 0.05) continue;
-      outline(s, shard, isDay ? 1.05 : 1.3, isDay ? screen.width * 0.035 : 0, isDay ? screen.width * 0.045 : 0);
+      outline(s, shard, isDay ? 1.05 : 1.3, isDay ? screen.width * 0.016 : 0, isDay ? screen.width * 0.027 : 0);
       s.fill();
     }
     c.imageSmoothingQuality = 'high';
     c.globalCompositeOperation = isDay ? 'multiply' : 'lighter';
-    c.globalAlpha = isDay ? 0.8 : 0.4;
-    c.filter = `blur(${isDay ? 3 : 6}px)`;
+    c.globalAlpha = isDay ? 0.5 : 0.4;
+    c.filter = `blur(${isDay ? 5 : 6}px)`;
     c.drawImage(soft, 0, 0, screen.width, screen.height);
     if (!isDay) {
       c.filter = 'blur(30px)';
@@ -113,6 +113,12 @@ export function paint(
   top.addColorStop(1, css(ground, 0));
   c.fillStyle = top;
   c.fillRect(0, 0, screen.width, screen.height * 0.1);
+  // Words can stand on the glass from here on, so it is darker.
+  const calm = c.createLinearGradient(0, (quiet[2] - 0.03) * screen.height, 0, (quiet[2] + 0.05) * screen.height);
+  calm.addColorStop(0, css(ground, 0));
+  calm.addColorStop(1, css(ground, 0.66));
+  c.fillStyle = calm;
+  c.fillRect(0, (quiet[2] - 0.03) * screen.height, screen.width, screen.height);
   // Below the picture there is plain ground, where words stand.
   const fade = c.createLinearGradient(0, quiet[0] * screen.height, 0, Math.max(quiet[0] + 0.001, quiet[1]) * screen.height);
   fade.addColorStop(0, css(ground, 0));

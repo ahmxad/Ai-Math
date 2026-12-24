@@ -25,11 +25,11 @@ float form(float i,vec3 p){
 float map(vec3 p){ p/=1.+.03*sin(T*1.6)+.10*J; float i=floor(L),f=L-i; float d=form(i,p); if(f>.01)d=mix(d,form(i+1.,p),smoothstep(0.,1.,f)); if(J>.01)d-=.12*J*spk(p/max(length(p),.01),9.); return d; }
 vec3 env(vec3 r){ float u=r.y*.5+.5; vec3 c=DAY>.5?mix(mix(vec3(.93,.95,.95),G,.22),mix(vec3(.36,.44,.47),G,.25),smoothstep(.10,.62,u)):mix(G*.42,vec3(.012),smoothstep(.05,.55,u));
  c+=vec3(1.,.97,.9)*smoothstep(.70,.79,r.y+.12*sin(r.x*3.+1.))*smoothstep(1.03,.9,r.y)*1.3;
- c+=vec3(1.)*smoothstep(.07,0.,abs(r.x+.62+.12*r.y))*smoothstep(-.5,.3,r.y); c+=F*1.1*smoothstep(.13,0.,abs(r.x-.70))*smoothstep(-.8,.1,r.y); return c; }
+ c+=vec3(1.)*smoothstep(.07,0.,abs(r.x+.62+.12*r.y))*smoothstep(.0,.4,r.y); c+=F*1.1*smoothstep(.13,0.,abs(r.x-.70))*smoothstep(-.05,.35,r.y); return c; }
 void main(){ vec2 w=(gl_FragCoord.xy/R*2.-1.)*1.62; o=vec4(0.); if(length(w)>1.62) return;
- float z=1.7,d=1.; bool hit=false; float near=9.; for(int i=0;i<STEPS;i++){ d=map(vec3(w,z)); near=min(near,d); if(d<.005){hit=true;break;} z-=max(d,.006); if(z<-1.5)break; }
- if(!hit&&near<.012){hit=true;}
- if(!hit) return;
+ float z=1.7,d=1.; bool hit=false; float near=9.,zn=z; for(int i=0;i<STEPS;i++){ d=map(vec3(w,z)); if(d<near){near=d;zn=z;} if(d<.005){hit=true;break;} z-=max(d,.006); if(z<-1.5)break; }
+ // The outline is one pixel soft.
+ float a=hit?1.:1.-smoothstep(.002,.020,near); if(a<=0.) return; if(!hit) z=zn;
  vec3 p=vec3(w,z); vec2 e=vec2(.006,-.006); vec3 n=normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));
  vec3 r=reflect(vec3(0.,0.,-1.),n); float f=pow(1.-max(n.z,0.),2.4);
  vec3 film=.5+.5*cos(6.283*(vec3(0.,.33,.67)+f*1.1+n.y*.35+n.x*.2+T*.04)); vec3 c=env(r);
@@ -38,4 +38,4 @@ void main(){ vec2 w=(gl_FragCoord.xy/R*2.-1.)*1.62; o=vec4(0.); if(length(w)>1.6
  float open=AWAKE*mix(1.,.06,step(.972,fract(T*.23)));
  for(int k=0;k<2;k++){ vec2 q=w-vec2(0.,.08)-vec2(k==0?-.21:.21,0.)-E*min(1.,1./max(length(E),.01))*.055; float ball=length(q*vec2(1.25,.80/max(open,.07)))-.125, m=1.-smoothstep(-.015,.015,ball);
   vec3 eye=vec3(.015,.025,.03)+F*.22*smoothstep(.02,-.10,length(q-vec2(.0,-.075))-.05); eye=mix(eye,vec3(1.),(1.-smoothstep(-.012,.012,length(q-vec2(-.032,.052))-.034))*step(.3,open)); c=mix(c,eye,m); }
- o=vec4(min(c,vec3(1.)),1.); }`;
+ o=vec4(min(c,vec3(1.))*a,a); }`;

@@ -94,7 +94,7 @@ export class World implements Drawing {
   private readonly eye = [new Spring(0, 24), new Spring(0, 24), new Spring(0.4, 22)] as const;
   private readonly look = [new Spring(0, 60), new Spring(0, 60)] as const;
   private readonly shift = [new Spring(0, 60), new Spring(0, 60)] as const;
-  private readonly quiet = [new Spring(1, 60), new Spring(1.1, 60)] as const;
+  private readonly quiet = [new Spring(1, 60), new Spring(1.1, 60), new Spring(1, 60)] as const;
   private readonly lampSpots = [new Spring(0, 60), new Spring(0, 60), new Spring(0, 60)] as const;
   private readonly body = new Spring(0, 20);
   private readonly drift = new Spring(1.5, 14);
@@ -281,6 +281,7 @@ export class World implements Drawing {
     const low = Math.max(place.bottom, lampPlace?.bottom ?? 0);
     aim(this.quiet[0], (low - FADE) / screen.height);
     aim(this.quiet[1], (low + 4) / screen.height);
+    aim(this.quiet[2], place.bottom / screen.height);
     const wasAway = this.lampSpots[2].target === 0;
     if (lampPlace) {
       aim(this.lampSpots[0], lampPlace.left + lampPlace.width / 2);
@@ -359,7 +360,7 @@ export class World implements Drawing {
     const at = (spring: Spring) => spring.target;
     const spot: Vec = [at(this.spot[0]), at(this.spot[1]), Math.exp(at(this.spot[2]))];
     const pose: Pose = { spot, eye: spot, shift: [at(this.shift[0]), at(this.shift[1])], drift: at(this.drift), storm: 0 };
-    paint(this.still, this.glass.shards, this.home, states, this.sky, this.colours, pose, this.screen, [at(this.quiet[0]), at(this.quiet[1])], this.sheet && at(this.lampSpots[2]) > 4 ? { x: at(this.lampSpots[0]), y: at(this.lampSpots[1]), size: at(this.lampSpots[2]), body: Math.round(at(this.body)), sheet: this.sheet } : null);
+    paint(this.still, this.glass.shards, this.home, states, this.sky, this.colours, pose, this.screen, [at(this.quiet[0]), at(this.quiet[1]), at(this.quiet[2])], this.sheet && at(this.lampSpots[2]) > 4 ? { x: at(this.lampSpots[0]), y: at(this.lampSpots[1]), size: at(this.lampSpots[2]), body: Math.round(at(this.body)), sheet: this.sheet } : null);
     this.paintedAt = scrollY;
     this.still.style.translate = '';
     this.isPainted = true;
@@ -480,7 +481,7 @@ export class World implements Drawing {
           rich: this.rich.value < 0.01 ? 0 : Math.min(1, this.rich.value),
           // In steps, because every new size needs new memory.
           scale: Math.round(this.scale.value * steps) / steps,
-          quiet: [this.quiet[0].value, this.quiet[1].value],
+          quiet: [this.quiet[0].value, this.quiet[1].value, this.quiet[2].value],
           isNew,
           heat: this.heat.value,
           fire: [this.fire.x, this.fire.y, this.fire.age * FIRE_SPEED * Math.exp(this.eye[2].value), this.fire.age < FIRE_LASTS ? 1 - (this.fire.age / FIRE_LASTS) ** 2 : 0],

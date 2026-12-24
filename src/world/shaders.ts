@@ -63,23 +63,24 @@ void main(){
   vec3 c;
   if(DAY<.5){
     // Unlit glass has the colour that it will have, only dark, with a pale edge that shows its shape.
-    vec3 dead=back*mix(vec3(1.),tint,.15+.40*far2)*(.80+.10*far2)+tint*(.035+.03*far2+.05*glow*through+.40*wave)+mix(tint,vec3(1.),.30)*rim*(.055+.12*far2+.55*pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.)+.05*glow+.4*wave);
+    vec3 dead=back*mix(vec3(1.),tint,.15+.40*far2)*(.95-.05*far2)+tint*(.035+.03*far2+.05*glow*through+.40*wave)+mix(tint,vec3(1.),.30)*rim*(.055+.12*far2+.55*pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.)+.05*glow+.4*wave);
     float core=.52+.48*through; core*=1.12-.50*smoothstep(.0,.045,length(own.xy));
     vec3 live=min(back,vec3(.5))*tint*.8+tint*(.42+.62*glow)*core+mix(tint,vec3(1.),.35)*pow(core,6.)*glow*.34+flash*rim*(.03+.10*glow);
     // The sides are deep and dark in the same colour. Only a side that faces the lamp is pale: otherwise the joints look like mortar.
     live=mix(live,tint*tint*(.16+.30*glow)+flash*.03,rim*.62*(1.-.75*far2))+mix(tint,vec3(1.),.55)*rim*smoothstep(.35,.95,dot(n,to))*(.25+.6*glow);
-    live*=.80+.40*h; live+=tint*.16*far2;
+    live*=(.80+.40*h)*(1.-.18*far2); live+=tint*.10*far2;
     // The hotter, the nearer its middle comes to white. At the very end the formula burns.
     live+=tint*(.12+.55*core*core)*HEAT*(.35+.65*far2)+(tint*1.2+vec3(1.,.8,.55)*.5)*wave;
     // Too bright for the screen: it keeps its colour, and only the hottest goes a little towards white.
-    float most=max(live.r,max(live.g,live.b)); live=pow(live/max(1.,most),vec3(1.+.35*HEAT*far2))+vec3(1.,.86,.70)*(.05+.30*wave)*smoothstep(1.,2.2,most);
+    float most=max(live.r,max(live.g,live.b)); live=pow(live/max(1.,most),vec3(1.+.45*far2))+vec3(1.,.86,.70)*(.05+.30*wave)*smoothstep(1.,2.2,most);
     c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.45,1.,lit)+flash*f*(.05+.30*lit);
   } else {
     float thick=1.05+.9*rim+.35*h; vec3 clear=back*mix(vec3(.80,.87,.88),pow(tint,vec3(.55)),.82)*(1.-.30*rim);
     vec3 live=back*pow(tint,vec3(thick))*(.92+.30*through)+tint*tint*(.12+.03*HEAT)+flash*rim*.10+mix(tint,vec3(1.),.6)*wave*.55;
     c=mix(clear,live,lit)+room(r)*f*.9+vec3(1.)*spark*.55-rim*.05*(1.-lit);
   }
-  c*=mix(DAY>.5?1.:.32,1.,near); if(DAY>.5) c=mix(mix(back,c,.42),c,near);
+  // What the page is not about fades into the sky, not into black.
+  c=mix(mix(back,c,DAY>.5?.42:.30),c,near);
   // The pieces that the next lesson will light glimmer already.
   c+=mix(tint,vec3(1.,.9,.7),.3)*how.z*(1.-lit)*(DAY<.5?.42+.5*rim:-.10)+tint*how.z*lit*.4;
   o=vec4(c,1.);
@@ -101,12 +102,14 @@ void main(){ vec2 uv=gl_FragCoord.xy/R, s=(uv*2.-1.)/U; vec2 move=(C.xy-A.xy)/A.
   vec2 q=s*(.30-.012*zoom)+A.xy*.055+move*.035; q.x+=.02*zoom; vec3 sky=texture(SKY,vec2(.5+q.x,.5-q.y*.667)).rgb;
   vec3 light=textureLod(LIGHT,uv,DAY>.5?1.2:2.4).rgb, wide=vec3(0.);
   // Four looks, because one alone shows the squares of so small a picture.
-  float lod=DAY>.5?3.2:4.6; vec2 near=exp2(lod)*.75/vec2(textureSize(LIGHT,0));
+  float lod=DAY>.5?3.2:4.6; vec2 near=exp2(lod)*.5/vec2(textureSize(LIGHT,0));
   wide=.25*(textureLod(LIGHT,uv+near,lod).rgb+textureLod(LIGHT,uv-near,lod).rgb+textureLod(LIGHT,uv+vec2(near.x,-near.y),lod).rgb+textureLod(LIGHT,uv+vec2(-near.x,near.y),lod).rgb);
   // Behind the glass the sky is darker, so that unlit pieces can be seen.
   if(DAY<.5){ vec2 e=(uv-vec2(.5,1.-QUIET.x*.52))/vec2(.62,max(.12,QUIET.x*.46)); sky*=1.-.45*exp(-dot(e,e)*1.1); }
-  if(DAY>.5) o=vec4(sky*mix(vec3(1.),light,.62)*mix(vec3(1.),wide,.55),1.);
-  else { float gas=dot(sky,vec3(.4,.5,.4)); o=vec4(sky*(1.+wide*1.3)+light*(.045+.6*gas)+wide*(.05+.9*gas),1.); } }`;
+  // From far away the thrown light would be a second formula that one tries to read, so there it is softer and weaker.
+  float far2=smoothstep(.35,1.4,A.z); light=mix(light,wide,far2*.75);
+  if(DAY>.5) o=vec4(sky*mix(vec3(1.),light,.62-.24*far2)*mix(vec3(1.),wide,.55-.25*far2),1.);
+  else { float gas=dot(sky,vec3(.4,.5,.4)); o=vec4(sky*(1.+wide*1.3*(1.-.6*far2))+(light*(.045+.6*gas)+wide*(.05+.9*gas))*(1.-.62*far2),1.); } }`;
 
 export const DUST_VERTEX = `${HEAD}${SHARD}
 uniform float SIZE, DAY; out float a; out vec3 c;
@@ -126,13 +129,13 @@ void main(){ vec2 uv=gl_FragCoord.xy/R; o=vec4(t(uv)*.227+(t(uv+D*1.385)+t(uv-D*
 
 /** Everything together. Below `QUIET` the picture turns into plain ground, where words stand. */
 export const FINISH_FRAGMENT = `${HEAD}
-uniform sampler2D SCENE, BLOOM, BLOOM2, BODY; uniform vec4 SPOT; uniform vec2 R, QUIET; uniform vec3 GROUND; uniform float DAY, RICH, HEAT; out vec4 o;
+uniform sampler2D SCENE, BLOOM, BLOOM2, BODY; uniform vec4 SPOT; uniform vec2 R; uniform vec3 QUIET; uniform vec3 GROUND; uniform float DAY, RICH, HEAT; out vec4 o;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){ vec2 uv=gl_FragCoord.xy/R; vec3 c=texture(SCENE,uv).rgb;
   if(DAY<.5){ c+=(texture(BLOOM,uv).rgb*(.46-.10*HEAT)+texture(BLOOM2,uv).rgb*(.60+.95*HEAT))*RICH;
     // Bright light keeps its colour instead of turning white.
     float m=max(c.r,max(c.g,c.b)); c*=mix(1.,(1.-exp(-m*1.7))/max(m,.001),smoothstep(.6,1.1,m)); }
-  float y=1.-uv.y; c=mix(c,GROUND,max(smoothstep(QUIET.x,QUIET.y,y),.62*smoothstep(.10,.0,y)));
+  float y=1.-uv.y; c=mix(c,GROUND,max(max(smoothstep(QUIET.x,QUIET.y,y),.66*smoothstep(QUIET.z-.03,QUIET.z+.05,y)),.62*smoothstep(.10,.0,y)));
   if(SPOT.w>.5){ vec2 q=(gl_FragCoord.xy-SPOT.xy)/SPOT.z; float d=length(q); vec4 b=texture(BODY,q+.5); vec3 warm=mix(texture(BODY,vec2(.5,.62)).rgb,vec3(1.,.80,.50),.6);
     if(DAY<.5) c+=warm*(.42*exp(-d*d*9.)+.10*exp(-d*2.6)); else c*=1.-.13*exp(-dot((q-vec2(.05,-.40))*vec2(1.6,7.),(q-vec2(.05,-.40))*vec2(1.6,7.)));
     if(abs(q.x)<.5&&abs(q.y)<.5) c=mix(c,b.rgb/max(b.a,.001),b.a); } o=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.); }`;
