@@ -4,6 +4,8 @@ An offline-first, mobile-first PWA that takes a complete beginner from zero math
 reading AI research papers. It teaches only the mathematics AI needs. Free, no account, no
 backend, no analytics, no ads.
 
+What the app is becoming: [docs/design/APP-VISION.md](docs/design/APP-VISION.md). Where it differs from an older design note, the vision wins.
+
 Where the project is now and what to do next: [docs/STATE.md](docs/STATE.md). Stages: [PLAN.md](PLAN.md).
 Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -16,7 +18,7 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 | write or change content | [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
 | write an answer key | [docs/MATH-VERIFICATION.md](docs/MATH-VERIFICATION.md) |
 | state a general theorem | [docs/FORMAL-VERIFICATION.md](docs/FORMAL-VERIFICATION.md) |
-| change how something looks | [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md) |
+| change how something looks or where it is found | [docs/design/APP-VISION.md](docs/design/APP-VISION.md), all of it, then [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md) |
 | start a subagent or merge a branch | [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md) |
 | change a dependency | [docs/dependency-compatibility.md](docs/dependency-compatibility.md) |
 
@@ -109,8 +111,9 @@ Also:
 - No new dependency without a reason recorded in `docs/dependency-compatibility.md`. Versions
   are exact. Never use `--force` or `--legacy-peer-deps`.
 - No React, SolidStart, state-management library, UI kit or backend.
-- The whole interface is redesigned at the end of the project. Until then no visual polish: fix only what is broken,
-  unreadable or inaccessible. Note other problems in [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md), and leave them.
+- The interface is being redesigned, in the stages 5A to 5E of [PLAN.md](PLAN.md). Until stage 5C the app in `src` keeps its look:
+  there, fix only what is broken, unreadable or inaccessible. Explorations live in `prototypes/`, which never ships and is exempt from
+  sections A and B, but not from C, D and E.
 - Logic and lesson data know nothing about looks. Colours, fonts, spacing and sizes come from the tokens in
   `src/styles/index.css`, also inside pictures. List every exception in `docs/REDESIGN-NOTES.md`.
 - Tests find elements by role, label or `data-testid`, never by a CSS class.
@@ -160,7 +163,7 @@ course or website. State in the app that it was made with AI assistance.
 ## F. Stages
 
 The stages are in [PLAN.md](PLAN.md). Work on one branch per stage or level, and merge into local `main`
-only when all checks pass. After the report of a stage or level, **stop and wait**: start the next one, also its
+only when all checks pass. In stage 5 the stops are after 5B, 5C and 5E. After the report of any other stage or level, **stop and wait**: start the next one, also its
 branch or preparations, only when the user approves it. Inside an approved one, do not wait. Never start a level
 while the one before it fails the lesson gate: a level is finished only when every row of the gate in
 [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md) is done for every lesson. Feedback from the user takes priority over everything.

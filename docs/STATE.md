@@ -7,12 +7,13 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 ## Now
 
 - **Stage:** 4, complete the app, is finished and in local `main`. The course has 178 lessons, 890 questions and 1840 steps.
-- **Next action:** wait for the user. Stage 5 is the new design, which the user has ready. Stages 5 to 7 of [PLAN.md](../PLAN.md) are **not approved**.
+- **Next action:** stage 5A, then 5B of [PLAN.md](../PLAN.md), after [design/APP-VISION.md](design/APP-VISION.md). Then stop, and the user chooses one of three
+  directions. 5C and everything after it is **not approved**.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
-- **On GitHub:** `main` up to `8a56ba8`. Everything after it is only here. `authoring-tools` could not be pushed: one of its commits holds 65 MB of
-  screenshots that a later one deletes again, and GitHub broke off. The user decides whether they go into the public history.
+- **On GitHub:** `main` up to `9e8f943`, and `authoring-tools` at `c93ebb3`, both pushed on 2026-12-24. Everything after that is only here, the design files
+  too, until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the
+  same files, with 65 MB of screenshots in its history: never push it.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
-- **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
   read something in the form it has now. So the beginner comes last, after solver and examiner are done.
 - **Feedback comes first:** the user tests three lessons on a phone. Their findings go before everything else.
@@ -23,7 +24,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first. **The scripts of levels 0, 2 and 3 are older than 15 of their lessons:
   running them undoes corrections. Change the JSON there, and look at `git status` after every run.**
-- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md), and the branch `authoring-tools`.
+- **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
 ### Where things run

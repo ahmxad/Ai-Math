@@ -25,11 +25,17 @@ A box is ticked only after the work was checked.
   - [x] 7 Reading research paper notation. Merge `58aa1f5`.
 - [x] **4. Complete the app, with a simple interface.** Map, book, decoder, progress, placement test, spaced review, XP,
   light streak, badges, export and import, iPhone guide. No visual polish. Merge `5ff1228`.
-- [ ] **5. New design.** The whole interface, by the user. Notes for it: [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md).
+- [ ] **5. New design.** The whole app after [docs/design/APP-VISION.md](docs/design/APP-VISION.md). Older notes that still help:
+  [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md).
+  - [ ] 5A Structure: audit, named units, places, search, goals, the map of what each lesson needs. Tested with a plain skeleton.
+  - [ ] 5B Exploration: at least 8 running directions, the best 3 rebuilt. **Then stop: the user chooses.**
+  - [ ] 5C One perfect slice of the chosen direction, measured on the phone. **Then stop.**
+  - [ ] 5D Everything: all places, states, step kinds, Lab, map of ideas, downloads, icons, pictures, sound, wide screens.
+  - [ ] 5E Attack it with fresh reviewers until they run out of real complaints.
 - [ ] **6. Textbook.** One sample chapter, then wait for the user's approval. Not offered or started before this point.
 - [ ] **7. Release check.** Fresh audits, GitHub Pages workflow and README prepared, not pushed.
 
-This order is the user's decision of 2026-12-24.
+This order is the user's decision of 2026-12-24. The user approved 5A and 5B together on the same day.
 
 No coins, chests, boosters or boss battles: the user's decision of 2026-12-24.
 

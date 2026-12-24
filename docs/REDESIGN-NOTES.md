@@ -1,8 +1,8 @@
 # Notes for the redesign
 
-The whole interface gets a new design at the end of the project. Until then no time goes into visual polish: only what is
-broken, unreadable or inaccessible is fixed. This file collects what the redesign needs to know. Add to it, and fix
-nothing from it before then.
+The redesign has started, and [design/APP-VISION.md](design/APP-VISION.md) leads it: where this file differs, the vision wins.
+This file collects what the redesign needs to know about the code. Until stage 5C of [PLAN.md](../PLAN.md) the app keeps its look, so
+fix nothing from it before then.
 
 Every screen and every state it can have: [SCREENS.md](SCREENS.md).
 
