@@ -512,6 +512,8 @@ export interface Lesson {
   readonly objectives: readonly [LearningObjective, ...LearningObjective[]];
   /** At most one new symbol per micro-lesson, by construction. */
   readonly introducesSymbolId: SymbolId | null;
+  /** Letters that this lesson only gives as names to its own tables, such as Z for the results. They are no new idea. */
+  readonly namesSymbolIds?: readonly SymbolId[];
   /** Previously taught symbols that appear in this lesson. */
   readonly usesSymbolIds: readonly SymbolId[];
   readonly aiApplications: readonly [AiApplication, ...AiApplication[]];

@@ -83,3 +83,12 @@ test('signs that papers write in their own way are found for what they mean', ()
   expect(found('x^{(i)} + y_{<t} + x_{1:T}')).toEqual(['\\example', '\\range']);
   expect(found('\\theta^* + \\hat{m}_t')).toEqual(['\\star', '\\mark']);
 });
+
+test('a letter that names a table is not found where it means something else', () => {
+  const symbols = ['N', 'O', '\\mathcal{N}', 'O (', 'W O', 'W'].map(latex => ({ latex }) as unknown as SymbolEntry);
+  const found = (latex: string) => symbolsIn(latex, symbols).map(symbol => symbol.latex);
+  expect(found('N + O')).toEqual(['N', 'O']);
+  expect(found('\\mathcal{N}(0, 1)')).toEqual(['\\mathcal{N}']);
+  expect(found('O(n^2) + \\mathcal{O}(n)')).toEqual(['O (']);
+  expect(found('W^O')).toEqual(['W O']);
+});

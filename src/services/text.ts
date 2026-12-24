@@ -26,8 +26,11 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
   [/\\mathbb\{E\}/g, '\\expected'],
   [/\\mathcal\{B\}/g, '\\batch'],
   [/\\hat\{y\}/g, '\\prediction'],
-  // The curly O of some papers and the plain one of others count the same work.
-  [/\\mathcal\{O\}/g, 'O'],
+  [/\\mathcal\{N\}/g, '\\normal'],
+  // The curly O of some papers and the plain one of others count the same work. Alone, O is a table.
+  [/(?:\\mathcal\{O\}|O) *(?=\()/g, '\\order'],
+  // The label is already without its ^ here.
+  [/W O/g, '\\mixer'],
   [/(?:D|\\mathbb\{D\})_\{\\mathrm\{KL\}\}/g, '\\kl'],
   // Tokens before place t, or from 1 to T. The small sign compares nothing.
   [/_\{(?:<\w|\w:\w)\}/g, '_\\range'],

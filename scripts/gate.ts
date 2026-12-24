@@ -142,7 +142,7 @@ export function sheet(lesson: Lesson, symbols: readonly SymbolEntry[], withFeedb
     ...(withFeedback && 'help' in step && step.help ? [`Only when the learner asks for help: ${step.help} (Mix-ups and "Try this" below also wait until asked.)`] : []),
     ...(withFeedback && isQuestion(step) ? ['After an answer the app says:', ...feedbackLines(step).map(line => `- ${line}`)] : []),
   ]);
-  const ids = [lesson.introducesSymbolId, ...lesson.usesSymbolIds];
+  const ids = [lesson.introducesSymbolId, ...(lesson.namesSymbolIds ?? []), ...lesson.usesSymbolIds];
   const help = symbols
     .filter(({ id }) => ids.includes(id))
     .map(s => `- $${s.latex}$, ${s.name}, say "${s.spokenAs}": ${s.plainMeaning} Example: $${s.example.latex}$. ${s.example.explanation} In AI: ${s.aiUsage}`);
@@ -252,7 +252,8 @@ export function partsFor(reviewer: Reviewer, { steps, ...lesson }: Lesson, symbo
   );
   if (reviewer !== 'beginner') return read;
   const symbol = symbols.find(({ id }) => id === lesson.introducesSymbolId) ?? null;
-  return [...read, { id: 'page', name: 'title, last page or new symbol', version: versionOf([lesson.metadata, lesson.objectives, lesson.aiApplications, symbol]) }];
+  const named = symbols.filter(({ id }) => lesson.namesSymbolIds?.includes(id));
+  return [...read, { id: 'page', name: 'title, last page or new symbol', version: versionOf([lesson.metadata, lesson.objectives, lesson.aiApplications, symbol, ...named]) }];
 }
 
 /** Everything that a solver, examiner or beginner has not read as it is now, oldest review first in `reviews`. */
@@ -322,8 +323,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const path = paths.find(path => path.split('/').at(-1) === `${slug}.json`);
       if (!slug || !path) throw new Error(`There is no lesson in ${part}`);
       const lesson = JSON.parse(git('show', `${commit}:src/content/lessons/${path}`)) as Lesson;
-      const symbol = lesson.introducesSymbolId?.replace('symbol.', '');
-      const symbols = symbol ? [JSON.parse(git('show', `${commit}:src/content/glossary/${symbol}.json`)) as SymbolEntry] : [];
+      const symbols = [lesson.introducesSymbolId, ...(lesson.namesSymbolIds ?? [])].flatMap(id =>
+        id ? [JSON.parse(git('show', `${commit}:src/content/glossary/${id.replace('symbol.', '')}.json`)) as SymbolEntry] : [],
+      );
       const all = partsFor(reviewer, lesson, symbols);
       const read = steps?.split(',').map(number => {
         const part = all.find(({ id }) => id === (number === 'page' ? 'page' : lesson.steps[Number(number) - 1]?.id));
