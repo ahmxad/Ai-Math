@@ -43,7 +43,8 @@ const slope = (() => {
   for (let i = 0; i <= N; i++) { let sum = 0, all = 0; for (let d = -w; d <= w; d++) { const k = 1 - Math.abs(d) / (w + 1); sum += flat[Math.max(0, Math.min(N, i + d))]! * k; all += k; } out[i] = sum / all; }
   return out;
 })();
-const yaw = (s: number) => 0.34 * Math.sin((s - 44) / 17) + 0.16;
+/** Each later level crosses the view, one behind the other, so that its curve can be seen from the side. */
+const yaw = (s: number) => { let way = 0.12; levels.slice(3).forEach(({ lessons: own }, i) => { const t = clamp((s - own[0]!.index + 3.5) / 7); way += ((i % 2 ? 1.3 : -1.3) - (i ? (i % 2 ? -1.3 : 1.3) : 0.12)) * t * t * (3 - 2 * t); }); return way; };
 const spine = new Float32Array((N + 1) * 3), frames = new Float32Array((N + 1) * 9);
 /** Bends the tape: 0 is straight, 1 is the whole journey. Its zero stays where the learner is. */
 function bend(amount: number) {
@@ -64,8 +65,8 @@ void main(){ float d=length(vp-E), fog=1.-exp(-pow(d*FOG,1.7)); if(G>.5){ float 
  // a steel tape is hollow across its width
  vec3 c=vc; vec3 h=normalize(l+v); float sp=pow(max(dot(normalize(n+vec3(vt.y*.35,0.,0.)),h),0.),42.);
  if(front){ vec2 at=vt.xz; if(FLIP>.5){ vec2 cells=vec2(16.,14.), k=floor(at*cells), q=fract(at*cells); at=(k+1.-q)/cells; } vec4 ink=texture(A,at); c=mix(c,ink.rgb,ink.a*vt.w); float edge=smoothstep(.925,.94,abs(vt.y))*(1.-smoothstep(.96,.975,abs(vt.y))); c=mix(c,vec3(.08,.05,.13),edge*vt.w); }
- else { c=mix(vec3(.62,.60,.70),c,.18); sp*=1.8; }
- c*=.50+.62*df; c+=sp*.55; c*=.90+.10*smoothstep(1.,.75,abs(vt.y)); o=vec4(mix(c,SKY,fog),1.); }`;
+ else { c=mix(vec3(.62,.60,.70),c,vt.w>.5?.18:.8); sp*=1.6; }
+ c*=.60+.52*df; c+=sp*.55; c*=.90+.10*smoothstep(1.,.75,abs(vt.y)); o=vec4(mix(c,SKY,fog),1.); }`;
 
 export const make: MakeWorld = (stage, go) => {
   const dark = document.documentElement.dataset.theme === 'night', theme = dark ? THEMES.dark : THEMES.light;
@@ -73,15 +74,17 @@ export const make: MakeWorld = (stage, go) => {
   .tap{position:absolute;inset:0;background:${theme.sky};color:${theme.ink};font:500 18px/1.35 Hanken,sans-serif;overflow:hidden;touch-action:none;user-select:none}
   .tap canvas{position:absolute;inset:0;width:100%;height:100%}
   .tap .in{position:absolute;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.tap[data-at=today] .t,.tap[data-at=level] .l,.tap[data-at=lesson] .s{opacity:1;visibility:visible;transition-delay:.5s}
-  .tap h1{font:900 58px/.88 Shoulders,sans-serif;letter-spacing:-.005em}
-  .tap .tag{background:#e8232f;color:#fff;font:800 22px/1 Shoulders;letter-spacing:.02em;min-height:60px;padding:0 22px 0 18px;transform:translate(0,-50%);clip-path:polygon(0 50%,14px 0,100% 0,100% 100%,14px 100%);padding-left:30px;white-space:nowrap}
+  .tap h1{font:900 58px/.88 Shoulders,sans-serif;letter-spacing:-.005em;text-wrap:balance}
+  .tap .tag{background:#e8232f;color:#fff;font:800 22px/1 Shoulders;letter-spacing:.02em;min-height:60px;padding:0 22px 0 18px;transform:translate(0,-50%);clip-path:polygon(0 50%,14px 0,100% 0,100% 100%,14px 100%);padding-left:28px;padding-right:14px;white-space:nowrap}
   .tap .link{font:800 19px/1.1 Shoulders;letter-spacing:.02em;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
   .tap .row{left:0;right:0;padding-left:22px;min-height:44px;text-align:left;font:500 17px/1.15 Hanken;transform:translateY(-50%);padding-right:96px}.tap .row.now{font-weight:800}
-  .tap .unit{left:22px;right:92px;pointer-events:none}.tap .unit b{display:block;font:900 25px/1 Shoulders;white-space:nowrap}.tap .unit span{font:500 15px/1.2 Hanken}
+  .tap .unit{left:22px;right:92px;pointer-events:none}.tap .unit b{display:block;font:900 23px/1 Shoulders;white-space:nowrap}.tap .unit span{font:500 15px/1.2 Hanken}
   .tap .mark{font:800 18px/1 Shoulders;transform:translate(-50%,-50%)}.tap .hook{font:900 30px/50px Shoulders;min-width:54px;text-align:center;background:#e8232f;color:#fff;transform:translateX(-50%);pointer-events:none}.tap .hook::before{content:'';position:absolute;left:50%;top:-22px;margin-left:-4px;width:8px;height:23px;background:#e8232f}
   .tap .x{right:6px;top:10px;width:48px;height:48px;font-size:28px}
   .tap input[type=range]{appearance:none;background:none;margin:0;height:120px;cursor:grab}.tap input[type=range]::-webkit-slider-thumb{appearance:none;width:44px;height:120px;background:none}.tap input[type=range]:focus-visible{outline:3px solid ${theme.ink}}
   .tap .check{left:20px;right:20px;bottom:20px;height:58px;background:${theme.ink};color:${theme.sky};font:800 22px Shoulders;letter-spacing:.02em}.tap .check:disabled{opacity:.45}
+  @media (max-height:640px){.tap h1{font-size:46px}.tap .s p,.tap p{font-size:16px}.tap .check{height:48px;bottom:14px}.tap .hook{line-height:40px;font-size:26px}}
+  @media (max-width:360px){.tap .unit b{font-size:18px}}
   .tap[data-was=right] .check{background:#e8232f;color:#fff}
   .tap b.r{color:${dark ? '#ff8b8b' : '#b00a1c'}}.tap b.b{color:${dark ? '#9dbaff' : '#0b36b8'}}`);
 
@@ -107,18 +110,19 @@ export const make: MakeWorld = (stage, go) => {
     tell(right ? `<b>That’s right.</b> ${text}` : `<b>Not yet.</b> ${text} ${hint}${guess === 17 ? '' : ' The first two steps are there. Go on from them.'}`); check.textContent = right ? 'Next' : 'Walk it';
     if (!right) check.setAttribute('disabled', '');
   } }, 'Walk it');
+  const help = el('button', { class: 'in s link', style: 'left:20px;top:16px', onclick: () => { if (was === 'right') return; was = 'wrong'; guess = 0; slider.value = '0'; jump = 0.001; tell('Here are the first two steps: <b class="r">3</b>, then <b class="b">2</b>. Four more steps of <b class="b">2</b> follow. Where do you stand then?'); } }, 'Show me how');
   const tag = el('button', { class: 'in t tag', onclick: () => go('lesson') }, `Start, ${next.minutes} min`);
   const rows = level.lessons.map(lesson => el('button', { class: `in l row${lesson.index === DONE ? ' now' : ''}`, 'aria-label': `${lesson.title}${lesson.index < DONE ? ', finished' : ''}`, onclick: () => { if (!moved) go('lesson'); } }, lesson.title));
   const heads = level.parts.map(part => el('div', { class: 'in l unit' }, el('b', {}, part.title), el('span', {}, part.about)));
-  const formula = el('h1', { class: 'in s', 'aria-label': 'What is [3, 2] · [1, 5]?', style: 'left:20px;top:22px;font:500 38px/1.1 KaTeX_Main' });
+  const formula = el('h1', { class: 'in s', 'aria-label': 'What is [3, 2] · [1, 5]?', style: 'left:20px;right:20px;top:11%;text-align:center;font:500 min(13.6vw,54px)/1.1 KaTeX_Main;white-space:nowrap' });
   formula.innerHTML = '[<b class="r">3</b>, <b class="b">2</b>] · [<b class="r">1</b>, <b class="b">5</b>] = ?';
-  const total = el('p', { class: 'in s', 'aria-hidden': 'true', style: 'font:900 30px/1 Shoulders;transform:translate(-50%,-50%);white-space:nowrap' });
+  const total = el('p', { class: 'in s', 'aria-hidden': 'true', style: 'font:900 min(7.4vw,30px)/1 Shoulders;transform:translate(-50%,-50%);white-space:nowrap' });
   const marks = [0, 5, 10, 15].map(n => el('span', { class: 'in s mark', 'aria-hidden': 'true' }, String(n))), hook = el('span', { class: 'in s hook', 'aria-hidden': 'true' });
   const root = el('div', { class: 'tap' }, ...marks, hook,
-    el('div', { class: 'in t', style: 'left:22px;right:22px;top:24px' }, el('h1', {}, next.title), el('p', { style: 'margin-top:10px;max-width:20em' }, next.summary)), tag,
-    el('button', { class: 'in t link', style: 'left:22px;bottom:18px', onclick: () => go('level') }, 'All lessons'), el('p', { class: 'in t', style: 'left:22px;top:172px;width:56%;font-size:16px;line-height:1.25;opacity:1' }, `${goalLeft} more until you can read the paper behind today’s chatbots`),
+    el('div', { class: 'in t', style: 'left:22px;right:22px;top:24px' }, el('h1', {}, next.title), el('p', { style: 'margin-top:10px' }, next.summary), el('p', { style: 'margin-top:4px;max-width:14em;font-size:16px;line-height:1.25' }, `${goalLeft} more until you can read the paper behind today’s chatbots`)), tag,
+    el('button', { class: 'in t link', style: 'left:22px;bottom:18px', onclick: () => go('level') }, 'All lessons'),
     ...rows, ...heads, el('button', { class: 'in l x', 'aria-label': 'Back to today', style: `background:${theme.sky}`, onclick: () => go('today') }, '×'),
-    formula, total, el('button', { class: 'in s x', 'aria-label': 'Close the lesson', onclick: () => go('today') }, '×'), slider, el('div', { class: 'in s', style: 'left:20px;right:20px;bottom:96px;min-height:80px' }, say), check);
+    formula, total, el('button', { class: 'in s x', 'aria-label': 'Close the lesson', onclick: () => go('today') }, '×'), slider, el('div', { class: 'in s', style: 'left:20px;right:20px;bottom:clamp(70px,11.4vh,96px);min-height:clamp(62px,9.5vh,80px)' }, say), help, check);
   stage.append(root); tell(ask);
 
   // ---- drawing ---------------------------------------------------------------------------------------------------
@@ -148,9 +152,9 @@ export const make: MakeWorld = (stage, go) => {
     c.bend.target = moment === 'today' ? 1 : 0; c.bend.step(dt); if (Math.abs(c.bend.value - bent) > 0.0004) { bent = c.bend.value; bend(bent); }
     c.ride.target = 0; const ride = c.ride.step(dt);
     let eye: V3, look: V3, up: V3 = [0, 1, 0];
-    if (moment === 'today') { const a = spot(DONE + ride); eye = [a[0] - 7.4, a[1] + 5.2, a[2] + 7.6]; look = [a[0] + 1.6, a[1] + 2.6, a[2] - 2.2]; }
+    if (moment === 'today') { const a = spot(DONE + ride); eye = [a[0] - 4.6, a[1] + 6.6, a[2] + 9.2]; look = [a[0] - 0.4, a[1] + 6.2, a[2] - 5]; }
     else if (moment === 'level') { const total_ = level.lessons.length * LESSON; pan = clamp(pan, -(total_ - h + 190), 90); const d = (w / 2 / LESSON) * FOV, x = (w * 0.5 - 62) / LESSON, z = -(first - DONE) - (h / 2 - 118 - pan) / LESSON; eye = [-x, d, z]; look = [-x, 0, z]; up = [0, 0, 1]; eye = [-(w / 2 - 46) / LESSON * -1, d, z]; look = [eye[0], 0, z]; }
-    else { const mark = (w - 40) / 20, d = (w / 2 / mark) * FOV; eye = [6.2 + 1, d * 0.62, -8 - 0]; look = [0, 0, 0]; const lift = -(h * 0.055) / mark; eye = [d * 0.93, d * 0.36 - lift * 0.4, -8]; look = [0, -lift, -8]; }
+    else { const mark = (w - 40) / 20, d = (w / 2 / mark) * FOV; eye = [6.2 + 1, d * 0.62, -8 - 0]; look = [0, 0, 0]; const lift = (h < 640 ? h * 0.05 : -h * 0.03) / mark; eye = [d * 0.93, d * 0.36 - lift * 0.4, -8]; look = [0, -lift, -8]; }
     // Level: later lessons hang lower. Question: numbers grow to the right.
     if (moment === 'level') up = [0, 0, 1];
     const want = [...eye, ...look, ...up], keys = ['ex', 'ey', 'ez', 'tx', 'ty', 'tz', 'ux', 'uy', 'uz'] as const;
@@ -182,17 +186,17 @@ export const make: MakeWorld = (stage, go) => {
         const t = i < shown ? ease(clamp(jump - i * 0.8)) : 0, colour = size === U[0] ? RED : BLUE; if (t > 0) { const start = verts, bits = 22; for (let j = 0; j <= bits; j++) { const a = (j / bits) * t * Math.PI, m = from + (size * (1 - Math.cos(a))) / 2, y = Math.sin(a) * size * 1.7; for (const e of [-1, 1]) vertex([-e * 1.15 + 0.3, y0 + 0.12 + y, Z(m)], [0, -Math.cos(a) * -Math.sin(a) + 0.0001 + Math.sin(a), Math.cos(a)], 0, e, 0, 0, colour); } strips.push([start, verts - start]); }
         from += size;
       });
-      total.textContent = shown === steps.length && jump > steps.length * 0.8 + 0.6 ? `${steps.join(' + ')} = ${from}` : ''; const tip = on([0, 9.2, Z(from / 2)]); total.style.left = '50%'; total.style.top = `${tip.y}px`;
-      const a = on([0, 0, Z(-2)]), b = on([0, 0, Z(18)]); marks.forEach((mark, i) => { const q = on([broad, y0, Z(i * 5)]); mark.style.left = `${q.x}px`; mark.style.top = `${q.y + 16}px`; }); const e = on([broad * 0.6, y0 + 0.2, Z(pull)]); hook.style.left = `${e.x}px`; hook.style.top = `${e.y + 46}px`; hook.textContent = String(guess).replace('-', '−');  slider.style.left = `${a.x - 22}px`; slider.style.width = `${b.x - a.x + 44}px`; slider.style.top = `${a.y - 20}px`;
+      total.textContent = shown === steps.length && jump > steps.length * 0.8 + 0.6 ? `${steps.join(' + ')} = ${from}` : ''; const tip = on([0, 9.2, Z(from / 2)]); total.style.left = '50%'; total.style.top = `${Math.max(tip.y, formula.offsetTop + formula.offsetHeight + (h < 640 ? 14 : 30))}px`;
+      const a = on([0, 0, Z(-2)]), b = on([0, 0, Z(18)]); marks.forEach((mark, i) => { const q = on([broad, y0, Z(i * 5)]); mark.style.left = `${q.x}px`; mark.style.top = `${q.y + 16}px`; }); const e = on([broad, y0, Z(pull)]); hook.style.left = `${clamp(e.x, 30, w - 30)}px`; hook.style.top = `${e.y + 48}px`; hook.textContent = `${String(guess).replace('-', '−')}${was === 'right' ? ' ✓' : ''}`;  slider.style.left = `${a.x - 22}px`; slider.style.width = `${b.x - a.x + 44}px`; slider.style.top = `${a.y - 20}px`;
     }
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, verts * SIZE)); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(...theme.far, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniformMatrix4fv(place('M'), false, M); gl.uniform3f(place('E'), ...E); gl.uniform3f(place('SKY'), ...theme.far); gl.uniform3f(place('SH'), ...theme.shade); gl.uniform1f(place('FLOOR'), -5.5); gl.uniform1f(place('FLIP'), moment === 'level' ? 1 : 0); gl.uniform1f(place('FOG'), moment === 'today' ? 0.013 : 0.004);
+    gl.uniformMatrix4fv(place('M'), false, M); gl.uniform3f(place('E'), ...E); gl.uniform3f(place('SKY'), ...theme.far); gl.uniform3f(place('SH'), ...theme.shade); gl.uniform1f(place('FLOOR'), -5.5); gl.uniform1f(place('FLIP'), moment === 'level' ? 1 : 0); gl.uniform1f(place('FOG'), moment === 'today' ? 0.0125 : 0.004);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     if (moment === 'today') { gl.disable(gl.DEPTH_TEST); gl.uniform1f(place('G'), 1); for (const [start, count] of strips) gl.drawArrays(gl.TRIANGLE_STRIP, start, count); }
     gl.enable(gl.DEPTH_TEST); gl.uniform1f(place('G'), 0); for (const [start, count] of strips) gl.drawArrays(gl.TRIANGLE_STRIP, start, count);
 
     // ---- words that hold on to the tape
-    if (moment === 'today') { const q = on(add(spot(DONE + 0.5), [1, 0, 0], half)); tag.style.left = `${clamp(q.x + 4, 0, w - 170)}px`; tag.style.top = `${q.y}px`; }
+    if (moment === 'today') { const q = on(add(spot(DONE + 0.5), [1, 0, 0], half)); tag.style.left = `${clamp(q.x + 6, 0, w - 158)}px`; tag.style.top = `${q.y}px`; }
     if (moment === 'level') {
       rows.forEach((row, i) => { const q = on(add(spot(first + i + 0.5), [0, 0, 0], 0)); row.style.top = `${q.y + (level.parts.some(part => part.lessons[0]!.index === first + i) ? 12 : 0)}px`; });
       heads.forEach((head, i) => { const q = on(spot(level.parts[i]!.lessons[0]!.index)); head.style.top = `${q.y - 22}px`; });

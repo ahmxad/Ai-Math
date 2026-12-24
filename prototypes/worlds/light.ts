@@ -67,17 +67,18 @@ export const make: MakeWorld = (stage, go) => {
   .lig{position:absolute;inset:0;background:${theme.paper};color:${theme.ink};font:350 18px/1.42 Geologica,sans-serif;overflow:hidden;touch-action:none;user-select:none}
   .lig canvas{position:absolute;inset:0;width:100%;height:100%}
   .lig .in{position:absolute;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.lig[data-at=today] .t,.lig[data-at=level] .l,.lig[data-at=lesson] .s,.lig:not([data-at=lesson]) .tl{opacity:1;visibility:visible;transition-delay:.35s}
-  .lig h1{font:250 46px/1 Geologica;letter-spacing:-.045em}
+  .lig h1{font:250 46px/1 Geologica;letter-spacing:-.045em;text-wrap:balance}
   .lig .lamp{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;background:radial-gradient(circle,#fff 0 34%,#fff3c9 52%,#ffd45e 70%);box-shadow:0 0 0 1px #0000001a,0 0 60px 26px #ffdf8499;color:#221a05;font:600 19px/1.15 Geologica;cursor:grab;z-index:3;touch-action:none}
   .lig .lamp small{display:block;font-weight:400;font-size:15px}
   .lig .plain{min-height:44px;padding:0 4px;font:500 16px Geologica;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-  .lig .unit{left:24px;right:24px;text-align:left;min-height:56px;font:300 20px/1.15 Geologica;letter-spacing:-.02em;transform:translateY(-50%)}.lig .unit small{display:block;font:350 15px/1.3 Geologica;letter-spacing:0}
+  .lig .unit{z-index:4;left:24px;right:24px;text-align:left;min-height:56px;font:300 20px/1.15 Geologica;letter-spacing:-.02em;transform:translateY(-50%)}.lig .unit small{display:block;font:350 15px/1.3 Geologica;letter-spacing:0}
   .lig .unit[aria-pressed=true]{font-weight:700}.lig .unit[aria-pressed=true]::before{content:'';position:absolute;left:-24px;top:0;bottom:0;width:8px;background:#ffd45e}
   .lig input[type=range]{position:absolute;appearance:none;background:none;height:64px;margin:0;z-index:3;cursor:grab}
   .lig input[type=range]::-webkit-slider-thumb{appearance:none;width:44px;height:64px;background:none}
   .lig input[type=range]:focus-visible{outline:3px solid ${theme.ink};outline-offset:2px}
   .lig .check{min-height:56px;padding:0 30px;border-radius:28px;font:600 19px Geologica;background:${theme.ink};color:${theme.paper}}
   .lig .x{right:8px;top:12px;width:48px;height:48px;font-size:28px;font-weight:250}
+  @media (max-height:640px){.lig .t h1{font-size:32px}.lig p{font-size:16px;line-height:1.34}.lig .l h1,.lig>h1.l{font-size:25px!important}.lig .unit{min-height:46px;font-size:17px;white-space:nowrap}.lig .unit small{font-size:14px;margin:0}.lig .lamp{width:92px;height:92px;margin:-46px}.lig .check{min-height:48px}.lig .low{display:none}}
   .lig b.r{color:${dark ? '#ff7a6e' : '#c81d12'};font-weight:600}.lig b.b{color:${dark ? '#8db0ff' : '#1a4fd6'};font-weight:600}`);
 
   // ---- the pieces ------------------------------------------------------------------------------------------------
@@ -87,7 +88,7 @@ export const make: MakeWorld = (stage, go) => {
   for (let i = 0; i < N; i++) late[i] = chance() * 0.5;
   const pale = (c: RGB): RGB => c.map((v, j) => v * 0.24 + (dark ? [0.10, 0.09, 0.14] : [0.70, 0.71, 0.74])[j]!) as unknown as RGB;
   const colourOf = (i: number): RGB => { const c = GLASS[levelOf[owner[i]!]!]!; return owner[i]! < DONE ? c : pale(c); };
-  const wide = () => root.clientHeight / root.clientWidth, lampY = () => -wide() * 0.70, yOf = (px: number) => wide() - (2 * px) / root.clientWidth;
+  const wide = () => root.clientHeight / root.clientWidth, lampY = () => -wide() * 0.68, yOf = (px: number) => wide() - (2 * px) / root.clientWidth;
   /** Hangs a piece so that the lamp at (lx, ly) throws it exactly on its own place in the pane, whose middle is at (x, y) and which is `size` across (the screen is 2). */
   function hang(i: number, pane: Pane, n: number, x: number, y: number, size: number, lx: number, ly: number, a: number, colour: RGB, solid: number) {
     const s = pane.shards[n]!, k = size / pane.width, sx = x + (s.x - pane.width / 2) * k, sy = y - (s.y - pane.height / 2) * k;
@@ -102,7 +103,7 @@ export const make: MakeWorld = (stage, go) => {
     // The formula of the Attention paper, set by hand from the letters of KaTeX.
     formula = cut(N, 1000, 820, c => {
       const put = (text: string, x: number, y: number, family: string, size: number, fat: number) => { c.font = font(family, size); c.lineWidth = fat; c.fillText(text, x, y); c.strokeText(text, x, y); };
-      put('softmax', 500, 232, 'Main', 300, 9);
+      put('softmax', 500, 232, 'Main', 280, 9);
       put('Q', 270, 500, 'Math', 236, 9); put('K', 452, 500, 'Math', 236, 9); put('T', 604, 402, 'Main', 118, 7); c.fillRect(150, 548, 520, 17);
       put('d', 440, 772, 'Math', 210, 9); put('k', 535, 806, 'Math', 112, 7);
       c.lineWidth = 18; c.beginPath(); c.moveTo(232, 690); c.lineTo(268, 672); c.lineTo(312, 786); c.lineTo(366, 602); c.lineTo(610, 602); c.stroke();
@@ -122,7 +123,7 @@ export const make: MakeWorld = (stage, go) => {
   // ---- the question ----------------------------------------------------------------------------------------------
   // In units of one mark, with the ruler along [3, 2]: a step to the right is (3, −2), a step up is (2, 3). Its shadow on the ruler is 3 or 2 marks.
   const FROM = -4, TO = 20;
-  const bench = () => { const w = root.clientWidth, h = root.clientHeight, unit = (w - 48) / (TO - FROM), rail = Math.min(h - 262, 112 + 28.5 * unit); return { unit, x: 24 - FROM * unit, rail, zero: rail - 13 * unit }; };
+  const bench = () => { const w = root.clientWidth, h = root.clientHeight, low = h - (h < 640 ? 236 : 262), unit = Math.min((w - 48) / (TO - FROM), (low - 70) / 28.5), rail = Math.min(low, 112 + 28.5 * unit); return { unit, x: (w - (TO - FROM) * unit) / 2 - FROM * unit, rail, zero: rail - 13 * unit }; };
   let guess = 0, was: '' | 'right' | 'wrong' = '', lit = 0;
   type Chain = readonly (readonly [number, number, RGB])[];
   const walk = (right: number, up: number): Chain => [...Array.from({ length: right }, () => [U[0], -U[1], RED] as const), ...Array.from({ length: up }, () => [U[1], U[0], BLUE] as const)];
@@ -145,8 +146,8 @@ export const make: MakeWorld = (stage, go) => {
     if (moment === 'today') {
       // The glass fills the formula in the order in which it is read, so colour ends where the learner is.
       const read = ({ x, y }: { x: number; y: number }) => (y < 262 ? x : 2000 + (x > 735 ? 3000 : x)) + Math.sin(x * 12.9 + y * 78.2) * 26, index = formula.shards.map((_, i) => i).sort((p, q) => read(formula.shards[p]!) - read(formula.shards[q]!));
-      const size = Math.min(1.94, (2 * (h * 0.40)) / w / 0.82);
-      for (let i = 0; i < N; i++) hang(i, formula, index[i]!, 0, yOf(h * 0.36), size, 0, ly, 0.2 + 0.24 * ((late[i]! * 7.7) % 1), colourOf(i), owner[i]! < DONE ? 1 : 0.9);
+      const words = head.offsetTop + head.offsetHeight, low = words + 6, size = Math.min(1.94, (2 * (h * 0.63 - low)) / w / 0.82);
+      for (let i = 0; i < N; i++) hang(i, formula, index[i]!, 0, yOf(low + (size * 0.82 * w) / 4), size, 0, ly, 0.2 + 0.24 * ((late[i]! * 7.7) % 1), colourOf(i), owner[i]! < DONE ? 1 : 0.9);
       shown = formula;
     } else if (moment === 'level') {
       // Four units, four places for the lamp. All four signs belong on the same piece of wall.
@@ -184,15 +185,17 @@ export const make: MakeWorld = (stage, go) => {
     tell(right ? `<b>That’s right.</b> ${text}` : `<b>Not yet.</b> ${text} ${hint}${guess === 17 ? '' : ' Look at the first shadow and go on from there.'}`);
     check.textContent = right ? 'Next' : 'Light';
   } }, 'Light');
+  const help = el('button', { class: 'in s plain', style: 'left:18px;bottom:28px', onclick: () => { if (was === 'right') return; was = 'wrong'; guess = 0; slider.value = '0'; lit = 0.001; place(); tell('Here is the shadow of the <b class="r">red</b> step: it ends at <b class="r">3</b>. Now add <b class="b">2</b> for each of the five <b class="b">blue</b> steps.'); } }, 'Show me how');
   const lamp = el('button', { class: 'in tl lamp', onclick: () => { if (!dragged) go('lesson'); } });
   const units = level.parts.map((part, i) => el('button', { class: 'in l unit', onclick: () => { if (stop === i) go('lesson'); stop = i; aim.target = STOPS[i]!; } }, part.title, el('small', {}, part.about)));
-  const pieces = el('p', { class: 'in t', style: 'right:20px;bottom:14px;width:46%;text-align:right;font-size:15px;line-height:1.3' }, `The formula in today’s chatbots. ${goalLeft} lessons until you can read it.`);
+  const pieces = el('p', { class: 'in t low', style: 'right:18px;bottom:12px;width:44%;text-align:right;font-size:15px;line-height:1.3' }, `The formula in today’s chatbots. ${goalLeft} lessons until you can read it.`);
+  const head = el('div', { class: 'in t', style: 'left:24px;right:24px;top:22px' }, el('h1', {}, next.title), el('p', { style: 'margin-top:8px' }, next.summary));
   const root = el('div', { class: 'lig' },
-    el('div', { class: 'in t', style: 'left:24px;right:24px;top:26px' }, el('h1', {}, next.title), el('p', { style: 'margin-top:8px' }, next.summary)), pieces,
-    el('button', { class: 'in t plain', style: 'left:20px;bottom:16px', onclick: () => go('level') }, level.title),
+    head, pieces,
+    el('button', { class: 'in t plain', style: 'left:20px;bottom:12px;width:40%;text-align:left;line-height:1.25', onclick: () => go('level') }, level.title),
     el('h1', { class: 'in l', style: 'left:24px;right:70px;top:24px;font-size:32px' }, level.title), el('button', { class: 'in l x', 'aria-label': 'Back to today', onclick: () => go('today') }, '×'), ...units,
-    el('h1', { class: 'in s', 'aria-label': 'What is [3, 2] · [1, 5]?', style: 'left:22px;top:20px;font:500 38px/1.1 KaTeX_Main;letter-spacing:0' }), el('button', { class: 'in s x', 'aria-label': 'Close the lesson', onclick: () => go('today') }, '×'),
-    slider, el('div', { class: 'in s', style: 'left:22px;right:22px;bottom:92px' }, say), check, lamp);
+    el('h1', { class: 'in s', 'aria-label': 'What is [3, 2] · [1, 5]?', style: 'left:22px;top:20px;font:500 min(9.8vw,38px)/1.1 KaTeX_Main;letter-spacing:0;white-space:nowrap' }), el('button', { class: 'in s x', 'aria-label': 'Close the lesson', onclick: () => go('today') }, '×'),
+    slider, el('div', { class: 'in s', style: 'left:22px;right:22px;bottom:clamp(74px,11vh,92px)' }, say), help, check, lamp);
   root.querySelectorAll('h1')[2]!.innerHTML = '[<b class="r">3</b>, <b class="b">2</b>] · [<b class="r">1</b>, <b class="b">5</b>] = ?';
   stage.append(root); tell(ask);
 
@@ -235,7 +238,7 @@ export const make: MakeWorld = (stage, go) => {
     // where the walk begins, and the mark of the learner
     pen.beginPath(); pen.arc(x, zero, 6, 0, 7); pen.fill();
     const gx = x + guess * unit; pen.fillStyle = theme.ink; pen.beginPath(); pen.moveTo(gx, rail + 10); pen.lineTo(gx - 13, rail - 14); pen.lineTo(gx + 13, rail - 14); pen.fill(); pen.beginPath(); pen.roundRect(gx - 23, rail - 50, 46, 38, 19); pen.fill();
-    pen.fillStyle = theme.paper; pen.font = '600 20px Geologica'; pen.fillText(String(guess).replace('-', '−'), gx, rail - 24); pen.globalAlpha = 1;
+    pen.fillStyle = theme.paper; pen.font = '600 20px Geologica'; pen.fillText(was === 'right' ? `${guess}✓` : String(guess).replace('-', '−'), gx, rail - 24); pen.globalAlpha = 1;
   }
   const ruler = new Spring(0, 40);
   const end = loop(dt => {

@@ -20,7 +20,7 @@ await Promise.all(names.map(async name => {
       if (moment === 'level' || moment === 'lesson') await page.evaluate(m => { location.hash = location.hash.replace(/\/.*/, `/${m}`); }, moment);
       if (moment === 'wrong') await (wrong[name] ?? (p => slide(p, 17)))(page);
       if (moment === 'right') await (right[name] ?? (p => slide(p, 13)))(page);
-      await page.waitForTimeout(moment === 'today' ? 5200 : 2300);
+      await page.waitForTimeout(moment === 'today' ? (rest.includes('--still') ? 1500 : 5200) : rest.includes('--still') ? 700 : 2300);
       if (!only || only.includes(moment)) await page.screenshot({ path: `${out}/${name}${tag}-${moment}.png` });
     }
   } catch (e) { console.log(name, e.message.slice(0, 400)); }

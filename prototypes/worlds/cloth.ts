@@ -74,6 +74,8 @@ vec3 yarn(float x,float l,vec3 c,float fine,out vec3 n){
   float hair=n2(vec2(ph*17.,l*2.3-a*3.))*.6+n2(vec2(ph*41.,l*5.))*.4;
   n=normalize(vec3(x*.95+(ply<.99?cos(ph*6.283)*.30*fine:0.),cos(ph*6.283)*.20*fine,sqrt(max(1.-x*x,0.))+.25));
   return c*mix(1.,(.62+.38*groove)*(.80+.36*hair),fine); }
+// Height and slope of a thread that climbs by h between a and b. The sum of a few of these is one thread of the question. (No arrays: the Pixel's compiler refuses them.)
+vec2 climb(float x,float a,float b,float h){ float t=clamp((x-a)/(b-a),0.,1.); return h*vec2(t*t*(3.-2.*t),6.*t*(1.-t)/(b-a)); }
 void main(){
   vec2 s=(gl_FragCoord.xy-.5*R)/R.x; float f=1.25, cp=cos(P), sp=sin(P);
   vec3 d=vec3(s.x,s.y*cp+f*sp,s.y*sp-f*cp); vec3 g=GR; float haze=0.;
@@ -101,24 +103,25 @@ void main(){
     vec4 T0=texelFetch(D,ivec2(clamp(cell,vec2(0.),N-1.)),0);
     float up=T0.r*2.-1.;
     float vy=texelFetch(D,ivec2(clamp(cell+vec2(0.,sign(q.y)),vec2(0.),N-1.)),0).r*2.-1., vx=texelFetch(D,ivec2(clamp(cell+vec2(sign(q.x),0.),vec2(0.),N-1.)),0).r*2.-1.;
-    float r=mix(.5,.40,L); vec3 warp=dyed?vec3(${WARP.map(v => (v / 255).toFixed(3)).join(',')}):RW, weft=dyed?T0.gba:RP;
+    float r=mix(.5,.40,L); vec3 warp=dyed?vec3(${WARP.map(v => (v / 255).toFixed(3)).join(',')}):up>0.?texelFetch(B,ivec2(clamp(cell,vec2(0.),N-1.)),0).rgb:RW, weft=dyed?T0.gba:RP;
     float lb=0.;
     if(L>0.){ if(inX) warp=mix(warp,id.x<2.5?HOT:COLD,smoothstep(0.,.8,L*2.2-(5.5-id.y)*.12)); if(inY) weft=mix(weft,id.y>4.5?HOT:COLD,smoothstep(0.,.8,L*2.2-id.x*.14)); }
     float A1=open?0.:up*.34, B1=open?0.:vy*.34, A2=-up*.34, B2=-vx*.34; float ty=abs(q.y),tx=abs(q.x);
-    if(L>0.){ // the threads end at their numbers, and run flat where nothing crosses them
-      float far=1.-L; if(!inY){A1*=far;} if(id.y+sign(q.y)<-.5||id.y+sign(q.y)>5.5)B1*=far; if(!inX){A2*=far;} if(id.x+sign(q.x)<-.5||id.x+sign(q.x)>4.5)B2*=far;
-      if(gx){tx=(rel.x-3.)/gap; A2=mix(A2,-(texelFetch(D,ivec2(KX+2.,cell.y),0).r*2.-1.)*.34,L)*(1.-tx); B2=0.; tx=0.; } if(gy){A1*=.2;B1*=.2;}
-      ends=mix(1.,smoothstep(-.34,-.24,rel.x)*(1.-smoothstep(5.86,5.96,rel.x)),L); if(abs(rel.y-3.3)>3.3||gy||true){ float ew=mix(1.,smoothstep(-1.15,-.35,rel.y)*(1.-smoothstep(6.86,6.96,rel.y)),L); fw.x=ew; } }
-    else fw.x=1.;
-    float hw=mix(A1,B1,ty*ty*(3.-2.*ty)), hf=mix(A2,B2,tx*tx*(3.-2.*tx)); float best=-9.; vec3 n=vec3(0.,0.,1.); col=g; float bz=-9.,shadow=1.;
+    vec2 hx=vec2(0.), hy=vec2(0.); fw.x=1.;
+    if(L>0.){ // the threads end at their numbers
+      float o1=id.y>4.5||gy?-.34:.34, o2=-o1; // a thread across lies under its own colour and over the other
+hx=climb(rel.x,-.4,.5,o1)+climb(rel.x,2.5,3.+gap*.5,-o1)+climb(rel.x,3.+gap*.5,3.5+gap,o2)+climb(rel.x,4.5+gap,5.5+gap,-o2);
+      float v1=id.x>2.5?.34:-.34; hy=climb(rel.y,-.5,.5,v1)+climb(rel.y,4.5,5.+gap*.5,-v1)+climb(rel.y,5.+gap*.5,5.5+gap,-v1);
+      ends=mix(1.,smoothstep(-.34,-.24,rel.x)*(1.-smoothstep(5.86,5.96,rel.x)),L); fw.x=mix(1.,smoothstep(-1.15,-.35,rel.y)*(1.-smoothstep(6.86,6.96,rel.y)),L); }
+    float hw=mix(A1,B1,ty*ty*(3.-2.*ty)), hf=mix(A2,B2,tx*tx*(3.-2.*tx)), sw=(B1-A1)*6.*ty*(1.-ty)*sign(q.y), sf=(B2-A2)*6.*tx*(1.-tx)*sign(q.x); hw=mix(hw,hy.x,L); hf=mix(hf,hx.x,L); sw=mix(sw,hy.y,L); sf=mix(sf,hx.y,L); float best=-9.; vec3 n=vec3(0.,0.,1.); col=g; float bz=-9.,shadow=1.;
     float fadeX=(inX?1.:1.-L)*fw.x, fadeY=(inY?1.:1.-L)*ends; float al=0.;
     bool wa=!gx&&fadeX>.01, we=!open&&!gy&&fadeY>.01; float xa=q.x/r, ya=q.y/r; float zw=-9.,zf=-9.;
     if(wa&&abs(xa)<1.) zw=hw+sqrt(1.-xa*xa)*.42; if(we&&abs(ya)<1.) zf=hf+sqrt(1.-ya*ya)*.42;
-    if(zw>zf&&zw>-8.){ vec3 y=yarn(xa,(open?p.y:row)*.55+cell.x*.37,warp,fine*(open?.4:1.),n); n.y-=(B1-A1)*6.*ty*(1.-ty)*sign(q.y)*.7; col=y; al=fadeX; if(we&&zf<0.)shadow=1.; float over=smoothstep(.62,.30,abs(q.y)-0.); shadow=1.-.0*over; best=zw; }
-    else if(zf>-8.){ vec3 y=yarn(ya,p.x*.55+cell.y*.37,weft,fine,n); n=vec3(n.y,n.x,n.z); n.x-=(B2-A2)*6.*tx*(1.-tx)*sign(q.x)*.7; col=y; al=fadeY; best=zf; }
+    if(zw>zf&&zw>-8.){ vec3 y=yarn(xa,(open?p.y:row)*.55+cell.x*.37,warp,fine*(open?.4:1.),n); n.y-=sw*.7; col=y; al=fadeX; if(we&&zf<0.)shadow=1.; float over=smoothstep(.62,.30,abs(q.y)-0.); shadow=1.-.0*over; best=zw; }
+    else if(zf>-8.){ vec3 y=yarn(ya,p.x*.55+cell.y*.37,weft,fine,n); n=vec3(n.y,n.x,n.z); n.x-=sf*.7; col=y; al=fadeY; best=zf; }
     // what lies deeper gets less light
     float ao=.42+.58*smoothstep(-.42,.62,best); n=normalize(n); float df_=max(dot(n,ld),0.); float spc=pow(max(dot(reflect(-ld,n),vec3(0.,0.,1.)),0.),22.);
-    if(best<-8.){ col=L>.5||open?g:g*.6; } else col=mix(g,col*(.22+1.12*df_)*ao+spc*.10*fine,al);
+    if(best<-8.){ col=L>.5||open?g:g*.6; } else col=mix(g,col*(.22+1.12*df_)*ao*mix(1.38,1.08,L)+spc*.10*fine,al);
     if(L>.01&&best>-8.){ float wx=smoothstep(2.9,3.1+gap,rel.x), wy=smoothstep(4.9,5.1+gap,rel.y), b=mix(mix(K.z,K.w,wx),mix(K.x,K.y,wx),wy); col*=mix(1.,mix(.40,1.2,b),U*L); }
     // the four blocks of the question, and one stitch on every crossing that counts
     if(L>.01&&inX&&inY&&!gx&&!gy&&best>-8.){ float b=id.y>4.5?(id.x<2.5?K.x:K.y):(id.x<2.5?K.z:K.w), ok=id.y>4.5?(id.x<2.5?S.x:S.y):(id.x<2.5?S.z:S.w); 
@@ -184,6 +187,7 @@ export const make: MakeWorld = (stage, go) => {
   .clo .block{position:absolute;outline-offset:4px}
   .clo .foot{left:20px;right:20px;bottom:18px}.clo .sum{font:500 27px/1.2 KaTeX_Main;min-height:34px}
   .clo .check{width:100%;height:56px;margin-top:10px;background:${theme.ink};color:${theme.ground};font:700 19px Familjen;border-radius:2px}.clo .check:disabled{background:none;color:${theme.ink};border:1px solid ${theme.ink}66}
+  @media (max-height:640px){.clo p{font-size:16px;line-height:1.3}.clo .t span{display:none}.clo .foot{bottom:12px}.clo .check{height:48px;margin-top:4px}.clo .sum{font-size:23px;min-height:28px}}
   .clo[data-was=right] .check{background:#f39a1b;color:#1b1206}`);
 
   // ---- the cloth -------------------------------------------------------------------------------------------------
@@ -199,11 +203,12 @@ export const make: MakeWorld = (stage, go) => {
     raw.set([...(over ? (word ? theme.word : theme.rawWarp) : theme.raw), 255], at);
   };
   const pen = el('canvas', { width: W, height: HEM }).getContext('2d', { willReadFrequently: true })!;
+  const lineOf = (title: string) => { pen.font = '700 21px Familjen'; const lines = ['']; for (const word of title.split(' ')) { const longer = `${lines.at(-1)} ${word}`.trim(); if (pen.measureText(longer).width > W - 22) lines.push(word); else lines[lines.length - 1] = longer; } return lines; };
   /** A name, woven: the pale threads lie on top wherever there is ink. */
   function hem(title: string) {
     pen.fillStyle = '#000'; pen.fillRect(0, 0, W, HEM); pen.fillStyle = '#fff'; pen.textBaseline = 'alphabetic';
     pen.font = '700 21px Familjen';
-    const words = title.split(' '), lines = ['']; for (const word of words) { const longer = `${lines.at(-1)} ${word}`.trim(); if (pen.measureText(longer).width > W - 22) lines.push(word); else lines[lines.length - 1] = longer; }
+    const lines = lineOf(title);
     lines.forEach((line, i) => pen.fillText(line, 11, (lines.length > 1 ? 18 : 26) + i * 18));
     return pen.getImageData(0, 0, W, HEM).data;
   }
@@ -221,14 +226,15 @@ export const make: MakeWorld = (stage, go) => {
   const picked = [false, false, false, false]; // orange on orange, blue across orange, orange across blue, blue on blue
   const COUNT = [3, 2, 15, 10], NAMES = ['3 by 1', '2 by 1', '3 by 5', '2 by 5'];
   let was: '' | 'right' | 'wrong' = '';
-  const say = el('p', { role: 'status', style: 'min-height:76px' }), sum = el('p', { class: 'sum', 'aria-live': 'polite' });
+  const say = el('p', { role: 'status', style: 'min-height:66px' }), sum = el('p', { class: 'sum', 'aria-live': 'polite' });
   const check = el('button', { class: 'check', onclick: () => (was === 'right' ? finish() : answer()) }, 'Check');
+  const help = el('button', { class: 'in s', style: 'right:20px;bottom:clamp(58px,10vh,78px);font:600 17px Familjen;text-decoration:underline;text-underline-offset:4px', onclick: () => { if (was === 'right') return; picked.fill(false); picked[0] = true; was = ''; tell('First with first: 3 orange threads cross 1 orange thread. That makes 3 crossings. Which block is second with second?'); } }, 'Show me how');
   const blocks = COUNT.map((count, b) => el('button', { class: 'in s block', 'aria-label': `The block ${NAMES[b]}, ${count} crossings`, 'aria-pressed': false, onclick: () => { if (was === 'right') return; picked[b] = !picked[b]; was = ''; tell(); } }));
   const total = () => COUNT.reduce((all, count, b) => all + (picked[b] ? count : 0), 0);
-  function tell(text = 'Two lists have a score. Which blocks belong to it? Touch them.') {
+  function tell(text = 'First place meets first place, second meets second. Only those crossings count. Touch their blocks.') {
     root.dataset.was = was; say.textContent = text;
     const on = COUNT.filter((_, b) => picked[b]);
-    sum.textContent = on.length ? `${on.join(' + ')}${on.length > 1 ? ` = ${total()}` : ''}` : ' ';
+    sum.textContent = on.length ? `${on.join(' + ')}${on.length > 1 ? ` = ${total()}` : ''}${was === 'right' ? '  ✓' : ''}` : ' ';
     blocks.forEach((block, b) => block.setAttribute('aria-pressed', String(picked[b])));
     check.toggleAttribute('disabled', !on.length); check.textContent = was === 'right' ? 'Weave it in' : 'Check';
   }
@@ -238,10 +244,10 @@ export const make: MakeWorld = (stage, go) => {
   const num = (text: string, colour: string) => el('span', { class: 'in s num', style: `color:${colour}`, 'aria-hidden': 'true' }, text);
   const HOT = theme === THEMES.dark ? '#ff9a2e' : '#b04a00', COLD = theme === THEMES.dark ? '#6fb4ff' : '#1d4fc4';
   const nums = [num('3', HOT), num('2', COLD), num('1', HOT), num('5', COLD)];
-  const question = el('h2', { class: 'in s', style: 'left:20px;right:64px;top:18px;font:500 36px/1.15 KaTeX_Main', 'aria-label': 'What is [3, 2] · [1, 5]?' });
+  const question = el('h2', { class: 'in s', style: 'left:20px;right:64px;top:18px;font:500 min(9vw,36px)/1.15 KaTeX_Main;white-space:nowrap', 'aria-label': 'What is [3, 2] · [1, 5]?' });
   question.innerHTML = `[<b style="color:${HOT};font-weight:500">3</b>, <b style="color:${COLD};font-weight:500">2</b>] · [<b style="color:${HOT};font-weight:500">1</b>, <b style="color:${COLD};font-weight:500">5</b>] = ?`;
   const title = el('h1', { class: 'off' }, next.title);
-  const about = el('p', { class: 'in t', style: 'left:50%;transform:translateX(-50%);width:66%;text-align:center' }, `${next.summary} After ${goalLeft} more like this one you read the paper that today’s chatbots are built on.`);
+  const about = el('p', { class: 'in t', style: 'left:50%;transform:translateX(-50%);width:66%;text-align:center' }, next.summary, el('span', {}, ` After ${goalLeft} more like this one you read the paper that today’s chatbots are built on.`));
   const shuttle = el('button', { class: 'in t shuttle', onclick: () => go('lesson') }, `Start, ${next.minutes} minutes`);
   const here = el('p', { class: 'in l here' }, 'You are here');
   const names = level.parts.map(part => el('button', { class: 'in l hem', 'aria-label': `${part.title}: ${part.about}. ${part.lessons.filter(l => l.index < DONE).length} of ${part.lessons.length} finished`, onclick: () => go('lesson') }, el('span', {}, part.about)));
@@ -249,7 +255,7 @@ export const make: MakeWorld = (stage, go) => {
     el('button', { class: 'in t tab', style: 'right:12px;bottom:14px', onclick: () => go('level') }, level.title),
     ...names, el('button', { class: 'in l tab', style: 'right:12px;top:12px', 'aria-label': 'Back to today', onclick: () => go('today') }, 'Today'),
     here, question, ...nums, ...blocks, el('button', { class: 'in s tab', style: 'right:6px;top:10px;font-size:26px', 'aria-label': 'Close the lesson', onclick: () => go('today') }, '×'),
-    el('div', { class: 'in s foot' }, say, sum, check));
+    el('div', { class: 'in s foot' }, say, sum, check), help);
   stage.append(root);
   tell();
   const shader = new Shader(root, FRAG, { scale: 2 });
@@ -303,7 +309,7 @@ export const make: MakeWorld = (stage, go) => {
   const stop = loop((dt, time) => {
     const w = root.clientWidth, h = root.clientHeight, tall = h / w;
     // The size of one crossing in the question, so that the table fits above the words.
-    const top = 128, low = h < 640 ? 190 : 236, cellPx = Math.min((w - 84) / 5.62, (h - top - low) / 6.62);
+    const top = h < 640 ? 108 : 128, low = h < 640 ? 226 : 262, cellPx = Math.min((w - 84) / 5.62, (h - top - low) / 6.62);
     const first = hems[parts.indexOf(level.parts[0]!)]!, lastRow = at(lessons[level.lessons.at(-1)!.index + 1]) - 0;
     const seen = W * 0.98 * tall; pan = clamp(pan, 0, Math.max(0, lastRow - first - seen + 60));
     const Z = moment === 'lesson' ? w / cellPx : W * 0.97, G = W * tall * 0.56;
@@ -327,7 +333,7 @@ export const make: MakeWorld = (stage, go) => {
     const fell = Y(cam.dyed.value), far = Y(cam.dyed.value + cam.gap.value);
     if (moment === 'today') { written = Math.min(1, written + (cam.tilt.value < 0.25 ? dt / 2.2 : 0)); const calm = written > 0.02 ? 1 : 0; about.style.opacity = shuttle.style.opacity = String(calm); about.style.top = `${far + (fell - far) * 0.57}px`; shuttle.style.top = `${fell - 82}px`; }
     thread(moment === 'today' ? smooth(0.5, 0, cam.tilt.value) * smooth(0.6, 1, cam.gap.value / G) : 0, fell, far);
-    level.parts.forEach((part, i) => { const p = parts.indexOf(part), high = Y(hems[p]! + HEM), below = Y(hems[p]!); names[i]!.style.cssText = `top:${high}px;height:${below - high}px`; names[i]!.classList.toggle('raw', part.lessons[0]!.index > done); (names[i]!.firstChild as HTMLElement).style.top = `${((part.title.length > 21 ? 41.5 : 31) / HEM) * 100}%`; });
+    level.parts.forEach((part, i) => { const p = parts.indexOf(part), high = Y(hems[p]! + HEM), below = Y(hems[p]!); names[i]!.style.cssText = `top:${high}px;height:${below - high}px`; names[i]!.classList.toggle('raw', part.lessons[0]!.index > done); (names[i]!.firstChild as HTMLElement).style.top = `${((lineOf(part.title).length > 1 ? 41.5 : 31) / HEM) * 100}%`; });
     here.style.top = `${fell - 15}px`;
     if (moment === 'lesson') {
       const x0 = X(KX), one = w / zoom, y6 = Y(KY + 6.62); const g = 0.62;

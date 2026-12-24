@@ -15,8 +15,8 @@ const tab = (await (await fetch('http://127.0.0.1:9333/json')).json()).find(t =>
 if (!tab) throw new Error('The tab did not open: is the phone unlocked?');
 const socket = new WebSocket(tab.webSocketDebuggerUrl);
 await new Promise(open => { socket.onopen = open; });
-let id = 0; const open = new Map();
-socket.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id) { open.get(m.id)(m.result ?? m); open.delete(m.id); } else if (m.method === 'Runtime.exceptionThrown') console.log('ERROR', m.params.exceptionDetails.exception?.description?.slice(0, 300)); };
+let id = 0, broken = false; const open = new Map();
+socket.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id) { open.get(m.id)(m.result ?? m); open.delete(m.id); } else if (m.method === 'Runtime.exceptionThrown') broken = true, console.log('ERROR', m.params.exceptionDetails.exception?.description?.slice(0, 300)); };
 const send = (method, params = {}) => new Promise(done => { open.set(++id, done); socket.send(JSON.stringify({ id, method, params })); });
 const run = async expression => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value;
 await send('Runtime.enable');
@@ -31,4 +31,4 @@ for (const world of worlds) for (const moment of ['today', 'level', 'lesson']) {
 }
 await fetch(`http://127.0.0.1:9333/json/close/${tab.id}`);
 adb('forward', '--remove', 'tcp:9333');
-process.exit(0);
+process.exit(broken ? 1 : 0); // A page that threw may be blank, and a blank page is always fast.
