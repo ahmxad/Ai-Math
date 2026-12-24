@@ -19,15 +19,18 @@ import type {
   Badge,
   BookChapter,
   BossBattle,
+  CourseMap,
   CurriculumManifest,
   Lesson,
   LessonStep,
   MapNode,
   PlacementTest,
+  SearchWords,
   SymbolEntry,
   Unit,
   VisualSpec,
 } from '../src/contracts/curriculum.ts';
+import { restsOn } from '../src/services/course-map.ts';
 import { isQuestion } from '../src/services/grading.ts';
 import { symbolsIn } from '../src/services/text.ts';
 import { unspokenCommands } from '../src/services/speech.ts';
@@ -38,6 +41,8 @@ const REPO = resolve(import.meta.dirname, '..');
 const FILE_TYPES: readonly (readonly [pattern: RegExp, type: string])[] = [
   [/^manifest\.json$/, 'CurriculumManifest'],
   [/^placement-test\.json$/, 'PlacementTest'],
+  [/^course-map\.json$/, 'CourseMap'],
+  [/^search-words\.json$/, 'SearchWords'],
   [/^units\/.+\.json$/, 'Unit'],
   [/^lessons\/.+\.json$/, 'Lesson'],
   [/^bosses\/.+\.json$/, 'BossBattle'],
@@ -175,6 +180,8 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
       .map(file => ({ file: file.path, data: file.data as T }));
   const manifest = pick<CurriculumManifest>('CurriculumManifest')[0];
   const placement = pick<PlacementTest>('PlacementTest')[0];
+  const courseMap = pick<CourseMap>('CourseMap')[0];
+  const searchWords = pick<SearchWords>('SearchWords')[0];
   const units = pick<Unit>('Unit');
   const lessons = pick<Lesson>('Lesson');
   const bosses = pick<BossBattle>('BossBattle');
@@ -205,6 +212,12 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
     data.nodes.forEach((node, i) => declare(node.id, file, `/nodes/${i}/id`));
     data.branches.forEach((branch, i) => declare(branch.id, file, `/branches/${i}/id`));
     data.chests.forEach((chest, i) => declare(chest.id, file, `/chests/${i}/id`));
+  }
+
+  if (courseMap) {
+    const { file, data } = courseMap;
+    data.parts.forEach((part, i) => declare(part.id, file, `/parts/${i}/id`));
+    data.goals.forEach((goal, i) => declare(goal.id, file, `/goals/${i}/id`));
   }
 
   // --- references. Id prefixes are typed, so a declared id is always of the right kind.
@@ -291,6 +304,16 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
         report(file, `/prerequisiteLessonIds/${i}`, `"${id}" does not come before this lesson on the map`);
       }
     });
+  }
+
+  if (courseMap) checkCourseMap(courseMap.data, lessons, nodes, (at, message) => report(courseMap.file, at, message));
+  if (searchWords) {
+    const { file, data } = searchWords;
+    Object.keys(data.lessons).forEach(id => refer(id, file, `/lessons/${id}`));
+    Object.keys(data.symbols).forEach(id => refer(id, file, `/symbols/${id}`));
+    for (const symbol of symbols) {
+      if (!(symbol.data.id in data.symbols)) report(file, '/symbols', `is missing "${symbol.data.id}"`);
+    }
   }
 
   // --- symbols: listed by the lesson that shows them, and taught before
@@ -380,6 +403,52 @@ function checkMeaning(files: readonly ContentFile[]): string[] {
     }
   }
   return problems;
+}
+
+/** Every lesson is in one part, in teaching order, and rests only on earlier ones that teach every symbol it shows. */
+function checkCourseMap(
+  { parts, needs, explains, goals }: CourseMap,
+  lessons: readonly Located<Lesson>[],
+  nodes: readonly MapNode[],
+  report: (at: string, message: string) => void,
+) {
+  const order = nodes.flatMap(({ content }) => (content.kind === 'lesson' ? [content.lessonId] : []));
+  const placed = parts.flatMap(({ lessonIds }) => lessonIds);
+  if (placed.join() !== order.join()) {
+    const wrong = order.findIndex((id, i) => placed[i] !== id);
+    report('/parts', `must hold every lesson once, in the order of the map; "${order[wrong] ?? placed[order.length]}" is not in its place`);
+  }
+  const byId = new Map(lessons.map(({ data }) => [data.id, data]));
+  parts.forEach(({ unitId, lessonIds }, i) => {
+    if (lessonIds.some(id => byId.get(id)?.unitId !== unitId)) report(`/parts/${i}/lessonIds`, `all must belong to "${unitId}"`);
+  });
+  for (const id of Object.keys(needs)) if (!byId.has(id as Lesson['id'])) report(`/needs/${id}`, 'is not a lesson');
+  const taughtBy = new Map(lessons.flatMap(({ data }) => [data.introducesSymbolId, ...(data.namesSymbolIds ?? [])].map(id => [id, data.id])));
+  for (const [place, id] of order.entries()) {
+    const own = needs[id];
+    if (!own) {
+      report('/needs', `is missing "${id}"`);
+      continue;
+    }
+    const late = own.filter(need => !order.slice(0, place).includes(need));
+    if (late.length > 0) {
+      report(`/needs/${id}`, `"${late[0]}" does not come before this lesson`);
+      continue;
+    }
+    const path = restsOn(needs, id);
+    for (const symbol of byId.get(id)?.usesSymbolIds ?? []) {
+      const teacher = taughtBy.get(symbol);
+      if (explains[id]?.includes(symbol)) continue;
+      if (teacher && teacher !== id && !path.has(teacher)) report(`/needs/${id}`, `shows "${symbol}", but does not rest on "${teacher}"`);
+    }
+  }
+  for (const [id, own] of Object.entries(explains)) {
+    const used = byId.get(id as Lesson['id'])?.usesSymbolIds;
+    for (const symbol of own) if (!used?.includes(symbol)) report(`/explains/${id}`, `does not show "${symbol}"`);
+  }
+  goals.forEach(({ lessonId }, i) => {
+    if (!byId.has(lessonId)) report(`/goals/${i}/lessonId`, `"${lessonId}" does not exist`);
+  });
 }
 
 function contentIdOf({ content }: MapNode): string {

@@ -6,9 +6,10 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 4, complete the app, is finished and in local `main`. The course has 178 lessons, 890 questions and 1840 steps.
-- **Next action:** stage 5A, then 5B of [PLAN.md](../PLAN.md), after [design/APP-VISION.md](design/APP-VISION.md). Then stop, and the user chooses one of three
-  directions. 5C and everything after it is **not approved**.
+- **Stage:** 5A, the structure, is finished: 36 units, what each lesson rests on, six goals and search words, in `src/content/course-map.json` and
+  `search-words.json`. The app does not show them yet; that is stage 5C and later. The course has 178 lessons, 890 questions and 1840 steps.
+- **Next action:** stage 5B of [PLAN.md](../PLAN.md): directions for the look in `prototypes/`, see [design/DIRECTIONS.md](design/DIRECTIONS.md). Then stop, and the
+  user chooses one of three. 5C and everything after it is **not approved**.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
 - **On GitHub:** `main` up to `9e8f943`, and `authoring-tools` at `c93ebb3`, both pushed on 2026-12-24. Everything after that is only here, the design files
   too, until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the

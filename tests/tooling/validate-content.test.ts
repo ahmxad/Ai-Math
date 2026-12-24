@@ -27,7 +27,7 @@ async function problemsAfter(file: string, pointer: string, value: unknown): Pro
 }
 
 test('accepts valid content, also in strict mode', async () => {
-  expect(await validateContent(VALID, true)).toEqual({ problems: [], fileCount: 12 });
+  expect(await validateContent(VALID, true)).toEqual({ problems: [], fileCount: 14 });
 });
 
 const LESSON = 'lessons/adding.json';
@@ -80,6 +80,16 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
   ['placement without a start from zero', 'placement-test.json', 'groups/0/startNodeId', 'node.dots', /must be the first lesson/],
   ['placement topics out of order', 'placement-test.json', 'groups/1/startNodeId', 'node.adding', /must come after the start of the topic before it/],
   ['placement that nobody can pass', 'placement-test.json', 'groups/1/passPoints', 2, /must be between 1 and 1/],
+  // The course map
+  ['lesson without a part', 'course-map.json', 'parts/0/lessonIds', ['lesson.adding', 'lesson.dots'], /"lesson\.extra" is not in its place/],
+  ['part out of order', 'course-map.json', 'parts/0/lessonIds', ['lesson.dots', 'lesson.adding', 'lesson.extra'], /"lesson\.adding" is not in its place/],
+  ['part of another unit', 'course-map.json', 'parts/0/unitId', 'unit.none', /all must belong to "unit\.none"/],
+  ['lesson that rests on a later one', 'course-map.json', 'needs/lesson.adding', ['lesson.dots'], /"lesson\.dots" does not come before this lesson/],
+  ['lesson that rests on nothing, but shows a symbol', 'course-map.json', 'needs/lesson.dots', [], /shows "symbol\.plus", but does not rest on "lesson\.adding"/],
+  ['lesson that is missing in the course map', 'course-map.json', 'needs/lesson.dots', undefined, /is missing "lesson\.dots"/],
+  ['sign that a lesson explains but does not show', 'course-map.json', 'explains', { 'lesson.adding': ['symbol.cdot'] }, /does not show "symbol\.cdot"/],
+  ['goal without a lesson', 'course-map.json', 'goals/0/lessonId', 'lesson.none', /"lesson\.none" does not exist/],
+  ['symbol that nobody can describe', 'search-words.json', 'symbols/symbol.plus', undefined, /is missing "symbol\.plus"/],
   // F. answer specifications
   ['missing check', LESSON, 'steps/5/check', undefined, /lessons\/adding\.json:\d+: does not match Lesson/],
   ['calculable mcq marked conceptual', LESSON, 'steps/1/verification', CONCEPTUAL, /#\/steps\/1: is calculable/],
