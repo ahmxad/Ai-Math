@@ -20,14 +20,16 @@ A box is ticked only after the work was checked.
   - [x] 2 Vectors, dot product, matrices. Merge `ecac17e`, gate closed in merge `a4f0a0a`.
   - [x] 3 Probability, mean, variance, distributions. Merge `514bdac`.
   - [x] 4 Derivatives, chain rule, gradients. Merge `f42658f`.
-  - [ ] Textbook: write one sample chapter, then wait for the user's approval.
   - [x] 5 Gradient descent, softmax, cross-entropy. Merge `dc83475`.
   - [ ] 6 Attention and a mini transformer
   - [ ] 7 Reading research paper notation
-- [ ] **4. Complete the app.** Map, book, decoder, progress, placement test, spaced review, XP, light
-  streak, badges, export and import, iPhone guide.
+- [ ] **4. Complete the app, with a simple interface.** Map, book, decoder, progress, placement test, spaced review, XP,
+  light streak, badges, export and import, iPhone guide. No visual polish.
 - [ ] **5. New design.** The whole interface, by the user. Notes for it: [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md).
-- [ ] **6. Release check.** Fresh audits, GitHub Pages workflow and README prepared, not pushed.
+- [ ] **6. Textbook.** One sample chapter, then wait for the user's approval. Not offered or started before this point.
+- [ ] **7. Release check.** Fresh audits, GitHub Pages workflow and README prepared, not pushed.
+
+This order is the user's decision of 2026-12-24.
 
 Coins, chests, boosters and boss battles wait until every level has passed.
 

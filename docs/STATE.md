@@ -7,8 +7,10 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 ## Now
 
 - **Stage:** 3, build the course. Levels 0 to 5 passed the whole gate.
-- **Next action:** wait for the user. Level 5 is finished and reported. The sample chapter of the textbook, levels 6 and 7 and
-  Stages 4 to 6 of [PLAN.md](../PLAN.md) are **not approved** yet. The plan has the sample chapter next.
+- **Next action:** level 6, Attention, is approved and in progress on the branch `level-6`. First three corrections in
+  level 5 through the gate, then the level. Afterwards: report and stop. Level 7 and Stages 4 to 7 of
+  [PLAN.md](../PLAN.md) are **not approved** yet.
+- **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
   read something in the form it has now. So the beginner comes last, after solver and examiner are done.
