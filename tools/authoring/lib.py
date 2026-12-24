@@ -59,7 +59,9 @@ def symbol(slug,latex,name,spoken,meaning,ex,usage,related=(),found=None):
     d={'id':'symbol.'+slug,'latex':latex,**({'foundIn':found} if found else {}),'name':name,'spokenAs':spoken,'plainMeaning':meaning,'example':{'latex':ex[0],'explanation':ex[1]},'aiUsage':usage,'relatedSymbolIds':['symbol.'+r for r in related]}
     save(f'src/content/glossary/{slug}.json',d)
 TOKEN=re.compile(r'\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S')  # as tokens in src/services/text.ts
-def tokens(f): return TOKEN.findall(f.replace('\\times 10^','\\tentimes^').replace('\\sigma^2','\\variance'))
+def tokens(f):  # as WHOLE in src/services/text.ts
+    f=re.sub(r"\\sigma(?=['(])",r'\\sigmoid',f.replace('\\times 10^','\\tentimes^').replace('\\sigma^2','\\variance'))
+    return TOKEN.findall(f.replace('\\operatorname{softmax}','\\softmax').replace('\\mathcal{B}','\\batch').replace('\\hat{y}','\\prediction'))
 def shown(o,key=''):
     if isinstance(o,str):
         if key=='latex': return [o]
