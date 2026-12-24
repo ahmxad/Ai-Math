@@ -48,6 +48,7 @@ const DOUBLE_TAP = 400;
 export function StepFrame(props: StepFrameProps) {
   const { symbols } = useContext(CurriculumContext);
   const isOver = () => props.question?.attempt.isOver() ?? true;
+  const help = () => ('help' in props.step ? props.step.help : undefined);
   const used = () => symbolsIn(formulasIn(props.step).join(' '), symbols);
   let heading!: HTMLHeadingElement;
   let button!: HTMLButtonElement;
@@ -91,11 +92,19 @@ export function StepFrame(props: StepFrameProps) {
         </h1>
         {props.picture ?? <Picture visual={props.step.visual} />}
         <div class="mt-5">{props.children}</div>
+        <Show when={help()}>
+          {text => (
+            <OnRequest label="Help me with this step">
+              <RichText text={text()} />
+            </OnRequest>
+          )}
+        </Show>
         <Show when={props.question}>
           {question => (
             <Feedback
               attempt={question().attempt}
               whyCorrect={question().whyCorrect}
+              hintWaits={help() !== undefined}
               onReveal={() => {
                 question().onReveal();
                 question().attempt.reveal();
@@ -134,7 +143,23 @@ export function StepFrame(props: StepFrameProps) {
   );
 }
 
-function Feedback(props: { readonly attempt: Attempt; readonly whyCorrect: string; readonly onReveal: () => void }) {
+/** Text that waits until the learner asks for it. */
+function OnRequest(props: { readonly label: string; readonly children: JSX.Element }) {
+  return (
+    <details class="mt-4">
+      <summary class="button button-quiet w-full cursor-pointer">{props.label}</summary>
+      <div class="mt-3">{props.children}</div>
+    </details>
+  );
+}
+
+function Feedback(props: {
+  readonly attempt: Attempt;
+  readonly whyCorrect: string;
+  /** The hint opens only when the learner asks for it. */
+  readonly hintWaits: boolean;
+  readonly onReveal: () => void;
+}) {
   let panel!: HTMLDivElement;
   const wrong = (): MistakeFeedback | undefined => {
     const grade = props.attempt.grade();
@@ -177,12 +202,11 @@ function Feedback(props: { readonly attempt: Attempt; readonly whyCorrect: strin
             <p class="mt-2">
               <RichText text={feedback().explanation} />
             </p>
-            <p class="mt-3">
-              <strong>An easy mix-up:</strong> <RichText text={feedback().misconception} />
-            </p>
-            <p class="mt-3">
-              <strong>Try this:</strong> <RichText text={feedback().hint} />
-            </p>
+            <Show when={props.hintWaits} fallback={<Hint feedback={feedback()} />}>
+              <OnRequest label="Give me a hint">
+                <Hint feedback={feedback()} />
+              </OnRequest>
+            </Show>
             <Show when={props.attempt.tries() >= TRIES_BEFORE_ANSWER}>
               <button type="button" class="button button-quiet mt-4 w-full" onClick={() => props.onReveal()}>
                 Show me the answer
@@ -192,5 +216,18 @@ function Feedback(props: { readonly attempt: Attempt; readonly whyCorrect: strin
         )}
       </Show>
     </div>
+  );
+}
+
+function Hint(props: { readonly feedback: MistakeFeedback }) {
+  return (
+    <>
+      <p class="mt-3">
+        <strong>An easy mix-up:</strong> <RichText text={props.feedback.misconception} />
+      </p>
+      <p class="mt-3">
+        <strong>Try this:</strong> <RichText text={props.feedback.hint} />
+      </p>
+    </>
   );
 }

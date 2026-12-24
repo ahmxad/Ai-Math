@@ -70,6 +70,17 @@ function questionLines(step: LessonStep): string[] {
   }
 }
 
+/** An equation is text to read, so the reviewers get it as text. */
+function equationLines({ visual }: LessonStep): string[] {
+  if (visual.kind !== 'equation') return [];
+  const { lines, letters = [], paper } = visual;
+  return [
+    ...lines.map(({ latex }) => `$$${latex}$$`),
+    ...letters.map(({ latex, meaning }) => `where $${latex}$: ${meaning}`),
+    ...(paper ? [`From: ${paper.by}, ${paper.place}, ${paper.title}, ${paper.url}`] : []),
+  ];
+}
+
 const say = ({ explanation, misconception, hint }: MistakeFeedback) =>
   `${explanation} An easy mix-up: ${misconception} Try this: ${hint}`;
 
@@ -125,7 +136,9 @@ export function sheet(lesson: Lesson, symbols: readonly SymbolEntry[], withFeedb
     `## Step ${index + 1}${isQuestion(step) ? ' (question)' : ''}`,
     step.prompt,
     `[Picture: ${step.visual.altText}${step.visual.interactive || step.type === 'slider-lab' ? ' It can be moved.' : ''}]`,
+    ...equationLines(step),
     ...questionLines(step),
+    ...(withFeedback && 'help' in step && step.help ? [`Only when the learner asks for help: ${step.help} (Mix-ups and "Try this" below also wait until asked.)`] : []),
     ...(withFeedback && isQuestion(step) ? ['After an answer the app says:', ...feedbackLines(step).map(line => `- ${line}`)] : []),
   ]);
   const ids = [lesson.introducesSymbolId, ...lesson.usesSymbolIds];
@@ -177,7 +190,7 @@ export function judge(step: LessonStep, answer: any): string | null { // any: it
 /** Every string that a learner reads as a sentence. */
 function textsIn(value: unknown, key = ''): string[] {
   if (typeof value === 'string') {
-    return ['prompt', 'body', 'explanation', 'misconception', 'hint', 'whyCorrect'].includes(key) ? [value] : [];
+    return ['prompt', 'body', 'meaning', 'help', 'explanation', 'misconception', 'hint', 'whyCorrect'].includes(key) ? [value] : [];
   }
   if (typeof value !== 'object' || value === null) return [];
   return Object.entries(value).flatMap(([name, child]) => textsIn(child, Array.isArray(value) ? key : name));

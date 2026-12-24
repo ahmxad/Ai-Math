@@ -321,6 +321,8 @@ interface StepBase {
 /** Every question says why its answer is right, after a right answer and after showing it. */
 interface QuestionBase extends StepBase {
   readonly whyCorrect: string;
+  /** Opens only when the learner asks. After a wrong answer, its hint then also waits until it is asked for. */
+  readonly help?: string;
 }
 
 /** Explanation without a question. */

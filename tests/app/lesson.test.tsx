@@ -226,3 +226,15 @@ test('a lesson that cannot be loaded says so, and can be tried again', async () 
   click('Try again');
   await expect.poll(() => text('h1')).toBe('Fixture prompt.');
 });
+
+test('help and hint of a review wait until the learner asks', () => {
+  renderApp('/lesson/extra', newProgress(now));
+  const closed = () => [...document.querySelectorAll('main details:not([open]) summary')].map(({ textContent }) => textContent);
+  expect(closed()).toEqual(['Help me with this step']);
+  click('5');
+  next();
+  // The explanation comes at once. The mix-up and the hint are behind a second request.
+  expect(status()).toContain('This is one too many.');
+  expect(closed()).toEqual(['Help me with this step', 'Give me a hint']);
+  expect(document.querySelector('[role=status] details')!.textContent).toContain('Try this:');
+});
