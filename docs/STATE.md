@@ -6,21 +6,20 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **The user chose Light** for the new look, on 2026-12-24. Stage 5B is finished. Everything about Light, also how to run the three prototypes on the
-  phone, what the reviewers said and what is still open: **[design/LIGHT.md](design/LIGHT.md)**. Read it first.
-- **Next action:** stage 5C of [PLAN.md](../PLAN.md), one perfect slice with Light. **It is not approved: ask the user before starting it, also before its branch.**
-  Start it with the question [2, −1, 4] · [3, 5, −2] = −7, because Light cannot show numbers below zero yet and the direction depends on it.
-- **Branch:** `stage-5b` holds all of this and is **not merged**. `main` ends with stage 5A (`bd1edde`). Before the merge the full check, the browser tests and
-  Lean must pass; since 5A only `prototypes/` and documents changed, nothing in `src`. The phone's Linux VM was off on the evening of 2026-12-24.
-- **The three prototypes** are `prototypes/worlds/light.ts`, `cloth.ts` and `tape.ts`: `npx vite prototypes`, `adb reverse tcp:4200 tcp:4200`, then
-  `http://localhost:4200` on the phone. Nothing in `prototypes/` ships.
+- **Stage 5C is approved and in work** on the branch `stage-5c`, since the night of 2026-12-24. The user chose Light. The slice is in `src` and works with all lessons: first load, Today,
+  course, level, unit, lesson, end of a lesson, search, plain list, and three levels of graphics. Why it is like this: the section "Stage 5C" in [DECISIONS.md](DECISIONS.md). What the look is:
+  [design/LIGHT.md](design/LIGHT.md).
+- **Next action:** see "Stage 5C: what is done and what is open" below. Stage 5D is **not approved**.
+- **Branches:** `stage-5b` and `stage-5c` are on GitHub as a backup, with the user's permission. Neither is merged. `main` ends with stage 5A (`bd1edde`).
+- **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
+  made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1840 steps. Six
-  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app does not show any of it yet. Rules, taps and
+  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows it since 5C, without the Lab and the page of goals. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
-- **The app in `src` keeps its old look until 5C.** Its lessons, answers and ids are finished and frozen.
+- **Lessons, answers and ids are finished and frozen.**
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
-- **On GitHub:** `main` up to `9e8f943`, and `authoring-tools` at `c93ebb3`, both pushed on 2026-12-24. Everything after that is only here, the design files
-  too, until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the
+- **On GitHub:** `main` up to `9e8f943`, `authoring-tools` at `c93ebb3`, and the two backup branches above. `main` after `9e8f943` is only here
+  until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the
   same files, with 65 MB of screenshots in its history: never push it.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
@@ -71,6 +70,17 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 | `npm run test:e2e` | 66 of 66: 199 s | 66 of 66: 109 s |
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
+
+## Stage 5C: what is done and what is open
+
+| Part | State |
+|---|---|
+| Glass, three levels of graphics, Automatic | Built. Measured in the phone's real Chrome, see [design/LIGHT.md](design/LIGHT.md) |
+| First load, Today, course, level, unit, lesson, end, search, plain list | Built, second version after three reviews by AI |
+| Sums of products as light and shadow | Built, 20 questions |
+| Second round of reviews | Open |
+| All checks on the last commit, Lean on the laptop | Open |
+| Judgement of the user, and a test on a phone by the user | Open. **No human has seen it yet** |
 
 ## Done
 

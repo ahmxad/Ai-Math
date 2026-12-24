@@ -26,7 +26,9 @@ Every screen and every state it can have: [SCREENS.md](SCREENS.md).
 | `Plane.tsx`, `basics.tsx` | Estimated widths of digits, 7 and 9 units each, decide which axis numbers fit | Belongs to `--text-tick` and `--font-tick`: check it when the font changes |
 | `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high, and at least 11 rem | A choice of layout |
 | `MiniTransformer.tsx` | Widths of 36 to 48 px and a height of 32 px for each entry of a table, chosen by what fits on 320 px | Check them with new fonts |
-| `ProgressCurve.tsx`, `Icon.tsx` | Line widths and radii | Own small drawings |
+| `Icon.tsx` | Line widths and radii | Own small drawings |
+| `src/world/shaders.ts`, `creature.ts`, `still.ts` | Colours of light, shadow and metal | A shader cannot read CSS. The ground and the colour of each level do come from the tokens |
+| `index.html` | Colours and font of the first load | It is on the screen before the CSS has arrived |
 
 `tests/app/pictures.test.tsx` checks positions inside a picture, such as where an arrow starts. Those tests change when the
 measures of the drawings do.

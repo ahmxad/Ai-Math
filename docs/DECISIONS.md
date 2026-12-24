@@ -181,3 +181,51 @@ Structure and test results: [design/STRUCTURE.md](design/STRUCTURE.md).
 - **Contrast is measured against the pixels behind the words.** Over a moving picture the colours in the CSS say nothing.
 - **Light is the look of the app.** The user's choice, after the three were open on their phone. Cloth had been recommended. The user gave no reason.
 - **The three share no layout on purpose.** The reviewers called the first nine "the same app with a different picture in the hole".
+
+## Stage 5C, night of 2026-12-24 to 25
+
+Decided while the user slept, always the braver choice that can be undone. All of it is on the branch `stage-5c`.
+
+**The place**
+
+- **The slice is in `src`, not in a prototype.** It works with real progress, all 178 lessons and all 36 units, so nothing has to be built twice.
+- **One idea at every distance: the right place to stand.** Each piece hangs at its own depth. From one spot the lit pieces stand exactly at their place in the formula; from
+  anywhere else they are a cloud. Every page has such a spot, and changing pages is a flight to it. `src/world/space.ts` has the calculation, and a test proves it.
+- **Each level owns the part of the formula that it teaches:** Numbers the root and the fraction bar, Functions the brackets, Vectors K and T, Chance d with k, Change "max",
+  Learning "soft", Attention Q, Papers V. A mathematician (AI) checked the sentences. "max" is the weakest link: slopes do not make softmax, they train what goes into it.
+- **A lit piece is a step that was done.** It is worked out from the saved progress. Nothing about the glass is saved, so there is no migration.
+- **The pages are `/`, `/course`, `/course/<level>`, `/course/<level>/<unit>`, `/course/<level>/<unit>/<lesson>` and `/course/list`.** `/lesson/<id>` stays the player, so old links work.
+  Lab is stage D. Search and You are on top of every page.
+- **On the first day nobody sees the formula written out.** A beginner (AI) would have closed the app there: "This is the maths I failed."
+
+**The look**
+
+- **Night is the default** for everybody who has not chosen. Day and "Same as my device" are choices. Who had chosen before keeps the choice.
+- **Colours are the colours of heat**, from ember to white to ice to violet, because a level that comes later burns hotter. No rainbow from left to right.
+- **Night adds light, day takes it away.** At night the glass burns and colours the dark behind it. By day the sun shines through it and it throws coloured shadows on plaster.
+- **The sky is light folded by glass** and not a photograph of a nebula. The first version was one, and the art director (AI) called it stock wallpaper.
+- **The creature is the lamp, and the plain lamp is gone.** It has one body from the mathematics of each level and it is the button that starts the next lesson. The lamp of the
+  prototype said nothing about where one is. It can still be seen in `prototypes/worlds/light.ts`.
+- **The eyes are two dark drops of glass.** White eyes looked stuck on.
+- **Everything that can be pressed has cut corners** (`corner-shape: bevel`). Browsers without it draw round ones.
+
+**Light that teaches**
+
+- **Only sums of products got a picture of light:** rods and their shadow on a ruler, 20 questions in the course. It works below zero: [2, −1, 4] · [3, 5, −2] ends at −7. Everything else keeps
+  its clear picture. No lesson was bent to fit the idea.
+- **2 · 5 is two rods of 5**, because lesson `groups` teaches that the first number counts the groups. The first version had it the other way round.
+- **A right answer throws its colour on the page for one second**, and its piece flies to its place above. This is the only spectacle inside a lesson.
+
+**Weak phones**
+
+- **All 1840 pieces stay at every level of graphics**, because each of them is a step of the learner. "Fewer pieces" in Simple means a third of the dust. Simple also has no refraction and no glow,
+  half the resolution, and 30 frames a second.
+- **Still is the ground floor.** The finished picture is painted first, on every device. Live glass fades in above it, and when WebGL is missing or crashes the picture is simply there.
+- **Automatic goes up once and comes down for the day.** It starts simple and looks at 36 real frames. When Full is too slow it first draws fewer pixels, then goes back to Simple and does not try
+  again until tomorrow or until "Automatic" is chosen again. Heat shows itself as slow frames; a browser tells no temperature.
+- **When nothing moves, nothing is drawn.** The creature falls asleep after 14 seconds.
+
+**First load**
+
+- **Loose glass gathers into a 0**, because the course starts from zero, and it gathers by the bytes that have really arrived. `vite.config.ts` writes the files and their sizes into `index.html`.
+- **Browser tests run at Still**, because the test browser computes live glass on the processor. `graphics.spec.ts` goes through every level, a crash and a browser without WebGL.
