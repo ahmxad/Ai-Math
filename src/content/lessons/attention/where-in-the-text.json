@@ -8,7 +8,7 @@
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
-    "lesson.close-in-meaning"
+    "lesson.waves"
   ],
   "objectives": [
     {
@@ -22,15 +22,22 @@
     {
       "id": "objective.where-in-the-text-3",
       "statement": "Say what happens when a text is too long"
+    },
+    {
+      "id": "objective.where-in-the-text-4",
+      "statement": "Read the formula of the first transformer for a place"
     }
   ],
   "introducesSymbolId": "symbol.input",
   "usesSymbolIds": [
     "symbol.brackets",
+    "symbol.cos",
     "symbol.dot",
     "symbol.equals",
     "symbol.minus",
     "symbol.plus",
+    "symbol.power",
+    "symbol.sin",
     "symbol.vector",
     "symbol.width"
   ],
@@ -1035,6 +1042,693 @@
         "rationale": "The question asks what a missing row means. Nothing else is needed."
       },
       "whyCorrect": "The table ends at place $1000$. So the program must shorten the text, or refuse it."
+    },
+    {
+      "id": "step.formula",
+      "type": "story",
+      "prompt": "The formula of the first transformer",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: PE sub the pair pos, 2 i equals the sine of pos over 10000 to the power of 2 i over d sub model. Then: PE sub open bracket the pair pos, 2 i plus 1 close bracket equals the cosine of pos over 10000 to the power of 2 i over d sub model.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\text{PE}_{(\\text{pos}, 2i)} ="
+          },
+          {
+            "latex": "\\quad \\sin(\\text{pos} / 10000^{2i/d_{\\text{model}}})"
+          },
+          {
+            "latex": "\\text{PE}_{(\\text{pos}, 2i+1)} ="
+          },
+          {
+            "latex": "\\quad \\cos(\\text{pos} / 10000^{2i/d_{\\text{model}}})"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "\\text{pos}",
+            "meaning": "the place in the text"
+          },
+          {
+            "latex": "i",
+            "meaning": "the number of a pair of entries, from $0$ on"
+          },
+          {
+            "latex": "d_{\\text{model}}",
+            "meaning": "the width $d$"
+          }
+        ],
+        "paper": {
+          "title": "Attention Is All You Need",
+          "by": "Vaswani et al., 2017",
+          "place": "section 3.5",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      },
+      "body": [
+        "Each entry is the height of a wave. PE is short for “positional encoding”, the vector of a place.",
+        "Entries and places are counted from $0$ here. The entries $0$, $2$, $4$ use the sine. The entries $1$, $3$, $5$ use the cosine.",
+        "The number below “pos” makes the later waves slower. With $d = 4$ it is $1$ for the first pair and $100$ for the second pair."
+      ]
+    },
+    {
+      "id": "step.place-zero",
+      "type": "mcq",
+      "prompt": "Use the formula with $d = 4$. Which vector belongs to place $0$, the first place?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The four entries for a place: the sine of pos over 1, the cosine of pos over 1, the sine of pos over 100, the cosine of pos over 100.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\sin(\\text{pos} / 1), \\; \\cos(\\text{pos} / 1),"
+          },
+          {
+            "latex": "\\sin(\\text{pos} / 100), \\; \\cos(\\text{pos} / 100)"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "\\text{pos}",
+            "meaning": "the place in the text, counted from $0$"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "zeros",
+          "label": "$[0, 0, 0, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The cosine of $0$ is not $0$.",
+            "misconception": "You may have thought that $0$ always gives $0$.",
+            "hint": "At which height does the cosine start?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[0, 1, 0, 1]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "turned",
+          "label": "$[1, 0, 1, 0]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the sine and the cosine have changed places.",
+            "misconception": "You may have mixed up which wave comes first.",
+            "hint": "Which wave does entry $0$ use?"
+          }
+        },
+        {
+          "id": "count",
+          "label": "$[0, 1, 2, 3]$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the numbers of the entries, not the heights.",
+            "misconception": "You may have written down the places of the entries.",
+            "hint": "What is the sine of $0$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "sin",
+                    "arg": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "cos",
+                    "arg": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "sin",
+                    "arg": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "cos",
+                    "arg": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 0,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 0,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "pow",
+                    "base": {
+                      "op": "var",
+                      "name": "t"
+                    },
+                    "exponent": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "$0$ divided by any number is $0$. So every sine is $\\sin(0) = 0$, and every cosine is $\\cos(0) = 1$."
     },
     {
       "id": "step.so-far",

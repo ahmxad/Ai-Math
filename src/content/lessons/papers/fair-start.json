@@ -1,0 +1,670 @@
+{
+  "id": "lesson.fair-start",
+  "unitId": "unit.papers",
+  "nodeId": "node.fair-start",
+  "metadata": {
+    "title": "A fair start",
+    "summary": "A memory that begins at 0 is too small at first.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.memory-of-squares"
+  ],
+  "objectives": [
+    {
+      "id": "objective.fair-start-1",
+      "statement": "Say why a new memory is too small"
+    },
+    {
+      "id": "objective.fair-start-2",
+      "statement": "Correct a memory that started at zero"
+    },
+    {
+      "id": "objective.fair-start-3",
+      "statement": "Say when the correction stops to matter"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.beta",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.index",
+    "symbol.marks",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.power",
+    "symbol.root"
+  ],
+  "aiApplications": [
+    {
+      "title": "The first moves of a training",
+      "explanation": "Adam divides by the root of the memory of squares. With $\\beta = 0.999$ this memory is much too small at first. Without the correction, the first moves would be too large.",
+      "example": "Take the slope $1$. Without the corrections, $m_1$ is $0.1$ and $v_1$ is $0.001$. Then $\\frac{0.1}{\\sqrt{0.001}}$ is about $3.2$. With both corrections it is $1$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.fair-start"
+  ],
+  "steps": [
+    {
+      "id": "step.slow-start",
+      "type": "story",
+      "prompt": "The memory starts at 0",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve that climbs from 0 towards 5, but slowly. Dots after the moves 1, 2 and 3 sit at 0.5, 0.95 and 1.36.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                },
+                {
+                  "op": "sub",
+                  "left": {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  "right": {
+                    "op": "pow",
+                    "base": {
+                      "op": "rat",
+                      "num": 9,
+                      "den": 10
+                    },
+                    "exponent": {
+                      "op": "var",
+                      "name": "t"
+                    }
+                  }
+                }
+              ]
+            },
+            "label": "$m_t$"
+          }
+        ],
+        "variable": "t",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 6
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 0.5
+          },
+          {
+            "x": 2,
+            "y": 0.95
+          },
+          {
+            "x": 3,
+            "y": 1.355
+          }
+        ]
+      },
+      "body": [
+        "Before the first move there is no slope yet. So both memories start at $0$.",
+        "Say every slope is $5$, and $\\beta = 0.9$. The memory should be $5$. But after the first move it is only $0.5$.",
+        "It climbs slowly. At first it is far too small."
+      ]
+    },
+    {
+      "id": "step.share",
+      "type": "story",
+      "prompt": "Only a small share is filled",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m sub 1 equals 0.9 times 0 plus 0.1 times 5 equals 0.5.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "m_1 = 0.9 \\cdot 0 + 0.1 \\cdot 5 = 0.5"
+          }
+        ]
+      },
+      "body": [
+        "Look at the first move. Nine tenths belong to the old value, and that is $0$. Only one tenth belongs to the slope.",
+        "So the memory holds only a tenth of what it should."
+      ]
+    },
+    {
+      "id": "step.first",
+      "type": "fill-number",
+      "prompt": "$\\beta = 0.8$. A memory starts at $0$, and the first slope is $10$. What is $m_1$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here the slope got the large share.",
+            "misconception": "You may have multiplied the slope by $\\beta$.",
+            "hint": "Which share belongs to the new slope?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the slope itself.",
+            "misconception": "You may have thought that the memory takes over the first slope.",
+            "hint": "Which share belongs to the new slope?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$5$ is the plain mean of $0$ and $10$.",
+            "misconception": "You may have given both the same share.",
+            "hint": "How large is $1 - 0.8$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the first memory.",
+        "misconception": "The old value is $0$, but it still has its share.",
+        "hint": "Work out $1 - 0.8$. Then multiply the slope by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 5
+            },
+            {
+              "op": "rat",
+              "num": 10,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The old value gives $0.8 \\cdot 0 = 0$, and the slope gives $0.2 \\cdot 10 = 2$."
+    },
+    {
+      "id": "step.divide",
+      "type": "story",
+      "prompt": "Divide by the share",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: 0.5 over 0.1 equals 5.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\frac{0.5}{0.1} = 5"
+          }
+        ]
+      },
+      "body": [
+        "The memory $0.5$ holds a tenth of the slope. So divide it by $0.1$. You get $5$, the slope itself.",
+        "This is called the correction. It does not change $m$. The corrected value is only used for the move."
+      ]
+    },
+    {
+      "id": "step.back",
+      "type": "fill-number",
+      "prompt": "$\\beta = 0.75$. After the first move the memory is $m_1 = 2$. What is the corrected value?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 267,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "Here $2$ was divided by $0.75$, the share of the old value.",
+            "misconception": "You may have divided by $\\beta$.",
+            "hint": "Which share belongs to the first slope?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$0.5$ is smaller than the memory. But the memory was too small.",
+            "misconception": "You may have multiplied by the share.",
+            "hint": "Should the corrected value be larger or smaller than $2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$1.5$ is $2 \\cdot 0.75$.",
+            "misconception": "You may have multiplied by $\\beta$.",
+            "hint": "Should the corrected value be larger or smaller than $2$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the corrected value.",
+        "misconception": "The first slope has only a small share in $m_1$.",
+        "hint": "Work out $1 - 0.75$. Then divide $2$ by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 3,
+              "den": 4
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The slope has the share $1 - 0.75 = 0.25$. $2$ divided by $0.25$ is $8$."
+    },
+    {
+      "id": "step.more-moves",
+      "type": "story",
+      "prompt": "After more moves",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t equals m sub t over 1 minus beta to the power of t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta^t}"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "\\beta^t",
+            "meaning": "$\\beta$ to the power of $t$: here the small $t$ is a power"
+          },
+          {
+            "latex": "\\hat{m}_t",
+            "meaning": "the corrected memory"
+          }
+        ]
+      },
+      "body": [
+        "The second move keeps $0.9$ of the first share and adds $0.1$. Now the slopes have $0.09 + 0.1 = 0.19$. That is $1 - 0.9^2$.",
+        "After $t$ moves their share is $1 - \\beta^t$. So divide by it. The hat means “corrected” here."
+      ]
+    },
+    {
+      "id": "step.correct",
+      "type": "fill-number",
+      "prompt": "$\\beta = 0.5$, and after two moves $m_2 = 3$. What is the corrected value $\\hat{m}_2$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t equals m sub t over 1 minus beta to the power of t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta^t}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That would be the correction after one move.",
+            "misconception": "You may have divided by $1 - \\beta$.",
+            "hint": "What is $\\beta^2$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Here $3$ was divided by $\\beta^2$.",
+            "misconception": "You may have forgotten the $1 - {}$ below the line.",
+            "hint": "What is $1 - 0.25$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "Here $3$ was multiplied by the share.",
+            "misconception": "You may have turned the fraction around.",
+            "hint": "Should the corrected value be larger or smaller than $3$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the corrected value.",
+        "misconception": "The small $t$ is a power here.",
+        "hint": "Work out $\\beta^2$, then $1 - \\beta^2$. Divide $3$ by it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "right": {
+            "op": "sub",
+            "left": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            "right": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 1,
+                "den": 2
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$1 - 0.25$ is $0.75$, and $3$ divided by $0.75$ is $4$."
+    },
+    {
+      "id": "step.fades",
+      "type": "story",
+      "prompt": "Later it hardly matters",
+      "visual": {
+        "kind": "function-graph",
+        "altText": "A curve that climbs from 0 and comes close to 1. At 10 moves it is at about 0.65, at 40 moves it is almost at 1.",
+        "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              "right": {
+                "op": "pow",
+                "base": {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 10
+                },
+                "exponent": {
+                  "op": "var",
+                  "name": "t"
+                }
+              }
+            },
+            "label": "$1 - 0.9^t$"
+          }
+        ],
+        "variable": "t",
+        "x": {
+          "min": 0,
+          "max": 50
+        },
+        "y": {
+          "min": 0,
+          "max": 1.2
+        }
+      },
+      "body": [
+        "The curve shows the share of all slopes for $\\beta = 0.9$. After $10$ moves it is about $0.65$. After $50$ moves it is above $0.99$.",
+        "Dividing by almost $1$ changes almost nothing. So the correction is only needed at the start."
+      ]
+    },
+    {
+      "id": "step.later",
+      "type": "mcq",
+      "prompt": "What does the correction do after a thousand moves, with $\\beta = 0.9$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: m hat sub t equals m sub t over 1 minus beta to the power of t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta^t}"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "ten",
+          "label": "It makes the value ten times larger.",
+          "correct": false,
+          "feedback": {
+            "explanation": "That was true for the first move.",
+            "misconception": "You may have thought that $t$ is a label.",
+            "hint": "What happens to $0.9^t$ when $t$ is large?"
+          }
+        },
+        {
+          "id": "zero",
+          "label": "It makes the value almost $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The part below the line does not get large.",
+            "misconception": "You may have thought of $\\beta^t$ alone.",
+            "hint": "What happens to $1 - 0.9^t$ when $t$ is large?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "It leaves the value almost as it is.",
+          "correct": true
+        },
+        {
+          "id": "endless",
+          "label": "It makes the value larger without end.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the part below the line would have to come close to $0$.",
+            "misconception": "You may have mixed up $\\beta^t$ and $1 - \\beta^t$.",
+            "hint": "What happens to $1 - 0.9^t$ when $t$ is large?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the direction of a change with a large t, not for a number."
+      },
+      "whyCorrect": "$0.9^t$ is almost $0$ then, so the value is divided by almost $1$."
+    },
+    {
+      "id": "step.squares",
+      "type": "fill-number",
+      "prompt": "The memory of squares is corrected in the same way, with its own $\\beta$. Here $\\beta = 0.999$. By which number is $v_1$ divided after the first move?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: v hat sub t equals v sub t over 1 minus beta to the power of t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\hat{v}_t = \\frac{v_t}{1 - \\beta^t}"
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 1000
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 999,
+            "den": 1000
+          },
+          "feedback": {
+            "explanation": "$0.999$ is $\\beta$, the share of the old value.",
+            "misconception": "You may have left out the $1 - {}$.",
+            "hint": "What stands below the line?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 100
+          },
+          "feedback": {
+            "explanation": "One zero is missing after the point.",
+            "misconception": "You may have counted the nines as two.",
+            "hint": "What is $0.999 + 0.001$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "That is the number for $\\beta = 0.9$.",
+            "misconception": "You may have used the other $\\beta$.",
+            "hint": "What is $1 - 0.999$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number below the line.",
+        "misconception": "After the first move, $t$ is $1$.",
+        "hint": "Work out $1 - 0.999^1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sub",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "rat",
+            "num": 999,
+            "den": 1000
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 1000
+        }
+      },
+      "whyCorrect": "$0.999^1$ is $0.999$, and $1 - 0.999$ is $0.001$. So $v_1$ becomes a thousand times larger."
+    }
+  ]
+}
