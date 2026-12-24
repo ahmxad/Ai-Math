@@ -7,17 +7,13 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 ## Now
 
 - **Stage:** 3, build the course. Levels 0 to 6 passed the whole gate.
-- **In work:** level 7, the last one, approved by the user, on the branch `level-7`. **Not merged, and no part of its gate is done.**
-  - Done: the fixes of the Low points of level 6, the list in [PAPER-NOTATION.md](PAPER-NOTATION.md), the picture `equation`, help on
-    request, the spoken forms, and lessons 1 to 24 of the table in [CURRICULUM.md](CURRICULUM.md) (up to `read-a-loss`), as first drafts.
-  - Missing lessons: `memory-of-slopes`, `memory-of-squares`, `read-adam`, `read-a-reward`, `review-papers`. The last one uses `help` in
-    every question. Its small numbers: $\bar{\alpha}_t = 0.64$, so the roots are $0.8$ and $0.6$.
-  - Then the gate for all 29 lessons: solver, examiner, wrong methods, screenshots in both themes, and a fresh beginner last.
-  - The second round of level 6 fixes (6a3db6b) changed five lessons after their review: `query-and-key`, `several-heads`, `side-by-side`,
-    `keep-and-correct`, `one-block`. They need all three reviewers again. `npm run check:reviews` lists every step.
-  - Not run yet for this branch: `check:methods`, the full check, the browser tests and Lean.
+- **In work:** level 7, the last one, approved by the user, on the branch `level-7`. **Not merged.**
+  - Done: all 29 lessons; the first round of solver, teacher and two examiners, with every Critical and High finding and all but one Medium fixed;
+    `check:methods` is green. Medium, left on purpose: `memory-of-squares` has a second idea, the correction at the start.
+  - To do: a second solver and examiner for the 44 changed questions, screenshots in both themes, a fresh beginner for level 7 and the five
+    changed lessons of level 6 (`query-and-key`, `several-heads`, `side-by-side`, `keep-and-correct`, `one-block`), then the full check, the browser tests and Lean.
 - **For the user, not added:** two gaps in earlier levels, the identity matrix and the curves of sine and cosine, see PAPER-NOTATION.md.
-- **Next action:** write the five missing lessons, then the gate. Stages 4 to 7 of [PLAN.md](../PLAN.md) are **not approved** yet.
+- **Next action:** finish the gate of level 7, see above. Stages 4 to 7 of [PLAN.md](../PLAN.md) are **not approved** yet.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The interface is redesigned at the end** (Stage 5). Until then nothing is polished: see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
@@ -28,7 +24,8 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Work that is not in `main`:** the branch `authoring-tools`, with the scripts that write the lessons from a
   short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
-  committing it. Read its README first.
+  committing it. Read its README first. **The scripts of levels 0, 2 and 3 are older than 15 of their lessons:
+  running them undoes corrections. Change the JSON there, and look at `git status` after every run.**
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md); and whether boss battles may become optional in `validate:content:strict`, which fails without them.
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
