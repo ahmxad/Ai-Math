@@ -9,9 +9,9 @@
  *     compares the answers of the solver with the answer key
  *   npm run gate -- record <commit> <solver|examiner|beginner> "<what was found>" <lesson-slug[:steps][=result] ...>
  *     saves a finished review in docs/reviews, such as: record 1a2b3c4 examiner "One Low" machine:3,5 machine:7=low
- *     without steps: all questions. The result is good, low, medium, high or critical, and good when left out
+ *     without steps: the whole lesson. The result is good, low, medium, high or critical, and good when left out
  *   npm run check:reviews
- *     lists every question that changed since its last review, and fails while there is one
+ *     lists every question, and for the beginner every text, that changed since its last review, and fails while there is one
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -207,9 +207,9 @@ export function warnings(lesson: Lesson): string[] {
   return found;
 }
 
-/** Who must have read every question in the form it has now. A beginner reads whole lessons. */
-const REQUIRED = ['solver', 'examiner'] as const;
-const REVIEWERS = [...REQUIRED, 'beginner'];
+/** Who must have read every lesson in the form it has now. */
+const REVIEWERS = ['solver', 'examiner', 'beginner'] as const;
+type Reviewer = (typeof REVIEWERS)[number];
 /** A question with a finding above Medium needs a change, and then a new review. */
 const PASSING = ['good', 'low', 'medium'];
 const RESULTS = [...PASSING, 'high', 'critical'];
@@ -221,32 +221,44 @@ export interface Review {
   readonly commit: string;
   readonly reviewer: string;
   readonly found: string;
-  /** By lesson slug, then step id. `version` stands for the whole step: any change to it gives another one. */
+  /** By lesson slug, then step id or `page`. `version` stands for the whole text: any change to it gives another one. */
   readonly lessons: Readonly<Record<string, Readonly<Record<string, { readonly version: string; readonly result: string }>>>>;
 }
 
 /** The machines that run the checks may have no Git, so a record holds this besides the commit. */
-export const versionOf = (step: LessonStep) => createHash('sha256').update(JSON.stringify(step)).digest('hex').slice(0, 12);
+const versionOf = (content: unknown) => createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 12);
 
-/** Every question that no solver or no examiner has read as it is now, oldest review first in `reviews`. */
-export function unreviewed(lessons: readonly Lesson[], reviews: readonly Review[]): string[] {
+/**
+ * What a reviewer has to read. Solver and examiner: every question. The beginner: every step, and as `page` the
+ * title, the last page and the help for the new symbol, so that no change of wording is missed.
+ */
+export function partsFor(reviewer: Reviewer, { steps, ...lesson }: Lesson, symbols: readonly SymbolEntry[]) {
+  const read = steps.flatMap((step, index) =>
+    reviewer === 'beginner' || isQuestion(step) ? [{ id: step.id as string, name: `step ${index + 1} (${step.id})`, version: versionOf(step) }] : [],
+  );
+  if (reviewer !== 'beginner') return read;
+  const symbol = symbols.find(({ id }) => id === lesson.introducesSymbolId) ?? null;
+  return [...read, { id: 'page', name: 'title, last page or new symbol', version: versionOf([lesson.metadata, lesson.objectives, lesson.aiApplications, symbol]) }];
+}
+
+/** Everything that a solver, examiner or beginner has not read as it is now, oldest review first in `reviews`. */
+export function unreviewed(lessons: readonly Lesson[], reviews: readonly Review[], symbols: readonly SymbolEntry[]): string[] {
   return lessons.flatMap(lesson => {
     const slug = lesson.id.replace('lesson.', '');
-    return lesson.steps.flatMap((step, index) => {
-      if (!isQuestion(step)) return [];
-      return REQUIRED.flatMap(reviewer => {
-        const own = reviews.filter(review => review.reviewer === reviewer && review.lessons[slug]?.[step.id]);
-        const last = own.findLast(review => review.lessons[slug]![step.id]!.version === versionOf(step));
-        const result = last?.lessons[slug]![step.id]!.result;
+    return REVIEWERS.flatMap(reviewer =>
+      partsFor(reviewer, lesson, symbols).flatMap(({ id, name, version }) => {
+        const own = reviews.filter(review => review.reviewer === reviewer && review.lessons[slug]?.[id]);
+        const last = own.findLast(review => review.lessons[slug]![id]!.version === version);
+        const result = last?.lessons[slug]![id]!.result;
         if (result && PASSING.includes(result)) return [];
         const why = last
           ? `the ${reviewer} of ${last.commit} left a finding: ${result}`
           : own.length > 0
             ? `changed since the last ${reviewer} read it in ${own.at(-1)!.commit}`
             : `no ${reviewer} has read it`;
-        return [`${slug}, step ${index + 1} (${step.id}): ${why}`];
-      });
-    });
+        return [`${slug}, ${name}: ${why}`];
+      }),
+    );
   });
 }
 
@@ -285,7 +297,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`${lesson.id}: ${lesson.steps.filter(isQuestion).length - mismatches.length} answers match, ${mismatches.length} differ`);
     if (mismatches.length > 0) process.exitCode = 1;
   } else if (command === 'record' && args.length > 3) {
-    const [commit, reviewer, found, ...parts] = args as [string, string, string, ...string[]];
+    const [commit, reviewer, found, ...parts] = args as [string, Reviewer, string, ...string[]];
     if (!REVIEWERS.includes(reviewer)) throw new Error(`The reviewer is ${REVIEWERS.join(', ')}, not ${reviewer}`);
     const git = (...of: string[]) => execFileSync('git', of, { encoding: 'utf8' });
     const paths = readdirSync('src/content/lessons', { recursive: true, encoding: 'utf8' });
@@ -296,12 +308,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const path = paths.find(path => path.split('/').at(-1) === `${slug}.json`);
       if (!slug || !path) throw new Error(`There is no lesson in ${part}`);
       const lesson = JSON.parse(git('show', `${commit}:src/content/lessons/${path}`)) as Lesson;
-      const numbers = steps?.split(',').map(Number) ?? lesson.steps.flatMap((step, index) => (isQuestion(step) ? [index + 1] : []));
-      for (const number of numbers) {
-        const step = lesson.steps[number - 1];
-        if (!step || !isQuestion(step)) throw new Error(`${slug}, step ${number} is not a question`);
-        (reviewed[slug] ??= {})[step.id] = { version: versionOf(step), result };
-      }
+      const symbol = lesson.introducesSymbolId?.replace('symbol.', '');
+      const symbols = symbol ? [JSON.parse(git('show', `${commit}:src/content/glossary/${symbol}.json`)) as SymbolEntry] : [];
+      const all = partsFor(reviewer, lesson, symbols);
+      const read = steps?.split(',').map(number => {
+        const part = all.find(({ id }) => id === lesson.steps[Number(number) - 1]?.id);
+        if (!part) throw new Error(`${slug}, step ${number} is not for the ${reviewer}`);
+        return part;
+      });
+      for (const { id, version } of read ?? all) (reviewed[slug] ??= {})[id] = { version, result };
     }
     const number = String(readdirSync(REVIEWS).filter(name => name.endsWith('.json')).length + 1).padStart(3, '0');
     const review: Review = {
@@ -319,10 +334,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       .filter(name => name.endsWith('.json'))
       .sort()
       .map(name => JSON.parse(readFileSync(join(REVIEWS, name), 'utf8')) as Review);
-    const open = unreviewed(lessons, reviews);
+    const open = unreviewed(lessons, reviews, read<SymbolEntry>('glossary'));
     for (const problem of open) console.error(problem);
     const total = lessons.flatMap(({ steps }) => steps.filter(isQuestion)).length;
-    console.log(`${reviews.length} reviews, ${total} questions, ${open.length} missing reviews`);
+    console.log(`${reviews.length} reviews, ${total} questions, ${lessons.length} lessons, ${open.length} missing reviews`);
     if (open.length > 0) process.exitCode = 1;
   } else {
     console.error('Usage: npm run gate -- sheets, compare, record or reviews. See the top of scripts/gate.ts');

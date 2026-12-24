@@ -103,7 +103,7 @@ table with these rows and the evidence for each: the command and its result, or 
 | 4 | Mathematics, AI claims and this standard | A fresh **examiner** gets the lesson, its book section and symbols, and the screenshots |
 | 5 | Pictures match the text | The session looks at every step at 390 px, light and dark: `npm run screenshots` |
 | 6 | No wrong method gives the right answer | `npm run check:methods`, part of `npm run check` |
-| 7 | No question changed after its last review | `npm run check:reviews`, part of `npm run check` |
+| 7 | Solver and examiner have read every question as it is now, and a beginner every text | `npm run check:reviews`, part of `npm run check` |
 
 `npm run gate -- sheets <folder> <slug ...>` writes the sheets for 2 and 3 and points out long sentences
 and guessable choices.
@@ -122,8 +122,12 @@ After every review, save it at once, before you fix anything:
 the lessons as the reviewer read them, so commit on the branch first. The result of a question is `good`, `low`,
 `medium`, `high` or `critical`. Each record is a file in [reviews](reviews/README.md), and is never changed afterwards.
 
-`npm run check:reviews` lists every question that no solver or no examiner has read in the form it has now, or
-that still has a High or Critical finding. While the list is not empty, the gate is closed to a merge.
+`npm run check:reviews` lists every question that no solver or no examiner has read in the form it has now, and every
+text that no beginner has: each step, also a story, the title, the last page and the help for the new symbol. It also lists
+what still has a High or Critical finding. While the list is not empty, the gate is closed to a merge.
+
+So the beginner comes last, after the solver and the examiner found nothing more to change. If the beginner's findings change
+the wording, a fresh beginner reads those lessons again. What is Low by then stays, and is recorded in [STATE.md](STATE.md).
 
 ### Wrong methods
 

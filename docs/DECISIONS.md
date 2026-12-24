@@ -85,3 +85,7 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   was only started is not carried over, because its steps do not exist any more.
 - **ReLU at 0, the sigmoid and softmax wait for level 5.** Level 4 gives only the rules that their slopes are made of.
 - **The prediction of a small network is called z in level 4**, because p is a chance and y the output of any function.
+- **Bayes' rule got a short lesson of its own** (the user's decision), after `word-after-word`. It uses the rule for "both" once in each
+  direction. No released id changed; only `drawing` has a new lesson before it, and whoever finished it keeps it.
+- **A beginner must have read the final wording too** (the user's decision). `check:reviews` asks for all three reviewers. For the beginner it
+  also compares the title, the goals, the last page and the entry of a new symbol, because the beginner reads them.

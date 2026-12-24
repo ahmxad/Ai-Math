@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { judge, sheet, unreviewed, versionOf, warnings, type Review } from '../../scripts/gate.ts';
-import type { Lesson } from '../../src/contracts/curriculum.ts';
+import { judge, sheet, partsFor, unreviewed, warnings, type Review } from '../../scripts/gate.ts';
+import type { Lesson, SymbolEntry } from '../../src/contracts/curriculum.ts';
 
 const lesson: Lesson = JSON.parse(readFileSync('tests/fixtures/content/valid/lessons/adding.json', 'utf8'));
 const step = (type: string) => lesson.steps.find(step => step.type === type)!;
@@ -45,27 +45,42 @@ test('long sentences and guessable choices are pointed out', () => {
   expect(warnings(long)).toEqual([expect.stringContaining('21 words'), 'fewer than four questions']);
 });
 
-test('a question needs a solver and an examiner, again after any change, and no open High finding', () => {
-  const one = { ...lesson, steps: [step('mcq')] } as unknown as Lesson;
+test('a lesson needs all three reviewers, again after any change, and no open High finding', () => {
+  const one = { ...lesson, steps: [step('mcq')], introducesSymbolId: null } as unknown as Lesson;
   const { id } = one.steps[0]!;
-  const review = (reviewer: string, result: string, of = one): Review => ({
+  const slug = one.id.replace('lesson.', '');
+  const review = (reviewer: 'solver' | 'examiner' | 'beginner', result: string, of = one): Review => ({
     date: '2026-01-31',
     commit: 'abc1234',
     reviewer,
     found: '',
-    lessons: { [one.id.replace('lesson.', '')]: { [id]: { version: versionOf(of.steps[0]!), result } } },
+    lessons: { [slug]: Object.fromEntries(partsFor(reviewer, of, []).map(part => [part.id, { version: part.version, result }])) },
   });
-  const both = [review('solver', 'good'), review('examiner', 'low')];
-  expect(unreviewed([one], both)).toEqual([]);
-  expect(unreviewed([one], [both[0]!, review('beginner', 'good')])).toEqual([expect.stringContaining('no examiner has read it')]);
+  const missing = (reviews: Review[], of = one) => unreviewed([of], reviews, []);
+  const all = [review('solver', 'good'), review('examiner', 'low'), review('beginner', 'medium')];
+  expect(missing(all)).toEqual([]);
+  expect(missing([all[0]!, all[2]!])).toEqual([expect.stringContaining('no examiner has read it')]);
 
   const changed = { ...one, steps: [{ ...one.steps[0]!, whyCorrect: 'Changed.' }] } as unknown as Lesson;
-  const isChanged = ['solver', 'examiner'].map(name => expect.stringContaining(`changed since the last ${name} read it in abc1234`));
-  expect(unreviewed([changed], both)).toEqual(isChanged);
-  expect(unreviewed([changed], [...both, review('solver', 'good', changed), review('examiner', 'good', changed)])).toEqual([]);
+  const isChanged = ['solver', 'examiner', 'beginner'].map(name => expect.stringContaining(`${id}): changed since the last ${name} read it in abc1234`));
+  expect(missing(all, changed)).toEqual(isChanged);
+  expect(missing([...all, ...(['solver', 'examiner', 'beginner'] as const).map(name => review(name, 'good', changed))], changed)).toEqual([]);
 
   for (const result of ['high', 'critical', 'hihg']) {
-    expect(unreviewed([one], [...both, review('examiner', result)])).toEqual([expect.stringContaining(`left a finding: ${result}`)]);
+    expect(missing([...all, review('examiner', result)])).toEqual([expect.stringContaining(`left a finding: ${result}`)]);
   }
-  expect(unreviewed([one], [...both, review('examiner', 'high'), review('examiner', 'good')])).toEqual([]);
+  expect(missing([...all, review('examiner', 'high'), review('examiner', 'good')])).toEqual([]);
+});
+
+test('the beginner must read every change of wording, also in a story, on the last page and in the help for a new symbol', () => {
+  const story = { ...step('story'), body: ['Changed.'] };
+  const symbol = { id: 'symbol.plus', plainMeaning: 'Together.' } as unknown as SymbolEntry;
+  const one = { ...lesson, steps: [step('story')], introducesSymbolId: symbol.id } as unknown as Lesson;
+  const lessons = { [one.id.replace('lesson.', '')]: Object.fromEntries(partsFor('beginner', one, [symbol]).map(({ id, version }) => [id, { version, result: 'good' }])) };
+  const missing = (of: Lesson, help = symbol) => unreviewed([of], [{ date: '', commit: 'abc1234', reviewer: 'beginner', found: '', lessons }], [help]);
+  expect(missing(one)).toEqual([]);
+  expect(missing({ ...one, steps: [story] } as unknown as Lesson)).toEqual([expect.stringContaining(`${story.id}): changed since`)]);
+  const page = [expect.stringContaining('last page or new symbol: changed since')];
+  expect(missing({ ...one, metadata: { ...one.metadata, title: 'Changed' } })).toEqual(page);
+  expect(missing(one, { ...symbol, plainMeaning: 'Changed.' })).toEqual(page);
 });

@@ -16,6 +16,7 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 | write or change content | [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
 | write an answer key | [docs/MATH-VERIFICATION.md](docs/MATH-VERIFICATION.md) |
 | state a general theorem | [docs/FORMAL-VERIFICATION.md](docs/FORMAL-VERIFICATION.md) |
+| change how something looks | [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md) |
 | start a subagent or merge a branch | [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md) |
 | change a dependency | [docs/dependency-compatibility.md](docs/dependency-compatibility.md) |
 
@@ -108,6 +109,11 @@ Also:
 - No new dependency without a reason recorded in `docs/dependency-compatibility.md`. Versions
   are exact. Never use `--force` or `--legacy-peer-deps`.
 - No React, SolidStart, state-management library, UI kit or backend.
+- The whole interface is redesigned at the end of the project. Until then no visual polish: fix only what is broken,
+  unreadable or inaccessible. Note other problems in [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md), and leave them.
+- Logic and lesson data know nothing about looks. Colours, fonts, spacing and sizes come from the tokens in
+  `src/styles/index.css`, also inside pictures. List every exception in `docs/REDESIGN-NOTES.md`.
+- Tests find elements by role, label or `data-testid`, never by a CSS class.
 - No console errors, warnings or Solid diagnostics. Fix the cause; never silence the message.
 - Never report a check as passed unless you ran it and saw it pass.
 

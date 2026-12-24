@@ -59,8 +59,9 @@ when the longer sections are written. Add a line when a lesson leaves something 
 | How likely? | Two ways to read a chance: a share of many cases, and how sure somebody is |
 | Shares of one | "Or" when both can happen: P(A or B) = P(A) + P(B) − P(A, B) |
 | Both at once | Independent in pairs and all together; how many answers a model needs until one is right |
-| When we know | Turning a condition around (Bayes' rule), and how common the illness is |
+| When we know | Two conditions at once: P(A given B and C) |
 | Word after word | The chain rule of chance for three and more things; perplexity |
+| Bayes' rule | P(B) as a sum over all cases; several signs one after the other; “likelihood”, “prior” and “posterior” in papers; naive Bayes |
 | Draw one | How a random number is made; temperature, top-k and top-p; the law of large numbers |
 | The balance point | Mean and median; a moving mean |
 | What to expect | Why the mean of a sum is the sum of the means, also without independence; f of a mean against the mean of f |

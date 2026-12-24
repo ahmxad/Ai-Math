@@ -11,7 +11,7 @@ export function Book() {
   return (
     <>
       <Title page="Book" />
-      <h1 class="text-[2rem]">Book</h1>
+      <h1 class="text-title">Book</h1>
       <p class="mt-2 text-muted">What each lesson teaches, in short. Open one to look something up.</p>
       <For each={chapters}>
         {chapter => (

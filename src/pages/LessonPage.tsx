@@ -48,7 +48,7 @@ function LoadedLesson(props: { readonly info: LessonInfo }) {
 function Unavailable(props: { readonly onRetry: () => void }) {
   return (
     <main class="mx-auto max-w-xl px-5 pt-10">
-      <h1 class="text-[2rem]">This lesson is not on your device yet</h1>
+      <h1 class="text-title">This lesson is not on your device yet</h1>
       <p class="mt-2">
         It could not be loaded just now. Your progress is safe. Connect to the internet once, and every lesson will work
         without it afterwards.
@@ -137,7 +137,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
   return (
     <main class="flex-1 px-5 pt-4 pb-10">
       <ProgressCurve share={lessons.filter(isDone).length / lessons.length} />
-      <h1 ref={heading} tabindex="-1" class="mt-4 text-[2rem]">
+      <h1 ref={heading} tabindex="-1" class="mt-4 text-title">
         Lesson finished
       </h1>
       <Show when={answers().length > 0}>

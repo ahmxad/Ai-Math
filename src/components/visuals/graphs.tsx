@@ -75,7 +75,7 @@ export function CoordinatePlane(props: PictureProps<'coordinate-plane'>) {
                 .join(' ')}
               fill="none"
               stroke="var(--color-series-1)"
-              stroke-width="3"
+              stroke-width="var(--stroke-curve)"
             />
           </Show>
           <For each={points()} keyed={false}>
@@ -194,7 +194,7 @@ function Arrow(props: {
         points={props.isMovable ? `${props.from} ${props.to[0]},${props.from[1]} ${props.to}` : ''}
         fill="none"
         stroke="var(--color-muted)"
-        stroke-width="2"
+        stroke-width="var(--stroke-help)"
         stroke-dasharray="3 4"
       />
       <line
@@ -203,14 +203,15 @@ function Arrow(props: {
         x2={props.from[0] + (props.to[0] - props.from[0]) * shaft()}
         y2={props.from[1] + (props.to[1] - props.from[1]) * shaft()}
         stroke={series(props.index).stroke}
-        stroke-width={props.isWide ? 12 : 4}
+        stroke-width={props.isWide ? 'var(--stroke-covered)' : 'var(--stroke-arrow)'}
+        data-testid="arrow-shaft"
       />
       <Show when={hasLength()} fallback={<circle cx={props.to[0]} cy={props.to[1]} r="6" fill={series(props.index).stroke} />}>
         <polygon
           points={head()}
           fill={props.isMovable ? 'var(--color-ball)' : series(props.index).stroke}
           stroke={props.isMovable ? 'var(--color-ball-edge)' : 'none'}
-          stroke-width="2"
+          stroke-width="var(--stroke-help)"
           stroke-linejoin="round"
         />
       </Show>
@@ -253,7 +254,7 @@ export function FunctionGraph(props: PictureProps<'function-graph'>) {
                 <path
                   d={curve(at(expression, props.visual.variable, props.values), props.visual.x, scale)}
                   fill="none"
-                  stroke-width="3"
+                  stroke-width="var(--stroke-curve)"
                   {...series(index())}
                 />
               )}
@@ -266,7 +267,7 @@ export function FunctionGraph(props: PictureProps<'function-graph'>) {
           {({ label }, index) => (
             <li class="flex items-center gap-2">
               <svg width="26" height="6">
-                <line x2="26" y1="3" y2="3" stroke-width="3" {...series(index())} />
+                <line x2="26" y1="3" y2="3" stroke-width="var(--stroke-curve)" {...series(index())} />
               </svg>
               <RichText text={label} />
             </li>
@@ -326,18 +327,18 @@ export function DerivativeTangent(props: PictureProps<'derivative-tangent'>) {
     >
       {scale => (
         <>
-          <path d={curve(f, xRange(), scale)} fill="none" stroke-width="3" {...series(0)} />
+          <path d={curve(f, xRange(), scale)} fill="none" stroke-width="var(--stroke-curve)" {...series(0)} />
           <path
             d={curve(onLine, xRange(), scale)}
             fill="none"
-            stroke-width="2.5"
+            stroke-width="var(--stroke-main)"
             stroke={series(1).stroke}
           />
           <path
             d={isZoomable() ? '' : `M${scale.x(left())} ${scale.y(onLine(left()))}H${scale.x(left() + 1)}V${scale.y(onLine(left() + 1))}`}
             fill="none"
             stroke="var(--color-muted)"
-            stroke-width="2"
+            stroke-width="var(--stroke-help)"
             stroke-dasharray="3 4"
           />
         </>
@@ -364,14 +365,14 @@ export function GradientDescent(props: PictureProps<'gradient-descent'>) {
     >
       {scale => (
         <>
-          <path d={curve(f, props.visual.x, scale)} fill="none" stroke-width="3" {...series(0)} />
+          <path d={curve(f, props.visual.x, scale)} fill="none" stroke-width="var(--stroke-curve)" {...series(0)} />
           <polyline
             points={path()
               .map(x => `${scale.x(x)},${scale.y(f(x))}`)
               .join(' ')}
             fill="none"
             stroke="var(--color-series-2)"
-            stroke-width="2"
+            stroke-width="var(--stroke-help)"
           />
           <For each={path()} keyed={false}>
             {x => <circle cx={scale.x(x())} cy={scale.y(f(x()))} r="4" fill="var(--color-series-2)" />}

@@ -9,7 +9,7 @@ export function Symbols() {
   return (
     <>
       <Title page="Symbols" />
-      <h1 class="text-[2rem]">Symbol Decoder</h1>
+      <h1 class="text-title">Symbol Decoder</h1>
       <p class="mt-2 text-muted">Every symbol in the lessons, in plain words. Open one to see what it means.</p>
       <Show when={symbols.length > 0} fallback={<p class="card mt-6 p-5">There are no symbols in this version yet.</p>}>
         <div class="mt-6 grid gap-3">

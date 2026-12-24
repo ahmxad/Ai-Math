@@ -1,0 +1,36 @@
+# Notes for the redesign
+
+The whole interface gets a new design at the end of the project. Until then no time goes into visual polish: only what is
+broken, unreadable or inaccessible is fixed. This file collects what the redesign needs to know. Add to it, and fix
+nothing from it before then.
+
+## What makes the redesign cheap
+
+- Lessons are data in `src/content`. They say what a picture shows, never how it looks.
+- Logic is in `src/services` and `src/state`, without any markup.
+- Colours, fonts, sizes, spacing and line widths are tokens in the `@theme` block of `src/styles/index.css`. Tailwind
+  classes such as `text-xl`, `p-4` and `bg-surface` read the same tokens. Pictures use `var(--color-…)` and `var(--stroke-…)`.
+- Tests find elements by role, label or `data-testid`, never by a CSS class. A redesign may change every class.
+
+## Places that do not use the tokens yet
+
+| Place | What is fixed there | Why, or what to do |
+|---|---|---|
+| `src/services/theme.ts`, `index.html`, `vite.config.ts` | Colours of the phone's status bar, the splash screen and the installed app | A manifest cannot read CSS. Change them together with `--color-ground` |
+| `src/styles/index.css`, `.button` to `.sheet` | Heights, paddings and corners in `rem`, borders of 1.5 and 2 px, the shade behind a dialog, weights 650 and 680 | Written once per component. Replace them with the components |
+| `src/styles/index.css`, `body` and headings | Text size 1.125 rem, line heights 1.6 and 1.25 | Same |
+| `Plane.tsx`, `basics.tsx`, `graphs.tsx` | Measures inside an SVG that is 300 wide: margins, dots with radius 4 to 9, arrow heads, dash patterns, distances of labels | They are coordinates of a drawing. Radii and dashes can become tokens |
+| `Plane.tsx`, `basics.tsx` | Estimated widths of digits, 7 and 9 units each, decide which axis numbers fit | Belongs to `--text-tick` and `--font-tick`: check it when the font changes |
+| `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high, and at least 11 rem | A choice of layout |
+| `ProgressCurve.tsx`, `Icon.tsx` | Line widths and radii | Own small drawings |
+
+`tests/app/pictures.test.tsx` checks positions inside a picture, such as where an arrow starts. Those tests change when the
+measures of the drawings do.
+
+## Problems of the interface, seen and not fixed
+
+- Labels of arrows can cover a number on an axis.
+- The graph paper of `distance` in `corner-to-corner` has two steps in one box.
+- Some number lines beside a question say nothing about it. They are there because every step has a picture.
+- The general feedback of some number questions stands after "An easy mix-up:" but names none.
+- Buttons for symbols can offer a meaning that is taught later.
