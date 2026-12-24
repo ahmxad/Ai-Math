@@ -11,7 +11,7 @@ Plain JSON, one entity per file.
 | `bosses/*.json` | `BossBattle` |
 | `book/*.json` | `BookChapter` with its sections |
 | `glossary/*.json` | `SymbolEntry`: a symbol and its Decoder entry |
-| `badges/*.json` | `Badge` |
+| `badges/*.json` | `Badge`. Shown in the order of the file names, so these start with a number |
 
 The contracts are the only schema. The validator type-checks each file against them, so a missing,
 misspelt or extra field is an error with a line number. A small complete example is in

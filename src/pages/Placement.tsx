@@ -133,8 +133,8 @@ function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' 
         {lesson => (
           <>
             <p class="mt-6">
-              A good lesson to start with is <strong>{lesson().metadata.title}</strong>. The lessons before it stay open, in case
-              you want to look something up.
+              A good lesson to start with is <strong>{lesson().metadata.title}</strong>.
+              <Show when={!isBeginning()}> The lessons before it stay open, in case you want to look something up.</Show>
             </p>
             <div class="mt-8 grid gap-3">
               <a

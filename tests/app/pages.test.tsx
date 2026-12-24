@@ -57,6 +57,7 @@ test('the placement test ends at the first new topic and locks nothing', () => {
   click('I don’t know this yet');
   expect(text('h1')).toBe('You can skip some lessons');
   expect(main()).toContain('Adding');
+  expect(main()).toContain('The lessons before it stay open');
   click('Start with this lesson');
   expect(progress().startNodeId).toBe(dots!.nodeId);
   expect(progress().nodes).toEqual({});
@@ -68,6 +69,7 @@ test('whoever knows nothing yet starts at the beginning, after two questions', (
   click('I don’t know this yet');
   click('I don’t know this yet');
   expect(text('h1')).toBe('Start at the beginning');
+  expect(main()).not.toContain('The lessons before it');
   click('Take the test again');
   expect(text('h1')).toBe('Do you know some of this already?');
 });
