@@ -63,3 +63,16 @@ test('the cards survive a backup', () => {
   const progress = recordReview(finished, lesson, true, later(3));
   expect(importProgress(exportProgress(progress, now), now)).toMatchObject({ ok: true, progress });
 });
+
+test('a card that cannot be right starts again, and never blocks saving', () => {
+  const good = cardOf(finished, lesson)!;
+  for (const damage of [{ stability: 0 }, { difficulty: 0 }, { last_review: later(900).toISOString(), due: later(1000).toISOString() }]) {
+    const damaged = { ...finished, reviews: [{ subject: { kind: 'lesson' as const, lessonId: lesson.id }, card: { ...good, ...damage } }] };
+    expect(dueReviews(damaged, lessons, later(3))).toHaveLength(1);
+    expect(daysUntilDue(recordReview(damaged, lesson, true, later(3)), later(3))).toBe(3);
+  }
+});
+
+test('an answered question is not asked again in the same round', () => {
+  expect(dueReviews(recordReview(finished, lesson, false, later(3)), lessons, new Date(later(3).getTime() - 60_000))).toEqual([]);
+});

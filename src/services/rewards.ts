@@ -33,7 +33,9 @@ const LARGEST_GAP = 2;
 /** Counts a day on which the learner answered something. A second answer on the same day changes nothing. */
 export function countDay(streak: Streak, today: LocalDate): Streak {
   const gap = streak.lastActiveDate === null ? Infinity : daysBetween(streak.lastActiveDate, today);
-  // Below zero: the clock of the device was set back.
+  // The clock was ahead and is right again. Go on from today, or no day would count until then.
+  if (gap < -1) return { ...streak, lastActiveDate: today };
+  // The day before today can be a journey to another time zone.
   if (gap <= 0) return streak;
   const currentDays = gap <= LARGEST_GAP ? streak.currentDays + 1 : 1;
   return {
@@ -46,8 +48,10 @@ export function countDay(streak: Streak, today: LocalDate): Streak {
 }
 
 /** The row of days that is still going on, or 0. The app says nothing about one that ended. */
-export const daysInARow = ({ lastActiveDate, currentDays }: Streak, today: LocalDate) =>
-  lastActiveDate !== null && daysBetween(lastActiveDate, today) <= LARGEST_GAP ? currentDays : 0;
+export function daysInARow({ lastActiveDate, currentDays }: Streak, today: LocalDate): number {
+  const gap = lastActiveDate === null ? Infinity : daysBetween(lastActiveDate, today);
+  return gap >= -1 && gap <= LARGEST_GAP ? currentDays : 0;
+}
 
 export interface BadgeState {
   readonly badge: Badge;

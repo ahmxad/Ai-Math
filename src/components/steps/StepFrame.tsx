@@ -42,7 +42,7 @@ interface StepFrameProps extends StepProps<LessonStep> {
 /** After this many wrong tries, the learner may look at the answer. */
 const TRIES_BEFORE_ANSWER = 2;
 /** Milliseconds in which a second tap still belongs to the tap on "Check". */
-const DOUBLE_TAP = 400;
+export const DOUBLE_TAP = 400;
 
 /** The layout and the flow shared by all steps: prompt, picture, answer, feedback, next. */
 export function StepFrame(props: StepFrameProps) {

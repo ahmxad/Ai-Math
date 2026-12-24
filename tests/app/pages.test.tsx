@@ -95,7 +95,7 @@ test('a skipped lesson says so, and can still be opened', () => {
 test('the settings show the start and can take it back', () => {
   const { progress } = renderApp('/settings', startAt(empty, dots!.nodeId, now));
   expect(main()).toContain('You start with Fixture dots');
-  click('Start from the beginning');
+  click('Suggest the first lesson again');
   expect(progress().startNodeId).toBeNull();
   expect(main()).toContain('You start with the first lesson.');
 });
@@ -144,4 +144,13 @@ test('the install guide has both kinds of phone', () => {
   renderApp('/install');
   expect(main()).toContain('iPhone and iPad');
   expect(main()).toContain('Android');
+});
+
+test('a double tap on “I don’t know this yet” counts once', () => {
+  renderApp('/placement');
+  click('Start the test');
+  vi.mocked(performance.now).mockImplementation(() => 5_000_000);
+  click('I don’t know this yet');
+  click('I don’t know this yet');
+  expect(document.body.textContent).toContain('Topic 1 of 2');
 });

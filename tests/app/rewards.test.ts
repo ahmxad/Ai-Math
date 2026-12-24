@@ -35,10 +35,18 @@ test('days: once a day, a day off is fine, and a longer break takes nothing away
   expect(learnOn('2026-01-30', '2026-01-31', '2026-02-02')).toMatchObject({ currentDays: 3, daysLearned: 3 });
   const back = learnOn('2026-01-30', '2026-01-31', '2026-03-01');
   expect(back).toMatchObject({ currentDays: 1, longestDays: 2, daysLearned: 3 });
-  // A clock that was set back changes nothing.
-  expect(countDay(back, '2026-02-01')).toBe(back);
+  // One day back: a journey to another time zone.
+  expect(countDay(back, '2026-02-28')).toBe(back);
   // Clocks change on this night in Europe, so the day has 23 hours.
   expect(learnOn('2026-03-28', '2026-03-29', '2026-03-30').currentDays).toBe(3);
+});
+
+test('a clock that was ahead does not stop the days from counting', () => {
+  const ahead = learnOn('2026-01-30', '2030-01-01');
+  expect(daysInARow(ahead, '2026-02-01')).toBe(0);
+  const back = countDay(ahead, '2026-02-01');
+  expect(back).toMatchObject({ lastActiveDate: '2026-02-01', daysLearned: 2 });
+  expect(countDay(back, '2026-02-02')).toMatchObject({ daysLearned: 3, lastActiveDate: '2026-02-02' });
 });
 
 test('a row of days that ended is not shown, and nothing else changes', () => {

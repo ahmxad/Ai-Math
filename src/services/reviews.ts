@@ -27,8 +27,15 @@ const save = (card: Card): FsrsCardData => ({
   state: card.state,
   last_review: card.last_review?.toISOString() ?? null,
 });
-const answered = (card: FsrsCardData, correct: boolean, now: Date) =>
-  save(scheduler.next(card, now, correct ? Rating.Good : Rating.Again).card);
+function answered(card: FsrsCardData, correct: boolean, now: Date): FsrsCardData {
+  const rating = correct ? Rating.Good : Rating.Again;
+  try {
+    return save(scheduler.next(card, now, rating).card);
+  } catch {
+    // A card from a damaged backup, or from a day that has not come yet. An error here would block all saving.
+    return save(scheduler.next(NEW, now, rating).card);
+  }
+}
 
 /** The card of a finished lesson. Before the first review it follows from the day the lesson was finished. */
 export function cardOf(progress: LearnerProgress, lesson: LessonInfo): FsrsCardData | null {
@@ -46,10 +53,14 @@ const byDate = (progress: LearnerProgress, lessons: readonly LessonInfo[]) =>
     })
     .sort((a, b) => a.card.due.localeCompare(b.card.due));
 
+const DAY = 86_400_000;
+/** Reviewed while the clock was wrong. Without this, the question would wait until that day. */
+const isFromLater = ({ last_review }: FsrsCardData, now: Date) => last_review !== null && Date.parse(last_review) > now.getTime() + DAY;
+
 /** The lessons for the next round, the longest waiting first. */
 export const dueReviews = (progress: LearnerProgress, lessons: readonly LessonInfo[], now: Date) =>
   byDate(progress, lessons)
-    .filter(({ card }) => card.due <= now.toISOString())
+    .filter(({ card }) => card.due <= now.toISOString() || isFromLater(card, now))
     .slice(0, ROUND);
 
 /** When the next question comes back, or null while no lesson is finished. */

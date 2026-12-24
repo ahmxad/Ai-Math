@@ -1,4 +1,4 @@
-import { createMemo, Errored, Loading, useContext } from 'solid-js';
+import { createMemo, Errored, Loading, onSettled, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { Lesson, LessonId } from '../contracts/curriculum.ts';
 import { links } from '../services/links.ts';
@@ -22,9 +22,13 @@ function Loaded(props: { readonly id: LessonId; readonly children: (lesson: Less
 }
 
 function Unavailable(props: { readonly onRetry: () => void }) {
+  let heading!: HTMLHeadingElement;
+  onSettled(() => heading.focus());
   return (
     <main class="mx-auto max-w-xl px-5 pt-10">
-      <h1 class="text-title">This lesson is not on your device yet</h1>
+      <h1 ref={heading} tabindex="-1" class="text-title">
+        This lesson is not on your device yet
+      </h1>
       <p class="mt-2">
         It could not be loaded just now. Your progress is safe. Connect to the internet once, and every lesson will work
         without it afterwards.

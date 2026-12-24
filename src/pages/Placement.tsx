@@ -2,6 +2,7 @@ import { createMemo, createSignal, For, Match, onSettled, Show, Switch, useConte
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { PlayerHeader } from '../components/PlayerHeader.tsx';
+import { DOUBLE_TAP } from '../components/steps/StepFrame.tsx';
 import { StepPlayer } from '../components/steps/StepPlayer.tsx';
 import { Title } from '../components/Title.tsx';
 import type { PlacementTest } from '../contracts/curriculum.ts';
@@ -40,7 +41,11 @@ function Test(props: { readonly test: PlacementTest }) {
     const state = now();
     return state.kind === 'result' ? 1 : props.test.groups.indexOf(state.group) / topics();
   };
+  let answeredAt = -Infinity;
   const answer = (isRight: boolean) => {
+    // The button of the next question stands in the same place.
+    if (performance.now() - answeredAt < DOUBLE_TAP) return;
+    answeredAt = performance.now();
     setAnswers(given => [...(given ?? []), isRight]);
     window.scrollTo(0, 0);
   };
@@ -79,16 +84,23 @@ function Test(props: { readonly test: PlacementTest }) {
 }
 
 function Intro(props: { readonly topics: number; readonly onStart: () => void }) {
+  let heading!: HTMLHeadingElement;
+  onSettled(() => heading.focus());
   return (
     <main class="flex-1 px-5 pt-4 pb-10">
-      <h1 class="text-title">Do you know some of this already?</h1>
+      <h1 ref={heading} tabindex="-1" class="text-title">
+        Do you know some of this already?
+      </h1>
       <p class="mt-3">
         Answer a few questions, from easy to hard. The test ends at the first topic that is new to you, and suggests a lesson
         to start with.
       </p>
       <p class="mt-3">
-        There are {props.topics} topics, with two or three questions each. Only the first try counts. Nothing gets locked: you
-        can open every lesson at any time.
+        Not knowing is fine. If the first topic is new to you, the test is over after two or three questions. If you know a lot,
+        it goes on, up to topic {props.topics}. Only the first try counts.
+      </p>
+      <p class="mt-3">
+        Nothing gets locked: you can open every lesson at any time.
       </p>
       <div class="mt-8 grid gap-3">
         <button type="button" class="button" onClick={() => props.onStart()}>
