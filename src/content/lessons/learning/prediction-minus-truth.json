@@ -806,12 +806,12 @@
       "prompt": "Why the log helps",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars for the size of the slope. Softmax alone: 0.02. With the log: 0.98.",
+        "altText": "Two bars for the size of the slope. With the squared error: 0.04. With the log: 0.98.",
         "interactive": false,
         "outcomes": [
           {
-            "label": "softmax alone",
-            "probability": 0.02
+            "label": "squared error",
+            "probability": 0.04
           },
           {
             "label": "with the log",
@@ -820,9 +820,9 @@
         ]
       },
       "body": [
-        "Say the right word has only the chance $0.02$. There softmax is almost flat, like the sigmoid far from zero. Its slope is $0.02 \\cdot 0.98$, so about $0.02$.",
-        "With the squared error, the slope for the score would stay close to $0$. Learning would be slow.",
-        "The slope of $-\\log p$ at $0.02$ is $-\\frac{1}{0.02} = -50$. In a chain the slopes are multiplied: $-50 \\cdot 0.02$ is about $-1$. So learning is fast."
+        "Say the right word has only the chance $0.02$. How much does this chance change with its own score? The rule is the same as for the sigmoid: $0.02 \\cdot 0.98 = 0.0196$. That is almost flat.",
+        "The squared error $(p - 1)^2$ has the slope $2 \\cdot (0.02 - 1)$ here, so about $-2$. In a chain the slopes are multiplied: $-2 \\cdot 0.0196$ is only about $-0.04$. Learning would be slow.",
+        "The slope of $-\\log p$ at $0.02$ is $-\\frac{1}{0.02} = -50$. Then the chain gives $-50 \\cdot 0.0196 = -0.98$. So learning is fast. The bars show the size of the two slopes."
       ]
     },
     {
