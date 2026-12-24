@@ -193,13 +193,14 @@ test('the second half of a double tap does not skip the explanation', () => {
   expect(status()).toContain('That’s right');
 });
 
-test('feedback jumps into view without gliding when the learner asked for less motion', () => {
+test('feedback jumps into view without gliding when the learner asked for less motion', async () => {
   const scroll = vi.fn();
   Element.prototype.scrollIntoView = scroll;
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
   openStep('mcq');
   choose('7');
   next();
+  await new Promise(requestAnimationFrame);
   expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'auto' }));
   vi.unstubAllGlobals();
 });

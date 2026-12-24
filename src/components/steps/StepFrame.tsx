@@ -207,11 +207,12 @@ function Feedback(props: {
   createEffect(
     () => props.attempt.grade() !== null || props.attempt.isRevealed(),
     isShown => {
-      if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
+      // One frame later, when the field for the number is away and the page has its new height.
+      if (isShown) requestAnimationFrame(() => panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() }));
     },
   );
   return (
-    <div ref={panel} role="status" class="scroll-mb-28">
+    <div ref={panel} role="status">
       <Show when={props.attempt.grade()?.correct}>
         <div class="mt-5 rounded-card bg-right-soft p-5">
           <p class="flex items-center gap-2 text-xl font-bold text-right-ink">
