@@ -4,6 +4,9 @@ import { isRounded, type Traced } from '../../services/mini-transformer.ts';
 import { miniTables, miniText, type VisualOf } from '../../services/visuals.ts';
 import { RichText } from '../RichText.tsx';
 
+/** A full stop alone is hard to see. */
+const shown = (name: string) => (name === '.' ? '“.”' : name);
+
 const written = (value: number) => (Number.isFinite(value) ? formatNumber(value) : '−∞');
 
 /** Tables of the mini transformer, worked out when they are drawn. The chosen entry of the last one has a ring. */
@@ -11,6 +14,13 @@ export function MiniTransformer(props: { readonly visual: VisualOf<'mini-transfo
   const tables = () => miniTables(props.visual, props.values);
   const row = () => props.values.row ?? props.visual.selected?.row;
   const column = () => props.values.column ?? props.visual.selected?.column;
+  /** The query in the chosen row meets the key of the chosen column. A mix uses all values, and a comparison all embeddings. */
+  const marked = (index: number) => {
+    const table = props.visual.tables[index]!;
+    if (index === props.visual.tables.length - 1) return row();
+    if (table === 'k1' || table === 'k2') return column();
+    return ['v1', 'v2', 'E'].includes(table) ? undefined : row();
+  };
   return (
     <div role="img" aria-label={props.visual.altText} class="grid justify-items-center gap-3">
       <Show when={props.visual.texts.length > 1}>
@@ -21,7 +31,7 @@ export function MiniTransformer(props: { readonly visual: VisualOf<'mini-transfo
       <div class="flex flex-wrap items-end justify-center gap-x-5 gap-y-3">
         <For each={tables()} keyed={false}>
           {(table, index) => (
-            <MiniTable table={table()} row={row()} column={index === tables().length - 1 ? column() : undefined} />
+            <MiniTable table={table()} row={marked(index)} column={index === tables().length - 1 ? column() : undefined} />
           )}
         </For>
       </div>
@@ -32,6 +42,11 @@ export function MiniTransformer(props: { readonly visual: VisualOf<'mini-transfo
 function MiniTable(props: { readonly table: Traced; readonly row?: number; readonly column?: number }) {
   const hasRowNames = () => props.table.rowNames.some(name => name !== '');
   const isShortened = () => props.table.rows.some(row => row.some(isRounded));
+  /** Room for “−0.73”. A table with a column for each token needs smaller digits, to fit a small phone. */
+  const width = () => {
+    if (!props.table.rows.some(row => row.some(value => isRounded(value) && value < 0))) return props.table.columnNames || isShortened() ? 'w-10.5' : 'w-9';
+    return props.table.rows[0]!.length > 4 ? 'w-10.5 text-sm' : 'w-12';
+  };
   return (
     <div class="grid justify-items-center gap-1 text-base" data-testid="mini-table">
       <span class="min-h-6 leading-6">
@@ -44,25 +59,25 @@ function MiniTable(props: { readonly table: Traced; readonly row?: number; reado
         <Show when={props.table.columnNames}>
           {names => (
             <div class="col-start-2 flex px-1.5">
-              <For each={names()}>{name => <span class="w-10.5 text-center text-muted">{name}</span>}</For>
+              <For each={names()}>{name => <span class="w-10.5 text-center text-muted">{shown(name)}</span>}</For>
             </div>
           )}
         </Show>
         <Show when={hasRowNames()}>
           <div class="col-start-1 grid text-end">
-            <For each={props.table.rowNames}>{name => <span class="grid h-8 items-center">{name}</span>}</For>
+            <For each={props.table.rowNames}>{name => <span class="grid h-8 items-center">{shown(name)}</span>}</For>
           </div>
         </Show>
         <div class="matrix-brackets grid px-1.5">
           <For each={props.table.rows} keyed={false}>
             {(entries, row) => (
-              <div class={['flex', { 'bg-primary-soft': hasRowNames() && row + 1 === props.row }]}>
+              <div data-marked={hasRowNames() && row + 1 === props.row} class={['flex', { 'bg-primary-soft': hasRowNames() && row + 1 === props.row }]}>
                 <For each={entries()} keyed={false}>
                   {(entry, column) => (
                     <span
                       class={[
                         'grid h-8 place-items-center border-3 tabular-nums',
-                        props.table.columnNames || isShortened() ? 'w-10.5' : 'w-9',
+                        width(),
                         row + 1 === props.row && column + 1 === props.column ? 'rounded-full border-ball font-semibold' : 'border-transparent',
                       ]}
                     >

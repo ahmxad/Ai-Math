@@ -285,7 +285,8 @@ export type VisualSpec = VisualBase &
         /** The tables of a head carry its number, from the lesson about several heads on. */
         readonly numbered?: true;
         /** The entry of the last table to start with, counted from 1. */
-        readonly selected?: { readonly row: number; readonly column: number };
+        /** Without a column, the whole row is marked. */
+        readonly selected?: { readonly row: number; readonly column?: number };
       }
   );
 

@@ -10,6 +10,8 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\,': '',
   '\\ ': '',
   '\\quad': '',
+  '\\left': '',
+  '\\right': '',
   '=': 'equals',
   '+': 'plus',
   '<': 'is less than',
@@ -73,7 +75,8 @@ function power(exponent: string): string {
 
 /** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
 export function speak(latex: string): string {
-  const tokens = latex.match(TOKEN) ?? [];
+  // Large brackets are read like small ones.
+  const tokens = (latex.match(TOKEN) ?? []).filter(token => token !== '\\left' && token !== '\\right');
   let at = 0;
 
   /** One token, or everything between curly brackets. */

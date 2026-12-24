@@ -123,6 +123,13 @@ test('the mini transformer shows its tables, says which numbers are rounded, and
   expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“Tom”, “Mia”: .* is about 0.11$/);
 });
 
+test('the row that asks is marked in the queries, and the token that is asked in the keys', () => {
+  const visual = { ...base, kind: 'mini-transformer', texts: [['Mia', 'calls', 'Tom']], tables: ['q1', 'k1', 's1'], selected: { row: 2, column: 3 } } as const;
+  dispose = render(() => <Picture visual={visual} />, document.body);
+  const marked = [...document.querySelectorAll('[data-testid=mini-table]')].map(table => table.querySelector('[data-marked]')?.textContent);
+  expect(marked).toEqual(['200−2', '2001', '602']);
+});
+
 test('the learner can give the mini transformer another text', () => {
   const visual = { ...base, kind: 'mini-transformer', texts: [['Mia', 'calls'], ['Mia', 'calls', 'Tom']], tables: ['next'] } as const;
   dispose = render(() => <Picture visual={visual} />, document.body);

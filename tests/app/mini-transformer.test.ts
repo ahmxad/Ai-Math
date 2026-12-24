@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { MiniTable, MiniToken } from '../../src/contracts/curriculum.ts';
+import type { Lesson, MiniTable, MiniToken } from '../../src/contracts/curriculum.ts';
 import { TOKENS, traceMini, WEIGHTS } from '../../src/services/mini-transformer.ts';
 import reference from '../fixtures/mini-transformer.json' with { type: 'json' };
 
@@ -61,4 +61,23 @@ test('an entry is explained with the numbers that it was made of', () => {
 test('the loss is the surprise about the token that really comes next', () => {
   const { p, loss } = traceMini(['Mia', 'calls', 'Tom']);
   [p.rows[0]![2]!, p.rows[1]![1]!, p.rows[2]![4]!].forEach((chance, i) => expect(loss.rows[i]![0]).toBeCloseTo(-Math.log(chance), 9));
+});
+
+const lessons = Object.values(import.meta.glob<Lesson>('../../src/content/lessons/attention/*.json', { eager: true, import: 'default' }));
+const pictures = lessons.flatMap(({ id, steps }) =>
+  steps.flatMap(({ id: step, visual }) => (visual.kind === 'mini-transformer' ? [[`${id} ${step}`, visual] as const] : [])),
+);
+const said = (value: number) => {
+  const digits = `${Math.abs(Number(value.toFixed(2)))}`;
+  return Number.isFinite(value) ? `${value < 0 && digits !== '0' ? 'minus ' : ''}${digits}` : 'minus infinity';
+};
+
+test.each(pictures)('the description of %s has the numbers of the picture', (_, visual) => {
+  const texts = visual.texts.map(text => text.filter(token => token !== undefined));
+  for (const text of texts) {
+    const trace = traceMini(text, visual);
+    for (const name of visual.tables) {
+      for (const row of trace[name].rows) expect(visual.altText).toContain(`: ${row.map(said).join(', ')}.`);
+    }
+  }
 });

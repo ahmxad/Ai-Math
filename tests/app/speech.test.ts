@@ -37,6 +37,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['u_1 \\cdot v_1', 'u sub 1 times v sub 1'],
     ['2 \\cdot v', '2 times v'],
     ['\\lVert v \\rVert = 5', 'the length of v equals 5'],
+    ['\\operatorname{softmax}\\left(\\frac{s}{T}\\right) V', 'softmax of, open bracket, s over T, close bracket V'],
     ['Q = XW^Q', 'Q equals X W Q'],
     ['e^{-\\infty}', 'e to the power of negative infinity'],
     ['\\operatorname{Concat}(Z_1, Z_2)', 'Concat of Z sub 1, Z sub 2'],
