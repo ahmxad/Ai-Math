@@ -264,7 +264,7 @@ export function FunctionMachines(props: BasicProps<'function-machine'>) {
     <div
       role="img"
       aria-label={props.visual.altText}
-      class="grid grid-cols-[minmax(3rem,auto)_auto_1fr_auto_minmax(3rem,auto)] items-center gap-x-1 gap-y-3 py-1 text-center text-xl"
+      class="grid grid-cols-[minmax(3rem,auto)_auto_1fr_auto_minmax(3rem,auto)] items-center gap-x-1 gap-y-3 py-1 text-center text-lg"
     >
       <For each={props.visual.machines}>
         {(machine, index) => (
