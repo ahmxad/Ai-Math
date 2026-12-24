@@ -242,6 +242,8 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
   new ones, choices that stood out are levelled, the crowded steps of level 7 are split, and the letters of level 6 have symbol help.
   - Five rounds with fresh solvers, examiners and beginners. The first examiner found one High problem, the third solver one more: both are fixed.
     Every answer matched. `npm run check:reviews`: 0 missing.
+  - Checks: on the phone, `npm run check` without Lean: 9 of 9 with 549 tests, 793 answers proved by SymPy; `npm run test:e2e`: 235 of 235 in
+    8 minutes. Lean on the laptop: 24 rules.
   - Wrong methods: 12567 tried on 890 questions, none gives a right answer without a written reason.
   - The changed steps were looked at in screenshots at 390 px, in light and dark.
   - All 32 steps with a function machine, in all 17 lessons that have one, were looked at in light and in dark at 390 px. They fit. Some long
