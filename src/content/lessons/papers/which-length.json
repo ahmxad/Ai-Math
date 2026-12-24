@@ -30,7 +30,6 @@
     "symbol.brackets",
     "symbol.decimal-point",
     "symbol.equals",
-    "symbol.fraction-bar",
     "symbol.index",
     "symbol.minus",
     "symbol.norm",
@@ -261,6 +260,25 @@
         "A small number at the bottom says which length is meant. $2$ is the straight one, and $1$ adds the entries without their signs. If there is no number, it is mostly the straight one."
       ],
       "latex": "\\lVert x \\rVert_2 = 5, \\quad \\lVert x \\rVert_1 = 7"
+    },
+    {
+      "id": "step.both",
+      "type": "story",
+      "prompt": "Two small numbers at once",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the squared 2 norm of x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\lVert x \\rVert_2^2"
+          }
+        ]
+      },
+      "body": [
+        "Here a $2$ stands below and another one above. The lower one says which length. The upper one squares it.",
+        "Read it aloud: the squared two norm of x. “Norm” is the word for a length of a list."
+      ]
     },
     {
       "id": "step.three",
@@ -599,7 +617,7 @@
     {
       "id": "step.zero",
       "type": "mcq",
-      "prompt": "A paper says that $\\lVert x \\rVert^2 = 0$. What do you know about $x$?",
+      "prompt": "For which lists is $\\lVert x \\rVert^2 = 0$?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 10 without any dots.",
@@ -614,35 +632,35 @@
       "choices": [
         {
           "id": "sum",
-          "label": "Its entries add up to $0$.",
+          "label": "For every list whose entries add up to $0$",
           "correct": false,
           "feedback": {
-            "explanation": "That is true, but $[3, -3]$ does this too, and its length is not $0$.",
+            "explanation": "$[3, -3]$ is such a list, and its squared length is $18$.",
             "misconception": "You may have thought that entries can cancel.",
             "hint": "Can a square be below zero?"
           }
         },
         {
           "id": "empty",
-          "label": "It has no entries.",
+          "label": "For no list, because each list has a length above $0$",
           "correct": false,
           "feedback": {
-            "explanation": "It can have many entries.",
-            "misconception": "You may have read the lines as “how many”.",
-            "hint": "Which numbers have a square of $0$?"
+            "explanation": "One list has the length $0$.",
+            "misconception": "You may have thought only of arrows that you can see.",
+            "hint": "Which number has the square $0$?"
           }
         },
         {
           "id": "right",
-          "label": "Every entry is $0$.",
+          "label": "Only for lists in which every entry is $0$",
           "correct": true
         },
         {
           "id": "small",
-          "label": "Its entries are smaller than $1$.",
+          "label": "For every list with entries from $-0.1$ to $0.1$",
           "correct": false,
           "feedback": {
-            "explanation": "The squares of small numbers are small, but not $0$.",
+            "explanation": "The squares of small numbers are small, but mostly not $0$.",
             "misconception": "You may have thought of a rounded number.",
             "hint": "Which numbers have a square of exactly $0$?"
           }
@@ -653,25 +671,6 @@
         "rationale": "The question asks what follows from a statement. Nothing is calculated."
       },
       "whyCorrect": "Squares are never below zero, so nothing can cancel. Only zeros give the sum $0$."
-    },
-    {
-      "id": "step.both",
-      "type": "story",
-      "prompt": "Two small numbers at once",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: the squared 2 norm of x.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "\\lVert x \\rVert_2^2"
-          }
-        ]
-      },
-      "body": [
-        "Here a $2$ stands below and another one above. The lower one says which length. The upper one squares it.",
-        "Read it aloud: the squared two norm of x. “Norm” is the word for a length of a list."
-      ]
     },
     {
       "id": "step.rows",
@@ -766,7 +765,7 @@
         },
         {
           "id": "two",
-          "latex": "\\lVert x \\rVert_2 = \\frac{9}{2} = 4.5",
+          "latex": "\\lVert x \\rVert_2 = \\sqrt{5}",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -778,9 +777,12 @@
               }
             },
             "expected": {
-              "op": "rat",
-              "num": 9,
-              "den": 2
+              "op": "sqrt",
+              "arg": {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
             }
           },
           "isError": true,

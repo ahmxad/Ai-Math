@@ -37,6 +37,7 @@
     "symbol.fraction-bar",
     "symbol.log",
     "symbol.minus",
+    "symbol.sum",
     "symbol.vector",
     "symbol.x"
   ],
@@ -44,7 +45,7 @@
     {
       "title": "Holding a chatbot near its old self",
       "explanation": "When a chatbot learns from the choices of people, it could forget how to write normal texts.",
-      "example": "So a divergence from the old model is added to the goal. In the last readings of this level you see this formula in a paper."
+      "example": "So a divergence from the old model becomes a part of the goal. In the last readings of this level you see this formula in a paper."
     }
   ],
   "bookSectionIds": [
@@ -158,34 +159,34 @@
     {
       "id": "step.work",
       "type": "fill-number",
-      "prompt": "$p = [0.5, 0.5]$ and $q = [0.9, 0.1]$. Take $\\log \\frac{0.5}{0.9} \\approx -0.59$ and $\\log \\frac{0.5}{0.1} \\approx 1.61$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "prompt": "Another coin: $p = [0.5, 0.5]$ and $q = [0.8, 0.2]$. Take $\\log \\frac{0.5}{0.8} \\approx -0.47$ and $\\log \\frac{0.5}{0.2} \\approx 0.92$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Chances of q: heads 0.9, tails 0.1.",
+        "altText": "Chances of q: heads 0.8, tails 0.2.",
         "interactive": false,
         "outcomes": [
           {
             "label": "heads",
-            "probability": 0.9
+            "probability": 0.8
           },
           {
             "label": "tails",
-            "probability": 0.1
+            "probability": 0.2
           }
         ]
       },
       "answer": {
         "op": "rat",
-        "num": 51,
-        "den": 100
+        "num": 225,
+        "den": 1000
       },
       "notation": "decimal",
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 51,
-            "den": 50
+            "num": 45,
+            "den": 100
           },
           "feedback": {
             "explanation": "That is the sum of the two logarithms.",
@@ -196,20 +197,20 @@
         {
           "value": {
             "op": "rat",
-            "num": 11,
-            "den": 10
+            "num": 695,
+            "den": 1000
           },
           "feedback": {
             "explanation": "Here the minus sign got lost.",
-            "misconception": "You may have added $0.59$.",
-            "hint": "What is $1.61 - 0.59$?"
+            "misconception": "You may have added $0.47$.",
+            "hint": "What is $0.92 - 0.47$?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": -37,
-            "den": 100
+            "num": -192,
+            "den": 1000
           },
           "feedback": {
             "explanation": "Here the logarithms were multiplied by the chances of $q$.",
@@ -238,7 +239,7 @@
                 },
                 {
                   "op": "rat",
-                  "num": -59,
+                  "num": -47,
                   "den": 100
                 }
               ]
@@ -253,7 +254,7 @@
                 },
                 {
                   "op": "rat",
-                  "num": 161,
+                  "num": 92,
                   "den": 100
                 }
               ]
@@ -262,11 +263,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 51,
-          "den": 100
+          "num": 225,
+          "den": 1000
         }
       },
-      "whyCorrect": "The two logarithms add up to $1.02$, and half of it is $0.51$."
+      "whyCorrect": "The two logarithms add up to $0.45$, and half of it is $0.225$."
     },
     {
       "id": "step.never",
@@ -293,7 +294,7 @@
       },
       "body": [
         "$q$ says that snow never comes. But with $p$ it comes sometimes. Then the surprise has no limit, and $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ is infinite.",
-        "The other way around: if $q$ draws, snow never comes. So nothing goes wrong there, and $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ stays finite."
+        "The other way around: if $q$ draws, snow never comes. So nothing goes wrong there, and $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ stays finite, because $p$ gives sun and rain some chance."
       ]
     },
     {
@@ -373,31 +374,14 @@
     {
       "id": "step.finite",
       "type": "fill-number",
-      "prompt": "Now $p = [0.5, 0.5, 0]$ and $q = \\left[\\frac{1}{16}, \\frac{1}{16}, \\frac{7}{8}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "prompt": "Now $p = [0.5, 0.5, 0]$ and $q = \\left[\\frac{1}{32}, \\frac{1}{8}, \\frac{27}{32}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists. p: 0.5, 0.5, 0. q: 0.0625, 0.0625, 0.875.",
+        "kind": "equation",
+        "altText": "The formula: the sum over x of p of x log base 2 of p of x over q x.",
         "interactive": false,
-        "matrices": [
+        "lines": [
           {
-            "label": "$p$",
-            "rows": [
-              [
-                0.5,
-                0.5,
-                0
-              ]
-            ]
-          },
-          {
-            "label": "$q$",
-            "rows": [
-              [
-                0.0625,
-                0.0625,
-                0.875
-              ]
-            ]
+            "latex": "\\sum_x p(x) \\log_2 \\frac{p(x)}{q(x)}"
           }
         ]
       },
@@ -422,11 +406,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 3,
-            "den": 2
+            "num": 2,
+            "den": 1
           },
           "feedback": {
-            "explanation": "That is the part of one outcome.",
+            "explanation": "That is the part of the first outcome.",
             "misconception": "You may have stopped too early.",
             "hint": "What does the second outcome add?"
           }
@@ -474,7 +458,7 @@
                     "right": {
                       "op": "rat",
                       "num": 1,
-                      "den": 16
+                      "den": 32
                     }
                   },
                   "base": {
@@ -505,7 +489,7 @@
                     "right": {
                       "op": "rat",
                       "num": 1,
-                      "den": 16
+                      "den": 8
                     }
                   },
                   "base": {
@@ -524,7 +508,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Both fractions are $8$, and $\\log_2 8$ is $3$. Half of $3$ plus half of $3$ is $3$."
+      "whyCorrect": "The fractions are $16$ and $4$, so the logarithms are $4$ and $2$. Half of $4$ plus half of $2$ is $3$."
     },
     {
       "id": "step.papers",
@@ -545,7 +529,7 @@
       },
       "body": [
         "Data first: the model must expect everything that the data shows. This is what training with cross-entropy does.",
-        "The new model first: a new model is held near an old one. It pays when it writes what the old one finds almost impossible.",
+        "The new model first: a new model is held near an old one. It costs much when the new one often writes what the old one finds almost impossible.",
         "So always look which one stands first."
       ]
     },

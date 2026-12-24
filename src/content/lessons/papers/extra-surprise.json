@@ -258,13 +258,13 @@
       },
       "body": [
         "A single part of the sum can be below zero, as for the rain. The whole sum cannot. Nobody can be less surprised, on average, than somebody with the true chances.",
-        "If $p$ and $q$ are the same, every fraction is $1$, and $\\log 1$ is $0$. Then the result is $0$."
+        "If $p$ and $q$ are the same, every fraction is $1$, and $\\log 1$ is $0$. Then the result is $0$. It is $0$ only then."
       ]
     },
     {
       "id": "step.whole",
       "type": "fill-number",
-      "prompt": "$p = \\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\right]$ and $q = \\left[\\frac{1}{8}, \\frac{1}{8}, \\frac{1}{4}, \\frac{1}{2}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "prompt": "$p = \\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\right]$ and $q = \\left[\\frac{1}{8}, \\frac{1}{2}, \\frac{1}{8}, \\frac{1}{4}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum over x of p of x log base 2 of p of x over q x.",
@@ -277,7 +277,7 @@
       },
       "answer": {
         "op": "rat",
-        "num": 7,
+        "num": 5,
         "den": 8
       },
       "mistakes": [
@@ -296,11 +296,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 13,
+            "num": 11,
             "den": 8
           },
           "feedback": {
-            "explanation": "The last two parts are below zero.",
+            "explanation": "Two of the parts are below zero.",
             "misconception": "You may have lost the minus signs.",
             "hint": "What is $\\log_2 \\frac{1}{2}$?"
           }
@@ -316,12 +316,24 @@
             "misconception": "You may have forgotten how often each outcome comes.",
             "hint": "What stands in front of each logarithm?"
           }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "That is the divergence in the other order.",
+            "misconception": "You may have multiplied by $q(x)$ and put $q(x)$ on top.",
+            "hint": "Which letter stands in front of the logarithm?"
+          }
         }
       ],
       "fallbackFeedback": {
         "explanation": "That is not the divergence.",
-        "misconception": "There are four parts, and two of them are below zero.",
-        "hint": "The logarithms are $2$, $1$, $-1$ and $-2$. Multiply each one by $p(x)$. Then add."
+        "misconception": "There are four parts. Two of them are below zero, and one is $0$.",
+        "hint": "Work out the four fractions first, then their logarithms. Then use $p(x)$."
       },
       "check": {
         "kind": "numeric",
@@ -379,6 +391,37 @@
                     "right": {
                       "op": "rat",
                       "num": 1,
+                      "den": 2
+                    }
+                  },
+                  "base": {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  }
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 8
+                },
+                {
+                  "op": "log",
+                  "arg": {
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 1,
+                      "den": 8
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 1,
                       "den": 8
                     }
                   },
@@ -420,47 +463,16 @@
                   }
                 }
               ]
-            },
-            {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 1,
-                  "den": 8
-                },
-                {
-                  "op": "log",
-                  "arg": {
-                    "op": "div",
-                    "left": {
-                      "op": "rat",
-                      "num": 1,
-                      "den": 8
-                    },
-                    "right": {
-                      "op": "rat",
-                      "num": 1,
-                      "den": 2
-                    }
-                  },
-                  "base": {
-                    "op": "rat",
-                    "num": 2,
-                    "den": 1
-                  }
-                }
-              ]
             }
           ]
         },
         "expected": {
           "op": "rat",
-          "num": 7,
+          "num": 5,
           "den": 8
         }
       },
-      "whyCorrect": "The parts are $1$, $\\frac{1}{4}$, $-\\frac{1}{8}$ and $-\\frac{1}{4}$. Together they are $\\frac{7}{8}$."
+      "whyCorrect": "The logarithms are $2$, $-1$, $0$ and $-1$. So the parts are $1$, $-\\frac{1}{4}$, $0$ and $-\\frac{1}{8}$."
     },
     {
       "id": "step.same",
@@ -529,7 +541,10 @@
         "interactive": false,
         "lines": [
           {
-            "latex": "H(p, q) = H(p, p) + D_{\\mathrm{KL}}(p \\,\\|\\, q)"
+            "latex": "H(p, q) ="
+          },
+          {
+            "latex": "H(p, p) + D_{\\mathrm{KL}}(p \\,\\|\\, q)"
           }
         ]
       },

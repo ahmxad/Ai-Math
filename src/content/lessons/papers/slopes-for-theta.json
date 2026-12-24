@@ -114,7 +114,7 @@
       "prompt": "$f(w, x) = w \\cdot x^2$. What is $\\nabla_w f$ at $w = 4$ and $x = 3$?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: f of the point w, x equals w times x squared.",
+        "altText": "The formula: f of w and x equals w times x squared.",
         "interactive": false,
         "lines": [
           {
@@ -205,7 +205,7 @@
       "prompt": "$\\theta$ has $5$ entries and the input $x$ has $3$. $L(\\theta, x)$ is one number. How many entries does $\\nabla_\\theta L(\\theta, x)$ have?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the gradient, for theta, of L of the point theta, x.",
+        "altText": "The formula: the gradient, for theta, of L of theta and x.",
         "interactive": false,
         "lines": [
           {
@@ -290,7 +290,7 @@
       "prompt": "A gradient of a mean",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the gradient, for theta, of the expected value, where x is drawn from curly D, of L of the point theta, x equals the expected value, where x is drawn from curly D, of the gradient, for theta, of L of the point theta, x.",
+        "altText": "The formula: the gradient, for theta, of the expected value, where x is drawn from curly D, of L of theta and x equals the expected value, where x is drawn from curly D, of the gradient, for theta, of L of theta and x.",
         "interactive": false,
         "lines": [
           {
@@ -518,7 +518,7 @@
     {
       "id": "step.at-place",
       "type": "fill-number",
-      "prompt": "$L(w) = w^2$. The weight was $w_1 = 5$ and is now $w_2 = 3$. What is $\\nabla_w L(w_2)$?",
+      "prompt": "$L(w) = w^2 + 1$. The weight was $w_1 = 5$ and is now $w_2 = 4$. What is $\\nabla_w L(w_2)$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the gradient, for w, of L of w sub 2.",
@@ -531,7 +531,7 @@
       },
       "answer": {
         "op": "rat",
-        "num": 6,
+        "num": 8,
         "den": 1
       },
       "mistakes": [
@@ -550,13 +550,25 @@
         {
           "value": {
             "op": "rat",
+            "num": 17,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$17$ is the loss at this place.",
+            "misconception": "You may have put in the number without taking a slope.",
+            "hint": "What is the derivative of $w^2 + 1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
             "num": 9,
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is the loss at this place.",
-            "misconception": "You may have put in the number without taking a slope.",
-            "hint": "What is the derivative of $w^2$?"
+            "explanation": "The $1$ does not change when $w$ changes.",
+            "misconception": "You may have kept the $1$ in the derivative.",
+            "hint": "What is the slope of a fixed number?"
           }
         },
         {
@@ -575,35 +587,45 @@
       "fallbackFeedback": {
         "explanation": "That is not the slope.",
         "misconception": "You may have mixed up the two jobs of $w$.",
-        "hint": "The derivative of $w^2$ is $2w$. Which number goes in?"
+        "hint": "The derivative of $w^2 + 1$ is $2w$. Which number goes in?"
       },
       "check": {
         "kind": "derivative",
         "expression": {
-          "op": "pow",
-          "base": {
-            "op": "var",
-            "name": "w"
-          },
-          "exponent": {
-            "op": "rat",
-            "num": 2,
-            "den": 1
-          }
+          "op": "add",
+          "args": [
+            {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "w"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          ]
         },
         "variable": "w",
         "at": {
           "op": "rat",
-          "num": 3,
+          "num": 4,
           "den": 1
         },
         "expected": {
           "op": "rat",
-          "num": 6,
+          "num": 8,
           "den": 1
         }
       },
-      "whyCorrect": "The derivative is $2w$, and at $w_2 = 3$ it is $6$."
+      "whyCorrect": "The derivative is $2w$, and at $w_2 = 4$ it is $8$."
     }
   ]
 }

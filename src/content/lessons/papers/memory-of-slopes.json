@@ -39,7 +39,7 @@
     {
       "title": "Momentum",
       "explanation": "A move that uses the memory of slopes is said to have momentum. The word comes from physics: a heavy ball keeps rolling.",
-      "example": "In many training programs you find a setting such as “momentum = 0.9”. This is $\\beta$."
+      "example": "In many training programs you find a setting such as “momentum = 0.9”. This is $\\beta$. Some programs leave out the factor $1 - \\beta$."
     }
   ],
   "bookSectionIds": [
@@ -528,11 +528,14 @@
       "prompt": "Old slopes fade away",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: m sub 3 equals, open bracket, 1 minus beta, close bracket, open bracket, g sub 3 plus beta g sub 2 plus beta squared g sub 1, close bracket.",
+        "altText": "The formula: m sub 3 equals, open bracket, 1 minus beta, close bracket times, open bracket, g sub 3 plus beta g sub 2 plus beta squared g sub 1, close bracket.",
         "interactive": false,
         "lines": [
           {
-            "latex": "m_3 = (1 - \\beta) \\left( g_3 + \\beta g_2 + \\beta^2 g_1 \\right)"
+            "latex": "m_3 = (1 - \\beta) \\, \\cdot"
+          },
+          {
+            "latex": "\\left( g_3 + \\beta g_2 + \\beta^2 g_1 \\right)"
           }
         ]
       },
@@ -544,14 +547,17 @@
     {
       "id": "step.share",
       "type": "fill-number",
-      "prompt": "$\\beta = 0.9$. Which share does the slope $g_1$ have in $m_3$?",
+      "prompt": "$\\beta = 0.9$. By which number is $g_1$ multiplied in $m_3$, in all?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: m sub 3 equals, open bracket, 1 minus beta, close bracket, open bracket, g sub 3 plus beta g sub 2 plus beta squared g sub 1, close bracket.",
+        "altText": "The formula: m sub 3 equals, open bracket, 1 minus beta, close bracket times, open bracket, g sub 3 plus beta g sub 2 plus beta squared g sub 1, close bracket.",
         "interactive": false,
         "lines": [
           {
-            "latex": "m_3 = (1 - \\beta) \\left( g_3 + \\beta g_2 + \\beta^2 g_1 \\right)"
+            "latex": "m_3 = (1 - \\beta) \\, \\cdot"
+          },
+          {
+            "latex": "\\left( g_3 + \\beta g_2 + \\beta^2 g_1 \\right)"
           }
         ]
       },
@@ -581,7 +587,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.1$ is the share of $g_3$.",
+            "explanation": "$0.1$ belongs to $g_3$.",
             "misconception": "You may have taken the newest slope.",
             "hint": "Which factor stands in front of $g_1$?"
           }
@@ -593,15 +599,15 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.09$ is the share of $g_2$.",
+            "explanation": "$0.09$ belongs to $g_2$.",
             "misconception": "You may have used $\\beta$ only once.",
             "hint": "Which factor stands in front of $g_1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the share.",
-        "misconception": "Two things are multiplied: the part in front and the power.",
+        "explanation": "That is not the number.",
+        "misconception": "You may have used only one of the two parts.",
         "hint": "Work out $1 - \\beta$ and $\\beta^2$. Then multiply them."
       },
       "check": {
@@ -643,7 +649,7 @@
           "den": 1000
         }
       },
-      "whyCorrect": "$0.1 \\cdot 0.81$ is $0.081$. The newest slope has the share $0.1$."
+      "whyCorrect": "$0.1 \\cdot 0.81$ is $0.081$. The newest slope is multiplied by $0.1$."
     },
     {
       "id": "step.why",
@@ -663,7 +669,7 @@
       "choices": [
         {
           "id": "exact",
-          "label": "$m_t$ is the exact slope over all the data.",
+          "label": "$m_t$ is the slope over all the data.",
           "correct": false,
           "feedback": {
             "explanation": "It is made from slopes of batches, and some of them are old.",
@@ -678,7 +684,7 @@
         },
         {
           "id": "faster",
-          "label": "No slopes have to be worked out any more.",
+          "label": "With $m_t$, fewer slopes have to be worked out.",
           "correct": false,
           "feedback": {
             "explanation": "$g_t$ is still needed for each move.",
@@ -688,7 +694,7 @@
         },
         {
           "id": "small",
-          "label": "$m_t$ is always smaller, so nothing can go wrong.",
+          "label": "$m_t$ is smaller than $g_t$, so the moves are safer.",
           "correct": false,
           "feedback": {
             "explanation": "After a large slope, $m_t$ can be larger than $g_t$.",
