@@ -59,7 +59,7 @@ const TOKEN = /\\(?:text|operatorname)\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|\d+(?:\.\d+)
 /** Commands that `read` handles itself, because what follows belongs to them. */
 const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '\\lVert', '\\rVert', '\\sum', '\\prod', '\\lim', '\\mathbb', '\\mathcal', '\\hat', '\\bar', '\\tilde', '\\mathbf', '\\boldsymbol', '\\argmax', '\\argmin', '\\kl', '\\begin', '\\end', '\\{', '\\}']);
 /** Letters that name a vector: the dot between two of them is the dot product. */
-const VECTORS = new Set(['u', 'v']);
+const VECTORS = new Set(['u', 'v', 'q', 'k']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
 const FUNCTIONS = new Set(['f', 'g', 'r', 'L', 'H', 'P', 'p', 'O', '\\pi', '\\exp', '\\kl', '\\boldsymbol', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
 /** Greek letters that stand for a number. */
@@ -184,7 +184,7 @@ export function speak(latex: string): string {
       } else if (token === '\\sqrt') {
         const inner = argument();
         // Otherwise nobody hears where the root ends. Commas would split the inputs of a function.
-        const needsEnd = / (plus|minus) /.test(inner) && tokens[at] !== undefined;
+        const needsEnd = inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
         value(`the square root of ${needsEnd ? `open bracket ${inner} close bracket` : inner}`);
       }
       else if (token === '\\lvert') {
