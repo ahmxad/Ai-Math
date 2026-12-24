@@ -1,0 +1,592 @@
+{
+  "id": "lesson.text-to-vectors",
+  "unitId": "unit.attention",
+  "nodeId": "node.text-to-vectors",
+  "metadata": {
+    "title": "A vector for each token",
+    "summary": "A table gives each token its own list of numbers.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.next-word"
+  ],
+  "objectives": [
+    {
+      "id": "objective.text-to-vectors-1",
+      "statement": "Find the vector of a token in a table"
+    },
+    {
+      "id": "objective.text-to-vectors-2",
+      "statement": "Say what $d$ means"
+    },
+    {
+      "id": "objective.text-to-vectors-3",
+      "statement": "Turn a short text into a table with one row for each token"
+    }
+  ],
+  "introducesSymbolId": "symbol.width",
+  "usesSymbolIds": [
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.matrix",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.shape",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "The input of a language model",
+      "explanation": "Before anything else happens, each token is replaced by its vector. From then on the model calculates with these vectors only.",
+      "example": "The small version of the model GPT-2 has $50\\,257$ tokens and $d = 768$. Its table alone has about $39$ million numbers."
+    }
+  ],
+  "bookSectionIds": [
+    "section.text-to-vectors"
+  ],
+  "steps": [
+    {
+      "id": "step.embedding",
+      "type": "story",
+      "prompt": "From a number to a list",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "body": [
+        "A token number says nothing about the token. So the model gives each token its own list of numbers, a vector. This vector is called the embedding of the token.",
+        "All embeddings stand in one table, with one row for each token of the vocabulary."
+      ]
+    },
+    {
+      "id": "step.meaning",
+      "type": "story",
+      "prompt": "What the four places mean here",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "body": [
+        "In our model a person chose the places. The first one says “I am a name”. The second one says “I am a verb”.",
+        "The third one says which of the two: $1$ for Mia and calls, $-1$ for Tom and helps. The fourth one is for the end of a sentence.",
+        "In a trained model nobody chooses this. Mostly you cannot say what one place means."
+      ]
+    },
+    {
+      "id": "step.differ",
+      "type": "mcq",
+      "prompt": "At which place are the vectors of “Mia” and “Tom” different?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "choices": [
+        {
+          "id": "first",
+          "label": "only at the first place",
+          "correct": false,
+          "feedback": {
+            "explanation": "There both have $2$, because both are names.",
+            "misconception": "You may have thought that the first place holds the name itself.",
+            "hint": "Compare the two rows, place by place."
+          }
+        },
+        {
+          "id": "right",
+          "label": "only at the third place",
+          "correct": true
+        },
+        {
+          "id": "fourth",
+          "label": "only at the fourth place",
+          "correct": false,
+          "feedback": {
+            "explanation": "There both have $0$.",
+            "misconception": "You may have looked for the last number.",
+            "hint": "Compare the two rows, place by place."
+          }
+        },
+        {
+          "id": "all",
+          "label": "at all four places",
+          "correct": false,
+          "feedback": {
+            "explanation": "Three of the four places are the same.",
+            "misconception": "You may have thought that different tokens share nothing.",
+            "hint": "Compare the two rows, place by place."
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The entries are compared, and nothing is calculated."
+      },
+      "whyCorrect": "“Mia” has $1$ at the third place, and “Tom” has $-1$. Everything else is the same, because both are names."
+    },
+    {
+      "id": "step.width",
+      "type": "story",
+      "prompt": "How long is each list?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "body": [
+        "The letter $d$ stands for the number of entries in each vector. Here $d$ is $4$.",
+        "All tokens get lists of the same length. So the table has $5$ rows and $4$ columns.",
+        "Read it aloud: d equals four."
+      ],
+      "latex": "d = 4"
+    },
+    {
+      "id": "step.table-size",
+      "type": "fill-number",
+      "prompt": "A model has $1000$ tokens in its vocabulary and $d = 8$. How many numbers does its table of embeddings hold?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10000, with a number at every two thousandth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10000
+        },
+        "tick": 2000,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8000,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1008,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1008$ is $1000 + 8$.",
+            "misconception": "You may have added rows and columns.",
+            "hint": "Each token has $8$ numbers of its own."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1000,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$1000$ is the number of rows.",
+            "misconception": "You may have counted one number for each token.",
+            "hint": "How many numbers stand in each row?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is the length of one vector.",
+            "misconception": "You may have counted one token only.",
+            "hint": "How many rows does the table have?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not how many numbers the table holds.",
+        "misconception": "The table has one row for each token.",
+        "hint": "Rows times columns: how many of each are there?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 1000,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 8,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8000,
+          "den": 1
+        }
+      },
+      "whyCorrect": "There are $1000$ rows with $8$ numbers each. $1000 \\cdot 8$ is $8000$."
+    },
+    {
+      "id": "step.look-up",
+      "type": "story",
+      "prompt": "A text becomes a table",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The vectors of the tokens. Mia: 2, 0, 1, 0. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "tokens"
+        ]
+      },
+      "body": [
+        "For each token of the text, the model takes the row of this token. It writes the rows below each other, in the order of the text.",
+        "So a text with $3$ tokens becomes a table with $3$ rows and $d$ columns. Nothing is calculated, the rows are only looked up."
+      ]
+    },
+    {
+      "id": "step.two-tokens",
+      "type": "mcq",
+      "prompt": "Which table belongs to the text “helps Mia”?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "choices": [
+        {
+          "id": "order",
+          "label": "$\\begin{bmatrix} 2 & 0 & 1 & 0 \\\\ 0 & 2 & -1 & 0 \\end{bmatrix}$",
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the right rows in the wrong order.",
+            "misconception": "You may have written the name first.",
+            "hint": "Which token comes first in the text?"
+          }
+        },
+        {
+          "id": "verb",
+          "label": "$\\begin{bmatrix} 0 & 2 & 1 & 0 \\\\ 2 & 0 & 1 & 0 \\end{bmatrix}$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The first row belongs to “calls”.",
+            "misconception": "You may have looked at the row above.",
+            "hint": "What is the third entry of “helps”?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$\\begin{bmatrix} 0 & 2 & -1 & 0 \\\\ 2 & 0 & 1 & 0 \\end{bmatrix}$",
+          "correct": true
+        },
+        {
+          "id": "name",
+          "label": "$\\begin{bmatrix} 0 & 2 & -1 & 0 \\\\ 2 & 0 & -1 & 0 \\end{bmatrix}$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The second row belongs to “Tom”.",
+            "misconception": "You may have mixed up the two names.",
+            "hint": "What is the third entry of “Mia”?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The rows are looked up in the table. Nothing is calculated."
+      },
+      "whyCorrect": "“helps” is $[0, 2, -1, 0]$ and comes first. “Mia” is $[2, 0, 1, 0]$ and comes second."
+    },
+    {
+      "id": "step.shape",
+      "type": "mcq",
+      "prompt": "A model has $100$ tokens in its vocabulary and $d = 16$. It reads a text with $6$ tokens. Which shape does the table of this text have?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "choices": [
+        {
+          "id": "vocabulary",
+          "label": "$100 \\times 16$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 100,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "That is the table with all embeddings.",
+            "misconception": "You may have taken the whole vocabulary.",
+            "hint": "How many rows are taken out of it for this text?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$6 \\times 16$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": true
+        },
+        {
+          "id": "turned",
+          "label": "$16 \\times 6$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 16,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 6,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then each token would be a column.",
+            "misconception": "You may have written the columns first.",
+            "hint": "In a shape, what comes first: rows or columns?"
+          }
+        },
+        {
+          "id": "both",
+          "label": "$6 \\times 100$",
+          "value": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 100,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "Then each token would have $100$ entries.",
+            "misconception": "You may have used the size of the vocabulary as the length of a vector.",
+            "hint": "Which letter says how long each vector is?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "symbolic",
+          "expression": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 16,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "whyCorrect": "There is one row for each of the $6$ tokens, and each row has $d = 16$ entries."
+    },
+    {
+      "id": "step.learned",
+      "type": "story",
+      "prompt": "These numbers are weights",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "body": [
+        "The table of embeddings belongs to the weights of the model. In a trained model, training finds these numbers too, like all other weights.",
+        "At first they are random. Then each move of gradient descent changes the rows of the tokens a little."
+      ]
+    }
+  ]
+}

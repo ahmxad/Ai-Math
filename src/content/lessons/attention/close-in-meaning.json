@@ -1,0 +1,620 @@
+{
+  "id": "lesson.close-in-meaning",
+  "unitId": "unit.attention",
+  "nodeId": "node.close-in-meaning",
+  "metadata": {
+    "title": "Tokens that are alike",
+    "summary": "The dot product says how much two tokens have in common.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.text-to-vectors"
+  ],
+  "objectives": [
+    {
+      "id": "objective.close-in-meaning-1",
+      "statement": "Compare two tokens with a dot product"
+    },
+    {
+      "id": "objective.close-in-meaning-2",
+      "statement": "Read the table $E E^{\\top}$"
+    },
+    {
+      "id": "objective.close-in-meaning-3",
+      "statement": "Say what a high similarity of two tokens means"
+    }
+  ],
+  "introducesSymbolId": "symbol.embeddings",
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.dot-product",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.fraction-bar",
+    "symbol.minus",
+    "symbol.plus",
+    "symbol.root",
+    "symbol.transpose",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "Similar words, similar vectors",
+      "explanation": "Search tools and models compare vectors with dot products or cosines. This works because training gives similar vectors to words that are used alike.",
+      "example": "A search for “cheap flights” can then also find a page that says “low-cost tickets”."
+    }
+  ],
+  "bookSectionIds": [
+    "section.close-in-meaning"
+  ],
+  "steps": [
+    {
+      "id": "step.compare",
+      "type": "story",
+      "prompt": "Compare two tokens",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "body": [
+        "You know a number that says how well two lists match: the dot product. It works for tokens too.",
+        "“Mia” and “Tom” give $4 + 0 - 1 + 0$, which is $3$. Both are names, so they have a lot in common.",
+        "The table of embeddings is called $E$."
+      ],
+      "latex": "[2, 0, 1, 0] \\cdot [2, 0, -1, 0] = 3"
+    },
+    {
+      "id": "step.ann",
+      "type": "fill-number",
+      "prompt": "A new token “Ann” gets the vector $[4, 0, 3, 1]$. What is its dot product with “Mia”, $[2, 0, 1, 0]$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 11,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ counts the last $1$ as well.",
+            "misconception": "You may have treated $1 \\cdot 0$ as $1$.",
+            "hint": "What is a number multiplied by $0$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ is only the first product.",
+            "misconception": "You may have stopped after the first place.",
+            "hint": "Which other place has no zero?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ uses a wrong pair.",
+            "misconception": "You may have multiplied entries at different places.",
+            "hint": "The third entry of “Ann” belongs to the third entry of “Mia”."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the dot product.",
+        "misconception": "Some products are zero here.",
+        "hint": "Multiply place by place, then add up."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 11,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The products are $8$, $0$, $3$ and $0$. Together they make $11$."
+    },
+    {
+      "id": "step.all-pairs",
+      "type": "story",
+      "prompt": "All pairs at once",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E times E transposed. Mia: 5, 3, 1, minus 1, 0. Tom: 3, 5, minus 1, 1, 0. calls: 1, minus 1, 5, 3, 0. helps: minus 1, 1, 3, 5, 0. Full stop: 0, 0, 0, 0, 4.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "similar"
+        ]
+      },
+      "body": [
+        "Multiply $E$ by $E$ transposed. Then each token meets each token, and all dot products stand in one table.",
+        "Row “Mia” and column “Tom” show the $3$ from before. Read it aloud: E times E transposed."
+      ],
+      "latex": "E E^{\\top}"
+    },
+    {
+      "id": "step.explore",
+      "type": "slider-lab",
+      "prompt": "Choose a row and a column. Which tokens match best with “calls”?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E times E transposed. Mia: 5, 3, 1, minus 1, 0. Tom: 3, 5, minus 1, 1, 0. calls: 1, minus 1, 5, 3, 0. helps: minus 1, 1, 3, 5, 0. Full stop: 0, 0, 0, 0, 4.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "similar"
+        ],
+        "selected": {
+          "row": 3,
+          "column": 1
+        }
+      },
+      "parameters": [
+        {
+          "id": "row",
+          "label": "Row",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        {
+          "id": "column",
+          "label": "Column",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.alike",
+      "type": "story",
+      "prompt": "Alike means: used in the same way",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E times E transposed. Mia: 5, 3, 1, minus 1, 0. Tom: 3, 5, minus 1, 1, 0. calls: 1, minus 1, 5, 3, 0. helps: minus 1, 1, 3, 5, 0. Full stop: 0, 0, 0, 0, 4.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "similar"
+        ]
+      },
+      "body": [
+        "“calls” and “helps” give $3$. They do not mean the same. But they stand at the same places of a sentence.",
+        "In a trained model it is similar. Tokens that come up in similar texts get similar vectors.",
+        "So two opposites, such as “hot” and “cold”, are often close to each other."
+      ]
+    },
+    {
+      "id": "step.opposite",
+      "type": "mcq",
+      "prompt": "In a trained model, the vectors of “buy” and “sell” point almost the same way. What is the most likely reason?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "choices": [
+        {
+          "id": "same",
+          "label": "The two words mean the same.",
+          "correct": false,
+          "feedback": {
+            "explanation": "They are opposites.",
+            "misconception": "You may have read “close” as “same meaning”.",
+            "hint": "In which sentences does each of them come up?"
+          }
+        },
+        {
+          "id": "letters",
+          "label": "The two words have almost the same length.",
+          "correct": false,
+          "feedback": {
+            "explanation": "A model does not see letters, only token numbers.",
+            "misconception": "You may have compared how they look.",
+            "hint": "In which sentences does each of them come up?"
+          }
+        },
+        {
+          "id": "number",
+          "label": "They stand side by side in the vocabulary.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The place in the vocabulary is only a name.",
+            "misconception": "You may have thought of the token number.",
+            "hint": "In which sentences does each of them come up?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "They come up in similar sentences.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what similar vectors tell. Nothing is calculated."
+      },
+      "whyCorrect": "You can buy or sell a car, a house or a ticket. The words around them are alike, so training gives them similar vectors."
+    },
+    {
+      "id": "step.direction",
+      "type": "story",
+      "prompt": "Only the direction",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "body": [
+        "A long vector gets high scores with many others. So for a fair comparison people take the cosine. You know it: divide by both lengths.",
+        "For “Mia” and “Tom” both lengths are $\\sqrt{5}$. So the cosine is $\\frac{3}{5}$."
+      ],
+      "latex": "\\frac{3}{\\sqrt{5} \\cdot \\sqrt{5}} = 0.6"
+    },
+    {
+      "id": "step.cosine",
+      "type": "fill-number",
+      "prompt": "What is the cosine of $[3, 4]$ and $[4, 3]$? Both vectors have the length $5$.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 96,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ is the dot product.",
+            "misconception": "You may have forgotten to divide by the lengths.",
+            "hint": "A cosine is never above $1$. What do you divide by?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 48,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$4.8$ is $24$ divided by $5$.",
+            "misconception": "You may have divided by one length only.",
+            "hint": "A cosine is never above $1$. How many lengths are there?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2.4$ is $24$ divided by $10$.",
+            "misconception": "You may have added the two lengths.",
+            "hint": "What do you do with the two lengths before you divide?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the cosine.",
+        "misconception": "There is a dot product on top, and two lengths below.",
+        "hint": "First work out the dot product. Then divide by the product of both lengths."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 4,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "right": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 5,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 96,
+          "den": 100
+        }
+      },
+      "whyCorrect": "The dot product is $12 + 12 = 24$, and $5 \\cdot 5$ is $25$. $\\frac{24}{25}$ is $0.96$: almost the same direction."
+    },
+    {
+      "id": "step.which-entry",
+      "type": "fill-number",
+      "prompt": "A token has the vector $[2, 0, a, 0]$. Its dot product with “Mia”, $[2, 0, 1, 0]$, is $1$. What is $a$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 5 to 5 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": -5,
+          "max": 5
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the dot product is $4 + 3 = 7$.",
+            "misconception": "You may have lost the minus sign.",
+            "hint": "The first product is $4$. The sum must be smaller than that."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the dot product is $4 + 1 = 5$.",
+            "misconception": "You may have forgotten the first product.",
+            "hint": "What does the first place give?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then the dot product is $4 + 5 = 9$.",
+            "misconception": "You may have added $4$ and $1$.",
+            "hint": "The first product is $4$. What must be added to get $1$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "With this $a$ the dot product is not $1$.",
+        "misconception": "One product is known, the other one has the $a$.",
+        "hint": "The first product is $4$. Solve $4 + a = 1$."
+      },
+      "check": {
+        "kind": "equation",
+        "left": {
+          "op": "add",
+          "args": [
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        },
+        "right": {
+          "op": "rat",
+          "num": 1,
+          "den": 1
+        },
+        "variable": "x",
+        "solutions": [
+          {
+            "op": "rat",
+            "num": -3,
+            "den": 1
+          }
+        ]
+      },
+      "whyCorrect": "$4 + a = 1$ gives $a = -3$. The third entry is below zero, so this token is more like “Tom”."
+    }
+  ]
+}

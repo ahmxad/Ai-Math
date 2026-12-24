@@ -1,0 +1,534 @@
+{
+  "id": "lesson.pieces-of-text",
+  "unitId": "unit.attention",
+  "nodeId": "node.pieces-of-text",
+  "metadata": {
+    "title": "Text in pieces",
+    "summary": "A model reads numbers, not letters. So a text is cut into tokens.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.review-learning"
+  ],
+  "objectives": [
+    {
+      "id": "objective.pieces-of-text-1",
+      "statement": "Say what a token is"
+    },
+    {
+      "id": "objective.pieces-of-text-2",
+      "statement": "Write a text as a list of token numbers"
+    },
+    {
+      "id": "objective.pieces-of-text-3",
+      "statement": "Say what belongs to the language of our small model"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.plus",
+    "symbol.vector"
+  ],
+  "aiApplications": [
+    {
+      "title": "The first thing that happens to your question",
+      "explanation": "A chatbot cuts your text into tokens and replaces each one by its number. Prices and limits of such services are counted in tokens too.",
+      "example": "A vocabulary of a large model has many thousands of tokens, often between $30\\,000$ and $250\\,000$."
+    }
+  ],
+  "bookSectionIds": [
+    "section.pieces-of-text"
+  ],
+  "steps": [
+    {
+      "id": "step.no-letters",
+      "type": "story",
+      "prompt": "A model reads no letters",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The number of each token in the text. Mia: 1. calls: 3. Tom: 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "numbers"
+        ]
+      },
+      "body": [
+        "A model can only calculate with numbers. So a text must become numbers first.",
+        "The text is cut into pieces. Each piece is called a token. Then each token gets a number.",
+        "The picture shows the three tokens of “Mia calls Tom” with their numbers."
+      ]
+    },
+    {
+      "id": "step.vocabulary",
+      "type": "story",
+      "prompt": "The list of all tokens",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "vocabulary"
+        ]
+      },
+      "body": [
+        "The model has a fixed list of tokens. This list is called the vocabulary.",
+        "The vocabulary here has only $5$ tokens. The full stop is a token too. The number says at which place of the list a token stands."
+      ]
+    },
+    {
+      "id": "step.as-numbers",
+      "type": "mcq",
+      "prompt": "Write “Tom helps Mia” as a list of token numbers.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "vocabulary"
+        ]
+      },
+      "choices": [
+        {
+          "id": "sorted",
+          "label": "$[1, 2, 4]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is “Mia Tom helps”.",
+            "misconception": "You may have sorted the numbers.",
+            "hint": "Which token comes first in the text?"
+          }
+        },
+        {
+          "id": "reversed",
+          "label": "$[1, 4, 2]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is “Mia helps Tom”.",
+            "misconception": "You may have read the text from right to left.",
+            "hint": "Which token comes first in the text?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[2, 4, 1]$",
+          "correct": true
+        },
+        {
+          "id": "calls",
+          "label": "$[2, 3, 1]$",
+          "correct": false,
+          "feedback": {
+            "explanation": "That is “Tom calls Mia”.",
+            "misconception": "You may have looked at the wrong row.",
+            "hint": "Which number stands beside “helps”?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The numbers are looked up in the vocabulary. Nothing is calculated."
+      },
+      "whyCorrect": "“Tom” has the number $2$, “helps” has $4$, and “Mia” has $1$. The order of the text stays."
+    },
+    {
+      "id": "step.only-names",
+      "type": "story",
+      "prompt": "The numbers are only names",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "vocabulary"
+        ]
+      },
+      "body": [
+        "“helps” has the number $4$, and “Tom” has $2$. This does not mean that “helps” is twice as much as “Tom”.",
+        "The number of a token is like the number of a bus. It says which one, and not how much."
+      ]
+    },
+    {
+      "id": "step.compare",
+      "type": "mcq",
+      "prompt": "“Mia” has the number $1$, and “calls” has the number $3$. What does this tell you?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "vocabulary"
+        ]
+      },
+      "choices": [
+        {
+          "id": "more",
+          "label": "“calls” means more than “Mia”.",
+          "correct": false,
+          "feedback": {
+            "explanation": "A token number is not an amount.",
+            "misconception": "You may have compared the sizes of the numbers.",
+            "hint": "What does the number of a bus tell you?"
+          }
+        },
+        {
+          "id": "often",
+          "label": "“calls” comes up three times as often.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The numbers do not count anything.",
+            "misconception": "You may have read the number as a count.",
+            "hint": "What does the number of a bus tell you?"
+          }
+        },
+        {
+          "id": "near",
+          "label": "“calls” and “Mia” have almost the same meaning.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Two near numbers do not mean two near meanings.",
+            "misconception": "You may have looked at the distance between the numbers.",
+            "hint": "What does the number of a bus tell you?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "They stand at different places in the vocabulary.",
+          "correct": true
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a token number means. Nothing is calculated."
+      },
+      "whyCorrect": "A token number only says which token it is. A model that sorts its vocabulary in another way works just as well."
+    },
+    {
+      "id": "step.smaller",
+      "type": "story",
+      "prompt": "Pieces smaller than words",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with three tokens. They are the numbers 71, 12 and 305.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "“unhappily”",
+            "rows": [
+              [
+                71,
+                12,
+                305
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "Large models do not have every word in their list. They cut a rare word into smaller pieces.",
+        "For example, “unhappily” may become three tokens: “un”, “happi” and “ly”. So a model can also read a word that is new to it.",
+        "The pieces and numbers here are made up. Every model has its own list."
+      ]
+    },
+    {
+      "id": "step.count",
+      "type": "fill-number",
+      "prompt": "A text has $6$ words. One of them is cut into $3$ tokens. Each other word is one token. There is no full stop. How many tokens does the model read?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 8,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the number of words.",
+            "misconception": "You may have counted the long word only once.",
+            "hint": "How many tokens does the long word give?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ counts the long word one time too many.",
+            "misconception": "You may have added $3$ to all $6$ words.",
+            "hint": "How many words stay whole?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$3$ is only the long word.",
+            "misconception": "You may have forgotten the words that stay whole.",
+            "hint": "How many words stay whole?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of tokens.",
+        "misconception": "A token can be a word or a part of a word.",
+        "hint": "First count the words that stay whole. Then add the pieces of the long word."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "sub",
+              "left": {
+                "op": "rat",
+                "num": 6,
+                "den": 1
+              },
+              "right": {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 8,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$5$ words stay whole, and one gives $3$ tokens. $5 + 3$ is $8$."
+    },
+    {
+      "id": "step.language",
+      "type": "story",
+      "prompt": "A very small language",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The number of each token in the text. Mia: 1. calls: 3. Tom: 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "numbers"
+        ]
+      },
+      "body": [
+        "In this level you build one model, piece by piece. It is a real transformer, only very small.",
+        "Its language has one kind of sentence: a name, then “calls” or “helps”, then the other name, then a full stop. “Mia calls Tom.” is one of them.",
+        "The model reads the sentence from the left. At each place it says what may come next."
+      ]
+    },
+    {
+      "id": "step.sentences",
+      "type": "fill-number",
+      "prompt": "A third name, “Ann”, joins the language. No name comes twice in a sentence. How many different sentences are there now?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 12,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$18$ would also count “Mia calls Mia”.",
+            "misconception": "You may have chosen both names freely.",
+            "hint": "When the first name is fixed, how many names are left for the end?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the number of beginnings, such as “Mia calls”.",
+            "misconception": "You may have stopped after the verb.",
+            "hint": "How many names can come at the end?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 7,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$7$ adds the choices.",
+            "misconception": "You may have worked out $3 + 2 + 2$.",
+            "hint": "For each first name there are two verbs. Do you add or multiply?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the number of sentences.",
+        "misconception": "There are three choices, one after the other.",
+        "hint": "Choose the first name, then the verb, then one of the names that are left."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 12,
+          "den": 1
+        }
+      },
+      "whyCorrect": "There are $3$ first names, then $2$ verbs, then $2$ names that are left. $3 \\cdot 2 \\cdot 2$ is $12$."
+    },
+    {
+      "id": "step.weights",
+      "type": "story",
+      "prompt": "146 numbers, made by hand",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "E"
+        ]
+      },
+      "body": [
+        "Our model has $146$ weights. The picture shows $20$ of them. You will meet them all.",
+        "They were not found by training. They were chosen, with the help of a computer search. So they are small whole numbers, and each part has a clear job.",
+        "A trained model is built from the same parts. But its numbers are hard to understand."
+      ]
+    },
+    {
+      "id": "step.rounded",
+      "type": "story",
+      "prompt": "When a number is rounded",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "A table from a later lesson. The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "a1"
+        ],
+        "unmasked": true
+      },
+      "body": [
+        "Later there will be tables like this one. “rounded” stands beside it, because the picture shows at most two digits after the point.",
+        "The app itself goes on with all digits. That is why a row can seem wrong by a tiny bit: $0.11 + 0.79 + 0.11$ is $1.01$, but the exact numbers make $1$."
+      ]
+    }
+  ]
+}

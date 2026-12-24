@@ -1,0 +1,557 @@
+{
+  "id": "lesson.next-word",
+  "unitId": "unit.attention",
+  "nodeId": "node.next-word",
+  "metadata": {
+    "title": "What comes next?",
+    "summary": "The model gives each token a chance to be the next one.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.pieces-of-text"
+  ],
+  "objectives": [
+    {
+      "id": "objective.next-word-1",
+      "statement": "Say what a language model gives as its result"
+    },
+    {
+      "id": "objective.next-word-2",
+      "statement": "Say why the text before matters"
+    },
+    {
+      "id": "objective.next-word-3",
+      "statement": "Work out the chance of a whole text"
+    }
+  ],
+  "introducesSymbolId": null,
+  "usesSymbolIds": [
+    "symbol.decimal-point",
+    "symbol.dot"
+  ],
+  "aiApplications": [
+    {
+      "title": "How a chatbot writes",
+      "explanation": "A chatbot works out chances for the next token, one token is chosen, and then everything starts again with a longer text.",
+      "example": "An answer of $200$ tokens needs about $200$ such rounds."
+    }
+  ],
+  "bookSectionIds": [
+    "section.next-word"
+  ],
+  "steps": [
+    {
+      "id": "step.chances",
+      "type": "story",
+      "prompt": "One chance for each token",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls”. The chances for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls"
+          ]
+        ],
+        "tables": [
+          "next"
+        ]
+      },
+      "body": [
+        "The model has read “Mia calls”. Now it gives every token of its vocabulary a chance to come next.",
+        "“Tom” gets about $0.85$. That fits, because in this language the other name must follow.",
+        "How the model finds these numbers is what this whole level is about."
+      ]
+    },
+    {
+      "id": "step.try",
+      "type": "slider-lab",
+      "prompt": "Give the model another text. After which text are two tokens almost equally likely?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "Text “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Mia calls”. The chances for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84. Text “Tom”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.54. helps: 0.44. Full stop: 0. Text “Tom helps”. The chances for the next token, rounded. Mia: 0.73. Tom: 0.26. calls: 0. helps: 0. Full stop: 0.01.",
+        "interactive": true,
+        "texts": [
+          [
+            "Mia"
+          ],
+          [
+            "Mia",
+            "calls"
+          ],
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ],
+          [
+            "Tom"
+          ],
+          [
+            "Tom",
+            "helps"
+          ]
+        ],
+        "tables": [
+          "next"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "text",
+          "label": "Text",
+          "min": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "step": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "initial": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "goal": null
+    },
+    {
+      "id": "step.two-fit",
+      "type": "story",
+      "prompt": "Sometimes nobody can know",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia"
+          ]
+        ],
+        "tables": [
+          "next"
+        ]
+      },
+      "body": [
+        "After “Mia” two tokens get about half each: “calls” and “helps”. Both fit, and the text does not say which one will come.",
+        "So the model is not wrong when it is not sure. It cannot be sure here."
+      ]
+    },
+    {
+      "id": "step.after-tom",
+      "type": "mcq",
+      "prompt": "The text is “Tom”. Which tokens should share nearly all of the chance?",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "vocabulary"
+        ]
+      },
+      "choices": [
+        {
+          "id": "name",
+          "label": "“Mia” alone",
+          "correct": false,
+          "feedback": {
+            "explanation": "In this language a verb comes after the first name.",
+            "misconception": "You may have looked for the other name at once.",
+            "hint": "What stands between the two names in each sentence?"
+          }
+        },
+        {
+          "id": "all",
+          "label": "all five tokens, equally",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the model would use nothing of what it has read.",
+            "misconception": "You may have thought that not being sure means equal chances for all.",
+            "hint": "Which tokens can come after a first name?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "“calls” and “helps”",
+          "correct": true
+        },
+        {
+          "id": "stop",
+          "label": "the full stop",
+          "correct": false,
+          "feedback": {
+            "explanation": "The sentence is not complete yet.",
+            "misconception": "You may have thought that a name ends the sentence.",
+            "hint": "What comes after a first name?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which tokens fit the language. Nothing is calculated."
+      },
+      "whyCorrect": "After the first name comes a verb. Both verbs fit, so they share the chance."
+    },
+    {
+      "id": "step.look-back",
+      "type": "story",
+      "prompt": "The last token is not enough",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Tom calls”. The chances for the next token, rounded. Mia: 0.89. Tom: 0.05. calls: 0.04. helps: 0. Full stop: 0.02.",
+        "interactive": false,
+        "texts": [
+          [
+            "Tom",
+            "calls"
+          ]
+        ],
+        "tables": [
+          "next"
+        ]
+      },
+      "body": [
+        "Compare “Mia calls” with “Tom calls”. The last token is the same, but the next one is not: once “Tom”, and once “Mia”.",
+        "So a model that looks only at the last token must guess. It has to look back at the first name.",
+        "This looking back is the main idea of a transformer. It is called attention."
+      ]
+    },
+    {
+      "id": "step.last-only",
+      "type": "fill-number",
+      "prompt": "A model sees only the last token, “calls”. Mia and Tom come first equally often. Which chance fits best for “Tom” as the next token?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 2
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then it would always be wrong when Tom comes first.",
+            "misconception": "You may have thought of “Mia calls” only.",
+            "hint": "The model cannot see the first name. How often is “Tom” right?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "Then it would always be wrong when Mia comes first.",
+            "misconception": "You may have thought of “Tom calls” only.",
+            "hint": "The model cannot see the first name. How often is “Tom” right?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.2$ gives each of the five tokens the same.",
+            "misconception": "You may have thought that all tokens fit.",
+            "hint": "Which tokens can follow a verb in this language?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the best chance.",
+        "misconception": "The model cannot see who comes first.",
+        "hint": "How many tokens can follow “calls”, and how often is each one right?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 2
+        }
+      },
+      "whyCorrect": "One half of the sentences go on with “Tom”, the other half with “Mia”. Without looking back, $0.5$ is the best guess."
+    },
+    {
+      "id": "step.again",
+      "type": "story",
+      "prompt": "Choose one, and start again",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "next"
+        ]
+      },
+      "body": [
+        "To write a text, the program chooses one token and puts it at the end. Then the model reads the longer text, and gives new chances.",
+        "So a long answer is made token by token. The picture shows the chances after “Mia calls Tom”."
+      ]
+    },
+    {
+      "id": "step.loop",
+      "type": "tap-build",
+      "prompt": "Put the four parts of writing one token in order.",
+      "visual": {
+        "kind": "mini-transformer",
+        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "interactive": false,
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "vocabulary"
+        ]
+      },
+      "tokens": [
+        {
+          "id": "read",
+          "label": "read the text so far"
+        },
+        {
+          "id": "chance",
+          "label": "give each token a chance"
+        },
+        {
+          "id": "choose",
+          "label": "choose one token"
+        },
+        {
+          "id": "append",
+          "label": "put it at the end of the text"
+        }
+      ],
+      "answers": [
+        [
+          "read",
+          "chance",
+          "choose",
+          "append"
+        ]
+      ],
+      "mistakes": [
+        {
+          "order": [
+            "chance",
+            "read",
+            "choose",
+            "append"
+          ],
+          "feedback": {
+            "explanation": "The chances depend on the text.",
+            "misconception": "You may have thought that the chances are fixed.",
+            "hint": "What must the model have before it can give chances?"
+          }
+        },
+        {
+          "order": [
+            "read",
+            "choose",
+            "chance",
+            "append"
+          ],
+          "feedback": {
+            "explanation": "A token is chosen by its chance.",
+            "misconception": "You may have mixed up the choice and the reason for it.",
+            "hint": "What does the program need before it can choose?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "The order does not work yet.",
+        "misconception": "Each part needs the one before it.",
+        "hint": "What must happen before a token can be put at the end?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The order follows from what each part needs. Nothing is calculated."
+      },
+      "whyCorrect": "The model reads and gives chances. Then the program chooses, and the text gets longer. After that it starts again."
+    },
+    {
+      "id": "step.whole-text",
+      "type": "fill-number",
+      "prompt": "A model gives these chances, one after the other: “calls” $0.5$, then “Tom” $0.8$, then the full stop $0.9$. What is the chance of all three together?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 36,
+        "den": 100
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 22,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$2.2$ is the sum. A chance is never above $1$.",
+            "misconception": "You may have added the chances.",
+            "hint": "How do you work out the chance that one thing happens, and then the next?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.5$ is only the first chance.",
+            "misconception": "You may have stopped after “calls”.",
+            "hint": "What do you do with the other two chances?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.4$ is $0.5 \\cdot 0.8$.",
+            "misconception": "You may have forgotten the full stop.",
+            "hint": "One more chance has to come in."
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the chance of all three.",
+        "misconception": "There are three chances, one after the other.",
+        "hint": "Take a share of a share, and again a share of it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "left": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 10
+                    },
+                    {
+                      "op": "rat",
+                      "num": 8,
+                      "den": 1
+                    }
+                  ]
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              },
+              {
+                "op": "rat",
+                "num": 9,
+                "den": 1
+              }
+            ]
+          },
+          "right": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 36,
+          "den": 100
+        }
+      },
+      "whyCorrect": "$0.5 \\cdot 0.8$ is $0.4$, and $0.4 \\cdot 0.9$ is $0.36$. Each chance already depends on the text before it, so you may multiply."
+    }
+  ]
+}
