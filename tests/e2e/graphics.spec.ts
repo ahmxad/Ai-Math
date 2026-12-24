@@ -50,3 +50,37 @@ test('the choice of graphics stays on the device', async ({ page }) => {
   await page.reload();
   await expect(page.getByRole('radio', { name: /^Simple/ })).toBeChecked();
 });
+
+test('the painted picture moves with the page, and so does the place to touch', async ({ page }) => {
+  await page.goto('/course');
+  await expect(page.locator(world)).toHaveAttribute('data-graphics', 'still');
+  const { width, height } = page.viewportSize()!;
+  /** The last letter of the formula, V, belongs to the last level. */
+  const letter = { x: width * 0.87, y: height * 0.31 };
+  for (const down of [0, 70]) {
+    await page.goto('/course');
+    await expect(page.locator(`${world} canvas`)).toHaveCount(1);
+    await page.evaluate(top => window.scrollTo(0, top), down);
+    await expect.poll(() => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('[data-graphics] canvas')!).transform).f + Number.parseFloat(getComputedStyle(document.querySelector('[data-graphics] canvas')!).translate.split(' ')[1] ?? '0'))).toBe(-down);
+    await page.mouse.click(letter.x, letter.y - down);
+    await expect(page).toHaveURL(/\/course\/papers$/);
+  }
+});
+
+test('two quick changes of the theme end with the last one, also when its picture came first', async ({ page }) => {
+  await page.route(/\/day[^/]*\.webp/, async route => {
+    await new Promise(done => setTimeout(done, 1200));
+    await route.continue();
+  });
+  await page.goto('/course');
+  await expect(page.locator(world)).toHaveAttribute('data-graphics', 'still');
+  for (const theme of ['light', 'dark']) await page.evaluate(name => (document.documentElement.dataset.theme = name), theme);
+  await page.waitForTimeout(1800);
+  await expect(page.locator(world)).toHaveCSS('opacity', '1');
+  // Low on the picture there is only ground, on which words stand.
+  const brightness = await page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-graphics] canvas')!;
+    return Math.max(...canvas.getContext('2d')!.getImageData(canvas.width / 2, canvas.height - 9, 1, 1).data.slice(0, 3));
+  });
+  expect(brightness).toBeLessThan(60);
+});

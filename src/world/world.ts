@@ -81,7 +81,6 @@ export class World implements Drawing {
   private sky!: HTMLImageElement;
   /** The creature for the painted picture. The live one is drawn by a shader. */
   private sheet: HTMLImageElement | null = null;
-  private paintedAt = 0;
   private view: View | null = null;
   /** Lit, near, marked: now and wanted, for each shard. */
   private readonly now: Float32Array;
@@ -112,7 +111,9 @@ export class World implements Drawing {
   private clock = 1;
   private touched = 0;
   private isFresh = true;
-  private isPainted = false;
+  /** Counts the changes of the theme, so that a slow one does not win over a later one. */
+  private dressing = 0;
+  private isDressed = false;
   private pace = new Pace(wasTooMuch());
   private fence: WebGLSync | null = null;
   private level: Drawn = 'still';
@@ -141,9 +142,9 @@ export class World implements Drawing {
     window.addEventListener(
       'scroll',
       () => {
-        // A finished picture moves with the page. It is not painted again.
-        if (this.level === 'still') this.still.style.translate = `0 ${this.paintedAt - scrollY}px`;
-        else this.arrange(true);
+        // A painted picture moves with the page. It is not painted again.
+        this.still.style.translate = `0 ${-scrollY}px`;
+        if (this.live) this.arrange(true);
       },
       { ...on, passive: true },
     );
@@ -156,27 +157,37 @@ export class World implements Drawing {
     window.addEventListener('pointerdown', event => this.press(event), on);
     window.addEventListener('pointermove', event => this.move(event), on);
     for (const name of ['pointerup', 'pointercancel'] as const) window.addEventListener(name, event => this.release(event), on);
-    // A new theme changes the colours, and the sky with them.
-    const theme = new MutationObserver(() => void this.dress());
+    // A new theme changes the colours, and the sky with them. Without its picture the pages stay plain.
+    const dress = () => void this.dress().catch(() => {});
+    const theme = new MutationObserver(dress);
     theme.observe(document.documentElement, { attributeFilter: ['data-theme'] });
     this.off.signal.addEventListener('abort', () => theme.disconnect());
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => void this.dress(), on);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dress, on);
   }
 
-  /** Reads the colours and starts to draw. Rejects when not even a picture is possible. */
+  /** Reads the colours and starts to draw. Rejects when not even a picture is possible. Then nothing is shown, because words need their own ground. */
   async dress(): Promise<void> {
+    const turn = ++this.dressing;
     const next = colours();
-    if (this.sky && next.isDay === this.colours.isDay) return;
+    this.setDressed(this.sky !== undefined && next.isDay === this.colours.isDay);
+    if (this.isDressed) return;
     const sky = await picture(next.isDay ? dayUrl : nightUrl);
+    // The theme changed again meanwhile.
+    if (turn !== this.dressing) return;
     this.colours = next;
     this.sky = sky;
-    this.stopLive();
-    this.isPainted = false;
     this.sheet = null;
-    this.repaint();
+    this.setDressed(true);
+    this.rest();
     this.choose();
-    this.sheet = await picture(next.isDay ? creatureDayUrl : creatureNightUrl).catch(() => null);
-    this.repaint(true);
+    const sheet = await picture(next.isDay ? creatureDayUrl : creatureNightUrl).catch(() => null);
+    if (turn !== this.dressing) return;
+    this.sheet = sheet;
+    this.repaint();
+  }
+  private setDressed(isDressed: boolean) {
+    this.isDressed = isDressed;
+    this.host.classList.toggle('world-off', !isDressed || this.view === null);
   }
   destroy() {
     this.off.abort();
@@ -191,7 +202,7 @@ export class World implements Drawing {
   show(view: View | null) {
     const isFirst = this.view === null;
     this.view = view;
-    this.host.classList.toggle('world-off', view === null);
+    this.setDressed(this.isDressed);
     this.layout.disconnect();
     if (!view) return;
     for (const box of view.frame.parentElement?.children ?? []) this.layout.observe(box);
@@ -254,15 +265,19 @@ export class World implements Drawing {
   private get screen(): Screen {
     return { width: this.host.clientWidth, height: this.host.clientHeight };
   }
+  /** How far the page is scrolled, for the painted picture: that is made for the top of the page and then moved. */
+  private get down() {
+    return this.live ? 0 : scrollY;
+  }
   /** Finds the spot from which the shards fill their place in the page. While the page scrolls, the glass moves with it at once. */
   private arrange(isAtOnce: boolean) {
     if (!this.view) return;
-    const { screen } = this;
+    const { screen, down } = this;
     const { frame, lamp } = this.view;
     const box = boxOf(this.glass.shards, this.run ?? { from: 0, to: this.glass.shards.length });
     const place = frame.getBoundingClientRect();
     if (!place.width || !screen.height) return;
-    const { spot, shift } = standFor(box, { left: place.left + MARGIN, top: place.top + MARGIN / 2, width: place.width - 2 * MARGIN, height: Math.max(40, place.height - 1.5 * MARGIN) }, screen);
+    const { spot, shift } = standFor(box, { left: place.left + MARGIN, top: place.top + down + MARGIN / 2, width: place.width - 2 * MARGIN, height: Math.max(40, place.height - 1.5 * MARGIN) }, screen);
     let isChanged = false;
     const aim = (spring: Spring, target: number) => {
       isChanged ||= Math.abs(target - spring.target) > 0.0005;
@@ -278,14 +293,14 @@ export class World implements Drawing {
     aim(this.shift[0], shift[0]);
     aim(this.shift[1], shift[1]);
     const lampPlace = lamp?.getBoundingClientRect();
-    const low = Math.max(place.bottom, lampPlace?.bottom ?? 0);
+    const low = Math.max(place.bottom, lampPlace?.bottom ?? 0) + down;
     aim(this.quiet[0], (low - FADE) / screen.height);
     aim(this.quiet[1], (low + 4) / screen.height);
-    aim(this.quiet[2], place.bottom / screen.height);
+    aim(this.quiet[2], (place.bottom + down) / screen.height);
     const wasAway = this.lampSpots[2].target === 0;
     if (lampPlace) {
       aim(this.lampSpots[0], lampPlace.left + lampPlace.width / 2);
-      aim(this.lampSpots[1], lampPlace.top + lampPlace.height / 2);
+      aim(this.lampSpots[1], lampPlace.top + down + lampPlace.height / 2);
       if (wasAway) for (const spring of this.lampSpots.slice(0, 2)) spring.jump();
     }
     aim(this.lampSpots[2], lampPlace ? Math.min(lampPlace.width, lampPlace.height) * 1.5 : 0);
@@ -332,7 +347,7 @@ export class World implements Drawing {
     this.glass.shards.forEach((_, id) => {
       if (this.want[id * 3 + 1] === 0) return;
       const { x, y } = onScreen(this.home, id, this.now[id * 3]!, this.now[id * 3 + 1]!, pose, this.screen);
-      const far = Math.hypot(x - event.clientX, y - event.clientY);
+      const far = Math.hypot(x - event.clientX, y - event.clientY - this.down);
       if (far < least) [best, least] = [id, far];
     });
     if (best < 0) return;
@@ -352,8 +367,8 @@ export class World implements Drawing {
     for (let id = 0; id < this.now.length / 3; id++) for (let k = 0; k < 3; k++) this.states[id * 4 + k] = Math.round(this.now[id * 3 + k]! * 255);
   }
   /** The picture below everything. It is only painted while it can be seen. */
-  private repaint(isForced = false) {
-    if (!this.sky || !this.view || (this.live && this.isPainted && !isForced)) return;
+  private repaint() {
+    if (!this.isDressed || !this.view || this.live) return;
     if (this.level === 'still') this.settle();
     const states = new Uint8Array(this.states);
     for (let id = 0; id < this.want.length / 3; id++) for (let k = 0; k < 3; k++) states[id * 4 + k] = Math.round(this.want[id * 3 + k]! * 255);
@@ -361,9 +376,7 @@ export class World implements Drawing {
     const spot: Vec = [at(this.spot[0]), at(this.spot[1]), Math.exp(at(this.spot[2]))];
     const pose: Pose = { spot, eye: spot, shift: [at(this.shift[0]), at(this.shift[1])], drift: at(this.drift), storm: 0 };
     paint(this.still, this.glass.shards, this.home, states, this.sky, this.colours, pose, this.screen, [at(this.quiet[0]), at(this.quiet[1]), at(this.quiet[2])], this.sheet && at(this.lampSpots[2]) > 4 ? { x: at(this.lampSpots[0]), y: at(this.lampSpots[1]), size: at(this.lampSpots[2]), body: Math.round(at(this.body)), sheet: this.sheet } : null);
-    this.paintedAt = scrollY;
-    this.still.style.translate = '';
-    this.isPainted = true;
+    this.still.style.translate = `0 ${-scrollY}px`;
   }
 
   /** Decides what to draw. Still when the learner or the device wants it, and in "Automatic" always simple first. */
@@ -397,6 +410,7 @@ export class World implements Drawing {
         this.live = live;
         // It continues the painted picture: what is lit there is lit here from the first frame.
         this.now.set(this.want);
+        this.arrange(true);
         this.host.append(canvas);
       } catch {
         return this.fall();
@@ -425,7 +439,7 @@ export class World implements Drawing {
   }
   private rest() {
     this.stopLive();
-    this.isPainted = false;
+    this.arrange(true);
     this.repaint();
   }
   private stopLive() {
