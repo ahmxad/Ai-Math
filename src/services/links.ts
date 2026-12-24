@@ -11,5 +11,9 @@ export const links = {
   book: `${base}/book`,
   symbols: `${base}/symbols`,
   settings: `${base}/settings`,
+  progress: `${base}/progress`,
+  placement: `${base}/placement`,
+  review: `${base}/review`,
+  install: `${base}/install`,
   lesson: (lesson: Pick<Lesson, 'id'>) => `${base}/lesson/${lessonSlug(lesson)}`,
 };

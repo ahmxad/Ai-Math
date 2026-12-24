@@ -27,7 +27,7 @@ async function problemsAfter(file: string, pointer: string, value: unknown): Pro
 }
 
 test('accepts valid content, also in strict mode', async () => {
-  expect(await validateContent(VALID, true)).toEqual({ problems: [], fileCount: 11 });
+  expect(await validateContent(VALID, true)).toEqual({ problems: [], fileCount: 12 });
 });
 
 const LESSON = 'lessons/adding.json';
@@ -74,8 +74,12 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
   ['chest with unknown node', 'manifest.json', 'chests/0/nodeId', 'node.none', /#\/chests\/0\/nodeId/],
   ['boss with unknown node', 'bosses/first.json', 'nodeId', 'node.none', /bosses\/first\.json#\/nodeId/],
   ['badge with unknown boss', 'badges/first.json', 'criterion/bossId', 'boss.none', /badges\/first\.json#\/criterion\/bossId/],
-  ['placement with unknown objective', 'placement-test.json', 'groups/0/questions/0/diagnosesObjectiveIds', ['objective.none'], /"objective\.none" does not exist/],
-  ['placement without a start from zero', 'placement-test.json', 'zeroStartNodeId', 'node.dots', /must be a root node/],
+  ['placement with unknown question', 'placement-test.json', 'groups/0/questions/0/stepId', 'step.none', /"lesson\.adding" has no question "step\.none"/],
+  ['placement that asks a story', 'placement-test.json', 'groups/0/questions/0/stepId', 'step.story', /has no question "step\.story"/],
+  ['placement question of another topic', 'placement-test.json', 'groups/0/questions/0', { lessonId: 'lesson.dots', stepId: 'step.which' }, /does not belong to this topic/],
+  ['placement without a start from zero', 'placement-test.json', 'groups/0/startNodeId', 'node.dots', /must be the first lesson/],
+  ['placement topics out of order', 'placement-test.json', 'groups/1/startNodeId', 'node.adding', /must come after the start of the topic before it/],
+  ['placement that nobody can pass', 'placement-test.json', 'groups/1/passPoints', 2, /must be between 1 and 1/],
   // F. answer specifications
   ['missing check', LESSON, 'steps/5/check', undefined, /lessons\/adding\.json:\d+: does not match Lesson/],
   ['calculable mcq marked conceptual', LESSON, 'steps/1/verification', CONCEPTUAL, /#\/steps\/1: is calculable/],

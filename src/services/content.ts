@@ -1,4 +1,4 @@
-import type { BookChapter, CurriculumManifest, Lesson, LessonId, SymbolEntry, Unit } from '../contracts/curriculum.ts';
+import type { Badge, BookChapter, CurriculumManifest, Lesson, LessonId, PlacementTest, SymbolEntry, Unit } from '../contracts/curriculum.ts';
 
 /** What the app knows about every lesson without loading it. */
 export type LessonInfo = Pick<Lesson, 'id' | 'unitId' | 'nodeId' | 'metadata'>;
@@ -16,6 +16,8 @@ export interface Curriculum {
   readonly symbols: readonly SymbolEntry[];
   /** The book, in the order of the units. */
   readonly chapters: readonly BookChapter[];
+  readonly badges: readonly Badge[];
+  readonly placement: PlacementTest | undefined;
   /** Rejects when the lesson cannot be read, for example on a first visit that lost the network. */
   readonly loadLesson: (id: LessonId) => Lesson | Promise<Lesson>;
 }
@@ -28,7 +30,8 @@ export function buildCurriculum(
   const entries = Object.entries(files);
   const folder = (name: string) => entries.filter(([path]) => path.includes(`/${name}/`)).map(([, file]) => file);
 
-  const manifest = entries.find(([path]) => path.endsWith('/manifest.json'))?.[1] as CurriculumManifest | undefined;
+  const named = (name: string) => entries.find(([path]) => path.endsWith(`/${name}`))?.[1];
+  const manifest = named('manifest.json') as CurriculumManifest | undefined;
   const lessonsById = new Map((folder('lessons') as LessonInfo[]).map(lesson => [lesson.id, lesson]));
   const unitsById = new Map((folder('units') as Unit[]).map(unit => [unit.id, unit]));
 
@@ -41,7 +44,15 @@ export function buildCurriculum(
     return unit && own.length > 0 ? [{ unit, lessons: own }] : [];
   });
   const chapters = (manifest?.unitIds ?? []).flatMap(id => (folder('book') as BookChapter[]).filter(({ unitId }) => unitId === id));
-  return { units, lessons, chapters, symbols: folder('glossary') as SymbolEntry[], loadLesson };
+  return {
+    units,
+    lessons,
+    chapters,
+    symbols: folder('glossary') as SymbolEntry[],
+    badges: folder('badges') as Badge[],
+    placement: named('placement-test.json') as PlacementTest | undefined,
+    loadLesson,
+  };
 }
 
 // Only these fields of a lesson are part of the app. The rest is a file of its own, read when it is opened.
@@ -58,7 +69,10 @@ const infos = Object.keys(ids).map((path): [string, LessonInfo] => [
 
 export const curriculum = buildCurriculum(
   {
-    ...import.meta.glob(['../content/{units,glossary,book}/**/*.json', '../content/manifest.json'], { eager: true, import: 'default' }),
+    ...import.meta.glob(['../content/{units,glossary,book,badges}/**/*.json', '../content/{manifest,placement-test}.json'], {
+      eager: true,
+      import: 'default',
+    }),
     ...Object.fromEntries(infos),
   },
   async id => {

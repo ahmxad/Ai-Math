@@ -96,7 +96,7 @@ test('progress saved by version 0 is kept and brought up to date', async ({ page
     await playStep(page, step, false);
     if (step.type !== 'story') break;
   }
-  await expect.poll(async () => (await saved()).schemaVersion).toBe(3);
+  await expect.poll(async () => (await saved()).schemaVersion).toBe(4);
   const nodes = ['node.slope-between', 'node.slope-at-a-place', 'node.derivative', lessons[0]!.nodeId, second.nodeId];
   expect(Object.keys((await saved()).progress.nodes).sort()).toEqual(nodes.sort());
 });

@@ -20,13 +20,12 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Lesson, LessonStep, MistakeFeedback, SymbolEntry } from '../src/contracts/curriculum.ts';
-import { gradeMcq, gradeNumber, gradePair, gradeSlider, gradeSpotError, gradeTapBuild } from '../src/services/grading.ts';
+import { gradeMcq, gradeNumber, gradePair, gradeSlider, gradeSpotError, gradeTapBuild, isQuestion } from '../src/services/grading.ts';
 import { evaluate, parseNumber } from '../src/services/math.ts';
 import { shuffle } from '../src/services/shuffle.ts';
 
 const letter = (index: number) => String.fromCharCode(65 + index);
 const REVIEWS = 'docs/reviews';
-const isQuestion = (step: LessonStep) => step.type !== 'story' && !(step.type === 'slider-lab' && step.goal === null);
 
 /** The same order every time, so that the answers can be read back. */
 const choicesOf = (step: Extract<LessonStep, { type: 'mcq' }>) => shuffle(step.choices, `gate ${step.id}`);

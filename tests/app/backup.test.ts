@@ -56,6 +56,10 @@ test('a backup of version 0 is brought up to date without losing anything', () =
   const old = JSON.parse(exportProgress(learned, now));
   old.contractVersion = 0;
   old.progress.schemaVersion = 0;
+  // What version 3 did not have yet. The points and the day are worked out from the answers.
+  Object.assign(old.progress, { xp: 0, level: 1 });
+  old.progress.streak = { currentDays: 0, longestDays: 0, lastActiveDate: null, freezesOwned: 0, frozenDates: [] };
+  delete old.progress.startNodeId;
   expect(importProgress(JSON.stringify(old), later)).toEqual({
     ok: true,
     migratedFrom: 0,
@@ -65,6 +69,7 @@ test('a backup of version 0 is brought up to date without losing anything', () =
         { fromVersion: 0, toVersion: 1, migratedAt: later.toISOString() },
         { fromVersion: 1, toVersion: 2, migratedAt: later.toISOString() },
         { fromVersion: 2, toVersion: 3, migratedAt: later.toISOString() },
+        { fromVersion: 3, toVersion: 4, migratedAt: later.toISOString() },
       ],
     },
   });
@@ -102,4 +107,37 @@ test('a version that never existed is refused', () => {
     file.progress.schemaVersion = schemaVersion;
     expect(importProgress(JSON.stringify(file), now), String(schemaVersion)).toMatchObject({ ok: false, reason: 'invalid-data' });
   }
+});
+
+test('points and days of version 3 are worked out from the saved lessons', () => {
+  const attempt = (lessonId: string, day: string, right: number, isFinished = true) => ({
+    id: `${lessonId}@${day}`,
+    lessonId,
+    startedAt: `${day}T12:00:00.000Z`,
+    finishedAt: isFinished ? `${day}T12:10:00.000Z` : null,
+    score: null,
+    answers: [0, 1, 2].map(n => ({ stepId: `step.${n}`, correct: n < right, tries: 1 })),
+  });
+  const file = JSON.parse(exportProgress(learned, now));
+  Object.assign(file.progress, { schemaVersion: 3, xp: 0, level: 1 });
+  file.progress.streak = { currentDays: 0, longestDays: 0, lastActiveDate: null, freezesOwned: 0, frozenDates: [] };
+  delete file.progress.startNodeId;
+  file.progress.attempts = [
+    attempt('lesson.a', '2026-01-01', 3),
+    attempt('lesson.a', '2026-01-02', 1),
+    attempt('lesson.b', '2026-01-10', 0),
+    attempt('lesson.c', '2026-01-10', 2, false),
+  ];
+  const result = importProgress(JSON.stringify(file), now);
+  // 10 + 6 for the first time, 2 for practising again, 10 for the second lesson, nothing yet for the open one.
+  expect(result).toMatchObject({
+    ok: true,
+    progress: {
+      xp: 28,
+      level: 1,
+      startNodeId: null,
+      nodes: learned.nodes,
+      streak: { currentDays: 1, longestDays: 2, lastActiveDate: '2026-01-10', daysLearned: 3 },
+    },
+  });
 });

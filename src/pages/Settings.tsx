@@ -2,7 +2,10 @@ import { createMemo, createSignal, For, Loading, onSettled, Show, useContext } f
 import { Title } from '../components/Title.tsx';
 import type { LearnerProgress, ProgressImportResult } from '../contracts/progress.ts';
 import { exportProgress, importProgress } from '../services/backup.ts';
+import { links } from '../services/links.ts';
+import { startAt } from '../services/progress.ts';
 import { chooseTheme, savedTheme, type Theme } from '../services/theme.ts';
+import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 
 const THEMES: readonly { readonly id: Theme; readonly label: string }[] = [
@@ -22,6 +25,7 @@ export function Settings() {
       <Title page="Settings" />
       <h1 class="text-title">Settings</h1>
       <Appearance />
+      <Start />
       <Backup />
       <section class="mt-8">
         <h2 class="text-xl">Offline and private</h2>
@@ -29,6 +33,9 @@ export function Settings() {
           After the first visit the app works without the internet. Nothing you do here is sent anywhere, and there is no
           account.
         </p>
+        <a href={links.install} class="button button-quiet mt-4">
+          Put the app on your phone
+        </a>
       </section>
     </>
   );
@@ -60,6 +67,40 @@ function Appearance() {
         </For>
       </div>
     </fieldset>
+  );
+}
+
+/** Where the learner starts. Changes only which lesson is suggested next. */
+function Start() {
+  const { lessons, placement } = useContext(CurriculumContext);
+  const { progress, change } = useContext(ProgressContext);
+  const chosen = () => lessons.find(({ nodeId }) => nodeId === progress().startNodeId);
+  return (
+    <Show when={placement}>
+      <section class="mt-10">
+        <h2 class="text-xl">Where you start</h2>
+        <p class="mt-2">
+          <Show when={chosen()} fallback="You start with the first lesson.">
+            {lesson => (
+              <>
+                You start with <strong>{lesson().metadata.title}</strong>.
+              </>
+            )}
+          </Show>{' '}
+          Every lesson stays open, and finished lessons stay finished.
+        </p>
+        <div class="mt-4 grid gap-3">
+          <a href={links.placement} class="button button-quiet">
+            Find my start with a short test
+          </a>
+          <Show when={chosen()}>
+            <button type="button" class="button button-quiet" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
+              Suggest the first lesson again
+            </button>
+          </Show>
+        </div>
+      </section>
+    </Show>
   );
 }
 

@@ -4,6 +4,8 @@ The whole interface gets a new design at the end of the project. Until then no t
 broken, unreadable or inaccessible is fixed. This file collects what the redesign needs to know. Add to it, and fix
 nothing from it before then.
 
+Every screen and every state it can have: [SCREENS.md](SCREENS.md).
+
 ## What makes the redesign cheap
 
 - Lessons are data in `src/content`. They say what a picture shows, never how it looks.
@@ -43,4 +45,5 @@ measures of the drawings do.
 - The ball on a graph can hide a number of the axis: "0" at the start of `how-it-grows`, "4" and "6" in `hats-and-stars`.
 - Fractions in a question that runs over two lines nearly touch each other, such as in `extra-surprise` step 6.
 - A step of a guided reading offers up to 14 buttons for symbols, such as in `review-papers`. The answers can then stand below the fold.
+- A beginner read the level name “Papers” as newspapers. “Research papers” would be clearer.
 - Lists below each other whose numbers have different widths do not line up in columns, such as in `memory-of-squares` step 9.

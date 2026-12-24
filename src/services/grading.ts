@@ -1,4 +1,5 @@
 import type {
+  LessonStep,
   FillNumberStep,
   MatchPairsStep,
   McqStep,
@@ -66,3 +67,6 @@ export function gradeSpotError(step: SpotErrorStep, lineId: string): Grade {
   if (!line) throw new Error(`${step.id} has no line ${lineId}`);
   return line.isError ? RIGHT : wrong(line.feedback);
 }
+
+/** Whether a step asks for an answer. A picture without a goal is only for playing. */
+export const isQuestion = (step: LessonStep) => step.type !== 'story' && !(step.type === 'slider-lab' && step.goal === null);
