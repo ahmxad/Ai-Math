@@ -158,3 +158,16 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
   a visit does not hold for it. The steps follow iOS 26. Nobody has tried them on a real iPhone.
 - **The navigation keeps four tabs.** Progress is opened from the first page and from the end of a lesson, the install guide
   from the settings, and the placement test from both the first page and the settings.
+
+## Stage 5A, 2026-12-24
+
+- **The order of teaching and what a lesson rests on are two things.** `prerequisiteLessonIds` stays the order, because saved progress and the tests know
+  it. `needs` in `course-map.json` says what a lesson really uses, so that a goal can leave lessons out. In doubt a lesson is kept: one lesson too many
+  costs eight minutes, one missing costs the learner's trust.
+- **A unit has two names**: one that says what happens in it, and the ordinary words that people look for. The test with a stranger showed that the first alone
+  hides "fractions" and "vectors".
+- **In code, `Unit` is still what learners call a level.** The new thing between level and lesson is `CoursePart`. Renaming released ids is forbidden.
+- **A sign can be explained where it stands** (`explains`). Without this, one letter such as ε pulled most of level 6 into four goals.
+- **Points no longer make a "level".** The word belongs to the course. The points stay saved.
+
+Structure and test results: [design/STRUCTURE.md](design/STRUCTURE.md).
