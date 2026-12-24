@@ -181,7 +181,12 @@ export function speak(latex: string): string {
         at++;
         words.push(`the gradient, for ${argument()}, of`);
         isAfterValue = false;
-      } else if (token === '\\sqrt') value(`the square root of ${argument()}`);
+      } else if (token === '\\sqrt') {
+        const inner = argument();
+        // Otherwise nobody hears where the root ends. Commas would split the inputs of a function.
+        const needsEnd = / (plus|minus) /.test(inner) && tokens[at] !== undefined;
+        value(`the square root of ${needsEnd ? `open bracket ${inner} close bracket` : inner}`);
+      }
       else if (token === '\\lvert') {
         const isSize = ['\\mathcal', 'S'].includes(tokens[at]!) || (tokens[at] === 'y' && tokens[at + 1] === '\\rvert');
         value(`${isSize ? 'the size of' : 'the absolute value of'} ${read(tokens.length, '\\rvert')}`);
@@ -225,7 +230,8 @@ export function speak(latex: string): string {
           // Below the E stands where the numbers come from.
           if (tokens[at] === '_') {
             at++;
-            words.push(`, where ${argument().replaceAll('the point', 'the pair')},`);
+            const drawn = argument().replaceAll('the point', 'the pair');
+            words.push(drawn.includes('is drawn from') ? `, where ${drawn},` : `over ${drawn},`);
           }
           words.push('of');
           at++;

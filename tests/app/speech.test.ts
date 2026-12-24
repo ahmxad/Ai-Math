@@ -90,6 +90,8 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\sim 100', 'about 100'],
     ['\\sqrt{2} \\approx 1.4, \\quad \\sim 100', 'the square root of 2 is about 1.4, about 100'],
     ['3 \\times ?', '3 by ?'],
+    ['f(a, \\sqrt{1 - a} \\, b, t)', 'f of a and the square root of open bracket 1 minus a close bracket b, t'],
+    ['\\sqrt{a + b}', 'the square root of a plus b'],
     ['x_{1:T}', 'x sub 1 to T'],
     ['\\mathbf{x} \\in \\mathbb{R}^d', 'bold x is in R d'],
     ['\\theta^* = \\argmin_\\theta L(\\theta)', 'theta star equals the arg min, over theta, of L of theta'],
@@ -103,7 +105,7 @@ test('formulas are read the way a teacher reads them', () => {
     ],
     [
       '\\mathbb{E}_{t, \\mathbf{x}_0}[\\lVert \\boldsymbol{\\epsilon} - \\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_0, t) \\rVert^2]',
-      'the expected value, where t, bold x sub 0, of the squared length of bold epsilon minus bold epsilon sub theta of bold x sub 0 and t',
+      'the expected value over t, bold x sub 0, of the squared length of bold epsilon minus bold epsilon sub theta of bold x sub 0 and t',
     ],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);
