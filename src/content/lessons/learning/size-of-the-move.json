@@ -56,7 +56,7 @@
       "prompt": "Five moves from $w = 4$. Change the part of the slope that each move uses. When does the ball get close to the bottom? When does it get away?",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A valley curve with its lowest place at w = 0. Five moves start at w = 4. With the part 0.1 they come down only a bit.",
+        "altText": "A valley curve with its lowest place at w = 0. Five moves start at w = 4. With the part 0.1 they come closer to the bottom, but do not reach it.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -113,7 +113,7 @@
       "prompt": "The learning rate",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A valley curve with its lowest place at w = 0. Five moves of the size 0.1 come down only a part of the way.",
+        "altText": "A valley curve with its lowest place at w = 0. Five moves with the learning rate 0.1 come closer to it, but do not reach it.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -258,7 +258,7 @@
       "prompt": "Too small",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A valley curve. Five moves with the learning rate 0.05 start at w = 4 and hardly come down.",
+        "altText": "A valley curve. Five moves with the learning rate 0.01 start at w = 4 and hardly come down.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -274,7 +274,7 @@
         },
         "variable": "w",
         "start": 4,
-        "learningRate": 0.05,
+        "learningRate": 0.01,
         "steps": 5,
         "x": {
           "min": -5,
@@ -496,6 +496,78 @@
       "whyCorrect": "A loss that climbs faster and faster is the typical picture of moves that jump over the valley. Shorter moves can stay on the way down."
     },
     {
+      "id": "step.crawls",
+      "type": "mcq",
+      "prompt": "In another training, the loss is still very high. It falls with every move, but hardly at all. What do you try first?",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve. The dots of six moves lie close together, high up on one side.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 4,
+        "learningRate": 0.01,
+        "steps": 6,
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "choices": [
+        {
+          "id": "right",
+          "label": "Make the learning rate larger.",
+          "correct": true
+        },
+        {
+          "id": "smaller",
+          "label": "Make the learning rate smaller.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Then the moves become even shorter.",
+            "misconception": "You may have thought that smaller is always safer.",
+            "hint": "Do the moves go too far, or not far enough?"
+          }
+        },
+        {
+          "id": "stop",
+          "label": "Stop, because the lowest place is reached.",
+          "correct": false,
+          "feedback": {
+            "explanation": "At the lowest place the loss would not be very high.",
+            "misconception": "You may have thought that short moves always mean the bottom.",
+            "hint": "Do the moves go too far, or not far enough?"
+          }
+        },
+        {
+          "id": "away",
+          "label": "Take a larger part of the gradient away only once.",
+          "correct": false,
+          "feedback": {
+            "explanation": "One long move is not enough. The next ones would be as short as before.",
+            "misconception": "You may have thought of a push at the start.",
+            "hint": "What decides how long each move is?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which choice fits a description. Nothing is calculated."
+      },
+      "whyCorrect": "The direction is right, but the moves are too short. A larger learning rate makes each of them longer. If the loss then begins to climb, it was too much."
+    },
+    {
       "id": "step.exact",
       "type": "slider-lab",
       "prompt": "The loss is $L(w) = w^2$, its slope is $2w$, and you are at $w = 4$. Choose the learning rate so that one move lands exactly at the bottom.",
@@ -617,7 +689,7 @@
             },
             "feedback": {
               "explanation": "With $0.2$ you only get to $2.4$.",
-              "misconception": "You may have thought of the length of the way.",
+              "misconception": "You may have stopped too early.",
               "hint": "How long must the move be? How long is the slope?"
             }
           }
@@ -625,7 +697,7 @@
         "fallbackFeedback": {
           "explanation": "This move does not end at the bottom.",
           "misconception": "It is easy to guess here. You can also work it out.",
-          "hint": "The move must be $4$ long, and the slope is $8$."
+          "hint": "How long must the move be, and how long is the slope?"
         },
         "whyCorrect": "The slope at $4$ is $8$. Half of it is $4$, and $4 - 4$ is $0$. On a real loss nobody can hit the bottom with one move: its shape is unknown."
       }

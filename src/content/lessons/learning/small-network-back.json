@@ -40,6 +40,7 @@
     "symbol.partial",
     "symbol.plus",
     "symbol.power",
+    "symbol.prediction",
     "symbol.vector",
     "symbol.w",
     "symbol.x",
@@ -392,6 +393,116 @@
       "latex": "\\frac{\\partial L}{\\partial w_1} = 2 \\cdot 2 \\cdot 1 \\cdot 3 = 12"
     },
     {
+      "id": "step.first-weight",
+      "type": "fill-number",
+      "prompt": "In another run the signal is $-2$, and $v_1$ is $3$. The gate of $h_1$ is open, and $x_1$ is $4$. What is the slope of the loss for $w_1$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": -40,
+          "max": 40
+        },
+        "tick": 10,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": -24,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": -6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-6$ is $-2 \\cdot 3$.",
+            "misconception": "You may have stopped at the gate.",
+            "hint": "Which number goes through the weight $w_1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": -8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$-8$ is $-2 \\cdot 4$.",
+            "misconception": "You may have left out the weight $v_1$.",
+            "hint": "What does the signal pass on its way from the end to $w_1$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 24,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$24$ has lost a minus sign.",
+            "misconception": "You may have thought that the gate removes the minus.",
+            "hint": "An open gate lets the signal through unchanged."
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 0,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$0$ would need a closed gate.",
+            "misconception": "You may have thought that a signal below zero is cut off.",
+            "hint": "What decides whether the gate is open: the signal, or the number on the way forward?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the slope for $w_1$.",
+        "misconception": "It is easy to lose a factor on the way back.",
+        "hint": "Walk back from the end. Multiply the signal by everything it meets on the way to $w_1$."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "rat",
+              "num": -2,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            },
+            {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": -24,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The signal $-2$ goes through $v_1$ and the open gate: $-2 \\cdot 3 \\cdot 1 = -6$. The weight $w_1$ is multiplied by $x_1 = 4$, so the slope is $-24$."
+    },
+    {
       "id": "step.closed-gate",
       "type": "mcq",
       "prompt": "The second hidden neuron got $-1$, so ReLU cut it off. Its weight to the output is $3$. What is the slope of the loss for its weight from $x_1 = 3$? The signal is $2$.",
@@ -568,7 +679,7 @@
       },
       "body": [
         "The second neuron is cut off, so nothing it does reaches the output. A tiny change of its weights changes nothing. That is why the slope is $0$.",
-        "For another input it may be above zero, and then it learns. If a neuron is cut off for all examples, it does not learn any more. Such a neuron is called dead."
+        "For another input it may be above zero, and then it learns. If a neuron is cut off for all examples, it mostly does not learn any more. Such a neuron is called dead."
       ]
     },
     {

@@ -42,7 +42,7 @@
   "aiApplications": [
     {
       "title": "Choosing the next word",
-      "explanation": "The last step of a chatbot is a softmax over all pieces of text it knows. Softmax also stands inside the network, in the part called attention. There it shares out how much each word looks at the others.",
+      "explanation": "The last step of a chatbot is a softmax over all pieces of text it can choose from. Softmax also stands inside the network, in the part called attention. There it shares out how much each word looks at the others.",
       "example": "With the scores $1.8$, $1.1$ and $0$, “tea” gets the chance $0.6$, “milk” $0.3$ and “salt” $0.1$."
     }
   ],
@@ -239,19 +239,19 @@
     {
       "id": "step.share",
       "type": "fill-number",
-      "prompt": "For three words, a calculator gives these powers of $e$: $12$, $2$ and $6$. Which chance does softmax give to the third word?",
+      "prompt": "For three words, a calculator gives these powers of $e$: $10$, $2$ and $8$. Which chance does softmax give to the third word?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list of the three powers of e: 12, 2, 6.",
+        "altText": "A list of the three powers of e: 10, 2, 8.",
         "interactive": false,
         "matrices": [
           {
             "label": "$e^s$",
             "rows": [
               [
-                12,
+                10,
                 2,
-                6
+                8
               ]
             ]
           }
@@ -259,7 +259,7 @@
       },
       "answer": {
         "op": "rat",
-        "num": 3,
+        "num": 4,
         "den": 10
       },
       "notation": "decimal",
@@ -267,11 +267,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 5,
+            "num": 8,
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.5$ is $6$ out of $12$.",
+            "explanation": "$0.8$ is $8$ out of $10$.",
             "misconception": "You may have divided by the largest number.",
             "hint": "By what must you divide, so that all chances together make $1$?"
           }
@@ -279,7 +279,7 @@
         {
           "value": {
             "op": "rat",
-            "num": 6,
+            "num": 8,
             "den": 1
           },
           "feedback": {
@@ -291,11 +291,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 6,
-            "den": 14
+            "num": 8,
+            "den": 12
           },
           "feedback": {
-            "explanation": "This is $6$ divided by the other two together.",
+            "explanation": "This is $8$ divided by the other two together.",
             "misconception": "You may have left the word itself out of the sum.",
             "hint": "The sum on the bottom goes over all words."
           }
@@ -316,7 +316,7 @@
       "fallbackFeedback": {
         "explanation": "That is not the chance of the third word.",
         "misconception": "It is easy to divide by the wrong number.",
-        "hint": "Add up all three powers. Which part of it is the $6$?"
+        "hint": "Add up all three powers. Which part of it is the $8$?"
       },
       "check": {
         "kind": "numeric",
@@ -324,7 +324,7 @@
           "op": "div",
           "left": {
             "op": "rat",
-            "num": 6,
+            "num": 8,
             "den": 1
           },
           "right": {
@@ -332,7 +332,7 @@
             "args": [
               {
                 "op": "rat",
-                "num": 12,
+                "num": 10,
                 "den": 1
               },
               {
@@ -342,7 +342,7 @@
               },
               {
                 "op": "rat",
-                "num": 6,
+                "num": 8,
                 "den": 1
               }
             ]
@@ -350,11 +350,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 3,
+          "num": 4,
           "den": 10
         }
       },
-      "whyCorrect": "The sum is $12 + 2 + 6 = 20$, and $\\frac{6}{20}$ is $0.3$."
+      "whyCorrect": "The sum is $10 + 2 + 8 = 20$, and $\\frac{8}{20}$ is $0.4$."
     },
     {
       "id": "step.always",
@@ -381,13 +381,13 @@
       },
       "body": [
         "Each power of $e$ is above zero, so each chance is above zero. And each one is divided by the sum of all, so together they make exactly $1$.",
-        "No word gets exactly $0$, however low its score is. That is why a chatbot can pick a strange word, but only very rarely."
+        "No word gets exactly $0$, however low its score is. So a chatbot can pick a strange word, but only very rarely. Many programs leave out the least likely words first."
       ]
     },
     {
       "id": "step.equal",
       "type": "mcq",
-      "prompt": "Two words both have the score $100$. There are no other words. What does softmax give?",
+      "prompt": "Two words both have the score $-100$. There are no other words. What does softmax give?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1 without any dots.",
@@ -411,7 +411,7 @@
           "correct": false,
           "feedback": {
             "explanation": "Then both chances together would be $2$.",
-            "misconception": "You may have thought that a high score means a sure word.",
+            "misconception": "You may have thought that equal scores make both words sure.",
             "hint": "What must all chances make together?"
           }
         },
@@ -436,21 +436,21 @@
           "correct": false,
           "feedback": {
             "explanation": "Softmax never gives exactly $0$.",
-            "misconception": "You may have thought that equal scores cancel.",
-            "hint": "What must all chances make together?"
+            "misconception": "You may have thought that a score below zero gives no chance.",
+            "hint": "Is $e^{-100}$ exactly zero? And what must all chances make together?"
           }
         },
         {
           "id": "hundred",
-          "label": "$100$ for each word",
+          "label": "$-100$ for each word",
           "value": {
             "op": "rat",
-            "num": 100,
+            "num": -100,
             "den": 1
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the score, not a chance.",
+            "explanation": "That is the score. A chance is never below zero.",
             "misconception": "You may have stopped too early.",
             "hint": "What must all chances make together?"
           }
@@ -466,7 +466,7 @@
               "op": "exp",
               "arg": {
                 "op": "rat",
-                "num": 100,
+                "num": -100,
                 "den": 1
               }
             },
@@ -477,7 +477,7 @@
                   "op": "exp",
                   "arg": {
                     "op": "rat",
-                    "num": 100,
+                    "num": -100,
                     "den": 1
                   }
                 },
@@ -485,7 +485,7 @@
                   "op": "exp",
                   "arg": {
                     "op": "rat",
-                    "num": 100,
+                    "num": -100,
                     "den": 1
                   }
                 }
@@ -499,7 +499,7 @@
           }
         }
       },
-      "whyCorrect": "Both powers of $e$ are equal, so each word gets one half. How high the scores are does not matter. Only the differences count."
+      "whyCorrect": "$e^{-100}$ is tiny, but above zero. Both powers are equal, so each word gets one half. How high or low the scores are does not matter. Only the differences count."
     },
     {
       "id": "step.shift",
@@ -678,7 +678,7 @@
         ]
       },
       "body": [
-        "A language model has a list of all pieces of text it can write, often about a hundred thousand. For each of them the last layer gives a score. Papers call these scores logits, often with the letter $z$.",
+        "A language model has a list of all pieces of text it can write, often about a hundred thousand. For each of them the last layer gives a score. Papers call these scores logits, often with the letter $z$. It is not the standard score here.",
         "Softmax turns them into chances. Then one piece is drawn, and the model starts again with the longer text."
       ]
     },

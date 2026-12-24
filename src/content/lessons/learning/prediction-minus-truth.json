@@ -231,7 +231,7 @@
       "prompt": "Where do we begin?",
       "visual": {
         "kind": "function-machine",
-        "altText": "Three machines in a row. The score 0 of the right word goes in. Softmax against one other word with the score 0 gives 0.5. Minus the log gives about 0.69.",
+        "altText": "Two machines in a row. The score 0 of the right word goes in. Softmax against one other word with the score 0 gives 0.5. Minus the log gives about 0.69.",
         "interactive": false,
         "variable": "s",
         "input": 0,
@@ -282,7 +282,7 @@
         ]
       },
       "body": [
-        "A chatbot works out scores. Softmax turns them into chances, and the cross-entropy turns the chance of the right word into the loss.",
+        "A chatbot works out scores. Softmax turns them into chances, and the cross-entropy turns the chance of the right word into the loss. In the picture there is one other word, with the score $0$.",
         "For training we walk back. So the first question is: how does the loss change when one of the scores $s_i$ grows a little?"
       ]
     },
@@ -337,7 +337,7 @@
     {
       "id": "step.right-word",
       "type": "fill-number",
-      "prompt": "A model gives $p = [0.3, 0.6, 0.1]$. The right answer is $y = [1, 0, 0]$. What is the slope of the loss for the first score?",
+      "prompt": "A model gives $p = [0.25, 0.6, 0.15]$. The right answer is $y = [1, 0, 0]$. What is the slope of the loss for the first score?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from minus 5 to 5 without any dots.",
@@ -351,19 +351,19 @@
       },
       "answer": {
         "op": "rat",
-        "num": -7,
-        "den": 10
+        "num": -75,
+        "den": 100
       },
       "notation": "decimal",
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 7,
-            "den": 10
+            "num": 75,
+            "den": 100
           },
           "feedback": {
-            "explanation": "$0.7$ is $1 - 0.3$.",
+            "explanation": "$0.75$ is $1 - 0.25$.",
             "misconception": "You may have worked out truth minus prediction.",
             "hint": "Which one comes first in the rule?"
           }
@@ -371,11 +371,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 3,
-            "den": 10
+            "num": 25,
+            "den": 100
           },
           "feedback": {
-            "explanation": "$0.3$ is the chance alone.",
+            "explanation": "$0.25$ is the chance alone.",
             "misconception": "You may have taken $0$ away.",
             "hint": "What stands at the first place of $y$?"
           }
@@ -404,8 +404,8 @@
           "op": "sub",
           "left": {
             "op": "rat",
-            "num": 3,
-            "den": 10
+            "num": 25,
+            "den": 100
           },
           "right": {
             "op": "rat",
@@ -415,28 +415,28 @@
         },
         "expected": {
           "op": "rat",
-          "num": -7,
-          "den": 10
+          "num": -75,
+          "den": 100
         }
       },
-      "whyCorrect": "$0.3 - 1$ is $-0.7$. The slope is below zero: when the score of the right word grows, the loss falls."
+      "whyCorrect": "$0.25 - 1$ is $-0.75$. The slope is below zero: when the score of the right word grows, the loss falls."
     },
     {
       "id": "step.wrong-word",
       "type": "mcq",
-      "prompt": "The slope for the score of a wrong word is $0.6$. What does gradient descent do with this score?",
+      "prompt": "The slope for the score of a wrong word is $0.6$. Treat the score like a weight. What does one move of gradient descent do with it?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The chances p: 0.3, 0.6, 0.1. The right answer y: 1, 0, 0.",
+        "altText": "Two lists. The chances p: 0.25, 0.6, 0.15. The right answer y: 1, 0, 0.",
         "interactive": false,
         "matrices": [
           {
             "label": "$p$",
             "rows": [
               [
-                0.3,
+                0.25,
                 0.6,
-                0.1
+                0.15
               ]
             ]
           },
@@ -653,7 +653,7 @@
       "prompt": "Why so much cancels",
       "visual": {
         "kind": "function-graph",
-        "altText": "The curve of the loss for one score, the right one, against another word with the score 0. It falls from the left to the right and gets flat near 0.",
+        "altText": "The curve of the loss for one score, the right one, against another word with the score 0. It falls from the left to the right and on the right it gets flat, close to the height 0.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -695,15 +695,15 @@
       },
       "body": [
         "Say the first word is the right one. The loss is minus the log of a fraction, and the log turns it into a difference: minus the score $s_1$, plus the log of the sum.",
-        "The slope of the log of the sum is exactly the chance of the word. For the right word, the part $-s_1$ adds $-1$: $\\frac{\\partial L}{\\partial s_1} = p_1 - 1$.",
+        "The slope of the log of the sum is one over the sum, times the slope of the sum. For $s_1$ the sum has the slope $e^{s_1}$. So you get $\\frac{e^{s_1}}{\\sum_j e^{s_j}}$: the chance $p_1$. The part $-s_1$ adds $-1$: $\\frac{\\partial L}{\\partial s_1} = p_1 - 1$.",
         "For another word, such as the second one, nothing is added: $\\frac{\\partial L}{\\partial s_2} = p_2$. Both are $p_i - y_i$."
       ],
       "latex": "L = -s_1 + \\log \\sum_j e^{s_j}"
     },
     {
-      "id": "step.least",
+      "id": "step.strongest",
       "type": "mcq",
-      "prompt": "The right answer is $y = [0, 1, 0]$. For which chances is the slope for the second score closest to $0$?",
+      "prompt": "The right answer is $y = [0, 1, 0]$. For which chances is the push on the second score the strongest?",
       "visual": {
         "kind": "number-line",
         "altText": "A line from 0 to 1 without any dots.",
@@ -723,44 +723,39 @@
             "op": "sub",
             "left": {
               "op": "rat",
-              "num": 4,
-              "den": 10
+              "num": 1,
+              "den": 1
             },
             "right": {
               "op": "rat",
-              "num": 1,
-              "den": 1
+              "num": 4,
+              "den": 10
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the slope is $0.4 - 1 = -0.6$.",
-            "misconception": "You may have thought that equal chances mean balance.",
-            "hint": "When does the model have nothing left to learn from this example?"
+            "explanation": "Here the push is $1 - 0.4 = 0.6$.",
+            "misconception": "You may have thought that a model that is not sure learns the most.",
+            "hint": "The push is what is missing to $1$. Where is that the largest?"
           }
         },
         {
-          "id": "wrong-sure",
+          "id": "right",
           "label": "$[0.98, 0.01, 0.01]$",
           "value": {
             "op": "sub",
             "left": {
               "op": "rat",
               "num": 1,
-              "den": 100
+              "den": 1
             },
             "right": {
               "op": "rat",
               "num": 1,
-              "den": 1
+              "den": 100
             }
           },
-          "correct": false,
-          "feedback": {
-            "explanation": "Here the slope is $0.01 - 1 = -0.99$.",
-            "misconception": "You may have looked only for a chance near $0$.",
-            "hint": "The slope is the chance minus $1$. When is that small?"
-          }
+          "correct": true
         },
         {
           "id": "half",
@@ -769,39 +764,44 @@
             "op": "sub",
             "left": {
               "op": "rat",
-              "num": 5,
-              "den": 10
+              "num": 1,
+              "den": 1
             },
             "right": {
               "op": "rat",
-              "num": 1,
-              "den": 1
+              "num": 5,
+              "den": 10
             }
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the slope is $0.5 - 1 = -0.5$.",
-            "misconception": "You may have thought of the middle.",
-            "hint": "When does the model have nothing left to learn from this example?"
+            "explanation": "Here the push is $1 - 0.5 = 0.5$.",
+            "misconception": "You may have thought that a close race gives the strongest push.",
+            "hint": "The push is what is missing to $1$. Where is that the largest?"
           }
         },
         {
-          "id": "right",
+          "id": "sure",
           "label": "$[0.02, 0.96, 0.02]$",
           "value": {
             "op": "sub",
             "left": {
               "op": "rat",
-              "num": 96,
-              "den": 100
+              "num": 1,
+              "den": 1
             },
             "right": {
               "op": "rat",
-              "num": 1,
-              "den": 1
+              "num": 96,
+              "den": 100
             }
           },
-          "correct": true
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the push is only $1 - 0.96 = 0.04$.",
+            "misconception": "You may have thought that a large chance means a strong push.",
+            "hint": "Is there still much to correct here?"
+          }
         }
       ],
       "verification": {
@@ -812,23 +812,23 @@
             "op": "sub",
             "left": {
               "op": "rat",
-              "num": 96,
-              "den": 100
+              "num": 1,
+              "den": 1
             },
             "right": {
               "op": "rat",
               "num": 1,
-              "den": 1
+              "den": 100
             }
           },
           "expected": {
             "op": "rat",
-            "num": -4,
+            "num": 99,
             "den": 100
           }
         }
       },
-      "whyCorrect": "$0.96 - 1$ is $-0.04$, almost $0$. The model already knows this answer, so the example hardly changes it."
+      "whyCorrect": "The push is $1 - 0.01 = 0.99$. The model gave almost the whole chance to a wrong answer, so there is the most to correct."
     },
     {
       "id": "step.fast",
@@ -850,7 +850,7 @@
         ]
       },
       "body": [
-        "If the model is sure and right, the slopes are almost $0$, and nothing changes. If it is sure and wrong, they are almost $1$ and $-1$. That is the strongest push there is.",
+        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ and $-1$. That is the strongest push there is.",
         "With the squared error after a softmax, a model that is sure and wrong would learn slowly, because softmax is flat there. This is one reason why people use the cross-entropy."
       ]
     },

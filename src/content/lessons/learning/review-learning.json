@@ -46,6 +46,7 @@
     "symbol.model",
     "symbol.plus",
     "symbol.power",
+    "symbol.prediction",
     "symbol.sigmoid",
     "symbol.sum",
     "symbol.temperature",
@@ -567,7 +568,7 @@
     {
       "id": "step.forward",
       "type": "spot-error",
-      "prompt": "The input is $x = [1, 2]$, and the hidden neurons use ReLU. Which row has the mistake?",
+      "prompt": "The input is $x = [1, 2]$, and the hidden neurons use ReLU. There are no biases. Which row has the mistake?",
       "visual": {
         "kind": "neural-network",
         "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 3 and minus 2. To h 2: 1 and 2. To the output: 4 and 2. No neuron has a bias.",
@@ -840,7 +841,7 @@
     {
       "id": "step.gate",
       "type": "mcq",
-      "prompt": "In the way back, the signal at a hidden neuron is $6$ before its ReLU. The number that went into this ReLU was $-2$. Which signal goes further back?",
+      "prompt": "On the way back, the signal $6$ arrives at the ReLU of a hidden neuron. On the way forward, $-2$ went into this ReLU. Which signal goes further back?",
       "visual": {
         "kind": "function-graph",
         "altText": "The ReLU graph: 0 left of zero, and climbing by 1 for each step right of zero.",
@@ -962,19 +963,19 @@
     {
       "id": "step.softmax",
       "type": "fill-number",
-      "prompt": "For three words, $e$ to the power of the scores is $[2, 5, 3]$. Which chance does softmax give to the third word?",
+      "prompt": "For three words, $e$ to the power of the scores is $[4, 9, 7]$. Which chance does softmax give to the third word?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list of the three powers of e: 2, 5, 3.",
+        "altText": "A list of the three powers of e: 4, 9, 7.",
         "interactive": false,
         "matrices": [
           {
             "label": "$e^s$",
             "rows": [
               [
-                2,
-                5,
-                3
+                4,
+                9,
+                7
               ]
             ]
           }
@@ -982,19 +983,19 @@
       },
       "answer": {
         "op": "rat",
-        "num": 3,
-        "den": 10
+        "num": 35,
+        "den": 100
       },
       "notation": "decimal",
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 6,
-            "den": 10
+            "num": 7,
+            "den": 9
           },
           "feedback": {
-            "explanation": "$0.6$ is $\\frac{3}{5}$.",
+            "explanation": "This is $7$ out of $9$.",
             "misconception": "You may have divided by the largest number.",
             "hint": "By what do you divide, so that all chances make $1$?"
           }
@@ -1014,11 +1015,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 3,
-            "den": 7
+            "num": 7,
+            "den": 13
           },
           "feedback": {
-            "explanation": "$\\frac{3}{7}$ compares the word with the two others.",
+            "explanation": "$\\frac{7}{13}$ compares the word with the two others.",
             "misconception": "You may have left the word itself out of the sum.",
             "hint": "The sum goes over all words."
           }
@@ -1027,7 +1028,7 @@
       "fallbackFeedback": {
         "explanation": "That is not the chance of the third word.",
         "misconception": "It is easy to divide by the wrong number.",
-        "hint": "Add up all three powers. Which part of it is the $3$?"
+        "hint": "Add up all three powers. Which part of it is the $7$?"
       },
       "check": {
         "kind": "numeric",
@@ -1035,7 +1036,7 @@
           "op": "div",
           "left": {
             "op": "rat",
-            "num": 3,
+            "num": 7,
             "den": 1
           },
           "right": {
@@ -1043,17 +1044,17 @@
             "args": [
               {
                 "op": "rat",
-                "num": 2,
+                "num": 4,
                 "den": 1
               },
               {
                 "op": "rat",
-                "num": 5,
+                "num": 9,
                 "den": 1
               },
               {
                 "op": "rat",
-                "num": 3,
+                "num": 7,
                 "den": 1
               }
             ]
@@ -1061,11 +1062,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 3,
-          "den": 10
+          "num": 35,
+          "den": 100
         }
       },
-      "whyCorrect": "The sum is $10$, and $\\frac{3}{10}$ is $0.3$."
+      "whyCorrect": "The sum is $20$, and $\\frac{7}{20}$ is $0.35$."
     },
     {
       "id": "step.temperature",
@@ -1235,7 +1236,260 @@
           }
         }
       },
-      "whyCorrect": "The slope is the prediction minus the truth: $0.2 - 1 = -0.8$. So one move raises this score."
+      "whyCorrect": "The slope is the prediction minus the truth: $0.2 - 1 = -0.8$. So the push on this score is upwards."
+    },
+    {
+      "id": "step.expected",
+      "type": "fill-number",
+      "prompt": "A model has the loss $2$ on three quarters of all examples, and the loss $10$ on the others. You draw one example at random. What is the expected value of its loss?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 4,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is the plain mean of $2$ and $10$.",
+            "misconception": "You may have given both losses the same weight.",
+            "hint": "Which of the two losses comes up more often?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 8,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$8$ gives the large loss the large share.",
+            "misconception": "You may have swapped the two shares.",
+            "hint": "Which loss belongs to three quarters?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 12,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$12$ is the sum of both losses.",
+            "misconception": "You may have left out how often each one comes up.",
+            "hint": "How large is the share of each loss?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the expected value.",
+        "misconception": "Not both losses are equally likely.",
+        "hint": "Multiply each loss by its chance. Then add."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 4
+                },
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 4
+                },
+                {
+                  "op": "rat",
+                  "num": 10,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 4,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$\\frac{3}{4} \\cdot 2$ is $1.5$, and $\\frac{1}{4} \\cdot 10$ is $2.5$. Together they are $4$."
+    },
+    {
+      "id": "step.gradient",
+      "type": "mcq",
+      "prompt": "A loss is $L(w_1, w_2) = w_1^2 + 5 w_2$. You are at $[3, 4]$. What is the gradient there?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A list with the two weights: 3, 4.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$w$",
+            "rows": [
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "values",
+          "label": "$[9, 20]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 20,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 9,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "These are the two parts of the loss, not their slopes.",
+            "misconception": "You may have put the numbers into the loss itself.",
+            "hint": "What is the slope of each part?"
+          }
+        },
+        {
+          "id": "swapped",
+          "label": "$[5, 6]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The first entry belongs to the first weight.",
+            "misconception": "You may have mixed up the order.",
+            "hint": "Which part of the loss contains $w_1$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "$[6, 5]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "correct": true
+        },
+        {
+          "id": "times",
+          "label": "$[6, 20]$",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 20,
+              "den": 1
+            },
+            "right": {
+              "op": "rat",
+              "num": 6,
+              "den": 1
+            }
+          },
+          "correct": false,
+          "feedback": {
+            "explanation": "The slope of $5 w_2$ is the same everywhere.",
+            "misconception": "You may have put $4$ into the second part.",
+            "hint": "How fast does $5 w_2$ grow when $w_2$ grows?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "machine",
+        "check": {
+          "kind": "numeric",
+          "expression": {
+            "op": "div",
+            "left": {
+              "op": "rat",
+              "num": 5,
+              "den": 1
+            },
+            "right": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          "expected": {
+            "op": "rat",
+            "num": 5,
+            "den": 6
+          }
+        }
+      },
+      "whyCorrect": "For $w_1$ the slope is $2 w_1 = 6$. For $w_2$ it is $5$, wherever you stand."
     },
     {
       "id": "step.one-step",
@@ -1393,11 +1647,11 @@
         },
         {
           "id": "large",
-          "label": "The model moves $64$ steps and then rests.",
+          "label": "Each example is used $64$ times.",
           "correct": false,
           "feedback": {
-            "explanation": "The $64$ is about examples, not about moves.",
-            "misconception": "You may have mixed up the size of a batch and the number of moves.",
+            "explanation": "How often an example is used is the number of epochs.",
+            "misconception": "You may have mixed up the size of a batch and the number of epochs.",
             "hint": "What does a batch hold?"
           }
         }

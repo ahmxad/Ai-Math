@@ -29,7 +29,6 @@
     "symbol.brackets",
     "symbol.dot",
     "symbol.equals",
-    "symbol.fraction-bar",
     "symbol.gradient",
     "symbol.in",
     "symbol.index",
@@ -37,6 +36,7 @@
     "symbol.matrix",
     "symbol.plus",
     "symbol.power",
+    "symbol.prediction",
     "symbol.real",
     "symbol.times-ten",
     "symbol.vector",
@@ -78,7 +78,7 @@
         ]
       },
       "body": [
-        "Each line in this picture is a weight: $4$ lines, and then $2$. Each of the $3$ neurons also has a bias. So there are $6 + 3 = 9$ numbers.",
+        "Each line in this picture is a weight: $4$ lines, and then $2$. Each of the $3$ neurons also has a bias: two in the middle and one on the right. So there are $6 + 3 = 9$ numbers.",
         "Training changes all of them. Nobody wants to write nine names each time, and real models have far more."
       ]
     },
@@ -394,13 +394,13 @@
       "prompt": "A layer has $10$ inputs and $20$ neurons, each with a bias. How many slopes does the gradient of the loss have for this layer?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
         "interactive": false,
         "range": {
-          "min": -40,
-          "max": 40
+          "min": 0,
+          "max": 400
         },
-        "tick": 10,
+        "tick": 100,
         "marks": []
       },
       "answer": {
@@ -520,7 +520,7 @@
         ]
       },
       "body": [
-        "For the shop model, $\\theta$ has $2$ numbers. Small language models have some hundred million, and large ones have many billion.",
+        "For the shop model, $\\theta$ has $2$ numbers. Small language models have a few hundred million, and large ones have many billion.",
         "“A model with $7$ billion parameters” means: $\\theta$ has about $7 \\times 10^9$ numbers. The formula says that $\\theta$ is a list of $n$ real numbers."
       ],
       "latex": "\\theta \\in \\mathbb{R}^n"
@@ -580,7 +580,7 @@
           "feedback": {
             "explanation": "The loss is worked out from the predictions. It is a result.",
             "misconception": "You may have thought that training sets the loss. It can only change it through other numbers.",
-            "hint": "What does training change?"
+            "hint": "Which numbers are inside the model?"
           }
         }
       ],
@@ -593,65 +593,77 @@
     {
       "id": "step.memory",
       "type": "fill-number",
-      "prompt": "A model has $7$ billion parameters. The computer needs $2$ bytes of memory for each one. How many billion bytes is that?",
+      "prompt": "A layer has $3$ inputs and $5$ neurons, each with a bias. A byte is a small unit of memory, and each parameter needs $2$ bytes. How many bytes does the layer need?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
         "interactive": false,
         "range": {
           "min": 0,
-          "max": 20
+          "max": 100
         },
-        "tick": 2,
+        "tick": 10,
         "marks": []
       },
       "answer": {
         "op": "rat",
-        "num": 14,
+        "num": 40,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 9,
+            "num": 20,
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is $7 + 2$.",
-            "misconception": "You may have added.",
-            "hint": "Each of the parameters needs $2$ bytes."
+            "explanation": "$20$ is the number of parameters.",
+            "misconception": "You may have stopped too early.",
+            "hint": "How many bytes does each of them need?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 7,
-            "den": 2
+            "num": 30,
+            "den": 1
           },
           "feedback": {
-            "explanation": "$\\frac{7}{2}$ is $7$ divided by $2$.",
-            "misconception": "You may have divided.",
-            "hint": "Is the memory more than one byte for each parameter, or less?"
+            "explanation": "$30$ is the memory for the weights only.",
+            "misconception": "You may have forgotten the biases.",
+            "hint": "Which other numbers can training change?"
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 7,
+            "num": 36,
             "den": 1
           },
           "feedback": {
-            "explanation": "That would be one byte for each parameter.",
-            "misconception": "You may have left out the $2$.",
-            "hint": "How many bytes does one parameter need?"
+            "explanation": "$36$ is $2 \\cdot 18$.",
+            "misconception": "You may have given each input a bias.",
+            "hint": "Who adds the bias: an input, or a neuron?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 16,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$16$ is $2 \\cdot 8$.",
+            "misconception": "You may have added inputs and neurons.",
+            "hint": "Each neuron has one weight for each input."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the memory for all parameters.",
-        "misconception": "It is easy to choose the wrong operation.",
-        "hint": "A byte is a small unit of memory. Each parameter needs two of them."
+        "explanation": "That is not the memory for this layer.",
+        "misconception": "It is easy to skip one of the steps.",
+        "hint": "First count all parameters. Then think about the bytes."
       },
       "check": {
         "kind": "numeric",
@@ -660,23 +672,43 @@
           "args": [
             {
               "op": "rat",
-              "num": 7,
+              "num": 2,
               "den": 1
             },
             {
-              "op": "rat",
-              "num": 2,
-              "den": 1
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 5,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
             }
           ]
         },
         "expected": {
           "op": "rat",
-          "num": 14,
+          "num": 40,
           "den": 1
         }
       },
-      "whyCorrect": "$7$ billion times $2$ is $14$ billion bytes. That is why large models need special computers."
+      "whyCorrect": "There are $15$ weights and $5$ biases, so $20$ parameters. With $2$ bytes for each, that makes $40$ bytes."
     }
   ]
 }

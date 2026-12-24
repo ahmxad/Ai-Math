@@ -442,7 +442,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$\\log 1$ is $0$. So the right word had the chance $1$, and all others $0$. Nothing could be better."
+      "whyCorrect": "$\\log 1$ is $0$. So the right word had the chance $1$, and all others $0$. With softmax the loss only comes very close to $0$."
     },
     {
       "id": "step.wrong-and-sure",
@@ -706,14 +706,14 @@
         ]
       },
       "body": [
-        "A text has many words. For each one the model guesses, and each guess has its own loss. The loss of the text is the mean.",
+        "A text has many words. For each one the model gives its chances, and gets a loss. The loss of the text is the mean.",
         "Here the five losses make $5$ together, so the mean is $1$. This number goes down during training."
       ]
     },
     {
       "id": "step.text-loss",
       "type": "fill-number",
-      "prompt": "For a text with four words, the losses are $[3, 1, 13, 3]$. What is the loss of the text?",
+      "prompt": "For a text with four words, the losses are $[1, 1, 5, 1]$. What is the loss of the text?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -727,18 +727,18 @@
       },
       "answer": {
         "op": "rat",
-        "num": 5,
+        "num": 2,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 20,
+            "num": 8,
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is the sum.",
+            "explanation": "$8$ is the sum.",
             "misconception": "You may have forgotten to divide.",
             "hint": "How many words does the text have?"
           }
@@ -746,11 +746,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 13,
+            "num": 5,
             "den": 1
           },
           "feedback": {
-            "explanation": "$13$ is the largest loss.",
+            "explanation": "$5$ is the largest loss.",
             "misconception": "You may have looked only at the worst word.",
             "hint": "Each word counts the same."
           }
@@ -758,12 +758,12 @@
         {
           "value": {
             "op": "rat",
-            "num": 3,
+            "num": 1,
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the loss of most words here.",
-            "misconception": "You may have taken the number that comes up twice.",
+            "explanation": "$1$ is the loss of most words here.",
+            "misconception": "You may have taken the number that comes up most often.",
             "hint": "How do you work out a mean?"
           }
         }
@@ -782,7 +782,7 @@
             "args": [
               {
                 "op": "rat",
-                "num": 3,
+                "num": 1,
                 "den": 1
               },
               {
@@ -792,12 +792,12 @@
               },
               {
                 "op": "rat",
-                "num": 13,
+                "num": 5,
                 "den": 1
               },
               {
                 "op": "rat",
-                "num": 3,
+                "num": 1,
                 "den": 1
               }
             ]
@@ -810,11 +810,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 5,
+          "num": 2,
           "den": 1
         }
       },
-      "whyCorrect": "$3 + 1 + 13 + 3$ is $20$, and $\\frac{20}{4}$ is $5$. One word that surprised the model a lot raises the mean."
+      "whyCorrect": "$1 + 1 + 5 + 1$ is $8$, and $\\frac{8}{4}$ is $2$. One word that surprised the model a lot raises the mean."
     },
     {
       "id": "step.start",
@@ -841,9 +841,9 @@
         ]
       },
       "body": [
-        "An untrained model knows nothing. It gives about the same chance to each of its $50\\,000$ pieces of text, so $\\frac{1}{50\\,000}$. The surprise is $\\log 50\\,000$, about $10.8$.",
+        "The weights of an untrained model are random. It gives about the same chance to each of its $50\\,000$ pieces of text, so $\\frac{1}{50\\,000}$. The surprise is $\\log 50\\,000$, about $10.8$.",
         "People check this first. With $n$ pieces it is always the same: $-\\log \\frac{1}{n} = \\log n$. If the training does not start near this number, something in the program is probably wrong.",
-        "For a trained model, a loss of about $2$ to $3$ on everyday text is usual."
+        "For a trained model, a loss of about $2$ to $3$ on everyday text is usual. Very large models get lower."
       ],
       "latex": "-\\log \\frac{1}{50\\,000} = \\log 50\\,000 \\approx 10.8"
     },

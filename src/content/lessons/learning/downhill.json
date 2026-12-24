@@ -479,6 +479,86 @@
       "latex": "9 - 0.1 \\cdot 10 = 8"
     },
     {
+      "id": "step.why-shorter",
+      "type": "mcq",
+      "prompt": "You start on the left side of the valley. The moves get shorter and shorter. Why?",
+      "visual": {
+        "kind": "gradient-descent",
+        "altText": "A valley curve with its lowest place at w = 4. The first moves from w = 0 to the right are drawn as dots, and they get shorter.",
+        "interactive": false,
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 4,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "start": 0,
+        "learningRate": 0.1,
+        "steps": 5,
+        "x": {
+          "min": 0,
+          "max": 9
+        }
+      },
+      "choices": [
+        {
+          "id": "weight",
+          "label": "The weight comes closer to $0$.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the weight starts at $0$ and grows.",
+            "misconception": "You may have thought that small moves need a small weight.",
+            "hint": "Which two numbers are multiplied in the rule?"
+          }
+        },
+        {
+          "id": "part",
+          "label": "The part $0.1$ gets smaller with each move.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The part stays the same all the time.",
+            "misconception": "You may have thought that somebody makes it smaller.",
+            "hint": "Which two numbers are multiplied in the rule? Which one changes?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The slope comes closer to $0$.",
+          "correct": true
+        },
+        {
+          "id": "side",
+          "label": "Moves to the right are always shorter.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Far from the valley, a move to the right can be long too.",
+            "misconception": "You may have compared the two sides.",
+            "hint": "Which two numbers are multiplied in the rule?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for a reason. Nothing is calculated."
+      },
+      "whyCorrect": "A move is $0.1$ times the slope. Close to the lowest place the curve gets flatter, on both sides. So the slope comes closer to $0$, and the moves with it."
+    },
+    {
       "id": "step.square-move",
       "type": "fill-number",
       "prompt": "The loss is $L(w) = w^2$, so its slope is $L'(w) = 2w$. You are at $w = 6$. Make one move with $0.1$. Where are you now?",
@@ -810,6 +890,22 @@
           "new",
           "minus",
           "part"
+        ],
+        [
+          "new",
+          "arrow",
+          "minus",
+          "part",
+          "plus",
+          "old"
+        ],
+        [
+          "old",
+          "arrow",
+          "minus",
+          "part",
+          "plus",
+          "new"
         ]
       ],
       "mistakes": [
@@ -868,8 +964,8 @@
       ],
       "fallbackFeedback": {
         "explanation": "These pieces do not make the rule yet.",
-        "misconception": "The arrow points to the number that changes.",
-        "hint": "What changes? Start with it, then the arrow. Behind the arrow: the old place, and the move."
+        "misconception": "It is easy to forget where a move starts.",
+        "hint": "What changes? Start with it. From where does the move start, and which way is downhill?"
       },
       "verification": {
         "kind": "conceptual",

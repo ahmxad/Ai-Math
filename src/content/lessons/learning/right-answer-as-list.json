@@ -38,7 +38,7 @@
   "aiApplications": [
     {
       "title": "What the model should have said",
-      "explanation": "For each piece of text in the training data, the right answer is a one-hot list over all pieces the model knows.",
+      "explanation": "For each piece of text in the training data, the right answer is a one-hot list over all pieces the model can choose from.",
       "example": "If “milk” is the second of three words, its list is $[0, 1, 0]$."
     }
   ],
@@ -114,7 +114,7 @@
     {
       "id": "step.write-it",
       "type": "mcq",
-      "prompt": "A model knows four animals, in this order: cat, dog, bird, fish. The right answer is “bird”. Which list is $y$?",
+      "prompt": "A model chooses from four animals, in this order: cat, dog, bird, fish. The right answer is “bird”. Which list is $y$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A list with four chances from the model: 0.4, 0.1, 0.2, 0.3.",
@@ -151,7 +151,7 @@
           "feedback": {
             "explanation": "That is the list for “cat”, the guess of the model.",
             "misconception": "You may have looked for the largest chance.",
-            "hint": "$y$ says what is true, not what the model thinks."
+            "hint": "$y$ says what is true, not what the model guesses."
           }
         },
         {
@@ -179,17 +179,26 @@
     {
       "id": "step.zeros",
       "type": "fill-number",
-      "prompt": "A chatbot knows $50\\,000$ pieces of text. For each real next piece, $y$ is a one-hot list. How many zeros does it have?",
+      "prompt": "A chatbot chooses from $50\\,000$ pieces of text. For each real next piece, $y$ is a one-hot list. How many zeros does it have?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "A small part of such a list: 0, 0, 1, 0, 0, 0.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
+        "matrices": [
+          {
+            "label": "a part of $y$",
+            "rows": [
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -711,7 +720,7 @@
       },
       "body": [
         "A list with $49\\,999$ zeros for each word would waste a lot of memory. So programs store only the place of the right word, such as $17$.",
-        "In papers you still read “one-hot”, because the formulas are shorter with it."
+        "In papers you still read “one-hot vector”, because the formulas are shorter with it."
       ]
     }
   ]

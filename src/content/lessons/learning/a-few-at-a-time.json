@@ -26,11 +26,14 @@
   ],
   "introducesSymbolId": "symbol.batch",
   "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.chance",
     "symbol.decimal-point",
     "symbol.deviation",
     "symbol.dot",
     "symbol.equals",
     "symbol.fraction-bar",
+    "symbol.given",
     "symbol.in",
     "symbol.index",
     "symbol.loss",
@@ -44,7 +47,7 @@
   "aiApplications": [
     {
       "title": "Why training needs special chips",
-      "explanation": "A graphics chip can work on many examples at the same time. So a batch of $64$ examples takes hardly longer than a single one, as long as it fits into the memory.",
+      "explanation": "A graphics chip can work on many examples at the same time. So a batch of $64$ examples often takes not much longer than a single one, as long as it fits into the memory.",
       "example": "When a paper says “batch size $4096$”, each move used $4096$ examples. Very large batches are shared among many chips."
     }
   ],
@@ -206,7 +209,7 @@
         ]
       },
       "body": [
-        "The examples for one move are called a batch. Its sign is a curly $B$. It is a set: the places of the examples that were drawn. $L_i$ is the loss of example $i$ alone.",
+        "The examples for one move are called a batch. Its sign is a curly $B$. In $P(A \\mid B)$ the plain $B$ was an event. This one is a set: the places of the examples that were drawn. $L_i$ is the loss of example $i$ alone.",
         "With three examples in the batch, their mean is the loss for this move. Read it aloud: one third of the sum, over all i in the batch B, of L i."
       ],
       "latex": "\\frac{1}{3} \\sum_{i \\in \\mathcal{B}} L_i"
@@ -446,7 +449,7 @@
         ]
       },
       "body": [
-        "Often the examples are mixed once and then cut into batches. When each example was used once, one epoch is over.",
+        "Often the examples are mixed and then cut into batches. When each example was used once, one epoch is over.",
         "With $1000$ examples and batches of $200$, an epoch has $5$ moves. Then the examples are mixed again."
       ],
       "latex": "\\frac{1000}{200} = 5"
@@ -457,13 +460,13 @@
       "prompt": "A data set has $12\\,000$ examples. Each batch holds $40$ examples. How many moves does one epoch have?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
         "interactive": false,
         "range": {
-          "min": -40,
-          "max": 40
+          "min": 0,
+          "max": 400
         },
-        "tick": 10,
+        "tick": 100,
         "marks": []
       },
       "answer": {
@@ -569,15 +572,15 @@
         ]
       },
       "body": [
-        "More examples in a batch give a better mean. But it gets better slowly. If one example is usually off by $\\sigma$, the mean of $n$ independent ones is usually off by $\\sigma$ over the square root of $n$.",
-        "Four times as many examples make the mistake only half as large. So people take batches that are large enough, not as large as possible."
+        "More examples in a batch give a better mean. But it gets better slowly. If one example is usually off by $\\sigma$, the mean of $n$ independent ones is usually off by $\\sigma$ over the square root of $n$. In the picture $\\sigma$ is $2$.",
+        "Four times as many examples make the mistake only half as large. So at some point an even larger batch is hardly worth its time."
       ],
       "latex": "\\frac{\\sigma}{\\sqrt{n}}"
     },
     {
-      "id": "step.four-times",
+      "id": "step.nine-times",
       "type": "fill-number",
-      "prompt": "With $100$ independent examples in a batch, a slope is usually off by $12$. You take $400$ examples instead. By how much is it usually off now?",
+      "prompt": "With $100$ independent examples in a batch, a slope is usually off by $12$. You take $900$ examples instead. By how much is it usually off now?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
@@ -591,30 +594,30 @@
       },
       "answer": {
         "op": "rat",
-        "num": 6,
+        "num": 4,
         "den": 1
       },
       "mistakes": [
         {
           "value": {
             "op": "rat",
-            "num": 3,
-            "den": 1
+            "num": 4,
+            "den": 3
           },
           "feedback": {
-            "explanation": "$3$ is $12$ divided by $4$.",
+            "explanation": "$\\frac{4}{3}$ is $12$ divided by $9$.",
             "misconception": "You may have left out the square root.",
-            "hint": "Four times as many examples: what is the root of $4$?"
+            "hint": "The mistake shrinks more slowly than the number of examples grows."
           }
         },
         {
           "value": {
             "op": "rat",
-            "num": 48,
+            "num": 108,
             "den": 1
           },
           "feedback": {
-            "explanation": "$48$ is $12 \\cdot 4$.",
+            "explanation": "$108$ is $12 \\cdot 9$.",
             "misconception": "You may have thought that more examples add more mistakes.",
             "hint": "A mean of more examples is less rough."
           }
@@ -622,11 +625,11 @@
         {
           "value": {
             "op": "rat",
-            "num": 24,
+            "num": 36,
             "den": 1
           },
           "feedback": {
-            "explanation": "$24$ is $12 \\cdot 2$.",
+            "explanation": "$36$ is $12 \\cdot 3$.",
             "misconception": "You may have gone in the wrong direction.",
             "hint": "A mean of more examples is less rough."
           }
@@ -645,9 +648,9 @@
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the usual mistake with $400$ examples.",
+        "explanation": "That is not the usual mistake with $900$ examples.",
         "misconception": "The square root is easy to forget.",
-        "hint": "Four times as many examples. Divide by the square root of $4$."
+        "hint": "How many times as many examples are there? Which root do you need?"
       },
       "check": {
         "kind": "numeric",
@@ -673,7 +676,7 @@
                 "op": "sqrt",
                 "arg": {
                   "op": "rat",
-                  "num": 400,
+                  "num": 900,
                   "den": 1
                 }
               }
@@ -682,11 +685,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 6,
+          "num": 4,
           "den": 1
         }
       },
-      "whyCorrect": "There are $4$ times as many examples, and the root of $4$ is $2$. So the mistake is half as large: $6$."
+      "whyCorrect": "There are $9$ times as many examples, and the root of $9$ is $3$. So the mistake is a third as large: $4$."
     }
   ]
 }
