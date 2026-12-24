@@ -1,0 +1,552 @@
+{
+  "id": "lesson.small-letters",
+  "unitId": "unit.papers",
+  "nodeId": "node.small-letters",
+  "metadata": {
+    "title": "Small letters, five jobs",
+    "summary": "Place, power, label, time and example.",
+    "estimatedMinutes": 8
+  },
+  "prerequisiteLessonIds": [
+    "lesson.is-defined-as"
+  ],
+  "objectives": [
+    {
+      "id": "objective.small-letters-1",
+      "statement": "Tell what a small raised or lowered letter does"
+    },
+    {
+      "id": "objective.small-letters-2",
+      "statement": "Read $x^{(i)}$ and $x^{(i)}_j$"
+    },
+    {
+      "id": "objective.small-letters-3",
+      "statement": "Say how to find out which job a small letter has"
+    }
+  ],
+  "introducesSymbolId": "symbol.example-number",
+  "usesSymbolIds": [
+    "symbol.brackets",
+    "symbol.decimal-point",
+    "symbol.dot",
+    "symbol.equals",
+    "symbol.index",
+    "symbol.matrix",
+    "symbol.power",
+    "symbol.theta-now",
+    "symbol.theta",
+    "symbol.vector",
+    "symbol.view-weights",
+    "symbol.x",
+    "symbol.y"
+  ],
+  "aiApplications": [
+    {
+      "title": "Training data",
+      "explanation": "A paper describes its data as $n$ pairs of an input and the right answer.",
+      "example": "The pair $(x^{(7)}, y^{(7)})$ is photo $7$ with its correct word. A model is trained on all pairs together."
+    }
+  ],
+  "bookSectionIds": [
+    "section.small-letters"
+  ],
+  "steps": [
+    {
+      "id": "step.four",
+      "type": "story",
+      "prompt": "Four jobs that you know",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: x sub 3, x squared, W Q, theta sub t.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "x_3, \\quad x^2, \\quad W^Q, \\quad \\theta_t"
+          }
+        ]
+      },
+      "body": [
+        "Small letters and numbers stand at large ones, above or below. You have met four jobs.",
+        "$x_3$ is a place in a list. $x^2$ is a power. In $W^Q$ the $Q$ is a label: a part of the name. And $\\theta_t$ is the state after $t$ moves of training."
+      ]
+    },
+    {
+      "id": "step.jobs",
+      "type": "match-pairs",
+      "prompt": "Match each sign with the job of its small part.",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 10 without any dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "tick": 1,
+        "marks": []
+      },
+      "pairs": [
+        {
+          "id": "place",
+          "left": "$v_4$",
+          "right": "place"
+        },
+        {
+          "id": "power",
+          "left": "$2^4$",
+          "right": "power"
+        },
+        {
+          "id": "label",
+          "left": "$W^K$",
+          "right": "label"
+        },
+        {
+          "id": "time",
+          "left": "$\\theta_4$",
+          "right": "time"
+        }
+      ],
+      "mistakes": [
+        {
+          "leftPairId": "place",
+          "rightPairId": "time",
+          "feedback": {
+            "explanation": "$v$ is a list, so the $4$ counts its entries.",
+            "misconception": "You may have thought that a small number always counts moves.",
+            "hint": "Which letter stands for weights that change in training?"
+          }
+        },
+        {
+          "leftPairId": "power",
+          "rightPairId": "label",
+          "feedback": {
+            "explanation": "$2$ is a number, and a number needs no label.",
+            "misconception": "You may have thought that everything raised is a name.",
+            "hint": "Which raised sign is a capital letter?"
+          }
+        },
+        {
+          "leftPairId": "label",
+          "rightPairId": "power",
+          "feedback": {
+            "explanation": "Nobody can multiply “$K$ times”. The letter is a part of the name.",
+            "misconception": "You may have thought that everything raised is a power.",
+            "hint": "Which raised sign is a number?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "One of the pairs does not fit.",
+        "misconception": "You may have looked only at above or below.",
+        "hint": "Look at the large letter first: is it a list, a number, a table or the weights?"
+      },
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks for the job of a sign. Nothing is calculated."
+      },
+      "whyCorrect": "The large letter helps: $v$ is a list, $2$ a number, $W$ a table and $\\theta$ the weights."
+    },
+    {
+      "id": "step.data",
+      "type": "story",
+      "prompt": "Data is a table",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with three rows. Row 1: 5, 1. Row 2: 2, 4. Row 3: 3, 3.",
+        "interactive": true,
+        "matrices": [
+          {
+            "label": "data",
+            "rows": [
+              [
+                5,
+                1
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                3
+              ]
+            ]
+          }
+        ],
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
+      },
+      "body": [
+        "Here are three flats. Each row is one flat: first its rooms, then its floor.",
+        "Now there are two things to count: which flat, and which entry of it. Choose a row and a column."
+      ]
+    },
+    {
+      "id": "step.raised",
+      "type": "story",
+      "prompt": "The number of the example",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: x example 2 equals the vector 2, 4, x example 2 sub 1 equals 2.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "x^{(2)} = [2, 4], \\quad x^{(2)}_1 = 2"
+          }
+        ]
+      },
+      "body": [
+        "Many papers write the number of the example at the top, in round brackets. The brackets say: this is no power.",
+        "$x^{(2)}$ is the whole second flat. $x^{(2)}_1$ is its first entry: the rooms.",
+        "Read it aloud: x two. If somebody could hear a power, say: x of example two."
+      ]
+    },
+    {
+      "id": "step.entry",
+      "type": "fill-number",
+      "prompt": "Each row of the table is one example. What is $x^{(3)}_2$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with three rows. Row 1: 7, 1, 8. Row 2: 4, 9, 5. Row 3: 6, 2, 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "data",
+            "rows": [
+              [
+                7,
+                1,
+                8
+              ],
+              [
+                4,
+                9,
+                5
+              ],
+              [
+                6,
+                2,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 2,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 5,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is entry $3$ of example $2$.",
+            "misconception": "You may have changed the two numbers around.",
+            "hint": "Which of the two numbers stands in brackets?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is entry $3$ of example $3$.",
+            "misconception": "You may have used the $3$ twice.",
+            "hint": "What does the small number at the bottom say?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That would be a power: $2^2$.",
+            "misconception": "You may have read a raised number as a power.",
+            "hint": "What do the round brackets tell you?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $x^{(3)}_2$.",
+        "misconception": "You may have taken another row or another column.",
+        "hint": "The number in brackets chooses the row. The number at the bottom chooses the entry."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        },
+        "expected": {
+          "op": "rat",
+          "num": 2,
+          "den": 1
+        }
+      },
+      "whyCorrect": "Row $3$ is $[6, 2, 3]$, and its second entry is $2$."
+    },
+    {
+      "id": "step.square",
+      "type": "fill-number",
+      "prompt": "The examples are single numbers: $x^{(1)} = 5$, $x^{(2)} = 3$ and $x^{(3)} = 4$. What is $(x^{(2)})^2$?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 20
+        },
+        "tick": 2,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 9,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the square of the first example.",
+            "misconception": "You may have started to count at zero.",
+            "hint": "Which number is $x^{(2)}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "That is the example itself.",
+            "misconception": "You may have thought that both small numbers name the example.",
+            "hint": "What does the $2$ without brackets of its own do?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 6,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$6$ is $3 \\cdot 2$.",
+            "misconception": "You may have multiplied with the raised number.",
+            "hint": "What does a square ask for?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not the square of example $2$.",
+        "misconception": "You may have mixed up the two raised numbers.",
+        "hint": "First find $x^{(2)}$. Then square it."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 9,
+          "den": 1
+        }
+      },
+      "whyCorrect": "$x^{(2)}$ is $3$. The outer $2$ is a real power, so the result is $3 \\cdot 3 = 9$."
+    },
+    {
+      "id": "step.tell",
+      "type": "story",
+      "prompt": "How to tell the job",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: d sub key, 0.9 to the power of t, x example i sub j.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "d_{\\text{key}}, \\quad 0.9^t, \\quad x^{(i)}_j"
+          }
+        ]
+      },
+      "body": [
+        "Upright words are always labels. $d_{\\text{key}}$ is the size of a key.",
+        "Something raised at a plain number is a power, also when it is a letter: $0.9^t$ is $0.9$, used $t$ times as a factor.",
+        "In all other cases the text decides. Look for “let” and “where”."
+      ]
+    },
+    {
+      "id": "step.decay",
+      "type": "fill-number",
+      "prompt": "A paper says: “After $t$ moves, the old value counts $a^t$, with $a = 0.5$.” How much does it count after $3$ moves?",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "tick": 0.1,
+        "marks": []
+      },
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 8
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "$1.5$ is $3 \\cdot 0.5$.",
+            "misconception": "You may have multiplied $a$ with $t$.",
+            "hint": "How often is $0.5$ used as a factor?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "feedback": {
+            "explanation": "Then $t$ would change nothing.",
+            "misconception": "You may have read $t$ as a label.",
+            "hint": "What does $a$ stand for: a table or a number?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$0.25$ belongs to two moves.",
+            "misconception": "You may have stopped one factor too early.",
+            "hint": "What is $0.25 \\cdot 0.5$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "That is not $a^3$.",
+        "misconception": "$a$ is a number, so the raised $t$ is a power.",
+        "hint": "Multiply $0.5$ by itself, with three factors."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "rat",
+            "num": 1,
+            "den": 2
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 3,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 8
+        }
+      },
+      "whyCorrect": "$0.5 \\cdot 0.5 \\cdot 0.5$ is $0.125$. The text says that $a$ is a number, so $t$ is a power."
+    },
+    {
+      "id": "step.layer",
+      "type": "mcq",
+      "prompt": "Another paper says: “Let $h^{(l)}$ be the output of layer $l$.” What is $h^{(3)}$?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: h example l.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "h^{(l)}"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "example",
+          "label": "The third example of the data",
+          "correct": false,
+          "feedback": {
+            "explanation": "In this paper the brackets count something else.",
+            "misconception": "You may have used the habit instead of the definition.",
+            "hint": "What does the sentence say about $l$?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The output of layer $3$",
+          "correct": true
+        },
+        {
+          "id": "cube",
+          "label": "$h \\cdot h \\cdot h$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The round brackets say that it is no power.",
+            "misconception": "You may have read the raised $3$ as a power.",
+            "hint": "What does the sentence say about $l$?"
+          }
+        },
+        {
+          "id": "entry",
+          "label": "The third entry of $h$",
+          "correct": false,
+          "feedback": {
+            "explanation": "An entry has its number at the bottom.",
+            "misconception": "You may have mixed up above and below.",
+            "hint": "What does the sentence say about $l$?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what a sign means in a given text. Nothing is calculated."
+      },
+      "whyCorrect": "The definition decides: $l$ is the number of the layer."
+    }
+  ]
+}
