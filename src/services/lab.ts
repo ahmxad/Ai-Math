@@ -87,7 +87,8 @@ export function descent({ start = 0, rate = 0 }: Values): Descent {
   const path = [start];
   while (path.length <= MOST_MOVES) {
     const x = path.at(-1)!;
-    if (Math.abs(valleySlope(x)) < 0.01) return { path, end: 'rests' };
+    // Between -1 and 1 the ground is flat only on top of the hill, and there the ball rolls on.
+    if (Math.abs(valleySlope(x)) < 0.01 && Math.abs(x) > 1) return { path, end: 'rests' };
     path.push(x - rate * valleySlope(x));
     if (Math.abs(path.at(-1)!) > VALLEY_EDGE) return { path, end: 'gone' };
   }
@@ -154,9 +155,9 @@ const largest = (numbers: readonly number[]) => numbers.indexOf(Math.max(...numb
 export const sentence = (text: readonly MiniToken[]) => text.join(' ').replace(' .', '.');
 
 const STAGES = [
-  ['1. Numbers', 'Each word becomes a list of four numbers.'],
-  ['2. Attention', 'Each word collects numbers from itself and the words before it.'],
-  ['3. Network', 'A small network calculates new numbers for each word.'],
+  ['Numbers', 'Each word becomes a list of four numbers.'],
+  ['Attention', 'Each word collects numbers from itself and the words before it.'],
+  ['Network', 'A small network calculates new numbers for each word.'],
 ] as const;
 
 // ---- the instruments
@@ -170,18 +171,19 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     hint: 'Drag the tips of both arrows.',
     how: [
       'The dot product multiplies the two arrows place by place and adds the results: $u \\cdot v = u_1 v_1 + u_2 v_2$.',
-      'Light falls straight down on the line of $v$. The dark bar on this line is the shadow of $u$. The dot product is the length of this shadow times the length of $v$.',
-      'If $u$ points against $v$, the shadow lies on the other side of zero, and the dot product is negative. At a right angle there is no shadow, so the dot product is $0$. One box is one unit.',
+      'The dashed line meets the line of $v$ at a right angle. The thick bar is the shadow of $u$. The dot product is the length of this shadow times the length of $v$, with a minus sign if the shadow points against $v$.',
+      'If $u$ points against $v$, the shadow lies on the other side of zero. If the arrows are at a right angle, there is no shadow, so the dot product is $0$. One box is one unit.',
     ],
     parts: [part('ux', '$u_1$', -5, 5, 1.5), part('uy', '$u_2$', -5, 5, 3.5), part('vx', '$v_1$', -5, 5, 4), part('vy', '$v_2$', -5, 5, 1)],
     altText: ({ ux = 0, uy = 0, vx = 0, vy = 0 }) =>
-      `Two arrows from zero: u ends at ${formatNumber(ux)}, ${formatNumber(uy)}, and v ends at ${formatNumber(vx)}, ${formatNumber(vy)}. The shadow of u lies on the line of v.`,
+      `Two arrows from zero: u ends at ${formatNumber(ux)}, ${formatNumber(uy)}, and v ends at ${formatNumber(vx)}, ${formatNumber(vy)}.${Math.abs(shadow({ ux, uy, vx, vy }).score) < 1e-9 ? ' There is no shadow.' : ' The shadow of u lies on the line of v.'}`,
     says: values => {
       const { score, length } = shadow(values);
-      const result = `$u \\cdot v = ${formatNumber(score)}$`;
+      const result = `Dot product $u \\cdot v = ${formatNumber(score)}$`;
       if (!values.vx && !values.vy) return [result, 'An arrow of length $0$ has no direction, so there is no shadow.'];
-      if (Math.abs(score) < 1e-9) return [result, 'There is no shadow because $u$ does not go along $v$ at all.'];
-      return [result, `The shadow of $u$ is ${near(Math.abs(length))} long and points ${score > 0 ? 'the same way as' : 'against'} $v$.`];
+      if (!values.ux && !values.uy) return [result, 'There is no shadow because $u$ has length $0$.'];
+      if (Math.abs(score) < 1e-9) return [result, 'There is no shadow because the arrows are at a right angle.'];
+      return [result, `The shadow of $u$ is ${Math.abs(length) < 0.005 ? 'less than $0.01$' : near(Math.abs(length))} long and points ${score > 0 ? 'the same way as' : 'against'} $v$.`];
     },
     demo: [{ ux: -2.5, uy: 3 }, { ux: 1.5, uy: 3.5 }],
   },
@@ -194,7 +196,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     how: [
       'A matrix with two rows and two columns moves every point of the plane. The point $(x, y)$ goes to $(ax + by, \\; cx + dy)$. That is the matrix times the vector.',
       'The first column shows where the red arrow ends. It started at $(1, 0)$. The second column shows where the blue arrow ends. It started at $(0, 1)$. The rest of the grid follows these two.',
-      'Every area grows by the same factor, $ad - bc$. If this number is negative, the letter F is seen from behind. If it is $0$, the whole grid falls onto one line or one point.',
+      'Every area is multiplied by the same number, which is $ad - bc$ without its sign. If $ad - bc$ is negative, the letter F is seen from behind. If it is $0$, the whole grid falls onto one line or one point.',
     ],
     parts: [part('a', '$a$', -3, 3, 1.5), part('b', '$b$', -3, 3, -0.5), part('c', '$c$', -3, 3, 0.5), part('d', '$d$', -3, 3, 1.5)],
     state: { move: 1 },
@@ -204,8 +206,9 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const [a, b, c, d] = of(values, 'a', 'b', 'c', 'd').map(value => formatNumber(value).replace('−', '-'));
       const result = `$\\begin{bmatrix} ${a} & ${b} \\\\ ${c} & ${d} \\end{bmatrix}$`;
       const area = areaOf(table({ ...values, move: 1 }));
+      if ((values.move ?? 1) < 1) return [result, 'The grid moves from its old place to the new one.'];
       if (Math.abs(area) < 1e-9) return [result, `The whole grid falls onto one ${[a, b, c, d].every(value => value === '0') ? 'point' : 'line'}.`];
-      return [result, `Every area becomes $${formatNumber(Math.abs(area))}$ times as large${area < 0 ? ', and the grid is turned over' : ''}.`];
+      return [result, `Every area ${Math.abs(Math.abs(area) - 1) < 1e-9 ? 'keeps its size' : `becomes $${formatNumber(Math.abs(area))}$ times as large`}${area < 0 ? ', and the grid is turned over' : ''}.`];
     },
     play: { key: 'move', pace: 1500, end: () => 1, after: () => 1 },
   },
@@ -220,13 +223,13 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       'The blue line is this step, the run. The green line is the rise. The slope is the rise divided by the run.',
       'On top of the hill and at the bottom of the valley the slope is $0$. The curve is $f(x) = \\frac{1}{3}x^3 - x$. One box is one unit.',
     ],
-    parts: [part('x', '$x$', -2.6, 2.6, -1.6, 0.2)],
+    parts: [part('x', '$x$', -2, 2, -1.6, 0.2)],
     altText: ({ x = 0 }) => `A curve with a hill and a valley, and the straight line that touches it at x = ${formatNumber(x)}.`,
     says: ({ x = 0 }) => {
       const slope = cubicSlope(x);
       const result = `Slope $${formatNumber(slope)}$ at $x = ${formatNumber(x)}$`;
       if (Math.abs(slope) < 1e-9) return [result, 'The curve is flat here.'];
-      return [result, `One step to the right, the line ${slope > 0 ? 'rises' : 'falls'} by $${formatNumber(Math.abs(slope))}$.`];
+      return [result, `On one step to the right, the line ${slope > 0 ? 'rises' : 'falls'} by $${formatNumber(Math.abs(slope))}$.`];
     },
     demo: [{ x: -1 }, { x: 0.6 }, { x: 2 }, { x: -1.6 }],
   },
@@ -235,7 +238,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Gradient descent',
     tint: 'level-6',
     lessonId: 'lesson.size-of-the-move',
-    hint: 'Drag the ball, or change the learning rate, and press Play.',
+    hint: 'The ball looks for a low place. Drag it, or change the learning rate.',
     how: [
       'The ball looks only at the slope below it, and moves against it. The new place is $x - \\eta \\cdot f\'(x)$. The learning rate $\\eta$ decides how far one move goes.',
       'With a small learning rate the ball needs many moves. With a large one it jumps over the valley, and it can even leave the picture.',
@@ -255,7 +258,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const result = `$x ${isRounded(x) ? '\\approx' : '='} ${formatNumber(x)}$ after ${moves} ${moves === 1 ? 'move' : 'moves'}`;
       if (moves < path.length - 1) return [result, `The next move goes ${valleySlope(x) > 0 ? 'left' : 'right'} because the curve ${valleySlope(x) > 0 ? 'rises' : 'falls'} here.`];
       if (end === 'gone') return [result, 'The ball jumped out of the picture because the learning rate is too large.'];
-      if (end === 'moves') return [result, 'The ball is still moving because the learning rate does not fit this valley.'];
+      if (end === 'moves') return [result, `The ball has not come to rest after $${MOST_MOVES}$ moves.`];
       return [result, x < 0 ? 'The ball rests in the deeper valley.' : 'The ball rests here, but the other valley is deeper.'];
     },
     play: { key: 'moves', pace: 480, end: values => descent(values).path.length - 1, after: (moved, { moves = 0 }) => ('start' in moved ? 0 : Math.floor(moves)) },
@@ -270,13 +273,13 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       'This is the normal distribution. The mean $\\mu$ is the middle of the bell. The standard deviation $\\sigma$ says how far the numbers spread around it.',
       'The coloured part goes from $\\mu - \\sigma$ to $\\mu + \\sigma$. About $68\\%$ of all numbers lie there, for every mean and every standard deviation.',
       'The whole area below the curve is always $1$. That is why a wide bell is low, and a narrow bell is high.',
-      'Play draws $100$ random numbers from this distribution. Each time a few more or a few less than $68$ lie in the coloured part, because they are random.',
+      'Play draws $100$ random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. Their count changes each time, but it is usually near $68$.',
     ],
     parts: [part('mean', 'Mean $\\mu$', -3, 3, 0), part('sd', 'Spread $\\sigma$', 0.5, 3, 1)],
     state: { seed: 1, drops: 0 },
     altText: ({ mean = 0, sd = 1 }) => `A bell curve with its top above ${formatNumber(mean)}. The part from ${formatNumber(mean - sd)} to ${formatNumber(mean + sd)} is coloured.`,
     says: ({ mean = 0, sd = 1, seed = 1, drops = 0 }) => {
-      const result = `$\\mu = ${formatNumber(mean)}$, $\\sigma = ${formatNumber(sd)}$`;
+      const result = `Mean $\\mu = ${formatNumber(mean)}$, spread $\\sigma = ${formatNumber(sd)}$`;
       const range = `between $${formatNumber(mean - sd)}$ and $${formatNumber(mean + sd)}$`;
       return [result, drops >= DROPS ? `$${inside(draws(seed))}$ of these $${DROPS}$ numbers lie ${range}.` : `About $68\\%$ of the numbers lie ${range}.`];
     },
@@ -291,7 +294,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     how: [
       'The height of each bar is a score. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share.',
       'The share of a word is $e^{s/T}$ divided by the sum of these powers for all words. Here $s$ is its score and $T$ is the temperature.',
-      'A low temperature gives almost everything to the highest score. A high temperature makes the shares more equal. The shares are rounded, but together they are always exactly $1$.',
+      'The lower the temperature, the more the highest score gets. A high temperature makes the shares more equal. The shares are rounded, but together they are always exactly $1$.',
     ],
     parts: [part('s1', 'cat', 0, 5, 4), part('s2', 'dog', 0, 5, 3), part('s3', 'horse', 0, 5, 1.5), part('s4', 'fish', 0, 5, 2.5)],
     state: { temperature: 1 },
@@ -306,7 +309,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
         isTied
           ? 'Equal scores get equal shares.'
           : temperature <= 0.5
-            ? 'A low temperature gives most to the highest score.'
+            ? 'A low temperature makes the largest share larger.'
             : temperature >= 2.5
               ? 'A high temperature makes the shares more equal.'
               : 'The highest score gets the largest share.',
@@ -319,7 +322,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Attention',
     tint: 'level-7',
     lessonId: 'lesson.shares-in-every-row',
-    hint: 'Tap a word on the left to see which words matter for it.',
+    hint: 'Tap a word on the left. The thickest line shows where it looks most.',
     how: [
       'In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects.',
       'A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded.',
@@ -344,9 +347,9 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     lessonId: 'lesson.mini-transformer',
     hint: 'Tap a word at the bottom to add it to the text.',
     how: [
-      'This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows five tokens and reads three of them at most.',
-      'Each word becomes four numbers. A filled square is positive and an empty one is negative. The larger the square, the larger the number. The lines show how much each word collects from itself and from the words before it, in two heads.',
-      'The last word gives a score to each token, and softmax turns the scores into chances. The numbers inside are not trained. They were chosen so that you can follow them. Large models work the same way, with billions of trained numbers.',
+      'This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows four words and the full stop, and reads three of them at most.',
+      'Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero. The lines show how much each word collects from itself and from the words before it, in two heads.',
+      'The last word gives a score to each possible next word, and softmax turns the scores into chances. The numbers inside are not trained. They were chosen so that you can follow them. Large models work the same way, with billions of trained numbers.',
     ],
     parts: [],
     state: { ...withText(['Mia', 'calls']), stage: 4 },
@@ -361,13 +364,13 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const text = textOf(values);
       const chances = chancesOf(text);
       if (text.length === 0) return ['No text yet', 'Tap a word to start a new text.'];
-      if (!chances) return [`“${sentence(text)}”`, 'The text is finished. Tap a word to start a new one.'];
+      if (!chances) return [`“${sentence(text)}”`, `The text is ${text.at(-1) === '.' ? 'finished' : 'full'}. Tap a word to start a new one.`];
       const stage = STAGES[Math.floor(values.stage ?? 4)];
       if (stage) return stage;
       const best = largest(chances);
-      return [`4. Next word: ${TOKENS[best] === '.' ? 'full stop' : TOKENS[best]}`, `Its chance is ${near(chances[best]!)}. Tap it to add it.`];
+      return [`Most likely next word: ${TOKENS[best] === '.' ? 'full stop' : TOKENS[best]}`, `Its chance is ${near(chances[best]!)}. Tap it to add it.`];
     },
-    play: { key: 'stage', pace: 1300, end: () => 4, after: () => 'play' },
+    play: { key: 'stage', pace: 1300, end: values => (chancesOf(textOf(values)) ? 4 : 0), after: () => 'play' },
   },
 ];
 

@@ -35,7 +35,10 @@ export function Lab() {
   return (
     <div class="first-screen -mb-8">
       <Title page="Lab" />
-      <h1 class="mb-2 text-2xl min-[23rem]:mb-3 min-[23rem]:text-title">Lab</h1>
+      <div class="mb-2 flex items-baseline gap-4 min-[23rem]:mb-3">
+        <h1 class="text-2xl min-[23rem]:text-title">Lab</h1>
+        <p class="text-base text-muted">Move each picture by hand.</p>
+      </div>
       <ul class="grid flex-1 auto-rows-fr grid-cols-2 gap-2 min-[23rem]:gap-2.5 md:gap-4 lg:grid-cols-4">
         <For each={INSTRUMENTS}>
           {instrument => {
@@ -104,9 +107,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const values = (): Values => ({ ...firstValues(props.instrument), ...moved(), ...demo() });
   const shown = (): Values => ({ ...values(), ...glided() });
   const lesson = () => lessons.find(({ id }) => id === props.instrument.lessonId);
-  /** While it moves by itself, the words say what the picture shows at this moment. */
-  const seen = () => Object.fromEntries(Object.entries(shown()).map(([id, value]) => [id, snapTo(props.instrument, id, value)]));
-  const says = () => props.instrument.says(isFresh() ? seen() : values());
+  /** What the picture shows at this moment, while it still glides to its place. */
+  const seen = () => ({ ...values(), ...Object.fromEntries(props.instrument.parts.map(own => [own.id, snap(shown()[own.id]!, own)])) });
   const from = side;
   side = null;
 
@@ -258,13 +260,12 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
           <Scene {...room()} shown={shown()} values={values()} isFresh={isFresh()} onMove={move} />
         </div>
         <div class="lab-panel">
-          <div role={isFresh() ? undefined : 'status'} class="lab-says">
-            <p class="text-xl font-semibold">
-              <RichText text={says()[0]} />
-            </p>
-            <p class="text-base">
-              <RichText text={isFresh() ? props.instrument.hint : says()[1]} />
-            </p>
+          {/* The words that are seen go along with the picture. A screen reader hears only the numbers at the end. */}
+          <div class="lab-says" aria-hidden="true" data-testid="lab-words">
+            <Words says={props.instrument.says(seen())} hint={isFresh() ? props.instrument.hint : undefined} />
+          </div>
+          <div role={isFresh() ? undefined : 'status'} class="sr-only">
+            <Words says={props.instrument.says(values())} hint={isFresh() ? props.instrument.hint : undefined} />
           </div>
           <Controls
             instrument={props.instrument}
@@ -274,7 +275,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
             onMove={move}
           />
           <Show when={props.instrument.parts.length > 0 && isExact()}>
-            <div class="grid grid-cols-2 gap-x-3 px-3" role="group" aria-label="Exact values">
+            <div class="grid grid-cols-2 gap-x-3 px-3" role="group" aria-label="Exact numbers">
               <For each={props.instrument.parts}>{part => <Stepper part={part} value={values()[part.id]!} onMove={move} />}</For>
             </div>
           </Show>
@@ -286,7 +287,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
             </button>
             <Show when={props.instrument.parts.length > 0}>
               <button type="button" class="lab-quiet" aria-expanded={isExact() ? 'true' : 'false'} onClick={() => setExact(before => !before)}>
-                <span aria-hidden="true">±</span> Exact
+                Numbers
               </button>
             </Show>
             <button type="button" class="lab-quiet" onClick={() => setReading(true)}>
@@ -319,6 +320,19 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
         </Sheet>
       </Show>
     </div>
+  );
+}
+
+function Words(props: { readonly says: readonly [string, string]; readonly hint: string | undefined }) {
+  return (
+    <>
+      <p class="text-xl font-semibold">
+        <RichText text={props.says[0]} />
+      </p>
+      <p class="text-base">
+        <RichText text={props.hint ?? props.says[1]} />
+      </p>
+    </>
   );
 }
 

@@ -36,6 +36,7 @@ export function Goals() {
               label={`The ${many(path().length)} that your goal needs, as parts of the attention formula. The finished ones are lit.`}
               body={0}
             />
+            <p class="mb-3 text-center text-sm text-muted">The parts of the formula that this goal needs</p>
           </Show>
           <Show
             when={goal()}
@@ -48,7 +49,7 @@ export function Goals() {
           >
             {own => (
               <>
-                <p class="text-base text-muted">{own().paper}</p>
+                <p class="text-base text-muted">Research paper: {own().paper}</p>
                 <h1 class="text-title">{left(path()) === 0 ? 'Goal reached' : `${many(left(path()))} left`}</h1>
                 <p class="mt-1">
                   {own().title}. {own().summary}

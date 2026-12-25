@@ -202,14 +202,14 @@ function Outcome(props: { readonly answered: readonly Answered[]; readonly kind:
     const at = next();
     if (at === null) return 'Questions from finished lessons return after a few days to help you remember them.';
     if (new Date(at) <= new Date()) return 'More questions are due.';
-    return `The next question is due on ${onDay(at)}.`;
+    return `The next review is on ${onDay(at)}.`;
   };
   return (
     <main class="player-page">
       <h1 ref={heading} tabindex="-1" class="text-title">
         {props.answered.length === 0
           ? props.kind === 'review'
-            ? 'No questions due'
+            ? 'No reviews due'
             : left() === 0
               ? 'No questions left'
               : 'Question already answered'

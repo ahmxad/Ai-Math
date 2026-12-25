@@ -67,9 +67,12 @@ export function Grab(props: { readonly scene: SceneProps; readonly x: number; re
   );
 }
 
+/** On a wide screen the words stand on the right, and the drawing goes on behind them. This many pixels are enough. */
+export const BEHIND = 400;
+
 /** Points of a curve from edge to edge, as the inside of a path. */
 export function trace(width: number, y: (x: number) => number, step = 4): string {
   let path = '';
-  for (let x = -step; x <= width + step; x += step) path += `${path ? 'L' : ''}${x} ${y(x).toFixed(2)}`;
+  for (let x = -step; x <= width + BEHIND; x += step) path += `${path ? 'L' : ''}${x} ${y(x).toFixed(2)}`;
   return path;
 }

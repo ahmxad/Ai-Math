@@ -44,7 +44,7 @@ test('choosing a paper shows how far it is, and it can be taken back', () => {
 test('the map walks from idea to idea, and says where to begin when something is missing', () => {
   renderApp('/course/map/dots');
   expect(text('h1')).toBe('Fixture dots');
-  expect(main()).toContain('start with the first one that you have not finished: Fixture adding');
+  expect(main()).toContain('start with the first one that you have not finished:Fixture adding');
   document.querySelector<HTMLAnchorElement>('main a[href="/course/map/adding"]')!.click();
   flush();
   expect(text('h1')).toBe('Fixture adding');

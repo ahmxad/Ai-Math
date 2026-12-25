@@ -28,7 +28,7 @@ test('the placement test skips a topic that was answered right, and the next les
   await page.goto('/');
   await expect(page.getByRole('link', { name: `Continue ${start.metadata.title}` })).toBeVisible();
   await page.goto('/course/list');
-  await expect(page.getByText('Optional', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/^Optional\. /).first()).toBeVisible();
 });
 
 test('a tap on a goal shows how far it is, and the keyboard stays with the choices', async ({ page }) => {

@@ -38,7 +38,7 @@ function OneIdea(props: { readonly idea: LessonInfo }) {
       <Title page={`Map: ${props.idea.metadata.title}`} />
       <div class="idea-map">
         <section class="card p-5 text-center lg:p-8">
-          <p class="text-base text-muted">{part()?.title}</p>
+          <p class="text-base text-muted">{part()?.title === props.idea.metadata.title ? 'Lesson' : part()?.title}</p>
           <h1 class="text-2xl">{props.idea.metadata.title}</h1>
           <p class="mt-1 text-base">{props.idea.metadata.summary}</p>
           <Show when={part()}>
@@ -56,13 +56,12 @@ function OneIdea(props: { readonly idea: LessonInfo }) {
       </div>
       <Show when={gap()}>
         {first => (
-          <p class="mt-5 text-base text-muted">
-            If this lesson is difficult, start with the first one that you have not finished:{' '}
-            <a href={links.idea(first())} class="font-semibold text-primary underline">
+          <div class="mt-5 text-center text-base text-muted">
+            <p>If this lesson is difficult, start with the first one that you have not finished:</p>
+            <a href={links.idea(first())} class="inline-flex min-h-11 items-center font-semibold text-primary underline">
               {first().metadata.title}
             </a>
-            .
-          </p>
+          </div>
         )}
       </Show>
     </>

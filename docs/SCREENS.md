@@ -31,7 +31,7 @@ Each page has one main thing, set in bold.
 | Topic `/practice/topic/…` | **Five questions about one unit** | Full screen. From finished lessons, or from all when none is finished. Finished: five more |
 | My mistakes `/practice/mistakes` | *Repeat 5 questions* | Empty. Each entry: the question, my answer, why it was wrong, *Try again*. More than ten: *Show more*. Older entries have no answer |
 | Lab `/lab` | **Eight small pictures** | Vectors, matrices, slopes, gradient descent, distributions, softmax, attention, mini transformer |
-| Instrument `/lab/…` | **The picture, moved by hand** | Full screen. Moves by itself until the first touch; moved; playing. *± Exact* opens minus and plus, *How it works* a sheet with the lesson. A swipe or the arrows go to the next one |
+| Instrument `/lab/…` | **The picture, moved by hand** | Full screen. Moves by itself until the first touch; moved; playing. *Numbers* opens minus and plus, *How it works* a sheet with the lesson. A swipe or the arrows go to the next one |
 | Bookmarks `/bookmarks` | **Marked lessons and symbols** | None yet; the newest first |
 | Symbols `/symbols` | **The wall of 104 symbols** | By level; search with and without results; a sheet with one symbol |
 | Summaries `/book`, `/book/…` | **Eight levels**, then all summaries of one | |

@@ -579,7 +579,7 @@
     align-items: center;
     grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1.2fr) 2rem minmax(0, 1fr);
     grid-template-areas: 'before line-1 idea line-2 after';
-    min-height: 60svh;
+    min-height: 68svh;
   }
   .idea-map > :nth-child(1) {
     grid-area: idea;
@@ -599,6 +599,45 @@
   .idea-line {
     width: 100%;
     height: 1px;
+  }
+  /* Every neighbour hangs on one line, and that line on the idea. */
+  .idea-map ul {
+    position: relative;
+    align-items: stretch;
+    flex-direction: column;
+    padding-inline: 1.25rem 0;
+    border-left: 1px solid var(--color-edge);
+  }
+  .idea-map > :nth-child(3) ul {
+    padding-inline: 0 1.25rem;
+    border-right: 1px solid var(--color-edge);
+    border-left: 0;
+  }
+  .idea-map li {
+    position: relative;
+  }
+  .idea-map li > a {
+    width: 100%;
+  }
+  .idea-map li::before {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 1.25rem;
+    height: 1px;
+    background: var(--color-edge);
+    content: '';
+  }
+  .idea-map > :nth-child(3) li::before {
+    right: auto;
+    left: 100%;
+  }
+  .idea-map h2 {
+    position: absolute;
+    translate: 0 -2.25rem;
+  }
+  .idea-map section {
+    position: relative;
   }
 
   /* A step: its picture on the left, and the question with the answers on the right. */
@@ -673,8 +712,11 @@
 }
 .lab-says {
   min-height: 5.25rem;
-  padding: 0.375rem 1rem 0;
+  padding: 0.625rem 1rem 0;
   line-height: 1.35;
+}
+.lab-says p + p {
+  margin-top: 0.25rem;
 }
 .lab-controls {
   display: flex;
@@ -695,7 +737,8 @@
 }
 .lab-quiet {
   min-height: 2.75rem;
-  padding-inline: 0.75rem;
+  padding-inline: 0.5rem;
+  white-space: nowrap;
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-primary);
@@ -741,6 +784,10 @@
 .lab-chance {
   font-size: 14px;
 }
+.lab-part {
+  font-size: 14px;
+  fill: var(--color-ink);
+}
 .lab-line {
   fill: none;
   stroke: var(--tint);
@@ -779,11 +826,17 @@
   .lab-main {
     flex-direction: row;
   }
+  .lab-picture {
+    overflow: visible;
+  }
   .lab-panel {
-    width: 23rem;
+    z-index: 1;
+    width: 26rem;
     align-content: center;
     gap: 1.25rem;
-    padding-right: 1rem;
+    margin-top: calc(-3.25rem - env(safe-area-inset-top));
+    padding: 0 1rem 0 4rem;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--color-ground) 92%, transparent) 4rem);
   }
 }
 @keyframes halo {

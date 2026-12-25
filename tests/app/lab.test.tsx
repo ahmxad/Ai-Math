@@ -3,6 +3,7 @@ import { flush } from 'solid-js';
 import { expect, test, vi } from 'vitest';
 import type { MiniToken } from '../../src/contracts/curriculum.ts';
 import { applied, areaOf, bell, chancesOf, cubic, cubicSlope, descent, draws, DROPS, firstValues, INSTRUMENTS, inside, SENTENCE, shadow, shares, table, valley, valleySlope, withText, wordShares } from '../../src/services/lab.ts';
+import type { Values } from '../../src/services/math.ts';
 import { TOKENS } from '../../src/services/mini-transformer.ts';
 import { click, renderApp, text } from './render-app.tsx';
 
@@ -108,8 +109,8 @@ for (const instrument of INSTRUMENTS) {
     expect(text('h1')).toBe(instrument.name);
     const isSound = () => expect(document.body.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
     isSound();
-    if (instrument.parts.length > 0 && !document.querySelector('[aria-label="Exact values"]')) click('Exact');
-    const steppers = [...document.querySelectorAll<HTMLButtonElement>('[aria-label="Exact values"] button')];
+    if (instrument.parts.length > 0 && !document.querySelector('[aria-label="Exact numbers"]')) click('Numbers');
+    const steppers = [...document.querySelectorAll<HTMLButtonElement>('[aria-label="Exact numbers"] button')];
     expect(steppers).toHaveLength(instrument.parts.length * 2);
     for (const button of steppers.toReversed()) {
       for (let press = 0; press < 40 && !button.disabled; press++) {
@@ -180,4 +181,29 @@ test('a word at a time, the text grows, ends and starts again', () => {
 test('an instrument that does not exist explains itself', () => {
   renderApp('/lab/none');
   expect(text('h1')).toBe('Page not found');
+});
+
+test('the ball rests only in a valley, for every start and every learning rate', () => {
+  for (let start = -32; start <= 32; start++) {
+    for (let rate = 1; rate <= 24; rate++) {
+      const { path, end } = descent({ start: start / 10, rate: rate / 20 });
+      if (end !== 'rests') continue;
+      const x = path.at(-1)!;
+      expect(Math.min(Math.abs(x + 2.06), Math.abs(x - 1.93)), `${start / 10} at ${rate / 20}`).toBeLessThan(0.02);
+    }
+  }
+});
+
+test('the words stay true in the special cases', () => {
+  const says = (id: string, values: Values) => {
+    const instrument = INSTRUMENTS.find(own => own.id === id)!;
+    return instrument.says({ ...firstValues(instrument), ...values })[1];
+  };
+  expect(says('vectors', { ux: 0, uy: 0 })).toContain('$u$ has length $0$');
+  expect(says('vectors', { ux: 1, uy: 0, vx: 0, vy: 2 })).toContain('right angle');
+  expect(says('vectors', { ux: -5, uy: -4.7, vx: -3.2, vy: 3.4 })).toContain('less than $0.01$');
+  expect(says('matrices', { a: 1, b: 0, c: 0, d: 1 })).toBe('Every area keeps its size.');
+  expect(says('matrices', { a: -1, b: 0, c: 0, d: 1 })).toBe('Every area keeps its size, and the grid is turned over.');
+  expect(says('gradient-descent', { start: 1, rate: 0.05, moves: 30 })).toBe('The ball has not come to rest after $30$ moves.');
+  expect(says('transformer', withText(['Mia', 'calls', 'Tom', 'helps']))).toContain('The text is full.');
 });

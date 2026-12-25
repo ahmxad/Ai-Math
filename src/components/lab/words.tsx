@@ -194,25 +194,36 @@ function Cells(props: { readonly x: number; readonly y: number; readonly numbers
   );
 }
 
+/** The parts of the model, and how far down each one is. */
+const PARTS = [
+  ['Numbers', 0.08],
+  ['Attention', 0.25],
+  ['Network', 0.6],
+] as const;
+
 /** The text runs down through the model to the chances of the next word. */
 export function Transformer(props: SceneProps) {
   const text = createMemo(() => textOf(props.values));
   /** Everything about one text together, so that the drawing never mixes two of them. */
   const run = createMemo(() => {
-    const trace = traceOf(text());
-    return trace && { ...trace, words: text() };
+    // A finished text keeps the last picture, faintly.
+    const words = isFinished(text()) ? text().slice(0, -1) : text();
+    const trace = traceOf(words);
+    return trace && { ...trace, words };
   });
   const chances = createMemo(() => chancesOf(text()));
   const stage = () => props.shown.stage!;
   /** How far a stage has come, from 0 to 1. */
-  const come = (number: number) => Math.min(1, Math.max(0, (stage() - number) * 1.6));
-  const top = () => (props.isTile ? 12 : 52);
+  const come = (number: number) => (isFinished(text()) ? 1 : Math.min(1, Math.max(0, (stage() - number) * 1.6)));
+  const top = () => (props.isTile ? 12 : 62);
+  /** On the left there is room for the names of the parts. */
+  const names = () => (props.isTile ? 0 : 76);
   const low = () => props.height - (props.isTile ? 8 : 58);
   const wide = () => Math.min(560, props.width);
   const left = () => (props.width - wide()) / 2;
-  const x = (place: number) => props.width / 2 + ((place - ((run()?.words.length ?? 1) - 1) / 2) * wide()) / 3;
+  const x = (place: number) => props.width / 2 + names() / 2 + ((place - ((run()?.words.length ?? 1) - 1) / 2) * (wide() - names() - 8)) / 3;
   const y = (share: number) => top() + (low() - top()) * share;
-  const size = () => Math.min(28, wide() / 3 / 4.3, (low() - top()) * 0.085);
+  const size = () => Math.min(28, (wide() - names()) / 3 / 4.6, (low() - top()) * 0.085);
   const bar = (index: number) => left() + ((index + 0.5) * wide()) / TOKENS.length;
   const best = () => (chances() ? chances()!.indexOf(Math.max(...chances()!)) : -1);
   const add = (index: number) => props.onMove?.(withText([...(isFinished(text()) ? [] : text()), TOKENS[index]!]));
@@ -244,12 +255,30 @@ export function Transformer(props: SceneProps) {
     >
       <Show when={run()} keyed>
         {model => (
-          <>
+          <g opacity={isFinished(text()) ? 0.35 : 1}>
+            <Show when={!props.isTile}>
+              <g class="lab-part">
+                <For each={PARTS}>
+                  {([name, share], index) => (
+                    <text x={left() + 8} y={y(share) + 5} opacity={come(index())}>
+                      {name}
+                    </text>
+                  )}
+                </For>
+                <For each={model.words} keyed={false}>
+                  {(word, place) => (
+                    <text x={x(place)} y={top()} text-anchor="middle">
+                      {word()}
+                    </text>
+                  )}
+                </For>
+              </g>
+            </Show>
             <For each={model.words} keyed={false}>
               {(_, place) => (
                 <>
                   <g opacity={come(0)}>
-                    <Cells x={x(place)} y={y(0.06)} numbers={model.x.rows[place]!} size={size()} />
+                    <Cells x={x(place)} y={y(0.08)} numbers={model.x.rows[place]!} size={size()} />
                   </g>
                   <g opacity={come(1) > 0 ? 1 : 0}>
                     <For each={model.words.slice(0, place + 1)} keyed={false}>
@@ -257,7 +286,7 @@ export function Transformer(props: SceneProps) {
                         <For each={[model.a1, model.a2]} keyed={false}>
                           {(head, number) => (
                             <path
-                              d={`M${x(source) + (number ? 5 : -5)} ${y(0.13)}C${x(source) + (number ? 5 : -5)} ${y(0.24)} ${x(place) + (number ? 5 : -5)} ${y(0.22)} ${x(place) + (number ? 5 : -5)} ${y(0.33)}`}
+                              d={`M${x(source) + (number ? 5 : -5)} ${y(0.15)}C${x(source) + (number ? 5 : -5)} ${y(0.24)} ${x(place) + (number ? 5 : -5)} ${y(0.22)} ${x(place) + (number ? 5 : -5)} ${y(0.33)}`}
                               fill="none"
                               stroke={number ? 'var(--color-series-4)' : 'var(--tint)'}
                               stroke-width={0.8 + 11 * head().rows[place]![source]!}
@@ -304,7 +333,7 @@ export function Transformer(props: SceneProps) {
                 </g>
               )}
             </For>
-          </>
+          </g>
         )}
       </Show>
     </Canvas>

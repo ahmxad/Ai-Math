@@ -34,7 +34,7 @@ test.describe('on a small phone', () => {
 
 test('the picture itself is the control, and the buttons do the same', async ({ page }) => {
   await page.goto('/lab/slopes');
-  await expect(page.getByText('Drag the point along the curve.')).toBeVisible();
+  await expect(page.getByTestId('lab-words').getByText('Drag the point along the curve.')).toBeVisible();
   const handle = page.getByTestId('drag-handle');
   const box = (await handle.boundingBox())!;
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
@@ -42,12 +42,12 @@ test('the picture itself is the control, and the buttons do the same', async ({ 
   await page.mouse.down();
   await page.mouse.move(x + 60, y, { steps: 5 });
   await page.mouse.up();
-  await expect(page.getByText('Drag the point along the curve.')).toBeHidden();
+  await expect(page.getByTestId('lab-words').getByText('Drag the point along the curve.')).toBeHidden();
   expect((await handle.boundingBox())!.x).toBeGreaterThan(box.x + 40);
-  await page.getByRole('button', { name: 'Exact' }).click();
+  await page.getByRole('button', { name: 'Numbers' }).click();
   const more = page.getByRole('button', { name: 'x: more' });
   for (let press = 0; press < 30 && (await more.isEnabled()); press++) await more.press('Enter');
-  await expect(page.getByRole('status')).toContainText('5.76');
+  await expect(page.getByRole('status')).toContainText('On one step to the right, the line rises by 3');
 });
 
 test('a swipe goes to the next instrument, and one tap goes back to the Lab', async ({ page }) => {
@@ -70,10 +70,10 @@ test('a swipe goes to the next instrument, and one tap goes back to the Lab', as
 test('the ball rolls to a valley, and jumps away when the learning rate is too large', async ({ page }) => {
   await page.goto('/lab/gradient-descent');
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByText('The ball rests here, but the other valley is deeper.')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('lab-words').getByText('The ball rests here, but the other valley is deeper.')).toBeVisible({ timeout: 15_000 });
   await page.getByRole('slider', { name: 'Learning rate' }).fill('1');
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByText('The ball jumped out of the picture')).toBeVisible();
+  await expect(page.getByTestId('lab-words').getByText('The ball jumped out of the picture')).toBeVisible();
 });
 
 for (const graphics of ['simple', 'full'] as const) {
@@ -83,7 +83,29 @@ for (const graphics of ['simple', 'full'] as const) {
       await page.goto('/lab/distributions');
       await expect(page.getByTestId('drop')).toHaveCount(100, { timeout: 15_000 });
       await page.goto('/lab/transformer');
-      await expect(page.getByText('Next word: Tom')).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByTestId('lab-words').getByText('Most likely next word: Tom')).toBeVisible({ timeout: 15_000 });
+    });
+    test('while an instrument shows that it can be moved, its words fit the picture', async ({ page }) => {
+      await page.goto('/lab/attention');
+      await page.getByTestId('lab-words').waitFor();
+      // Both are read at the same moment, again and again, while it shows itself.
+      const seen = await page.evaluate(async () => {
+        const pairs = new Set<string>();
+        for (let look = 0; look < 45; look++) {
+          const chosen = document.querySelector('[aria-pressed="true"]')?.textContent;
+          pairs.add(`${chosen}: ${document.querySelector('[data-testid="lab-words"] p')?.textContent}`);
+          await new Promise(done => setTimeout(done, 100));
+        }
+        return [...pairs];
+      });
+      expect(seen).toContain('it: “it” looks most at “cat”');
+      expect(seen.length).toBeGreaterThan(1);
+      for (const pair of seen) expect(pair).toMatch(/^(\w+): “\1” looks most at/);
+      // Every other one also comes to rest without an error.
+      for (const id of ['vectors', 'matrices', 'slopes', 'softmax']) {
+        await page.goto(`/lab/${id}`);
+        await page.waitForTimeout(3500);
+      }
     });
   });
 }

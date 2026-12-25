@@ -111,6 +111,8 @@ export class World implements Drawing {
   /** Where the ring of fire began, and how many seconds ago. */
   private fire = { x: 0, y: 0, age: Infinity };
   private readonly scale = new Spring(0.5, 14);
+  /** The last frame before a rest was drawn. */
+  private isSharp = false;
   private gaze: readonly [number, number] = [0, 0];
   private frame = 0;
   private painting = 0;
@@ -318,7 +320,8 @@ export class World implements Drawing {
     aim(this.quiet[0], (low - FADE) / screen.height);
     aim(this.quiet[1], (low + 4) / screen.height);
     aim(this.quiet[2], (place.bottom + down) / screen.height);
-    aim(this.quiet[3], this.only ? 0 : 1);
+    // What the page is not about stays as a shadow, so that the letters can still be read.
+    aim(this.quiet[3], this.only ? 0.3 : 1);
     const wasAway = this.lampSpots[2].target === 0;
     if (lampPlace) {
       aim(this.lampSpots[0], lampPlace.left + lampPlace.width / 2);
@@ -516,7 +519,11 @@ export class World implements Drawing {
     this.clock += dt;
     if (time - this.touched > SLEEP_AFTER) this.awake.target = 0;
     this.fire.age += dt;
-    const isNew = moving || this.isFresh;
+    // At rest one more frame is drawn with every pixel of a normal screen: there, half of them look blurred.
+    const least = moving ? 0 : Math.min(1, 1 / devicePixelRatio);
+    const isLast = !moving && !this.isSharp;
+    this.isSharp = !moving;
+    const isNew = moving || this.isFresh || (isLast && this.scale.value < least);
     if (isNew) this.step(dt);
     for (const spring of [this.awake, this.joy, this.body, ...this.lampSpots]) spring.step(dt);
     this.joy.target = 0;
@@ -537,7 +544,7 @@ export class World implements Drawing {
               : null,
           rich: this.rich.value < 0.01 ? 0 : Math.min(1, this.rich.value),
           // In steps, because every new size needs new memory.
-          scale: Math.round(this.scale.value * steps) / steps,
+          scale: Math.max(least, Math.round(this.scale.value * steps) / steps),
           quiet: [this.quiet[0].value, this.quiet[1].value, this.quiet[2].value, this.quiet[3].value],
           isNew,
           heat: this.heat.value,
@@ -549,7 +556,7 @@ export class World implements Drawing {
       return this.fall();
     }
     this.isFresh = false;
-    if (isNew) this.judge(since);
+    if (moving) this.judge(since);
     this.drawn += 1;
     if (moving || this.awake.value > 0.01 || !this.awake.rests) next();
   }

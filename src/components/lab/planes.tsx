@@ -1,6 +1,6 @@
 import { For, Show } from 'solid-js';
 import { applied, INSTRUMENTS, shadow, table, type Table } from '../../services/lab.ts';
-import { Canvas, Grab, Knob, type SceneProps } from './kit.tsx';
+import { BEHIND, Canvas, Grab, Knob, type SceneProps } from './kit.tsx';
 
 type Point = readonly [number, number];
 
@@ -87,7 +87,7 @@ export function Vectors(props: SceneProps) {
       }
     >
       <path d={gridPath(ground, SAME, 30)} stroke="var(--color-line)" />
-      <path d={`M0 ${zero()[1]}H${props.width}M${zero()[0]} 0V${props.height}`} stroke="var(--color-edge)" stroke-width="1.5" />
+      <path d={`M0 ${zero()[1]}H${props.width + BEHIND}M${zero()[0]} 0V${props.height}`} stroke="var(--color-edge)" stroke-width="1.5" />
       {/* The light that falls, and the shadow. */}
       <polygon points={`${zero()} ${u()} ${foot()}`} fill="var(--color-ball)" opacity="0.14" />
       <line x1={u()[0]} y1={u()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-way)" stroke-width="2" stroke-dasharray="5 6" />

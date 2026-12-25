@@ -135,7 +135,7 @@ test('a round of repeating: one question, then the result', () => {
   goOn();
   expect(text('h1')).toBe('Review finished');
   expect(main()).toContain('1 of 1 correct on the first try.');
-  expect(main()).toContain('The next question is due on');
+  expect(main()).toContain('The next review is on');
   expect(progress().reviews).toHaveLength(1);
 });
 
@@ -150,7 +150,7 @@ test('a wrong answer leads back to the lesson, without a reproach', () => {
 
 test('nothing to repeat: the page says when something comes back', () => {
   renderApp('/review');
-  expect(text('h1')).toBe('No questions due');
+  expect(text('h1')).toBe('No reviews due');
   expect(main()).toContain('Questions from finished lessons return');
 });
 

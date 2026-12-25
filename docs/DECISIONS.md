@@ -305,7 +305,7 @@ Decided while the user slept, always the braver choice that can be undone. All o
   only the notebook of mistakes.
 - **Progress has version 6: bookmarks.** One list for lessons and symbols, the newest first. It is part of every backup, and a reset deletes it.
 - **The Lab shows all eight instruments, and each one fills the screen.** This takes back "The Lab opens with an instrument and not with a menu". The picture itself is the control. The exact values with minus and plus are behind
-  "± Exact", and what an instrument means is behind "How it works", so that at most two sentences are visible.
+  "Numbers", and what an instrument means is behind "How it works", so that at most two sentences are visible.
 - **An instrument moves by itself once, until the first touch.** With "No motion", or when the device asks for less motion, it does not, and everything runs in whole steps. What it says always fits what it shows at that moment.
 - **The Lab shows its own small sentence and made-up scores in Attention, and says so.** The mini transformer is the one of level 6, with its real numbers.
 - **The large formula stands only on Today and Course**, on the pages below Course and at the end of a lesson, where a piece lights up. Practice, Search, Settings and the map of ideas have none, so that their own content comes first. The page about

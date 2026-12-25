@@ -6,7 +6,7 @@ import type { CurriculumUnit } from '../services/content.ts';
 import { doneIn, nextLesson } from '../services/journey.ts';
 import { links } from '../services/links.ts';
 import { mistakesOf } from '../services/progress.ts';
-import { dueReviews, nextReviewAt, onDay } from '../services/reviews.ts';
+import { dueReviews, nextReviewAt, onDay, ROUND } from '../services/reviews.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 
@@ -23,12 +23,12 @@ export function Practice() {
       <Title page="Practice" />
       <div class="columns-two">
         <div>
-          <h1 class="text-title">{due().length > 0 ? `${due().length} ${due().length === 1 ? 'question' : 'questions'} due` : 'No questions due'}</h1>
+          <h1 class="text-title">{due().length > 0 ? `${due().length} ${due().length === 1 ? 'question' : 'questions'} due` : 'No reviews due'}</h1>
           <p class="mt-1 text-base text-muted">
             <Show
               when={due().length > 0}
               fallback={
-                back() ? `The next question is due on ${onDay(back()!)}.` : 'Questions from finished lessons return after a few days to help you remember them.'
+                back() ? `The next review is on ${onDay(back()!)}.` : 'Questions from finished lessons return after a few days to help you remember them.'
               }
             >
               From:{' '}
@@ -40,13 +40,10 @@ export function Practice() {
           <Show
             when={due().length > 0}
             fallback={
-              <Show when={nextLesson(progress(), curriculum)}>
-                {next => (
-                  <a href={links.lesson(next())} class="button mt-5 w-full flex-col gap-0 leading-snug">
-                    Continue course
-                    <span class="text-base font-normal">{next().metadata.title}</span>
-                  </a>
-                )}
+              <Show when={mistakes() > 0}>
+                <a href={links.repeat} class="button mt-5 w-full">
+                  Repeat {mistakes() === 1 ? 'one mistake' : `${Math.min(ROUND, mistakes())} mistakes`}
+                </a>
               </Show>
             }
           >
@@ -56,8 +53,17 @@ export function Practice() {
           </Show>
           <ul class="mt-4 divide-y divide-line">
             <Row href={links.mistakes} name="My mistakes" icon="mistake">
-              {mistakes() === 0 ? 'No questions to repeat' : `${mistakes()} ${mistakes() === 1 ? 'question' : 'questions'} to repeat`}
+              {mistakes() === 0
+                ? 'No questions to repeat'
+                : `${mistakes()} ${mistakes() === 1 ? 'question that you answered wrong' : 'questions that you answered wrong'}`}
             </Row>
+            <Show when={nextLesson(progress(), curriculum)}>
+              {next => (
+                <Row href={links.lesson(next())} name="Continue course" icon="course">
+                  {next().metadata.title}
+                </Row>
+              )}
+            </Show>
             <Show when={placement}>
               <Row href={links.placement} name="Placement test" icon="skipped">
                 Find a lesson to start with
