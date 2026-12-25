@@ -84,6 +84,12 @@ const SWIPE = 56;
 let side: 'left' | 'right' | null = null;
 const [isExact, setExact] = createSignal(false);
 
+/** The nearest value that this part can have. */
+const snapTo = ({ parts }: Instrument, id: string, value: number) => {
+  const own = parts.find(part => part.id === id);
+  return own ? snap(value, own) : value;
+};
+
 function OneInstrument(props: { readonly instrument: Instrument }) {
   const { lessons } = useContext(CurriculumContext);
   const navigate = useNavigate();
@@ -98,7 +104,9 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const values = (): Values => ({ ...firstValues(props.instrument), ...moved(), ...demo() });
   const shown = (): Values => ({ ...values(), ...glided() });
   const lesson = () => lessons.find(({ id }) => id === props.instrument.lessonId);
-  const says = () => props.instrument.says(values());
+  /** While it moves by itself, the words say what the picture shows at this moment. */
+  const seen = () => Object.fromEntries(Object.entries(shown()).map(([id, value]) => [id, snapTo(props.instrument, id, value)]));
+  const says = () => props.instrument.says(isFresh() ? seen() : values());
   const from = side;
   side = null;
 
@@ -177,14 +185,11 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   });
 
   const move = (wanted: Values) => {
-    const { parts, play: runs } = props.instrument;
+    const { play: runs } = props.instrument;
     halt();
     setFresh(false);
     const clean = Object.fromEntries(
-      Object.entries(wanted).map(([id, value]) => {
-        const own = parts.find(candidate => candidate.id === id);
-        return [id, own ? snap(Math.abs(value - Math.round(value)) < MAGNET ? Math.round(value) : value, own) : value];
-      }),
+      Object.entries(wanted).map(([id, value]) => [id, snapTo(props.instrument, id, Math.abs(value - Math.round(value)) < MAGNET ? Math.round(value) : value)]),
     );
     const next = { ...values(), ...clean };
     const after = runs?.after(clean, next);

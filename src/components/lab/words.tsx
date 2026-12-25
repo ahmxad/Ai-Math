@@ -285,7 +285,7 @@ export function Transformer(props: SceneProps) {
                   <path
                     d={`M${x(model.words.length - 1)} ${y(0.67)}C${x(model.words.length - 1)} ${y(0.74)} ${bar(index)} ${y(0.67)} ${bar(index)} ${y(0.76)}`}
                     fill="none"
-                    stroke="var(--color-ball)"
+                    stroke="var(--color-way)"
                     stroke-width={0.8 + 8 * chance()}
                     opacity="0.55"
                   />

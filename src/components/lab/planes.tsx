@@ -90,7 +90,7 @@ export function Vectors(props: SceneProps) {
       <path d={`M0 ${zero()[1]}H${props.width}M${zero()[0]} 0V${props.height}`} stroke="var(--color-edge)" stroke-width="1.5" />
       {/* The light that falls, and the shadow. */}
       <polygon points={`${zero()} ${u()} ${foot()}`} fill="var(--color-ball)" opacity="0.14" />
-      <line x1={u()[0]} y1={u()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-ball)" stroke-width="2" stroke-dasharray="5 6" />
+      <line x1={u()[0]} y1={u()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-way)" stroke-width="2" stroke-dasharray="5 6" />
       <Beam from={zero()} to={v()} colour="var(--color-series-2)" />
       <line x1={zero()[0]} y1={zero()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-ink)" stroke-width="9" opacity="0.85" data-testid="shadow" />
       <Beam from={zero()} to={u()} colour="var(--color-series-1)" />
