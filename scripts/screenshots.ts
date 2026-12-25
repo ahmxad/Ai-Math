@@ -34,6 +34,8 @@ async function photograph(browser: Browser, lesson: Lesson, theme: 'light' | 'da
   const shots: string[] = [];
   for (const index of lesson.steps.keys()) {
     await openStep(page, lesson, index, `http://localhost:${PORT}`);
+    // The first load fades out over the page.
+    await page.locator('#first').waitFor({ state: 'detached' });
     await page.evaluate(() => document.fonts.ready);
     const isCut = await page.evaluate(() => [...document.querySelectorAll('main *')].some(box => box.scrollWidth > box.clientWidth + 1 && getComputedStyle(box).overflowX === 'auto'));
     if (isCut && theme === 'light') console.log(`${slug}, step ${index + 1}: a formula is wider than the screen`);
