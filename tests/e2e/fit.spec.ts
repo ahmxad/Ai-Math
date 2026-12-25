@@ -19,7 +19,7 @@ const expectFit = (page: Page, where: string) =>
           const isEndHidden = footer !== null && end > footer.getBoundingClientRect().top + 1;
           return {
             pixelsTooWide: root.scrollWidth - root.clientWidth,
-            isEndHiddenSilently: isEndHidden && !document.querySelector('[aria-label="More below"]'),
+            isEndHiddenSilently: isEndHidden && !document.querySelector('[aria-label="Scroll down"]'),
           };
         }),
       { message: where, timeout: 3000 },

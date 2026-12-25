@@ -39,7 +39,7 @@ export function SpotError(props: StepProps<SpotErrorStep>) {
           <Show when={attempt.isOver() && line.isError && line} fallback={<RichText text={`$${line.latex}$`} />}>
             {mistake => (
               <>
-                <span class="block text-base font-semibold text-hint-ink">This is the mistake</span>
+                <span class="block text-base font-semibold text-hint-ink">Mistake</span>
                 <span class="relative after:absolute after:inset-x-0 after:top-1/2 after:h-0.5 after:bg-hint-ink">
                   <RichText text={`$${mistake().latex}$`} />
                 </span>

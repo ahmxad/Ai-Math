@@ -48,7 +48,7 @@ export default defineConfig({
       manifest: {
         name: 'AI Math Quest',
         short_name: 'Math Quest',
-        description: 'Learn the mathematics behind modern AI, from absolute zero.',
+        description: 'Learn the maths behind modern AI, starting from zero.',
         // Relative to the manifest, so the app installs correctly under any base path.
         start_url: './',
         scope: './',

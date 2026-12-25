@@ -11,7 +11,7 @@ export function SymbolCard(props: { readonly symbol: SymbolEntry }) {
   return (
     <>
       <p>
-        Say it: <strong>“{props.symbol.spokenAs}”</strong>
+        Read as: <strong>“{props.symbol.spokenAs}”</strong>
       </p>
       <p class="mt-3">
         <RichText text={props.symbol.plainMeaning} />
@@ -22,12 +22,12 @@ export function SymbolCard(props: { readonly symbol: SymbolEntry }) {
           <RichText text={props.symbol.example.explanation} />
         </p>
       </div>
-      <h3 class="mt-5 text-lg">Where AI uses it</h3>
+      <h3 class="mt-5 text-lg">Use in AI</h3>
       <p class="mt-1">
         <RichText text={props.symbol.aiUsage} />
       </p>
       <Show when={related().length > 0}>
-        <h3 class="mt-5 text-lg">Goes with</h3>
+        <h3 class="mt-5 text-lg">Related symbols</h3>
         <p class="mt-1">
           {related()
             .map(({ name }) => name)
@@ -38,7 +38,7 @@ export function SymbolCard(props: { readonly symbol: SymbolEntry }) {
   );
 }
 
-/** Buttons for the given symbols. Each one opens its Decoder entry on top of the page. */
+/** Buttons for the given symbols. Each one opens its explanation on top of the page. */
 export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] }) {
   const [open, setOpen] = createSignal<SymbolEntry | null>(null);
   return (
@@ -56,7 +56,7 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
                   <RichText text={`$${symbol.latex}$`} />
                 </span>
                 <span>
-                  <span class="sr-only">What does this mean: </span>
+                  <span class="sr-only">Explain symbol: </span>
                   {symbol.name}
                   <span aria-hidden="true"> ?</span>
                 </span>

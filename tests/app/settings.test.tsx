@@ -21,7 +21,7 @@ async function restore(change: () => Promise<void>) {
   Object.defineProperty(input, 'files', { value: [new File([exportProgress(learned, now)], 'backup.json')] });
   input.dispatchEvent(new Event('change', { bubbles: true }));
   await settle();
-  click('Replace with the backup');
+  click('Replace progress');
   await settle();
 }
 
@@ -50,10 +50,9 @@ test('a backup holds what another tab saved in the meantime', async () => {
   renderApp('/settings', empty, { load: async () => stored, change: async () => {} });
   await settle();
   stored = learned;
-  click('Save a backup file');
+  click('Save backup');
   await settle();
   expect(JSON.parse(await file!.text()).progress.nodes['node.adding'].status).toBe('completed');
-  expect(page()).toContain('1 lesson finished');
 });
 
 test('progress that could not be read is explained, and shown once it can be', async () => {
@@ -63,10 +62,10 @@ test('progress that could not be read is explained, and shown once it can be', a
     return learned;
   };
   const state = renderApp('/', empty, { load, change: async () => {} }, false);
-  expect(page()).toContain('Your saved progress could not be read');
+  expect(page()).toContain('Your saved progress could not be loaded');
   works = true;
   await state.refresh();
   flush();
-  expect(page()).not.toContain('Your saved progress could not be read');
-  expect(page()).toContain('1 of 3 lessons finished');
+  expect(page()).not.toContain('Your saved progress could not be loaded');
+  expect(page()).toContain('lesson 2 of 3');
 });

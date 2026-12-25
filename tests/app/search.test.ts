@@ -9,7 +9,7 @@ test('things are found by name, by how they look, and with a typing mistake', ()
   expect(names('chian rule')).not.toEqual([]);
   expect(find(curriculum, 'upside-down triangle')[0]!.kind).toBe('Symbol');
   expect(names('attention is all you need').join()).toContain('Paper: ');
-  expect(names('night').join()).toContain('Page: Colours');
+  expect(names('night').join()).toContain('Page: Appearance');
 });
 
 test('a sign that is typed or pasted finds its symbol', () => {

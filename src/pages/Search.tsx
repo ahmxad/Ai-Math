@@ -12,7 +12,7 @@ const ICON: Readonly<Record<FoundKind, IconName>> = {
   Lesson: 'started',
   Unit: 'course',
   Paper: 'papers',
-  Book: 'book',
+  Summary: 'book',
   Page: 'settings',
 };
 const EXAMPLES = ['fraction', 'upside-down triangle', 'chain rule', 'chatbot'];
@@ -35,17 +35,17 @@ export function Search() {
       <input
         ref={input}
         type="search"
-        aria-label="Search the whole course"
-        placeholder="A word, or what a sign looks like"
+        aria-label="Search the course"
+        placeholder="A word, or a description of a symbol"
         enterkeyhint="search"
         class="block min-h-13 w-full rounded-card border border-edge bg-surface px-4"
         value={words()}
         onInput={event => setWords(event.currentTarget.value)}
       />
-      <Stage class="-mx-5 mt-2 h-[20svh] min-h-28" label="The formula. What you search for lights up in it." body={0} />
+      <Stage class="-mx-5 mt-2 h-[20svh] min-h-28" label="The formula. The lessons in your results are highlighted." body={0} />
       <p role="status" class="text-base text-muted">
-        <Show when={words().trim()} fallback="Lessons, units, symbols, papers and settings. Small typing mistakes are fine.">
-          {found().length === 0 ? 'Nothing fits. Try another word, or describe the sign, such as “two wavy lines”.' : `${found().length} found`}
+        <Show when={words().trim()} fallback="Search for lessons, units, symbols, papers and settings.">
+          {found().length === 0 ? 'No results. Try another word, or describe the symbol, for example “two wavy lines”.' : `${found().length} ${found().length === 1 ? 'result' : 'results'}`}
         </Show>
       </p>
       <Show when={!words().trim()}>
@@ -72,7 +72,10 @@ export function Search() {
                 <span class="min-w-0 flex-1 leading-snug">
                   <span class="font-semibold">{hit.name}</span>
                   <span class="block text-base text-muted">
-                    {hit.kind}. <RichText text={hit.detail} />
+                    {hit.kind}
+                    <Show when={hit.detail}>
+                      . <RichText text={hit.detail} />
+                    </Show>
                   </span>
                 </span>
               </a>

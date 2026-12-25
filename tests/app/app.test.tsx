@@ -7,9 +7,9 @@ const rows = () => [...document.querySelectorAll('main li a')].map(link => link.
 
 test('today offers one lesson, and the glass says in words what it shows', () => {
   renderApp('/');
-  expect(text('h1')).toBe('The maths behind AI, from zero');
+  expect(text('h1')).toBe('Learn the maths behind AI');
   expect(document.querySelector('main a')!.getAttribute('href')).toBe('/lesson/adding');
-  expect(document.querySelector('[role=img]')!.getAttribute('aria-label')).toContain('0 of 3 lessons are lit');
+  expect(document.querySelector('[role=img]')!.getAttribute('aria-label')).toContain('0 of 3 lessons are finished');
 });
 
 test('the plain list has the lessons in map order, and all of them can be opened', () => {
@@ -34,15 +34,15 @@ test('today and the list show what is finished and what was started', () => {
   const finished = finishLesson(newProgress(now), adding!, now);
   const progress = recordAnswer(finished, dots!, { stepId: 'step.dot', correct: true, tries: 1 }, now);
   renderApp('/', progress);
-  expect(document.body.textContent).toContain('1 of 3 lessons finished');
-  expect(text('section')).toContain('Your next lessonFixture dots');
+  expect(document.querySelector('[role=img]')!.getAttribute('aria-label')).toContain('1 of 3 lessons are finished');
+  expect(text('section')).toContain('lesson 2 of 3Fixture dots');
   document.body.innerHTML = '';
   renderApp('/course/list', progress);
-  expect(rows()).toEqual(['Done. Practise again', 'Continue', 'Start']);
+  expect(rows()).toEqual(['Finished. Repeat lesson', 'Continue', 'Start']);
 });
 
 test('an unknown address explains itself and leads back', () => {
   renderApp('/nothing/here');
-  expect(text('h1')).toBe('This page does not exist');
+  expect(text('h1')).toBe('Page not found');
   expect(document.title).toBe('Page not found · AI Math Quest');
 });

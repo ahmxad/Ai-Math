@@ -8,7 +8,7 @@ export function findSymbols(symbols: readonly SymbolEntry[], words: string): rea
   return symbols.filter(({ name, spokenAs, latex }) => [name, spokenAs, latex].some(text => text.toLowerCase().includes(wanted)));
 }
 
-export type FoundKind = 'Symbol' | 'Lesson' | 'Unit' | 'Paper' | 'Book' | 'Page';
+export type FoundKind = 'Symbol' | 'Lesson' | 'Unit' | 'Paper' | 'Summary' | 'Page';
 export interface Found {
   readonly kind: FoundKind;
   readonly name: string;
@@ -21,13 +21,13 @@ export interface Found {
 }
 
 const PAGES = [
-  ['Colours, night and day', 'theme dark light mode settings', links.settings],
+  ['Appearance', 'colours colors night day theme dark light mode settings', links.settings],
   ['Graphics', 'slow battery hot animation motion settings', links.settings],
-  ['Backup and restore', 'export import save file progress settings', links.settings],
-  ['Your progress', 'badges points days you', links.progress],
-  ['Find your start', 'placement test skip level know already', links.placement],
-  ['Put the app on your phone', 'install offline home screen', links.install],
-  ['All lessons as a list', 'course map overview', links.allLessons],
+  ['Backup', 'restore export import save file progress settings', links.settings],
+  ['Progress', 'badges points days you', links.progress],
+  ['Placement test', 'find start skip level know already', links.placement],
+  ['Install app', 'put phone offline home screen', links.install],
+  ['All lessons', 'list course map overview', links.allLessons],
 ] as const;
 const EMPTY = new Set('a the of is what to in does mean symbol with an and how do i work works'.split(' '));
 /** Signs that somebody can type or paste, as the words that their symbols are found by. */
@@ -91,7 +91,7 @@ export function find({ symbols, lessons, map, words, chapters }: Curriculum, wan
   const found: (readonly [number, Found])[] = [
     ...symbols.map(({ id, name, spokenAs, latex }) => [
       score(asked, name, `${spokenAs} ${words.symbols[id] ?? ''} ${latex}`) + 0.3,
-      { kind: 'Symbol', name, detail: `Say it: “${spokenAs}”`, to: `${links.symbols}?open=${id.slice('symbol.'.length)}`, latex, lessonIds: lessons.filter(lesson => lesson.introducesSymbolId === id).map(lesson => lesson.id) },
+      { kind: 'Symbol', name, detail: `Read as “${spokenAs}”`, to: `${links.symbols}?open=${id.slice('symbol.'.length)}`, latex, lessonIds: lessons.filter(lesson => lesson.introducesSymbolId === id).map(lesson => lesson.id) },
     ] as const),
     ...lessons.map(lesson => {
       const part = partOf(lesson.id);
@@ -114,10 +114,10 @@ export function find({ symbols, lessons, map, words, chapters }: Curriculum, wan
     ...chapters.flatMap(({ title, sections }) =>
       sections.map(section => [
         score(asked, section.title, ''),
-        { kind: 'Book', name: section.title, detail: `In the chapter “${title}”`, to: `${links.book}?open=${section.id}`, lessonIds: [] },
+        { kind: 'Summary', name: section.title, detail: title, to: `${links.book}?open=${section.id}`, lessonIds: [] },
       ] as const),
     ),
-    ...PAGES.map(([name, more, to]) => [score(asked, name, more), { kind: 'Page', name, detail: 'In this app', to, lessonIds: [] }] as const),
+    ...PAGES.map(([name, more, to]) => [score(asked, name, more), { kind: 'Page', name, detail: '', to, lessonIds: [] }] as const),
   ];
   return found
     .filter(([points]) => points >= 1)

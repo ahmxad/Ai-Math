@@ -88,8 +88,8 @@ test('the last page shows what this round brought, not what an earlier one did',
   const later = new Date(2026, 1, 1);
   const answered = recordAnswer(newProgress(now), adding!, { stepId: 'step.mcq', correct: true, tries: 1 }, now);
   const first = earnBadges(finishLesson(answered, adding!, now), [badge], lessons, now);
-  expect(rewardsOf(first, adding!, [badge])).toEqual({ points: 12, badges: [badge] });
+  expect(rewardsOf(first, adding!, [badge])).toEqual({ points: 12, badges: [badge], isFirst: true });
   const again = finishLesson(recordAnswer(first, adding!, { stepId: 'step.mcq', correct: true, tries: 1 }, later), adding!, later);
-  expect(rewardsOf(again, adding!, [badge])).toEqual({ points: 2, badges: [] });
-  expect(rewardsOf(newProgress(now), adding!, [badge])).toEqual({ points: 0, badges: [] });
+  expect(rewardsOf(again, adding!, [badge])).toEqual({ points: 2, badges: [], isFirst: false });
+  expect(rewardsOf(newProgress(now), adding!, [badge])).toEqual({ points: 0, badges: [], isFirst: false });
 });

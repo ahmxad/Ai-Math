@@ -30,7 +30,7 @@ export function Shell(props: { readonly children?: JSX.Element }) {
         <a href={links.search} class="icon-button ml-auto" aria-label="Search">
           <Icon name="search" isOn={isIn(links.search)} />
         </a>
-        <a href={links.progress} class="icon-button" aria-label="You">
+        <a href={links.progress} class="icon-button" aria-label="Progress">
           <Icon name="you" isOn={isIn(links.progress, links.settings)} />
         </a>
       </header>

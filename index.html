@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Learn the mathematics behind modern AI, from absolute zero." />
+    <meta name="description" content="Learn the maths behind modern AI, starting from zero." />
     <meta name="theme-color" content="#070c0f" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -85,7 +85,7 @@
     <div id="first">
       <canvas aria-hidden="true"></canvas>
       <div>
-        <p role="status">Getting the course ready. Afterwards it works without the internet.</p>
+        <p role="status">Downloading the course. After this, it works offline.</p>
         <button type="button" hidden>Try again</button>
       </div>
     </div>
@@ -192,7 +192,7 @@
         };
         let last = 0;
         const load = async () => {
-          say('Getting the course ready. Afterwards it works without the internet.', false);
+          say('Downloading the course. After this, it works offline.', false);
           got = 0;
           last = Date.now();
           try {
@@ -214,23 +214,23 @@
             await add('script', { type: 'module', src: FILES[0][0] });
           } catch {
             if (navigator.onLine === false) {
-              say('You are offline. The first visit needs the internet once. Afterwards everything works without it.', true);
+              say('You are offline. Connect to the internet to download the course.', true);
               addEventListener('online', () => location.reload(), { once: true });
-            } else say('The course could not be loaded. The connection may be slow, or this device may be full.', true);
+            } else say('The course could not be downloaded. Check your connection and your free storage.', true);
           }
         };
         // The page itself may be old: a new version has files with other names.
         again.addEventListener('click', () => (navigator.onLine === false ? load() : location.reload()));
         load();
-        const isSlow = () => again.hidden && share < 1 && say('Still coming. It is only slow this first time.', false);
+        const isSlow = () => again.hidden && share < 1 && say('The download is taking longer than usual.', false);
         setTimeout(isSlow, 6000);
-        const isStuck = () => again.hidden && share < 1 && Date.now() - last > 12000 && say('Nothing has arrived for a while.', true);
+        const isStuck = () => again.hidden && share < 1 && Date.now() - last > 12000 && say('The download has stopped.', true);
         const watch = setInterval(() => (first.isConnected ? isStuck() : clearInterval(watch)), 2000);
       })();
     </script>
     <div id="world"></div>
     <div id="root"></div>
-    <noscript>AI Math Quest needs JavaScript.</noscript>
+    <noscript>AI Math Quest needs JavaScript. Turn it on in your browser settings.</noscript>
     <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>

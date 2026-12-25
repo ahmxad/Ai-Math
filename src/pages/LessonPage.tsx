@@ -1,14 +1,16 @@
 import { useLocation, useNavigate, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
+import { Creature } from '../components/Creature.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
+import { Fact } from '../components/Fact.tsx';
 import { PlayerHeader } from '../components/PlayerHeader.tsx';
 import { RichText } from '../components/RichText.tsx';
 import { Stage } from '../components/Stage.tsx';
 import { StepPlayer } from '../components/steps/StepPlayer.tsx';
 import { Title } from '../components/Title.tsx';
-import type { CoursePart, Lesson } from '../contracts/curriculum.ts';
-import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
+import type { Lesson } from '../contracts/curriculum.ts';
+import type { LessonInfo } from '../services/content.ts';
 import { doneIn, isDone, nextLesson } from '../services/journey.ts';
 import { formulaPart } from '../services/formula.ts';
 import { asked, lessonSlug, links } from '../services/links.ts';
@@ -84,7 +86,7 @@ function Player(props: { readonly lesson: Lesson }) {
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
       <Title page={props.lesson.metadata.title} />
-      <PlayerHeader closeLabel="Close the lesson" share={index() / total()} pieces={index() < total() ? { lessonId: props.lesson.id, total: total(), lit: lit(), isRight: isRight() } : undefined}>
+      <PlayerHeader closeLabel="Close lesson" share={index() / total()} pieces={index() < total() ? { lessonId: props.lesson.id, total: total(), lit: lit(), isRight: isRight() } : undefined}>
         <Show when={index() < total()}>
           <span class="pr-2 text-base text-muted tabular-nums">
             <span class="sr-only">Step </span>
@@ -118,13 +120,21 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
     progress().attempts.findLast(({ lessonId, finishedAt }) => lessonId === props.lesson.id && finishedAt)?.answers ?? [];
   const part = () => map.parts.find(({ lessonIds }) => lessonIds.includes(props.lesson.id));
   const level = () => units.findIndex(({ unit }) => unit.id === part()?.unitId);
+  const unitLessons = () => lessons.filter(({ id }) => part()?.lessonIds.includes(id));
   const isLit = (own: readonly LessonInfo[]) => own.length > 0 && own.every(lesson => isDone(progress(), lesson));
-  /** What this lesson completed, the largest of them. */
+  /** What this lesson completed, the largest of them. Repeating a lesson completes nothing. */
   const completed = createMemo((): 'course' | 'level' | 'part' | null => {
+    if (!rewards().isFirst) return null;
     if (isLit(lessons)) return 'course';
     if (isLit(units[level()]?.lessons ?? [])) return 'level';
-    return isLit(lessons.filter(({ id }) => part()?.lessonIds.includes(id))) ? 'part' : null;
+    return isLit(unitLessons()) ? 'part' : null;
   });
+  /** The creature speaks only when a level is finished. */
+  const says = () => {
+    const name = part() && formulaPart(part()!.unitId)?.name;
+    if (completed() === 'course') return 'You can now read the whole formula.';
+    return completed() === 'level' && name ? `You lit up ${name}.` : undefined;
+  };
   const [distance, setDistance] = createSignal<'lesson' | 'part' | 'level' | 'course'>('lesson');
   let heading!: HTMLHeadingElement;
   let lamp: HTMLSpanElement | undefined;
@@ -151,42 +161,44 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
       <Stage
         class="-mx-5 -mt-8 h-[44svh] min-h-52"
         run={run()}
-        label="The pieces of glass of this lesson are lit."
+        label="The part of the formula that belongs to this lesson is lit."
         body={Math.max(0, level())}
         lamp={() => lamp}
       />
-      <span ref={lamp} class="mx-auto -mt-4 block size-20" aria-hidden="true" />
-      <h1 ref={heading} tabindex="-1" class="mt-2 text-center text-title">
+      <Show when={says()}>{words => <Creature ref={element => (lamp = element)} says={words()} />}</Show>
+      <h1 ref={heading} tabindex="-1" class="mt-3 text-title">
         {HEADING[completed() ?? 'lesson']}
       </h1>
-      <Show when={completed()}>
-        {what => <p class="mt-2 text-center text-lg font-semibold text-primary">{SAYS[what()](part(), units[level()])}</p>}
-      </Show>
-      <p class="mt-2 text-center text-muted">
+      <dl class="card mt-4 grid gap-2 px-5 py-4">
+        <Show when={part()}>
+          {own => (
+            <Fact name={own().title}>
+              {doneIn(progress(), { lessons: unitLessons() })} of {own().lessonIds.length} lessons
+            </Fact>
+          )}
+        </Show>
         <Show when={answers().length > 0}>
-          {answers().filter(({ correct }) => correct).length} of {answers().length} right on the first try.{' '}
+          <Fact name="Correct on the first try">
+            {answers().filter(({ correct }) => correct).length} of {answers().length}
+          </Fact>
         </Show>
-        {doneIn(progress(), { lessons })} of {lessons.length} lessons finished.
         <Show when={rewards().points > 0}>
-          {' '}
-          <a href={links.progress} class="text-primary underline">
-            You got {rewards().points} points
-          </a>
-          .
+          <Fact name="Points">{rewards().points}</Fact>
         </Show>
-      </p>
+      </dl>
       <div class="mt-5 grid gap-3">
         <Show
           when={next()}
           fallback={
             <a href={links.home} class="button">
-              See it whole
+              Go to Today
             </a>
           }
         >
           {lesson => (
             <a href={links.lesson(lesson())} class="button">
-              Next: {lesson().metadata.title}
+              Next lesson
+              <span class="min-w-0 truncate font-normal">{lesson().metadata.title}</span>
             </a>
           )}
         </Show>
@@ -204,7 +216,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
         )}
       </For>
 
-      <h2 class="mt-8 text-xl">You can now</h2>
+      <h2 class="mt-8 text-xl">What you learned</h2>
       <ul class="mt-2 grid gap-2">
         <For each={props.lesson.objectives}>
           {objective => (
@@ -220,7 +232,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
         </For>
       </ul>
 
-      <h2 class="mt-8 text-xl">Where AI uses this</h2>
+      <h2 class="mt-8 text-xl">Use in AI</h2>
       <For each={props.lesson.aiApplications}>
         {application => (
           <section class="card mt-3 p-5">
@@ -231,7 +243,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
               <RichText text={application.explanation} />
             </p>
             <p class="mt-3 border-l-4 border-ball pl-4">
-              <strong>For example:</strong> <RichText text={application.example} />
+              <strong>Example:</strong> <RichText text={application.example} />
             </p>
           </section>
         )}
@@ -239,19 +251,14 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
 
       <div class="mt-8 grid gap-3">
         <button type="button" class="button button-quiet" onClick={() => props.onRestart()}>
-          Practise this lesson again
+          Repeat lesson
         </button>
         <a href={links.home} class="button bg-transparent text-primary">
-          Back to today
+          Go to Today
         </a>
       </div>
     </main>
   );
 }
 
-const HEADING = { course: 'You can read the whole formula', level: 'Level finished', part: 'Unit finished', lesson: 'Lesson finished' } as const;
-const SAYS: Readonly<Record<'course' | 'level' | 'part', (part: CoursePart | undefined, level: CurriculumUnit | undefined) => string>> = {
-  course: () => 'Every piece of glass is lit.',
-  level: (part, level) => `${level?.unit.metadata.title}. You lit ${(part && formulaPart(part.unitId)?.name) ?? 'its part of the formula'}.`,
-  part: part => `${part?.title}.`,
-};
+const HEADING = { course: 'Course finished', level: 'Level finished', part: 'Unit finished', lesson: 'Lesson finished' } as const;

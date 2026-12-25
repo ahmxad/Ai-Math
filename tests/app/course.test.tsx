@@ -39,7 +39,7 @@ test('a piece of glass leads to its step, but never past the step that comes nex
 test('an address that does not exist inside the course explains itself', () => {
   for (const path of ['/course/none', '/course/basics/none', '/course/basics/first/none']) {
     renderApp(path);
-    expect(text('h1')).toBe('This page does not exist');
+    expect(text('h1')).toBe('Page not found');
     document.body.innerHTML = '';
   }
 });

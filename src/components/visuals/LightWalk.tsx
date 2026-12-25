@@ -43,10 +43,10 @@ export function LightWalk(props: {
   const mark = () => (props.mark !== null && props.mark >= props.walk.min && props.mark <= props.walk.max ? props.mark : null);
   const label = () => {
     const shown = props.walk.parts.slice(0, props.lit);
-    const own = mark() === null ? '' : ` Your number is at ${formatNumber(mark()!)}.`;
+    const own = mark() === null ? '' : ` Your answer is at ${formatNumber(mark()!)}.`;
     return shown.length === 0
-      ? `A ruler for the sum. The light is off.${own}`
-      : `Light falls on rods of glass. ${shown.map(({ written, from, to }) => `${written}: the shadow goes from ${formatNumber(from)} to ${formatNumber(to)}.`).join(' ')}${own}`;
+      ? `An empty number line for the sum.${own}`
+      : `The sum on a number line. ${shown.map(({ written, from, to }) => `${written} goes from ${formatNumber(from)} to ${formatNumber(to)}.`).join(' ')}${own}`;
   };
   return (
     <svg viewBox={`0 0 ${WIDTH} ${ruler() + 26}`} class="mx-auto block w-full max-w-md" role="img" aria-label={label()}>

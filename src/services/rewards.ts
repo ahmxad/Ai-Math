@@ -101,9 +101,10 @@ export function earnBadges(
 /** What the last finished round of a lesson brought: its points, and the badges that came with it. */
 export function rewardsOf(progress: LearnerProgress, lesson: Pick<LessonInfo, 'id' | 'nodeId'>, badges: readonly Badge[]) {
   const attempt = progress.attempts.findLast(({ lessonId, finishedAt }) => lessonId === lesson.id && finishedAt);
-  if (!attempt) return { points: 0, badges: [] };
+  if (!attempt) return { points: 0, badges: [], isFirst: false };
   const isFirst = progress.nodes[lesson.nodeId]?.completedAt === attempt.finishedAt;
   return {
+    isFirst,
     points: pointsFor(attempt.answers.filter(({ correct }) => correct).length, isFirst),
     badges: badges.filter(({ id }) => progress.badges[id]?.unlockedAt === attempt.finishedAt),
   };

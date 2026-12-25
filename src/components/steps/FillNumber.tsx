@@ -72,7 +72,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
           </div>
           <Show when={keys().includes('/')}>
             <p class="mt-3 text-center text-base text-muted">
-              The key / writes a fraction: 3/4 is three quarters.
+              Use / to write a fraction. For example, 3/4 is three quarters.
             </p>
           </Show>
         </div>
@@ -101,7 +101,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
 }
 
 const KEY_NAMES: Readonly<Record<string, string>> = {
-  delete: 'Delete the last digit',
+  delete: 'Delete last digit',
   '−': 'minus',
   '.': 'decimal point',
   '/': 'divided by',

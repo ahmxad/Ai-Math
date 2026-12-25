@@ -20,27 +20,25 @@ export function Symbols() {
     <>
       <Title page="Symbols" />
       <LibraryTabs />
-      <h1 class="text-title">Symbol Decoder</h1>
-      <p class="mt-2 text-muted">Every symbol in the lessons, in plain words. Open one to see what it means.</p>
+      <h1 class="text-title">Symbols</h1>
       <Show when={symbols.length > 0} fallback={<p class="card mt-6 p-5">There are no symbols in this version yet.</p>}>
-        <label class="mt-6 block">
-          Search by name
-          <input
+        <input
             type="search"
-            class="mt-1 block min-h-12 w-full rounded-card border border-edge bg-surface px-4"
+            aria-label="Search symbols"
+            placeholder="Search symbols"
+            class="mt-4 block min-h-12 w-full rounded-card border border-edge bg-surface px-4"
             value={words()}
             onInput={event => setWords(event.currentTarget.value)}
           />
-        </label>
         <p role="status" class="mt-3 text-base text-muted">
-          {found().length === 0 ? 'No symbol has this name. Try another word.' : `${found().length} of ${symbols.length} symbols`}
+          {found().length === 0 ? 'No results. Try another word.' : `${found().length} ${found().length === 1 ? 'symbol' : 'symbols'}`}
         </p>
-        <div ref={list} class="mt-3 grid grid-cols-1 gap-3">
+        <div ref={list} class={['card mt-3 divide-y divide-line', { hidden: found().length === 0 }]}>
           <For each={found()}>
             {symbol => (
-              <details class="card group" open={isWanted(symbol.id)}>
-                <summary class="flex min-h-16 cursor-pointer items-center gap-4 rounded-card px-5">
-                  <span class="min-w-10 text-center text-2xl" aria-hidden="true">
+              <details class="group" open={isWanted(symbol.id)}>
+                <summary class="flex min-h-16 cursor-pointer items-center gap-3 rounded-card py-1 pr-5 pl-3">
+                  <span class="min-w-14 text-center text-xl" aria-hidden="true">
                     <RichText text={`$${symbol.latex}$`} />
                   </span>
                   <h2 class="flex-1 text-lg">{symbol.name}</h2>

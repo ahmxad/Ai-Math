@@ -11,7 +11,7 @@ for (const graphics of ['full', 'simple', 'still']) {
       await page.goto('/course');
       await expect(page.locator(world)).toHaveAttribute('data-graphics', graphics);
       await expect(page.locator(`${world} canvas`)).toHaveCount(graphics === 'still' ? 1 : 2);
-      await page.getByRole('link', { name: 'All lessons as a list' }).tap();
+      await page.getByRole('link', { name: 'View all lessons' }).tap();
       const [lesson] = lessons;
       await openLesson(page, lesson!);
       for (const step of lesson!.steps.slice(0, 5)) await playStep(page, step, false);

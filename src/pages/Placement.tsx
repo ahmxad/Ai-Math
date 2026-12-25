@@ -52,8 +52,8 @@ function Test(props: { readonly test: PlacementTest }) {
 
   return (
     <>
-      <Title page="Find your start" />
-      <PlayerHeader closeLabel="Close the test" share={share()} />
+      <Title page="Placement test" />
+      <PlayerHeader closeLabel="Close test" share={share()} />
       <Switch fallback={<Intro topics={topics()} onStart={() => setAnswers([])} />}>
         <Match when={result()}>{state => <Result state={state()} onRestart={() => setAnswers(null)} />}</Match>
         <Match when={question()} keyed>
@@ -64,7 +64,7 @@ function Test(props: { readonly test: PlacementTest }) {
                   Topic {props.test.groups.indexOf(group) + 1} of {topics()}: {group.title}
                 </p>
                 <button type="button" class="min-h-11 text-base font-semibold text-primary underline" onClick={() => answer(false)}>
-                  I don’t know this yet
+                  I don’t know
                 </button>
               </div>
               <LessonLoader id={lessonId}>
@@ -89,25 +89,22 @@ function Intro(props: { readonly topics: number; readonly onStart: () => void })
   return (
     <main class="flex-1 px-5 pt-4 pb-10">
       <h1 ref={heading} tabindex="-1" class="text-title">
-        Do you know some of this already?
+        Placement test
       </h1>
       <p class="mt-3">
-        Answer a few questions, from easy to hard. The test ends at the first topic that is new to you, and suggests a lesson
-        to start with.
+        Answer a few questions, from easy to hard. The test ends at the first topic that is new to you and suggests a lesson to
+        start with.
       </p>
       <p class="mt-3">
-        Not knowing is fine. If the first topic is new to you, the test is over after two or three questions. If you know a lot,
-        it goes on, up to topic {props.topics}. Only the first try counts.
-      </p>
-      <p class="mt-3">
-        Nothing gets locked: you can open every lesson at any time.
+        There are {props.topics} topics, and only your first answer to each question counts. You can open every lesson at any
+        time, whatever the result.
       </p>
       <div class="mt-8 grid gap-3">
         <button type="button" class="button" onClick={() => props.onStart()}>
-          Start the test
+          Start test
         </button>
         <a href={links.home} class="button button-quiet">
-          I start from the beginning
+          Skip test
         </a>
       </div>
     </main>
@@ -124,10 +121,10 @@ function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' 
   return (
     <main class="flex-1 px-5 pt-4 pb-10">
       <h1 ref={heading} tabindex="-1" class="text-title">
-        {isBeginning() ? 'Start at the beginning' : 'You can skip some lessons'}
+        Test result
       </h1>
       <Show when={props.state.passed.length > 0}>
-        <h2 class="mt-6 text-xl">You know</h2>
+        <h2 class="mt-6 text-xl">Topics you know</h2>
         <ul class="mt-2 grid gap-2">
           <For each={props.state.passed}>
             {({ title }) => (
@@ -145,8 +142,8 @@ function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' 
         {lesson => (
           <>
             <p class="mt-6">
-              A good lesson to start with is <strong>{lesson().metadata.title}</strong>.
-              <Show when={!isBeginning()}> The lessons before it stay open, in case you want to look something up.</Show>
+              Suggested {isBeginning() ? 'first lesson' : 'lesson'}: <strong>{lesson().metadata.title}</strong>
+              <Show when={!isBeginning()}>. The earlier lessons are optional.</Show>
             </p>
             <div class="mt-8 grid gap-3">
               <a
@@ -154,7 +151,7 @@ function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' 
                 class="button"
                 onClick={() => void change(saved => startAt(saved, isBeginning() ? null : lesson().nodeId, new Date()))}
               >
-                Start with this lesson
+                Start lesson
               </a>
               <Show when={!isBeginning()}>
                 <a
@@ -162,11 +159,11 @@ function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' 
                   class="button button-quiet"
                   onClick={() => void change(saved => startAt(saved, null, new Date()))}
                 >
-                  I start from the beginning
+                  Start from beginning
                 </a>
               </Show>
               <button type="button" class="button button-quiet" onClick={() => props.onRestart()}>
-                Take the test again
+                Repeat test
               </button>
             </div>
           </>

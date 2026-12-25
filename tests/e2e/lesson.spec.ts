@@ -27,7 +27,7 @@ for (const lesson of sample) {
     test.setTimeout(120_000);
     await openLesson(page, lesson);
     for (const step of lesson.steps) await playStep(page, step, true);
-    await expect(page.locator('h1')).toHaveText(/^(Lesson|Unit|Level) finished|whole formula/);
+    await expect(page.locator('h1')).toHaveText(/^(Lesson|Unit|Level|Course) finished/);
   });
 }
 
@@ -93,7 +93,7 @@ test('a double tap on Check does not skip the explanation', async ({ page }) => 
     }
     await page.getByRole('group', { name: 'Number keys' }).getByRole('button', { name: String(evaluate(step.answer)), exact: true }).tap();
     await mainButton(page).dblclick();
-    await expect(page.locator('main [role=status]').last()).toContainText('That’s right');
+    await expect(page.locator('main [role=status]').last()).toContainText('Correct');
     return;
   }
 });

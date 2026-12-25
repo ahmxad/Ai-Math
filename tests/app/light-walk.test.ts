@@ -20,9 +20,9 @@ test('[2, −1, 4] · [3, 5, −2] goes right, then left past zero, and ends at 
 
 test('the words say what is drawn, and before the end only the next part', () => {
   const walk = walkOf({ op: 'add', args: [mul(2, 5), mul(-3, 2), rat(7)] })!;
-  expect(walkInWords(walk, 1)).toBe('2 · 5: the shadow goes to 10. Now −3 · 2.');
-  expect(walkInWords(walk, 2)).toBe('−3 · 2: the shadow goes to 4. Now 7.');
-  expect(walkInWords(walk, 3)).toBe('The shadows go to 10, back to 4, on to 11. There they end.');
+  expect(walkInWords(walk, 1)).toBe('2 · 5 goes to 10. Now add −3 · 2.');
+  expect(walkInWords(walk, 2)).toBe('−3 · 2 goes to 4. Now add 7.');
+  expect(walkInWords(walk, 3)).toBe('The sum goes to 10, back to 4, on to 11.');
 });
 
 test('two numbers below zero lead to the right', () => {

@@ -6,7 +6,7 @@ import { ProgressContext } from '../state/progress.ts';
 import { Icon, type IconName } from './Icon.tsx';
 
 const ACTION: Readonly<Record<LessonState, string>> = {
-  done: 'Practise again',
+  done: 'Repeat lesson',
   started: 'Continue',
   skipped: 'Open',
   open: 'Start',
@@ -27,12 +27,12 @@ export function LessonRow(props: { readonly lesson: LessonInfo; readonly href: s
         <span class="flex-1 leading-snug">
           <span class={{ 'font-bold': props.isNext }}>{props.lesson.metadata.title}</span>
           <span class="block text-base text-muted">
-            {state() === 'skipped' ? 'You can skip this' : `About ${props.lesson.metadata.estimatedMinutes} minutes`}
+            {state() === 'skipped' ? 'Optional' : `About ${props.lesson.metadata.estimatedMinutes} minutes`}
           </span>
         </span>
         <span class={['text-base font-semibold', state() === 'done' ? 'text-right-ink' : 'text-primary']}>
           <Show when={state() === 'done'}>
-            <span class="sr-only">Done. </span>
+            <span class="sr-only">Finished. </span>
           </Show>
           <Show when={state() === 'done'} fallback={props.isNext || state() !== 'open' ? ACTION[state()] : <><span class="sr-only">{ACTION.open}</span><Icon name="right" /></>}>
             <span class="sr-only">{ACTION.done}</span>

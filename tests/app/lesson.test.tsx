@@ -54,7 +54,7 @@ test('mcq: a wrong answer explains itself, and the learner can try again', () =>
   expect(status()).toContain('Count the jumps.');
   choose('3');
   next();
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
   expect(status()).toContain('Two jumps from one end at three.');
   next();
   expect(progress().attempts[0]?.answers.at(-1)).toEqual({ stepId: 'step.mcq', correct: false, tries: 2 });
@@ -64,14 +64,14 @@ test('the answer is offered after two wrong tries, and using it is not counted a
   const { progress } = openStep('mcq');
   choose('7');
   next();
-  expect(status()).not.toContain('Show me the answer');
+  expect(status()).not.toContain('Show answer');
   // The same answer is not checked twice: the button leads back to the question.
   expect(mainButton().textContent).toBe('Try again');
   next();
-  expect(mainButton().textContent).toBe('Check');
+  expect(mainButton().textContent).toBe('Check answer');
   expect(document.activeElement?.tagName).toBe('H1');
   next();
-  click('Show me the answer');
+  click('Show answer');
   expect(document.querySelector('[data-testid=right-answer]')?.textContent).toContain('3');
   expect(status()).toContain('Two jumps from one end at three.');
   next();
@@ -81,23 +81,23 @@ test('the answer is offered after two wrong tries, and using it is not counted a
 test('tap-build: pieces can be added, taken back and checked', () => {
   openStep('tap-build');
   const piece = (label: string) => {
-    const found = [...document.querySelectorAll<HTMLElement>('[aria-label=Pieces] button')];
+    const found = [...document.querySelectorAll<HTMLElement>('[aria-label=Parts] button')];
     found.find(({ textContent }) => textContent === label)!.click();
     flush();
   };
   ['+', '1', '2', '= 3'].forEach(piece);
   next();
-  expect(status()).toContain('Not yet');
-  click('Take back +');
-  click('Take back 2');
+  expect(status()).toContain('Not correct yet');
+  click('Remove +');
+  click('Remove 2');
   ['+', '2'].forEach(piece);
   expect([...document.querySelectorAll('[aria-label="Your answer"] button')].map(({ textContent }) => textContent)).toEqual(
-    ['Take back 1', 'Take back = 3', 'Take back +', 'Take back 2'],
+    ['Remove 1', 'Remove = 3', 'Remove +', 'Remove 2'],
   );
-  click('Take back = 3');
+  click('Remove = 3');
   piece('= 3');
   next();
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
 });
 
 test('match-pairs: a wrong pair explains itself, and matched pairs are numbered', () => {
@@ -111,14 +111,14 @@ test('match-pairs: a wrong pair explains itself, and matched pairs are numbered'
   expect([...document.querySelectorAll('[role="group"] button')].map(({ children }) => children.length)).toEqual([1, 1, 1, 1]);
   tap('First column', '1 + 1');
   tap('Second column', '3');
-  expect(status()).toContain('Not yet');
+  expect(status()).toContain('Not correct yet');
   tap('Second column', '2');
   tap('First column', '1 + 1');
   expect(text('[aria-label="First column"]')).toContain('Matched, pair 1');
   expect(mainButton().disabled).toBe(true);
   tap('First column', '1 + 2');
   tap('Second column', '3');
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
   expect(mainButton().textContent).toBe('Continue');
 });
 
@@ -128,19 +128,19 @@ test('fill-number: the keys on the screen type the number', () => {
   click('6');
   next();
   expect(status()).toContain('This is one too many.');
-  click('Delete the last digit');
+  click('Delete last digit');
   click('5');
   next();
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
 });
 
 test('slider-lab: the buttons move the picture to the goal', () => {
   openStep('slider-lab');
   next();
-  expect(status()).toContain('Not yet');
+  expect(status()).toContain('Not correct yet');
   for (let tap = 0; tap < 3; tap++) click('x: more');
   next();
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
 });
 
 test('spot-error: the right line shows its correction, and the lesson ends', () => {
@@ -148,27 +148,27 @@ test('spot-error: the right line shows its correction, and the lesson ends', () 
   choose('2+2=5');
   next();
   const line = document.querySelector('[data-testid=the-mistake]')!;
-  expect(line.textContent).toContain('This is the mistake');
+  expect(line.textContent).toContain('Mistake');
   expect(line.textContent).toContain('2 plus 2 equals 4');
   expect(document.querySelector('[data-testid=right-answer]')).toBeNull();
   expect(status()).toContain('Two and two make four.');
   next();
   expect(text('h1')).toBe('Lesson finished');
-  expect(text('main')).toContain('2 of 2 right on the first try.');
-  expect(text('main')).toContain('14 points');
+  expect(text('main')).toContain('Correct on the first try2 of 2');
+  expect(text('main')).toContain('Points14');
   expect(text('main')).toContain('New badge: First lesson.');
   expect(text('main')).toContain('Fixture objective.');
   expect(progress().nodes['node.adding']?.status).toBe('completed');
-  click('Next: Fixture dots');
+  click('Next lessonFixture dots');
   expect(document.title).toBe('Fixture dots · AI Math Quest');
 });
 
 test('slider-lab: feedback disappears as soon as the learner moves on', () => {
   openStep('slider-lab');
   next();
-  expect(status()).toContain('Not yet');
+  expect(status()).toContain('Not correct yet');
   click('x: more');
-  expect(status()).not.toContain('Not yet');
+  expect(status()).not.toContain('Not correct yet');
 });
 
 test('Enter checks a number, and a second Enter can continue', () => {
@@ -180,7 +180,7 @@ test('Enter checks a number, and a second Enter can continue', () => {
   flush();
   input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   flush();
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
   expect(document.activeElement).toBe(mainButton());
 });
 
@@ -190,7 +190,7 @@ test('the second half of a double tap does not skip the explanation', () => {
   vi.spyOn(performance, 'now').mockReturnValue(5);
   next();
   next();
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
 });
 
 test('feedback jumps into view without gliding when the learner asked for less motion', () => {
@@ -217,7 +217,7 @@ test('a finished lesson starts again at the first step', () => {
 
 test('an unknown lesson leads back to the lessons', () => {
   renderApp('/lesson/none');
-  expect(text('h1')).toBe('This page does not exist');
+  expect(text('h1')).toBe('Page not found');
 });
 
 test('a lesson that cannot be loaded says so, and can be tried again', async () => {
@@ -227,8 +227,8 @@ test('a lesson that cannot be loaded says so, and can be tried again', async () 
     return lesson;
   };
   renderApp('/lesson/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
-  expect(document.body.textContent).toContain('Opening the lesson');
-  await expect.poll(() => text('h1')).toBe('This lesson is not on your device yet');
+  expect(document.body.textContent).toContain('Loading lesson');
+  await expect.poll(() => text('h1')).toBe('Lesson not available');
   isOnline = true;
   click('Try again');
   await expect.poll(() => text('h1')).toBe('Fixture prompt.');
@@ -237,13 +237,13 @@ test('a lesson that cannot be loaded says so, and can be tried again', async () 
 test('help and hint of a review wait until the learner asks', () => {
   renderApp('/lesson/extra', newProgress(now));
   const closed = () => [...document.querySelectorAll('main details:not([open]) summary')].map(({ textContent }) => textContent);
-  expect(closed()).toEqual(['Help me with this step']);
+  expect(closed()).toEqual(['Show help']);
   click('5');
   next();
   // The explanation comes at once. The mix-up and the hint are behind a second request.
   expect(status()).toContain('This is one too many.');
-  expect(closed()).toEqual(['Help me with this step', 'Give me a hint']);
-  expect(document.querySelector('[role=status] details')!.textContent).toContain('Try this:');
+  expect(closed()).toEqual(['Show help', 'Show hint']);
+  expect(document.querySelector('[role=status] details')!.textContent).toContain('Hint:');
 });
 
 test('looking at a step of a finished lesson again is not a new round', () => {
@@ -251,7 +251,7 @@ test('looking at a step of a finished lesson again is not a new round', () => {
   const { progress } = renderApp(`/lesson/adding?step=${lesson.steps.length}`, done);
   choose('2+2=5');
   next();
-  expect(status()).toContain('That’s right');
+  expect(status()).toContain('Correct');
   next();
   expect(progress()).toEqual(done);
   expect(document.querySelector('[data-testid=main-button]')).toBeNull();

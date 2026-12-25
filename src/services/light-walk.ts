@@ -59,6 +59,6 @@ const number = (value: number) => `${value}`.replace('-', '−');
 export function walkInWords({ parts }: Walk, lit: number): string {
   const moves = parts.slice(0, lit).map(({ from, to }, index) => `${index === 0 ? '' : to < from ? 'back ' : to > from ? 'on ' : 'still '}to ${number(to)}`);
   const next = parts[lit];
-  if (!next) return `The shadows go ${moves.join(', ')}. There they end.`;
-  return `${parts[lit - 1]!.written}: the shadow goes to ${number(parts[lit - 1]!.to)}. Now ${next.written}.`;
+  if (!next) return `The sum goes ${moves.join(', ')}.`;
+  return `${parts[lit - 1]!.written} goes to ${number(parts[lit - 1]!.to)}. Now add ${next.written}.`;
 }

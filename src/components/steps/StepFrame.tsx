@@ -45,7 +45,7 @@ interface StepFrameProps extends StepProps<LessonStep> {
 const TRIES_BEFORE_ANSWER = 2;
 /** More symbol buttons than this would push everything else off a phone. They wait behind one line. */
 const MANY_SIGNS = 4;
-/** Milliseconds in which a second tap still belongs to the tap on "Check". */
+/** Milliseconds in which a second tap still belongs to the tap on "Check answer". */
 export const DOUBLE_TAP = 400;
 
 /** The layout and the flow shared by all steps: prompt, picture, answer, feedback, next. */
@@ -125,7 +125,7 @@ export function StepFrame(props: StepFrameProps) {
         </div>
         <Show when={help()}>
           {text => (
-            <OnRequest label="Help me with this step">
+            <OnRequest label="Show help">
               <RichText text={text()} />
             </OnRequest>
           )}
@@ -147,7 +147,7 @@ export function StepFrame(props: StepFrameProps) {
         <Show when={used().length > 0}>
           <div class="mt-6">
             <Show when={used().length > MANY_SIGNS} fallback={<SymbolChips symbols={used()} />}>
-              <OnRequest label="What do the signs mean?">
+              <OnRequest label="Show symbols">
                 <SymbolChips symbols={used()} />
               </OnRequest>
             </Show>
@@ -162,13 +162,13 @@ export function StepFrame(props: StepFrameProps) {
           </button>
         </Show>
         <button ref={button} data-testid="main-button" type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
-          {isOver() ? 'Continue' : isStale() && props.question?.canCheck ? 'Try again' : 'Check'}
+          {isOver() ? 'Continue' : isStale() && props.question?.canCheck ? 'Try again' : 'Check answer'}
         </button>
         <Show when={hasMore()}>
           <button
             type="button"
             class="icon-button size-13 bg-primary-soft text-primary"
-            aria-label="More below"
+            aria-label="Scroll down"
             onClick={() => window.scrollBy({ top: window.innerHeight / 2, behavior: scrollBehavior() })}
           >
             <Icon name="down" />
@@ -214,7 +214,7 @@ function Feedback(props: {
       <Show when={props.attempt.grade()?.correct}>
         <div class="mt-5 rounded-card bg-right-soft p-5">
           <p class="flex items-center gap-2 text-xl font-bold text-right-ink">
-            <Icon name="check" /> That’s right
+            <Icon name="check" /> Correct
           </p>
           <p class="mt-2">
             <RichText text={props.whyCorrect} />
@@ -223,31 +223,30 @@ function Feedback(props: {
       </Show>
       <Show when={props.attempt.isRevealed()}>
         <div class="mt-5 rounded-card bg-primary-soft p-5">
-          <p class="text-xl font-bold">Here is why</p>
+          <p class="text-xl font-bold">Explanation</p>
           <p class="mt-2">
             <RichText text={props.whyCorrect} />
           </p>
-          <p class="mt-3 text-base">The answer is shown above. You can practise this lesson again whenever you like.</p>
         </div>
       </Show>
       <Show when={wrong()}>
         {feedback => (
           <div class="mt-5 rounded-card bg-hint-soft p-5">
             <p class="flex flex-wrap items-center gap-x-2 text-xl font-bold text-hint-ink">
-              <Icon name="hint" /> Not yet
+              <Icon name="hint" /> Not correct yet
               <Show when={props.said}>{said => <span class="text-base font-normal">Your answer: {said()}</span>}</Show>
             </p>
             <p class="mt-2">
               <RichText text={feedback().explanation} />
             </p>
             <Show when={props.hintWaits} fallback={<Hint feedback={feedback()} />}>
-              <OnRequest label="Give me a hint">
+              <OnRequest label="Show hint">
                 <Hint feedback={feedback()} />
               </OnRequest>
             </Show>
             <Show when={props.attempt.tries() >= TRIES_BEFORE_ANSWER}>
               <button type="button" class="button button-quiet mt-4 w-full" onClick={() => props.onReveal()}>
-                Show me the answer
+                Show answer
               </button>
             </Show>
           </div>
@@ -261,10 +260,10 @@ function Hint(props: { readonly feedback: MistakeFeedback }) {
   return (
     <>
       <p class="mt-3">
-        <strong>An easy mix-up:</strong> <RichText text={props.feedback.misconception} />
+        <strong>Possible reason:</strong> <RichText text={props.feedback.misconception} />
       </p>
       <p class="mt-3">
-        <strong>Try this:</strong> <RichText text={props.feedback.hint} />
+        <strong>Hint:</strong> <RichText text={props.feedback.hint} />
       </p>
     </>
   );

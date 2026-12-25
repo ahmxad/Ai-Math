@@ -3,7 +3,7 @@ import { expect, test } from './test.ts';
 
 test('the home page fits a phone and its navigation can be tapped', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The maths behind AI, from zero');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Learn the maths behind AI');
 
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
   await expect(tabs).toHaveCount(4);
@@ -14,9 +14,21 @@ test('the home page fits a phone and its navigation can be tapped', async ({ pag
   expect(overflow).toBe(0);
 });
 
-test('every section of the book fits a phone, and its symbols open the Decoder', async ({ page }) => {
+test('on the first day, both ways to begin are on the screen without scrolling', async ({ page }) => {
+  for (const [width, height] of [[320, 568], [360, 640], [390, 664], [412, 732]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const bar = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
+    for (const name of ['Start lesson', 'Take placement test']) {
+      const button = await page.getByRole('link', { name }).boundingBox();
+      expect(button!.y + button!.height, `${name} at ${width}`).toBeLessThanOrEqual(bar!.y);
+    }
+  }
+});
+
+test('every summary fits a phone, and its symbols can be opened', async ({ page }) => {
   await page.goto('/book');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Book');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Summaries');
   await page.evaluate(() => document.querySelectorAll('details').forEach(section => (section.open = true)));
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -86,7 +98,7 @@ test('progress saved by version 0 is kept and brought up to date', async ({ page
       record,
     );
   await saved({ id: 'learner', schemaVersion: 0, progress });
-  await page.reload();
+  await page.goto('/course/list');
   await expect(page.getByText(`4 of ${lessons.length} lessons finished`)).toBeVisible();
 
   // The next answer writes the new version, with the old progress still in it.

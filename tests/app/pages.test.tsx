@@ -29,21 +29,21 @@ const goOn = () => {
 test('home offers the test to a new learner only, and questions to repeat only when there are any', () => {
   const today = finishLesson(newProgress(new Date()), adding!, new Date());
   renderApp('/');
-  expect(main()).toContain('I know some maths already');
-  expect(main()).not.toContain('Keep it fresh');
+  expect(main()).toContain('Take placement test');
+  expect(main()).not.toContain('Start review');
   document.body.innerHTML = '';
   renderApp('/', today);
-  expect(main()).not.toContain('I know some maths already');
-  expect(main()).not.toContain('Keep it fresh');
+  expect(main()).not.toContain('Take placement test');
+  expect(main()).not.toContain('Start review');
   document.body.innerHTML = '';
   renderApp('/', one);
-  expect(main()).toContain('Repeat 1 question');
+  expect(main()).toContain('Start review1 question');
 });
 
 test('with everything finished there is no next lesson, and every lesson still opens', () => {
   const all = [adding!, dots!, extra!].reduce((progress, lesson) => finishLesson(progress, lesson, now), empty);
   renderApp('/', all);
-  expect(main()).toContain('You have finished every lesson');
+  expect(main()).toContain('Course finished');
   document.body.innerHTML = '';
   renderApp('/course/list', all);
   expect(document.querySelectorAll('main li a')).toHaveLength(3);
@@ -51,40 +51,40 @@ test('with everything finished there is no next lesson, and every lesson still o
 
 test('the placement test ends at the first new topic and locks nothing', () => {
   const { progress } = renderApp('/placement');
-  expect(text('h1')).toBe('Do you know some of this already?');
-  click('Start the test');
+  expect(text('h1')).toBe('Placement test');
+  click('Start test');
   expect(document.body.textContent).toContain('Topic 1 of 2: Adding');
   answer('3');
   goOn();
   expect(document.body.textContent).toContain('Topic 2 of 2: Dots');
-  click('I don’t know this yet');
-  expect(text('h1')).toBe('You can skip some lessons');
+  click('I don’t know');
+  expect(text('h1')).toBe('Test result');
   expect(main()).toContain('Adding');
-  expect(main()).toContain('The lessons before it stay open');
-  click('Start with this lesson');
+  expect(main()).toContain('The earlier lessons are optional');
+  click('Start lesson');
   expect(progress().startNodeId).toBe(dots!.nodeId);
   expect(progress().nodes).toEqual({});
 });
 
 test('whoever knows nothing yet starts at the beginning, after two questions', () => {
   renderApp('/placement');
-  click('Start the test');
-  click('I don’t know this yet');
-  click('I don’t know this yet');
-  expect(text('h1')).toBe('Start at the beginning');
-  expect(main()).not.toContain('The lessons before it');
-  click('Take the test again');
-  expect(text('h1')).toBe('Do you know some of this already?');
+  click('Start test');
+  click('I don’t know');
+  click('I don’t know');
+  expect(main()).toContain('Suggested first lesson: Fixture adding');
+  expect(main()).not.toContain('optional');
+  click('Repeat test');
+  expect(text('h1')).toBe('Placement test');
 });
 
 test('without a placement test its page and its links are gone', () => {
   const without = { ...fixtureCurriculum, placement: undefined };
   const storage = { load: async () => empty, change: async () => {} };
   renderApp('/placement', empty, storage, true, without);
-  expect(text('h1')).toBe('This page does not exist');
+  expect(text('h1')).toBe('Page not found');
   document.body.innerHTML = '';
   renderApp('/', empty, storage, true, without);
-  expect(main()).not.toContain('I know some maths already');
+  expect(main()).not.toContain('Take placement test');
 });
 
 test('a skipped lesson says so, and can still be opened', () => {
@@ -93,26 +93,26 @@ test('a skipped lesson says so, and can still be opened', () => {
   document.body.innerHTML = '';
   renderApp('/course/list', startAt(empty, dots!.nodeId, now));
   const [first] = document.querySelectorAll('main li a');
-  expect(first!.textContent).toContain('You can skip this');
+  expect(first!.textContent).toContain('Optional');
   expect(first!.getAttribute('href')).toBe('/lesson/adding');
 });
 
 test('the settings show the start and can take it back', () => {
   const { progress } = renderApp('/settings', startAt(empty, dots!.nodeId, now));
-  expect(main()).toContain('You start with Fixture dots');
-  click('Suggest the first lesson again');
+  expect(main()).toContain('Starting pointFixture dots');
+  click('Start from beginning');
   expect(progress().startNodeId).toBeNull();
-  expect(main()).toContain('You start with the first lesson.');
+  expect(main()).toContain('Starting pointFirst lesson');
 });
 
 test('a round of repeating: one question, then the result', () => {
   const { progress } = renderApp('/review', one);
-  expect(document.body.textContent).toContain('Question 1 of 1, from “Fixture adding”');
+  expect(document.body.textContent).toContain('Question 1 of 1: Fixture adding');
   answer('3');
   goOn();
-  expect(text('h1')).toBe('Round finished');
-  expect(main()).toContain('1 of 1 right on the first try.');
-  expect(main()).toContain('The next question comes back on');
+  expect(text('h1')).toBe('Review finished');
+  expect(main()).toContain('1 of 1 correct on the first try.');
+  expect(main()).toContain('The next question is due on');
   expect(progress().reviews).toHaveLength(1);
 });
 
@@ -121,27 +121,27 @@ test('a wrong answer leads back to the lesson, without a reproach', () => {
   answer('7');
   answer('3');
   goOn();
-  expect(main()).toContain('Worth another look');
+  expect(main()).toContain('Lessons to repeat');
   expect(document.querySelector('main li a')?.getAttribute('href')).toBe('/lesson/adding');
 });
 
 test('nothing to repeat: the page says when something comes back', () => {
   renderApp('/review');
-  expect(text('h1')).toBe('Nothing to repeat now');
-  expect(main()).toContain('When you have finished a lesson');
+  expect(text('h1')).toBe('No questions due');
+  expect(main()).toContain('Questions from finished lessons return');
 });
 
 test('the progress page: points, days and badges, and nothing about a row of days that ended', () => {
   renderApp('/progress');
-  expect(main()).toContain('You get the first badge for your first lesson.');
-  expect(main()).toContain('Days you learned0');
+  expect(main()).toContain('Finish your first lesson to earn a badge.');
+  expect(main()).toContain('Days of learning0');
   document.body.innerHTML = '';
   const long: LearnerProgress = { ...one, streak: { ...one.streak, currentDays: 9, longestDays: 9, daysLearned: 9 } };
   renderApp('/progress', long);
-  expect(main()).toContain('Days you learned9');
+  expect(main()).toContain('Days of learning9');
   expect(main()).not.toContain('Days in a row');
   expect(main()).toContain('First lesson');
-  expect(main()).toContain('Yours');
+  expect(main()).toContain('Earned');
 });
 
 test('the install guide has both kinds of phone', () => {
@@ -151,11 +151,11 @@ test('the install guide has both kinds of phone', () => {
   expect(main()).toContain('Android');
 });
 
-test('a double tap on “I don’t know this yet” counts once', () => {
+test('a double tap on “I don’t know” counts once', () => {
   renderApp('/placement');
-  click('Start the test');
+  click('Start test');
   vi.mocked(performance.now).mockImplementation(() => 5_000_000);
-  click('I don’t know this yet');
-  click('I don’t know this yet');
+  click('I don’t know');
+  click('I don’t know');
   expect(document.body.textContent).toContain('Topic 1 of 2');
 });
