@@ -1,5 +1,6 @@
 import { createMemo, createSignal, Errored, For, Loading, Show, useContext } from 'solid-js';
 import { RichText } from '../components/RichText.tsx';
+import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
 import type { Mistake } from '../contracts/progress.ts';
 import type { LessonInfo } from '../services/content.ts';
@@ -26,6 +27,7 @@ export function Mistakes() {
         when={all().length > 0}
         fallback={
           <>
+            <Stage class="-mx-5 h-[34svh] min-h-34" label="The attention formula." body={0} />
             <p class="mt-2">There are no mistakes to repeat. Questions that you answer wrong at first will appear here.</p>
             <a href={links.practice} class="button mt-6">
               Go to Practice
