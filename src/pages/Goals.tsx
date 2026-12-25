@@ -6,6 +6,7 @@ import type { CourseMap } from '../contracts/curriculum.ts';
 import { doneIn, goalOf, nextLesson, pathTo } from '../services/journey.ts';
 import { links } from '../services/links.ts';
 import { aimAt } from '../services/progress.ts';
+import { scrollBehavior } from '../services/motion.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 import { stage } from '../world/stage.ts';
@@ -82,7 +83,15 @@ export function Goals() {
         <For each={[...map.goals, null]}>
           {option => (
             <label class="choice">
-              <input type="radio" class="choice-dot" name="goal" checked={(goal()?.id ?? null) === (option?.id ?? null)} onChange={() => choose(option?.id ?? null)} />
+              <input
+                type="radio"
+                class="choice-dot"
+                name="goal"
+                checked={(goal()?.id ?? null) === (option?.id ?? null)}
+                onChange={() => choose(option?.id ?? null)}
+                // After a tap the answer is at the top. The arrow keys only walk through the choices, and have no detail.
+                onClick={event => event.detail > 0 && window.scrollTo({ top: 0, behavior: scrollBehavior() })}
+              />
               <span class="min-w-0 flex-1 leading-snug">
                 {option?.title ?? 'Finish the whole course'}
                 <span class="block text-base text-muted">
