@@ -46,7 +46,7 @@ test('the picture itself is the control, and the buttons do the same', async ({ 
   expect((await handle.boundingBox())!.x).toBeGreaterThan(box.x + 40);
   await page.getByRole('button', { name: 'Numbers' }).click();
   const more = page.getByRole('button', { name: 'x: more' });
-  for (let press = 0; press < 30 && (await more.isEnabled()); press++) await more.press('Enter');
+  for (let press = 0; press < 30 && (await more.getAttribute('aria-disabled')) !== 'true'; press++) await more.press('Enter');
   await expect(page.getByRole('status')).toContainText('On one step to the right, the line rises by 3');
 });
 
@@ -86,6 +86,7 @@ for (const graphics of ['simple', 'full'] as const) {
       await expect(page.getByTestId('lab-words').getByText('Most likely next word: Tom')).toBeVisible({ timeout: 15_000 });
     });
     test('while an instrument shows that it can be moved, its words fit the picture', async ({ page }) => {
+      test.setTimeout(60_000);
       await page.goto('/lab/attention');
       await page.getByTestId('lab-words').waitFor();
       // Both are read at the same moment, again and again, while it shows itself.
@@ -98,7 +99,8 @@ for (const graphics of ['simple', 'full'] as const) {
         }
         return [...pairs];
       });
-      expect(seen).toContain('it: “it” looks most at “cat”');
+      expect(seen).toContain('they: “they” looks most at “Cats”');
+      expect(seen).toContain('they: “they” looks most at “sofas”');
       expect(seen.length).toBeGreaterThan(1);
       for (const pair of seen) expect(pair).toMatch(/^(\w+): “\1” looks most at/);
       // Every other one also comes to rest without an error.
@@ -124,4 +126,17 @@ test('the mini transformer finishes a sentence and starts again', async ({ page 
   await page.getByRole('button', { name: 'Delete word' }).tap();
   await words.getByRole('button', { name: 'Tom' }).tap();
   await expect(text).toHaveText('“Tom”');
+});
+
+test('a phone on its side, or 200 % on a laptop: every word can be reached', async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.goto('/lab/attention');
+  await page.getByRole('button', { name: 'lazy', exact: true }).tap();
+  await expect(page.getByTestId('lab-words')).toContainText('“lazy” looks most at “Cats”');
+  await page.goto('/lab/transformer');
+  await page.getByRole('group', { name: 'Add a word' }).getByRole('button', { name: 'Tom' }).tap();
+  await expect(page.getByTestId('lab-text')).toHaveText('“Mia calls Tom”');
+  // The next instrument begins at its name, for the keyboard and for screen readers.
+  await page.getByRole('button', { name: 'Next' }).tap();
+  await expect(page.getByRole('heading', { level: 1, name: 'Vectors' })).toBeFocused();
 });

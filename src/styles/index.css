@@ -74,6 +74,9 @@
 
 /* The glass is drawn by code that reads these names, so all of them stay in the file. */
 @theme static {
+  /* Lines of the Lab are thin and stand on a tint, so by day they are darker than the levels. */
+  --color-lab-orange: light-dark(#a83c02, #ff9a3d);
+  --color-lab-blue: light-dark(#0a6590, #8fdcff);
   /* The glass of the eight levels, by how hot it burns, as with stars: from ember to white and on to violet. White glass cannot be
      seen by day, so there it is green. */
   --color-level-1: light-dark(#d62a17, #ff4a2b);
@@ -145,6 +148,35 @@
       animation-delay: 0s !important;
       transition-delay: 0s !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+  /* The same for "No motion" in the settings. */
+  :root[data-still] {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      transition-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  /* High contrast colours of the device remove backgrounds and shadows, so the state of a control needs a frame of its own. */
+  @media (forced-colors: active) {
+    .button,
+    .lab .icon-button[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.lab-quiet {
+      border: 1.5px solid ButtonText;
+    }
+    .segment:has(:checked),
+    .token[aria-pressed='true'],
+    .lab-token[aria-pressed='true'],
+    .lab-token-best {
+      forced-color-adjust: none;
+      background: Highlight !important;
+      color: HighlightText !important;
     }
   }
 }
@@ -711,7 +743,7 @@
   padding-bottom: calc(0.25rem + env(safe-area-inset-bottom));
 }
 .lab-says {
-  min-height: 5.25rem;
+  min-height: 6rem;
   padding: 0.625rem 1rem 0;
   line-height: 1.35;
 }
@@ -725,7 +757,8 @@
   padding-inline: 1rem;
 }
 .lab-controls .slider {
-  height: 2rem;
+  height: 2.75rem;
+  margin-block: -0.375rem;
 }
 .lab-controls:empty {
   display: none;
@@ -738,7 +771,6 @@
 .lab-quiet {
   min-height: 2.75rem;
   padding-inline: 0.5rem;
-  white-space: nowrap;
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-primary);
@@ -771,6 +803,12 @@
   fill: var(--color-ink);
   text-anchor: middle;
 }
+.lab-count {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #1c1503;
+  text-anchor: middle;
+}
 .lab-word,
 .lab-number,
 .lab-chance {
@@ -794,8 +832,7 @@
   stroke-linecap: butt;
   transition:
     stroke-width 350ms,
-    opacity 350ms,
-    d 350ms;
+    opacity 350ms;
 }
 .lab-calm .lab-line {
   transition: none;
@@ -824,13 +861,41 @@
 .lab-from-left {
   animation: from-left 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
+/* A phone on its side, or a page at 200 %: the picture keeps its height, and the page scrolls. */
+@media (max-height: 30rem) {
+  .lab {
+    overflow-y: auto;
+  }
+  .lab-main {
+    flex: none;
+  }
+  .lab-picture {
+    height: 20rem;
+    flex: none;
+  }
+}
 /* On a wide screen the words stand beside the picture. */
 @media (min-width: 56rem) {
   .lab-main {
     flex-direction: row;
   }
   .lab-picture {
+    flex: 1;
     overflow: visible;
+  }
+  .lab-head {
+    z-index: 1;
+  }
+  /* A soft shade, so that no line of a grid runs through the title. */
+  .lab-head::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto auto 0;
+    width: 24rem;
+    height: 7rem;
+    background: radial-gradient(farthest-side at 0 0, var(--color-ground) 45%, transparent);
+    content: '';
+    pointer-events: none;
   }
   .lab-panel {
     z-index: 1;

@@ -45,7 +45,7 @@ export function Search() {
         <div class="mt-4 flex flex-wrap gap-2">
           <For each={EXAMPLES}>
             {example => (
-              <button type="button" class="token text-base" onClick={() => setWords(example)}>
+              <button type="button" class="token text-base" onClick={() => (setWords(example), input.focus())}>
                 {example}
               </button>
             )}

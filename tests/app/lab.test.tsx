@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { flush } from 'solid-js';
 import { expect, test, vi } from 'vitest';
 import type { MiniToken } from '../../src/contracts/curriculum.ts';
-import { applied, areaOf, bell, chancesOf, cubic, cubicSlope, descent, draws, DROPS, firstValues, INSTRUMENTS, inside, SENTENCE, shadow, shares, table, valley, valleySlope, withText, wordShares } from '../../src/services/lab.ts';
+import { applied, areaOf, bell, chancesOf, cubic, cubicSlope, descent, draws, DROPS, firstValues, INSTRUMENTS, inside, MOST_DROPS, sentenceOf, shadow, shares, table, valley, valleySlope, withText, wordShares } from '../../src/services/lab.ts';
 import type { Values } from '../../src/services/math.ts';
 import { TOKENS } from '../../src/services/mini-transformer.ts';
 import { click, renderApp, text } from './render-app.tsx';
@@ -73,10 +73,16 @@ test('softmax gives shares of a whole, also for extreme settings', () => {
 });
 
 test('the shares of every word add up to 1', () => {
-  SENTENCE.forEach((_, word) => {
-    expect(wordShares({ word })).toHaveLength(SENTENCE.length);
-    expect(sum(wordShares({ word }))).toBeCloseTo(1, 10);
-  });
+  for (const ending of [0, 1]) {
+    const words = sentenceOf({ ending });
+    words.forEach((_, word) => {
+      expect(wordShares({ word, ending })).toHaveLength(words.length);
+      expect(sum(wordShares({ word, ending }))).toBeCloseTo(1, 10);
+    });
+    // The last word decides what “they” means.
+    const they = wordShares({ word: 4, ending });
+    expect(words[they.indexOf(Math.max(...they))]).toBe(ending === 0 ? 'Cats' : 'sofas');
+  }
 });
 
 test('the mini transformer continues a text until its sentence ends', () => {
@@ -113,12 +119,12 @@ for (const instrument of INSTRUMENTS) {
     const steppers = [...document.querySelectorAll<HTMLButtonElement>('[aria-label="Exact numbers"] button')];
     expect(steppers).toHaveLength(instrument.parts.length * 2);
     for (const button of steppers.toReversed()) {
-      for (let press = 0; press < 40 && !button.disabled; press++) {
+      for (let press = 0; press < 40 && button.getAttribute('aria-disabled') !== 'true'; press++) {
         button.click();
         flush();
         isSound();
       }
-      expect(button.disabled).toBe(true);
+      expect(button.getAttribute('aria-disabled')).toBe('true');
     }
     for (const slider of document.querySelectorAll<HTMLInputElement>('input[type=range]')) {
       for (const value of [slider.min, slider.max]) {
@@ -153,9 +159,13 @@ test('the way to the next instrument goes through all of them', () => {
 
 test('a tap on a word changes the shares', () => {
   renderApp('/lab/attention');
-  click('sleeps');
-  expect(document.querySelector('[aria-pressed="true"]')?.textContent).toBe('sleeps');
-  expect(text('[role="status"]')).toContain('“sleeps” looks most at “cat”');
+  click('love');
+  expect(document.querySelector('[aria-pressed="true"]')?.textContent).toBe('love');
+  expect(text('[role="status"]')).toContain('“love” looks most at “Cats”');
+  click('they');
+  expect(text('[role="status"]')).toContain('“they” looks most at “Cats”');
+  click('Change “lazy” to “soft”');
+  expect(text('[role="status"]')).toContain('“they” looks most at “sofas”');
 });
 
 test('a word at a time, the text grows, ends and starts again', () => {
@@ -172,6 +182,8 @@ test('a word at a time, the text grows, ends and starts again', () => {
   expect(text('[role="status"]')).toContain('The text is finished');
   add('Tom');
   expect(text('[data-testid="lab-text"]')).toBe('“Tom”');
+  click('Change “Tom”, word 1');
+  expect(text('[data-testid="lab-text"]')).toBe('“calls”');
   click('Delete word');
   expect(text('[role="status"]')).toContain('Tap a word');
   expect(withText([])).toEqual({ t1: 0, t2: 0, t3: 0, t4: 0 });
@@ -201,7 +213,11 @@ test('the words stay true in the special cases', () => {
   };
   expect(says('vectors', { ux: 0, uy: 0 })).toContain('$u$ has length $0$');
   expect(says('vectors', { ux: 1, uy: 0, vx: 0, vy: 2 })).toContain('right angle');
-  expect(says('vectors', { ux: -5, uy: -4.7, vx: -3.2, vy: 3.4 })).toContain('less than $0.01$');
+  expect(says('vectors', { ux: -5, uy: -4.7, vx: -3.2, vy: 3.4 })).toContain('less than $0.01$ long');
+  expect(says('vectors', {})).toBe('Shadow times length of $v$: $2.3 \\cdot 4.12 \\approx 9.5$.');
+  expect(says('vectors', { ux: 3, uy: 0, vx: -2, vy: 0 })).toBe('Shadow times length of $v$: $−3 \\cdot 2 = −6$. The shadow points against $v$.');
+  expect(says('distributions', { seed: 1, drops: 300 })).toContain(`$${inside(draws(1, MOST_DROPS).slice(0, 300))}$ of these $300$`);
+  expect(says('softmax', { temperature: 0.25, s1: 5, s2: 0, s3: 0, s4: 0 })).toBe('A low temperature makes the largest share larger.');
   expect(says('matrices', { a: 1, b: 0, c: 0, d: 1 })).toBe('Every area keeps its size.');
   expect(says('matrices', { a: -1, b: 0, c: 0, d: 1 })).toBe('Every area keeps its size, and the grid is turned over.');
   expect(says('gradient-descent', { start: 1, rate: 0.05, moves: 30 })).toBe('The ball has not come to rest after $30$ moves.');

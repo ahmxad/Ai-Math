@@ -44,6 +44,16 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | The main idea of every lesson, to look up or repeat. |
 | *new* | Summaries: … |
 
+### Bookmarks
+
+`src/pages/Bookmarks.tsx`
+
+| Old | New |
+|---|---|
+| *new* | Bookmarks |
+| *new* | There are no bookmarks yet. To add one, open the page of a lesson or a symbol and tap its bookmark button. |
+| *new* | Lessons |
+
 ### Course
 
 `src/pages/Course.tsx`
@@ -124,10 +134,11 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Old | New |
 |---|---|
 | *new* | Goal |
-| *new* | The attention formula. The … that your goal needs are highlighted. |
-| *new* | The attention formula. |
+| *new* | The … that your goal needs, as parts of the attention formula. The finished ones are lit. |
+| *new* | The parts of the formula that this goal needs |
 | *new* | Choose a goal |
 | *new* | Which paper do you want to read? The app then suggests only the lessons that you need for it. |
+| *new* | Research paper: … |
 | *new* | Goal reached |
 | *new* | … left |
 | *new* | Continue course |
@@ -174,13 +185,13 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Old | New |
 |---|---|
 | *new* | Map: … |
-| *new* | The attention formula. “…” and the … lessons it is based on are highlighted. |
+| *new* | Lesson |
 | *new* | Open lesson |
 | *new* | Based on |
 | *new* | This lesson needs no other lesson. |
 | *new* | Leads to |
 | *new* | No other lesson is based on this one. |
-| *new* | If this lesson is difficult, start with the first one that you have not finished: . |
+| *new* | If this lesson is difficult, start with the first one that you have not finished: |
 | *new* | Finished. |
 
 ### Install app
@@ -205,10 +216,23 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 
 | Old | New |
 |---|---|
-| *new* | Lab: … |
 | *new* | Lab |
+| *new* | Move each picture by hand. |
+| *new* | Lab: … |
+| *new* | Back to Lab |
+| *new* | To set exact values, use Numbers. |
+| *new* | Instrument |
+| *new* | Previous: … |
+| *new* | Numbers |
+| *new* | How it works |
+| *new* | Exact numbers |
 | *new* | Open lesson: … |
-| *new* | Instruments |
+| *new* | Stop |
+| *new* | Play |
+| *new* | Change “…” to “…” |
+| *new* | Delete word |
+| *new* | …: less |
+| *new* | …: more |
 
 ### Lesson: start and end
 
@@ -220,7 +244,6 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | The pieces of glass of this lesson are lit. | The part of the formula that belongs to this lesson is lit. |
 | … of … right on the first try. … of … lessons finished. You got … points . | Correct on the first try |
 | See it whole | *deleted* |
-| Next: … | Next lesson |
 | Where AI uses this | Use in AI |
 | For example: | Example: |
 | Practise this lesson again | Repeat lesson |
@@ -228,9 +251,9 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | You can read the whole formula | You can now read the whole formula. |
 | Every piece of glass is lit. | *deleted* |
 | …. You lit …. | You can now read … in the formula. |
-| its part of the formula | *deleted* |
+| its part of the formula | Course finished |
+| *new* | Next lesson |
 | *new* | What you learned |
-| *new* | Course finished |
 
 ### Mistakes
 
@@ -239,7 +262,6 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Old | New |
 |---|---|
 | *new* | My mistakes |
-| *new* | The attention formula. |
 | *new* | There are no mistakes to repeat. Questions that you answer wrong at first will appear here. |
 | *new* | Go to Practice |
 | *new* | A question leaves this list when your first answer to it is correct. |
@@ -260,7 +282,6 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | This page does not exist | Page not found |
 | The address may have a typo, or the page has moved. | Check the address, or go back to Today. |
 | Go to the lessons | Go to Today |
-| *new* | The attention formula. |
 
 ### Papers
 
@@ -284,7 +305,7 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Do you know some of this already? | Placement test |
 | Answer a few questions, from easy to hard. The test ends at the first topic that is new to you, and suggests a lesson to start with. | Answer a few questions, from easy to hard. The test ends at the first topic that is new to you and suggests a lesson to start with. |
 | Not knowing is fine. If the first topic is new to you, the test is over after two or three questions. If you know a lot, it goes on, up to topic …. Only the first try counts. | There are … topics, and only your first answer to each question counts. You can open every lesson at any time, whatever the result. |
-| Nothing gets locked: you can open every lesson at any time. | Start test |
+| Nothing gets locked: you can open every lesson at any time. | *deleted* |
 | Start the test | Start test |
 | I start from the beginning | Skip test |
 | Start at the beginning | Start from beginning |
@@ -293,7 +314,6 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | A good lesson to start with is . The lessons before it stay open, in case you want to look something up. | Suggested …: . The earlier lessons are optional. |
 | Start with this lesson | Start lesson |
 | Take the test again | Repeat test |
-| *new* | The attention formula. |
 | *new* | first lesson |
 
 ### Practice
@@ -309,15 +329,19 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Find your start | Placement test |
 | A short test from easy to hard. It ends at the first thing that is new to you, and it locks nothing. | *deleted* |
 | Take the test | *deleted* |
-| *new* | The attention formula. The parts that your next questions come from are highlighted. |
 | *new* | … … due |
-| *new* | No questions due |
+| *new* | No reviews due |
 | *new* | From: … |
-| *new* | The next question is due on …. |
-| *new* | Continue course |
+| *new* | The next review is on …. |
+| *new* | Repeat … |
+| *new* | one mistake |
+| *new* | … mistakes |
 | *new* | No questions to repeat |
-| *new* | … … to repeat |
+| *new* | question that you answered wrong |
+| *new* | questions that you answered wrong |
 | *new* | Find a lesson to start with |
+| *new* | Practice by topic |
+| *new* | Five questions about one unit of the course. |
 
 ### Progress
 
@@ -359,22 +383,26 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Question … of …, from “…” | Question … of …: … |
 | When you have finished a lesson, one of its questions comes back here after a few days. | Questions from finished lessons return after a few days to help you remember them. |
 | There are more questions, whenever you like. | More questions are due. |
-| The next question comes back on …. | The next question is due on …. |
+| The next question comes back on …. | The next review is on …. |
 | Round finished | Review finished |
-| Nothing to repeat now | No questions due |
+| Nothing to repeat now | Lessons to repeat |
 | … of … right on the first try. | … of … correct on the first try. |
 | Worth another look | Lessons to repeat |
 | Back to the lessons | Go to Today |
 | *new* | My mistakes |
+| *new* | Practice: … |
 | *new* | Close questions |
+| *new* | Topic: …. |
 | *new* | There are no mistakes to repeat. |
 | *new* | … … left in your list. |
 | *new* | question is |
 | *new* | questions are |
-| *new* | The attention formula. |
+| *new* | No reviews due |
 | *new* | No questions left |
 | *new* | Question already answered |
 | *new* | Practice finished |
+| *new* | … more questions |
+| *new* | Choose topic |
 | *new* | Show my mistakes |
 
 ### Search
@@ -385,7 +413,7 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 |---|---|
 | Search the whole course | Search the course |
 | A word, or what a sign looks like | Word or symbol |
-| The formula. What you search for lights up in it. | The formula. The lessons in your results are highlighted. |
+| The formula. What you search for lights up in it. | *deleted* |
 | Lessons, units, symbols, papers and settings. Small typing mistakes are fine. | Search for lessons, units, symbols, papers and settings. |
 | Nothing fits. Try another word, or describe the sign, such as “two wavy lines”. | No results. Try another word, or describe the symbol, for example “two wavy lines”. |
 | … found | *deleted* |
@@ -423,7 +451,6 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Keep what I have | *deleted* |
 | This device is almost out of space. Save a backup file now. | *deleted* |
 | This browser has agreed to keep your progress unless you delete it yourself. | *deleted* |
-| *new* | The formula, as it looks with these settings. |
 | *new* | Download or restore your progress |
 | *new* | What works offline |
 | *new* | Open the app from your Home Screen |
@@ -457,6 +484,14 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | The course could not be loaded. The connection may be slow, or this device may be full. | The course could not be downloaded. Check your connection and your free storage. |
 | Still coming. It is only slow this first time. | The download is taking longer than usual. |
 | Nothing has arrived for a while. | The download has stopped. |
+
+### Bookmark Button
+
+`src/components/BookmarkButton.tsx`
+
+| Old | New |
+|---|---|
+| *new* | Bookmark: … |
 
 ### Finished Formula
 
@@ -499,7 +534,8 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Old | New |
 |---|---|
 | Practise again | Repeat lesson |
-| You can skip this | Optional |
+| You can skip this | Next lesson: |
+| About … minutes | Optional. |
 | Done. | Finished. |
 
 ### Library: tabs
@@ -510,6 +546,7 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 |---|---|
 | Book | Summaries |
 | *new* | Papers |
+| *new* | Bookmarks |
 
 ### Reset Progress
 
@@ -522,7 +559,7 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | … and all your answers |
 | *new* | finished lesson |
 | *new* | …, … of learning and … |
-| *new* | Your mistakes, review dates, goal and starting point |
+| *new* | Your mistakes, bookmarks, review dates, goal and starting point |
 | *new* | This will stay |
 | *new* | All lessons, also offline |
 | *new* | Your settings for appearance and graphics |
@@ -573,6 +610,21 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 |---|---|
 | *new* | Update available |
 | *new* | Update now |
+
+### words
+
+`src/components/lab/words.tsx`
+
+| Old | New |
+|---|---|
+| *new* | share |
+| *new* | Words of the sentence |
+| *new* | Numbers |
+| *new* | Attention |
+| *new* | Network |
+| *new* | Change “…”, word … |
+| *new* | Add a word |
+| *new* | full stop |
 
 ### Question: choices
 
@@ -678,38 +730,95 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 
 | Old | New |
 |---|---|
-| *new* | Move the arrow $v$. The score is its dot product with $u$: positive when the arrows point in similar directions, and negative when they point in opposite directions. |
-| *new* | Left and right |
-| *new* | Up and down |
-| *new* | Two arrows from zero, u and v. You can move the tip of v. |
-| *new* | Choose a row of the first table and a column of the second. Their dot product is one entry of the result. |
-| *new* | Row |
-| *new* | Column |
-| *new* | Two tables of numbers and their product. The chosen row and column are marked. |
-| *new* | Move the point along the curve. The straight line touches the curve and shows its slope there. At the top and at the bottom, the slope is $0$. |
-| *new* | A curve that goes up, down and up again, with a straight line that touches it at the point. |
-| *new* | Choose a start and a learning rate, and then add moves. This curve has two valleys. The start and the learning rate decide which one the ball reaches. |
-| *new* | Moves |
-| *new* | Learning rate |
-| *new* | A curve with two valleys. The left one is lower. A ball moves downhill step by step. |
-| *new* | This is the normal distribution. The mean moves the curve. A larger standard deviation makes it wider and lower. The area below it is always $1$. |
-| *new* | Mean |
-| *new* | Standard deviation |
-| *new* | A bell curve. Its highest point is above the mean. |
-| *new* | normal distribution |
-| *new* | About $68\%$ of the numbers lie between $…$ and $…$ |
-| *new* | Softmax turns scores into shares that add up to $1$. A low temperature gives almost everything to the highest score. A high temperature makes the shares more equal. |
-| *new* | Temperature $T$ |
-| *new* | Score of “cat” |
-| *new* | Four bars, one for the share of each word. The scores of dog, horse and fish are 2, 1 and 0. |
-| *new* | The scores are $…$, $2$, $1$ and $0$ |
-| *new* | Each word gives a share to every word of the sentence, and the shares in a row add up to $1$. Choose who gives, the row, and who receives, the column. |
-| *new* | Two tables for the text “Mia calls Tom”: the scores, and the shares that softmax makes from them. |
-| *new* | Mia |
-| *new* | Tom |
-| *new* | A complete transformer with $146$ numbers calculates the next word on your device. Give it another text and see what changes. |
-| *new* | Text |
-| *new* | A text, and the probability of each possible next word. |
+| *new* | less than 0.01 |
+| *new* | more than 0.99 |
+| *new* | Cats |
+| *new* | Numbers |
+| *new* | Each word becomes a list of four numbers. |
+| *new* | Attention |
+| *new* | Each word collects numbers from itself and the words before it. |
+| *new* | Network |
+| *new* | A small network calculates new numbers for each word. |
+| *new* | Drag the tips of both arrows. |
+| *new* | The dashed line meets the line of $v$ at a right angle. The thick bar is the shadow of $u$. The dot product is the length of this shadow times the length of $v$, with a minus sign if the shadow points against $v$. |
+| *new* | If $u$ points against $v$, the shadow lies on the other side of zero. If the arrows are at a right angle, there is no shadow, so the dot product is $0$. One box is one unit. |
+| *new* | Two arrows from zero: u ends at …, …, and v ends at …, ….… |
+| *new* | There is no shadow. |
+| *new* | The shadow of u lies on the line of v. |
+| *new* | An arrow of length $0$ has no direction, so there is no shadow. |
+| *new* | There is no shadow because $u$ has length $0$. |
+| *new* | There is no shadow because the arrows are at a right angle. |
+| *new* | The shadow is less than $0.01$ long, because the arrows are nearly at a right angle. |
+| *new* | Shadow times length of $v$: $… \cdot … … …$.… |
+| *new* | The shadow points against $v$. |
+| *new* | Drag the two arrows to move the whole grid. |
+| *new* | A matrix with two rows and two columns moves every point of the plane. The point $(x, y)$ goes to $(ax + by, \; cx + dy)$. That is the matrix times the vector. |
+| *new* | The first column shows where arrow 1 ends. It started at $(1, 0)$. The second column shows where arrow 2 ends. It started at $(0, 1)$. The rest of the grid follows these two. |
+| *new* | Every area is multiplied by the same number, which is $ad - bc$ without its sign. If $ad - bc$ is negative, the letter F is seen from behind. If it is $0$, the whole grid falls onto one line or one point. |
+| *new* | A grid that the matrix has moved. Arrow 1 now ends at …, …, and arrow 2 at …, …. The old grid is faint behind it. |
+| *new* | The grid moves from its old place to the new one. |
+| *new* | The whole grid falls onto one …. |
+| *new* | Every area ……. |
+| *new* | keeps its size |
+| *new* | becomes $…$ times as large |
+| *new* | , and the grid is turned over |
+| *new* | Drag the point along the curve. The dots record its slope. |
+| *new* | The straight line touches the curve at the point and has the same slope there. The slope says how much the line rises on one step to the right. |
+| *new* | The blue line is this step, the run. The green line is the rise. The slope is the rise divided by the run. |
+| *new* | The green dots show the slope at every place where the point has been. Together they draw a new curve, the derivative. |
+| *new* | The curve is flat here. |
+| *new* | On one step to the right, the line … by $…$. |
+| *new* | The ball looks for a low place. Drag it, or change the learning rate. |
+| *new* | The ball looks only at the slope below it, and moves against it. The new place is $x - \eta \cdot f'(x)$. The learning rate $\eta$ decides how far one move goes. |
+| *new* | With a small learning rate the ball needs many moves. With a large one it jumps over the valley, and it can even leave the picture. |
+| *new* | A landscape with two valleys. The left one is deeper. The ball started at … and is now …. |
+| *new* | outside the picture |
+| *new* | The next move goes … because the curve … here. |
+| *new* | The ball jumped out of the picture because the learning rate is too large. |
+| *new* | The ball has not come to rest after $…$ moves. |
+| *new* | The ball rests in the deeper valley. |
+| *new* | The ball rests here, but the other valley is deeper. |
+| *new* | Drag the top or the side of the bell, or press Play to drop numbers. |
+| *new* | This is the normal distribution. The mean $\mu$ is the middle of the bell. The standard deviation $\sigma$ says how far the numbers spread around it. |
+| *new* | The coloured part goes from $\mu - \sigma$ to $\mu + \sigma$. About $68\%$ of all numbers lie there, for every mean and every standard deviation. |
+| *new* | The whole area below the curve is always $1$. That is why a wide bell is low, and a narrow bell is high. |
+| *new* | Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. The more numbers there are, the closer their share usually comes to $68\%$. |
+| *new* | Mean $\mu$ |
+| *new* | Spread $\sigma$ |
+| *new* | A bell curve with its top above …. The part from … to … is coloured. |
+| *new* | $…$ of these $…$ numbers lie …. |
+| *new* | About $68\%$ of the numbers lie …. |
+| *new* | Drag the bars up and down, and change the temperature. |
+| *new* | The height of each bar is a score. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share. |
+| *new* | The lower the temperature, the more the highest score gets. A high temperature makes the shares more equal. The shares are rounded, but together they are always exactly $1$. |
+| *new* | Four bars for the scores, and a strip that is divided among them: …. |
+| *new* | The largest share is … |
+| *new* | “…” gets … |
+| *new* | Equal scores get equal shares. |
+| *new* | A low temperature makes the largest share larger. |
+| *new* | A high temperature makes the shares more equal. |
+| *new* | The highest score gets the largest share. |
+| *new* | Tap a word on the left, or change the last word. |
+| *new* | In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects. |
+| *new* | A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded. |
+| *new* | With “lazy” the word “they” means the cats, and with “soft” it means the sofas. Attention lets a model find this out from the other words. |
+| *new* | The scores here were made up for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words. |
+| *new* | Lines from “…” to every word of the sentence “…”. …. |
+| *new* | “…” looks most at … |
+| *new* | It takes … of its information from …. |
+| *new* | each of them |
+| *new* | Tap a word at the bottom to add it, or a word at the top to change it. |
+| *new* | This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows four words and the full stop, and reads three of them at most. |
+| *new* | Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero. The lines show how much each word collects from itself and from the words before it, in two heads. |
+| *new* | The last word gives a score to each possible next word, and softmax turns the scores into chances. The numbers inside are not trained. They were chosen so that you can follow them. Large models work the same way, with billions of trained numbers. |
+| *new* | The text “…” runs through numbers, attention and a network to the chances of the next word: …. |
+| *new* | full stop |
+| *new* | The text “…”. |
+| *new* | No text yet |
+| *new* | Tap a word to start a new text. |
+| *new* | The text is …. Tap a word to start a new one. |
+| *new* | Most likely next word: … |
+| *new* | Its chance is …. Tap it to add it. |
 
 ### Number line under a sum
 
@@ -730,6 +839,8 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | …/course/goals |
 | *new* | …/course/map |
 | *new* | …/practice/mistakes |
+| *new* | …/bookmarks |
+| *new* | …/practice/topic/… |
 | *new* | …/repeat |
 | *new* | …/lab |
 | *new* | …/lab/… |
@@ -771,6 +882,10 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | needs before stuck difficult graph |
 | *new* | Attention formula |
 | *new* | whole finished |
+| *new* | Practice by topic |
+| *new* | practice questions exercise unit train |
+| *new* | Bookmarks |
+| *new* | saved favourites favorites marked star |
 | *new* | Lab: … |
 | *new* | play instrument try interactive |
 

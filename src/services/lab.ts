@@ -35,6 +35,8 @@ export interface Instrument {
     /** Milliseconds for each whole step. */
     readonly pace: number;
     readonly end: (values: Values) => number;
+    /** Where it begins. Without this, at 0. */
+    readonly from?: (values: Values) => number;
     /** What changes when it starts again. */
     readonly begin?: (values: Values) => Values;
     /** Where it stands after the learner moved something. */
@@ -44,8 +46,6 @@ export interface Instrument {
 export type InstrumentId = 'vectors' | 'matrices' | 'slopes' | 'gradient-descent' | 'distributions' | 'softmax' | 'attention' | 'transformer';
 
 const part = (id: string, label: string, min: number, max: number, initial: number, by = 0.5, step = 0.1): Part => ({ id, label, min, max, step, initial, by });
-/** A number as it is written in a sentence. */
-const near = (value: number) => `${isRounded(value) ? 'about ' : ''}$${formatNumber(value)}$`;
 const of = (values: Values, ...ids: readonly string[]) => ids.map(id => values[id] ?? 0);
 
 // ---- the mathematics
@@ -98,9 +98,11 @@ export function descent({ start = 0, rate = 0 }: Values): Descent {
 /** The height of the normal distribution. */
 export const bell = (x: number, mean: number, sd: number) => Math.exp(-(((x - mean) / sd) ** 2) / 2) / (sd * Math.sqrt(2 * Math.PI));
 
+/** Play drops this many numbers, and the next time as many again. */
 export const DROPS = 100;
+export const MOST_DROPS = 500;
 /** Random numbers from the normal distribution with mean 0 and spread 1. The same seed gives the same numbers. */
-export function draws(seed: number): readonly number[] {
+export function draws(seed: number, count = DROPS): readonly number[] {
   let state = seed * 2654435761;
   /** Between 0 and 1, never 0. The method is mulberry32. */
   const random = () => {
@@ -110,13 +112,15 @@ export function draws(seed: number): readonly number[] {
     return (((mixed ^ (mixed >>> 14)) >>> 0) + 0.5) / 4294967296;
   };
   // Box and Muller: two even random numbers give one from the bell.
-  return Array.from({ length: DROPS }, () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random()));
+  return Array.from({ length: count }, () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random()));
 }
 /** Numbers at most one spread away from the mean. */
 export const inside = (numbers: readonly number[]) => numbers.filter(number => Math.abs(number) <= 1).length;
 
-/** A share or a chance, always with two decimals, so that a column of them can be compared. */
-export const twoPlaces = (share: number) => share.toFixed(2);
+/** A share or a chance, always with two decimals, so that a column of them can be compared. Softmax never gives exactly 0 or 1. */
+export const twoPlaces = (share: number) => (share < 0.005 ? '<0.01' : share >= 0.995 && share < 1 ? '>0.99' : share.toFixed(2));
+/** The same in a sentence. */
+const aboutShare = (share: number) => (share < 0.005 ? 'less than 0.01' : share >= 0.995 && share < 1 ? 'more than 0.99' : `about ${share.toFixed(2)}`);
 
 /** Softmax. The largest score is taken out first, so that no power overflows. */
 export function shares(scores: readonly number[], temperature = 1): readonly number[] {
@@ -128,18 +132,31 @@ export function shares(scores: readonly number[], temperature = 1): readonly num
 export const ANIMALS = ['cat', 'dog', 'horse', 'fish'];
 export const animalShares = (values: Values) => shares(of(values, 's1', 's2', 's3', 's4'), values.temperature);
 
-/** The scores are chosen for this example, already divided by the root. A row belongs to the word that collects. */
-export const SENTENCE = ['The', 'cat', 'sleeps', 'because', 'it', 'is', 'tired'];
+/** One sentence with two endings. The last word decides what “they” means. */
+const ENDINGS = ['lazy', 'soft'];
+export const sentenceOf = ({ ending = 0 }: Values) => ['Cats', 'love', 'sofas', 'because', 'they', 'are', ENDINGS[ending]!];
+/** The scores are made up for this example, already divided by the root. A row belongs to the word that collects. */
 const SCORES = [
-  [1, 4, 1, 0, 0, 0, 0],
-  [2, 2, 3, 0, 0, 0, 2],
-  [0, 4, 1, 1, 1, 0, 2],
-  [0, 1, 3, 1, 0, 0, 3],
-  [1, 4, 1, 0, 2, 0, 2],
-  [0, 2, 0, 0, 3, 1, 3],
-  [0, 3, 1, 0, 3, 1, 1],
+  [
+    [2, 3, 1, 0, 0, 0, 2],
+    [4, 1, 3, 0, 0, 0, 0],
+    [1, 3, 2, 0, 0, 0, 0],
+    [0, 3, 0, 1, 0, 0, 3],
+    [4, 1, 1, 0, 2, 0, 2],
+    [0, 0, 0, 0, 3, 1, 3],
+    [4, 0, 0, 0, 3, 1, 1],
+  ],
+  [
+    [2, 3, 1, 0, 0, 0, 0],
+    [4, 1, 3, 0, 0, 0, 0],
+    [1, 3, 2, 0, 0, 0, 2],
+    [0, 3, 0, 1, 0, 0, 3],
+    [1, 1, 4, 0, 2, 0, 2],
+    [0, 0, 0, 0, 3, 1, 3],
+    [0, 0, 4, 0, 3, 1, 1],
+  ],
 ];
-export const wordShares = ({ word = 0 }: Values) => shares(SCORES[word]!);
+export const wordShares = ({ word = 0, ending = 0 }: Values) => shares(SCORES[ending]![word]!);
 
 /** The most tokens that the mini transformer can read. One more can be written. */
 const MOST_TOKENS = 3;
@@ -183,7 +200,10 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       if (!values.vx && !values.vy) return [result, 'An arrow of length $0$ has no direction, so there is no shadow.'];
       if (!values.ux && !values.uy) return [result, 'There is no shadow because $u$ has length $0$.'];
       if (Math.abs(score) < 1e-9) return [result, 'There is no shadow because the arrows are at a right angle.'];
-      return [result, `The shadow of $u$ is ${Math.abs(length) < 0.005 ? 'less than $0.01$' : near(Math.abs(length))} long and points ${score > 0 ? 'the same way as' : 'against'} $v$.`];
+      if (Math.abs(length) < 0.005) return [result, 'The shadow is less than $0.01$ long, because the arrows are nearly at a right angle.'];
+      const long = Math.hypot(values.vx!, values.vy!);
+      const isExact = ![length, long, score].some(isRounded);
+      return [result, `Shadow times length of $v$: $${formatNumber(length)} \\cdot ${formatNumber(long)} ${isExact ? '=' : '\\approx'} ${formatNumber(score)}$.${score < 0 ? ' The shadow points against $v$.' : ''}`];
     },
     demo: [{ ux: -2.5, uy: 3 }, { ux: 1.5, uy: 3.5 }],
   },
@@ -195,13 +215,13 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     hint: 'Drag the two arrows to move the whole grid.',
     how: [
       'A matrix with two rows and two columns moves every point of the plane. The point $(x, y)$ goes to $(ax + by, \\; cx + dy)$. That is the matrix times the vector.',
-      'The first column shows where the red arrow ends. It started at $(1, 0)$. The second column shows where the blue arrow ends. It started at $(0, 1)$. The rest of the grid follows these two.',
+      'The first column shows where arrow 1 ends. It started at $(1, 0)$. The second column shows where arrow 2 ends. It started at $(0, 1)$. The rest of the grid follows these two.',
       'Every area is multiplied by the same number, which is $ad - bc$ without its sign. If $ad - bc$ is negative, the letter F is seen from behind. If it is $0$, the whole grid falls onto one line or one point.',
     ],
     parts: [part('a', '$a$', -3, 3, 1.5), part('b', '$b$', -3, 3, -0.5), part('c', '$c$', -3, 3, 0.5), part('d', '$d$', -3, 3, 1.5)],
     state: { move: 1 },
     altText: ({ a = 0, b = 0, c = 0, d = 0 }) =>
-      `A grid that the matrix has moved. The first arrow now ends at ${formatNumber(a)}, ${formatNumber(c)}, and the second one at ${formatNumber(b)}, ${formatNumber(d)}. The old grid is faint behind it.`,
+      `A grid that the matrix has moved. Arrow 1 now ends at ${formatNumber(a)}, ${formatNumber(c)}, and arrow 2 at ${formatNumber(b)}, ${formatNumber(d)}. The old grid is faint behind it.`,
     says: values => {
       const [a, b, c, d] = of(values, 'a', 'b', 'c', 'd').map(value => formatNumber(value).replace('−', '-'));
       const result = `$\\begin{bmatrix} ${a} & ${b} \\\\ ${c} & ${d} \\end{bmatrix}$`;
@@ -215,16 +235,17 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
   {
     id: 'slopes',
     name: 'Slopes',
-    tint: 'level-2',
+    tint: 'lab-orange',
     lessonId: 'lesson.slope-at-a-place',
-    hint: 'Drag the point along the curve.',
+    hint: 'Drag the point along the curve. The dots record its slope.',
     how: [
       'The straight line touches the curve at the point and has the same slope there. The slope says how much the line rises on one step to the right.',
       'The blue line is this step, the run. The green line is the rise. The slope is the rise divided by the run.',
+      'The green dots show the slope at every place where the point has been. Together they draw a new curve, the derivative.',
       'On top of the hill and at the bottom of the valley the slope is $0$. The curve is $f(x) = \\frac{1}{3}x^3 - x$. One box is one unit.',
     ],
     parts: [part('x', '$x$', -2, 2, -1.6, 0.2)],
-    altText: ({ x = 0 }) => `A curve with a hill and a valley, and the straight line that touches it at x = ${formatNumber(x)}.`,
+    altText: ({ x = 0 }) => `A curve with a hill and a valley, and the straight line that touches it at x = ${formatNumber(x)}. Dots show the slope at every place where the point has been.`,
     says: ({ x = 0 }) => {
       const slope = cubicSlope(x);
       const result = `Slope $${formatNumber(slope)}$ at $x = ${formatNumber(x)}$`;
@@ -236,7 +257,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
   {
     id: 'gradient-descent',
     name: 'Gradient descent',
-    tint: 'level-6',
+    tint: 'lab-blue',
     lessonId: 'lesson.size-of-the-move',
     hint: 'The ball looks for a low place. Drag it, or change the learning rate.',
     how: [
@@ -273,7 +294,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       'This is the normal distribution. The mean $\\mu$ is the middle of the bell. The standard deviation $\\sigma$ says how far the numbers spread around it.',
       'The coloured part goes from $\\mu - \\sigma$ to $\\mu + \\sigma$. About $68\\%$ of all numbers lie there, for every mean and every standard deviation.',
       'The whole area below the curve is always $1$. That is why a wide bell is low, and a narrow bell is high.',
-      'Play draws $100$ random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. Their count changes each time, but it is usually near $68$.',
+      'Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. The more numbers there are, the closer their share usually comes to $68\\%$.',
     ],
     parts: [part('mean', 'Mean $\\mu$', -3, 3, 0), part('sd', 'Spread $\\sigma$', 0.5, 3, 1)],
     state: { seed: 1, drops: 0 },
@@ -281,9 +302,17 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     says: ({ mean = 0, sd = 1, seed = 1, drops = 0 }) => {
       const result = `Mean $\\mu = ${formatNumber(mean)}$, spread $\\sigma = ${formatNumber(sd)}$`;
       const range = `between $${formatNumber(mean - sd)}$ and $${formatNumber(mean + sd)}$`;
-      return [result, drops >= DROPS ? `$${inside(draws(seed))}$ of these $${DROPS}$ numbers lie ${range}.` : `About $68\\%$ of the numbers lie ${range}.`];
+      const count = Math.floor(drops);
+      return [result, count >= DROPS ? `$${inside(draws(seed, count))}$ of these $${count}$ numbers lie ${range}.` : `About $68\\%$ of the numbers lie ${range}.`];
     },
-    play: { key: 'drops', pace: 26, end: () => DROPS, begin: ({ seed = 1 }) => ({ seed: seed + 1 }), after: (_, { drops = 0 }) => (drops >= DROPS ? DROPS : 0) },
+    play: {
+      key: 'drops',
+      pace: 26,
+      from: ({ drops = 0 }) => (drops >= MOST_DROPS ? 0 : Math.floor(drops / DROPS) * DROPS),
+      end: ({ drops = 0 }) => (drops >= MOST_DROPS ? 0 : Math.floor(drops / DROPS) * DROPS) + DROPS,
+      begin: ({ seed = 1, drops = 0 }) => ({ seed: drops >= MOST_DROPS ? seed + 1 : seed }),
+      after: (_, { drops = 0 }) => Math.floor(drops / DROPS) * DROPS,
+    },
   },
   {
     id: 'softmax',
@@ -305,7 +334,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const isTied = all.filter(share => Math.abs(share - all[best]!) < 1e-9).length > 1;
       const { temperature = 1 } = values;
       return [
-        isTied ? `The largest share is ${near(all[best]!)}` : `“${ANIMALS[best]}” gets ${near(all[best]!)}`,
+        isTied ? `The largest share is ${aboutShare(all[best]!)}` : `“${ANIMALS[best]}” gets ${aboutShare(all[best]!)}`,
         isTied
           ? 'Equal scores get equal shares.'
           : temperature <= 0.5
@@ -322,30 +351,35 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Attention',
     tint: 'level-7',
     lessonId: 'lesson.shares-in-every-row',
-    hint: 'Tap a word on the left. The thickest line shows where it looks most.',
+    hint: 'Tap a word on the left, or change the last word.',
     how: [
       'In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects.',
       'A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded.',
+      'With “lazy” the word “they” means the cats, and with “soft” it means the sofas. Attention lets a model find this out from the other words.',
       'The scores here were made up for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words.',
     ],
     parts: [],
-    state: { word: 4 },
-    altText: values => `Lines from “${SENTENCE[values.word ?? 0]}” to every word of the sentence. ${wordShares(values).map((share, index) => `${SENTENCE[index]} ${twoPlaces(share)}`).join(', ')}.`,
+    state: { word: 4, ending: 0 },
+    altText: values =>
+      `Lines from “${sentenceOf(values)[values.word ?? 0]}” to every word of the sentence “${sentenceOf(values).join(' ')}”. ${wordShares(values)
+        .map((share, index) => `${sentenceOf(values)[index]} ${twoPlaces(share)}`)
+        .join(', ')}.`,
     says: values => {
       const all = wordShares(values);
       const best = largest(all);
-      const word = SENTENCE[values.word ?? 0];
-      const tied = SENTENCE.filter((_, index) => Math.abs(all[index]! - all[best]!) < 1e-9);
-      return [`“${word}” looks most at ${tied.map(name => `“${name}”`).join(' and ')}`, `It takes ${near(all[best]!)} of its information from ${tied.length > 1 ? 'each of them' : 'there'}.`];
+      const words = sentenceOf(values);
+      const word = words[values.word ?? 0];
+      const tied = words.filter((_, index) => Math.abs(all[index]! - all[best]!) < 1e-9);
+      return [`“${word}” looks most at ${tied.map(name => `“${name}”`).join(' and ')}`, `It takes ${aboutShare(all[best]!)} of its information from ${tied.length > 1 ? 'each of them' : 'there'}.`];
     },
-    demo: [{ word: 1 }, { word: 2 }, { word: 4 }],
+    demo: [{ ending: 1 }, { ending: 0 }],
   },
   {
     id: 'transformer',
     name: 'Mini transformer',
-    tint: 'level-6',
+    tint: 'lab-blue',
     lessonId: 'lesson.mini-transformer',
-    hint: 'Tap a word at the bottom to add it to the text.',
+    hint: 'Tap a word at the bottom to add it, or a word at the top to change it.',
     how: [
       'This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows four words and the full stop, and reads three of them at most.',
       'Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero. The lines show how much each word collects from itself and from the words before it, in two heads.',
@@ -368,9 +402,9 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const stage = STAGES[Math.floor(values.stage ?? 4)];
       if (stage) return stage;
       const best = largest(chances);
-      return [`Most likely next word: ${TOKENS[best] === '.' ? 'full stop' : TOKENS[best]}`, `Its chance is ${near(chances[best]!)}. Tap it to add it.`];
+      return [`Most likely next word: ${TOKENS[best] === '.' ? 'full stop' : TOKENS[best]}`, `Its chance is ${aboutShare(chances[best]!)}. Tap it to add it.`];
     },
-    play: { key: 'stage', pace: 1300, end: values => (chancesOf(textOf(values)) ? 4 : 0), after: () => 'play' },
+    play: { key: 'stage', pace: 1300, end: values => (chancesOf(textOf(values)) ? 4 : 0), after: moved => ('stage' in moved ? 4 : 'play') },
   },
 ];
 

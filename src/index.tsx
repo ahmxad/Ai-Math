@@ -8,6 +8,7 @@ import { curriculum } from './services/content.ts';
 import { newProgress } from './services/progress.ts';
 import { earnBadges } from './services/rewards.ts';
 import { changeStoredProgress, loadProgress, onResetElsewhere, resetStoredProgress } from './services/storage.ts';
+import { markStill } from './services/graphics.ts';
 import { applyTheme, savedTheme } from './services/theme.ts';
 import { CurriculumContext } from './state/curriculum.ts';
 import { stage } from './world/stage.ts';
@@ -15,6 +16,7 @@ import { createProgressState, ProgressContext, type ProgressChange } from './sta
 import { keepOffline } from './state/update.ts';
 
 applyTheme(savedTheme());
+markStill();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(savedTheme()));
 
 const App = createApp();

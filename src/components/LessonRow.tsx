@@ -26,6 +26,9 @@ export function LessonRow(props: { readonly lesson: LessonInfo; readonly href: s
           <Icon name={ICON[state()]} isOn={state() !== 'open'} />
         </span>
         <span class="flex-1 leading-snug">
+          <Show when={props.isNext}>
+            <span class="sr-only">Next lesson: </span>
+          </Show>
           <span class={{ 'font-bold': props.isNext }}>{props.lesson.metadata.title}</span>
           <span class="block text-base text-muted">
             {state() === 'skipped' && 'Optional. '}

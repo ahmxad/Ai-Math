@@ -29,8 +29,11 @@ export function savedGraphics(): Graphics {
 
 /** Whoever draws the glass listens here. */
 export const GRAPHICS_CHANGED = 'graphics-changed';
+/** Tells the CSS about "No motion". */
+export const markStill = () => document.documentElement.toggleAttribute('data-still', savedGraphics() === 'still');
 export function chooseGraphics(choice: Graphics): void {
   write(KEY, choice);
+  markStill();
   // Choosing "Automatic" again is also the way to have the device tested again.
   if (choice === 'auto') write(TOO_MUCH, '');
   window.dispatchEvent(new CustomEvent<Graphics>(GRAPHICS_CHANGED, { detail: choice }));

@@ -307,7 +307,11 @@ Decided while the user slept, always the braver choice that can be undone. All o
 - **The Lab shows all eight instruments, and each one fills the screen.** This takes back "The Lab opens with an instrument and not with a menu". The picture itself is the control. The exact values with minus and plus are behind
   "Numbers", and what an instrument means is behind "How it works", so that at most two sentences are visible.
 - **An instrument moves by itself once, until the first touch.** With "No motion", or when the device asks for less motion, it does not, and everything runs in whole steps. What it says always fits what it shows at that moment.
-- **The Lab shows its own small sentence and made-up scores in Attention, and says so.** The mini transformer is the one of level 6, with its real numbers.
+- **The Lab shows its own small sentence and made-up scores in Attention, and says so.** Its last word can be changed, and then “they” looks at another noun. The mini transformer is the one of level 6, with its real numbers.
+- **Five instruments were changed after two reviewers would not show them to a friend.** The point on the curve leaves its slopes behind as dots. Each Play adds 100 numbers to the pile below the bell, up to 500. The words of the sentence can be
+  changed in Attention and in the mini transformer. Vectors shows that the shadow times the length of $v$ is the dot product. The four shares of Softmax are plain text, because the fonts for formulas load later.
+- **On a screen less than 480 px high the Lab scrolls.** This is a phone on its side, or a laptop at 200 %. Everywhere else an instrument fits without scrolling.
+- **"No motion" in the settings now stops all motion of the app**, as the setting of the device does.
 - **The large formula stands only on Today and Course**, on the pages below Course and at the end of a lesson, where a piece lights up. Practice, Search, Settings and the map of ideas have none, so that their own content comes first. The page about
   a goal shows only the pieces that the goal needs. This takes back "Settings starts with the formula".
 - **Wide screens have their own layout.** From 768 px the tabs stand on the left, and pages use two to four columns. From 1024 px a lesson shows the picture on the left and the question on the right, and the page about a lesson keeps its glass in

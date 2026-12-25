@@ -53,6 +53,13 @@ export function Vectors(props: SceneProps) {
   const v = () => ground.at(props.shown.vx!, props.shown.vy!);
   const cast = () => shadow(props.shown);
   const foot = () => ground.at(cast().x, cast().y);
+  const isSquare = () => Math.abs(cast().score) < 1e-9 && (props.shown.ux! !== 0 || props.shown.uy! !== 0) && (props.shown.vx! !== 0 || props.shown.vy! !== 0);
+  /** The small square that marks a right angle. */
+  const corner = () => {
+    const [ux = 0, uy = 0, vx = 0, vy = 0] = [props.shown.ux, props.shown.uy, props.shown.vx, props.shown.vy];
+    const [a, b] = [0.6 / (Math.hypot(ux, uy) || 1), 0.6 / (Math.hypot(vx, vy) || 1)];
+    return `M${ground.at(ux * a, uy * a)}L${ground.at(ux * a + vx * b, uy * a + vy * b)}L${ground.at(vx * b, vy * b)}`;
+  };
   /** Each name stands beside its tip, on the side where the other arrow is not. */
   const name = (tip: Point, x: number, y: number, side: number): Point => {
     const length = Math.hypot(x, y) || 1;
@@ -87,13 +94,16 @@ export function Vectors(props: SceneProps) {
       }
     >
       <path d={gridPath(ground, SAME, 30)} stroke="var(--color-line)" />
-      <path d={`M0 ${zero()[1]}H${props.width + BEHIND}M${zero()[0]} 0V${props.height}`} stroke="var(--color-edge)" stroke-width="1.5" />
+      <path d={`M0 ${zero()[1]}H${props.width + BEHIND}M${zero()[0]} ${-BEHIND}V${props.height + BEHIND}`} stroke="var(--color-edge)" stroke-width="1.5" />
       {/* The light that falls, and the shadow. */}
       <polygon points={`${zero()} ${u()} ${foot()}`} fill="var(--color-ball)" opacity="0.14" />
       <line x1={u()[0]} y1={u()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-way)" stroke-width="2" stroke-dasharray="5 6" />
       <Beam from={zero()} to={v()} colour="var(--color-series-2)" />
       <line x1={zero()[0]} y1={zero()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-ink)" stroke-width="9" opacity="0.85" data-testid="shadow" />
       <Beam from={zero()} to={u()} colour="var(--color-series-1)" />
+      <Show when={isSquare()}>
+        <path d={corner()} fill="none" stroke="var(--color-ink)" stroke-width="2.5" data-testid="right-angle" />
+      </Show>
       <Knob x={v()[0]} y={v()[1]} isFresh={props.isFresh} />
       <Knob x={u()[0]} y={u()[1]} isFresh={props.isFresh} />
       <Show when={!props.isTile}>
@@ -153,6 +163,12 @@ export function Matrices(props: SceneProps) {
           <>
             <Beam from={ground.at(0, 0)} to={tip()} colour={`var(--color-series-${index + 1})`} />
             <Knob x={tip()[0]} y={tip()[1]} isFresh={props.isFresh} />
+            {/* Arrow 1 and arrow 2, so that nobody has to tell them apart by colour. */}
+            <Show when={!props.isTile}>
+              <text x={tip()[0]} y={tip()[1] + 5} class="lab-count">
+                {index + 1}
+              </text>
+            </Show>
           </>
         )}
       </For>

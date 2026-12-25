@@ -47,9 +47,16 @@ test.describe('a lesson on a laptop', () => {
 test('a lesson and a symbol stay under Bookmarks', async ({ page }) => {
   await page.goto('/course/vectors/arrows/one-of-many');
   await page.getByRole('button', { name: /^Bookmark/ }).tap();
-  await page.goto('/symbols?open=plus');
+  await page.getByRole('link', { name: 'Library' }).tap();
+  await page.getByRole('button', { name: 'plus sign' }).tap();
   await page.getByRole('dialog').getByRole('button', { name: /^Bookmark/ }).tap();
-  await page.goto('/bookmarks');
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).tap();
+  await page.getByRole('link', { name: 'Bookmarks' }).tap();
   await expect(page.getByRole('main')).toContainText('One of many');
   await expect(page.getByRole('main')).toContainText('plus sign');
+  // They are saved a moment later.
+  await expect(async () => {
+    await page.reload();
+    await expect(page.getByRole('main')).toContainText('plus sign', { timeout: 1500 });
+  }).toPass();
 });

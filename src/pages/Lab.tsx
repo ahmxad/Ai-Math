@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from '@solidjs/router';
-import { createEffect, createSignal, For, onSettled, Show, useContext } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import type { Component } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
 import { Distributions, GradientDescent, Slopes } from '../components/lab/curves.tsx';
@@ -10,7 +10,7 @@ import { RichText } from '../components/RichText.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { Title } from '../components/Title.tsx';
 import { savedGraphics } from '../services/graphics.ts';
-import { firstValues, INSTRUMENTS, textOf, withText, type Instrument, type InstrumentId, type Part } from '../services/lab.ts';
+import { firstValues, INSTRUMENTS, sentenceOf, textOf, withText, type Instrument, type InstrumentId, type Part } from '../services/lab.ts';
 import { links } from '../services/links.ts';
 import { formatNumber, type Values } from '../services/math.ts';
 import { speakText } from '../services/speech.ts';
@@ -50,7 +50,7 @@ export function Lab() {
                   <span class="relative min-h-14 flex-1 overflow-hidden">
                     <Scene width={300} height={210} shown={values} values={values} isTile />
                   </span>
-                  <span class="px-1.5 py-1 text-sm whitespace-nowrap leading-tight font-semibold tracking-tight min-[23rem]:px-2.5 min-[23rem]:py-1.5 min-[23rem]:text-base">
+                  <span class="px-1.5 py-1 text-sm leading-tight font-semibold tracking-tight min-[23rem]:px-2.5 min-[23rem]:py-1.5 min-[23rem]:text-base">
                     {instrument.name}
                   </span>
                 </a>
@@ -76,7 +76,7 @@ export function InstrumentPage() {
 /** Nothing moves by itself when the learner or the device asks for that. */
 const isCalm = () => savedGraphics() === 'still' || (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 /** Milliseconds in which the picture comes two thirds of the way to a new place. */
-const GLIDE = 60;
+const GLIDE = 35;
 const DEMO_GLIDE = 190;
 const DEMO_STEP = 850;
 /** A finger that comes this near to a whole number means the whole number. */
@@ -86,12 +86,6 @@ const SWIPE = 56;
 /** From which side the next instrument comes in. */
 let side: 'left' | 'right' | null = null;
 const [isExact, setExact] = createSignal(false);
-
-/** The nearest value that this part can have. */
-const snapTo = ({ parts }: Instrument, id: string, value: number) => {
-  const own = parts.find(part => part.id === id);
-  return own ? snap(value, own) : value;
-};
 
 function OneInstrument(props: { readonly instrument: Instrument }) {
   const { lessons } = useContext(CurriculumContext);
@@ -107,9 +101,11 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const values = (): Values => ({ ...firstValues(props.instrument), ...moved(), ...demo() });
   const calm = isCalm();
   const shown = (): Values => (calm ? values() : { ...values(), ...glided() });
+  /** The numbers at the end. While something runs, a screen reader hears nothing new. */
+  const settled = createMemo<Values>(before => (before && (isPlaying() || Object.keys(demo()).length > 0) ? before : values()));
   const lesson = () => lessons.find(({ id }) => id === props.instrument.lessonId);
   /** What the picture shows at this moment, while it still glides to its place. */
-  const seen = () => ({ ...values(), ...Object.fromEntries(props.instrument.parts.map(own => [own.id, snap(shown()[own.id]!, own)])) });
+  const seen = () => ({ ...values(), ...Object.fromEntries(props.instrument.parts.map(own => [own.id, Math.round(shown()[own.id]! * 100) / 100])) });
   const from = side;
   side = null;
 
@@ -127,7 +123,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
         const share = 1 - Math.exp(-Math.min(50, Math.max(0, now - before)) / (isDemo ? DEMO_GLIDE : GLIDE));
         before = now;
         at = Object.fromEntries(
-          Object.entries(target).map(([key, value]) => [key, Math.abs(value - at[key]!) < 0.002 ? value : at[key]! + (value - at[key]!) * share]),
+          Object.entries(target).map(([key, value]) => [key, Math.abs(value - at[key]!) < 0.015 ? value : at[key]! + (value - at[key]!) * share]),
         );
         setGlided(at);
         if (Object.entries(target).some(([key, value]) => at[key] !== value)) frame = requestAnimationFrame(step);
@@ -152,19 +148,21 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     if (!play) return;
     halt();
     if (play.begin) setMoved({ ...values(), ...play.begin(values()) });
+    const first = play.from?.(values()) ?? 0;
     const end = play.end(values());
     const set = (value: number) => setMoved(before => ({ ...before, [play.key]: value }));
-    set(0);
+    set(first);
     setPlaying(true);
     if (calm) {
       // Whole steps, without anything that glides.
-      for (let step = 1; step <= end; step++) timers.push(window.setTimeout(() => (set(step), step === end && setPlaying(false)), step * play.pace));
+      for (let step = first + 1; step <= end; step++)
+        timers.push(window.setTimeout(() => (set(step), step === end && setPlaying(false)), (step - first) * play.pace));
       return;
     }
     let start = 0;
     const step = (now: number) => {
       start ||= now;
-      const value = Math.min(end, (now - start) / play.pace);
+      const value = Math.min(end, first + (now - start) / play.pace);
       set(value);
       if (value < end) run = requestAnimationFrame(step);
       else setPlaying(false);
@@ -184,11 +182,14 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   });
 
   const move = (wanted: Values) => {
-    const { play: runs } = props.instrument;
+    const { parts, play: runs } = props.instrument;
     halt();
     setFresh(false);
     const clean = Object.fromEntries(
-      Object.entries(wanted).map(([id, value]) => [id, snapTo(props.instrument, id, Math.abs(value - Math.round(value)) < MAGNET ? Math.round(value) : value)]),
+      Object.entries(wanted).map(([id, value]) => {
+        const own = parts.find(part => part.id === id);
+        return [id, own ? snap(Math.abs(value - Math.round(value)) < MAGNET ? Math.round(value) : value, own) : value];
+      }),
     );
     const next = { ...values(), ...clean };
     const after = runs?.after(clean, next);
@@ -226,6 +227,11 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   };
 
   let picture!: HTMLDivElement;
+  let heading!: HTMLHeadingElement;
+  // The button to the next instrument disappeared with the page before.
+  onSettled(() => {
+    if (from) heading.focus();
+  });
   onSettled(() => {
     const measure = () => picture.clientWidth > 0 && setRoom({ width: picture.clientWidth, height: picture.clientHeight });
     measure();
@@ -250,7 +256,9 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
         <a href={links.lab} class="icon-button" aria-label="Back to Lab">
           <Icon name="back" />
         </a>
-        <h1 class="text-xl font-semibold">{props.instrument.name}</h1>
+        <h1 ref={element => (heading = element)} tabindex="-1" class="text-xl font-semibold">
+          {props.instrument.name}
+        </h1>
       </header>
       <main class={['lab-main', from && `lab-from-${from}`]} style={{ translate: `${pull()}px` }}>
         <div ref={element => (picture = element)} class="lab-picture">
@@ -261,8 +269,11 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
           <div class="lab-says" aria-hidden="true" data-testid="lab-words">
             <Words says={props.instrument.says(seen())} hint={isFresh() ? props.instrument.hint : undefined} />
           </div>
-          <div role={isFresh() ? undefined : 'status'} class="sr-only">
-            <Words says={props.instrument.says(values())} hint={isFresh() ? props.instrument.hint : undefined} />
+          <div role="status" class="sr-only">
+            <Words
+              says={props.instrument.says(settled())}
+              hint={isFresh() ? `${props.instrument.hint}${props.instrument.parts.length > 0 ? ' To set exact values, use Numbers.' : ''}` : undefined}
+            />
           </div>
           <Controls
             instrument={props.instrument}
@@ -271,11 +282,6 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
             onPlay={() => (isPlaying() ? halt() : (setFresh(false), play()))}
             onMove={move}
           />
-          <Show when={props.instrument.parts.length > 0 && isExact()}>
-            <div class="grid grid-cols-2 gap-x-3 px-3" role="group" aria-label="Exact numbers">
-              <For each={props.instrument.parts}>{part => <Stepper part={part} value={values()[part.id]!} onMove={move} />}</For>
-            </div>
-          </Show>
           <nav aria-label="Instrument" class="lab-bar">
             <button type="button" class="icon-button" aria-label={`Previous: ${beside(-1).name}`} onClick={() => go(-1)}>
               <span class="-scale-x-100">
@@ -294,6 +300,11 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
               <Icon name="right" />
             </button>
           </nav>
+          <Show when={props.instrument.parts.length > 0 && isExact()}>
+            <div class="grid grid-cols-2 gap-x-3 px-3" role="group" aria-label="Exact numbers">
+              <For each={props.instrument.parts}>{part => <Stepper part={part} value={values()[part.id]!} onMove={move} />}</For>
+            </div>
+          </Show>
         </div>
       </main>
       <Show when={isReading()}>
@@ -375,6 +386,11 @@ function Controls(props: {
       <Show when={props.instrument.id === 'softmax'}>
         <Slide id="temperature" name="Temperature" min={0.25} max={5} step={0.25} />
       </Show>
+      <Show when={props.instrument.id === 'attention'}>
+        <button type="button" class="button button-quiet min-h-11 px-4 py-1" onClick={() => props.onMove({ ending: 1 - props.values.ending! })}>
+          Change “{sentenceOf(props.values).at(-1)}” to “{sentenceOf({ ending: 1 - props.values.ending! }).at(-1)}”
+        </button>
+      </Show>
       <Show when={props.instrument.id === 'transformer'}>
         <Play />
         <button
@@ -404,19 +420,19 @@ function Stepper(props: { readonly part: Part; readonly value: number; readonly 
         type="button"
         class="icon-button"
         aria-label={`${speakText(props.part.label)}: less`}
-        disabled={props.value <= props.part.min}
+        aria-disabled={props.value <= props.part.min ? 'true' : undefined}
         onClick={() => step(-1)}
       >
         <Icon name="minus" />
       </button>
       <span class="text-base tabular-nums">
-        <RichText text={props.part.label} /> <strong>{formatNumber(props.value)}</strong>
+        <RichText text={props.part.label} /> <strong aria-live="polite">{formatNumber(props.value)}</strong>
       </span>
       <button
         type="button"
         class="icon-button"
         aria-label={`${speakText(props.part.label)}: more`}
-        disabled={props.value >= props.part.max}
+        aria-disabled={props.value >= props.part.max ? 'true' : undefined}
         onClick={() => step(1)}
       >
         <Icon name="plus" />

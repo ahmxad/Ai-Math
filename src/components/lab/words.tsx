@@ -5,8 +5,8 @@ import {
   chancesOf,
   INSTRUMENTS,
   isFinished,
-  SENTENCE,
   sentence,
+  sentenceOf,
   textOf,
   traceOf,
   twoPlaces,
@@ -89,6 +89,9 @@ export function Softmax(props: SceneProps) {
                   {ANIMALS[index()]}
                 </text>
                 <text x={middle(index())} y={floor() + 43} class="lab-number">
+                  <Show when={column() >= 88}>
+                    <tspan class="lab-part">share </tspan>
+                  </Show>
                   {twoPlaces(all()[index()]!)}
                 </text>
               </Show>
@@ -103,7 +106,8 @@ export function Softmax(props: SceneProps) {
 
 /** The sentence twice: on the left the word that looks, on the right the words that it looks at. */
 export function Attention(props: SceneProps) {
-  const row = () => props.height / SENTENCE.length;
+  const words = () => sentenceOf(props.values);
+  const row = () => props.height / words().length;
   const wide = () => Math.min(620, props.width);
   const from = () => (props.width - wide()) / 2 + (props.isTile ? 40 : 112);
   const to = () => (props.width + wide()) / 2 - (props.isTile ? 40 : 142);
@@ -117,25 +121,25 @@ export function Attention(props: SceneProps) {
       overlay={
         <div class="absolute inset-y-0 left-1/2 flex w-full max-w-155 -translate-x-1/2 justify-between px-3">
           <div class="grid" role="group" aria-label="Words of the sentence">
-            <For each={SENTENCE}>
+            <For each={words()} keyed={false}>
               {(word, index) => (
                 <button
                   type="button"
                   class="lab-token my-auto w-24"
-                  aria-pressed={chosen() === index() ? 'true' : 'false'}
-                  onClick={() => props.onMove?.({ word: index() })}
+                  aria-pressed={chosen() === index ? 'true' : 'false'}
+                  onClick={() => props.onMove?.({ word: index })}
                 >
-                  {word}
+                  {word()}
                 </button>
               )}
             </For>
           </div>
           <div class="grid w-30" aria-hidden="true">
-            <For each={SENTENCE}>
+            <For each={words()} keyed={false}>
               {(word, index) => (
-                <span class={['my-auto flex items-center justify-between', { 'font-bold': all()[index()] === Math.max(...all()) }]}>
-                  {word}
-                  <span class="text-base tabular-nums">{twoPlaces(all()[index()]!)}</span>
+                <span class={['my-auto flex items-center justify-between', { 'font-bold': all()[index] === Math.max(...all()) }]}>
+                  {word()}
+                  <span class="text-base tabular-nums">{twoPlaces(all()[index]!)}</span>
                 </span>
               )}
             </For>
@@ -143,22 +147,22 @@ export function Attention(props: SceneProps) {
         </div>
       }
     >
-      <For each={SENTENCE}>
+      <For each={words()} keyed={false}>
         {(_, index) => (
           <path
             class="lab-line"
             data-testid="share-line"
-            d={`M${from()} ${y(chosen())}C${(from() + to()) / 2} ${y(chosen())} ${(from() + to()) / 2} ${y(index())} ${to()} ${y(index())}`}
-            style={{ 'stroke-width': `${1.5 + 0.55 * row() * all()[index()]!}px`, opacity: `${0.35 + 0.65 * all()[index()]!}` }}
+            d={`M${from()} ${y(chosen())}C${(from() + to()) / 2} ${y(chosen())} ${(from() + to()) / 2} ${y(index)} ${to()} ${y(index)}`}
+            style={{ 'stroke-width': `${1.5 + 0.55 * row() * all()[index]!}px`, opacity: `${0.6 + 0.4 * all()[index]!}` }}
           />
         )}
       </For>
       <Show when={props.isTile}>
-        <For each={SENTENCE}>
+        <For each={words()} keyed={false}>
           {(_, index) => (
             <>
-              <circle cx={from()} cy={y(index())} r={index() === chosen() ? 9 : 5} fill={index() === chosen() ? 'var(--color-ball)' : 'var(--color-edge)'} />
-              <circle cx={to()} cy={y(index())} r={4 + 9 * all()[index()]!} fill="var(--tint)" />
+              <circle cx={from()} cy={y(index)} r={index === chosen() ? 9 : 5} fill={index === chosen() ? 'var(--color-ball)' : 'var(--color-edge)'} />
+              <circle cx={to()} cy={y(index)} r={4 + 9 * all()[index]!} fill="var(--tint)" />
             </>
           )}
         </For>
@@ -215,27 +219,48 @@ export function Transformer(props: SceneProps) {
   const stage = () => props.shown.stage!;
   /** How far a stage has come, from 0 to 1. */
   const come = (number: number) => (isFinished(text()) ? 1 : Math.min(1, Math.max(0, (stage() - number) * 1.6)));
-  const top = () => (props.isTile ? 12 : 62);
+  const top = () => (props.isTile ? 12 : 56);
   /** On the left there is room for the names of the parts. */
   const names = () => (props.isTile ? 0 : 76);
   const low = () => props.height - (props.isTile ? 8 : 58);
   const wide = () => Math.min(560, props.width);
   const left = () => (props.width - wide()) / 2;
-  const x = (place: number) => props.width / 2 + names() / 2 + ((place - ((run()?.words.length ?? 1) - 1) / 2) * (wide() - names() - 8)) / 3;
+  const x = (place: number) =>
+    props.width / 2 + names() / 2 - (props.isTile ? 0 : 5) + ((place - ((run()?.words.length ?? 1) - 1) / 2) * (wide() - names() - 8)) / 3;
   const y = (share: number) => top() + (low() - top()) * share;
-  const size = () => Math.min(28, (wide() - names()) / 3 / 4.6, (low() - top()) * 0.085);
+  const size = () => Math.min(28, (wide() - names()) / 3 / 4.9, (low() - top()) * 0.085);
   const bar = (index: number) => left() + ((index + 0.5) * wide()) / TOKENS.length;
   const best = () => (chances() ? chances()!.indexOf(Math.max(...chances()!)) : -1);
   const add = (index: number) => props.onMove?.(withText([...(isFinished(text()) ? [] : text()), TOKENS[index]!]));
+  /** The next word of the list takes its place, and everything below follows at once. */
+  const swap = (place: number) => {
+    const names = TOKENS.slice(0, -1);
+    const next = names[(names.indexOf(text()[place]!) + 1) % names.length]!;
+    props.onMove?.({ ...withText(text().map((word, index) => (index === place ? next : word))), stage: 4 });
+  };
   return (
     <Canvas
       scene={props}
       label={INSTRUMENTS[7]!.altText(props.values)}
       overlay={
         <>
-          <p class="absolute inset-x-0 top-2 px-3 text-center text-2xl font-semibold" data-testid="lab-text">
+          <p class="sr-only" data-testid="lab-text">
             {text().length > 0 ? `“${sentence(text())}”` : '…'}
           </p>
+          {/* Each word stands above its numbers. A tap changes it. */}
+          <For each={run()?.words ?? []} keyed={false}>
+            {(word, place) => (
+              <button
+                type="button"
+                class="lab-token absolute top-2 -translate-x-1/2 px-0"
+                style={{ left: `${x(place)}px`, width: `${Math.min(80, (wide() - names() - 8) / 3 - 4)}px` }}
+                aria-label={`Change “${word()}”, word ${place + 1}`}
+                onClick={() => swap(place)}
+              >
+                {word()}
+              </button>
+            )}
+          </For>
           <div class="absolute bottom-1 left-1/2 grid w-full max-w-140 -translate-x-1/2 grid-cols-5 gap-1.5 px-1.5" role="group" aria-label="Add a word">
             <For each={TOKENS}>
               {(token, index) => (
@@ -265,13 +290,6 @@ export function Transformer(props: SceneProps) {
                     </text>
                   )}
                 </For>
-                <For each={model.words} keyed={false}>
-                  {(word, place) => (
-                    <text x={x(place)} y={top()} text-anchor="middle">
-                      {word()}
-                    </text>
-                  )}
-                </For>
               </g>
             </Show>
             <For each={model.words} keyed={false}>
@@ -291,7 +309,7 @@ export function Transformer(props: SceneProps) {
                               stroke={number ? 'var(--color-series-4)' : 'var(--tint)'}
                               stroke-width={0.8 + 11 * head().rows[place]![source]!}
                               stroke-dasharray={`${come(1) * 600} 600`}
-                              opacity="0.7"
+                              opacity="0.9"
                             />
                           )}
                         </For>
@@ -316,7 +334,7 @@ export function Transformer(props: SceneProps) {
                     fill="none"
                     stroke="var(--color-way)"
                     stroke-width={0.8 + 8 * chance()}
-                    opacity="0.55"
+                    opacity="0.9"
                   />
                   <rect
                     x={bar(index) - 16}
@@ -324,6 +342,7 @@ export function Transformer(props: SceneProps) {
                     width="32"
                     height={chance() * come(3) * (y(1) - y(0.84)) + 1}
                     fill={index === best() ? 'var(--color-ball)' : 'var(--color-edge)'}
+                    stroke={index === best() ? 'var(--color-ball-edge)' : 'none'}
                   />
                   <Show when={!props.isTile}>
                     <text x={bar(index)} y={y(1) - chance() * come(3) * (y(1) - y(0.84)) - 5} class="lab-chance">
