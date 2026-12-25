@@ -15,7 +15,9 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Level 0 is approved by the user after the fixes of stage 5E, part D.** Do not start Level 1.
 - **Stage 5E is finished on the branch `stage-5e` and waits for the user** (2026-12-25), from `level-0-style`. Not merged, not pushed, not deployed. After the approval: merge it into `main`, push `main`, delete `stage-5e` and
   `level-0-style`, whose commits are all in it. Reasons: "Stage 5E" in [DECISIONS.md](DECISIONS.md). Checks, measurements and weak points: "Stage 5E: checks" below.
-- **Branches:** `main`, `level-0-style`, `stage-5e`, and `authoring-tools` with `authoring-tools-clean`. `level-0-style` stays until the user says otherwise.
+- **Asked and not answered yet** (2026-12-25): "Do you approve stage 5E, so that I merge `stage-5e` into `main`, push `main`, and delete the branches `stage-5e` and `level-0-style`?" The user is trying the app on the phone first. Do none of it before a clear yes.
+- **Branches:** `main`, `level-0-style`, `stage-5e`, and `authoring-tools` with `authoring-tools-clean`. On GitHub only `main` and `authoring-tools`. `level-0-style` stays until the user says otherwise. There is also an old, clean worktree
+  in `~/.cache/ai-math-e2e`, at a commit that is in `main`. It was left alone.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1847 steps. Six
@@ -51,9 +53,12 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 | One lesson after a change of its text | `npm run validate:content`, `npm run verify:answers`, `npm run check:methods`, `npm run check:reviews` |
 
 - A preview server on port 5190 was running on 2026-12-25 and serves `dist/`, so a new build is enough. "Found another Vite preview process" means that it still runs. After a restart of the laptop, start it again.
-- The links by USB (`adb reverse` for the app, `adb forward tcp:8022 tcp:8022` for `npm run remote`) are lost when the cable or `adb` restarts. Both were gone at the end of this session.
-- **A phone that had the app before opens its old copy first.** On 2026-12-25 the phone of the user still showed the first Lab, and so Softmax and the mini transformer seemed to be missing. The new version was loaded and waiting.
-  Close the other tabs, open Today and tap "Update now". The user has not said yet whether it worked. Before saying that the phone shows the new version, check it.
+- The links by USB (`adb reverse` for the app, `adb forward tcp:8022 tcp:8022` for `npm run remote`) are lost when the cable or `adb` restarts. Set them again.
+- **A phone that had the app before opens its old copy first.** Close the other tabs, open Today and tap "Update now". On 2026-12-25 the final build of stage 5E was opened on the phone of the user: it still showed the old copy, with the new
+  one loaded and waiting. The user knows about the button, but has not said that it worked. The new version has tabs such as "Numbers 13" under Library, Symbols. Before saying that the phone shows the new version, check it.
+- **If the phone does not answer** ("banner exchange" or UNREACHABLE) although `adb devices` shows it: its Terminal app may have been put to sleep, for example because Chrome was in front during a measurement. Bring it back with
+  `adb shell am start -n $(adb shell cmd package resolve-activity --brief com.android.virtualization.terminal | tail -1)`, wait 15 seconds and try `ssh pixel true`. Never measure in Chrome while tests run on the phone.
+- **A filter behind `npm run remote` hides its exit code.** Write `set -o pipefail` first, and believe a run only when its output shows the number of passed tests.
 
 ### Where things run
 
@@ -104,15 +109,35 @@ On 2026-12-25, the code of `aa833a5`. Only documents changed after it.
 **Reviews, all by fresh AI reviewers:** an art director, an accessibility reviewer and a beginner who explained each instrument from the screen only. Every High and Medium finding is fixed, and there was no Critical one.
 The beginner looked a second time: four of five points were solved. The fifth, why the mini transformer has two colours, got a new text after that. A test proves it for all 64 texts of three words, but no reviewer has read it.
 
-**The drag in the Lab**, on the phone at 120 frames a second: before, the ball was 26 to 57 pixels behind the finger (median) and stood still in 89 to 95 % of the frames. Now it is 0 and 0 %, at 115 to 118 frames a second. Measure with
-`node tools/stage-5e/lag.mjs phone --port=<port>`. A dotted line under the names cost a quarter of the frames in Matrices, so it is solid. On the laptop without its power cable, both versions reach only 30 to 60 frames a second.
+After the fixes, the art director and the accessibility reviewer did not look again. Tests, measurements and pictures cover their High and Medium findings.
+
+**The drag in the Lab**, on the phone at 120 frames a second, before → after. "Behind" is the median distance between ball and finger, "still" the share of frames in which the ball did not move.
+
+| Instrument | Behind, px | Still, % | Input delay, ms | Frames a second |
+|---|---|---|---|---|
+| Vectors | 54 → 0 | 95 → 0 | 5.4 → 2.1 | 118 → 115 |
+| Matrices | 26 → 0 | 93 → 0 | 2.5 → 3.0 | 118 → 117 |
+| Slopes | 42 → 0 | 89 → 0 | 2.2 → 7.7 | 118 → 118 |
+| Gradient descent | 57 → 0 | 94 → 0 | 8.7 → 3.9 | 119 → 117 |
+| Distributions | 36 → 0 | 94 → 0 | 4.9 → 7.3 | 117 → 117 |
+| Softmax | 52 → 0 | 95 → 0 | 6.2 → 7.0 | 118 → 118 |
+
+Attention answers a tap after 14 → 13 ms and the mini transformer after 17 → 17 ms. The delay changes by some milliseconds from run to run. A dotted line under the names cost a quarter of the frames in Matrices, so it is solid.
+
+To measure again: `npm run build`, `node tools/stage-5c/serve.mjs dist 5193`, unlock the phone, then `node tools/stage-5e/lag.mjs phone --port=5193`, or `laptop` in place of `phone`. It takes about 50 seconds.
 
 **Weak or not tested**
 
+- **Mini transformer:** the beginner could only repeat what its two middle steps, attention and network, do. The network was clear after a new text. The new text about the two colours was read by no reviewer.
+- **The laptop was not measured on its power cable with the final version.** On the cable, right after the lag fix (`c610e90`), it drew 54 to 60 frames a second and the ball was 0 px behind (before 36 to 65). On battery, the final version drew
+  36 to 60, and the old build 30 to 58 in the three instruments that were compared. The ball stayed below the pointer.
 - No real screen reader, Safari, Firefox, iPhone or weak phone. Forced colours were only emulated.
-- `lab.spec.ts`, "its words fit the picture", can fail on a hot or busy phone: it looks for 4.5 seconds, and a slow start uses them up.
-- Low, open: a search for "μ" shows "times" first; at a dot product of 0 the calculation is not shown; with letters of 200 % the names inside a picture stay at 18 pixels.
-- Levels 1 to 7 still say "the number on top" and "take away".
+- `lab.spec.ts`, "its words fit the picture", failed once on the slow dev server of the phone. It looks for 4.5 seconds, and a slow start uses them up. It passed in four repeats and in the final run.
+- Low, open: a search for "μ" shows "times" first; at a dot product of 0 the calculation is not shown; "head" is only a name for a beginner; in Gradient descent nothing shows that the row of part names goes on; with letters of 200 % the names
+  inside a picture stay at 18 pixels.
+- Levels 1 to 7 still say "the number on top" and "take away", and have the old style.
+
+**Added beyond the order:** the word *base*, the split Fractions screen, a better sharing picture, the reason in a feedback may be missing, "Continue with level N", "Current level", signs in the symbol search, and large letters.
 
 **Only on this laptop, not in Git:** `reports/5e/`: all eight themes, the Lab, the level page and the Library on phone and laptop. `tools/stage-5e/`: `lag.mjs` (the drag), `shots.mjs` (pictures; use one size at a time), `cut.ts` (texts that
 are cut off), `large.ts` (large letters).
