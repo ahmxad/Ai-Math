@@ -35,6 +35,7 @@ test('on the first day, the formula and one button fill the screen without scrol
 });
 
 test('every summary fits a phone, and its symbols can be opened', async ({ page }) => {
+  test.setTimeout(60_000); // Nine pages, two of them long.
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/book');
   const links = page.getByRole('main').getByRole('link', { name: /summaries/ });

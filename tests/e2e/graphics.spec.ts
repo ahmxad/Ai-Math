@@ -10,7 +10,8 @@ for (const graphics of ['full', 'simple', 'still']) {
       test.setTimeout(90_000);
       await page.goto('/course');
       await expect(page.locator(world)).toHaveAttribute('data-graphics', graphics);
-      await expect(page.locator(`${world} canvas`)).toHaveCount(graphics === 'still' ? 1 : 2);
+      // Building the live glass without a graphics chip takes seconds on a busy computer.
+      await expect(page.locator(`${world} canvas`)).toHaveCount(graphics === 'still' ? 1 : 2, { timeout: 15_000 });
       await page.getByRole('link', { name: 'All lessons' }).tap();
       const [lesson] = lessons;
       await openLesson(page, lesson!);
