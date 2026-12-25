@@ -13,12 +13,8 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
 - **Level 0 is approved by the user after the fixes of stage 5E, part D.** Do not start Level 1.
-- **Stage 5E is in progress** on the branch `stage-5e`, from `level-0-style`. Do not merge, push or deploy: the user reads the result first. Reasons: "Stage 5E" in [DECISIONS.md](DECISIONS.md).
-  - Done and committed: the lag of the Lab (A), its explanations (B), themes, level page, symbol tabs and Continue (C), the texts of Level 0 with the four accessibility fixes (D).
-  - Gate of Level 0, on `d3f7db4`: solver and examiner have read all changed questions (188 to 192), no Critical, High or Medium is open. Six questions got clearer hints after that.
-  - **Next, in this order:** (1) a solver and an examiner for these six: decimal-times 10, root 4 and 9, part-of 10, review-numbers 3, sharing 7. (2) A beginner for all changed texts, `npm run check:reviews` lists them.
-    (3) Fresh reviewers for the Lab, themes, level page and Library: art director, accessibility, and a beginner who explains each instrument in their own words from the screen only. Fix every Critical, High and Medium.
-    (4) On the final version: full check and all browser tests on the phone, Lean on the laptop, the lag measured again with `tools/stage-5e/lag.mjs`. (5) SCREENS.md (Lab, level, symbols), LESSON-STYLE-REVIEW-0.md (still has the old titles), the gate table below, then the report with the pictures.
+- **Stage 5E is finished on the branch `stage-5e` and waits for the user** (2026-12-25), from `level-0-style`. Not merged, not pushed, not deployed. After the approval: merge it into `main`, push `main`, delete `stage-5e` and
+  `level-0-style`, whose commits are all in it. Reasons: "Stage 5E" in [DECISIONS.md](DECISIONS.md). Checks, measurements and weak points: "Stage 5E: checks" below.
 - **Branches:** `main`, `level-0-style`, `stage-5e`, and `authoring-tools` with `authoring-tools-clean`. `level-0-style` stays until the user says otherwise.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
@@ -95,32 +91,49 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
 
+## Stage 5E: checks
+
+On 2026-12-25, the code of `aa833a5`. Only documents changed after it.
+
+| Check | Machine | Result |
+|---|---|---|
+| `npm run check -- --skip=verify:lean` | Phone | 9 of 9 passed: 706 tests, 793 answers, no review missing |
+| All browser tests | Phone | 363 of 363 passed in 18 minutes |
+| `npm run verify:lean` | Laptop | 24 claims accepted |
+
+**Reviews, all by fresh AI reviewers:** an art director, an accessibility reviewer and a beginner who explained each instrument from the screen only. Every High and Medium finding is fixed, and there was no Critical one.
+The beginner looked a second time: four of five points were solved. The fifth, why the mini transformer has two colours, got a new text after that. A test proves it for all 64 texts of three words, but no reviewer has read it.
+
+**The drag in the Lab**, on the phone at 120 frames a second: before, the ball was 26 to 57 pixels behind the finger (median) and stood still in 89 to 95 % of the frames. Now it is 0 and 0 %, at 115 to 118 frames a second. Measure with
+`node tools/stage-5e/lag.mjs phone --port=<port>`. A dotted line under the names cost a quarter of the frames in Matrices, so it is solid. On the laptop without its power cable, both versions reach only 30 to 60 frames a second.
+
+**Weak or not tested**
+
+- No real screen reader, Safari, Firefox, iPhone or weak phone. Forced colours were only emulated.
+- `lab.spec.ts`, "its words fit the picture", can fail on a hot or busy phone: it looks for 4.5 seconds, and a slow start uses them up.
+- Low, open: a search for "μ" shows "times" first; at a dot product of 0 the calculation is not shown; with letters of 200 % the names inside a picture stay at 18 pixels.
+- Levels 1 to 7 still say "the number on top" and "take away".
+
+**Only on this laptop, not in Git:** `reports/5e/`: all eight themes, the Lab, the level page and the Library on phone and laptop. `tools/stage-5e/`: `lag.mjs` (the drag), `shots.mjs` (pictures; use one size at a time), `cut.ts` (texts that
+are cut off), `large.ts` (large letters).
+
 ## Level 0 in the new style: the gate
 
-On 2026-12-25, the lessons of `4dee8de`. Only documents and review records changed after it.
+On 2026-12-25, the lessons of `69ee521`. Only the Lab, the pages and documents changed after it.
 
 | | Row of the gate | Evidence |
 |---|---|---|
-| 1 | Answers and rules | `validate:content` passed, `verify:answers` 793 answers |
-| 2 | Solver | All 115 questions solved, the changed ones again in 5 rounds. Every answer matches the key (169, 174, 176, 179, 182, 185) |
-| 3 | Beginner | All 24 lessons, then every changed text. No High in any round, the last ones without a Medium (172, 173, 178, 180, 183, 187) |
-| 4 | Examiner | First round: 1 Critical, 1 High, 27 Medium. All fixed, and none open after the last round (170, 171, 175, 177, 181, 184, 186) |
-| 5 | Pictures | Every step seen at 390 px, light and dark, and the 17 lessons changed last photographed again |
+| 1 | Answers and rules | `validate:content` passed, 317 files; `verify:answers` 793 answers |
+| 2 | Solver | All changed questions of 28 lessons solved. Every answer matches the key |
+| 3 | Beginner | Every changed text. Never stuck; 3 Medium, all fixed, and nothing in Level 0 in the last round |
+| 4 | Examiner | No Critical and no High; 8 Medium, all fixed, and nothing in the last round |
+| 5 | Pictures | Every step seen at 390 px, light and dark |
 | 6 | Wrong methods | `check:methods`: 12567 tried on 890 questions, none gives a right answer |
-| 7 | Reviews | `check:reviews`: 0 missing |
+| 7 | Reviews | `check:reviews`: 0 missing. This round is 188 to 198 in [reviews](reviews/README.md), the one before 169 to 187 |
 
-The numbers in brackets are the files in [reviews](reviews/README.md). All reviewers are fresh AI reviewers. Phone: 9 of 9 checks, 690 tests, 340 of 340 browser tests in 20 minutes. Laptop: Lean, 24 claims.
+All reviewers are fresh AI reviewers. Compared with `main`, the steps are about 20 % longer and the feedback about 15 % (before this stage 26 % and 31 %).
 
-**Open in Level 0**
-
-- One Medium: the picture of `part-of`, step 3, shows twelve dots in rows of five, although the question asks for three equal groups. It is an old picture, and only texts were to change.
-- Low, from the last beginner: `root` 10 does not say how a score and a share differ, `power-moves` 4 does not write out the twos in the formula, `decimal-times` 7 does not count the places in its example, and
-  `close-enough` 6 does not say why it is 2.0 and not 2.
-- A few screens have 71 to 75 words, because an explanation would have lost its reason.
-- The summaries of Level 0 in the Library still have the old wording. They were not part of the order.
-
-- `which-power` in Level 1 still says "minus four" where Level 0 now says "negative four". Change it when Level 1 is approved.
-- The empty number lines above some questions, for example `very-big-very-small` 7, give no help. They are old pictures.
+**For Level 1:** `which-power` still says "minus four" where Level 0 says "negative four", and its last page has a Medium about "same chance". A few Low ones are in the help of `the-number-e`, `which-power` and the logarithm.
 
 **Only on this laptop, not in Git:** `reports/level-0-style/`, every step in light and dark. `tools/stage-5c/level0_doc.py` writes LESSON-STYLE-REVIEW-0.md again. `tools/stage-5c/level-texts/` has the helpers for the next level:
 `apply.py` puts drafts from a folder `new` beside it (`<slug>.txt`, a line is path, tab, text) into the lessons, `draft-words.py` lists drafts with more than 70 words, `cmp.py <file> <folder>` compares a solver's answers with the key, and
@@ -204,7 +217,7 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 
 **Weak**
 
-2. 175 lessons still have the old style. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
+2. The lessons of levels 1 to 7 still have the old style, except those of 5C. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
 3. The texts of the symbol help sound stiff in places, such as "The small T is no power". They belong to lessons, so they were not changed.
 4. In `why-the-root`, step 9 uses the numbers 16 and 64, whose roots the picture of step 2 shows. The numbers were to stay.
 5. Solved in 5D: after a wrong answer the question stays below the bar.
@@ -216,7 +229,7 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 11. Close up, the painted and the live glass still differ a little in texture, not in brightness. The numbers are in [design/LIGHT.md](design/LIGHT.md).
 12. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
 
-**For the user to decide:** night is the default, and Simple keeps all 1846 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
+**For the user to decide:** night is the default, and Simple keeps all 1847 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
 **The phone runs the browser tests again.** On the morning of 2026-12-25 its Linux machine stopped answering twice while browsers ran in it. After that, two full runs went through. If it happens again, use the
 laptop with one worker.
