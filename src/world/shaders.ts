@@ -30,9 +30,9 @@ mat3 turn(vec3 x,float a){ float c=cos(a),s=sin(a); vec3 t=(1.-c)*x; return mat3
 /** `v` holds x, y, z in units of 1/12000, and the number of the shard. */
 export const GLASS_VERTEX = `${HEAD}${SHARD}
 in vec4 v; uniform vec3 LAMP; uniform float WALL, CAST;
-out vec3 at, own; flat out vec4 how; flat out int me; flat out vec2 slope;
+out vec3 at, own; flat out vec4 how; flat out int me; flat out vec2 slope; flat out float seed;
 void main(){
-  me=int(v.w+.5); vec4 h=home(me); how=state(me);
+  me=int(v.w+.5); vec4 h=home(me); how=state(me); seed=h.w;
   // A letter throws one shadow, although its pieces hang at different depths.
   if(CAST>.5) h.z=1.; float size; vec3 p=placed(me,h,how,size); vec4 d=drift(me);
   slope=vec2(dot(vec2(d.w,wide(me).w),vec2(-.5,.86)),gone(h));
@@ -45,14 +45,14 @@ void main(){
 }`;
 
 export const GLASS_FRAGMENT = `${HEAD}
-in vec3 at, own; flat in vec4 how; flat in int me; flat in vec2 slope; uniform sampler2D HOME, BEHIND; uniform vec3 A, C, LAMP; uniform vec2 R; uniform float DAY, RICH, T, HEAT; uniform vec4 FIRE; uniform vec3 QUIET; uniform vec3 TINT[8]; uniform vec3 FLASH[8]; out vec4 o;
+in vec3 at, own; flat in vec4 how; flat in int me; flat in vec2 slope; flat in float seed; uniform sampler2D HOME, BEHIND; uniform vec3 A, C, LAMP; uniform vec2 R; uniform float DAY, RICH, T, HEAT; uniform vec4 FIRE; uniform vec3 QUIET; uniform vec3 TINT[8]; uniform vec3 FLASH[8]; out vec4 o;
 float hash(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 room(vec3 r){ // what the glass reflects: two long lamps and a cold sky
   float a=smoothstep(.10,.0,abs(r.x*.8+r.y*.35-.42)),b=smoothstep(.05,.0,abs(r.y*.9-r.x*.3+.55));
   return vec3(1.,.93,.80)*a*1.5+vec3(.62,.86,1.)*b*.9+vec3(.10,.16,.19)*smoothstep(-.3,1.,r.y); }
 void main(){
-  int level=int(how.w*255.+.5); vec3 tint=TINT[level], flash=FLASH[level]; float h=hash(float(me)+.5), lit=how.x, near=how.y;
-  tint=pow(tint,vec3(1.+(h-.5)*.7)); tint=mix(tint,tint.brg,.10*(hash(float(me)+7.3)-.5)+.02);
+  int level=int(how.w*255.+.5); vec3 tint=TINT[level], flash=FLASH[level]; float h=seed, lit=how.x, near=how.y;
+  tint=pow(tint,vec3(1.+(h-.5)*.7)); tint=max(mix(tint,tint.brg,.10*(fract(h*7.13)-.5)+.02),0.);
   vec3 n=normalize(cross(dFdx(at),dFdy(at))); if(n.z<0.) n=-n;
   // The slanted sides, seen from the piece itself: a piece that has turned away still has a face.
   float face=smoothstep(.82,.985,abs(normalize(cross(dFdx(own),dFdy(own))).z)); float rim=1.-face;

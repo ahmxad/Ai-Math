@@ -72,8 +72,8 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
     .filter(({ x, y, unit, distance }) => distance > 0.05 && x > -unit * 0.1 && y > -unit * 0.1 && x < screen.width + unit * 0.1 && y < screen.height + unit * 0.1)
     .sort((a, b) => b.distance - a.distance);
   type Seen = (typeof seen)[number];
-  const outline = (to: CanvasPath, { shard: { corners }, x, y, unit }: Seen, size = 0.965 + 0.03 * far, dx = 0, dy = 0) => {
-    for (let i = 0; i < corners.length; i += 2) to[i ? 'lineTo' : 'moveTo'](x + dx + corners[i]! * unit * size, y + dy - corners[i + 1]! * unit * size);
+  const outline = (to: CanvasPath, { shard: { corners }, x, y, unit }: Seen, size = 0.965 + 0.03 * far) => {
+    for (let i = 0; i < corners.length; i += 2) to[i ? 'lineTo' : 'moveTo'](x + corners[i]! * unit * size, y - corners[i + 1]! * unit * size);
     to.closePath();
   };
   /** Shapes of one tone are drawn in one go. That is what makes a page change quick on a weak phone. */
@@ -91,6 +91,27 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
     return path;
   };
 
+  /** Where the light is, in the space of the shader, with the distance of the eye as the unit. */
+  const middle = half(screen);
+  const place = (x: number, y: number, distance: number): Vec => [
+    (((x - screen.width / 2) / middle - pose.shift[0]) * distance) / FOCUS,
+    (((screen.height / 2 - y) / middle - pose.shift[1]) * distance) / FOCUS,
+    1 - distance,
+  ];
+  const light: Vec = isDay ? [-0.62, 0.95, 1.9] : lamp ? place(lamp.x, lamp.y, 0.58) : place(screen.width / 2 - 0.45 * middle, screen.height / 2 - 0.9 * middle, 0.58);
+  /** Where the light throws a point of the formula: on a wall behind it, as in the shader. */
+  const wall = isDay ? -0.24 + 0.15 * Math.min(1, pose.spot[2] / 1.4) : -0.75;
+  const spread = (wall - light[2]) / -light[2];
+  const onWall = spread / (1 - wall);
+  const thrownTo = ([x, y]: readonly [number, number]): readonly [number, number] => {
+    const at = place(x, y, 1);
+    const reach = (middle * FOCUS) / (1 - wall);
+    return [
+      screen.width / 2 + middle * pose.shift[0] + (light[0] + (at[0] - light[0]) * spread) * reach,
+      screen.height / 2 - middle * pose.shift[1] - (light[1] + (at[1] - light[1]) * spread) * reach,
+    ];
+  };
+
   // The light that the glass throws, and by day its shadow.
   const small = () => {
     const own = document.createElement('canvas');
@@ -101,26 +122,36 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
   const [thrown, blurred] = [small(), small()];
   if (thrown && blurred) {
     thrown.setTransform(1 / SOFT, 0, 0, 1 / SOFT, 0, 0);
-    if (isDay) {
-      thrown.fillStyle = '#fff';
-      thrown.fillRect(0, 0, screen.width, screen.height);
-    }
+    thrown.fillStyle = isDay ? '#fff' : '#000';
+    thrown.fillRect(0, 0, screen.width, screen.height);
     const tones = new Map<string, Path2D>();
     for (const shard of seen) {
       const strength = shard.lit * (0.25 + 0.75 * shard.near);
       if (!isDay && strength < 0.05) continue;
       const tint = tints[shard.level]!;
-      const tone = isDay ? css(mix(mix(WHITE, [0.9, 0.925, 0.93], 0.4 + 0.6 * shard.near), mix(tint, WHITE, 0.3), strength)) : css(tint, strength);
-      outline(toneOf(tones, tone), shard, isDay ? 1.05 : 1.2, isDay ? shard.unit * 0.055 : 0, isDay ? shard.unit * 0.085 : 0);
+      const tone = isDay ? css(mix(mix(WHITE, [0.9, 0.925, 0.93], 0.4 + 0.6 * shard.near), mix(WHITE, power(tint, 0.72), 0.8), strength)) : css(tint, strength);
+      const [x, y] = thrownTo([shard.x, shard.y]);
+      outline(toneOf(tones, tone), { ...shard, x, y, unit: shard.unit * onWall }, 1.05);
     }
     fill(thrown, tones);
     c.imageSmoothingQuality = 'high';
-    c.globalCompositeOperation = isDay ? 'multiply' : 'lighter';
     // A small blur and a wide one, in pixels of the small picture.
-    for (const [size, alpha] of isDay ? ([[1.2, 0.62 - 0.36 * far], [3, 0.55 - 0.25 * far]] as const) : ([[1.2, (isRich ? 0.2 + 0.06 * heat : 0) + 0.3 * (1 - far)], [5, (isRich ? 0.2 + 0.3 * heat : 0) + 0.25 * (1 - far)]] as const)) {
+    const layers = isDay
+      ? ([[0.5 + 0.7 * far, 0.85 - 0.59 * far, 'multiply'], [3, 0.55 - 0.25 * far, 'multiply']] as const)
+      : ([[5, 1 - far, 'sky'], [1.2, 0.07 * (1 - far), 'lighter'], [5, 0.09 * (1 - far), 'lighter']] as const);
+    for (const [size, alpha, way] of layers) {
+      if (alpha === 0) continue;
       blurred.filter = `blur(${size}px)`;
       blurred.clearRect(0, 0, screen.width, screen.height);
       blurred.drawImage(thrown.canvas, 0, 0);
+      if (way === 'sky') {
+        // The gas shines where the light meets it.
+        blurred.filter = 'none';
+        blurred.globalCompositeOperation = 'multiply';
+        blurred.drawImage(canvas, 0, 0, blurred.canvas.width, blurred.canvas.height);
+        blurred.globalCompositeOperation = 'source-over';
+      }
+      c.globalCompositeOperation = way === 'sky' ? 'lighter' : way;
       c.globalAlpha = alpha;
       c.drawImage(blurred.canvas, 0, 0, screen.width, screen.height);
     }
@@ -133,6 +164,30 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
   const isFar = far > 0.7;
   const step = (value: number, size: number) => (isFar ? Math.round(value / size) * size : value);
   const letters = new Map<string, Path2D>();
+  /** The tone of lit glass close up: the calculation of the shader for the middle of a piece. */
+  const closeUp = ({ x, y, distance, slope }: Seen, seed: number, tint: Vec): Vec => {
+    const at = place(x, y, distance);
+    const away = Math.hypot(light[0] - at[0], light[1] - at[1], light[2] - at[2]);
+    const through = 0.5 + (0.5 * (light[2] - at[2])) / away;
+    if (isDay) {
+      const pane = times(power(tint, 1.05 + 0.35 * seed - 0.15 * slope), 0.92 + 0.3 * through);
+      return [0, 1, 2].map(k => pane[k]! + 0.12 * tint[k]! ** 2) as unknown as Vec;
+    }
+    const near = 1 / (1 + 1.9 * away * away);
+    const glow = near / (1 + 0.9 * near);
+    const core = (0.52 + 0.48 * through) * 0.9;
+    const pale = mix(tint, WHITE, 0.35);
+    const own = [0, 1, 2].map(k => {
+      const thrown = tint[k]! * (0.16 + (0.42 + 0.62 * glow) * core) + pale[k]! * core ** 6 * glow * 0.34;
+      return thrown * (0.78 + 0.44 * seed) * 0.74 + tint[k]! * ((0.26 + 0.2 * seed) * 0.8 + (0.12 + 0.55 * core * core) * heat * 0.35);
+    }) as unknown as Vec;
+    // The lamp is reflected where it stands in front of the glass.
+    const seen = Math.hypot(at[0], at[1], distance);
+    const spark = Math.max(0, ((light[0] - at[0]) * at[0] + (light[1] - at[1]) * at[1] + (light[2] - at[2]) * distance) / (away * seen)) ** 38 * (0.35 + 0.9 * glow);
+    const shown = power(times(own, 1 / Math.max(1, ...own)), 1 + 0.75 * seed).map((v, k) => v * 1.12 + 0.14 * slope + spark * [1, 0.95, 0.85][k]!) as unknown as Vec;
+    const most = Math.max(...shown, 0.001);
+    return times(shown, 1 + ((1 - Math.exp(-1.7 * most)) / most - 1) * smooth(0.6, 1.1, most));
+  };
   for (const shard of seen) {
     const { lit, near, mark, x, y, unit, level } = shard;
     const [seed, slope] = [step(shard.seed, 0.25), step(shard.slope, 0.4)];
@@ -164,21 +219,43 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
       continue;
     }
     // Every pane is cut from another part of the sheet: some are deep, some are pale. The upper edge of a letter catches the light, its lower edge lies in the shade.
-    const deep = power(tint, isDay ? 1.2 + 0.35 * seed - (0.15 + 0.55 * far) * slope + (1 - far) * (0.2 + 0.9 * seed) : 1.2 * (0.86 + 0.62 * seed - 0.3 * slope) - 0.25 * (1 - far));
-    const own = mix(times(deep, isDay ? 1.02 + 0.08 * slope : 0.94 - 0.4 * Math.max(0, -slope) * far + 0.3 * heat), WHITE, (isDay ? 0.05 : 0.3 * Math.max(0, slope) ** 1.5) * far + mark * 0.3);
+    const deep = power(tint, isDay ? 1.2 + 0.35 * seed - 0.7 * slope : 1.2 * (0.86 + 0.62 * seed - 0.3 * slope));
+    const calm = mix(times(deep, isDay ? 1.02 + 0.08 * slope : 0.94 - 0.4 * Math.max(0, -slope) * far + 0.3 * heat), WHITE, (isDay ? 0.05 : 0.3 * Math.max(0, slope) ** 1.5) * far + mark * 0.3);
     if (isFar) {
-      draw(css(own, show), '', 0);
+      draw(css(calm, show), '', 0);
       continue;
     }
+    const cut = power(tint, 1 + (seed - 0.5) * 0.7);
+    const own = mix(closeUp(shard, seed, mix(cut, [cut[2], cut[0], cut[1]], 0.1 * (((seed * 7.13) % 1) - 0.5) + 0.02).map(v => Math.max(0, v)) as unknown as Vec), calm, far);
     // The light comes in at one of three angles, as if the pieces were cut by hand.
     const angle = 0.4 + Math.floor(seed * 3) * 0.7;
     const [across, down] = [Math.cos(angle) * unit * 0.05, Math.sin(angle) * unit * 0.05];
     const pane = c.createLinearGradient(x - across, y - down, x + across, y + down);
     pane.addColorStop(0, css(mix(own, WHITE, 0.16), show));
     pane.addColorStop(1, css(mix(own, isDay ? flash : ground, isDay ? 0.06 : 0.16), show));
+    // By day the sun shines through the glass, so it colours what lies behind it.
+    if (isDay) c.globalCompositeOperation = 'multiply';
     draw(pane, css(isDay ? power(tint, 1.9) : mix(times(tint, 0.3), flash, 0.08), show * 0.8 * (1 - far)), 0.95);
+    c.globalCompositeOperation = 'source-over';
   }
   fill(c, letters);
+  // In Full, bright glass glows over its edges.
+  if (isRich && !isDay && thrown && blurred) {
+    const tones = new Map<string, Path2D>();
+    for (const shard of seen) if (shard.lit > 0.5) outline(toneOf(tones, css(tints[shard.level]!, 0.25 + 0.75 * shard.near)), shard);
+    thrown.clearRect(0, 0, screen.width, screen.height);
+    fill(thrown, tones);
+    c.globalCompositeOperation = 'lighter';
+    for (const [size, alpha] of [[1.2, 0.16 + 0.06 * heat], [5, 0.2 + 0.3 * heat]] as const) {
+      blurred.filter = `blur(${size}px)`;
+      blurred.clearRect(0, 0, screen.width, screen.height);
+      blurred.drawImage(thrown.canvas, 0, 0);
+      c.globalAlpha = alpha;
+      c.drawImage(blurred.canvas, 0, 0, screen.width, screen.height);
+    }
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
+  }
   /** Plain ground from one height to the next, both from 0 to 1. The curve is that of the shader. */
   const cover = (from: number, to: number, most: number) => {
     const fade = c.createLinearGradient(0, from * screen.height, 0, to * screen.height);
