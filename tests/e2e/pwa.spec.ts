@@ -133,3 +133,11 @@ test('a new version waits for the learner, and never reloads a lesson', async ({
     site.close();
   }
 });
+
+test('the downloads say that the whole course is stored, and that stays true without a network', async ({ page, context }) => {
+  await page.goto('/settings/downloads');
+  await expect(page.getByText('The whole course works offline.')).toBeVisible({ timeout: 30_000 });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText('The whole course works offline.')).toBeVisible();
+});
