@@ -189,6 +189,8 @@ export type VisualSpec = VisualBase &
         readonly kind: 'arithmetic-groups';
         readonly operation: 'count' | 'add' | 'subtract' | 'multiply' | 'divide';
         readonly groups: readonly number[];
+        /** How many dots stand in one row. Five when absent. Another number keeps a question from suggesting groups of five. */
+        readonly perRow?: number;
       }
     | {
         /** Equally long bars below each other, so that equal fractions are equally long. */

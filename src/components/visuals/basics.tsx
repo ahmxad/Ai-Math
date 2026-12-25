@@ -200,7 +200,7 @@ export function ArithmeticGroups(props: BasicProps<'arithmetic-groups'>) {
             </Show>
             <span
               class="grid min-h-12 min-w-12 content-center justify-center gap-1.5 rounded-xl border border-line p-3"
-              style={{ 'grid-template-columns': `repeat(${Math.max(1, Math.min(5, count()))}, auto)` }}
+              style={{ 'grid-template-columns': `repeat(${Math.max(1, Math.min(props.visual.perRow ?? 5, count()))}, auto)` }}
             >
               <Repeat count={count()}>
                 {dot => (
