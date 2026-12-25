@@ -323,7 +323,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     how: [
       'In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects.',
       'A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded.',
-      'The scores here were chosen by hand for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words.',
+      'The scores here were made up for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words.',
     ],
     parts: [],
     state: { word: 4 },
@@ -346,7 +346,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     how: [
       'This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows five tokens and reads three of them at most.',
       'Each word becomes four numbers. A filled square is positive and an empty one is negative. The larger the square, the larger the number. The lines show how much each word collects from itself and from the words before it, in two heads.',
-      'The last word gives a score to each token, and softmax turns the scores into chances. The numbers inside were chosen by people, so that they can be followed by hand. Large models work the same way, with billions of trained numbers.',
+      'The last word gives a score to each token, and softmax turns the scores into chances. The numbers inside are not trained. They were chosen so that you can follow them. Large models work the same way, with billions of trained numbers.',
     ],
     parts: [],
     state: { ...withText(['Mia', 'calls']), stage: 4 },

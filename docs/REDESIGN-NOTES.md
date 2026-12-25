@@ -24,7 +24,8 @@ Every screen and every state it can have: [SCREENS.md](SCREENS.md).
 | `src/styles/index.css`, `body` and headings | Text size 1.125 rem, line heights 1.6 and 1.25 | Same |
 | `Plane.tsx`, `basics.tsx`, `graphs.tsx`, `NeuralNetwork.tsx` | Measures inside an SVG that is 300 wide: margins, dots with radius 4 to 9, arrow heads, dash patterns, distances of labels | They are coordinates of a drawing. Radii and dashes can become tokens |
 | `Plane.tsx`, `basics.tsx` | Estimated widths of digits, 7 and 9 units each, decide which axis numbers fit | Belongs to `--text-tick` and `--font-tick`: check it when the font changes |
-| `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high, and at least 11 rem | A choice of layout |
+| `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high (58 % beside the question on a wide screen), and at least 11 rem | A choice of layout |
+| `src/components/lab/*.tsx`, `.lab-*` in `index.css` | Radii, line widths and distances inside a drawing, the widths 23, 48, 56 and 64 rem where the layout changes, the text colour `#1c1503` on a yellow word | Coordinates of a drawing. The yellow is the same in both themes, so its text colour is too |
 | `MiniTransformer.tsx` | Widths of 36 to 48 px and a height of 32 px for each entry of a table, chosen by what fits on 320 px | Check them with new fonts |
 | `Icon.tsx` | Line widths and radii | Own small drawings |
 | `src/world/shaders.ts`, `creature.ts`, `still.ts` | Colours of light, shadow and metal | A shader cannot read CSS. The ground and the colour of each level do come from the tokens |

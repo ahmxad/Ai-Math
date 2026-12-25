@@ -7,13 +7,13 @@ Each page has one main thing, set in bold.
 
 | Part | Where | States |
 |---|---|---|
-| Navigation at the bottom: Today, Course, Practice, Lab, Library | All pages except the full-screen ones | Current tab, other tabs. Practice carries the number of questions that are due, 5 at most |
+| Navigation: Today, Course, Practice, Lab, Library. At the bottom on a phone, on the left from 768 px | All pages except the full-screen ones | Current tab, other tabs. Practice carries the number of questions that are due, 5 at most |
 | Top: Back or the name of the app, Search, Progress | The same pages | Back only on pages below another one |
 | Notice about saving | At the top of every screen | Hidden; saved progress could not be read; latest progress could not be saved; both |
 | Notice about a new version | The pages with the navigation, never in a lesson | Hidden; "Update available" with a button |
-| The formula in glass | Behind most pages | Whole, or one level, unit or lesson; what the page is about is highlighted. Graphics: automatic, full, simple, no motion |
+| The formula in glass | Today, Course and the pages below it, the end of a lesson. Small on the page of a goal | Whole, or one level, unit or lesson; on the page of a goal only the pieces that it needs. Graphics: automatic, full, simple, no motion |
 | Bar of the player | Lesson, placement test, review, repeating mistakes | Close button and progress |
-| Symbol sheet | Library, lessons, summaries | Closed; open |
+| Symbol sheet | Library, lessons, summaries, bookmarks | Closed; open, with a button for a bookmark |
 | Start of the app | Before the first screen | The zero in glass; after a failed load a sentence and *Try again*. Without JavaScript: one sentence |
 
 ## Pages with the navigation
@@ -25,16 +25,19 @@ Each page has one main thing, set in bold.
 | Course `/course` | **The formula and the eight levels** | Below: *Show finished formula*, Goal, Map of ideas, All lessons |
 | Level, unit, lesson `/course/…` | **What is inside, and what it is for** | Lessons: finished, started, optional, open, next. A lesson page shows what it is based on and what it leads to |
 | Goal `/course/goals` | **How many lessons are left**, *Continue* | No goal: a choice of six papers or the whole course. With a goal: its lessons behind one tap. Goal reached |
-| Map of ideas `/course/map/…` | **One idea**, *Open lesson* | Based on, leads to. Everything it is based on is highlighted in the formula. A hint when an earlier lesson is not finished |
+| Map of ideas `/course/map/…` | **One idea**, *Open lesson* | Based on, leads to. A hint when an earlier lesson is not finished |
 | All lessons `/course/list` | **The list** | Levels open and close |
-| Practice `/practice` | **The number of questions due**, *Start review* | None due: *Continue course*. Below: My mistakes, Placement test |
+| Practice `/practice` | **The number of questions due**, *Start review* | None due: *Continue course*. Below: My mistakes, Placement test, *Practice by topic* with the units of each level |
+| Topic `/practice/topic/…` | **Five questions about one unit** | Full screen. From finished lessons, or from all when none is finished. Finished: five more |
 | My mistakes `/practice/mistakes` | *Repeat 5 questions* | Empty. Each entry: the question, my answer, why it was wrong, *Try again*. More than ten: *Show more*. Older entries have no answer |
-| Lab `/lab/…` | **One instrument, ready to move** | Eight instruments: vectors, matrices, slopes, gradient descent, distributions, softmax, attention, mini transformer |
+| Lab `/lab` | **Eight small pictures** | Vectors, matrices, slopes, gradient descent, distributions, softmax, attention, mini transformer |
+| Instrument `/lab/…` | **The picture, moved by hand** | Full screen. Moves by itself until the first touch; moved; playing. *± Exact* opens minus and plus, *How it works* a sheet with the lesson. A swipe or the arrows go to the next one |
+| Bookmarks `/bookmarks` | **Marked lessons and symbols** | None yet; the newest first |
 | Symbols `/symbols` | **The wall of 104 symbols** | By level; search with and without results; a sheet with one symbol |
 | Summaries `/book`, `/book/…` | **Eight levels**, then all summaries of one | |
 | Papers `/papers` | **The six papers** | |
 | Progress `/progress` | **Lessons finished, and "You can now"** | New: what will appear here. Badges: earned; next ones behind one tap. Days in a row only from 2 on |
-| Settings `/settings` | **The formula with the chosen appearance and graphics** | Below: Backup, Downloads, Install app, Placement test, *Reset progress* |
+| Settings `/settings` | **Appearance and graphics** | Below: Backup, Downloads, Install app, Placement test, *Reset progress* |
 | Backup `/settings/backup` | *Download backup* | Storage: nothing said; kept by the browser; almost full. Restore: error, found, done, saving failed |
 | Downloads `/settings/downloads` | **"The whole course works offline"** | Checking; incomplete with *Download course*; this browser cannot store it. For each level: lessons and size |
 | Install app `/install` | **The guide** | iPhone and Android; already installed |
