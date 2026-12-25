@@ -4,7 +4,7 @@
   "nodeId": "node.matching-score",
   "metadata": {
     "title": "A score for two lists",
-    "summary": "Multiply place by place, then add up.",
+    "summary": "The dot product turns two lists into one number that shows how well they match.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -40,8 +40,8 @@
   "aiApplications": [
     {
       "title": "Attention in a chatbot",
-      "explanation": "For each piece of text, a chatbot scores the earlier pieces with dot products. High scores decide where most information comes from.",
-      "example": "In “The dog did not chase the ball, because it was tired”, a high score between “it” and “dog” brings information from “dog” to “it”."
+      "explanation": "For each piece of text, a chatbot calculates dot products with the pieces that came before it. The higher the score, the more information the piece takes from there.",
+      "example": "In “The dog did not chase the ball, because it was tired”, a high score between “it” and “dog” passes information from “dog” to “it”."
     }
   ],
   "bookSectionIds": [
@@ -147,7 +147,7 @@
     {
       "id": "step.shopping",
       "type": "story",
-      "prompt": "What does it cost?",
+      "prompt": "A total from two lists",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Two lists. The amounts are 2 and 3. The prices are 4 and 1.",
@@ -174,15 +174,15 @@
         ]
       },
       "body": [
-        "You buy $2$ loaves of bread for $4$ each, and $3$ apples for $1$ each. What do you pay?",
-        "Multiply each amount by its own price: $8$ and $3$. Then add up: $11$.",
-        "Two lists went in, and one number came out."
+        "You buy $2$ loaves of bread for $4$ each and $3$ apples for $1$ each. We want to find the total cost.",
+        "Each amount belongs to one price, so we multiply them in pairs. The bread costs $2 \\cdot 4 = 8$ and the apples cost $3 \\cdot 1 = 3$. Together this is $11$.",
+        "This calculation turned two lists, the amounts and the prices, into one number."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "The dot between two lists",
+      "prompt": "The dot product",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Two lists. u is 2, 3. v is 4, 1.",
@@ -209,9 +209,9 @@
         ]
       },
       "body": [
-        "Papers write a dot between the two lists. It is called the dot product. Read it aloud: u dot v.",
-        "Between two numbers the dot means times. Between two lists it means: multiply place by place, then add up.",
-        "The result is one number. Both lists need the same number of entries."
+        "This calculation is so common that it has its own name and sign. It is called the dot product, and it is written as a dot between the two lists. Read $u \\cdot v$ as “u dot v”.",
+        "To calculate it, multiply the entries at the same place and then add all the products. Between two single numbers, the dot still means times.",
+        "Every entry needs a partner, so both lists must have the same number of entries. The result is always one number."
       ],
       "latex": "[2, 3] \\cdot [4, 1] = 2 \\cdot 4 + 3 \\cdot 1 = 11"
     },
@@ -258,8 +258,8 @@
           },
           "feedback": {
             "explanation": "$11$ is the sum of all four numbers.",
-            "misconception": "You may have added everything.",
-            "hint": "What do you do with $3$ and $1$ before you add?"
+            "misconception": "You may have added everything without multiplying first.",
+            "hint": "The first entries are $3$ and $1$. What do you do with them before you add?"
           }
         },
         {
@@ -269,9 +269,9 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ is $5 \\cdot 6$: the sum of the first list times the sum of the second.",
-            "misconception": "You may have added first, or multiplied everything.",
-            "hint": "Multiply at each place first. Add at the end."
+            "explanation": "$30$ is $5 \\cdot 6$, which is the sum of the first list times the sum of the second list.",
+            "misconception": "You may have added before multiplying, or multiplied all four numbers.",
+            "hint": "Multiply the two entries at each place first, and add at the end."
           }
         },
         {
@@ -281,16 +281,16 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$17$ is $3 \\cdot 5 + 2 \\cdot 1$.",
-            "misconception": "You may have multiplied across.",
-            "hint": "The first entry belongs to the first entry."
+            "explanation": "$17$ is $3 \\cdot 5 + 2 \\cdot 1$, so the entries were paired crosswise.",
+            "misconception": "You may have multiplied the first entry of one list by the second entry of the other.",
+            "hint": "The first entry of one list belongs to the first entry of the other list."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the dot product.",
-        "misconception": "There are two products and one sum.",
-        "hint": "Multiply the first entries. Multiply the second entries. Then add."
+        "explanation": "This is not the dot product of the two lists.",
+        "misconception": "You may have used other pairs, or made a mistake in one of the products.",
+        "hint": "Multiply the two first entries, then the two second entries, and add both products."
       },
       "check": {
         "kind": "numeric",
@@ -335,7 +335,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$3 \\cdot 1$ is $3$ and $2 \\cdot 5$ is $10$. Together they are $13$."
+      "whyCorrect": "The products are $3 \\cdot 1 = 3$ and $2 \\cdot 5 = 10$, and their sum is $13$."
     },
     {
       "id": "step.three-places",
@@ -381,9 +381,9 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is $6 + 5 + 8$.",
+            "explanation": "$19$ is $6 + 5 + 8$, but two of these products are below zero.",
             "misconception": "You may have overlooked the minus signs.",
-            "hint": "What is $-1 \\cdot 5$?"
+            "hint": "The second entries are $-1$ and $5$. What is $-1 \\cdot 5$?"
           }
         },
         {
@@ -393,9 +393,9 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is $6 - 5 + 8$.",
+            "explanation": "$9$ is $6 - 5 + 8$, but the last product is below zero.",
             "misconception": "You may have overlooked the minus sign of $-2$.",
-            "hint": "What is $4 \\cdot (-2)$?"
+            "hint": "The third entries are $4$ and $-2$. What is $4 \\cdot (-2)$?"
           }
         },
         {
@@ -405,16 +405,16 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is $6 - 5$.",
-            "misconception": "You may have stopped after two places.",
-            "hint": "There is a third place."
+            "explanation": "$1$ is $6 - 5$, which covers only the first two places.",
+            "misconception": "You may have stopped after two products.",
+            "hint": "These lists have three entries, so there is a third product to add."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the dot product.",
-        "misconception": "There are three products here, and two of them are below zero.",
-        "hint": "Write down the three products first. Then add them."
+        "explanation": "This is not the dot product of the two lists.",
+        "misconception": "You may have made a mistake with one of the minus signs, because two of the three products are below zero.",
+        "hint": "Write down all three products with their signs, and then add them."
       },
       "check": {
         "kind": "numeric",
@@ -474,12 +474,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The products are $6$, $-5$ and $-8$. $6 - 5$ is $1$, and $1 - 8$ is $-7$."
+      "whyCorrect": "The products are $6$, $-5$ and $-8$. Adding them gives $6 - 5 = 1$ and then $1 - 8 = -7$."
     },
     {
       "id": "step.neuron",
       "type": "story",
-      "prompt": "A shorter neuron",
+      "prompt": "A neuron as a dot product",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Two lists. The weights w are 2, 1 and 3. The inputs x are 4, 5 and 0.",
@@ -508,9 +508,9 @@
         ]
       },
       "body": [
-        "You know the weighted sum of a neuron: $\\sum_i w_i x_i$. That is exactly the dot product of the two lists.",
-        "So a whole neuron fits into a few signs: the dot product, plus the bias.",
-        "The order does not matter: $w \\cdot x$ and $x \\cdot w$ are the same number."
+        "In the weighted sum of a neuron, $\\sum_i w_i x_i$, each input is multiplied by its own weight, and then the products are added. This is exactly the dot product of the weights and the inputs.",
+        "Papers therefore write a neuron in a short form, as a dot product plus the bias: $w \\cdot x + b$.",
+        "The order of the lists does not matter, because $w \\cdot x$ and $x \\cdot w$ have the same products."
       ],
       "latex": "w \\cdot x = \\sum_i w_i x_i"
     },
@@ -556,9 +556,9 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the dot product alone.",
+            "explanation": "$4$ is only the dot product $w \\cdot x$.",
             "misconception": "You may have forgotten the bias.",
-            "hint": "What stands after the plus?"
+            "hint": "The expression goes on after the dot product. What is added there?"
           }
         },
         {
@@ -568,8 +568,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$23$ is $10 + 6 + 7$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "$23$ is $10 + 6 + 7$, but the second product is below zero.",
+            "misconception": "You may have overlooked the minus sign of $-3$.",
             "hint": "What is $-3 \\cdot 2$?"
           }
         },
@@ -580,16 +580,16 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ is $4 - 7$.",
-            "misconception": "You may have taken the bias away.",
+            "explanation": "$-3$ is $4 - 7$, so the bias was subtracted.",
+            "misconception": "You may have used a minus instead of a plus in the last step.",
             "hint": "Look at the sign in front of $b$."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the result of the neuron.",
-        "misconception": "First comes the dot product, then the bias.",
-        "hint": "Work out $2 \\cdot 5$ and $-3 \\cdot 2$. Add them, and add $b$."
+        "explanation": "This is not the result of the neuron.",
+        "misconception": "You may have made a mistake in one product, or in the last step with the bias.",
+        "hint": "Calculate $2 \\cdot 5$ and $-3 \\cdot 2$ and add them. Then add the bias $b$."
       },
       "check": {
         "kind": "numeric",
@@ -639,7 +639,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$10 - 6$ is $4$, and $4 + 7$ is $11$."
+      "whyCorrect": "The dot product is $10 - 6 = 4$. Adding the bias gives $4 + 7 = 11$."
     },
     {
       "id": "step.match",
@@ -680,9 +680,9 @@
         ]
       },
       "body": [
-        "Each list has two places: action and jokes. The person likes action, $2$, and does not like jokes, $-1$. Film A has much action, film B has many jokes.",
-        "If someone likes what a film has, the product is above zero. If they do not like it, the product is below zero. The sum weighs both.",
-        "Film A gets $6 - 1 = 5$, film B gets $2 - 3 = -1$. So film A is the better match."
+        "Here, each list describes action and jokes. The person likes action, so the first entry is $2$, and does not like jokes, so the second entry is $-1$. Film A has a lot of action, and film B has a lot of jokes.",
+        "If the person likes something that the film has, the product is above zero and raises the score. If the person does not like it, the product is below zero and lowers the score.",
+        "Film A gets $2 \\cdot 3 - 1 \\cdot 1 = 5$, and film B gets $2 \\cdot 1 - 1 \\cdot 3 = -1$. The higher score means that film A fits this person better."
       ]
     },
     {
@@ -746,9 +746,9 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $0 + 12$, so $12$.",
+            "explanation": "The score of this film is $0 + 12 = 12$, and another film gets more.",
             "misconception": "You may have looked only for the film without action.",
-            "hint": "How much do the jokes count for this person?"
+            "hint": "The number of jokes counts as well. Calculate the score of each film and compare."
           }
         },
         {
@@ -791,9 +791,9 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $-18 + 27$, so $9$.",
+            "explanation": "The score of this film is $-18 + 27 = 9$, and other films get more.",
             "misconception": "You may have overlooked the minus sign, or looked only at the jokes.",
-            "hint": "Much action counts against this film."
+            "hint": "This person does not like action, so a lot of action lowers the score."
           }
         },
         {
@@ -876,9 +876,9 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $-14 + 24$, so $10$.",
-            "misconception": "You may have seen the many jokes and not worked out the action.",
-            "hint": "How much does the action count against it?"
+            "explanation": "The score of this film is $-14 + 24 = 10$, and other films get more.",
+            "misconception": "You may have noticed the many jokes without calculating the effect of the action.",
+            "hint": "How much does the action lower the score of this film?"
           }
         }
       ],
@@ -1038,12 +1038,12 @@
           }
         }
       },
-      "whyCorrect": "$-2 \\cdot 5$ is $-10$ and $3 \\cdot 8$ is $24$. The score is $14$, and no other film gets more."
+      "whyCorrect": "The products are $-2 \\cdot 5 = -10$ and $3 \\cdot 8 = 24$, so the score is $14$. The other films get $12$, $10$ and $9$."
     },
     {
       "id": "step.attention",
       "type": "story",
-      "prompt": "Which word matters here?",
+      "prompt": "Dot products between words",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Three lists. The word it is 2, 1. The word dog is 3, 1. The word ball is 0, 2.",
@@ -1079,9 +1079,9 @@
         ]
       },
       "body": [
-        "“The dog did not chase the ball, because it was tired.” What does “it” mean here?",
-        "A chatbot makes lists from the words and works out dot products. A high score lets one word take in more from the other. This is called attention.",
-        "With these made-up lists, “dog” gets $7$ and “ball” gets $2$. So “it” takes in more from “dog”."
+        "In the sentence “The dog did not chase the ball, because it was tired”, the word “it” means the dog. We want to see how a chatbot can connect these two words.",
+        "The chatbot has a list of numbers for each word, and it calculates the dot product of “it” with the lists of the other words. A word with a higher score passes on more information. This method is called attention.",
+        "With the made-up lists in the picture, “dog” gets $7$ and “ball” gets $2$. So “it” receives more information from “dog” than from “ball”."
       ]
     },
     {
@@ -1162,9 +1162,9 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $-3 + 8$ is $5$.",
+            "explanation": "This row is true, because $-1 \\cdot 3 + 2 \\cdot 4$ is $-3 + 8 = 5$.",
             "misconception": "You may have overlooked the minus sign.",
-            "hint": "Multiply place by place first."
+            "hint": "Calculate the products of each row first, and then compare the sum."
           }
         },
         {
@@ -1215,9 +1215,9 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: each product has a zero in it.",
-            "misconception": "You may have multiplied the two fives.",
-            "hint": "Which entries stand at the same place?"
+            "explanation": "This row is true. The products are $0 \\cdot 5$ and $5 \\cdot 0$, and both are $0$.",
+            "misconception": "You may have multiplied the two fives, although they are at different places.",
+            "hint": "Which entries are at the same place?"
           }
         },
         {
@@ -1377,16 +1377,16 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $4 - 5 + 12$ is $11$.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "Times $1$ changes nothing. What is $4 - 5 + 12$?"
+            "explanation": "This row is true, because $4 - 5 + 12$ is $11$.",
+            "misconception": "You may have overlooked the minus sign of $-5$.",
+            "hint": "Multiplying by $1$ changes nothing, so the first two products are $4$ and $-5$. What is the third one?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "$2 \\cdot 3$ is $6$ and $-1 \\cdot 3$ is $-3$. Together they are $3$, not $9$."
+      "whyCorrect": "The products are $2 \\cdot 3 = 6$ and $-1 \\cdot 3 = -3$, and their sum is $3$. The row says $9$, which ignores the minus sign."
     }
   ]
 }
