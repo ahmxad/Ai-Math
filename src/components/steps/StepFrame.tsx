@@ -115,7 +115,16 @@ export function StepFrame(props: StepFrameProps) {
   return (
     <>
       <main class="flex-1 px-5 pt-3 pb-8">
-        <h1 ref={heading} tabindex="-1" class={props.question ? 'mb-3 text-xl' : 'mb-4 text-2xl'}>
+        {/* While something is explained, the question stays below the bar, however far the page scrolls. */}
+        <h1
+          ref={heading}
+          tabindex="-1"
+          class={[
+            props.question ? 'text-xl' : 'mb-1 text-2xl',
+            '-mx-5 px-5 pb-3',
+            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 bg-ground': grade()?.correct === false },
+          ]}
+        >
           <RichText text={props.step.prompt} />
         </h1>
         {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. Until then the field for a number is away, so that the question and the explanation fit on one screen. */}
@@ -137,6 +146,7 @@ export function StepFrame(props: StepFrameProps) {
               said={question().said}
               whyCorrect={question().whyCorrect}
               hintWaits={help() !== undefined}
+              below={() => heading}
               onReveal={() => {
                 question().onReveal();
                 question().attempt.reveal();
@@ -195,6 +205,8 @@ function Feedback(props: {
   readonly whyCorrect: string;
   /** The hint opens only when the learner asks for it. */
   readonly hintWaits: boolean;
+  /** Stays above the panel, so scrolling to the panel leaves room for it. */
+  readonly below: () => HTMLElement;
   readonly onReveal: () => void;
 }) {
   let panel!: HTMLDivElement;
@@ -206,7 +218,9 @@ function Feedback(props: {
   createEffect(
     () => props.attempt.grade() !== null || props.attempt.isRevealed(),
     isShown => {
-      if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
+      if (!isShown) return;
+      panel.style.scrollMarginTop = `${props.below().offsetHeight}px`;
+      panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
     },
   );
   return (
