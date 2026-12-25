@@ -12,8 +12,8 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 5D, part 1, is finished** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
-- **Part 2, Level 0 only, is approved** and is the next action, on the branch `level-0-style`: the other 24 lessons of Level 0 and the help for its symbols in the style of [WRITING-STYLE.md](WRITING-STYLE.md),
-  through the whole lesson gate, then `docs/LESSON-STYLE-REVIEW-0.md`. **Then stop.** The user reads Level 0 before Level 1 is touched.
+- **Level 0 is written in the approved style** (2026-12-25), on the branch `level-0-style`, neither merged nor pushed. Old and new side by side: [LESSON-STYLE-REVIEW-0.md](LESSON-STYLE-REVIEW-0.md).
+  **Next: the user reads Level 0.** Do not touch Level 1 before the user approves it. Checks and open points: below.
 - **Branches:** `main`, `stage-5d`, `stage-5c` and `stage-5b` were pushed with the permission of the user, the first two after part 1 on 2026-12-25. Pushing Level 0 is not approved. Nothing is deployed.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
@@ -74,6 +74,32 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 | `npm run test:e2e` | 66 of 66: 199 s | 66 of 66: 109 s |
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
+
+## Level 0 in the new style: the gate
+
+On 2026-12-25, the lessons of `4dee8de`. Only documents and review records changed after it.
+
+| | Row of the gate | Evidence |
+|---|---|---|
+| 1 | Answers and rules | `validate:content` passed, `verify:answers` 793 answers |
+| 2 | Solver | All 115 questions solved, the changed ones again in 5 rounds. Every answer matches the key (169, 174, 176, 179, 182, 185) |
+| 3 | Beginner | All 24 lessons, then every changed text. No High in any round, the last ones without a Medium (172, 173, 178, 180, 183, 187) |
+| 4 | Examiner | First round: 1 Critical, 1 High, 27 Medium. All fixed, and none open after the last round (170, 171, 175, 177, 181, 184, 186) |
+| 5 | Pictures | Every step seen at 390 px, light and dark, and the 17 lessons changed last photographed again |
+| 6 | Wrong methods | `check:methods`: 12567 tried on 890 questions, none gives a right answer |
+| 7 | Reviews | `check:reviews`: 0 missing |
+
+The numbers in brackets are the files in [reviews](reviews/README.md). All reviewers are fresh AI reviewers. Phone: 9 of 9 checks, 690 tests, 340 of 340 browser tests in 20 minutes. Laptop: Lean, 24 claims.
+
+**Open in Level 0**
+
+- One Medium: the picture of `part-of`, step 3, shows twelve dots in rows of five, although the question asks for three equal groups. It is an old picture, and only texts were to change.
+- Low, from the last beginner: `root` 10 does not say how a score and a share differ, `power-moves` 4 does not write out the twos in the formula, `decimal-times` 7 does not count the places in its example, and
+  `close-enough` 6 does not say why it is 2.0 and not 2.
+- A few screens have 71 to 75 words, because an explanation would have lost its reason.
+- The summaries of Level 0 in the Library still have the old wording. They were not part of the order.
+
+**Only on this laptop, not in Git:** `reports/level-0-style/`, every step in light and dark.
 
 ## Stage 5D, part 1: checks
 
