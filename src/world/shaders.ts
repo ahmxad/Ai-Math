@@ -19,6 +19,8 @@ float gone(vec4 h){float g=clamp(GALAXY*2.-h.w,0.,1.); return g*g*(3.-2.*g);}
 vec3 placed(int id,vec4 h,vec4 s,out float size){
   vec3 p=A+(vec3(h.xy,0.)-A)*h.z+drift(id).zxy*A.z*STORM*.5; size=h.z;
   p=mix(p,vec3(A.xy,0.)+wide(id).xyz*A.z,gone(h));
+  // From far away the joints between the pieces are thinner than a pixel and would only make a letter grainy.
+  size*=1.+.03*smoothstep(.35,1.4,A.z);
   // A piece just in front of the eye would hide everything else, so it becomes small.
   size*=mix(smoothstep(.12,.62,(C.z-p.z)/A.z),1.,s.x*s.y); return p; }
 vec4 project(vec3 p){ float d=C.z-p.z; vec2 at=VIEW.z*(p.xy-C.xy)+VIEW.xy*d; float n=.03*A.z,f=24.*A.z; return vec4(at*U,d*(f+n)/(f-n)-2.*f*n/(f-n),d); }
@@ -69,7 +71,7 @@ void main(){
     // can be read at once and only what is lit has a colour. still.ts paints the same tones.
     float moon=pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.); vec3 cool=mix(vec3(.55,.69,.75),tint,.12);
     vec3 dead=mix(back*mix(vec3(1.),tint,.10+.25*rim)*1.10+cool*(.13+.05*h+.05*glow*through)+mix(vec3(.50,.74,.86),tint,.35)*rim*(.10+.45*moon+.05*glow),
-      cool*(.66+.08*(h-.5)+.08*slope.x-.05*rim),far2)+mix(tint,vec3(1.),.3)*(.25+.3*rim)*wave;
+      cool*(.80+.05*(h-.5)+.06*slope.x-.03*rim),far2)+mix(tint,vec3(1.),.3)*(.25+.3*rim)*wave;
     // In the galaxy every piece already carries a spark of its own light.
     dead+=slope.y*(tint*(.13+.30*through*through)+flash*rim*.05);
     float core=.52+.48*through; core*=1.12-.50*smoothstep(.0,.045,length(own.xy));
@@ -162,5 +164,5 @@ void main(){ vec2 uv=gl_FragCoord.xy/R; vec3 c=texture(SCENE,uv).rgb;
     float m=max(c.r,max(c.g,c.b)); c*=mix(1.,(1.-exp(-m*1.7))/max(m,.001),smoothstep(.6,1.1,m)); }
   float y=1.-uv.y; c=mix(c,GROUND,max(max(smoothstep(QUIET.x,QUIET.y,y),.66*smoothstep(QUIET.z-.03,QUIET.z+.05,y)),.62*smoothstep(.10,.0,y)));
   if(SPOT.w>.5){ vec2 q=(gl_FragCoord.xy-SPOT.xy)/SPOT.z; float d=length(q); vec4 b=texture(BODY,q+.5); vec3 warm=mix(texture(BODY,vec2(.5,.62)).rgb,vec3(1.,.80,.50),.6);
-    if(DAY<.5) c+=warm*(.42*exp(-d*d*9.)+.10*exp(-d*2.6)); else c*=1.-.13*exp(-dot((q-vec2(.05,-.40))*vec2(1.6,7.),(q-vec2(.05,-.40))*vec2(1.6,7.)));
+    if(DAY<.5) c+=warm*(.42*exp(-d*d*9.)+.10*exp(-d*2.6)); else c*=1.-.12*exp(-dot((q-vec2(.02,-.37))*vec2(3.2,14.),(q-vec2(.02,-.37))*vec2(3.2,14.)));
     if(abs(q.x)<.5&&abs(q.y)<.5) c=mix(c,b.rgb/max(b.a,.001),b.a); } o=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.); }`;

@@ -31,7 +31,7 @@ export function Home() {
     window.scrollTo(0, 0);
   };
   createEffect(
-    () => next()?.id,
+    () => (isNew() ? undefined : next()?.id),
     id => {
       stage.mark(id ? [id] : []);
       return () => stage.mark([]);

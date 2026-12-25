@@ -91,7 +91,7 @@ function Choices<T extends string>(props: {
         <For each={props.options}>
           {({ id, label }) => (
             <label class="segment">
-              <input type="radio" class="sr-only" name={props.name} value={id} checked={props.chosen === id} onChange={() => props.onChoose(id)} />
+              <input type="radio" class="absolute inset-0 cursor-pointer opacity-0" name={props.name} value={id} checked={props.chosen === id} onChange={() => props.onChoose(id)} />
               {label}
             </label>
           )}

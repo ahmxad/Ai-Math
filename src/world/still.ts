@@ -72,7 +72,7 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
     .filter(({ x, y, unit, distance }) => distance > 0.05 && x > -unit * 0.1 && y > -unit * 0.1 && x < screen.width + unit * 0.1 && y < screen.height + unit * 0.1)
     .sort((a, b) => b.distance - a.distance);
   type Seen = (typeof seen)[number];
-  const outline = (to: CanvasPath, { shard: { corners }, x, y, unit }: Seen, size = 0.965, dx = 0, dy = 0) => {
+  const outline = (to: CanvasPath, { shard: { corners }, x, y, unit }: Seen, size = 0.965 + 0.03 * far, dx = 0, dy = 0) => {
     for (let i = 0; i < corners.length; i += 2) to[i ? 'lineTo' : 'moveTo'](x + dx + corners[i]! * unit * size, y + dy - corners[i + 1]! * unit * size);
     to.closePath();
   };
@@ -157,7 +157,7 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
       c.stroke();
     };
     if (lit < 0.5) {
-      const tone = times(cool, isDay ? 0.98 + 0.08 * (seed - 0.5) - 0.08 * slope : 0.64 + 0.08 * (seed - 0.5) + 0.08 * slope);
+      const tone = times(cool, isDay ? 0.98 + 0.08 * (seed - 0.5) - 0.08 * slope : 0.78 + 0.05 * (seed - 0.5) + 0.06 * slope);
       const shown: Vec = [tone[0] + tint[0] * glimmer, tone[1] + tint[1] * glimmer, tone[2] + tint[2] * glimmer];
       // From far away one calm tone. Close up the sky shows through.
       draw(css(shown, show * (far + (1 - far) * (isDay ? 0.12 : 0.24))), css(mix(cool, isDay ? tint : WHITE, isDay ? 0.3 : 0.2), show * (isDay ? 0.4 : 0.34) * (1 - far)), 0.9);
