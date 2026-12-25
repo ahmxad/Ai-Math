@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { PlayerHeader } from '../components/PlayerHeader.tsx';
 import { DOUBLE_TAP } from '../components/steps/StepFrame.tsx';
+import { Stage } from '../components/Stage.tsx';
 import { StepPlayer } from '../components/steps/StepPlayer.tsx';
 import { Title } from '../components/Title.tsx';
 import type { PlacementTest } from '../contracts/curriculum.ts';
@@ -53,7 +54,7 @@ function Test(props: { readonly test: PlacementTest }) {
   return (
     <>
       <Title page="Placement test" />
-      <PlayerHeader closeLabel="Close test" share={share()} />
+      <PlayerHeader closeLabel="Close test" share={answers() === null ? 1 : share()} />
       <Switch fallback={<Intro topics={topics()} onStart={() => setAnswers([])} />}>
         <Match when={result()}>{state => <Result state={state()} onRestart={() => setAnswers(null)} />}</Match>
         <Match when={question()} keyed>
@@ -87,7 +88,8 @@ function Intro(props: { readonly topics: number; readonly onStart: () => void })
   let heading!: HTMLHeadingElement;
   onSettled(() => heading.focus());
   return (
-    <main class="flex-1 px-5 pt-4 pb-10">
+    <main class="flex-1 px-5 pb-10">
+      <Stage class="-mx-5 h-[34svh] min-h-34" label="The attention formula." body={0} />
       <h1 ref={heading} tabindex="-1" class="text-title">
         Placement test
       </h1>
@@ -112,14 +114,15 @@ function Intro(props: { readonly topics: number; readonly onStart: () => void })
 }
 
 function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' }>; readonly onRestart: () => void }) {
-  const { lessons } = useContext(CurriculumContext);
+  const { lessons, units } = useContext(CurriculumContext);
   const { change } = useContext(ProgressContext);
   const start = () => lessons.find(({ nodeId }) => nodeId === props.state.startNodeId);
   const isBeginning = () => start() === lessons[0];
   let heading!: HTMLHeadingElement;
   onSettled(() => heading.focus());
   return (
-    <main class="flex-1 px-5 pt-4 pb-10">
+    <main class="flex-1 px-5 pb-10">
+      <Stage class="-mx-5 h-[34svh] min-h-34" label="The attention formula." body={Math.max(0, units.findIndex(({ unit }) => unit.id === start()?.unitId))} />
       <h1 ref={heading} tabindex="-1" class="text-title">
         Test result
       </h1>
