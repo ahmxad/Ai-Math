@@ -24,6 +24,11 @@ const PAGES = [
   ['Appearance', 'colours colors night day theme dark light mode settings', links.settings],
   ['Graphics', 'slow battery hot animation motion settings', links.settings],
   ['Backup', 'restore export import save file progress settings', links.settings],
+  ['My mistakes', 'wrong repeat notebook errors practice', links.mistakes],
+  ['Goal', 'paper aim path plan', links.goals],
+  ['Map of ideas', 'needs before stuck difficult graph', links.map],
+  ['Attention formula', 'whole finished', links.formula],
+
   ['Progress', 'badges points days you', links.progress],
   ['Placement test', 'find start skip level know already', links.placement],
   ['Install app', 'put phone offline home screen', links.install],

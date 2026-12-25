@@ -6,13 +6,14 @@ import { LessonLoader } from '../components/LessonLoader.tsx';
 import { LessonRow } from '../components/LessonRow.tsx';
 import { LevelSign } from '../components/LevelSign.tsx';
 import { RichText } from '../components/RichText.tsx';
+import { Row } from '../components/Row.tsx';
 import { Stage } from '../components/Stage.tsx';
 import { SymbolChips } from '../components/SymbolDecoder.tsx';
 import { Title } from '../components/Title.tsx';
 import type { CoursePart, Lesson, LessonId } from '../contracts/curriculum.ts';
 import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
 import { formulaPart } from '../services/formula.ts';
-import { doneIn, isDone, nextLesson } from '../services/journey.ts';
+import { doneIn, goalOf, isDone, nextLesson } from '../services/journey.ts';
 import { lessonSlug, links, partSlug, unitSlug } from '../services/links.ts';
 import { resumeIndex } from '../services/progress.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -40,7 +41,7 @@ const count = (progress: Parameters<typeof doneIn>[0], lessons: readonly LessonI
 
 /** The whole formula. Tapping a piece opens its level. */
 export function Course() {
-  const { units, lessons, progress, next, partOf } = useCourse();
+  const { units, lessons, map, progress, next, partOf } = useCourse();
   const navigate = useNavigate();
   return (
     <>
@@ -81,10 +82,18 @@ export function Course() {
       </ol>
       <div class="mt-6 grid gap-3">
         <FinishedFormula />
-        <a href={links.allLessons} class="button button-quiet">
-          <Icon name="list" /> View all lessons
-        </a>
       </div>
+      <ul class="mt-4 divide-y divide-line border-y border-line">
+        <Row href={links.goals} name="Goal" icon="goal">
+          {goalOf(progress(), { map })?.title ?? 'Choose a paper that you want to read'}
+        </Row>
+        <Row href={links.map} name="Map of ideas" icon="map">
+          What each lesson is based on
+        </Row>
+        <Row href={links.allLessons} name="All lessons" icon="list">
+          The whole course as a list
+        </Row>
+      </ul>
     </>
   );
 }
@@ -302,6 +311,9 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
               </p>
               <Ways title="Before this lesson" lessons={needs()} partOf={partOf} empty="No other lesson is needed." />
               <Ways title="After this lesson" lessons={opens()} partOf={partOf} />
+              <a href={links.idea(props.info)} class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary">
+                <Icon name="map" /> Show on map
+              </a>
               <details class="group mt-6">
                 <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-xl">
                   <span class="flex-1">All {lesson.steps.length} steps</span>

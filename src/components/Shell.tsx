@@ -12,7 +12,9 @@ import { UpdateNotice } from './UpdateNotice.tsx';
 /** The page above this one, for pages that are not in the bar at the bottom. */
 function above(path: string): string | null {
   if (path === links.settings || path === links.install) return links.progress;
-  if (path.startsWith(`${links.course}/`)) return path.replace(/\/[^/]*\/?$/, '');
+  // A long way over the map still has one way out.
+  if (path.startsWith(`${links.map}/`)) return links.course;
+  if ([links.course, links.practice, links.book, links.settings].some(place => path.startsWith(`${place}/`))) return path.replace(/\/[^/]*\/?$/, '');
   return null;
 }
 

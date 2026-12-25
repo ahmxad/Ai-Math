@@ -4,14 +4,17 @@ import { AllLessons } from './pages/AllLessons.tsx';
 import { Book } from './pages/Book.tsx';
 import { About, Course, Level, Part } from './pages/Course.tsx';
 import { Formula } from './pages/Formula.tsx';
+import { Goals } from './pages/Goals.tsx';
 import { Home } from './pages/Home.tsx';
+import { IdeaMap } from './pages/IdeaMap.tsx';
 import { Install } from './pages/Install.tsx';
 import { LessonPage } from './pages/LessonPage.tsx';
+import { Mistakes } from './pages/Mistakes.tsx';
 import { NotFound } from './pages/NotFound.tsx';
 import { Placement } from './pages/Placement.tsx';
 import { Practice } from './pages/Practice.tsx';
 import { Progress } from './pages/Progress.tsx';
-import { Review } from './pages/Review.tsx';
+import { Repeat, Review } from './pages/Review.tsx';
 import { Search } from './pages/Search.tsx';
 import { Settings } from './pages/Settings.tsx';
 import { Symbols } from './pages/Symbols.tsx';
@@ -33,6 +36,7 @@ export function createApp(history?: RouterHistory) {
       { path: '/lesson/:id', component: LessonPage },
       { path: '/placement', component: Placement },
       { path: '/review', component: Review },
+      { path: '/repeat', component: Repeat },
       { path: '/formula', component: Formula },
       {
         path: '/',
@@ -41,10 +45,14 @@ export function createApp(history?: RouterHistory) {
           { path: '/', component: Home },
           { path: '/course', component: Course },
           { path: '/course/list', component: AllLessons },
+          { path: '/course/goals', component: Goals },
+          { path: '/course/map', component: IdeaMap },
+          { path: '/course/map/:lesson', component: IdeaMap },
           { path: '/course/:level', component: Level },
           { path: '/course/:level/:part', component: Part },
           { path: '/course/:level/:part/:lesson', component: About },
           { path: '/practice', component: Practice },
+          { path: '/practice/mistakes', component: Mistakes },
           { path: '/search', component: Search },
           { path: '/book', component: Book },
           { path: '/symbols', component: Symbols },

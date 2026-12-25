@@ -9,7 +9,9 @@ import { SaveNotice } from './SaveNotice.tsx';
 /** The bar above a lesson, a review or the placement test: close, how far, and storage problems. */
 export function PlayerHeader(props: {
   readonly closeLabel: string;
-  /** From 0 to 1. */
+  /** Today, unless it says otherwise. */
+  readonly closeTo?: string;
+  /** From 0 to 1. The page before and after the questions has no bar, so there it is 1. */
   readonly share: number;
   /** A lesson shows its own pieces of glass instead of a plain bar. */
   readonly pieces?: { readonly lessonId: LessonId; readonly total: number; readonly lit: number; readonly isRight: boolean } | undefined;
@@ -18,7 +20,7 @@ export function PlayerHeader(props: {
   return (
     <header class={['sticky top-0 z-10 pt-[env(safe-area-inset-top)]', { 'bg-ground': props.share < 1 }]}>
       <div class="flex h-16 items-center gap-3 px-3">
-        <a href={links.home} class="icon-button" aria-label={props.closeLabel}>
+        <a href={props.closeTo ?? links.home} class="icon-button" aria-label={props.closeLabel}>
           <Icon name="close" />
         </a>
         <Show

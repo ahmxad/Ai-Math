@@ -18,7 +18,12 @@ export const links = {
   formula: `${base}/formula`,
   course: `${base}/course`,
   allLessons: `${base}/course/list`,
+  goals: `${base}/course/goals`,
+  map: `${base}/course/map`,
   practice: `${base}/practice`,
+  mistakes: `${base}/practice/mistakes`,
+  /** A round of questions that were wrong before. */
+  repeat: `${base}/repeat`,
   search: `${base}/search`,
   book: `${base}/book`,
   symbols: `${base}/symbols`,
@@ -32,5 +37,6 @@ export const links = {
   /** What a lesson is about, before it starts. */
   about: (part: Pick<CoursePart, 'id' | 'unitId'>, lesson: Pick<Lesson, 'id'>) =>
     `${base}/course/${unitSlug(part.unitId)}/${partSlug(part)}/${lessonSlug(lesson)}`,
+  idea: (lesson: Pick<Lesson, 'id'>) => `${base}/course/map/${lessonSlug(lesson)}`,
   lesson: (lesson: Pick<Lesson, 'id'>) => `${base}/lesson/${lessonSlug(lesson)}`,
 };
