@@ -1,11 +1,9 @@
-import { createEffect, createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
+import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import { Icon, type IconName } from '../components/Icon.tsx';
 import { RichText } from '../components/RichText.tsx';
-import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
 import { find, type FoundKind } from '../services/search.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
-import { stage } from '../world/stage.ts';
 
 const ICON: Readonly<Record<FoundKind, IconName>> = {
   Symbol: 'symbols',
@@ -17,17 +15,13 @@ const ICON: Readonly<Record<FoundKind, IconName>> = {
 };
 const EXAMPLES = ['fraction', 'upside-down triangle', 'chain rule', 'chatbot'];
 
-/** One search for everything. What it finds also lights up in the glass. */
+/** One search for everything. */
 export function Search() {
   const curriculum = useContext(CurriculumContext);
   const [words, setWords] = createSignal('');
   const found = createMemo(() => find(curriculum, words()));
   let input!: HTMLInputElement;
-  onSettled(() => {
-    input.focus();
-    return () => stage.mark([]);
-  });
-  createEffect(found, hits => stage.mark(hits.flatMap(({ lessonIds }) => lessonIds)));
+  onSettled(() => input.focus());
   return (
     <>
       <Title page="Search" />
@@ -42,8 +36,7 @@ export function Search() {
         value={words()}
         onInput={event => setWords(event.currentTarget.value)}
       />
-      <Stage class="-mx-5 mt-2 h-[20svh] min-h-28" label="The formula. The lessons in your results are highlighted." body={0} />
-      <p role="status" class="text-base text-muted">
+      <p role="status" class="mt-3 text-base text-muted">
         <Show when={words().trim()} fallback="Search for lessons, units, symbols, papers and settings.">
           {found().length === 0 ? 'No results. Try another word, or describe the symbol, for example “two wavy lines”.' : `${found().length} ${found().length === 1 ? 'result' : 'results'}`}
         </Show>
@@ -59,7 +52,7 @@ export function Search() {
           </For>
         </div>
       </Show>
-      <ul class="mt-2 divide-y divide-line">
+      <ul class="mt-2 divide-y divide-line lg:grid lg:grid-cols-2 lg:gap-x-12 lg:divide-y-0">
         <For each={found()}>
           {hit => (
             <li>

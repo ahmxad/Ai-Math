@@ -26,9 +26,9 @@ export function Shell(props: { readonly children?: JSX.Element }) {
   const due = createMemo(() => dueReviews(progress(), lessons, new Date()).length);
   const isIn = (...paths: readonly string[]) => paths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   return (
-    <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
+    <div class="shell">
       <SaveNotice />
-      <header class="flex items-center px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
+      <header class="shell-head flex items-center px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
         <Show when={above(location.pathname)} fallback={<span class="pl-2 text-base font-semibold">AI Math Quest</span>}>
           {to => (
             <a href={to()} class="icon-button" aria-label="Back">
@@ -44,13 +44,13 @@ export function Shell(props: { readonly children?: JSX.Element }) {
         </a>
       </header>
       <UpdateNotice />
-      <main class="flex flex-1 flex-col px-5 pt-2 pb-10">{props.children}</main>
-      <nav aria-label="Main" class="sticky bottom-0 z-10 grid grid-cols-5 bg-surface pb-[env(safe-area-inset-bottom)]">
+      <main class={['shell-main', { 'shell-reading': isIn(links.backup, links.downloads, links.install) || location.pathname.startsWith(`${links.book}/`) }]}>{props.children}</main>
+      <nav aria-label="Main" class="shell-nav">
         <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
         <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
         <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
         <Tab href={links.lab} icon="lab" label="Lab" isOn={isIn(links.lab)} />
-        <Tab href={links.symbols} icon="book" label="Library" isOn={isIn(links.symbols, links.book, links.papers)} />
+        <Tab href={links.symbols} icon="book" label="Library" isOn={isIn(links.symbols, links.book, links.papers, links.bookmarks)} />
       </nav>
     </div>
   );

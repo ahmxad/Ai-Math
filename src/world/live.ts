@@ -32,7 +32,7 @@ export interface Shot {
   /** Pixels drawn for each pixel of the canvas. */
   readonly scale: number;
   /** Between the first two heights, from 0 to 1, the picture fades into the ground. From the third one on there are words, so it is darker. */
-  readonly quiet: readonly [number, number, number];
+  readonly quiet: readonly [number, number, number, number];
   /** False when only the lamp has moved. */
   readonly isNew: boolean;
   /** From 0 to 1: how much of the whole formula is lit. */
@@ -182,7 +182,7 @@ export class Live {
     this.bind(p, 'BLOOM2', targets.bloom2.texture, 2);
     this.bind(p, 'BODY', targets.body.texture, 3);
     gl.uniform2f(this.at(p, 'R'), width, height);
-    gl.uniform3fv(this.at(p, 'QUIET'), shot.quiet);
+    gl.uniform4fv(this.at(p, 'QUIET'), shot.quiet);
     gl.uniform3fv(this.at(p, 'GROUND'), colours.ground);
     gl.uniform1f(this.at(p, 'DAY'), colours.isDay ? 1 : 0);
     gl.uniform1f(this.at(p, 'RICH'), shot.rich);
@@ -292,7 +292,7 @@ export class Live {
     gl.uniform1f(this.at(p, 'CAST'), 0);
     gl.uniform1f(this.at(p, 'RICH'), rich);
     gl.uniform4fv(this.at(p, 'FIRE'), shot.fire);
-    gl.uniform3fv(this.at(p, 'QUIET'), shot.quiet);
+    gl.uniform4fv(this.at(p, 'QUIET'), shot.quiet);
     this.bind(p, 'BEHIND', targets.behind.texture, 2);
     shards(p);
     gl.depthMask(false);

@@ -25,7 +25,7 @@ export function Formula() {
   const choose = (id: UnitId | undefined) => setNear(before => (id === undefined || before === id ? null : id));
   const body = () => Math.max(0, units.findIndex(({ unit }) => unit.id === (near() ?? nextLesson(progress(), curriculum)?.unitId)));
   return (
-    <div class="mx-auto flex min-h-dvh max-w-3xl flex-col">
+    <div class="mx-auto flex min-h-dvh max-w-6xl flex-col">
       <Title page="Attention formula" />
       <header class="px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
         <a href={links.home} class="icon-button" aria-label="Close formula">

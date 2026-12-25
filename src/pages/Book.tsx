@@ -21,7 +21,7 @@ export function Book() {
       <LibraryTabs />
       <h1 class="sr-only">Summaries</h1>
       <p class="mt-1 text-muted">The main idea of every lesson, to look up or repeat.</p>
-      <ul class="mt-3 divide-y divide-line">
+      <ul class="mt-3 divide-y divide-line md:grid md:grid-cols-2 md:gap-x-10 md:divide-y-0">
         <For each={chapters}>
           {(chapter, index) => (
             <Row href={links.summaries(chapter.unitId)} name={chapter.title} sign={<LevelSign unitId={chapter.unitId} index={index()} isOn />}>

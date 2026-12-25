@@ -28,7 +28,7 @@ export interface Painting {
   readonly colours: Colours;
   readonly pose: Pose;
   readonly screen: Screen;
-  readonly quiet: readonly [number, number, number];
+  readonly quiet: readonly [number, number, number, number];
   readonly heat: number;
   /** Bright glass has a glow around it, as in Full. */
   readonly isRich: boolean;
@@ -51,7 +51,15 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
   // The sky lies where the shader puts it.
   const zoom = Math.log2(FOCUS / pose.spot[2]);
   const wide = half(screen) / (0.3 - 0.012 * zoom);
-  c.drawImage(sky, screen.width / 2 - wide * (0.5 + pose.spot[0] * 0.055 + 0.02 * zoom), screen.height / 2 - wide * (0.75 - pose.spot[1] * 0.055), wide, wide * 1.5);
+  const [skyLeft, skyTop] = [screen.width / 2 - wide * (0.5 + pose.spot[0] * 0.055 + 0.02 * zoom), screen.height / 2 - wide * (0.75 - pose.spot[1] * 0.055)];
+  // It goes on as its own mirror image on both sides, as far as the screen is wide.
+  for (let turn = Math.floor(-skyLeft / wide); skyLeft + turn * wide < screen.width; turn++) {
+    c.save();
+    c.translate(skyLeft + (turn + (turn % 2 ? 1 : 0)) * wide, skyTop);
+    c.scale(turn % 2 ? -1 : 1, 1);
+    c.drawImage(sky, 0, 0, wide, wide * 1.5);
+    c.restore();
+  }
   /** 1 when the whole formula is in view, 0 close to a few pieces. */
   const far = smooth(0.35, 1.4, pose.spot[2]);
   if (!isDay) {
@@ -194,7 +202,7 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
     const [tint, flash] = [tints[level]!, flashes[level]!];
     // Near the words nothing is left of what the page is not about.
     const seam = Math.min(2.6, Math.max(0.6, unit * 0.003));
-    const show = near + (1 - near) * (isDay ? 0.42 : 0.3 + 0.55 * lit) * smooth(quiet[2] - 0.02, quiet[2] - 0.2, y / screen.height);
+    const show = near + (1 - near) * (isDay ? 0.42 : 0.3 + 0.55 * lit) * smooth(quiet[2] - 0.02, quiet[2] - 0.2, y / screen.height) * quiet[3];
     if (show < 0.01) continue;
     const cool = mix(isDay ? [0.39, 0.49, 0.54] : [0.55, 0.69, 0.75], tint, isDay ? 0.08 : 0.12);
     const glimmer = mark * (1 - lit) * (isDay ? -0.1 : 0.42);

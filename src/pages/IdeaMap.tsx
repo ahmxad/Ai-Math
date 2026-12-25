@@ -1,14 +1,12 @@
 import { useParams } from '@solidjs/router';
-import { createEffect, createMemo, For, Show, useContext } from 'solid-js';
+import { createMemo, For, Show, useContext } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
-import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
 import type { LessonInfo } from '../services/content.ts';
 import { isDone, nextLesson, pathTo } from '../services/journey.ts';
 import { lessonSlug, links } from '../services/links.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
-import { stage } from '../world/stage.ts';
 import { NotFound } from './NotFound.tsx';
 
 /** One idea, what it is based on, and what it leads to. A tap moves to the next idea. */
@@ -27,45 +25,35 @@ export function IdeaMap() {
 
 function OneIdea(props: { readonly idea: LessonInfo }) {
   const curriculum = useContext(CurriculumContext);
-  const { lessons, map, units } = curriculum;
+  const { lessons, map } = curriculum;
   const { progress } = useContext(ProgressContext);
   const below = () => lessons.filter(({ id }) => map.needs[props.idea.id]?.includes(id));
   const above = () => lessons.filter(({ id }) => map.needs[id]?.includes(props.idea.id));
   /** Everything it rests on, near and far. */
   const all = createMemo(() => pathTo(props.idea.id, curriculum).filter(lesson => lesson !== props.idea));
   const gap = () => all().find(lesson => !isDone(progress(), lesson));
-  createEffect(
-    () => [props.idea, ...all()].map(({ id }) => id),
-    ids => {
-      stage.mark(ids);
-      return () => stage.mark([]);
-    },
-  );
   const part = () => map.parts.find(({ lessonIds }) => lessonIds.includes(props.idea.id));
   return (
     <>
       <Title page={`Map: ${props.idea.metadata.title}`} />
-      <Stage
-        class="-mx-5 h-[26svh] min-h-34"
-        label={`The attention formula. “${props.idea.metadata.title}” and the ${all().length} lessons it is based on are highlighted.`}
-        body={Math.max(0, units.findIndex(({ unit }) => unit.id === props.idea.unitId))}
-      />
-      <section class="card p-5 text-center">
-        <p class="text-base text-muted">{part()?.title}</p>
-        <h1 class="text-2xl">{props.idea.metadata.title}</h1>
-        <p class="mt-1 text-base">{props.idea.metadata.summary}</p>
-        <Show when={part()}>
-          {own => (
-            <a href={links.about(own(), props.idea)} class="button mt-4 w-full">
-              Open lesson
-            </a>
-          )}
-        </Show>
-      </section>
-      <Line />
-      <Ideas title="Based on" lessons={below()} empty="This lesson needs no other lesson." />
-      <Line />
-      <Ideas title="Leads to" lessons={above()} empty="No other lesson is based on this one." />
+      <div class="idea-map">
+        <section class="card p-5 text-center lg:p-8">
+          <p class="text-base text-muted">{part()?.title}</p>
+          <h1 class="text-2xl">{props.idea.metadata.title}</h1>
+          <p class="mt-1 text-base">{props.idea.metadata.summary}</p>
+          <Show when={part()}>
+            {own => (
+              <a href={links.about(own(), props.idea)} class="button mt-4 w-full">
+                Open lesson
+              </a>
+            )}
+          </Show>
+        </section>
+        <Line />
+        <Ideas title="Based on" lessons={below()} empty="This lesson needs no other lesson." />
+        <Line />
+        <Ideas title="Leads to" lessons={above()} empty="No other lesson is based on this one." />
+      </div>
       <Show when={gap()}>
         {first => (
           <p class="mt-5 text-base text-muted">
@@ -82,7 +70,7 @@ function OneIdea(props: { readonly idea: LessonInfo }) {
 }
 
 function Line() {
-  return <span class="mx-auto h-5 w-px bg-edge" aria-hidden="true" />;
+  return <span class="idea-line" aria-hidden="true" />;
 }
 
 function Ideas(props: { readonly title: string; readonly lessons: readonly LessonInfo[]; readonly empty: string }) {

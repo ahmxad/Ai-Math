@@ -115,7 +115,7 @@ export function StepFrame(props: StepFrameProps) {
 
   return (
     <>
-      <main class="flex-1 px-5 pt-3 pb-8">
+      <main class="player-main">
         {/* While something is explained, the question stays below the bar, however far the page scrolls. */}
         <h1
           ref={heading}
@@ -129,8 +129,8 @@ export function StepFrame(props: StepFrameProps) {
           <RichText text={props.step.prompt} />
         </h1>
         {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. Until then the field for a number is away, so that the question and the explanation fit on one screen. */}
-        <div class="group" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
-          {props.picture ?? <Picture visual={props.step.visual} />}
+        <div class="group player-work" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
+          <div class="player-picture">{props.picture ?? <Picture visual={props.step.visual} />}</div>
           <div class="mt-4">{props.children}</div>
         </div>
         <Show when={help()}>
@@ -166,7 +166,7 @@ export function StepFrame(props: StepFrameProps) {
         </Show>
         <div ref={end} />
       </main>
-      <footer class="sticky bottom-0 flex gap-3 border-t border-line bg-ground px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <footer class="player-foot">
         <Show when={props.onBack}>
           <button type="button" class="button button-quiet px-4" aria-label="Previous step" onClick={() => props.onBack?.()}>
             <Icon name="back" />

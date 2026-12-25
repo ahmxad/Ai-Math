@@ -36,7 +36,7 @@ export function Lab() {
     <div class="first-screen -mb-8">
       <Title page="Lab" />
       <h1 class="mb-2 text-2xl min-[23rem]:mb-3 min-[23rem]:text-title">Lab</h1>
-      <ul class="grid flex-1 auto-rows-fr grid-cols-2 gap-2 min-[23rem]:gap-2.5 md:grid-cols-4">
+      <ul class="grid flex-1 auto-rows-fr grid-cols-2 gap-2 min-[23rem]:gap-2.5 md:gap-4 lg:grid-cols-4">
         <For each={INSTRUMENTS}>
           {instrument => {
             const Scene = SCENES[instrument.id];
@@ -47,7 +47,9 @@ export function Lab() {
                   <span class="relative min-h-14 flex-1 overflow-hidden">
                     <Scene width={300} height={210} shown={values} values={values} isTile />
                   </span>
-                  <span class="px-1.5 py-1 text-sm whitespace-nowrap leading-tight font-semibold tracking-tight min-[23rem]:px-2.5 min-[23rem]:py-1.5 min-[23rem]:text-base">{instrument.name}</span>
+                  <span class="px-1.5 py-1 text-sm whitespace-nowrap leading-tight font-semibold tracking-tight min-[23rem]:px-2.5 min-[23rem]:py-1.5 min-[23rem]:text-base">
+                    {instrument.name}
+                  </span>
                 </a>
               </li>
             );
@@ -117,7 +119,9 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
       const step = (now: number) => {
         const share = 1 - Math.exp(-Math.min(50, Math.max(0, now - before)) / (isDemo ? DEMO_GLIDE : GLIDE));
         before = now;
-        at = Object.fromEntries(Object.entries(target).map(([key, value]) => [key, Math.abs(value - at[key]!) < 0.002 ? value : at[key]! + (value - at[key]!) * share]));
+        at = Object.fromEntries(
+          Object.entries(target).map(([key, value]) => [key, Math.abs(value - at[key]!) < 0.002 ? value : at[key]! + (value - at[key]!) * share]),
+        );
         setGlided(at);
         if (Object.entries(target).some(([key, value]) => at[key] !== value)) frame = requestAnimationFrame(step);
       };
@@ -257,7 +261,13 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
               <RichText text={isFresh() ? props.instrument.hint : says()[1]} />
             </p>
           </div>
-          <Controls instrument={props.instrument} values={values()} isPlaying={isPlaying()} onPlay={() => (isPlaying() ? halt() : (setFresh(false), play()))} onMove={move} />
+          <Controls
+            instrument={props.instrument}
+            values={values()}
+            isPlaying={isPlaying()}
+            onPlay={() => (isPlaying() ? halt() : (setFresh(false), play()))}
+            onMove={move}
+          />
           <Show when={props.instrument.parts.length > 0 && isExact()}>
             <div class="grid grid-cols-2 gap-x-3 px-3" role="group" aria-label="Exact values">
               <For each={props.instrument.parts}>{part => <Stepper part={part} value={values()[part.id]!} onMove={move} />}</For>
@@ -308,7 +318,13 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
 }
 
 /** The few things that are not in the picture itself. */
-function Controls(props: { readonly instrument: Instrument; readonly values: Values; readonly isPlaying: boolean; readonly onPlay: () => void; readonly onMove: (moved: Values) => void }) {
+function Controls(props: {
+  readonly instrument: Instrument;
+  readonly values: Values;
+  readonly isPlaying: boolean;
+  readonly onPlay: () => void;
+  readonly onMove: (moved: Values) => void;
+}) {
   const text = () => textOf(props.values);
   const Play = () => (
     <button type="button" class="button min-h-11 px-5 py-1" onClick={() => props.onPlay()}>
@@ -320,7 +336,15 @@ function Controls(props: { readonly instrument: Instrument; readonly values: Val
       <span class="tabular-nums">
         {own.name} <strong>{formatNumber(props.values[own.id]!)}</strong>
       </span>
-      <input type="range" class="slider" min={own.min} max={own.max} step={own.step} value={props.values[own.id]} onInput={event => props.onMove({ [own.id]: event.currentTarget.valueAsNumber })} />
+      <input
+        type="range"
+        class="slider"
+        min={own.min}
+        max={own.max}
+        step={own.step}
+        value={props.values[own.id]}
+        onInput={event => props.onMove({ [own.id]: event.currentTarget.valueAsNumber })}
+      />
     </label>
   );
   return (
@@ -337,7 +361,12 @@ function Controls(props: { readonly instrument: Instrument; readonly values: Val
       </Show>
       <Show when={props.instrument.id === 'transformer'}>
         <Play />
-        <button type="button" class="button button-quiet min-h-11 px-4 py-1" disabled={text().length === 0} onClick={() => props.onMove(withText(text().slice(0, -1)))}>
+        <button
+          type="button"
+          class="button button-quiet min-h-11 px-4 py-1"
+          disabled={text().length === 0}
+          onClick={() => props.onMove(withText(text().slice(0, -1)))}
+        >
           Delete word
         </button>
       </Show>
@@ -355,13 +384,25 @@ function Stepper(props: { readonly part: Part; readonly value: number; readonly 
   };
   return (
     <div class="flex items-center justify-between">
-      <button type="button" class="icon-button" aria-label={`${speakText(props.part.label)}: less`} disabled={props.value <= props.part.min} onClick={() => step(-1)}>
+      <button
+        type="button"
+        class="icon-button"
+        aria-label={`${speakText(props.part.label)}: less`}
+        disabled={props.value <= props.part.min}
+        onClick={() => step(-1)}
+      >
         <Icon name="minus" />
       </button>
       <span class="text-base tabular-nums">
         <RichText text={props.part.label} /> <strong>{formatNumber(props.value)}</strong>
       </span>
-      <button type="button" class="icon-button" aria-label={`${speakText(props.part.label)}: more`} disabled={props.value >= props.part.max} onClick={() => step(1)}>
+      <button
+        type="button"
+        class="icon-button"
+        aria-label={`${speakText(props.part.label)}: more`}
+        disabled={props.value >= props.part.max}
+        onClick={() => step(1)}
+      >
         <Icon name="plus" />
       </button>
     </div>

@@ -73,7 +73,7 @@ export function DragHandle(props: {
 
 /** Keeps a picture of this shape low enough that the question under it can be seen on a short screen. */
 export const fitScreen = (width: number, height: number) => ({
-  'max-width': `calc(max(11rem, 34svh) * ${(width / height).toFixed(3)})`,
+  'max-width': `calc(max(11rem, var(--fit, 34svh)) * ${(width / height).toFixed(3)})`,
 });
 
 interface PlaneProps {

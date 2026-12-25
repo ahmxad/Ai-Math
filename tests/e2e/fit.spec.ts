@@ -26,7 +26,7 @@ const expectFit = (page: Page, where: string) =>
     )
     .toEqual({ pixelsTooWide: 0, isEndHiddenSilently: false });
 
-for (const path of ['', 'book', 'symbols', 'settings', 'progress', 'install', 'placement', 'review', 'course', 'course/list', 'course/vectors', 'course/vectors/matching', 'course/numbers/the-line/steps-to-the-right', 'course/goals', 'course/map/decimal-times', 'course/map/review-learning', 'practice', 'practice/mistakes', 'lab', 'lab/matrices', 'lab/gradient-descent', 'lab/distributions', 'lab/softmax', 'lab/attention', 'lab/transformer', 'papers', 'settings/backup', 'settings/downloads', 'nowhere', 'search']) {
+for (const path of ['', 'book', 'symbols', 'settings', 'progress', 'install', 'placement', 'review', 'course', 'course/list', 'course/vectors', 'course/vectors/matching', 'course/numbers/the-line/steps-to-the-right', 'course/goals', 'course/map/decimal-times', 'course/map/review-learning', 'practice', 'practice/mistakes', 'practice/topic/the-line', 'bookmarks', 'lab', 'lab/matrices', 'lab/gradient-descent', 'lab/distributions', 'lab/softmax', 'lab/attention', 'lab/transformer', 'papers', 'settings/backup', 'settings/downloads', 'nowhere', 'search']) {
   test(`the page /${path} fits a 320 pixel phone`, async ({ page }) => {
     await page.goto(`/${path}`);
     await page.locator('h1').waitFor();

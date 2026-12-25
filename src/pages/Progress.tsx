@@ -26,7 +26,8 @@ export function Progress() {
   const earned = () => states().filter(({ isEarned }) => isEarned);
   const open = () => states().filter(({ isEarned }) => !isEarned);
   /** The finished units, the last one of the course first. */
-  const able = () => map.parts.filter(part => doneIn(progress(), { lessons: lessons.filter(({ id }) => part.lessonIds.includes(id)) }) === part.lessonIds.length).reverse();
+  const able = () =>
+    map.parts.filter(part => doneIn(progress(), { lessons: lessons.filter(({ id }) => part.lessonIds.includes(id)) }) === part.lessonIds.length).reverse();
   const done = () => doneIn(progress(), { lessons });
   const days = () => progress().streak.daysLearned;
   return (
@@ -40,37 +41,43 @@ export function Progress() {
         {progress().xp} {progress().xp === 1 ? 'point' : 'points'}, {days()} {days() === 1 ? 'day' : 'days'} of learning
         <Show when={row() > 1}>, {row()} days in a row</Show>
       </p>
-      <h2 class="mt-7 text-xl">You can now</h2>
-      <Show when={able().length > 0} fallback={<p class="mt-2 text-muted">Finish your first unit, and it will appear here.</p>}>
-        <Abilities parts={able().slice(0, SHOWN)} />
-        <Show when={able().length > SHOWN}>
-          <details class="group">
-            <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-primary">
-              <span class="flex-1 font-semibold">Show {able().length - SHOWN} more</span>
-              <span class="text-2xl group-open:rotate-45" aria-hidden="true">
-                +
-              </span>
-            </summary>
-            <Abilities parts={able().slice(SHOWN)} />
-          </details>
-        </Show>
-      </Show>
-      <h2 class="mt-7 text-xl">Badges</h2>
-      <Show when={earned().length > 0} fallback={<p class="mt-2 text-muted">Finish your first lesson to earn a badge.</p>}>
-        <Badges states={earned()} />
-      </Show>
-      <Show when={open().length > 0}>
-        <details class="group mt-2">
-          <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-primary">
-            <span class="flex-1 font-semibold">Show next badges</span>
-            <span class="text-2xl group-open:rotate-45" aria-hidden="true">
-              +
-            </span>
-          </summary>
-          <Badges states={open()} />
-        </details>
-      </Show>
-      <ul class="mt-7 divide-y divide-line border-y border-line">
+      <div class="columns-two">
+        <div>
+          <h2 class="mt-7 text-xl">You can now</h2>
+          <Show when={able().length > 0} fallback={<p class="mt-2 text-muted">Finish your first unit, and it will appear here.</p>}>
+            <Abilities parts={able().slice(0, SHOWN)} />
+            <Show when={able().length > SHOWN}>
+              <details class="group">
+                <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-primary">
+                  <span class="flex-1 font-semibold">Show {able().length - SHOWN} more</span>
+                  <span class="text-2xl group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <Abilities parts={able().slice(SHOWN)} />
+              </details>
+            </Show>
+          </Show>
+        </div>
+        <div>
+          <h2 class="mt-7 text-xl">Badges</h2>
+          <Show when={earned().length > 0} fallback={<p class="mt-2 text-muted">Finish your first lesson to earn a badge.</p>}>
+            <Badges states={earned()} />
+          </Show>
+          <Show when={open().length > 0}>
+            <details class="group mt-2">
+              <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-primary">
+                <span class="flex-1 font-semibold">Show next badges</span>
+                <span class="text-2xl group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <Badges states={open()} />
+            </details>
+          </Show>
+        </div>
+      </div>
+      <ul class="mt-7 divide-y divide-line border-y border-line lg:grid lg:grid-cols-2 lg:gap-x-12 lg:divide-y-0">
         <Row href={links.goals} name="Goal" icon="goal">
           {goalOf(progress(), { map })?.title ?? 'Finish the whole course'}
         </Row>
@@ -107,7 +114,7 @@ function Abilities(props: { readonly parts: readonly { readonly id: string; read
 
 function Badges(props: { readonly states: readonly BadgeState[] }) {
   return (
-    <ul class="mt-3 grid grid-cols-3 gap-x-2 gap-y-5">
+    <ul class="mt-3 grid grid-cols-3 gap-x-2 gap-y-5 md:max-lg:grid-cols-5 xl:grid-cols-4">
       <For each={props.states} keyed={({ badge }) => badge.id}>
         {state => (
           <li class="flex flex-col items-center text-center">
@@ -115,7 +122,9 @@ function Badges(props: { readonly states: readonly BadgeState[] }) {
               <Icon name={iconOf(state().badge)} isOn={state().isEarned} size="large" />
             </span>
             <h3 class="mt-2 text-base leading-tight">{state().badge.title}</h3>
-            <p class="mt-0.5 text-sm leading-tight text-muted">{state().isEarned ? <span class="sr-only">Earned. {state().badge.description}</span> : `${state().current} of ${state().target}`}</p>
+            <p class="mt-0.5 text-sm leading-tight text-muted">
+              {state().isEarned ? <span class="sr-only">Earned. {state().badge.description}</span> : `${state().current} of ${state().target}`}
+            </p>
           </li>
         )}
       </For>

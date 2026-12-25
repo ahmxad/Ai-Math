@@ -89,7 +89,7 @@ const openReset = async (reset: () => Promise<void>) => {
 test('a reset says what goes and what stays, and needs the whole word', async () => {
   const state = await openReset(async () => {});
   expect(text('dialog')).toContain('1 finished lesson and all your answers');
-  expect(text('dialog')).toContain('Your mistakes, review dates, goal and starting point');
+  expect(text('dialog')).toContain('Your mistakes, bookmarks, review dates, goal and starting point');
   expect(text('dialog')).toContain('All lessons, also offline');
   expect(document.querySelector('dialog [autofocus]')?.textContent).toBe('Cancel');
   const red = buttonIn('dialog', 'Reset progress');

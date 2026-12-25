@@ -37,7 +37,7 @@ export function Home() {
   };
 
   return (
-    <div class="first-screen -mb-10 pb-2">
+    <div class="first-screen today -mb-10 pb-2">
       <Title />
       <FormulaLink>
         <Stage
@@ -93,7 +93,7 @@ function FormulaLink(props: { readonly children: JSX.Element }) {
     <a
       href={links.formula}
       draggable="false"
-      class="-mx-5 flex min-h-34 flex-1 flex-col -outline-offset-4"
+      class="today-formula -mx-5 flex min-h-34 flex-1 flex-col -outline-offset-4 md:mx-0"
       onPointerDown={event => (from = [event.clientX, event.clientY])}
       onClick={event => {
         // A click from the keyboard has no place.

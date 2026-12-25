@@ -47,11 +47,11 @@ function Level(props: { readonly level: CurriculumUnit; readonly index: number; 
           <Icon name="down" />
         </span>
       </summary>
-      <div class="px-5 pb-5">
+      <div class="px-5 pb-5 lg:columns-2 lg:gap-x-12">
         <p class="text-muted">{props.level.unit.metadata.aiMotivation}</p>
         <For each={parts()}>
           {part => (
-            <section class="mt-6">
+            <section class="mt-6 break-inside-avoid">
               <h3 class="text-lg">
                 <a href={links.part(part)} class="underline">
                   {part.title}

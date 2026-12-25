@@ -2,7 +2,6 @@ import { createSignal, For, Show, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { ResetProgress } from '../components/ResetProgress.tsx';
 import { Row } from '../components/Row.tsx';
-import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
 import { chooseGraphics, savedGraphics, type Graphics as Choice } from '../services/graphics.ts';
 import { links } from '../services/links.ts';
@@ -25,7 +24,7 @@ const GRAPHICS: readonly { readonly id: Choice; readonly label: string; readonly
 
 /** What this device looks like, and the way to everything else that is about the app and not about learning. */
 export function Settings() {
-  const { units, lessons, placement } = useContext(CurriculumContext);
+  const { lessons, placement } = useContext(CurriculumContext);
   const { progress, change } = useContext(ProgressContext);
   const [theme, setTheme] = createSignal(savedTheme());
   const [graphics, setGraphics] = createSignal(savedGraphics());
@@ -34,57 +33,62 @@ export function Settings() {
     <>
       <Title page="Settings" />
       <h1 class="text-title">Settings</h1>
-      <Stage class="-mx-5 h-[22svh] min-h-28" label="The formula, as it looks with these settings." body={units.length - 1} />
-      <Choices
-        name="Appearance"
-        options={THEMES}
-        chosen={theme()}
-        class="grid-cols-3"
-        onChoose={id => {
-          setTheme(id);
-          chooseTheme(id);
-        }}
-      />
-      <Choices
-        name="Graphics"
-        options={GRAPHICS}
-        chosen={graphics()}
-        class="grid-cols-2 min-[400px]:grid-cols-4"
-        onChoose={id => {
-          setGraphics(id);
-          chooseGraphics(id);
-        }}
-      >
-        <p class="mt-3 text-base text-muted">
-          {GRAPHICS.find(({ id }) => id === graphics())!.detail} The lessons are the same with every setting. If reduced motion is on in your
-          device settings, the app shows no motion.
-        </p>
-      </Choices>
-      <ul class="mt-6 divide-y divide-line border-y border-line">
-        <Row href={links.backup} name="Backup" icon="backup">
-          Download or restore your progress
-        </Row>
-        <Row href={links.downloads} name="Downloads" icon="download">
-          What works offline
-        </Row>
-        <Row href={links.install} name="Install app" icon="phone">
-          Open the app from your Home Screen
-        </Row>
-        <Show when={placement}>
-          <Row href={links.placement} name="Placement test" icon="skipped">
-            Starting point: {start()?.metadata.title ?? 'first lesson'}
-          </Row>
-        </Show>
-      </ul>
-      <Show when={start()}>
-        <button type="button" class="button button-quiet mt-4 w-full" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
-          Start from beginning
-        </button>
-      </Show>
-      <Reset />
-      <p class="mt-8 text-base text-muted">
-        Your data stays on this device. This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
-      </p>
+      <div class="columns-two">
+        <div>
+          <Choices
+            name="Appearance"
+            options={THEMES}
+            chosen={theme()}
+            class="grid-cols-3"
+            onChoose={id => {
+              setTheme(id);
+              chooseTheme(id);
+            }}
+          />
+          <Choices
+            name="Graphics"
+            options={GRAPHICS}
+            chosen={graphics()}
+            class="grid-cols-2 min-[400px]:grid-cols-4"
+            onChoose={id => {
+              setGraphics(id);
+              chooseGraphics(id);
+            }}
+          >
+            <p class="mt-3 text-base text-muted">
+              {GRAPHICS.find(({ id }) => id === graphics())!.detail} The lessons are the same with every setting. If reduced motion is on in your device
+              settings, the app shows no motion.
+            </p>
+          </Choices>
+        </div>
+        <div>
+          <ul class="mt-6 divide-y divide-line border-y border-line">
+            <Row href={links.backup} name="Backup" icon="backup">
+              Download or restore your progress
+            </Row>
+            <Row href={links.downloads} name="Downloads" icon="download">
+              What works offline
+            </Row>
+            <Row href={links.install} name="Install app" icon="phone">
+              Open the app from your Home Screen
+            </Row>
+            <Show when={placement}>
+              <Row href={links.placement} name="Placement test" icon="skipped">
+                Starting point: {start()?.metadata.title ?? 'first lesson'}
+              </Row>
+            </Show>
+          </ul>
+          <Show when={start()}>
+            <button type="button" class="button button-quiet mt-4 w-full" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
+              Start from beginning
+            </button>
+          </Show>
+          <Reset />
+          <p class="mt-8 text-base text-muted">
+            Your data stays on this device. This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
+          </p>
+        </div>
+      </div>
     </>
   );
 }
@@ -105,7 +109,14 @@ function Choices<T extends string>(props: {
         <For each={props.options}>
           {({ id, label }) => (
             <label class="segment">
-              <input type="radio" class="absolute inset-0 cursor-pointer opacity-0" name={props.name} value={id} checked={props.chosen === id} onChange={() => props.onChoose(id)} />
+              <input
+                type="radio"
+                class="absolute inset-0 cursor-pointer opacity-0"
+                name={props.name}
+                value={id}
+                checked={props.chosen === id}
+                onChange={() => props.onChoose(id)}
+              />
               {label}
             </label>
           )}

@@ -45,7 +45,7 @@ void main(){
 }`;
 
 export const GLASS_FRAGMENT = `${HEAD}
-in vec3 at, own; flat in vec4 how; flat in int me; flat in vec2 slope; flat in float seed; uniform sampler2D HOME, BEHIND; uniform vec3 A, C, LAMP; uniform vec2 R; uniform float DAY, RICH, T, HEAT; uniform vec4 FIRE; uniform vec3 QUIET; uniform vec3 TINT[8]; uniform vec3 FLASH[8]; out vec4 o;
+in vec3 at, own; flat in vec4 how; flat in int me; flat in vec2 slope; flat in float seed; uniform sampler2D HOME, BEHIND; uniform vec3 A, C, LAMP; uniform vec2 R; uniform float DAY, RICH, T, HEAT; uniform vec4 FIRE; uniform vec4 QUIET; uniform vec3 TINT[8]; uniform vec3 FLASH[8]; out vec4 o;
 float hash(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 room(vec3 r){ // what the glass reflects: two long lamps and a cold sky
   float a=smoothstep(.10,.0,abs(r.x*.8+r.y*.35-.42)),b=smoothstep(.05,.0,abs(r.y*.9-r.x*.3+.55));
@@ -104,7 +104,7 @@ void main(){
   }
   // What the page is not about fades into the sky, not into black.
   // Near the words nothing of it is left: a letter that is cut off there looks like a mistake.
-  c=mix(mix(texture(BEHIND,uv).rgb,c,(DAY>.5?.42:.30+.55*lit)*smoothstep(QUIET.z-.02,QUIET.z-.20,1.-uv.y)),c,near);
+  c=mix(mix(texture(BEHIND,uv).rgb,c,(DAY>.5?.42:.30+.55*lit)*smoothstep(QUIET.z-.02,QUIET.z-.20,1.-uv.y)*QUIET.w),c,near);
   // The pieces that the next lesson will light glimmer already.
   c+=mix(tint,vec3(1.,.9,.7),.3)*how.z*(1.-lit)*(DAY<.5?.42+.5*rim:-.10)+tint*how.z*lit*.4;
   o=vec4(c,1.);
@@ -156,7 +156,7 @@ void main(){ vec2 uv=gl_FragCoord.xy/R; o=vec4(t(uv)*.227+(t(uv+D*1.385)+t(uv-D*
 
 /** Everything together. Below `QUIET` the picture turns into plain ground, where words stand. */
 export const FINISH_FRAGMENT = `${HEAD}
-uniform sampler2D SCENE, BLOOM, BLOOM2, BODY; uniform vec4 SPOT; uniform vec2 R; uniform vec3 QUIET; uniform vec3 GROUND; uniform float DAY, RICH, HEAT; out vec4 o;
+uniform sampler2D SCENE, BLOOM, BLOOM2, BODY; uniform vec4 SPOT; uniform vec2 R; uniform vec4 QUIET; uniform vec3 GROUND; uniform float DAY, RICH, HEAT; out vec4 o;
 ${SOFT}float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){ vec2 uv=gl_FragCoord.xy/R; vec3 c=texture(SCENE,uv).rgb;
   if(DAY<.5){ c+=(soft(BLOOM,uv,0)*(.46+.40*HEAT)+soft(BLOOM2,uv,0)*(.60+1.2*HEAT))*RICH;

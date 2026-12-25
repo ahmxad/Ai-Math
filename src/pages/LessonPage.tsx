@@ -1,5 +1,6 @@
 import { useLocation, useNavigate, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
+import { BookmarkButton } from '../components/BookmarkButton.tsx';
 import { Creature } from '../components/Creature.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
@@ -84,9 +85,13 @@ function Player(props: { readonly lesson: Lesson }) {
   };
 
   return (
-    <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
+    <div class="player">
       <Title page={props.lesson.metadata.title} />
-      <PlayerHeader closeLabel="Close lesson" share={index() / total()} pieces={index() < total() ? { lessonId: props.lesson.id, total: total(), lit: lit(), isRight: isRight() } : undefined}>
+      <PlayerHeader
+        closeLabel="Close lesson"
+        share={index() / total()}
+        pieces={index() < total() ? { lessonId: props.lesson.id, total: total(), lit: lit(), isRight: isRight() } : undefined}
+      >
         <Show when={index() < total()}>
           <span class="pr-2 text-base text-muted tabular-nums">
             <span class="sr-only">Step </span>
@@ -97,14 +102,8 @@ function Player(props: { readonly lesson: Lesson }) {
           </span>
         </Show>
       </PlayerHeader>
-      <Show
-        when={props.lesson.steps[index()]}
-        keyed
-        fallback={<Finale lesson={props.lesson} onRestart={() => setMoved(0)} />}
-      >
-        {step => (
-          <StepPlayer step={step} onDone={done} onRight={() => setRight(step.id)} onBack={index() > 0 ? () => setMoved(index() - 1) : undefined} />
-        )}
+      <Show when={props.lesson.steps[index()]} keyed fallback={<Finale lesson={props.lesson} onRestart={() => setMoved(0)} />}>
+        {step => <StepPlayer step={step} onDone={done} onRight={() => setRight(step.id)} onBack={index() > 0 ? () => setMoved(index() - 1) : undefined} />}
       </Show>
     </div>
   );
@@ -174,7 +173,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
     return (places: Places) => (now === 'lesson' ? places.lesson(id) : now === 'part' ? places.part(own) : places.level(own.unitId));
   });
   return (
-    <main class="flex-1 px-5 pb-10">
+    <main class="split flex-1 px-5 pb-10">
       <Stage
         class="-mx-5 -mt-8 h-[44svh] min-h-52"
         run={run()}
@@ -182,96 +181,101 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
         body={Math.max(0, level())}
         lamp={() => lamp}
       />
-      <Show when={says()}>{words => <Creature ref={element => (lamp = element)}>{words()}</Creature>}</Show>
-      <h1 ref={heading} tabindex="-1" class="mt-3 text-title">
-        {HEADING[completed() ?? 'lesson']}
-      </h1>
-      <dl class="card mt-4 grid gap-2 px-5 py-4">
-        <Show when={scope().lessons.length > 0}>
-          <Fact name={scope().name}>
-            {doneIn(progress(), scope())} of {scope().lessons.length} lessons
-          </Fact>
-        </Show>
-        <Show when={results().answers > 0}>
-          <Fact name="Correct on the first try">
-            {results().right} of {results().answers}
-          </Fact>
-        </Show>
-        <Show when={results().points > 0}>
-          <Fact name="Points">{results().points}</Fact>
-        </Show>
-      </dl>
-      <div class="mt-5 grid gap-3">
-        <Show
-          when={next()}
-          fallback={
-            <a href={links.home} class="button">
-              Go to Today
-            </a>
-          }
-        >
-          {lesson => (
-            <a href={links.lesson(lesson())} class="button">
-              Next lesson
-              <span class="min-w-0 truncate font-normal">{lesson().metadata.title}</span>
-            </a>
-          )}
-        </Show>
-      </div>
-      <For each={rewards().badges}>
-        {badge => (
-          <p class="mt-3 flex gap-3 rounded-card bg-right-soft p-5">
-            <span class="mt-0.5 text-right-ink">
-              <Icon name="check" />
-            </span>
-            <span>
-              <strong>New badge: {badge.title}.</strong> {badge.description}
-            </span>
-          </p>
-        )}
-      </For>
-
-      <h2 class="mt-8 text-xl">What you learned</h2>
-      <ul class="mt-2 grid gap-2">
-        <For each={learned()}>
-          {text => (
-            <li class="flex gap-3">
+      <div>
+        <Show when={says()}>{words => <Creature ref={element => (lamp = element)}>{words()}</Creature>}</Show>
+        <div class="mt-3 flex items-start justify-between gap-2">
+          <h1 ref={heading} tabindex="-1" class="text-title">
+            {HEADING[completed() ?? 'lesson']}
+          </h1>
+          <BookmarkButton id={props.lesson.id} name={props.lesson.metadata.title} />
+        </div>
+        <dl class="card mt-4 grid gap-2 px-5 py-4">
+          <Show when={scope().lessons.length > 0}>
+            <Fact name={scope().name}>
+              {doneIn(progress(), scope())} of {scope().lessons.length} lessons
+            </Fact>
+          </Show>
+          <Show when={results().answers > 0}>
+            <Fact name="Correct on the first try">
+              {results().right} of {results().answers}
+            </Fact>
+          </Show>
+          <Show when={results().points > 0}>
+            <Fact name="Points">{results().points}</Fact>
+          </Show>
+        </dl>
+        <div class="mt-5 grid gap-3">
+          <Show
+            when={next()}
+            fallback={
+              <a href={links.home} class="button">
+                Go to Today
+              </a>
+            }
+          >
+            {lesson => (
+              <a href={links.lesson(lesson())} class="button">
+                Next lesson
+                <span class="min-w-0 truncate font-normal">{lesson().metadata.title}</span>
+              </a>
+            )}
+          </Show>
+        </div>
+        <For each={rewards().badges}>
+          {badge => (
+            <p class="mt-3 flex gap-3 rounded-card bg-right-soft p-5">
               <span class="mt-0.5 text-right-ink">
                 <Icon name="check" />
               </span>
               <span>
-                <RichText text={text} />
+                <strong>New badge: {badge.title}.</strong> {badge.description}
               </span>
-            </li>
+            </p>
           )}
         </For>
-      </ul>
 
-      <h2 class="mt-8 text-xl">Use in AI</h2>
-      <Show when={completed() === 'level' && units[level()]}>{own => <p class="mt-2">{own().unit.metadata.aiMotivation}</p>}</Show>
-      <For each={completed() === 'level' ? [] : props.lesson.aiApplications}>
-        {application => (
-          <section class="card mt-3 p-5">
-            <h3 class="text-lg">
-              <RichText text={application.title} />
-            </h3>
-            <p class="mt-1">
-              <RichText text={application.explanation} />
-            </p>
-            <p class="mt-3 border-l-4 border-ball pl-4">
-              <strong>Example:</strong> <RichText text={application.example} />
-            </p>
-          </section>
-        )}
-      </For>
+        <h2 class="mt-8 text-xl">What you learned</h2>
+        <ul class="mt-2 grid gap-2">
+          <For each={learned()}>
+            {text => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 text-right-ink">
+                  <Icon name="check" />
+                </span>
+                <span>
+                  <RichText text={text} />
+                </span>
+              </li>
+            )}
+          </For>
+        </ul>
 
-      <div class="mt-8 grid gap-3">
-        <button type="button" class="button button-quiet" onClick={() => props.onRestart()}>
-          Repeat lesson
-        </button>
-        <a href={links.home} class="button bg-transparent text-primary">
-          Go to Today
-        </a>
+        <h2 class="mt-8 text-xl">Use in AI</h2>
+        <Show when={completed() === 'level' && units[level()]}>{own => <p class="mt-2">{own().unit.metadata.aiMotivation}</p>}</Show>
+        <For each={completed() === 'level' ? [] : props.lesson.aiApplications}>
+          {application => (
+            <section class="card mt-3 p-5">
+              <h3 class="text-lg">
+                <RichText text={application.title} />
+              </h3>
+              <p class="mt-1">
+                <RichText text={application.explanation} />
+              </p>
+              <p class="mt-3 border-l-4 border-ball pl-4">
+                <strong>Example:</strong> <RichText text={application.example} />
+              </p>
+            </section>
+          )}
+        </For>
+
+        <div class="mt-8 grid gap-3">
+          <button type="button" class="button button-quiet" onClick={() => props.onRestart()}>
+            Repeat lesson
+          </button>
+          <a href={links.home} class="button bg-transparent text-primary">
+            Go to Today
+          </a>
+        </div>
       </div>
     </main>
   );

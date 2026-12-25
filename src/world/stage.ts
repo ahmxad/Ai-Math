@@ -8,6 +8,8 @@ import type { Places, Run } from './glass.ts';
 export interface View {
   /** The shards that the page is about. Without it, the whole formula. */
   readonly run?: (places: Places) => Run;
+  /** Only the shards of these lessons are drawn. */
+  readonly only?: readonly LessonId[];
   /** An empty place in the page. The shards fill it. */
   readonly frame: HTMLElement;
   /** Where the lamp sits, when there is one. */

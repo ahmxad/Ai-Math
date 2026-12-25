@@ -90,12 +90,16 @@ export class World implements Drawing {
   private readonly states = new Uint8Array(ROW * ROW * 4);
   private lit: readonly Lit[] = [];
   private run: Run | null = null;
+  /** The shards that this page draws, when it does not draw all of them. */
+  private only: ReadonlySet<number> | null = null;
+  /** Where the frame was in the window when the picture was painted, if the page had not been scrolled. */
+  private paintedTop = 0;
   private isAhead = false;
   private readonly spot = [new Spring(0, 46), new Spring(0, 46), new Spring(0.4, 40)] as const;
   private readonly eye = [new Spring(0, 24), new Spring(0, 24), new Spring(0.4, 22)] as const;
   private readonly look = [new Spring(0, 60), new Spring(0, 60)] as const;
   private readonly shift = [new Spring(0, 60), new Spring(0, 60)] as const;
-  private readonly quiet = [new Spring(1, 60), new Spring(1.1, 60), new Spring(1, 60)] as const;
+  private readonly quiet = [new Spring(1, 60), new Spring(1.1, 60), new Spring(1, 60), new Spring(1, 60)] as const;
   private readonly lampSpots = [new Spring(0, 60), new Spring(0, 60), new Spring(0, 60)] as const;
   private readonly body = new Spring(0, 20);
   /** 1 when the pieces are a galaxy. They only ever gather, which takes about a second and a half. */
@@ -147,7 +151,7 @@ export class World implements Drawing {
       'scroll',
       () => {
         // A painted picture moves with the page. It is not painted again.
-        this.still.style.translate = `0 ${-scrollY}px`;
+        this.follow();
         if (this.live) this.arrange(true);
       },
       { ...on, passive: true },
@@ -212,7 +216,14 @@ export class World implements Drawing {
     if (!view) return;
     for (const box of view.frame.parentElement?.children ?? []) this.layout.observe(box);
     const run = (this.run = view.run?.(this.places) ?? null);
-    for (let id = 0; id < this.glass.shards.length; id++) this.want[id * 3 + 1] = !run || (id >= run.from && id < run.to) ? 1 : 0;
+    this.only = view.only
+      ? new Set(view.only.flatMap(id => {
+          const { from, to } = this.places.lesson(id);
+          return Array.from({ length: to - from }, (_, index) => from + index);
+        }))
+      : null;
+    for (let id = 0; id < this.glass.shards.length; id++) this.want[id * 3 + 1] = (!run || (id >= run.from && id < run.to)) && this.isDrawn(id) ? 1 : 0;
+    this.light(this.lit);
     this.body.target = view.body;
     this.arrange(false);
     if (isFirst || this.level === 'still') {
@@ -229,17 +240,18 @@ export class World implements Drawing {
     this.repaint();
     this.wake();
   }
+  private readonly isDrawn = (id: number) => this.only?.has(id) ?? true;
   light(lit: readonly Lit[]) {
     const isFirst = this.lit.length === 0;
     this.lit = lit;
     const count = this.glass.shards.length;
-    for (let id = 0; id < count; id++) this.want[id * 3] = this.isAhead ? 1 : 0;
+    for (let id = 0; id < count; id++) this.want[id * 3] = this.isAhead && this.isDrawn(id) ? 1 : 0;
     let sum = 0;
     for (const { lessonId, steps } of lit) {
       const { from, to } = this.places.lesson(lessonId);
       const end = Math.min(to, from + steps);
       sum += end - from;
-      for (let id = from; id < end; id++) this.want[id * 3] = 1;
+      for (let id = from; id < end; id++) this.want[id * 3] = this.isDrawn(id) ? 1 : 0;
     }
     // Hardly anything for a long time, and then everything: the last level makes the glass burn.
     this.heat.target = this.isAhead ? 1 : (sum / count) ** 5;
@@ -264,6 +276,11 @@ export class World implements Drawing {
     this.wake();
   }
 
+  /** Puts the painted picture where its frame is now. A frame that stays while the page scrolls keeps it where it was. */
+  private follow() {
+    if (this.view) this.still.style.translate = `0 ${this.view.frame.getBoundingClientRect().top - this.paintedTop}px`;
+  }
+
   // ---- arranging
 
   private get screen(): Screen {
@@ -271,14 +288,14 @@ export class World implements Drawing {
   }
   /** How far the page is scrolled, for the painted picture: that is made for the top of the page and then moved. */
   private get down() {
-    return this.live ? 0 : scrollY;
+    return this.live || (this.view && getComputedStyle(this.view.frame).position === 'sticky') ? 0 : scrollY;
   }
   /** Finds the spot from which the shards fill their place in the page. While the page scrolls, the glass moves with it at once. */
   private arrange(isAtOnce: boolean) {
     if (!this.view) return;
     const { screen, down } = this;
     const { frame, lamp } = this.view;
-    const box = boxOf(this.glass.shards, this.run ?? { from: 0, to: this.glass.shards.length });
+    const box = boxOf(this.glass.shards, this.run ?? { from: 0, to: this.glass.shards.length }, this.isDrawn);
     const place = frame.getBoundingClientRect();
     if (!place.width || !screen.height) return;
     const { spot, shift } = standFor(box, { left: place.left + MARGIN, top: place.top + down + MARGIN / 2, width: place.width - 2 * MARGIN, height: Math.max(40, place.height - 1.5 * MARGIN) }, screen);
@@ -301,6 +318,7 @@ export class World implements Drawing {
     aim(this.quiet[0], (low - FADE) / screen.height);
     aim(this.quiet[1], (low + 4) / screen.height);
     aim(this.quiet[2], (place.bottom + down) / screen.height);
+    aim(this.quiet[3], this.only ? 0 : 1);
     const wasAway = this.lampSpots[2].target === 0;
     if (lampPlace) {
       aim(this.lampSpots[0], lampPlace.left + lampPlace.width / 2);
@@ -395,12 +413,13 @@ export class World implements Drawing {
       colours: this.colours,
       pose,
       screen: this.screen,
-      quiet: [at(this.quiet[0]), at(this.quiet[1]), at(this.quiet[2])],
+      quiet: [at(this.quiet[0]), at(this.quiet[1]), at(this.quiet[2]), at(this.quiet[3])],
       heat: at(this.heat),
       isRich: this.level !== 'simple',
       lamp,
     });
-    this.still.style.translate = `0 ${-scrollY}px`;
+    this.paintedTop = this.view.frame.getBoundingClientRect().top + this.down;
+    this.follow();
   }
 
   /** Decides what to draw. Still when the learner or the device wants it, and in "Automatic" always simple first. */
@@ -519,7 +538,7 @@ export class World implements Drawing {
           rich: this.rich.value < 0.01 ? 0 : Math.min(1, this.rich.value),
           // In steps, because every new size needs new memory.
           scale: Math.round(this.scale.value * steps) / steps,
-          quiet: [this.quiet[0].value, this.quiet[1].value, this.quiet[2].value],
+          quiet: [this.quiet[0].value, this.quiet[1].value, this.quiet[2].value, this.quiet[3].value],
           isNew,
           heat: this.heat.value,
           fire: [this.fire.x, this.fire.y, this.fire.age * FIRE_SPEED * Math.exp(this.eye[2].value), this.fire.age < FIRE_LASTS ? 1 - (this.fire.age / FIRE_LASTS) ** 2 : 0],

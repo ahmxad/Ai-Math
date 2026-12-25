@@ -1,6 +1,5 @@
 import { createMemo, createSignal, Errored, For, Loading, Show, useContext } from 'solid-js';
 import { RichText } from '../components/RichText.tsx';
-import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
 import type { Mistake } from '../contracts/progress.ts';
 import type { LessonInfo } from '../services/content.ts';
@@ -27,7 +26,6 @@ export function Mistakes() {
         when={all().length > 0}
         fallback={
           <>
-            <Stage class="-mx-5 h-[34svh] min-h-34" label="The attention formula." body={0} />
             <p class="mt-2">There are no mistakes to repeat. Questions that you answer wrong at first will appear here.</p>
             <a href={links.practice} class="button mt-6">
               Go to Practice
@@ -39,7 +37,7 @@ export function Mistakes() {
         <a href={links.repeat} class="button mt-5">
           Repeat {all().length === 1 ? 'this question' : `${Math.min(ROUND, all().length)} questions`}
         </a>
-        <ol class="mt-6 divide-y divide-line border-t border-line">
+        <ol class="mt-6 divide-y divide-line border-t border-line lg:grid lg:grid-cols-2 lg:gap-x-12 lg:divide-y-0 lg:border-0">
           <For each={all().slice(0, shown())} keyed={({ mistake }) => `${mistake.lessonId} ${mistake.stepId}`}>
             {entry => <Entry lesson={entry().lesson} mistake={entry().mistake} />}
           </For>

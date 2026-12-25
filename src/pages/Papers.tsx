@@ -18,7 +18,7 @@ export function Papers() {
       <LibraryTabs />
       <h1 class="sr-only">Papers</h1>
       <p class="mt-1 text-muted">In the last level, you read formulas from these research papers.</p>
-      <ul class="mt-3 divide-y divide-line">
+      <ul class="mt-3 divide-y divide-line md:grid md:grid-cols-2 md:gap-x-10 md:divide-y-0">
         <For each={map.goals}>
           {goal => (
             <Row href={to(goal.lessonId)} name={goal.title} icon="papers">
@@ -27,7 +27,7 @@ export function Papers() {
           )}
         </For>
       </ul>
-      <a href={links.goals} class="button button-quiet mt-5 w-full">
+      <a href={links.goals} class="button button-quiet mt-5 w-full max-w-md self-start">
         Choose paper as goal
       </a>
     </>
