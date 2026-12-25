@@ -38,7 +38,7 @@ measures of the drawings do.
 - Labels of arrows can cover a number on an axis.
 - The graph paper of `distance` in `corner-to-corner` has two steps in one box.
 - Some number lines beside a question say nothing about it. They are there because every step has a picture.
-- The general feedback of some number questions stands after "An easy mix-up:" but names none.
+- The general feedback of some number questions names no reason for the mistake.
 - Buttons for symbols can offer a meaning that is taught later.
 - The numbers of the upright axis stand on the curve where a graph crosses the axis, such as in `squash`.
 - In a network, the number of a weight near a neuron can hide a part of its line.

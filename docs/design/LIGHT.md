@@ -12,7 +12,7 @@ The mathematics behind it is **projection**: the dot product is the length of a 
 
 ## Light in the app, since stage 5C
 
-On the first day the pieces are a galaxy in the order of the course. Night is the main theme: the glass hangs in the dark and burns. By day the sun shines through it and it throws coloured shadows on plaster. The reasons for every choice are in
+The whole formula can be read from the first day: pieces of unfinished steps stand in their place as dim glass, finished ones are lit. The galaxy, depth and dust lie behind it and around it. Night is the main theme: the glass hangs in the dark and burns. By day the sun shines through it and it throws coloured shadows on plaster. The reasons for every choice are in
 [DECISIONS.md](../DECISIONS.md), section "Stage 5C". The rest of this file describes the prototype.
 
 | File | What it does |
@@ -27,20 +27,27 @@ On the first day the pieces are a galaxy in the order of the course. Night is th
 
 ### Measured on 2026-12-25, in the real Chrome of a Pixel 6 Pro, 411 × 794
 
+The final build. "Still" is called "No motion" in the settings.
+
 | | Full | Simple | Still |
 |---|---|---|---|
-| At rest | 60 fps | 60 fps | 60 fps |
-| In flight | 58 fps | only measured slowed | only measured slowed |
-| In flight, processor slowed 4 times | 58 fps | 57 fps | 48 fps |
-| In flight, processor slowed 6 times | 55 fps | 55 fps | 41 fps |
-| Memory, JavaScript | 10 MB | 10 MB | 10 MB |
-| Memory, Chrome's page and graphics process together | 735 MB | 676 MB | 567 MB |
-| Loaded for the first screen, compressed (final version) | 450 KB | 450 KB | 440 KB |
+| Frames of the browser, at rest and in flight | 60 per second | 60 per second | 59 to 60 per second |
+| Pictures of the glass that are really drawn, at rest | 30 per second | 30 per second | 0 |
+| The same in flight | 60 per second | 30 per second | one for each page, painted in 6 to 16 ms |
+| Longest frame in flight | 33 ms | 33 ms | 75 ms |
+| Longest frame in flight, processor slowed 4 times | 58 ms | not measured | 58 ms |
+| Memory of the graphics process that is ours | 207 MB, of which the glass 142 | 173 MB, of which the glass 103 | 87 MB, of which the glass 17 |
+| Memory of the page process that is ours | 32 MB | 20 MB | 13 MB |
 
-These are frames of the browser. Simple draws its glass in every second of them, about 30 times a second. In Still a "flight" is one new picture for each page, so its number counts the work of the
-page change. Automatic began with Simple and changed to Full during the first flight. Everything for offline use is 2.06 MB compressed.
-**The frames and the memory are from the second version. The shaders changed afterwards and have not run on the phone yet.**
-**The slowed processor does not slow the graphics chip**, so a really weak phone is still untested. Not measured: heat over a long time, battery, Safari and Firefox.
+**Chrome alone needs about 550 MB in its graphics process and 130 MB in an empty tab.** "Ours" is what the app adds to that; "the glass" is what is left after the same app without glass is taken away. Two runs
+differ by up to 15 MB.
+
+**Heat, Full, 15 minutes with a new page every 2.5 seconds, on the USB cable:** the skin went from 29.6 to 35.9 °C and the battery from 24.9 to 32.1 °C. Android reported no heat problem, and the frames stayed at 60 per second.
+
+**Why the older numbers looked wrong:** they counted frames of the browser, not pictures of the glass, so Simple seemed to run at 57 and not at 30. The modes themselves were right: Still never asks for WebGL. It was slow
+because the whole picture was painted again in the middle of a page change, up to 76 ms. Now it paints by tone, after the page is shown. The 567 MB were mostly Chrome's own.
+
+**Not measured:** a phone with a weak graphics chip, the battery without a cable, Safari and Firefox.
 
 ## The prototype: run it on the phone
 

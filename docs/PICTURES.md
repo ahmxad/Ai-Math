@@ -75,9 +75,9 @@ A letter without a parameter has no value, and the curve cannot be drawn.
   command.
 - After two wrong tries the learner may ask for the answer.
 - Buttons under a step open the Symbol Decoder for each glossary symbol found in its formulas.
-- Feedback appears as: the explanation, "An easy mix-up:" with the misconception, and "Try this:" with
-  the hint. Write each so that it reads well there.
-- The last page lists the objectives under "You can now", and then every AI application. Write
+- Feedback appears as three paragraphs: the explanation, the misconception without a label, and "Hint:" with
+  the hint. Write them so that they read well as one text.
+- The last page lists the objectives under "What you learned", and then every AI application. Write
   statements that continue that sentence.
 
 ## Looking at a lesson

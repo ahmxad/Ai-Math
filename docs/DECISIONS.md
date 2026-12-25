@@ -258,3 +258,15 @@ Decided while the user slept, always the braver choice that can be undone. All o
   ask for files that a new version no longer has.
 - **The course page says what the formula is for** on the first day: with it, an AI like ChatGPT finds out which words matter to each other. "softmax" itself is not explained there, it is the end of the course.
 - **Not taken from the reviews:** a white key light from one side for the finished formula, and a smaller picture on the page about a lesson.
+
+### After the first judgement of the user, 2026-12-25
+
+- **The formula on Today is complete from the first day.** This takes back "Today begins as a galaxy". The user could not read the scattered pieces. The galaxy is now the background.
+- **Unfinished letters are matt and calm from far away.** Clear glass showed the sky and the dust behind it, and the edges of the letters got lost. Close up they are still glass.
+- **The painted and the live picture share their tones.** Both take the same numbers for tone, light and ground, so nothing changes colour when the live glass appears.
+- **Still paints pieces of the same tone in one go, after the page is shown.** Before, it was slower than Full.
+- **Standard words for the units**, such as "Fractions" and "Derivatives". Titles of lessons and all ids stay, because lessons are frozen.
+- **The feedback has no label before the reason.** "Possible reason: You may have ..." says the same thing twice, in 890 questions.
+- **The Graphics setting "Still" is called "No motion".** The code and the documents keep the short name.
+- **The level is still called "Chance"**, although a reviewer (AI) asked for "Probability": all lessons use the word chance, and the first unit of the level is called Probability.
+- **The texts of the symbol help are unchanged.** They belong to lessons, and the user opened only three of them.
