@@ -65,8 +65,6 @@ export function MovablePicture(props: {
   readonly visual: VisualSpec;
   readonly parameters: readonly Parameter[];
   readonly values: Values;
-  /** Replaces the usual sentence below the picture. */
-  readonly says?: string | undefined;
   readonly onChange: (values: Values) => void;
 }) {
   const move = (moved: Values) => {
@@ -83,7 +81,7 @@ export function MovablePicture(props: {
     <div class="card p-3">
       <Drawing visual={props.visual} values={props.values} onMove={move} />
       <p role="status" class="mt-3 text-center font-semibold">
-        <RichText text={props.says ?? describe(props.visual, props.values)} />
+        <RichText text={describe(props.visual, props.values)} />
       </p>
       <div class={['mt-2 grid gap-x-4 gap-y-1', { 'grid-cols-2': isCompact() }]}>
         <For each={props.parameters}>

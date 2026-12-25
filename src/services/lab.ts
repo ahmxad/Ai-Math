@@ -1,172 +1,375 @@
-import type { Expr, LessonId, VisualSpec } from '../contracts/curriculum.ts';
-import type { Values } from './math.ts';
-import { formatNumber } from './math.ts';
+import type { LessonId, MiniToken } from '../contracts/curriculum.ts';
+import { formatNumber, type Values } from './math.ts';
+import { isRounded, TOKENS, traceMini } from './mini-transformer.ts';
 import type { Parameter } from './visuals.ts';
+
+/** Something in an instrument that can be moved: by dragging in its own small steps, or with the buttons in steps of `by`. */
+export interface Part extends Parameter {
+  readonly by: number;
+}
 
 /** A picture to play with. It asks nothing and counts nothing. */
 export interface Instrument {
-  readonly id: string;
+  readonly id: InstrumentId;
   readonly name: string;
-  /** What to try, and what it shows. */
-  readonly about: string;
+  /** The name of its colour. */
+  readonly tint: string;
   /** The lesson that explains it. */
   readonly lessonId: LessonId;
-  readonly parameters: readonly Parameter[];
-  readonly draw: (values: Values) => VisualSpec;
-  /** The sentence below the picture, where the usual one says something else. */
-  readonly says?: (values: Values) => string;
+  /** The first thing to do. It disappears when the learner does something. */
+  readonly hint: string;
+  /** Behind "How it works". */
+  readonly how: readonly string[];
+  readonly parts: readonly Part[];
+  /** Other numbers of its state, with their first values. */
+  readonly state?: Values;
+  /** The picture without words. */
+  readonly altText: (values: Values) => string;
+  /** What it shows now: a result, and one sentence about it. */
+  readonly says: (values: Values) => readonly [string, string];
+  /** What it does by itself when it opens. The first values come last. */
+  readonly demo?: readonly Values[];
+  /** Something that runs, such as the ball. */
+  readonly play?: {
+    readonly key: string;
+    /** Milliseconds for each whole step. */
+    readonly pace: number;
+    readonly end: (values: Values) => number;
+    /** What changes when it starts again. */
+    readonly begin?: (values: Values) => Values;
+    /** Where it stands after the learner moved something. */
+    readonly after: (moved: Values, values: Values) => number | 'play';
+  };
+}
+export type InstrumentId = 'vectors' | 'matrices' | 'slopes' | 'gradient-descent' | 'distributions' | 'softmax' | 'attention' | 'transformer';
+
+const part = (id: string, label: string, min: number, max: number, initial: number, by = 0.5, step = 0.1): Part => ({ id, label, min, max, step, initial, by });
+/** A number as it is written in a sentence. */
+const near = (value: number) => `${isRounded(value) ? 'about ' : ''}$${formatNumber(value)}$`;
+const of = (values: Values, ...ids: readonly string[]) => ids.map(id => values[id] ?? 0);
+
+// ---- the mathematics
+
+/** The dot product of u and v, and the shadow that u casts on the line of v. Its length is negative when it points against v. */
+export function shadow(values: Values) {
+  const [ux = 0, uy = 0, vx = 0, vy = 0] = of(values, 'ux', 'uy', 'vx', 'vy');
+  const score = ux * vx + uy * vy;
+  const square = vx * vx + vy * vy;
+  return { score, length: square ? score / Math.sqrt(square) : 0, x: square ? (score / square) * vx : 0, y: square ? (score / square) * vy : 0 };
 }
 
-const n = (num: number, den = 1): Expr => ({ op: 'rat', num, den });
-const v = (name: string): Expr => ({ op: 'var', name });
-const times = (left: Expr, right: Expr): Expr => ({ op: 'mul', args: [left, right] });
-const power = (base: Expr, exponent: number): Expr => ({ op: 'pow', base, exponent: n(exponent) });
-const over = (left: Expr, right: Expr): Expr => ({ op: 'div', left, right });
-const plus = (first: Expr, second: Expr, ...more: Expr[]): Expr => ({ op: 'add', args: [first, second, ...more] });
-const slider = (id: string, label: string, min: number, max: number, step: number, initial: number): Parameter => ({ id, label, min, max, step, initial });
+export type Table = readonly [readonly [number, number], readonly [number, number]];
+/** The matrix, `move` of the way from the table that changes nothing. */
+export function table(values: Values): Table {
+  const [a = 0, b = 0, c = 0, d = 0, move = 0] = of(values, 'a', 'b', 'c', 'd', 'move');
+  return [[1 + move * (a - 1), move * b], [move * c, 1 + move * (d - 1)]];
+}
+export const applied = ([[a, b], [c, d]]: Table, x: number, y: number) => [a * x + b * y, c * x + d * y] as const;
+/** How many times as large every area becomes. Negative when the plane is turned over. */
+export const areaOf = ([[a, b], [c, d]]: Table) => a * d - b * c;
 
-/** exp(−z² / 2) / (σ √(2π)), with z = (x − μ) / σ. */
-const bell: Expr = over(
-  { op: 'exp', arg: over(times(n(-1), power(over({ op: 'sub', left: v('x'), right: v('mean') }, v('sd')), 2)), n(2)) },
-  times(v('sd'), { op: 'sqrt', arg: times(n(2), { op: 'const', name: 'pi' }) }),
-);
-/** A curve with two valleys: x⁴ / 8 − x² + x / 4. */
-const valleys: Expr = plus(over(power(v('x'), 4), n(8)), times(n(-1), power(v('x'), 2)), over(v('x'), n(4)));
+/** x³ / 3 − x and its derivative x² − 1. */
+export const cubic = (x: number) => x ** 3 / 3 - x;
+export const cubicSlope = (x: number) => x * x - 1;
 
-const ANIMALS = ['cat', 'dog', 'horse', 'fish'];
-/** The largest score is taken out first, so that no power overflows. */
-export function shares(scores: readonly number[], temperature: number): readonly number[] {
+/** A curve with two valleys, x⁴ / 8 − x² + x / 4, and its derivative. */
+export const valley = (x: number) => x ** 4 / 8 - x * x + x / 4;
+export const valleySlope = (x: number) => x ** 3 / 2 - 2 * x + 1 / 4;
+/** The part of the curve that can be seen, on both sides of zero. */
+export const VALLEY_EDGE = 3.4;
+const MOST_MOVES = 30;
+export interface Descent {
+  readonly path: readonly number[];
+  /** It rests, it has left the picture, or it still moves after the last move that is shown. */
+  readonly end: 'rests' | 'gone' | 'moves';
+}
+export function descent({ start = 0, rate = 0 }: Values): Descent {
+  const path = [start];
+  while (path.length <= MOST_MOVES) {
+    const x = path.at(-1)!;
+    if (Math.abs(valleySlope(x)) < 0.01) return { path, end: 'rests' };
+    path.push(x - rate * valleySlope(x));
+    if (Math.abs(path.at(-1)!) > VALLEY_EDGE) return { path, end: 'gone' };
+  }
+  return { path, end: 'moves' };
+}
+
+/** The height of the normal distribution. */
+export const bell = (x: number, mean: number, sd: number) => Math.exp(-(((x - mean) / sd) ** 2) / 2) / (sd * Math.sqrt(2 * Math.PI));
+
+export const DROPS = 100;
+/** Random numbers from the normal distribution with mean 0 and spread 1. The same seed gives the same numbers. */
+export function draws(seed: number): readonly number[] {
+  let state = seed * 2654435761;
+  /** Between 0 and 1, never 0. The method is mulberry32. */
+  const random = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    return (((mixed ^ (mixed >>> 14)) >>> 0) + 0.5) / 4294967296;
+  };
+  // Box and Muller: two even random numbers give one from the bell.
+  return Array.from({ length: DROPS }, () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random()));
+}
+/** Numbers at most one spread away from the mean. */
+export const inside = (numbers: readonly number[]) => numbers.filter(number => Math.abs(number) <= 1).length;
+
+/** A share or a chance, always with two decimals, so that a column of them can be compared. */
+export const twoPlaces = (share: number) => share.toFixed(2);
+
+/** Softmax. The largest score is taken out first, so that no power overflows. */
+export function shares(scores: readonly number[], temperature = 1): readonly number[] {
   const most = Math.max(...scores);
   const powers = scores.map(score => Math.exp((score - most) / temperature));
   const sum = powers.reduce((all, one) => all + one, 0);
   return powers.map(one => one / sum);
 }
+export const ANIMALS = ['cat', 'dog', 'horse', 'fish'];
+export const animalShares = (values: Values) => shares(of(values, 's1', 's2', 's3', 's4'), values.temperature);
+
+/** The scores are chosen for this example, already divided by the root. A row belongs to the word that collects. */
+export const SENTENCE = ['The', 'cat', 'sleeps', 'because', 'it', 'is', 'tired'];
+const SCORES = [
+  [1, 4, 1, 0, 0, 0, 0],
+  [2, 2, 3, 0, 0, 0, 2],
+  [0, 4, 1, 1, 1, 0, 2],
+  [0, 1, 3, 1, 0, 0, 3],
+  [1, 4, 1, 0, 2, 0, 2],
+  [0, 2, 0, 0, 3, 1, 3],
+  [0, 3, 1, 0, 3, 1, 1],
+];
+export const wordShares = ({ word = 0 }: Values) => shares(SCORES[word]!);
+
+/** The most tokens that the mini transformer can read. One more can be written. */
+const MOST_TOKENS = 3;
+/** The text is kept as numbers: 0 is an empty place, and 1 is the first token. */
+export const textOf = (values: Values): readonly MiniToken[] => of(values, 't1', 't2', 't3', 't4').filter(Boolean).map(number => TOKENS[number - 1]!);
+export const isFinished = (text: readonly MiniToken[]) => text.at(-1) === '.' || text.length > MOST_TOKENS;
+export const withText = (text: readonly MiniToken[]): Values =>
+  Object.fromEntries([0, 1, 2, 3].map(place => [`t${place + 1}`, text[place] ? TOKENS.indexOf(text[place]) + 1 : 0]));
+/** What the model calculates for the text. Nothing for an empty or a finished one. */
+export const traceOf = (text: readonly MiniToken[]) => (text.length === 0 || isFinished(text) ? null : traceMini(text));
+export const chancesOf = (text: readonly MiniToken[]) => traceOf(text)?.next.rows.map(([chance]) => chance!) ?? null;
+const largest = (numbers: readonly number[]) => numbers.indexOf(Math.max(...numbers));
+export const sentence = (text: readonly MiniToken[]) => text.join(' ').replace(' .', '.');
+
+const STAGES = [
+  ['1. Numbers', 'Each word becomes a list of four numbers.'],
+  ['2. Attention', 'Each word collects numbers from itself and the words before it.'],
+  ['3. Network', 'A small network calculates new numbers for each word.'],
+] as const;
+
+// ---- the instruments
 
 export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
   {
     id: 'vectors',
     name: 'Vectors',
-    about: 'Move the arrow $v$. The score is its dot product with $u$: positive when the arrows point in similar directions, and negative when they point in opposite directions.',
+    tint: 'level-7',
     lessonId: 'lesson.same-way-or-not',
-    parameters: [slider('x', 'Left and right', -5, 5, 1, 3), slider('y', 'Up and down', -5, 5, 1, 1)],
-    draw: () => ({
-      kind: 'vector-plane',
-      altText: 'Two arrows from zero, u and v. You can move the tip of v.',
-      interactive: true,
-      score: true,
-      x: { min: -5, max: 5 },
-      y: { min: -5, max: 5 },
-      vectors: [{ x: 3, y: 1, label: '$v$' }, { x: 2, y: 2, label: '$u$' }],
-    }),
+    hint: 'Drag the tips of both arrows.',
+    how: [
+      'The dot product multiplies the two arrows place by place and adds the results: $u \\cdot v = u_1 v_1 + u_2 v_2$.',
+      'Light falls straight down on the line of $v$. The dark bar on this line is the shadow of $u$. The dot product is the length of this shadow times the length of $v$.',
+      'If $u$ points against $v$, the shadow lies on the other side of zero, and the dot product is negative. At a right angle there is no shadow, so the dot product is $0$. One box is one unit.',
+    ],
+    parts: [part('ux', '$u_1$', -5, 5, 1.5), part('uy', '$u_2$', -5, 5, 3.5), part('vx', '$v_1$', -5, 5, 4), part('vy', '$v_2$', -5, 5, 1)],
+    altText: ({ ux = 0, uy = 0, vx = 0, vy = 0 }) =>
+      `Two arrows from zero: u ends at ${formatNumber(ux)}, ${formatNumber(uy)}, and v ends at ${formatNumber(vx)}, ${formatNumber(vy)}. The shadow of u lies on the line of v.`,
+    says: values => {
+      const { score, length } = shadow(values);
+      const result = `$u \\cdot v = ${formatNumber(score)}$`;
+      if (!values.vx && !values.vy) return [result, 'An arrow of length $0$ has no direction, so there is no shadow.'];
+      if (Math.abs(score) < 1e-9) return [result, 'There is no shadow because $u$ does not go along $v$ at all.'];
+      return [result, `The shadow of $u$ is ${near(Math.abs(length))} long and points ${score > 0 ? 'the same way as' : 'against'} $v$.`];
+    },
+    demo: [{ ux: -2.5, uy: 3 }, { ux: 1.5, uy: 3.5 }],
   },
   {
     id: 'matrices',
     name: 'Matrices',
-    about: 'Choose a row of the first table and a column of the second. Their dot product is one entry of the result.',
-    lessonId: 'lesson.rows-meet-columns',
-    parameters: [slider('row', 'Row', 1, 3, 1, 1), slider('column', 'Column', 1, 2, 1, 1)],
-    draw: () => ({
-      kind: 'matrix-grid',
-      altText: 'Two tables of numbers and their product. The chosen row and column are marked.',
-      interactive: true,
-      product: true,
-      matrices: [{ label: '$A$', rows: [[1, 2], [0, 3], [-1, 4]] }, { label: '$B$', rows: [[2, 0], [1, -3]] }],
-    }),
+    tint: 'level-8',
+    lessonId: 'lesson.rows-meet-vector',
+    hint: 'Drag the two arrows to move the whole grid.',
+    how: [
+      'A matrix with two rows and two columns moves every point of the plane. The point $(x, y)$ goes to $(ax + by, \\; cx + dy)$. That is the matrix times the vector.',
+      'The first column shows where the red arrow ends. It started at $(1, 0)$. The second column shows where the blue arrow ends. It started at $(0, 1)$. The rest of the grid follows these two.',
+      'Every area grows by the same factor, $ad - bc$. If this number is negative, the letter F is seen from behind. If it is $0$, the whole grid falls onto one line or one point.',
+    ],
+    parts: [part('a', '$a$', -3, 3, 1.5), part('b', '$b$', -3, 3, -0.5), part('c', '$c$', -3, 3, 0.5), part('d', '$d$', -3, 3, 1.5)],
+    state: { move: 1 },
+    altText: ({ a = 0, b = 0, c = 0, d = 0 }) =>
+      `A grid that the matrix has moved. The first arrow now ends at ${formatNumber(a)}, ${formatNumber(c)}, and the second one at ${formatNumber(b)}, ${formatNumber(d)}. The old grid is faint behind it.`,
+    says: values => {
+      const [a, b, c, d] = of(values, 'a', 'b', 'c', 'd').map(value => formatNumber(value).replace('−', '-'));
+      const result = `$\\begin{bmatrix} ${a} & ${b} \\\\ ${c} & ${d} \\end{bmatrix}$`;
+      const area = areaOf(table({ ...values, move: 1 }));
+      if (Math.abs(area) < 1e-9) return [result, `The whole grid falls onto one ${[a, b, c, d].every(value => value === '0') ? 'point' : 'line'}.`];
+      return [result, `Every area becomes $${formatNumber(Math.abs(area))}$ times as large${area < 0 ? ', and the grid is turned over' : ''}.`];
+    },
+    play: { key: 'move', pace: 1500, end: () => 1, after: () => 1 },
   },
   {
     id: 'slopes',
     name: 'Slopes',
-    about: 'Move the point along the curve. The straight line touches the curve and shows its slope there. At the top and at the bottom, the slope is $0$.',
+    tint: 'level-2',
     lessonId: 'lesson.slope-at-a-place',
-    parameters: [slider('x', '$x$', -3, 3, 0.25, -1)],
-    draw: () => ({
-      kind: 'derivative-tangent',
-      altText: 'A curve that goes up, down and up again, with a straight line that touches it at the point.',
-      interactive: true,
-      // x³ / 3 − x, with the slope x² − 1.
-      expression: { op: 'sub', left: over(power(v('x'), 3), n(3)), right: v('x') },
-      variable: 'x',
-      at: -1,
-      x: { min: -3, max: 3 },
-      y: { min: -4, max: 4 },
-    }),
+    hint: 'Drag the point along the curve.',
+    how: [
+      'The straight line touches the curve at the point and has the same slope there. The slope says how much the line rises on one step to the right.',
+      'The blue line is this step, the run. The green line is the rise. The slope is the rise divided by the run.',
+      'On top of the hill and at the bottom of the valley the slope is $0$. The curve is $f(x) = \\frac{1}{3}x^3 - x$. One box is one unit.',
+    ],
+    parts: [part('x', '$x$', -2.6, 2.6, -1.6, 0.2)],
+    altText: ({ x = 0 }) => `A curve with a hill and a valley, and the straight line that touches it at x = ${formatNumber(x)}.`,
+    says: ({ x = 0 }) => {
+      const slope = cubicSlope(x);
+      const result = `Slope $${formatNumber(slope)}$ at $x = ${formatNumber(x)}$`;
+      if (Math.abs(slope) < 1e-9) return [result, 'The curve is flat here.'];
+      return [result, `One step to the right, the line ${slope > 0 ? 'rises' : 'falls'} by $${formatNumber(Math.abs(slope))}$.`];
+    },
+    demo: [{ x: -1 }, { x: 0.6 }, { x: 2 }, { x: -1.6 }],
   },
   {
     id: 'gradient-descent',
     name: 'Gradient descent',
-    about: 'Choose a start and a learning rate, and then add moves. This curve has two valleys. The start and the learning rate decide which one the ball reaches.',
+    tint: 'level-6',
     lessonId: 'lesson.size-of-the-move',
-    parameters: [slider('steps', 'Moves', 0, 12, 1, 0), slider('start', 'Start', -3, 3, 0.5, 3), slider('learning-rate', 'Learning rate', 0.05, 0.5, 0.05, 0.1)],
-    draw: () => ({
-      kind: 'gradient-descent',
-      altText: 'A curve with two valleys. The left one is lower. A ball moves downhill step by step.',
-      interactive: true,
-      expression: valleys,
-      variable: 'x',
-      start: 3,
-      learningRate: 0.1,
-      steps: 12,
-      x: { min: -3.5, max: 3.5 },
-    }),
+    hint: 'Drag the ball, or change the learning rate, and press Play.',
+    how: [
+      'The ball looks only at the slope below it, and moves against it. The new place is $x - \\eta \\cdot f\'(x)$. The learning rate $\\eta$ decides how far one move goes.',
+      'With a small learning rate the ball needs many moves. With a large one it jumps over the valley, and it can even leave the picture.',
+      'The left valley is deeper. Which valley the ball finds depends on its start and on the learning rate. The curve is $f(x) = \\frac{1}{8}x^4 - x^2 + \\frac{1}{4}x$.',
+    ],
+    parts: [part('start', 'Start', -3.2, 3.2, 3)],
+    state: { rate: 0.2, moves: 0 },
+    altText: values => {
+      const { path } = descent(values);
+      const at = path[Math.min(path.length - 1, Math.floor(values.moves ?? 0))]!;
+      return `A landscape with two valleys. The left one is deeper. The ball started at ${formatNumber(path[0]!)} and is now ${Math.abs(at) > VALLEY_EDGE ? 'outside the picture' : `at ${formatNumber(at)}`}.`;
+    },
+    says: values => {
+      const { path, end } = descent(values);
+      const moves = Math.min(path.length - 1, Math.floor((values.moves ?? 0) + 1e-9));
+      const x = path[moves]!;
+      const result = `$x ${isRounded(x) ? '\\approx' : '='} ${formatNumber(x)}$ after ${moves} ${moves === 1 ? 'move' : 'moves'}`;
+      if (moves < path.length - 1) return [result, `The next move goes ${valleySlope(x) > 0 ? 'left' : 'right'} because the curve ${valleySlope(x) > 0 ? 'rises' : 'falls'} here.`];
+      if (end === 'gone') return [result, 'The ball jumped out of the picture because the learning rate is too large.'];
+      if (end === 'moves') return [result, 'The ball is still moving because the learning rate does not fit this valley.'];
+      return [result, x < 0 ? 'The ball rests in the deeper valley.' : 'The ball rests here, but the other valley is deeper.'];
+    },
+    play: { key: 'moves', pace: 480, end: values => descent(values).path.length - 1, after: (moved, { moves = 0 }) => ('start' in moved ? 0 : Math.floor(moves)) },
   },
   {
     id: 'distributions',
     name: 'Distributions',
-    about: 'This is the normal distribution. The mean moves the curve. A larger standard deviation makes it wider and lower. The area below it is always $1$.',
+    tint: 'series-3',
     lessonId: 'lesson.bell',
-    parameters: [slider('mean', 'Mean', -3, 3, 0.5, 0), slider('sd', 'Standard deviation', 0.5, 3, 0.25, 1)],
-    draw: ({ mean = 0, sd = 1 }) => ({
-      kind: 'function-graph',
-      altText: 'A bell curve. Its highest point is above the mean.',
-      interactive: true,
-      functions: [{ expression: bell, label: 'normal distribution' }],
-      variable: 'x',
-      x: { min: -6, max: 6 },
-      y: { min: 0, max: 0.8 },
-      area: { min: Math.max(-6, mean - sd), max: Math.min(6, mean + sd) },
-    }),
-    says: ({ mean = 0, sd = 1 }) => `About $68\\%$ of the numbers lie between $${formatNumber(mean - sd)}$ and $${formatNumber(mean + sd)}$`,
+    hint: 'Drag the top or the side of the bell, or press Play to drop numbers.',
+    how: [
+      'This is the normal distribution. The mean $\\mu$ is the middle of the bell. The standard deviation $\\sigma$ says how far the numbers spread around it.',
+      'The coloured part goes from $\\mu - \\sigma$ to $\\mu + \\sigma$. About $68\\%$ of all numbers lie there, for every mean and every standard deviation.',
+      'The whole area below the curve is always $1$. That is why a wide bell is low, and a narrow bell is high.',
+      'Play draws $100$ random numbers from this distribution. Each time a few more or a few less than $68$ lie in the coloured part, because they are random.',
+    ],
+    parts: [part('mean', 'Mean $\\mu$', -3, 3, 0), part('sd', 'Spread $\\sigma$', 0.5, 3, 1)],
+    state: { seed: 1, drops: 0 },
+    altText: ({ mean = 0, sd = 1 }) => `A bell curve with its top above ${formatNumber(mean)}. The part from ${formatNumber(mean - sd)} to ${formatNumber(mean + sd)} is coloured.`,
+    says: ({ mean = 0, sd = 1, seed = 1, drops = 0 }) => {
+      const result = `$\\mu = ${formatNumber(mean)}$, $\\sigma = ${formatNumber(sd)}$`;
+      const range = `between $${formatNumber(mean - sd)}$ and $${formatNumber(mean + sd)}$`;
+      return [result, drops >= DROPS ? `$${inside(draws(seed))}$ of these $${DROPS}$ numbers lie ${range}.` : `About $68\\%$ of the numbers lie ${range}.`];
+    },
+    play: { key: 'drops', pace: 26, end: () => DROPS, begin: ({ seed = 1 }) => ({ seed: seed + 1 }), after: (_, { drops = 0 }) => (drops >= DROPS ? DROPS : 0) },
   },
   {
     id: 'softmax',
     name: 'Softmax',
-    about: 'Softmax turns scores into shares that add up to $1$. A low temperature gives almost everything to the highest score. A high temperature makes the shares more equal.',
+    tint: 'level-7',
     lessonId: 'lesson.sharper-or-flatter',
-    parameters: [slider('temperature', 'Temperature $T$', 0.25, 5, 0.25, 1), slider('score', 'Score of “cat”', -2, 5, 0.5, 3)],
-    draw: ({ temperature = 1, score = 3 }) => {
-      const [first, ...rest] = shares([score, 2, 1, 0], temperature).map((probability, index) => ({ label: ANIMALS[index]!, probability }));
-      return { kind: 'probability-chart', altText: 'Four bars, one for the share of each word. The scores of dog, horse and fish are 2, 1 and 0.', interactive: true, outcomes: [first!, ...rest] };
+    hint: 'Drag the bars up and down, and change the temperature.',
+    how: [
+      'The height of each bar is a score. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share.',
+      'The share of a word is $e^{s/T}$ divided by the sum of these powers for all words. Here $s$ is its score and $T$ is the temperature.',
+      'A low temperature gives almost everything to the highest score. A high temperature makes the shares more equal. The shares are rounded, but together they are always exactly $1$.',
+    ],
+    parts: [part('s1', 'cat', 0, 5, 4), part('s2', 'dog', 0, 5, 3), part('s3', 'horse', 0, 5, 1.5), part('s4', 'fish', 0, 5, 2.5)],
+    state: { temperature: 1 },
+    altText: values => `Four bars for the scores, and a strip that is divided among them: ${animalShares(values).map((share, index) => `${ANIMALS[index]} ${twoPlaces(share)}`).join(', ')}.`,
+    says: values => {
+      const all = animalShares(values);
+      const best = largest(all);
+      const isTied = all.filter(share => Math.abs(share - all[best]!) < 1e-9).length > 1;
+      const { temperature = 1 } = values;
+      return [
+        isTied ? `The largest share is ${near(all[best]!)}` : `“${ANIMALS[best]}” gets ${near(all[best]!)}`,
+        isTied
+          ? 'Equal scores get equal shares.'
+          : temperature <= 0.5
+            ? 'A low temperature gives most to the highest score.'
+            : temperature >= 2.5
+              ? 'A high temperature makes the shares more equal.'
+              : 'The highest score gets the largest share.',
+      ];
     },
-    says: ({ score = 3 }) => `The scores are $${formatNumber(score)}$, $2$, $1$ and $0$`,
+    demo: [{ s1: 1 }, { s4: 4.5 }, { s1: 4, s4: 2.5 }],
   },
   {
     id: 'attention',
     name: 'Attention',
-    about: 'Each word gives a share to every word of the sentence, and the shares in a row add up to $1$. Choose who gives, the row, and who receives, the column.',
+    tint: 'level-7',
     lessonId: 'lesson.shares-in-every-row',
-    parameters: [slider('row', 'Row', 1, 3, 1, 2), slider('column', 'Column', 1, 3, 1, 1)],
-    draw: () => ({
-      kind: 'mini-transformer',
-      altText: 'Two tables for the text “Mia calls Tom”: the scores, and the shares that softmax makes from them.',
-      interactive: true,
-      texts: [['Mia', 'calls', 'Tom']],
-      tables: ['d1', 'a1'],
-      unmasked: true,
-      selected: { row: 2, column: 1 },
-    }),
+    hint: 'Tap a word on the left to see which words matter for it.',
+    how: [
+      'In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects.',
+      'A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded.',
+      'The scores here were chosen by hand for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words.',
+    ],
+    parts: [],
+    state: { word: 4 },
+    altText: values => `Lines from “${SENTENCE[values.word ?? 0]}” to every word of the sentence. ${wordShares(values).map((share, index) => `${SENTENCE[index]} ${twoPlaces(share)}`).join(', ')}.`,
+    says: values => {
+      const all = wordShares(values);
+      const best = largest(all);
+      const word = SENTENCE[values.word ?? 0];
+      const tied = SENTENCE.filter((_, index) => Math.abs(all[index]! - all[best]!) < 1e-9);
+      return [`“${word}” looks most at ${tied.map(name => `“${name}”`).join(' and ')}`, `It takes ${near(all[best]!)} of its information from ${tied.length > 1 ? 'each of them' : 'there'}.`];
+    },
+    demo: [{ word: 1 }, { word: 2 }, { word: 4 }],
   },
   {
     id: 'transformer',
     name: 'Mini transformer',
-    about: 'A complete transformer with $146$ numbers calculates the next word on your device. Give it another text and see what changes.',
+    tint: 'level-6',
     lessonId: 'lesson.mini-transformer',
-    parameters: [slider('text', 'Text', 1, 6, 1, 3)],
-    draw: () => ({
-      kind: 'mini-transformer',
-      altText: 'A text, and the probability of each possible next word.',
-      interactive: true,
-      texts: [['Mia'], ['Tom'], ['Mia', 'calls'], ['Tom', 'calls'], ['Mia', 'calls', 'Tom'], ['Tom', 'calls', 'Mia']],
-      tables: ['next'],
-    }),
+    hint: 'Tap a word at the bottom to add it to the text.',
+    how: [
+      'This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows five tokens and reads three of them at most.',
+      'Each word becomes four numbers. A filled square is positive and an empty one is negative. The larger the square, the larger the number. The lines show how much each word collects from itself and from the words before it, in two heads.',
+      'The last word gives a score to each token, and softmax turns the scores into chances. The numbers inside were chosen by people, so that they can be followed by hand. Large models work the same way, with billions of trained numbers.',
+    ],
+    parts: [],
+    state: { ...withText(['Mia', 'calls']), stage: 4 },
+    altText: values => {
+      const text = textOf(values);
+      const chances = chancesOf(text);
+      return chances
+        ? `The text “${sentence(text)}” runs through numbers, attention and a network to the chances of the next word: ${chances.map((chance, index) => `${TOKENS[index] === '.' ? 'full stop' : TOKENS[index]} ${twoPlaces(chance)}`).join(', ')}.`
+        : `The text “${sentence(text)}”.`;
+    },
+    says: values => {
+      const text = textOf(values);
+      const chances = chancesOf(text);
+      if (text.length === 0) return ['No text yet', 'Tap a word to start a new text.'];
+      if (!chances) return [`“${sentence(text)}”`, 'The text is finished. Tap a word to start a new one.'];
+      const stage = STAGES[Math.floor(values.stage ?? 4)];
+      if (stage) return stage;
+      const best = largest(chances);
+      return [`4. Next word: ${TOKENS[best] === '.' ? 'full stop' : TOKENS[best]}`, `Its chance is ${near(chances[best]!)}. Tap it to add it.`];
+    },
+    play: { key: 'stage', pace: 1300, end: () => 4, after: () => 'play' },
   },
 ];
+
+/** The first state of an instrument. */
+export const firstValues = ({ parts, state }: Instrument): Values => ({ ...Object.fromEntries(parts.map(({ id, initial }) => [id, initial])), ...state });
