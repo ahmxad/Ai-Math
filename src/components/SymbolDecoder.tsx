@@ -1,4 +1,4 @@
-import { createSignal, For, Show, useContext } from 'solid-js';
+import { createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import type { SymbolEntry } from '../contracts/curriculum.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { BookmarkButton } from './BookmarkButton.tsx';
@@ -59,11 +59,19 @@ export function SymbolSheet(props: { readonly symbol: SymbolEntry; readonly onCl
 
 /** A sign on the wall of symbols. */
 export function SymbolTile(props: { readonly symbol: SymbolEntry; readonly onOpen: () => void }) {
+  let formula!: HTMLSpanElement;
+  /** A long formula gets two places in the row. The narrowest tile has room for 84 pixels. */
+  const [isWide, setWide] = createSignal(false);
+  onSettled(() => {
+    void document.fonts?.ready.then(() => setWide(formula.getBoundingClientRect().width > 84));
+  });
   return (
-    <li class="grid">
+    <li class={['grid', { 'col-span-2': isWide() }]}>
       <button type="button" class="token flex-col gap-1 px-1.5 py-2.5" onClick={() => props.onOpen()}>
         <span class="grid h-9 place-items-center text-2xl" aria-hidden="true">
-          <RichText text={`$${props.symbol.latex}$`} />
+          <span ref={formula}>
+            <RichText text={`$${props.symbol.latex}$`} />
+          </span>
         </span>
         <span class="text-sm leading-tight text-muted">{props.symbol.name}</span>
       </button>

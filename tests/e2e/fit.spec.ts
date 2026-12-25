@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
-import { openStep } from './open-step.ts';
+import { finishLesson, newProgress } from '../../src/services/progress.ts';
+import { openStep, saveProgress } from './open-step.ts';
 import { lessons, openLesson, playStep, sample } from './play.ts';
 import { expect, test } from './test.ts';
 
@@ -56,3 +57,28 @@ for (const lesson of sample) {
     for (const step of lesson.steps) await playStep(page, step, false, () => expectFit(page, `${step.id}, answered`));
   });
 }
+
+test('no formula is wider than its tile, in any tab of the symbols', async ({ page }) => {
+  await page.goto('/symbols');
+  for (const tab of await page.getByRole('group', { name: 'Categories' }).getByRole('button').all()) {
+    await tab.tap();
+    await expect(tab).toHaveAttribute('aria-pressed', 'true');
+    const tooWide = () =>
+      page.getByRole('main').evaluate(main =>
+        [...main.querySelectorAll('li button')].flatMap(tile => {
+          const formula = tile.querySelector('[data-testid="formula"] .katex-html') ?? tile.querySelector('.katex-html');
+          return formula && formula.getBoundingClientRect().width > tile.getBoundingClientRect().width ? [tile.textContent] : [];
+        }),
+      );
+    await expect.poll(tooWide).toEqual([]);
+  }
+});
+
+test('the page of a finished level says that its button leads to the next one, and the course marks where the learner is', async ({ page }) => {
+  await page.goto('/');
+  await saveProgress(page, lessons.slice(0, 25).reduce((progress, lesson) => finishLesson(progress, lesson, new Date()), newProgress(new Date())));
+  await page.goto('/course/numbers');
+  await expect(page.getByRole('link', { name: /^Continue with level 1 ?: / })).toBeVisible();
+  await page.goto('/course');
+  await expect(page.getByRole('link', { name: /Current level/ })).toContainText('Functions');
+});

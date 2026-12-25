@@ -7,7 +7,7 @@ import { Icon, levelIcon } from './Icon.tsx';
 import { RichText } from './RichText.tsx';
 
 /** The colour of a level, counted from 0, for everything inside. */
-export const levelColour = (index: number) => ({ '--level': `var(--color-theme-${index + 1})` });
+export const levelColour = (index: number) => ({ '--level': `var(--color-theme-${index + 1}, var(--color-edge))` });
 
 /** A page that belongs to a level, in the light of this level. */
 export function LevelLight(props: { readonly unitId: UnitId; readonly children: JSX.Element }) {

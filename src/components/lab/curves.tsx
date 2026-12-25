@@ -138,7 +138,7 @@ export function GradientDescent(props: SceneProps) {
       <For each={made().slice(0, moves() > made().length - 1 ? undefined : -1)} keyed={false}>
         {(_, index) => <path d={arc(index)} fill="none" stroke="var(--color-way)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" data-part="move" />}
       </For>
-      <For each={made()} keyed={false}>
+      <For each={moves() > 0.02 ? made() : []} keyed={false}>
         {at => <circle cx={X(at())} cy={Y(valley(at()))} r="5" fill="var(--color-ink)" data-part="place" />}
       </For>
       <Show when={moves() > 0.02}>

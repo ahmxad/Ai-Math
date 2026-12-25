@@ -242,7 +242,7 @@ const PARTS = [
   ['Numbers', 0.08, 'numbers'],
   ['Attention', 0.24, 'head1'],
   ['Network', 0.5, 'network'],
-  ['Chances', 0.72, 'chance'],
+  ['Chances', 0.69, 'chance'],
 ] as const;
 
 /** The text runs down through the model to the chances of the next word. */

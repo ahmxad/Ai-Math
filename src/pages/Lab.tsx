@@ -394,7 +394,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
           <Paragraph id="use" title="Where AI uses it" text={props.instrument.use} />
           <div class="lab-topic" data-id="parts">
             <h2>Parts of the picture</h2>
-            <ul class={['lab-names', { 'lab-names-away': part() !== null }]} aria-label="Parts of the picture">
+            <ul class="lab-names" aria-label="Parts of the picture">
               <For each={props.instrument.names}>
                 {own => (
                   <li>
@@ -425,8 +425,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
           </Show>
         </section>
         <div ref={element => (picture = element)} class="lab-picture" data-testid="lab-scene">
-          {/* Everything else steps back while one part is explained. */}
-          <Show when={part()}>{id => <style>{`.lab-picture [data-part]:not([data-part='${id()}']) { opacity: 0.22; }`}</style>}</Show>
+          {/* Everything else steps back while one part is explained. Some parts are drawn only after Play. */}
+          <Show when={part()}>{id => <style>{`.lab-picture:has([data-part='${id()}']) [data-part]:not([data-part='${id()}']) { opacity: 0.22; }`}</style>}</Show>
           <Scene {...room()} shown={shown()} values={values()} isFresh={isFresh()} onMove={move} onDrag={drag} onDrop={drop} onExplain={explain} />
         </div>
         <div class="lab-now">

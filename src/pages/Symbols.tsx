@@ -6,6 +6,7 @@ import { SymbolSheet, SymbolTile } from '../components/SymbolDecoder.tsx';
 import { Title } from '../components/Title.tsx';
 import type { SymbolEntry } from '../contracts/curriculum.ts';
 import { asked } from '../services/links.ts';
+import { scrollBehavior } from '../services/motion.ts';
 import { findSymbols } from '../services/search.ts';
 import { savedTab, saveTab } from '../services/symbol-tab.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -80,7 +81,8 @@ export function Symbols() {
                 type="button"
                 style={levelColour(index())}
                 aria-pressed={!isSearch() && tab === now() ? 'true' : 'false'}
-                onClick={() => {
+                onClick={event => {
+                  event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'center', behavior: scrollBehavior() });
                   setWords('');
                   setPicked(tab.id);
                   saveTab(tab.id);

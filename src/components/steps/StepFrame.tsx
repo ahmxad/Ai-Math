@@ -125,7 +125,7 @@ export function StepFrame(props: StepFrameProps) {
           class={[
             props.question ? 'text-xl' : 'mb-1 text-2xl',
             '-mx-5 px-5 pb-3',
-            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 bg-ground': grade()?.correct === false },
+            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 player-question bg-ground shadow-[0_1px_0_var(--color-line)]': grade()?.correct === false },
           ]}
         >
           <RichText text={props.step.prompt} />

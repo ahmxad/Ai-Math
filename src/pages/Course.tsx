@@ -69,13 +69,16 @@ export function Course() {
             const isFull = () => done() === level.lessons.length;
             const isNow = () => next()?.unitId === level.unit.id;
             return (
-              <li>
-                <a href={links.level(level.unit.id)} class={['level-row', { 'level-row-done': isFull() }]} style={{ ...levelColour(index()), '--done': `${done() / level.lessons.length}` }}>
+              <li class="grid">
+                <a href={links.level(level.unit.id)} class={['level-row', { 'level-row-done': isFull(), 'level-row-now': isNow() }]} style={{ ...levelColour(index()), '--done': `${done() / level.lessons.length}` }}>
                   <LevelSign unitId={level.unit.id} index={index()} isOn={done() > 0} />
                   <span class="min-w-0 flex-1 leading-snug">
                     <span class="block text-base">
                       Level {index()}
-                      <Show when={isNow()}>, current</Show>
+                      <Show when={isNow()}>
+                        {' '}
+                        <span class="level-tag">Current level</span>
+                      </Show>
                     </span>
                     <span class={['block', { 'font-bold': isNow() }]}>{level.unit.metadata.title}</span>
                     <span class="flex items-center gap-1 text-base">
@@ -158,7 +161,7 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
         {lesson => (
           <a href={links.lesson(lesson())} class="button mt-4 w-full max-w-md">
             <span>
-              {progress().nodes[lesson().nodeId] || doneIn(progress(), props.level) > 0 ? 'Continue' : 'Start'}
+              {own() ? (progress().nodes[lesson().nodeId] || doneIn(progress(), props.level) > 0 ? 'Continue' : 'Start') : `Continue with level ${units.findIndex(({ unit }) => unit.id === lesson().unitId)}`}
               <span class="sr-only">: {lesson().metadata.title}</span>
             </span>
           </a>

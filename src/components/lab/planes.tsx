@@ -152,7 +152,7 @@ const LETTER: readonly Point[] = [
 ];
 
 export function Matrices(props: SceneProps) {
-  const ground = useGround(props, 3.3, 0.7);
+  const ground = useGround(props, 3.5, 0.85);
   const now = () => table(props.shown);
   const letter = (matrix: Table) => LETTER.map(point => ground.at(...applied(matrix, ...point)).join(',')).join(' ');
   /** So many lines on each side of zero fill the screen: the more the matrix pulls the grid apart, the fewer. */
@@ -188,7 +188,7 @@ export function Matrices(props: SceneProps) {
       overlay={
         <>
           <Show when={props.height > 240}>
-            <Tag scene={props} part="old" x={ground.at(0.95, 0)[0]} y={ground.at(0, 0)[1] + 16}>
+            <Tag scene={props} part="old" x={ground.at(1.55, 0)[0] + 32} y={ground.at(0, 2.02)[1]}>
               before
             </Tag>
             <Tag scene={props} part="one" x={beyond(0)[0]} y={beyond(0)[1]}>
