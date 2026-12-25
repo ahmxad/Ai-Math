@@ -87,3 +87,19 @@ for (const graphics of ['simple', 'full'] as const) {
     });
   });
 }
+
+test('the mini transformer finishes a sentence and starts again', async ({ page }) => {
+  await page.goto('/lab/transformer');
+  const words = page.getByRole('group', { name: 'Add a word' });
+  const text = page.getByTestId('lab-text');
+  await words.getByRole('button', { name: 'Tom' }).tap();
+  await expect(text).toHaveText('“Mia calls Tom”');
+  // Also while the drawing still runs. The page must log no error.
+  await words.getByRole('button', { name: 'full stop' }).tap();
+  await expect(text).toHaveText('“Mia calls Tom.”');
+  await words.getByRole('button', { name: 'Mia' }).tap();
+  await expect(text).toHaveText('“Mia”');
+  await page.getByRole('button', { name: 'Delete word' }).tap();
+  await words.getByRole('button', { name: 'Tom' }).tap();
+  await expect(text).toHaveText('“Tom”');
+});

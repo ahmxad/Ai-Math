@@ -42,7 +42,13 @@ export function Knob(props: { readonly x: number; readonly y: number; readonly i
       <Show when={props.isFresh}>
         <circle r="12" class="lab-halo" />
       </Show>
-      <circle r="12" fill={props.isGhost ? 'none' : 'var(--color-ball)'} stroke={props.isGhost ? 'var(--color-ink)' : 'var(--color-ball-edge)'} stroke-width="2" stroke-dasharray={props.isGhost ? '4 4' : undefined} />
+      <circle
+        r="12"
+        fill={props.isGhost ? 'none' : 'var(--color-ball)'}
+        stroke={props.isGhost ? 'var(--color-ink)' : 'var(--color-ball-edge)'}
+        stroke-width="2"
+        stroke-dasharray={props.isGhost ? '4 4' : undefined}
+      />
     </g>
   );
 }

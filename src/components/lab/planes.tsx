@@ -15,7 +15,10 @@ function useGround(props: SceneProps, reach: number, lower = 0) {
 }
 type Ground = ReturnType<typeof useGround>;
 
-const SAME: Table = [[1, 0], [0, 1]];
+const SAME: Table = [
+  [1, 0],
+  [0, 1],
+];
 /** Lines of a grid, moved by a matrix. */
 function gridPath({ at }: Ground, matrix: Table, reach: number) {
   const line = (from: Point, to: Point) => `M${at(...applied(matrix, ...from)).join(' ')}L${at(...applied(matrix, ...to)).join(' ')}`;
@@ -28,7 +31,16 @@ function gridPath({ at }: Ground, matrix: Table, reach: number) {
 function Beam(props: { readonly from: Point; readonly to: Point; readonly colour: string }) {
   return (
     <>
-      <line x1={props.from[0]} y1={props.from[1]} x2={props.to[0]} y2={props.to[1]} stroke={props.colour} stroke-width="16" opacity="0.2" stroke-linecap="round" />
+      <line
+        x1={props.from[0]}
+        y1={props.from[1]}
+        x2={props.to[0]}
+        y2={props.to[1]}
+        stroke={props.colour}
+        stroke-width="16"
+        opacity="0.2"
+        stroke-linecap="round"
+      />
       <line x1={props.from[0]} y1={props.from[1]} x2={props.to[0]} y2={props.to[1]} stroke={props.colour} stroke-width="5" stroke-linecap="round" />
     </>
   );
@@ -53,8 +65,24 @@ export function Vectors(props: SceneProps) {
       label={INSTRUMENTS[0].altText(props.values)}
       overlay={
         <>
-          <Grab scene={props} x={ground.at(props.values.vx!, props.values.vy!)[0]} y={ground.at(props.values.vx!, props.values.vy!)[1]} onDrag={(x, y) => { const [vx, vy] = ground.back(x, y); props.onMove?.({ vx, vy }); }} />
-          <Grab scene={props} x={ground.at(props.values.ux!, props.values.uy!)[0]} y={ground.at(props.values.ux!, props.values.uy!)[1]} onDrag={(x, y) => { const [ux, uy] = ground.back(x, y); props.onMove?.({ ux, uy }); }} />
+          <Grab
+            scene={props}
+            x={ground.at(props.values.vx!, props.values.vy!)[0]}
+            y={ground.at(props.values.vx!, props.values.vy!)[1]}
+            onDrag={(x, y) => {
+              const [vx, vy] = ground.back(x, y);
+              props.onMove?.({ vx, vy });
+            }}
+          />
+          <Grab
+            scene={props}
+            x={ground.at(props.values.ux!, props.values.uy!)[0]}
+            y={ground.at(props.values.ux!, props.values.uy!)[1]}
+            onDrag={(x, y) => {
+              const [ux, uy] = ground.back(x, y);
+              props.onMove?.({ ux, uy });
+            }}
+          />
         </>
       }
     >
@@ -70,8 +98,12 @@ export function Vectors(props: SceneProps) {
       <Knob x={u()[0]} y={u()[1]} isFresh={props.isFresh} />
       <Show when={!props.isTile}>
         <g class="lab-name">
-          <text x={name(u(), props.shown.ux!, props.shown.uy!, side())[0]} y={name(u(), props.shown.ux!, props.shown.uy!, side())[1] + 7}>u</text>
-          <text x={name(v(), props.shown.vx!, props.shown.vy!, -side())[0]} y={name(v(), props.shown.vx!, props.shown.vy!, -side())[1] + 7}>v</text>
+          <text x={name(u(), props.shown.ux!, props.shown.uy!, side())[0]} y={name(u(), props.shown.ux!, props.shown.uy!, side())[1] + 7}>
+            u
+          </text>
+          <text x={name(v(), props.shown.vx!, props.shown.vy!, -side())[0]} y={name(v(), props.shown.vx!, props.shown.vy!, -side())[1] + 7}>
+            v
+          </text>
         </g>
       </Show>
     </Canvas>
@@ -79,7 +111,18 @@ export function Vectors(props: SceneProps) {
 }
 
 /** A letter that looks different from behind. */
-const LETTER: readonly Point[] = [[0.35, 0.3], [0.7, 0.3], [0.7, 1.05], [1.35, 1.05], [1.35, 1.4], [0.7, 1.4], [0.7, 1.85], [1.55, 1.85], [1.55, 2.2], [0.35, 2.2]];
+const LETTER: readonly Point[] = [
+  [0.35, 0.3],
+  [0.7, 0.3],
+  [0.7, 1.05],
+  [1.35, 1.05],
+  [1.35, 1.4],
+  [0.7, 1.4],
+  [0.7, 1.85],
+  [1.55, 1.85],
+  [1.55, 2.2],
+  [0.35, 2.2],
+];
 
 export function Matrices(props: SceneProps) {
   const ground = useGround(props, 3.3, 0.7);

@@ -18,13 +18,17 @@ export function Slopes(props: SceneProps) {
     return lines(across, k => `M${X(k)} 0V${props.height}`) + lines(up, k => `M0 ${Y(k)}H${props.width}`);
   };
   const edge = () => props.width / unit() / 2;
+  /** Where the step to the right begins. Near the right edge it ends at the point, because beyond it nothing can be seen. */
+  const run = () => (x() > 1.6 ? x() - 1 : x());
   /** Too flat to be seen as a triangle. */
   const isFlat = () => Math.abs(slope()) * unit() < 10;
   return (
     <Canvas
       scene={props}
       label={INSTRUMENTS[2]!.altText(props.values)}
-      overlay={<Grab scene={props} x={X(props.values.x!)} y={Y(cubic(props.values.x!))} onDrag={px => props.onMove?.({ x: (px - props.width / 2) / unit() })} />}
+      overlay={
+        <Grab scene={props} x={X(props.values.x!)} y={Y(cubic(props.values.x!))} onDrag={px => props.onMove?.({ x: (px - props.width / 2) / unit() })} />
+      }
     >
       <path d={ticks()} stroke="var(--color-line)" />
       <path d={`M0 ${Y(0)}H${props.width}M${X(0)} 0V${props.height}`} stroke="var(--color-edge)" stroke-width="1.5" />
@@ -33,8 +37,8 @@ export function Slopes(props: SceneProps) {
       <line x1={0} y1={Y(line(-edge()))} x2={props.width} y2={Y(line(edge()))} stroke="var(--color-ink)" stroke-width="3" />
       <Show when={!isFlat()}>
         <g stroke-width="6" stroke-linecap="round">
-          <line x1={X(x())} y1={Y(cubic(x()))} x2={X(x() + 1)} y2={Y(cubic(x()))} stroke="var(--color-series-2)" />
-          <line x1={X(x() + 1)} y1={Y(cubic(x()))} x2={X(x() + 1)} y2={Y(line(x() + 1))} stroke="var(--color-series-3)" />
+          <line x1={X(run())} y1={Y(line(run()))} x2={X(run() + 1)} y2={Y(line(run()))} stroke="var(--color-series-2)" />
+          <line x1={X(run() + 1)} y1={Y(line(run()))} x2={X(run() + 1)} y2={Y(line(run() + 1))} stroke="var(--color-series-3)" />
         </g>
       </Show>
       <Knob x={X(x())} y={Y(cubic(x()))} isFresh={props.isFresh} />
@@ -60,7 +64,11 @@ export function GradientDescent(props: SceneProps) {
   };
   const arc = (index: number) => {
     const [from, to] = [path()[index]!, path()[index + 1]!];
-    return `M${Array.from({ length: 13 }, (_, k) => along(from, to, k / 12).map(value => value.toFixed(1)).join(' ')).join('L')}`;
+    return `M${Array.from({ length: 13 }, (_, k) =>
+      along(from, to, k / 12)
+        .map(value => value.toFixed(1))
+        .join(' '),
+    ).join('L')}`;
   };
   const ball = () => {
     const whole = Math.min(path().length - 1, Math.floor(moves()));
@@ -73,7 +81,9 @@ export function GradientDescent(props: SceneProps) {
     <Canvas
       scene={props}
       label={INSTRUMENTS[3]!.altText(props.values)}
-      overlay={<Grab scene={props} x={start()[0]} y={start()[1]} onDrag={px => props.onMove?.({ start: ((px - props.width / 2) / props.width) * 2 * VALLEY_EDGE })} />}
+      overlay={
+        <Grab scene={props} x={start()[0]} y={start()[1]} onDrag={px => props.onMove?.({ start: ((px - props.width / 2) / props.width) * 2 * VALLEY_EDGE })} />
+      }
     >
       <path d={`M${ground()}V${props.height}H0z`} fill="var(--tint)" opacity="0.2" />
       <path d={`M${ground()}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
@@ -115,14 +125,20 @@ export function Distributions(props: SceneProps) {
   /** Each ball lands on those that are there already. */
   const drops = () => {
     const piles = new Map<number, number>();
-    return random().slice(0, Math.ceil(props.shown.drops!)).map((number, index) => {
-      const column = Math.round((X(mean() + sd() * number) - props.width / 2) / size());
-      const below = piles.get(column) ?? 0;
-      piles.set(column, below + 1);
-      const rest = floor() - (below + 0.5) * size();
-      const fallen = Math.min(1, (props.shown.drops! - index) / 14);
-      return { x: props.width / 2 + column * size(), y: props.shown.drops! >= DROPS ? rest : -10 + (rest + 10) * fallen ** 2, isInside: Math.abs(number) <= 1 };
-    });
+    return random()
+      .slice(0, Math.ceil(props.shown.drops!))
+      .map((number, index) => {
+        const column = Math.round((X(mean() + sd() * number) - props.width / 2) / size());
+        const below = piles.get(column) ?? 0;
+        piles.set(column, below + 1);
+        const rest = floor() - (below + 0.5) * size();
+        const fallen = Math.min(1, (props.shown.drops! - index) / 14);
+        return {
+          x: props.width / 2 + column * size(),
+          y: props.shown.drops! >= DROPS ? rest : -10 + (rest + 10) * fallen ** 2,
+          isInside: Math.abs(number) <= 1,
+        };
+      });
   };
   const numbers = () => (props.width > 700 ? [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6] : [-6, -4, -2, 0, 2, 4, 6]);
   return (
@@ -131,7 +147,12 @@ export function Distributions(props: SceneProps) {
       label={INSTRUMENTS[4]!.altText(props.values)}
       overlay={
         <>
-          <Grab scene={props} x={X(props.values.mean! + props.values.sd!)} y={Y(bell(props.values.sd!, 0, props.values.sd!))} onDrag={px => props.onMove?.({ sd: back(px) - props.values.mean! })} />
+          <Grab
+            scene={props}
+            x={X(props.values.mean! + props.values.sd!)}
+            y={Y(bell(props.values.sd!, 0, props.values.sd!))}
+            onDrag={px => props.onMove?.({ sd: back(px) - props.values.mean! })}
+          />
           <Grab scene={props} x={X(props.values.mean!)} y={Y(bell(0, 0, props.values.sd!))} onDrag={px => props.onMove?.({ mean: back(px) })} />
         </>
       }
@@ -139,7 +160,16 @@ export function Distributions(props: SceneProps) {
       <path d={`M${trace(props.width, height, 3)}V${floor()}H0z`} fill="var(--tint)" opacity="0.16" />
       <path d={middle()} fill="var(--tint)" opacity="0.5" />
       <For each={drops()} keyed={false}>
-        {drop => <circle cx={drop().x} cy={drop().y} r={size() / 2 - 0.5} fill={drop().isInside ? 'var(--tint)' : 'var(--color-ground)'} stroke={drop().isInside ? 'var(--color-ground)' : 'var(--tint)'} data-testid="drop" />}
+        {drop => (
+          <circle
+            cx={drop().x}
+            cy={drop().y}
+            r={size() / 2 - 0.5}
+            fill={drop().isInside ? 'var(--tint)' : 'var(--color-ground)'}
+            stroke={drop().isInside ? 'var(--color-ground)' : 'var(--tint)'}
+            data-testid="drop"
+          />
+        )}
       </For>
       <path d={`M${X(mean())} ${floor()}V${Y(bell(0, 0, sd()))}`} stroke="var(--color-ink)" stroke-width="2" stroke-dasharray="5 6" />
       <path d={`M${trace(props.width, height, 3)}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
