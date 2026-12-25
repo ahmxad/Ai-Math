@@ -28,6 +28,8 @@ export const links = {
   book: `${base}/book`,
   symbols: `${base}/symbols`,
   settings: `${base}/settings`,
+  backup: `${base}/settings/backup`,
+  downloads: `${base}/settings/downloads`,
   progress: `${base}/progress`,
   placement: `${base}/placement`,
   review: `${base}/review`,

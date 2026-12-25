@@ -16,7 +16,7 @@ const settle = async () => {
 const page = () => document.body.textContent;
 
 async function restore(change: () => Promise<void>) {
-  renderApp('/settings', empty, { load: async () => empty, change });
+  renderApp('/settings/backup', empty, { load: async () => empty, change });
   const input = document.querySelector<HTMLInputElement>('input[type=file]')!;
   Object.defineProperty(input, 'files', { value: [new File([exportProgress(learned, now)], 'backup.json')] });
   input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -47,7 +47,7 @@ test('a backup holds what another tab saved in the meantime', async () => {
   };
   URL.revokeObjectURL = () => {};
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-  renderApp('/settings', empty, { load: async () => stored, change: async () => {} });
+  renderApp('/settings/backup', empty, { load: async () => stored, change: async () => {} });
   await settle();
   stored = learned;
   click('Download backup');
@@ -89,6 +89,7 @@ const openReset = async (reset: () => Promise<void>) => {
 test('a reset says what goes and what stays, and needs the whole word', async () => {
   const state = await openReset(async () => {});
   expect(text('dialog')).toContain('1 finished lesson and all your answers');
+  expect(text('dialog')).toContain('Your mistakes, review dates, goal and starting point');
   expect(text('dialog')).toContain('All lessons, also offline');
   expect(document.querySelector('dialog [autofocus]')?.textContent).toBe('Cancel');
   const red = buttonIn('dialog', 'Reset progress');

@@ -1,10 +1,10 @@
-import { createMemo, createSignal, For, Loading, onSettled, Show, useContext } from 'solid-js';
+import { createSignal, For, Show, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { ResetProgress } from '../components/ResetProgress.tsx';
+import { Row } from '../components/Row.tsx';
+import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
-import type { LearnerProgress, ProgressImportResult } from '../contracts/progress.ts';
 import { chooseGraphics, savedGraphics, type Graphics as Choice } from '../services/graphics.ts';
-import { downloadBackup, importProgress } from '../services/backup.ts';
 import { links } from '../services/links.ts';
 import { startAt } from '../services/progress.ts';
 import { chooseTheme, savedTheme, type Theme } from '../services/theme.ts';
@@ -23,18 +23,18 @@ const GRAPHICS: readonly { readonly id: Choice; readonly label: string; readonly
   { id: 'still', label: 'No motion', detail: 'No 3D and no motion.' },
 ];
 
-const finishedLessons = (progress: LearnerProgress) => {
-  const count = Object.values(progress.nodes).filter(node => node?.status === 'completed').length;
-  return `${count} ${count === 1 ? 'lesson' : 'lessons'} finished`;
-};
-
+/** What this device looks like, and the way to everything else that is about the app and not about learning. */
 export function Settings() {
+  const { units, lessons, placement } = useContext(CurriculumContext);
+  const { progress, change } = useContext(ProgressContext);
   const [theme, setTheme] = createSignal(savedTheme());
   const [graphics, setGraphics] = createSignal(savedGraphics());
+  const start = () => lessons.find(({ nodeId }) => nodeId === progress().startNodeId);
   return (
     <>
       <Title page="Settings" />
       <h1 class="text-title">Settings</h1>
+      <Stage class="-mx-5 h-[22svh] min-h-28" label="The formula, as it looks with these settings." body={units.length - 1} />
       <Choices
         name="Appearance"
         options={THEMES}
@@ -60,19 +60,31 @@ export function Settings() {
           device settings, the app shows no motion.
         </p>
       </Choices>
-      <Start />
-      <Backup />
+      <ul class="mt-6 divide-y divide-line border-y border-line">
+        <Row href={links.backup} name="Backup" icon="backup">
+          Download or restore your progress
+        </Row>
+        <Row href={links.downloads} name="Downloads" icon="download">
+          What works offline
+        </Row>
+        <Row href={links.install} name="Install app" icon="phone">
+          Open the app from your Home Screen
+        </Row>
+        <Show when={placement}>
+          <Row href={links.placement} name="Placement test" icon="skipped">
+            Starting point: {start()?.metadata.title ?? 'first lesson'}
+          </Row>
+        </Show>
+      </ul>
+      <Show when={start()}>
+        <button type="button" class="button button-quiet mt-4 w-full" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
+          Start from beginning
+        </button>
+      </Show>
       <Reset />
-      <section class="card mt-3 p-5">
-        <h2 class="text-xl">App</h2>
-        <p class="mt-1 text-base text-muted">
-          After the first visit, the app works offline. Your data stays on this device. This course was made with AI assistance. Software checks the
-          calculations, but mistakes are possible.
-        </p>
-        <a href={links.install} class="button button-quiet mt-4 w-full">
-          Install app
-        </a>
-      </section>
+      <p class="mt-8 text-base text-muted">
+        Your data stays on this device. This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
+      </p>
     </>
   );
 }
@@ -87,8 +99,8 @@ function Choices<T extends string>(props: {
   readonly children?: JSX.Element;
 }) {
   return (
-    <fieldset class="card mt-3 p-5">
-      <legend class="float-left mb-3 w-full text-xl font-[340]">{props.name}</legend>
+    <fieldset class="mt-5">
+      <legend class="float-left mb-2 w-full text-xl font-[340]">{props.name}</legend>
       <div class={['clear-both grid gap-2', props.class]}>
         <For each={props.options}>
           {({ id, label }) => (
@@ -104,129 +116,14 @@ function Choices<T extends string>(props: {
   );
 }
 
-/** Where the learner starts. Changes only which lesson is suggested next. */
-function Start() {
-  const { lessons, placement } = useContext(CurriculumContext);
-  const { progress, change } = useContext(ProgressContext);
-  const chosen = () => lessons.find(({ nodeId }) => nodeId === progress().startNodeId);
-  return (
-    <Show when={placement}>
-      <section class="card mt-3 p-5">
-        <h2 class="text-xl">Starting point</h2>
-        <p class="mt-1 text-base text-muted">{chosen()?.metadata.title ?? 'First lesson'}</p>
-        <div class="mt-4 grid gap-3">
-          <a href={links.placement} class="button button-quiet">
-            Take placement test
-          </a>
-          <Show when={chosen()}>
-            <button type="button" class="button button-quiet" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
-              Start from beginning
-            </button>
-          </Show>
-        </div>
-      </section>
-    </Show>
-  );
-}
-
-function Backup() {
-  const { progress, change, refresh } = useContext(ProgressContext);
-  // Another tab may have saved something since this one was opened.
-  onSettled(() => void refresh());
-  const [found, setFound] = createSignal<ProgressImportResult | null>(null);
-  const [isRestored, setRestored] = createSignal(false);
-  const backup = () => {
-    const result = found();
-    return result?.ok ? result.progress : undefined;
-  };
-  const problem = () => {
-    const result = found();
-    return result && !result.ok ? result.detail : undefined;
-  };
-
-  const read = async (input: HTMLInputElement) => {
-    const file = input.files?.[0];
-    if (!file) return;
-    setRestored(false);
-    setFound(importProgress(await file.text(), new Date()));
-    // So that choosing the same file again is noticed.
-    input.value = '';
-  };
-
-  return (
-    <section class="card mt-3 p-5">
-      <h2 class="text-xl">Backup</h2>
-      <p class="mt-1 text-base text-muted">
-        Your progress is saved only on this device, and the browser can delete it, for example when storage is full. Download a backup to
-        keep your progress safe or to move it to another device.
-      </p>
-      <Loading>
-        <StorageState />
-      </Loading>
-      <div class="mt-4 grid gap-3">
-        <button type="button" class="button" onClick={async () => downloadBackup(await refresh(), new Date())}>
-          Download backup
-        </button>
-        <label class="button button-quiet cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary">
-          Restore backup
-          <input
-            type="file"
-            accept=".json,application/json"
-            class="sr-only"
-            onChange={event => void read(event.currentTarget)}
-          />
-        </label>
-      </div>
-      <div role="status">
-        <Show when={problem()}>{detail => <p class="mt-4 rounded-card bg-hint-soft p-5">{detail()}</p>}</Show>
-        <Show when={isRestored()}>
-          <p class="mt-4 rounded-card bg-right-soft p-5">Your progress was restored.</p>
-        </Show>
-      </div>
-      <Show when={backup()}>
-        {saved => (
-          <div class="mt-4 rounded-card bg-primary-soft p-5">
-            <p>
-              Backup: <strong>{finishedLessons(saved())}</strong>
-            </p>
-            <p>
-              This device: <strong>{finishedLessons(progress())}</strong>
-            </p>
-            <p class="mt-2">The backup will replace the progress on this device.</p>
-            <div class="mt-4 grid gap-3">
-              <button
-                type="button"
-                class="button"
-                onClick={async () => {
-                  const chosen = saved();
-                  setFound(null);
-                  // If saving fails, the notice at the top of the page says so.
-                  setRestored(await change(() => chosen));
-                }}
-              >
-                Replace progress
-              </button>
-              <button type="button" class="button button-quiet" onClick={() => setFound(null)}>
-                Cancel
-              </button>
-            </div>
-          </div>
-        )}
-      </Show>
-    </section>
-  );
-}
-
 function Reset() {
   const [isOpen, setOpen] = createSignal(false);
   const [isDone, setDone] = createSignal(false);
   return (
-    <section class="card mt-3 p-5">
-      <h2 class="text-xl">Reset progress</h2>
-      <p class="mt-1 text-base text-muted">Delete all progress on this device and start again.</p>
+    <section class="mt-4">
       <button
         type="button"
-        class="button button-quiet mt-4 w-full"
+        class="button button-quiet w-full text-danger"
         onClick={() => {
           setDone(false);
           setOpen(true);
@@ -243,29 +140,5 @@ function Reset() {
         <ResetProgress onClose={() => setOpen(false)} onDone={() => setDone(true)} />
       </Show>
     </section>
-  );
-}
-
-const LOW_SPACE = 5_000_000;
-
-/** What the browser says about keeping the data. Says nothing when it cannot tell. */
-function StorageState() {
-  const state = createMemo(async () => {
-    const [isKept, space] = await Promise.all([
-      navigator.storage?.persisted?.().catch(() => false),
-      navigator.storage?.estimate?.().catch(() => null),
-    ]);
-    const isLow = space?.quota !== undefined && space.quota - (space.usage ?? 0) < LOW_SPACE;
-    return { isKept, isLow };
-  });
-  return (
-    <>
-      <Show when={state().isLow}>
-        <p class="mt-3 rounded-card bg-hint-soft p-5">Storage on this device is almost full. Download a backup now.</p>
-      </Show>
-      <Show when={state().isKept}>
-        <p class="mt-3 text-base text-muted">This browser will not delete your progress automatically.</p>
-      </Show>
-    </>
   );
 }

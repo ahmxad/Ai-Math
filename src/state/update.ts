@@ -6,9 +6,14 @@ const [isReady, setReady] = createSignal(false);
 const [isReplaced, setReplaced] = createSignal(false);
 let waiting: ServiceWorker | null = null;
 
+const base = import.meta.env.BASE_URL;
+const register = () => navigator.serviceWorker.register(`${base}sw.js`, { scope: base });
+
 export const update = {
   isReady,
   isReplaced,
+  /** Tries again to store the app, when that was interrupted. */
+  download: () => register().then(registration => registration.update()),
   apply: () => waiting?.postMessage({ type: 'SKIP_WAITING' }),
 };
 
@@ -22,8 +27,7 @@ export async function keepOffline(): Promise<void> {
     if (hadVersion) setReplaced(true);
     hadVersion = true;
   });
-  const base = import.meta.env.BASE_URL;
-  const registration = await serviceWorker.register(`${base}sw.js`, { scope: base });
+  const registration = await register();
   const look = () => {
     waiting = registration.waiting;
     setReady(waiting !== null && serviceWorker.controller !== null);

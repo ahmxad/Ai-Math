@@ -23,7 +23,9 @@ export interface Found {
 const PAGES = [
   ['Appearance', 'colours colors night day theme dark light mode settings', links.settings],
   ['Graphics', 'slow battery hot animation motion settings', links.settings],
-  ['Backup', 'restore export import save file progress settings', links.settings],
+  ['Backup', 'restore export import save file progress settings', links.backup],
+  ['Reset progress', 'delete erase start again new settings', links.settings],
+  ['Downloads', 'offline internet storage space size', links.downloads],
   ['My mistakes', 'wrong repeat notebook errors practice', links.mistakes],
   ['Goal', 'paper aim path plan', links.goals],
   ['Map of ideas', 'needs before stuck difficult graph', links.map],

@@ -122,10 +122,10 @@ test('a skipped lesson says so, and can still be opened', () => {
 
 test('the settings show the start and can take it back', () => {
   const { progress } = renderApp('/settings', startAt(empty, dots!.nodeId, now));
-  expect(main()).toContain('Starting pointFixture dots');
+  expect(main()).toContain('Starting point: Fixture dots');
   click('Start from beginning');
   expect(progress().startNodeId).toBeNull();
-  expect(main()).toContain('Starting pointFirst lesson');
+  expect(main()).toContain('Starting point: first lesson');
 });
 
 test('a round of repeating: one question, then the result', () => {
@@ -157,12 +157,12 @@ test('nothing to repeat: the page says when something comes back', () => {
 test('the progress page: points, days and badges, and nothing about a row of days that ended', () => {
   renderApp('/progress');
   expect(main()).toContain('Finish your first lesson to earn a badge.');
-  expect(main()).toContain('Days of learning0');
+  expect(main()).toContain('0 days of learning');
   document.body.innerHTML = '';
   const long: LearnerProgress = { ...one, streak: { ...one.streak, currentDays: 9, longestDays: 9, daysLearned: 9 } };
   renderApp('/progress', long);
-  expect(main()).toContain('Days of learning9');
-  expect(main()).not.toContain('Days in a row');
+  expect(main()).toContain('9 days of learning');
+  expect(main()).not.toContain('days in a row');
   expect(main()).toContain('First lesson');
   expect(main()).toContain('Earned');
 });
