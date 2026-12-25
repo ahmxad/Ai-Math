@@ -296,8 +296,9 @@
         ]
       },
       "body": [
-        "During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. How strongly a share $p$ reacts to its own score is given by the slope $p(1 - p)$, the same as for the sigmoid.",
-        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$. A small change of the scores then has almost no effect. In the chain of slopes, a factor near $0$ makes the whole product small, so the weights that make the queries and keys hardly change."
+        "During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. The slope $p(1 - p)$ tells us how strongly a share $p$ reacts to its own score. You know this slope from the sigmoid.",
+        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$, and a small change of the scores has almost no effect.",
+        "The slope for a weight is a product of all slopes in the chain. One factor near $0$ makes this product small, so the weights behind the queries and keys hardly change."
       ],
       "latex": "p(1 - p)"
     },
