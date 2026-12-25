@@ -12,6 +12,7 @@ import { applyTheme, savedTheme } from './services/theme.ts';
 import { CurriculumContext } from './state/curriculum.ts';
 import { stage } from './world/stage.ts';
 import { createProgressState, ProgressContext, type ProgressChange } from './state/progress.ts';
+import { keepOffline } from './state/update.ts';
 
 applyTheme(savedTheme());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(savedTheme()));
@@ -55,5 +56,5 @@ void Promise.race([stage.isUp, new Promise(done => setTimeout(done, stage.isWant
   first?.classList.add('gone');
   setTimeout(() => first?.remove(), 600);
   // Everything for offline use comes only now, so that it does not compete with the first page.
-  if (import.meta.env.PROD) void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {});
+  if (import.meta.env.PROD) void keepOffline().catch(() => {});
 });

@@ -1,3 +1,7 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { extname } from 'node:path';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
 import { saveProgress } from './open-step.ts';
 import { lessons, openLesson, playStep } from './play.ts';
@@ -71,4 +75,61 @@ test('a question of a finished lesson comes back after some days, also without a
   await expect(offline.getByRole('link', { name: 'Practice', exact: true })).toBeVisible();
   await offline.goto('/progress');
   await expect(offline.getByText('First lesson')).toBeVisible();
+});
+
+/** Serves the build, and can pretend that a new version was published. */
+async function publisher() {
+  let version = 1;
+  const types: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+  const server = createServer((request, response) => {
+    const { pathname } = new URL(request.url!, 'http://localhost');
+    const file = existsSync(`dist${pathname}`) && extname(pathname) ? pathname : '/index.html';
+    response.setHeader('content-type', types[extname(file)] ?? 'application/octet-stream');
+    response.setHeader('cache-control', 'no-cache');
+    response.end(file === '/sw.js' ? `${readFileSync('dist/sw.js', 'utf8')}\n// ${version}` : readFileSync(`dist${file}`));
+  });
+  await new Promise<void>(done => server.listen(0, 'localhost', done));
+  return {
+    url: `http://localhost:${(server.address() as AddressInfo).port}`,
+    publish: () => version++,
+    close: () => (server.closeAllConnections(), server.close()),
+  };
+}
+
+test('a new version waits for the learner, and never reloads a lesson', async ({ page, context }) => {
+  test.setTimeout(60_000);
+  const site = await publisher();
+  try {
+    await page.goto(`${site.url}/`);
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    const lesson = lessons[0]!;
+    const player = await context.newPage();
+    await player.goto(`${site.url}/lesson/${lesson.id.replace('lesson.', '')}`);
+    await playStep(player, lesson.steps[0]!, false);
+    const button = page.getByRole('button', { name: 'Update now' });
+    await expect(button).toHaveCount(0);
+    // Gone as soon as a page is loaded again.
+    for (const tab of [page, player]) await tab.evaluate(() => document.documentElement.setAttribute('data-first-load', ''));
+    const isSame = (tab: typeof page) => tab.evaluate(() => document.documentElement.hasAttribute('data-first-load'));
+
+    site.publish();
+    await page.evaluate(async () => void (await (await navigator.serviceWorker.ready).update()));
+    await expect(page.getByText('Update available')).toBeVisible();
+    await expect(player.getByText('Update available')).toHaveCount(0);
+    expect(await isSame(page)).toBe(true);
+
+    await button.tap();
+    await expect.poll(() => isSame(page).catch(() => true)).toBe(false);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(button).toHaveCount(0);
+
+    // The lesson in the other tab goes on, and the page after it is the new version.
+    await playStep(player, lesson.steps[1]!, false);
+    expect(await isSame(player)).toBe(true);
+    await player.getByRole('link', { name: 'Close lesson' }).tap();
+    await expect.poll(() => isSame(player).catch(() => true)).toBe(false);
+    await expect(player.getByRole('link', { name: `Continue ${lesson.metadata.title}` })).toBeVisible();
+  } finally {
+    site.close();
+  }
 });

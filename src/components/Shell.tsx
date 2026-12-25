@@ -7,6 +7,7 @@ import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 import { Icon, type IconName } from './Icon.tsx';
 import { SaveNotice } from './SaveNotice.tsx';
+import { UpdateNotice } from './UpdateNotice.tsx';
 
 /** The page above this one, for pages that are not in the bar at the bottom. */
 function above(path: string): string | null {
@@ -40,6 +41,7 @@ export function Shell(props: { readonly children?: JSX.Element }) {
           <Icon name="you" isOn={isIn(links.progress, links.settings)} />
         </a>
       </header>
+      <UpdateNotice />
       <main class="flex flex-1 flex-col px-5 pt-2 pb-10">{props.children}</main>
       <nav aria-label="Main" class="sticky bottom-0 z-10 grid grid-cols-4 bg-surface pb-[env(safe-area-inset-bottom)]">
         <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />

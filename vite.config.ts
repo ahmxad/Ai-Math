@@ -41,7 +41,8 @@ export default defineConfig({
     firstLoad(),
     VitePWA({
       strategies: 'generateSW',
-      registerType: 'autoUpdate',
+      // A new version waits until the learner asks for it: src/state/update.ts.
+      registerType: 'prompt',
       // src/index.tsx does it, after the first page is there.
       injectRegister: false,
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
@@ -67,6 +68,8 @@ export default defineConfig({
         globPatterns: ['**/*.{html,js,css,json,svg,png,webp,bin,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // The first version also serves the page that is open already.
+        clientsClaim: true,
       },
     }),
   ],
