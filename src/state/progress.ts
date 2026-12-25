@@ -3,10 +3,12 @@ import type { LearnerProgress } from '../contracts/progress.ts';
 
 export type ProgressChange = (progress: LearnerProgress) => LearnerProgress;
 
-/** Where progress is kept. Both functions reject when the device refuses. */
+/** Where progress is kept. All functions reject when the device refuses. */
 export interface ProgressStorage {
   readonly load: () => Promise<LearnerProgress>;
   readonly change: (change: ProgressChange) => Promise<void>;
+  /** Deletes the saved progress, for all open tabs. */
+  readonly reset: () => Promise<void>;
 }
 
 export interface ProgressState {
@@ -19,6 +21,10 @@ export interface ProgressState {
   readonly change: (change: ProgressChange) => Promise<boolean>;
   /** Reads the saved progress again, which another tab may have changed. Resolves with the newest. */
   readonly refresh: () => Promise<LearnerProgress>;
+  /** Deletes all progress. Resolves with false, and changes nothing, when the device refuses. */
+  readonly reset: () => Promise<boolean>;
+  /** Another tab deleted the progress: changes from before that must not come back. */
+  readonly forget: () => Promise<LearnerProgress>;
 }
 
 export const ProgressContext = createContext<ProgressState>();
@@ -63,6 +69,17 @@ export function createProgressState(
     }
   };
 
+  const forget = () => {
+    waiting.length = 0;
+    setUnsaved(false);
+    return readAgain();
+  };
+  const next = <T,>(work: () => Promise<T>) => {
+    const result = saving.then(work);
+    saving = result;
+    return result;
+  };
+
   return {
     progress,
     unsaved,
@@ -70,14 +87,19 @@ export function createProgressState(
     change(change) {
       setProgress(change);
       waiting.push(change);
-      const saved = saving.then(saveWaiting);
-      saving = saved;
-      return saved;
+      return next(saveWaiting);
     },
-    refresh() {
-      const newest = saving.then(readAgain);
-      saving = newest;
-      return newest;
-    },
+    refresh: () => next(readAgain),
+    reset: () =>
+      next(async () => {
+        try {
+          await storage.reset();
+        } catch {
+          return false;
+        }
+        await forget();
+        return true;
+      }),
+    forget: () => next(forget),
   };
 }

@@ -7,7 +7,7 @@ import { createApp } from './App.tsx';
 import { curriculum } from './services/content.ts';
 import { newProgress } from './services/progress.ts';
 import { earnBadges } from './services/rewards.ts';
-import { changeStoredProgress, loadProgress } from './services/storage.ts';
+import { changeStoredProgress, loadProgress, onResetElsewhere, resetStoredProgress } from './services/storage.ts';
 import { applyTheme, savedTheme } from './services/theme.ts';
 import { CurriculumContext } from './state/curriculum.ts';
 import { stage } from './world/stage.ts';
@@ -25,13 +25,14 @@ const saved = await Promise.race([
 ]);
 const progress = createProgressState(
   saved ?? newProgress(new Date()),
-  { load: loadProgress, change: changeStoredProgress },
+  { load: loadProgress, change: changeStoredProgress, reset: resetStoredProgress },
   saved !== null,
 );
 if (!saved) void progress.refresh();
 // Progress from an older version or a backup can hold badges already. They are not news at the end of the next lesson.
 const withBadges: ProgressChange = value => earnBadges(value, curriculum.badges, curriculum.lessons, new Date());
 if (saved && withBadges(saved) !== saved) void progress.change(withBadges);
+onResetElsewhere(() => void progress.forget());
 // Another tab may have saved something while this one was in the background.
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && void progress.refresh());
 

@@ -53,7 +53,7 @@ test('changes that could not be saved are kept, reported, and saved with the nex
     if (diskFull) throw new Error('QuotaExceededError');
     stored = change(stored);
   };
-  const state = createProgressState(start, { load: async () => stored, change });
+  const state = createProgressState(start, { load: async () => stored, change, reset: async () => {} });
 
   expect(await state.change(progress => recordAnswer(progress, lesson, right, at(1)))).toBe(false);
   flush();
@@ -70,4 +70,28 @@ test('changes that could not be saved are kept, reported, and saved with the nex
   expect(state.unsaved()).toBe(false);
   expect(stored).toEqual(state.progress());
   expect(unfinishedAttempt(stored, lesson.id)?.answers).toEqual([right, missed]);
+});
+
+test('after a reset in another tab, an answer that was never saved does not come back', async () => {
+  let stored: LearnerProgress = finishLesson(start, lesson, at(1));
+  let diskFull = true;
+  const state = createProgressState(stored, {
+    load: async () => stored,
+    change: async change => {
+      if (diskFull) throw new Error('QuotaExceededError');
+      stored = change(stored);
+    },
+    reset: async () => {},
+  });
+  await state.change(progress => recordAnswer(progress, lesson, right, at(2)));
+  stored = start;
+  await state.forget();
+  flush();
+  expect(state.unsaved()).toBe(false);
+  expect(state.progress()).toBe(start);
+  // The next answer is a new one, and only that is saved.
+  diskFull = false;
+  await state.change(progress => recordAnswer(progress, lesson, missed, at(3)));
+  expect(stored.attempts).toHaveLength(1);
+  expect(stored.attempts[0]!.answers).toEqual([missed]);
 });

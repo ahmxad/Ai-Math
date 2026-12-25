@@ -24,6 +24,14 @@ function read(saved: SavedProgress | undefined): LearnerProgress {
 
 export const loadProgress = async (): Promise<LearnerProgress> => read(await db.progress.get('learner'));
 
+/** Tells the other open tabs that the saved progress was deleted. They still hold the old one, and perhaps answers that were never saved. */
+const tabs = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('ai-math-quest-reset');
+export async function resetStoredProgress(): Promise<void> {
+  await changeStoredProgress(() => newProgress(new Date()));
+  tabs?.postMessage(null);
+}
+export const onResetElsewhere = (listener: () => void) => tabs?.addEventListener('message', listener);
+
 /** Changes the stored copy in one transaction, so two open tabs cannot overwrite each other. */
 export async function changeStoredProgress(change: (progress: LearnerProgress) => LearnerProgress): Promise<void> {
   await db.transaction('rw', db.progress, async () => {

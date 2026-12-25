@@ -126,6 +126,17 @@ export function exportProgress(progress: LearnerProgress, now: Date): string {
   return JSON.stringify(file, null, 2);
 }
 
+/** Hands the backup to the browser as a file to download. */
+export function downloadBackup(progress: LearnerProgress, now: Date): void {
+  const url = URL.createObjectURL(new Blob([exportProgress(progress, now)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `ai-math-quest-${now.toISOString().slice(0, 10)}.json`;
+  link.click();
+  // Safari starts the download a moment after the click.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 type Fields = Record<string, unknown>;
 type Failure = Extract<ProgressImportResult, { ok: false }>;
 

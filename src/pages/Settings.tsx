@@ -1,9 +1,10 @@
 import { createMemo, createSignal, For, Loading, onSettled, Show, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
+import { ResetProgress } from '../components/ResetProgress.tsx';
 import { Title } from '../components/Title.tsx';
 import type { LearnerProgress, ProgressImportResult } from '../contracts/progress.ts';
 import { chooseGraphics, savedGraphics, type Graphics as Choice } from '../services/graphics.ts';
-import { exportProgress, importProgress } from '../services/backup.ts';
+import { downloadBackup, importProgress } from '../services/backup.ts';
 import { links } from '../services/links.ts';
 import { startAt } from '../services/progress.ts';
 import { chooseTheme, savedTheme, type Theme } from '../services/theme.ts';
@@ -61,6 +62,7 @@ export function Settings() {
       </Choices>
       <Start />
       <Backup />
+      <Reset />
       <section class="card mt-3 p-5">
         <h2 class="text-xl">App</h2>
         <p class="mt-1 text-base text-muted">
@@ -142,17 +144,6 @@ function Backup() {
     return result && !result.ok ? result.detail : undefined;
   };
 
-  const save = async () => {
-    const newest = await refresh();
-    const now = new Date();
-    const url = URL.createObjectURL(new Blob([exportProgress(newest, now)], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `ai-math-quest-${now.toISOString().slice(0, 10)}.json`;
-    link.click();
-    // Safari starts the download a moment after the click.
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  };
   const read = async (input: HTMLInputElement) => {
     const file = input.files?.[0];
     if (!file) return;
@@ -166,15 +157,15 @@ function Backup() {
     <section class="card mt-3 p-5">
       <h2 class="text-xl">Backup</h2>
       <p class="mt-1 text-base text-muted">
-        Your progress is saved only on this device, and the browser can delete it, for example when storage is full. Save a backup to
+        Your progress is saved only on this device, and the browser can delete it, for example when storage is full. Download a backup to
         keep your progress safe or to move it to another device.
       </p>
       <Loading>
         <StorageState />
       </Loading>
       <div class="mt-4 grid gap-3">
-        <button type="button" class="button" onClick={() => void save()}>
-          Save backup
+        <button type="button" class="button" onClick={async () => downloadBackup(await refresh(), new Date())}>
+          Download backup
         </button>
         <label class="button button-quiet cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary">
           Restore backup
@@ -226,6 +217,35 @@ function Backup() {
   );
 }
 
+function Reset() {
+  const [isOpen, setOpen] = createSignal(false);
+  const [isDone, setDone] = createSignal(false);
+  return (
+    <section class="card mt-3 p-5">
+      <h2 class="text-xl">Reset progress</h2>
+      <p class="mt-1 text-base text-muted">Delete all progress on this device and start again.</p>
+      <button
+        type="button"
+        class="button button-quiet mt-4 w-full"
+        onClick={() => {
+          setDone(false);
+          setOpen(true);
+        }}
+      >
+        Reset progress
+      </button>
+      <div role="status">
+        <Show when={isDone()}>
+          <p class="mt-4 rounded-card bg-right-soft p-5">Your progress was deleted.</p>
+        </Show>
+      </div>
+      <Show when={isOpen()}>
+        <ResetProgress onClose={() => setOpen(false)} onDone={() => setDone(true)} />
+      </Show>
+    </section>
+  );
+}
+
 const LOW_SPACE = 5_000_000;
 
 /** What the browser says about keeping the data. Says nothing when it cannot tell. */
@@ -241,7 +261,7 @@ function StorageState() {
   return (
     <>
       <Show when={state().isLow}>
-        <p class="mt-3 rounded-card bg-hint-soft p-5">Storage on this device is almost full. Save a backup now.</p>
+        <p class="mt-3 rounded-card bg-hint-soft p-5">Storage on this device is almost full. Download a backup now.</p>
       </Show>
       <Show when={state().isKept}>
         <p class="mt-3 text-base text-muted">This browser will not delete your progress automatically.</p>

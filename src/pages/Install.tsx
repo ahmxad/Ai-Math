@@ -33,7 +33,7 @@ export function Install() {
         <p class="mt-2">The installed app opens from your Home Screen and works offline. It is free, and you do not need an app store.</p>
         <Steps title="iPhone and iPad" steps={IPHONE} />
         <p class="mt-4 rounded-card bg-hint-soft p-5">
-          On iPhone, the installed app and Safari store your progress separately. If you have finished lessons in Safari, save a
+          On iPhone, the installed app and Safari store your progress separately. If you have finished lessons in Safari, download a
           backup first, and then restore it in the installed app. You can do both in{' '}
           <a href={links.settings} class="font-semibold text-primary underline">
             Settings

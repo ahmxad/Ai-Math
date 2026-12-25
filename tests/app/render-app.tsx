@@ -17,6 +17,14 @@ export const fixtureCurriculum = buildCurriculum(files, id => fixtureLessons.fin
 
 // jsdom has no layout, so there is nothing to scroll.
 window.scrollTo = () => {};
+// jsdom does not open dialogs.
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+  this.dispatchEvent(new Event('close'));
+};
 
 let dispose = () => {};
 afterEach(() => {
@@ -28,12 +36,12 @@ afterEach(() => {
 export function renderApp(
   path: string,
   progress: LearnerProgress = newProgress(new Date()),
-  storage: ProgressStorage = { load: async () => progress, change: async () => {} },
+  storage: Partial<ProgressStorage> = {},
   isRead = true,
   curriculum: Curriculum = fixtureCurriculum,
 ) {
   const App = createApp(memoryHistory(path));
-  const state = createProgressState(progress, storage, isRead);
+  const state = createProgressState(progress, { load: async () => progress, change: async () => {}, reset: async () => {}, ...storage }, isRead);
   dispose = render(() => <App curriculum={curriculum} progress={state} />, document.body);
   flush();
   return state;
