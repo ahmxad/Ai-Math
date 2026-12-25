@@ -75,10 +75,76 @@
       },
       "body": [
         "The score of a query and a key is a dot product. It is a sum with one product for each entry of the query. The number of these entries is called $d_k$, and in our model it is $4$.",
-        "In a large model, a query has many more entries, so each score is a sum of many more products. In this lesson we find out what this does to the scores, and why the formula divides them by $\\sqrt{d_k}$.",
         "Read the formula below aloud as “d k equals four”."
       ],
       "latex": "d_k = 4"
+    },
+    {
+      "id": "step.larger-models",
+      "type": "story",
+      "prompt": "Queries in larger models",
+      "visual": {
+        "kind": "number-line",
+        "altText": "A number line from 0 to 100. Two dots for the number of entries of a query: at 4 for our model, at 64 for the first transformer.",
+        "interactive": false,
+        "range": {
+          "min": 0,
+          "max": 100
+        },
+        "tick": 10,
+        "marks": [
+          {
+            "value": 4,
+            "label": "our model"
+          },
+          {
+            "value": 64,
+            "label": "first transformer"
+          }
+        ]
+      },
+      "body": [
+        "In a large model, a query has many more entries. In the first transformer, $d_k$ is $64$, so each score is a sum of $64$ products.",
+        "In this lesson we find out what this does to the scores, and why the formula divides them by $\\sqrt{d_k}$."
+      ]
+    },
+    {
+      "id": "step.variance",
+      "type": "story",
+      "prompt": "The variance of a score",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The number of products is 1, 4, 16, 64. The variance of their sum is also 1, 4, 16, 64.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "products",
+            "rows": [
+              [
+                1,
+                4,
+                16,
+                64
+              ]
+            ]
+          },
+          {
+            "label": "variance",
+            "rows": [
+              [
+                1,
+                4,
+                16,
+                64
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "We want to know how far a score usually is from $0$. Suppose that all entries are independent, with the mean $0$ and the variance $1$. Then each product also has the mean $0$.",
+        "You know from “Spreads add up” that the variance of each product is $1$, and that variances of independent products add up. So a score with $d_k$ products has the mean $0$ and the variance $d_k$."
+      ]
     },
     {
       "id": "step.spread",
@@ -109,8 +175,8 @@
         ]
       },
       "body": [
-        "First we need to know how far a score usually is from $0$. Suppose that all entries are independent, with the mean $0$ and the variance $1$. Then each product also has the mean $0$. You know from the lesson “Spreads add up” that its variance is $1$, and that the variances of independent products add up.",
-        "A score with $d_k$ products therefore has the mean $0$ and the variance $d_k$, so its standard deviation is $\\sqrt{d_k}$. With $64$ entries, a score is usually about $8$ away from $0$. With $4$ entries, it is only about $2$ away."
+        "The standard deviation is the root of the variance, so for a score it is $\\sqrt{d_k}$. It says how far a score usually is from $0$.",
+        "With $64$ entries, a score is usually about $8$ away from $0$. With $4$ entries, it is only about $2$ away."
       ],
       "latex": "\\sqrt{64} = 8"
     },
@@ -248,13 +314,13 @@
       },
       "body": [
         "The scores go into softmax, which turns them into shares. When the scores are large, the differences between them are usually large too, and then softmax gives almost everything to one token.",
-        "The picture shows this. With the scores $1$, $0$ and $-1$, every token gets a noticeable share. With the scores $8$, $0$ and $-8$, the first token gets more than $0.999$, which is rounded to $1$ in the picture."
+        "With the scores $1$, $0$ and $-1$, every token gets a noticeable share. With the scores $8$, $0$ and $-8$, the first token gets more than $0.999$, which is rounded to $1$ in the picture."
       ]
     },
     {
       "id": "step.no-slope",
       "type": "story",
-      "prompt": "Why this slows down training",
+      "prompt": "How a share reacts to its score",
       "visual": {
         "kind": "function-graph",
         "altText": "The curve p times 1 minus p, for a share p from 0 to 1. It is 0 at both ends and highest in the middle, with 0.25 at 0.5.",
@@ -297,10 +363,45 @@
       },
       "body": [
         "During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. The slope $p(1 - p)$ tells us how strongly a share $p$ reacts to its own score. You know this slope from the sigmoid.",
-        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$, and a small change of the scores has almost no effect.",
-        "The slope for a weight is a product of all slopes in the chain. One factor near $0$ makes this product small, so the weights behind the queries and keys hardly change."
+        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$."
       ],
       "latex": "p(1 - p)"
+    },
+    {
+      "id": "step.slow-training",
+      "type": "story",
+      "prompt": "Why this slows down training",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Two lists. The shares p are 0.001, 0.5 and 0.999. Their slopes are 0.001, 0.25 and 0.001, rounded.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "share $p$",
+            "rows": [
+              [
+                0.001,
+                0.5,
+                0.999
+              ]
+            ]
+          },
+          {
+            "label": "slope, rounded",
+            "rows": [
+              [
+                0.001,
+                0.25,
+                0.001
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "If softmax gives one token almost everything, all shares are close to $0$ or $1$. Then their slopes are close to $0$, and a small change of the scores has almost no effect.",
+        "The slope for a weight is a product of all slopes in the chain. One factor near $0$ makes this product small, so the weights behind the queries and keys hardly change."
+      ]
     },
     {
       "id": "step.slope",
@@ -420,8 +521,8 @@
         ]
       },
       "body": [
-        "We want the scores to have the same spread for every $d_k$. Their standard deviation is $\\sqrt{d_k}$, so we divide every score by $\\sqrt{d_k}$ before softmax. Under the same assumptions, the standard deviation is then $1$, however long the queries are.",
-        "In our model, $\\sqrt{4}$ is $2$, so every score is halved. The second table in the picture shows the result.",
+        "We want the scores to have the same spread for every $d_k$. Their standard deviation is $\\sqrt{d_k}$, so we divide every score by $\\sqrt{d_k}$ before softmax. Under the same assumptions, the standard deviation is then $1$.",
+        "In our model, $\\sqrt{4}$ is $2$, so every score is halved, as the second table shows.",
         "Read the formula aloud as “Q times K transposed, divided by the root of d k”."
       ],
       "latex": "\\frac{QK^{\\top}}{\\sqrt{d_k}}"
@@ -670,7 +771,7 @@
         ]
       },
       "body": [
-        "The calculation assumed independent entries with the mean $0$ and the variance $1$. At the start of training this is approximately true, because the first weights are random numbers, and their variance is chosen for this purpose.",
+        "The calculation assumed independent entries with the mean $0$ and the variance $1$. At the start of training this is approximately true, because the first weights are random numbers with a suitable variance.",
         "During training, the entries stop being independent, and this is intended: a query and a key that match should get a high score. The division still helps, because the model starts with shares that react to small changes."
       ]
     }

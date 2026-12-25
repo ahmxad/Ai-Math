@@ -1,4 +1,4 @@
-/** The 1840 shards of the formula, one for each step of the course. Written by scripts/make-glass.ts, which explains the file. */
+/** The shards of the formula, one for each step of the course. Written by scripts/make-glass.ts, which explains the file. */
 import type { CourseMap, CoursePart, LessonId } from '../contracts/curriculum.ts';
 import url from '../assets/glass.bin?url';
 

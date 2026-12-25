@@ -209,7 +209,7 @@
         ]
       },
       "body": [
-        "This calculation is so common that it has its own name and sign. It is called the dot product, and it is written as a dot between the two lists. Read $u \\cdot v$ as “u dot v”.",
+        "This calculation is called the dot product, and it is written as a dot between the two lists. Read $u \\cdot v$ as “u dot v”.",
         "To calculate it, multiply the entries at the same place and then add all the products. Between two single numbers, the dot still means times.",
         "Both lists must have the same number of entries. The result is always one number."
       ],
@@ -509,8 +509,8 @@
       },
       "body": [
         "You know the weighted sum of a neuron, $\\sum_i w_i x_i$. Each input is multiplied by its own weight, and then the products are added. This is exactly the dot product of the weights and the inputs.",
-        "With the numbers in the picture, it is $8 + 5 + 0 = 13$. Papers write the weighted sum with its bias as $w \\cdot x + b$. A function such as ReLU may follow.",
-        "The order of the lists does not matter, because $w \\cdot x$ and $x \\cdot w$ have the same products."
+        "With the numbers in the picture, it is $8 + 5 + 0 = 13$. Papers write the weighted sum with its bias as $w \\cdot x + b$.",
+        "The order does not matter, because $w \\cdot x$ and $x \\cdot w$ have the same products."
       ],
       "latex": "w \\cdot x = \\sum_i w_i x_i"
     },
@@ -644,6 +644,50 @@
     {
       "id": "step.match",
       "type": "story",
+      "prompt": "A person and two films",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists for action and jokes. The person is 2, minus 1. Film A is 3, 1. Film B is 1, 3.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "person",
+            "rows": [
+              [
+                2,
+                -1
+              ]
+            ]
+          },
+          {
+            "label": "film A",
+            "rows": [
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "film B",
+            "rows": [
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "We want to know which film fits a person better. Each list has one entry for action and one for jokes.",
+        "This person likes action, so the first entry is $2$. The second entry is $-1$, because the person does not like jokes.",
+        "Film A has a lot of action, and film B has a lot of jokes."
+      ]
+    },
+    {
+      "id": "step.match-score",
+      "type": "story",
       "prompt": "The dot product as a score",
       "visual": {
         "kind": "matrix-grid",
@@ -680,9 +724,9 @@
         ]
       },
       "body": [
-        "We want to know which film fits a person better. Each list has one entry for action and one for jokes. This person likes action, so the first entry is $2$. The second entry is $-1$, because the person does not like jokes. Film A has a lot of action, and film B has a lot of jokes.",
-        "The dot product of the person’s list and a film’s list is the score of the film. When a film has what the person likes, the product at that place is above zero and raises the score. When it has what the person does not like, the product is below zero and lowers the score.",
-        "Film A gets $2 \\cdot 3 - 1 \\cdot 1 = 5$, and film B gets $2 \\cdot 1 - 1 \\cdot 3 = -1$. The higher score means that film A fits this person better."
+        "The score of a film is the dot product of the person’s list and the film’s list.",
+        "When a film has what the person likes, the product at that place is above zero and raises the score. When it has what the person does not like, the product is below zero and lowers it.",
+        "Film A gets $2 \\cdot 3 - 1 \\cdot 1 = 5$, and film B gets $2 \\cdot 1 - 1 \\cdot 3 = -1$, so film A fits this person better."
       ]
     },
     {
@@ -792,7 +836,7 @@
           "correct": false,
           "feedback": {
             "explanation": "The score of this film is $-18 + 27 = 9$, and other films get more.",
-            "misconception": "You may have looked only at the jokes.",
+            "misconception": "If you overlook the minus sign of $-2$, you get $18 + 27 = 45$, which looks like the highest score.",
             "hint": "This person does not like action, so a lot of action lowers the score."
           }
         },
@@ -1080,8 +1124,50 @@
       },
       "body": [
         "In the sentence “The dog did not chase the ball, because it was tired”, the word “it” means the dog. We want to see how a chatbot can connect these two words.",
-        "The chatbot has a list of numbers for each word. It calculates the dot product of the list of “it” with the lists of the words before it. A word with a higher score passes on more information. This method is called attention.",
-        "With the made-up lists in the picture, “dog” gets $7$ and “ball” gets $2$. So “it” receives more information from “dog” than from “ball”."
+        "The chatbot has a list of numbers for each word. It calculates the dot product of the list for “it” with the list of each word that comes before “it”."
+      ]
+    },
+    {
+      "id": "step.attention-result",
+      "type": "story",
+      "prompt": "Attention",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "Three lists. The word it is 2, 1. The word dog is 3, 1. The word ball is 0, 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "“it”",
+            "rows": [
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "“dog”",
+            "rows": [
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "“ball”",
+            "rows": [
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "body": [
+        "A word with a higher score passes on more information. This method is called attention.",
+        "With the made-up lists in the picture, “dog” gets $2 \\cdot 3 + 1 \\cdot 1 = 7$ and “ball” gets $2 \\cdot 0 + 1 \\cdot 2 = 2$. So “it” receives more information from “dog” than from “ball”."
       ]
     },
     {
