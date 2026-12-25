@@ -41,7 +41,7 @@
   "aiApplications": [
     {
       "title": "Scaling in the attention formula",
-      "explanation": "The authors of the first transformer give this reason in their paper: for large $d_k$, the dot products become large, and softmax then has very small slopes. To prevent this, they divide by $\\sqrt{d_k}$.",
+      "explanation": "The authors of the first transformer suspect that, for large $d_k$, the dot products become large and softmax then has very small slopes. To prevent this, they divide by $\\sqrt{d_k}$.",
       "example": "With $d_k = 64$, the root is $8$, so a score of $16$ becomes $2$."
     }
   ],
@@ -76,7 +76,7 @@
       "body": [
         "The score of a query and a key is a dot product. It is a sum with one product for each entry of the query. The number of these entries is called $d_k$, and in our model it is $4$.",
         "In a large model, a query has many more entries, so each score is a sum of many more products. In this lesson we find out what this does to the scores, and why the formula divides them by $\\sqrt{d_k}$.",
-        "Read it aloud as “d k equals four”."
+        "Read the formula below aloud as “d k equals four”."
       ],
       "latex": "d_k = 4"
     },
@@ -109,8 +109,8 @@
         ]
       },
       "body": [
-        "First we need to know how far a score usually is from $0$. Suppose that all entries are independent, with the mean $0$ and the variance $1$. Then each product also has the variance $1$, and the variances of independent products add up.",
-        "A score with $d_k$ products therefore has the variance $d_k$, and its standard deviation is $\\sqrt{d_k}$. With $64$ entries, a score is usually about $8$ away from $0$. With $4$ entries, it is only about $2$ away."
+        "First we need to know how far a score usually is from $0$. Suppose that all entries are independent, with the mean $0$ and the variance $1$. Then each product also has the mean $0$ and the variance $1$, and the variances of independent products add up.",
+        "A score with $d_k$ products therefore has the mean $0$ and the variance $d_k$, so its standard deviation is $\\sqrt{d_k}$. With $64$ entries, a score is usually about $8$ away from $0$. With $4$ entries, it is only about $2$ away."
       ],
       "latex": "\\sqrt{64} = 8"
     },
@@ -174,7 +174,7 @@
       ],
       "fallbackFeedback": {
         "explanation": "This is not the standard deviation of the score.",
-        "misconception": "You may have used another rule for adding the products. Their variances add up.",
+        "misconception": "You may have forgotten that the variances of the products add up.",
         "hint": "The variance of the score is $100$. Take its root."
       },
       "check": {
@@ -248,7 +248,7 @@
       },
       "body": [
         "The scores go into softmax, which turns them into shares. When the scores are large, the differences between them are usually large too, and then softmax gives almost everything to one token.",
-        "The picture shows this. With the scores $1$, $0$ and $-1$, every token gets a noticeable share. With the scores $8$, $0$ and $-8$, the first token gets more than $0.999$."
+        "The picture shows this. With the scores $1$, $0$ and $-1$, every token gets a noticeable share. With the scores $8$, $0$ and $-8$, the first token gets more than $0.999$, which is rounded to $1$ in the picture."
       ]
     },
     {
@@ -296,15 +296,15 @@
         ]
       },
       "body": [
-        "During training, gradient descent changes the scores a little, and the shares should react. How strongly a share $p$ reacts to its own score is given by the slope $p(1 - p)$, the same as for the sigmoid.",
-        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$. A change of the scores then has almost no effect, and the model learns very slowly."
+        "During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. How strongly a share $p$ reacts to its own score is given by the slope $p(1 - p)$, the same as for the sigmoid.",
+        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$. A small change of the scores then has almost no effect, and the model learns very slowly."
       ],
       "latex": "p(1 - p)"
     },
     {
       "id": "step.slope",
       "type": "fill-number",
-      "prompt": "A share is $p = 0.9$. What is the slope of this share for its own score?",
+      "prompt": "A share is $p = 0.9$. How strongly does it react to its own score? Give the slope.",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
@@ -428,7 +428,7 @@
     {
       "id": "step.scaled",
       "type": "fill-number",
-      "prompt": "A model has $d_k = 25$. A query and a key have the score $30$. Which number goes into softmax?",
+      "prompt": "A model has $d_k = 25$. A query and a key have the score $30$ before dividing. Which number goes into softmax?",
       "visual": {
         "kind": "number-line",
         "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
@@ -467,7 +467,7 @@
           },
           "feedback": {
             "explanation": "$25$ is $30 - 5$, so the root was subtracted.",
-            "misconception": "You may have used the right root with the wrong operation.",
+            "misconception": "You may have subtracted the root, or written $d_k$ itself.",
             "hint": "In the formula, $\\sqrt{d_k}$ is below a fraction bar. What does the bar mean?"
           }
         },
@@ -669,7 +669,7 @@
         ]
       },
       "body": [
-        "The calculation assumed independent entries with the variance $1$. At the start of training this is approximately true, because the weights are random numbers of a suitable size.",
+        "The calculation assumed independent entries with the mean $0$ and the variance $1$. At the start of training this is approximately true, because the weights are random numbers of a suitable size.",
         "During training, the entries stop being independent, and this is intended: a query and a key that match should get a high score. The division still helps, because the model starts with shares that react to small changes.",
         "Our small model would also work without the root. The larger $d_k$ is, the more the division matters."
       ]
