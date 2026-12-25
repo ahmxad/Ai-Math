@@ -27,6 +27,7 @@ const size = { width: 390, height: 844 };
 async function photograph(browser: Browser, lesson: Lesson, theme: 'light' | 'dark') {
   const slug = lesson.id.replace('lesson.', '');
   const context = await browser.newContext({ viewport: size, colorScheme: theme, serviceWorkers: 'block' });
+  await context.addInitScript(chosen => localStorage.setItem('ai-math-quest-theme', chosen), theme);
   const page = await context.newPage();
   await page.goto(`http://localhost:${PORT}/`);
   await page.locator('h1').waitFor();
