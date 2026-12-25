@@ -1,17 +1,22 @@
 import { flush } from 'solid-js';
 import { expect, test } from 'vitest';
-import { renderApp, text } from './render-app.tsx';
+import { click, renderApp, text } from './render-app.tsx';
 
-test('the symbols page lists every symbol with its meaning', () => {
+test('a tap on a symbol explains it, and closing the explanation leads back', () => {
   renderApp('/symbols');
   expect(text('h1')).toBe('Symbols');
-  const entries = [...document.querySelectorAll('details')];
-  expect(entries).toHaveLength(2);
-  const plus = entries.find(entry => entry.querySelector('summary')?.textContent.includes('plus sign'));
-  expect(plus?.textContent).toContain('Read as: “plus sign”');
-  expect(plus?.querySelector('[data-testid=formula], [data-testid=formula-block]')).not.toBeNull();
-  // Headings go from 1 to 2 to 3 without a gap.
-  expect(plus?.querySelector('summary h2')).not.toBeNull();
+  expect(document.querySelectorAll('main li button')).toHaveLength(2);
+  expect(document.querySelector('dialog')).toBeNull();
+  click('plus sign');
+  expect(text('dialog')).toContain('Read as: “plus sign”');
+  document.querySelector<HTMLDialogElement>('dialog')!.close();
+  flush();
+  expect(document.querySelector('dialog')).toBeNull();
+});
+
+test('the address can open one symbol, for the search', () => {
+  renderApp('/symbols?open=plus');
+  expect(text('dialog')).toContain('Read as: “plus sign”');
 });
 
 test('the search finds a symbol by its name, and says when there is none', () => {
@@ -21,9 +26,9 @@ test('the search finds a symbol by its name, and says when there is none', () =>
     input.value = words;
     input.dispatchEvent(new Event('input', { bubbles: true }));
     flush();
-    return [...document.querySelectorAll('details h2')].map(({ textContent }) => textContent);
+    return [...document.querySelectorAll('main li button')].map(({ textContent }) => textContent);
   };
-  expect(search('PLUS ')).toEqual(['plus sign']);
+  expect(search('PLUS ')).toEqual([expect.stringContaining('plus sign')]);
   expect(text('main [role=status]')).toBe('1 symbol');
   expect(search('nothing like this')).toEqual([]);
   expect(text('main [role=status]')).toContain('No results');

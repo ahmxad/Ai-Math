@@ -2,7 +2,7 @@ import { createRouter, type RouterHistory } from '@solidjs/router';
 import { Shell } from './components/Shell.tsx';
 import { AllLessons } from './pages/AllLessons.tsx';
 import { Backup } from './pages/Backup.tsx';
-import { Book } from './pages/Book.tsx';
+import { Book, Chapter } from './pages/Book.tsx';
 import { About, Course, Level, Part } from './pages/Course.tsx';
 import { Downloads } from './pages/Downloads.tsx';
 import { Formula } from './pages/Formula.tsx';
@@ -13,6 +13,7 @@ import { Install } from './pages/Install.tsx';
 import { LessonPage } from './pages/LessonPage.tsx';
 import { Mistakes } from './pages/Mistakes.tsx';
 import { NotFound } from './pages/NotFound.tsx';
+import { Papers } from './pages/Papers.tsx';
 import { Placement } from './pages/Placement.tsx';
 import { Practice } from './pages/Practice.tsx';
 import { Progress } from './pages/Progress.tsx';
@@ -57,6 +58,8 @@ export function createApp(history?: RouterHistory) {
           { path: '/practice/mistakes', component: Mistakes },
           { path: '/search', component: Search },
           { path: '/book', component: Book },
+          { path: '/book/:level', component: Chapter },
+          { path: '/papers', component: Papers },
           { path: '/symbols', component: Symbols },
           { path: '/settings', component: Settings },
           { path: '/settings/backup', component: Backup },

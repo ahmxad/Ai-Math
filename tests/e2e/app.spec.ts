@@ -35,13 +35,16 @@ test('on the first day, the formula and one button fill the screen without scrol
 });
 
 test('every summary fits a phone, and its symbols can be opened', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/book');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Summaries');
-  await page.evaluate(() => document.querySelectorAll('details').forEach(section => (section.open = true)));
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBe(0);
+  const links = page.getByRole('main').getByRole('link', { name: /summaries/ });
+  await expect(links).toHaveCount(8);
+  const levels = await links.evaluateAll(all => all.map(link => link.getAttribute('href')!));
+  for (const level of levels.toReversed()) {
+    await page.goto(level);
+    await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), level).toBe(0);
+  }
   await page.getByRole('button', { name: 'plus sign' }).first().tap();
   await expect(page.getByRole('dialog', { name: 'plus sign' })).toBeVisible();
 });

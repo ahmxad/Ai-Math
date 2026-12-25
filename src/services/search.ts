@@ -118,10 +118,10 @@ export function find({ symbols, lessons, map, words, chapters }: Curriculum, wan
         { kind: 'Paper', name: paper, detail: title, to: part && lesson ? links.about(part, lesson) : links.course, lessonIds: [lessonId] },
       ] as const;
     }),
-    ...chapters.flatMap(({ title, sections }) =>
+    ...chapters.flatMap(({ unitId, title, sections }) =>
       sections.map(section => [
         score(asked, section.title, ''),
-        { kind: 'Summary', name: section.title, detail: title, to: `${links.book}?open=${section.id}`, lessonIds: [] },
+        { kind: 'Summary', name: section.title, detail: title, to: `${links.summaries(unitId)}?open=${section.id}`, lessonIds: [] },
       ] as const),
     ),
     ...PAGES.map(([name, more, to]) => [score(asked, name, more), { kind: 'Page', name, detail: '', to, lessonIds: [] }] as const),

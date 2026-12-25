@@ -5,7 +5,7 @@ import { Formula, RichText } from './RichText.tsx';
 import { Sheet } from './Sheet.tsx';
 
 /** Everything the learner needs to read one symbol. */
-export function SymbolCard(props: { readonly symbol: SymbolEntry }) {
+function SymbolCard(props: { readonly symbol: SymbolEntry }) {
   const { symbols } = useContext(CurriculumContext);
   const related = () => symbols.filter(({ id }) => props.symbol.relatedSymbolIds.includes(id));
   return (
@@ -38,6 +38,23 @@ export function SymbolCard(props: { readonly symbol: SymbolEntry }) {
   );
 }
 
+/** The explanation of one symbol, on top of the page. */
+export function SymbolSheet(props: { readonly symbol: SymbolEntry; readonly onClose: () => void }) {
+  return (
+    <Sheet
+      title={props.symbol.name}
+      onClose={() => props.onClose()}
+      sign={
+        <span class="text-3xl">
+          <RichText text={`$${props.symbol.latex}$`} />
+        </span>
+      }
+    >
+      <SymbolCard symbol={props.symbol} />
+    </Sheet>
+  );
+}
+
 /** Buttons for the given symbols. Each one opens its explanation on top of the page. */
 export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] }) {
   const [open, setOpen] = createSignal<SymbolEntry | null>(null);
@@ -66,19 +83,7 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
         </For>
       </ul>
       <Show when={open()} keyed>
-        {symbol => (
-          <Sheet
-            title={symbol.name}
-            onClose={() => setOpen(null)}
-            sign={
-              <span class="text-3xl">
-                <RichText text={`$${symbol.latex}$`} />
-              </span>
-            }
-          >
-            <SymbolCard symbol={symbol} />
-          </Sheet>
-        )}
+        {symbol => <SymbolSheet symbol={symbol} onClose={() => setOpen(null)} />}
       </Show>
     </>
   );

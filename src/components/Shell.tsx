@@ -49,7 +49,7 @@ export function Shell(props: { readonly children?: JSX.Element }) {
         <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
         <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
         <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
-        <Tab href={links.book} icon="book" label="Library" isOn={isIn(links.book, links.symbols)} />
+        <Tab href={links.symbols} icon="book" label="Library" isOn={isIn(links.symbols, links.book, links.papers)} />
       </nav>
     </div>
   );

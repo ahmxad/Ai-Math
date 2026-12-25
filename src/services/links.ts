@@ -26,7 +26,10 @@ export const links = {
   repeat: `${base}/repeat`,
   search: `${base}/search`,
   book: `${base}/book`,
+  papers: `${base}/papers`,
   symbols: `${base}/symbols`,
+  /** The summaries of one level. */
+  summaries: (level: CoursePart['unitId']) => `${base}/book/${unitSlug(level)}`,
   settings: `${base}/settings`,
   backup: `${base}/settings/backup`,
   downloads: `${base}/settings/downloads`,

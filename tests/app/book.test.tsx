@@ -1,15 +1,20 @@
 import { expect, test } from 'vitest';
-import { renderApp, text } from './render-app.tsx';
+import { click, renderApp, text } from './render-app.tsx';
 
-test('the book shows the summary and the symbols of each lesson', () => {
+test('the summaries lead to one page for each level, with the text and the symbols of each lesson', () => {
   renderApp('/book');
   expect(text('h1')).toBe('Summaries');
-  expect(text('main h2')).toBe('Basics');
-  const sections = [...document.querySelectorAll('details details')];
-  expect(sections.map(section => section.querySelector('h3')?.textContent)).toEqual(['Adding']);
+  click('Basics');
+  expect(text('h1')).toBe('Basics');
+  const sections = [...document.querySelectorAll('main section')];
+  expect(sections.map(section => section.querySelector('h2')?.textContent)).toEqual(['Adding']);
   expect(sections[0]!.textContent).toContain('One and two make three.');
   expect(sections[0]!.querySelector('[data-testid=formula], [data-testid=formula-block]')).not.toBeNull();
+  click('plus sign');
+  expect(text('dialog')).toContain('Read as: “plus sign”');
+});
 
-  // jsdom has no dialogs. The lesson tests of the browser open one.
-  expect(sections[0]!.querySelector('button')?.textContent).toContain('plus sign');
+test('a level that does not exist explains itself', () => {
+  renderApp('/book/none');
+  expect(text('h1')).toBe('Page not found');
 });
