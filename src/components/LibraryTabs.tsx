@@ -13,7 +13,7 @@ const SHELVES = [
 export function LibraryTabs() {
   const location = useLocation();
   return (
-    <nav aria-label="Library" class="mb-1 flex items-center justify-between gap-x-3 min-[400px]:text-xl md:justify-start md:gap-x-8">
+    <nav aria-label="Library" class="mb-1 -mr-2 flex items-center justify-between gap-x-2 text-base min-[360px]:gap-x-3 min-[360px]:text-lg min-[400px]:text-xl md:justify-start md:gap-x-8">
       <For each={SHELVES}>
         {([name, to]) => (
           <a href={to} class="flex min-h-11 items-center text-muted aria-[current=page]:font-bold aria-[current=page]:text-primary">

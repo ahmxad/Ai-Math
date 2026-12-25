@@ -105,7 +105,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const [room, setRoom] = createSignal({ width: 360, height: 380 });
   const [pull, setPull] = createSignal(0);
   const values = (): Values => ({ ...firstValues(props.instrument), ...moved(), ...demo() });
-  const shown = (): Values => ({ ...values(), ...glided() });
+  const calm = isCalm();
+  const shown = (): Values => (calm ? values() : { ...values(), ...glided() });
   const lesson = () => lessons.find(({ id }) => id === props.instrument.lessonId);
   /** What the picture shows at this moment, while it still glides to its place. */
   const seen = () => ({ ...values(), ...Object.fromEntries(props.instrument.parts.map(own => [own.id, snap(shown()[own.id]!, own)])) });
@@ -120,11 +121,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     ({ to, isDemo, played }) => {
       const target = Object.fromEntries(Object.entries(to).filter(([key]) => key !== played));
       at = Object.fromEntries(Object.entries(target).map(([key, value]) => [key, at[key] ?? value]));
-      if (isCalm()) {
-        at = target;
-        setGlided(target);
-        return;
-      }
+      if (calm) return;
       let before = performance.now();
       const step = (now: number) => {
         const share = 1 - Math.exp(-Math.min(50, Math.max(0, now - before)) / (isDemo ? DEMO_GLIDE : GLIDE));
@@ -159,7 +156,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     const set = (value: number) => setMoved(before => ({ ...before, [play.key]: value }));
     set(0);
     setPlaying(true);
-    if (isCalm()) {
+    if (calm) {
       // Whole steps, without anything that glides.
       for (let step = 1; step <= end; step++) timers.push(window.setTimeout(() => (set(step), step === end && setPlaying(false)), step * play.pace));
       return;
@@ -175,7 +172,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     run = requestAnimationFrame(step);
   };
   onSettled(() => {
-    if (!isCalm()) {
+    if (!calm) {
       timers.push(window.setTimeout(play, 500));
       props.instrument.demo?.forEach((state, index) => timers.push(window.setTimeout(() => setDemo(state), 500 + index * DEMO_STEP)));
       if (props.instrument.demo) timers.push(window.setTimeout(() => setDemo({}), 500 + props.instrument.demo.length * DEMO_STEP));
@@ -197,7 +194,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     const after = runs?.after(clean, next);
     setMoved({ ...next, ...(runs && typeof after === 'number' && { [runs.key]: after }) });
     if (after === 'play') {
-      if (isCalm()) setMoved({ ...next, [runs!.key]: runs!.end(next) });
+      if (calm) setMoved({ ...next, [runs!.key]: runs!.end(next) });
       else queueMicrotask(play);
     }
   };
@@ -241,7 +238,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
 
   return (
     <div
-      class={['lab', { 'lab-calm': isCalm(), 'lab-rich': savedGraphics() !== 'simple' && !isCalm() }]}
+      class={['lab', { 'lab-calm': calm, 'lab-rich': savedGraphics() !== 'simple' && !calm }]}
       style={tint(props.instrument)}
       onPointerDown={press}
       onPointerMove={follow}
