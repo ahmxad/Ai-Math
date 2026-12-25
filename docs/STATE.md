@@ -18,7 +18,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Branches:** the current branch is `level-0-style`, from `main` at `10c5c4d`. `main`, `stage-5d`, `stage-5c` and `stage-5b` were pushed with the permission of the user, the first two after part 1 on 2026-12-25. Pushing Level 0 is not approved. Nothing is deployed.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
-- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1846 steps. Six
+- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1847 steps. Six
   goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows all of it since 5D. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
 - **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above and those of Level 0.
