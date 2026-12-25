@@ -13,9 +13,10 @@ import { stage } from '../world/stage.ts';
 
 /** Today: the formula as far as it is lit, one sentence, and one button. */
 export function Home() {
-  const { units, lessons, placement } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { units, lessons, placement } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = createMemo(() => nextLesson(progress(), lessons));
+  const next = createMemo(() => nextLesson(progress(), curriculum));
   const done = () => doneIn(progress(), { lessons });
   const isNew = () => done() === 0 && progress().startNodeId === null && Object.keys(progress().nodes).length === 0;
   const level = () => Math.max(0, units.findIndex(({ unit }) => unit.id === next()?.unitId));

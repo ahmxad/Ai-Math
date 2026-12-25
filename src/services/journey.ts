@@ -1,6 +1,7 @@
 /** Where the learner stands on the map. Every lesson can always be opened: these states only give advice. */
+import type { LessonId } from '../contracts/curriculum.ts';
 import type { LearnerProgress } from '../contracts/progress.ts';
-import type { CurriculumUnit, LessonInfo } from './content.ts';
+import type { Curriculum, CurriculumUnit, LessonInfo } from './content.ts';
 
 /** `skipped` means: before the start that the placement test suggested. */
 export type LessonState = 'done' | 'started' | 'skipped' | 'open';
@@ -12,10 +13,26 @@ export const isDone = (progress: LearnerProgress, lesson: Pick<LessonInfo, 'node
 const startIndex = (progress: LearnerProgress, lessons: readonly LessonInfo[]) =>
   Math.max(0, lessons.findIndex(({ nodeId }) => nodeId === progress.startNodeId));
 
-/** The first unfinished lesson from the chosen start on. After the last one, those that were skipped. */
-export const nextLesson = (progress: LearnerProgress, lessons: readonly LessonInfo[]) => {
-  const isOpen = (lesson: LessonInfo) => !isDone(progress, lesson);
-  return lessons.slice(startIndex(progress, lessons)).find(isOpen) ?? lessons.find(isOpen);
+type Course = Pick<Curriculum, 'lessons' | 'map'>;
+
+/** Everything that a lesson rests on, near and far, and the lesson itself, in the order of the course. */
+export function pathTo(id: LessonId, { lessons, map }: Course): readonly LessonInfo[] {
+  const needed = new Set([id]);
+  // A set also hands out what is added while it is read.
+  for (const lesson of needed) map.needs[lesson]?.forEach(before => needed.add(before));
+  return lessons.filter(lesson => needed.has(lesson.id));
+}
+
+/** The paper that the learner wants to read. Nothing when a later version no longer has it. */
+export const goalOf = ({ goalId }: LearnerProgress, { map }: Pick<Course, 'map'>) => map.goals.find(({ id }) => id === goalId);
+
+/** The first unfinished lesson from the chosen start on. After the last one, those that were skipped. A goal comes first, with only what it needs. */
+export const nextLesson = (progress: LearnerProgress, course: Course) => {
+  const { lessons } = course;
+  const goal = goalOf(progress, course);
+  const [start, isOpen] = [startIndex(progress, lessons), (lesson: LessonInfo) => !isDone(progress, lesson)];
+  const from = (own: readonly LessonInfo[]) => own.find(lesson => isOpen(lesson) && lessons.indexOf(lesson) >= start) ?? own.find(isOpen);
+  return (goal && from(pathTo(goal.lessonId, course))) ?? from(lessons);
 };
 
 export function lessonState(progress: LearnerProgress, lessons: readonly LessonInfo[], lesson: LessonInfo): LessonState {

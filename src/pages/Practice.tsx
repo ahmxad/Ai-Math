@@ -9,7 +9,8 @@ import { ProgressContext } from '../state/progress.ts';
 import { stage } from '../world/stage.ts';
 
 export function Practice() {
-  const { lessons, placement } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { lessons, placement } = curriculum;
   const { progress } = useContext(ProgressContext);
   const due = createMemo(() => dueReviews(progress(), lessons, new Date()).map(({ lesson }) => lesson));
   createEffect(due, lessons => {
@@ -35,7 +36,7 @@ export function Practice() {
           fallback={
             <>
               <p class="mt-1 text-muted">No questions are due. Questions from finished lessons return after a few days to help you remember them.</p>
-              <Show when={nextLesson(progress(), lessons)}>
+              <Show when={nextLesson(progress(), curriculum)}>
                 {next => (
                   <a href={links.lesson(next())} class="button mt-4 w-full">
                     Start next lesson

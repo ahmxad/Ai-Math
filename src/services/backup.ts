@@ -7,6 +7,7 @@ import {
   type LearnerProgress,
   type LessonAttempt,
   type MigrationRecord,
+  type Mistake,
   type NodeProgress,
   type ProgressExport,
   type ProgressImportResult,
@@ -62,6 +63,7 @@ const checkProgress = object<LearnerProgress>({
   xp: count,
   level: count,
   startNodeId: nullable(text),
+  goalId: nullable(text),
   coins: count,
   streak: object<Streak>({
     currentDays: count,
@@ -113,6 +115,7 @@ const checkProgress = object<LearnerProgress>({
       }),
     }),
   ),
+  mistakes: list(object<Mistake>({ lessonId: text, stepId: text, madeAt: instant, said: nullable(text), why: nullable(text) })),
   migrations: list(object<MigrationRecord>({ fromVersion: count, toVersion: count, migratedAt: instant })),
 });
 
@@ -178,6 +181,18 @@ const MIGRATIONS: Readonly<Record<number, (old: Fields) => Fields>> = {
       .map(value => localDate(new Date(value as string))); // Checked in the line before.
     const streak = [...new Set(days)].sort().reduce(countDay, { ...old.streak, daysLearned: 0 } as unknown as Streak); // The check at the end covers it.
     return { ...old, xp, level: levelFor(xp), streak, startNodeId: null };
+  },
+  // The notebook of mistakes came later than the answers. They say which questions were wrong at first, but not what was answered.
+  4: old => {
+    const mistakes = new Map<string, Fields>();
+    for (const { lessonId, startedAt, answers } of Array.isArray(old.attempts) ? old.attempts.filter(isObject) : []) {
+      for (const { stepId, correct } of Array.isArray(answers) ? answers.filter(isObject) : []) {
+        const key = `${lessonId} ${stepId}`;
+        mistakes.delete(key);
+        if (correct === false) mistakes.set(key, { lessonId, stepId, madeAt: startedAt, said: null, why: null });
+      }
+    }
+    return { ...old, goalId: null, mistakes: [...mistakes.values()] };
   },
 };
 

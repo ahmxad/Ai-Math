@@ -18,7 +18,8 @@ export function SpotError(props: StepProps<SpotErrorStep>) {
     if (id === null) return;
     const grade = gradeSpotError(props.step, id);
     if (!grade.correct) setTried(ids => [...ids.filter(other => other !== id), id]);
-    attempt.submit(grade);
+    const line = props.step.lines.find(other => other.id === id);
+    attempt.submit(grade, line && `$${line.latex}$`);
   };
 
   return (

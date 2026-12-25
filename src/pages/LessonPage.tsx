@@ -112,9 +112,10 @@ function Player(props: { readonly lesson: Lesson }) {
 
 /** The end of a lesson: its glass lights up, then the view flies back to show what it belongs to. */
 function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void }) {
-  const { lessons, badges, map, units } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { lessons, badges, map, units } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = () => nextLesson(progress(), lessons);
+  const next = () => nextLesson(progress(), curriculum);
   const rewards = () => rewardsOf(progress(), props.lesson, badges);
   const part = () => map.parts.find(({ lessonIds }) => lessonIds.includes(props.lesson.id));
   const level = () => units.findIndex(({ unit }) => unit.id === part()?.unitId);

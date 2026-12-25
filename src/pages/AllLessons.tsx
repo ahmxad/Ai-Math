@@ -11,9 +11,10 @@ import { ProgressContext } from '../state/progress.ts';
 
 /** The whole course without any picture: levels, units and lessons in one plain list. */
 export function AllLessons() {
-  const { units, lessons } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { units, lessons } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = createMemo(() => nextLesson(progress(), lessons));
+  const next = createMemo(() => nextLesson(progress(), curriculum));
   return (
     <>
       <Title page="All lessons" />

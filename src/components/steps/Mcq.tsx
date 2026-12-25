@@ -19,7 +19,7 @@ export function Mcq(props: StepProps<McqStep>) {
     if (id === null) return;
     const grade = gradeMcq(props.step, id);
     if (!grade.correct) setTried(ids => [...ids.filter(other => other !== id), id]);
-    attempt.submit(grade);
+    attempt.submit(grade, props.step.choices.find(choice => choice.id === id)?.label);
   };
 
   return (

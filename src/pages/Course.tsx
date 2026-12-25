@@ -21,9 +21,10 @@ import { NotFound } from './NotFound.tsx';
 
 /** What the four pages of the course share. */
 function useCourse() {
-  const { units, lessons, map } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { units, lessons, map } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = createMemo(() => nextLesson(progress(), lessons));
+  const next = createMemo(() => nextLesson(progress(), curriculum));
   return {
     units,
     lessons,

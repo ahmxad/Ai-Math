@@ -1,10 +1,12 @@
-import type { Lesson, LessonId, NodeId, StepId } from '../contracts/curriculum.ts';
+import type { GoalId, Lesson, LessonId, NodeId, StepId } from '../contracts/curriculum.ts';
 import {
   PROGRESS_SCHEMA_VERSION,
   type LearnerProgress,
   type LessonAttempt,
+  type Mistake,
   type NodeProgress,
 } from '../contracts/progress.ts';
+import type { LessonInfo } from './content.ts';
 import { addXp, countDay, localDate, pointsFor } from './rewards.ts';
 
 export interface StepResult {
@@ -12,6 +14,8 @@ export interface StepResult {
   /** Right on the first try, without seeing the answer. */
   readonly correct: boolean;
   readonly tries: number;
+  /** The first wrong answer, and what the app said about it. */
+  readonly mistake?: Pick<Mistake, 'said' | 'why'>;
 }
 
 export function newProgress(now: Date): LearnerProgress {
@@ -23,6 +27,7 @@ export function newProgress(now: Date): LearnerProgress {
     xp: 0,
     level: 1,
     startNodeId: null,
+    goalId: null,
     coins: 0,
     streak: { currentDays: 0, longestDays: 0, lastActiveDate: null, daysLearned: 0, freezesOwned: 0, frozenDates: [] },
     boosters: [],
@@ -31,6 +36,7 @@ export function newProgress(now: Date): LearnerProgress {
     nodes: {},
     attempts: [],
     reviews: [],
+    mistakes: [],
     migrations: [],
   };
 }
@@ -90,11 +96,31 @@ export function recordAnswer(
   result: StepResult,
   now: Date,
 ): LearnerProgress {
-  return updateAttempt(progress, lesson, now, attempt =>
-    attempt.answers.some(({ stepId }) => stepId === result.stepId)
-      ? attempt
-      : { ...attempt, answers: [...attempt.answers, result] },
+  const isAgain = unfinishedAttempt(progress, lesson.id)?.answers.some(({ stepId }) => stepId === result.stepId);
+  const { stepId, correct, tries } = result;
+  const saved = updateAttempt(progress, lesson, now, attempt =>
+    isAgain ? attempt : { ...attempt, answers: [...attempt.answers, { stepId, correct, tries }] },
   );
+  return isAgain ? saved : noteMistake(saved, lesson.id, result, now);
+}
+
+/** The notebook, with the lesson of each entry. Skips lessons that a later version no longer has. */
+export const mistakesOf = (progress: LearnerProgress, lessons: readonly LessonInfo[]) =>
+  progress.mistakes.flatMap(mistake => {
+    const lesson = lessons.find(({ id }) => id === mistake.lessonId);
+    return lesson ? [{ mistake, lesson }] : [];
+  });
+
+/** A question from the notebook was answered again. */
+export const recordRepeat = (progress: LearnerProgress, lessonId: LessonId, result: StepResult, now: Date): LearnerProgress =>
+  noteMistake({ ...progress, updatedAt: now.toISOString(), streak: countDay(progress.streak, localDate(now)) }, lessonId, result, now);
+
+/** Keeps the notebook of mistakes: a wrong first try goes in, and a right one takes the question out. */
+export function noteMistake(progress: LearnerProgress, lessonId: LessonId, { stepId, correct, mistake }: StepResult, now: Date): LearnerProgress {
+  const others = progress.mistakes.filter(old => old.lessonId !== lessonId || old.stepId !== stepId);
+  if (correct && others.length === progress.mistakes.length) return progress;
+  const own: Mistake = { lessonId, stepId, madeAt: now.toISOString(), said: mistake?.said ?? null, why: mistake?.why ?? null };
+  return { ...progress, updatedAt: now.toISOString(), mistakes: correct ? others : [...others, own] };
 }
 
 /** The lesson to continue with, chosen by the learner. Changes no lesson. */
@@ -102,6 +128,13 @@ export const startAt = (progress: LearnerProgress, startNodeId: NodeId | null, n
   ...progress,
   updatedAt: now.toISOString(),
   startNodeId,
+});
+
+/** The paper that the learner wants to read, or the whole course. */
+export const aimAt = (progress: LearnerProgress, goalId: GoalId | null, now: Date): LearnerProgress => ({
+  ...progress,
+  updatedAt: now.toISOString(),
+  goalId,
 });
 
 export function finishLesson(progress: LearnerProgress, lesson: Lesson, now: Date): LearnerProgress {

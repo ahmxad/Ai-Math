@@ -109,7 +109,8 @@ export function StepFrame(props: StepFrameProps) {
     if (!isOver()) return question.onCheck();
     if (performance.now() - overSince < DOUBLE_TAP) return;
     const tries = question.attempt.tries();
-    props.onDone({ stepId: props.step.id, correct: tries === 1 && !question.attempt.isRevealed(), tries });
+    const mistake = question.attempt.mistake();
+    props.onDone({ stepId: props.step.id, correct: tries === 1 && !question.attempt.isRevealed(), tries, ...(mistake && { mistake }) });
   };
 
   return (

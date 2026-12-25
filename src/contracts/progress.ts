@@ -9,6 +9,7 @@ import type {
   BadgeId,
   ChestId,
   CONTRACT_VERSION,
+  GoalId,
   LessonId,
   NodeId,
   StepId,
@@ -16,7 +17,7 @@ import type {
 } from './curriculum.ts';
 
 /** Bump on every incompatible change to `LearnerProgress`, together with a migration in `backup.ts`. */
-export const PROGRESS_SCHEMA_VERSION = 4;
+export const PROGRESS_SCHEMA_VERSION = 5;
 
 /** UTC instant, for example `2026-01-31T09:30:00.000Z`. */
 export type IsoDateTime = string;
@@ -76,6 +77,17 @@ export interface LessonAttempt {
   }[];
 }
 
+/** A question whose last first try was wrong. It leaves the list when a first try is right. */
+export interface Mistake {
+  readonly lessonId: LessonId;
+  readonly stepId: StepId;
+  readonly madeAt: IsoDateTime;
+  /** What the learner answered, as text with formulas. `null` when it was a movement or an order, or came from an older version. */
+  readonly said: string | null;
+  /** What the app explained about it then. */
+  readonly why: string | null;
+}
+
 /**
  * The ts-fsrs `Card`, with dates as ISO strings. `last_review` is `null` for new cards.
  * Field names follow ts-fsrs so a card converts back without a mapping table.
@@ -116,6 +128,8 @@ export interface LearnerProgress {
   readonly level: number;
   /** Where the learner chose to start after the placement test. `null` means at the first lesson. */
   readonly startNodeId: NodeId | null;
+  /** The paper that the learner wants to read. It decides which lessons are suggested. `null` means the whole course. */
+  readonly goalId: GoalId | null;
   /** Earned in the app only; never bought. */
   readonly coins: number;
   readonly streak: Streak;
@@ -125,6 +139,8 @@ export interface LearnerProgress {
   readonly nodes: Readonly<Partial<Record<NodeId, NodeProgress>>>;
   readonly attempts: readonly LessonAttempt[];
   readonly reviews: readonly ReviewItem[];
+  /** The oldest first, and each question at most once. */
+  readonly mistakes: readonly Mistake[];
   readonly migrations: readonly MigrationRecord[];
 }
 
