@@ -71,7 +71,7 @@ void main(){
     // can be read at once and only what is lit has a colour. still.ts paints the same tones.
     float moon=pow(max(dot(n,vec3(-.40,.78,.48)),0.),3.); vec3 cool=mix(vec3(.55,.69,.75),tint,.12);
     vec3 dead=mix(back*mix(vec3(1.),tint,.10+.25*rim)*1.10+cool*(.13+.05*h+.05*glow*through)+mix(vec3(.50,.74,.86),tint,.35)*rim*(.10+.45*moon+.05*glow),
-      cool*(.80+.05*(h-.5)+.06*slope.x-.03*rim),far2)+mix(tint,vec3(1.),.3)*(.25+.3*rim)*wave;
+      cool*(.88+.05*(h-.5)+.06*slope.x-.03*rim),far2)+mix(tint,vec3(1.),.3)*(.25+.3*rim)*wave;
     // In the galaxy every piece already carries a spark of its own light.
     dead+=slope.y*(tint*(.13+.30*through*through)+flash*rim*.05);
     float core=.52+.48*through; core*=1.12-.50*smoothstep(.0,.045,length(own.xy));
@@ -95,7 +95,7 @@ void main(){
     live=mix(live,calm+mix(tint,vec3(1.),.6)*(.55*smoothstep(.93,1.,dot(n,normalize(vec3(-.20,.34,1.))))*step(.88,hash(float(me)+3.1))+wave),far2);
     c=mix(dead,live,lit)+(room(r)*f*1.2+vec3(1.,.95,.85)*spark*(.35+.9*glow))*mix(.45,1.,lit)*(1.-.85*far2)+flash*f*(.05+.30*lit)*(1.-.8*far2);
   } else {
-    float thick=1.05+.9*rim+.35*h; vec3 cool=mix(vec3(.46,.56,.60),tint,.08);
+    float thick=1.05+.9*rim+.35*h; vec3 cool=mix(vec3(.39,.49,.54),tint,.08);
     vec3 clear=mix(back*mix(vec3(.90,.945,.955),pow(tint,vec3(.38)),.08+.30*rim)*(1.-.10*rim)+tint*vec3(.13,.07,.10)*rim,cool*(1.+.08*(h-.5)-.08*slope.x-.04*rim),far2);
     thick-=slope.x*(.15+.55*far2);
     vec3 live=back*pow(tint,vec3(thick))*(.92+.30*through+.10*slope.x*far2)+tint*tint*(.12+.03*HEAT)+flash*rim*.10+mix(tint,vec3(1.),.6)*wave*.55;

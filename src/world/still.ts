@@ -141,7 +141,7 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
     const seam = Math.min(2.6, Math.max(0.6, unit * 0.003));
     const show = near + (1 - near) * (isDay ? 0.42 : 0.3 + 0.55 * lit) * smooth(quiet[2] - 0.02, quiet[2] - 0.2, y / screen.height);
     if (show < 0.01) continue;
-    const cool = mix(isDay ? [0.46, 0.56, 0.6] : [0.55, 0.69, 0.75], tint, isDay ? 0.08 : 0.12);
+    const cool = mix(isDay ? [0.39, 0.49, 0.54] : [0.55, 0.69, 0.75], tint, isDay ? 0.08 : 0.12);
     const glimmer = mark * (1 - lit) * (isDay ? -0.1 : 0.42);
     /** Fills the piece, at once or together with all others of its tone, and draws its slanted side when it is near enough to be seen. */
     const draw = (tone: string | CanvasGradient, side: string, size: number) => {
@@ -157,7 +157,7 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
       c.stroke();
     };
     if (lit < 0.5) {
-      const tone = times(cool, isDay ? 0.98 + 0.08 * (seed - 0.5) - 0.08 * slope : 0.78 + 0.05 * (seed - 0.5) + 0.06 * slope);
+      const tone = times(cool, isDay ? 0.98 + 0.08 * (seed - 0.5) - 0.08 * slope : 0.86 + 0.05 * (seed - 0.5) + 0.06 * slope);
       const shown: Vec = [tone[0] + tint[0] * glimmer, tone[1] + tint[1] * glimmer, tone[2] + tint[2] * glimmer];
       // From far away one calm tone. Close up the sky shows through.
       draw(css(shown, show * (far + (1 - far) * (isDay ? 0.12 : 0.24))), css(mix(cool, isDay ? tint : WHITE, isDay ? 0.3 : 0.2), show * (isDay ? 0.4 : 0.34) * (1 - far)), 0.9);
