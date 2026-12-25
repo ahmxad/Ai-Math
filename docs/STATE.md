@@ -12,10 +12,14 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 5D, part 1, is finished, merged into `main` (`10c5c4d`) and pushed** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
-- **Level 0 is written in the approved style** (2026-12-25), on the branch `level-0-style`, neither merged nor pushed. Old and new side by side: [LESSON-STYLE-REVIEW-0.md](LESSON-STYLE-REVIEW-0.md).
-  **Next: the user reads Level 0.** Then change what the user finds. Merging `level-0-style` into local `main` and starting Level 1 were asked about on 2026-12-25 and not answered yet: do neither before the user says so.
-  Checks and open points: below.
-- **Branches:** the current branch is `level-0-style`, from `main` at `10c5c4d`. `main`, `stage-5d`, `stage-5c` and `stage-5b` were pushed with the permission of the user, the first two after part 1 on 2026-12-25. Pushing Level 0 is not approved. Nothing is deployed.
+- **Level 0 is approved by the user after the fixes of stage 5E, part D.** Do not start Level 1.
+- **Stage 5E is in progress** on the branch `stage-5e`, from `level-0-style`. Do not merge, push or deploy: the user reads the result first. Reasons: "Stage 5E" in [DECISIONS.md](DECISIONS.md).
+  - Done and committed: the lag of the Lab (A), its explanations (B), themes, level page, symbol tabs and Continue (C), the texts of Level 0 with the four accessibility fixes (D).
+  - Gate of Level 0, on `d3f7db4`: solver and examiner have read all changed questions (188 to 192), no Critical, High or Medium is open. Six questions got clearer hints after that.
+  - **Next, in this order:** (1) a solver and an examiner for these six: decimal-times 10, root 4 and 9, part-of 10, review-numbers 3, sharing 7. (2) A beginner for all changed texts, `npm run check:reviews` lists them.
+    (3) Fresh reviewers for the Lab, themes, level page and Library: art director, accessibility, and a beginner who explains each instrument in their own words from the screen only. Fix every Critical, High and Medium.
+    (4) On the final version: full check and all browser tests on the phone, Lean on the laptop, the lag measured again with `tools/stage-5e/lag.mjs`. (5) SCREENS.md (Lab, level, symbols), LESSON-STYLE-REVIEW-0.md (still has the old titles), the gate table below, then the report with the pictures.
+- **Branches:** `main`, `level-0-style`, `stage-5e`, and `authoring-tools` with `authoring-tools-clean`. `level-0-style` stays until the user says otherwise.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1847 steps. Six
@@ -142,8 +146,6 @@ said what the number means. The sentence that says it came after that and no rev
 **Weak or not tested**
 
 - No real screen reader, no Safari or iPhone, no forced colours on a real screen and no weak phone was used.
-- Four small findings about accessibility are open: the order of the navigation on wide screens, the position in a round is not announced, the focus after removing a bookmark in its sheet, and a second `main` when a
-  lesson cannot be loaded.
 - Left out on purpose, see [DECISIONS.md](DECISIONS.md): notes, sound and short sessions.
 
 **Only on this laptop, not in Git:** `reports/5d/final/`: eight sheets with the pages and the Lab on phone, tablet and laptop, and `films` with a short film of each instrument.
