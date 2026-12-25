@@ -12,7 +12,7 @@ const ICONS = {
   book: { line: 'M12 6L4 4v14l8 2 8-2V4zM12 6v14', pane: 'M12 6l8-2v14l-8 2z' },
   symbols: { line: 'M18 4H6l7 8-7 8h12', pane: 'M6 4h12l-3 3H8.6z' },
   search: { line: 'M10 3l5 2 2 5-2 5-5 2-5-2-2-5 2-5zM15 15l6 6', pane: 'M10 3l5 2 2 5H3l2-5z' },
-  you: { line: 'M12 3l3.5 2v4L12 12 8.5 9V5zM4 21l2-6 6-1 6 1 2 6z', pane: 'M12 14l6 1 2 6h-8z' },
+  you: { line: 'M10 3h4l2.5 2.5v4L14 12h-4L7.5 9.5v-4zM3 21v-2l3.5-3.5h11L21 19v2', pane: 'M10 3h4l2.5 2.5v4L14 12h-4L7.5 9.5v-4zM3 21v-2l3.5-3.5h11L21 19v2z' },
   list: { line: 'M10 6h10M10 12h10M10 18h10', pane: 'M5 3.5L7.5 6 5 8.5 2.5 6zM5 9.5L7.5 12 5 14.5 2.5 12zM5 15.5L7.5 18 5 20.5 2.5 18z' },
   settings: { line: 'M3 7h9M18 7h3M3 17h3M12 17h9M15 4l3 3-3 3-3-3zM9 14l3 3-3 3-3-3z', pane: 'M15 4l3 3-3 3-3-3z' },
   // Actions
