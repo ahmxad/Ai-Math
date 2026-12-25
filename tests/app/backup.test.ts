@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import type { Lesson } from '../../src/contracts/curriculum.ts';
 import type { LearnerProgress } from '../../src/contracts/progress.ts';
 import { exportProgress, importProgress } from '../../src/services/backup.ts';
-import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
+import { bookmark, finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
 import adding from '../fixtures/content/valid/lessons/adding.json' with { type: 'json' };
 
 const lesson = adding as unknown as Lesson; // JSON widens literals; the content validator checks this file.
@@ -63,6 +63,8 @@ test('a backup of version 0 is brought up to date without losing anything', () =
   // What version 4 did not have yet.
   delete old.progress.goalId;
   delete old.progress.mistakes;
+  // What version 5 did not have yet.
+  delete old.progress.bookmarks;
   expect(importProgress(JSON.stringify(old), later)).toEqual({
     ok: true,
     migratedFrom: 0,
@@ -74,6 +76,7 @@ test('a backup of version 0 is brought up to date without losing anything', () =
         { fromVersion: 2, toVersion: 3, migratedAt: later.toISOString() },
         { fromVersion: 3, toVersion: 4, migratedAt: later.toISOString() },
         { fromVersion: 4, toVersion: 5, migratedAt: later.toISOString() },
+        { fromVersion: 5, toVersion: 6, migratedAt: later.toISOString() },
       ],
     },
   });
@@ -125,6 +128,19 @@ test('version 4 gets its notebook from the saved answers: the last first try of 
     { lessonId: 'lesson.adding', stepId: 'step.b', madeAt: '2026-01-01T12:00:00.000Z', said: null, why: null },
     { lessonId: 'lesson.adding', stepId: 'step.c', madeAt: '2026-01-02T12:00:00.000Z', said: null, why: null },
   ]);
+});
+
+test('version 5 gets an empty list of bookmarks, and a backup keeps them', () => {
+  const file = JSON.parse(exportProgress(learned, now));
+  file.progress.schemaVersion = 5;
+  delete file.progress.bookmarks;
+  expect(importProgress(JSON.stringify(file), now)).toMatchObject({ ok: true, migratedFrom: 5, progress: { bookmarks: [] } });
+  const marked = bookmark(bookmark(learned, 'lesson.adding', true, now), 'symbol.sum', true, now);
+  expect(importProgress(exportProgress(marked, now), now)).toMatchObject({ ok: true, progress: { bookmarks: ['lesson.adding', 'symbol.sum'] } });
+  expect(bookmark(marked, 'lesson.adding', false, now).bookmarks).toEqual(['symbol.sum']);
+  file.progress.schemaVersion = 6;
+  file.progress.bookmarks = [7];
+  expect(importProgress(JSON.stringify(file), now)).toMatchObject({ ok: false, reason: 'invalid-data' });
 });
 
 test('a version that never existed is refused', () => {

@@ -1,19 +1,22 @@
-import { useLocation } from '@solidjs/router';
+import { useLocation, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { PlayerHeader } from '../components/PlayerHeader.tsx';
-import { Stage } from '../components/Stage.tsx';
 import { StepPlayer } from '../components/steps/StepPlayer.tsx';
 import { Title } from '../components/Title.tsx';
 import type { Lesson, LessonStep } from '../contracts/curriculum.ts';
 import type { LearnerProgress } from '../contracts/progress.ts';
 import type { LessonInfo } from '../services/content.ts';
-import { asked, lessonSlug, links } from '../services/links.ts';
+import { isQuestion } from '../services/grading.ts';
+import { isDone } from '../services/journey.ts';
+import { asked, lessonSlug, links, partSlug } from '../services/links.ts';
 import { mistakesOf, noteMistake, recordRepeat, type StepResult } from '../services/progress.ts';
 import { dueReviews, nextReviewAt, onDay, recordReview, reviewStep, ROUND } from '../services/reviews.ts';
 import { earnBadges } from '../services/rewards.ts';
+import { shuffle } from '../services/shuffle.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
+import { NotFound } from './NotFound.tsx';
 
 interface Item {
   readonly lesson: LessonInfo;
@@ -21,7 +24,10 @@ interface Item {
   readonly key: string;
   readonly pick: (lesson: Lesson) => LessonStep;
 }
+/** What a round is made of. */
+type Kind = 'review' | 'mistakes' | 'topic';
 interface Answered {
+  readonly key: string;
   readonly lesson: LessonInfo;
   readonly isRight: boolean;
 }
@@ -33,8 +39,13 @@ export function Review() {
   const openedAt = new Date();
   return (
     <Round
+      kind="review"
       // An answer moves its lesson to a later day, so the first one that is due is always the next question.
-      waiting={dueReviews(progress(), lessons, openedAt).map(({ lesson, card }) => ({ lesson, key: `${lesson.id} ${card.reps}`, pick: loaded => reviewStep(loaded, card) }))}
+      waiting={dueReviews(progress(), lessons, openedAt).map(({ lesson, card }) => ({
+        lesson,
+        key: `${lesson.id} ${card.reps}`,
+        pick: loaded => reviewStep(loaded, card),
+      }))}
       record={(saved, { lesson }, result, now) => noteMistake(recordReview(saved, lesson, result.correct, now), lesson.id, result, now)}
     />
   );
@@ -52,18 +63,71 @@ export function Repeat() {
   };
   return (
     <Round
-      isRepeat
+      kind="mistakes"
       // A wrong answer writes the entry again, with a later time. So it waits for the next round.
       waiting={mistakesOf(progress(), lessons)
         .filter(({ mistake, lesson }) => mistake.madeAt < openedAt && isWanted(lesson, mistake.stepId))
-        .map(({ mistake: { stepId }, lesson }) => ({ lesson, key: `${lesson.id} ${stepId}`, pick: loaded => loaded.steps.find(({ id }) => id === stepId) ?? loaded.steps[0] }))}
+        .map(({ mistake: { stepId }, lesson }) => ({
+          lesson,
+          key: `${lesson.id} ${stepId}`,
+          pick: loaded => loaded.steps.find(({ id }) => id === stepId) ?? loaded.steps[0],
+        }))}
       record={(saved, { lesson }, result, now) => recordRepeat(saved, lesson.id, result, now)}
     />
   );
 }
 
+/** Questions about one unit, in a new order each time. They come from its finished lessons, or from all of them when none is finished. */
+export function Topic() {
+  const params = useParams();
+  const { lessons, map } = useContext(CurriculumContext);
+  const { progress } = useContext(ProgressContext);
+  const part = () => map.parts.find(candidate => partSlug(candidate) === params.topic);
+  return (
+    <Show
+      when={part()}
+      keyed
+      fallback={
+        <main class="mx-auto max-w-xl px-5 pt-10">
+          <NotFound />
+        </main>
+      }
+    >
+      {found => {
+        const [turn, setTurn] = createSignal(new Date().toISOString());
+        /** Decided once for each round, because a round must not change while it runs. */
+        const own = lessons.filter(({ id }) => found.lessonIds.includes(id));
+        const pool = () => (own.some(lesson => isDone(progress(), lesson)) ? own.filter(lesson => isDone(progress(), lesson)) : own);
+        const waiting = createMemo((): Item[] => {
+          const order = shuffle(pool(), turn());
+          return Array.from({ length: ROUND }, (_, index) => ({
+            lesson: order[index % order.length]!,
+            key: `${turn()} ${index}`,
+            pick: loaded => {
+              const questions = shuffle(loaded.steps.filter(isQuestion), turn());
+              return questions[Math.floor(index / order.length) % questions.length] ?? loaded.steps[0];
+            },
+          }));
+        });
+        return (
+          <Round
+            kind="topic"
+            name={found.title}
+            waiting={waiting()}
+            record={(saved, { lesson }, result, now) => recordRepeat(saved, lesson.id, result, now)}
+            onAgain={() => setTurn(new Date().toISOString())}
+          />
+        );
+      }}
+    </Show>
+  );
+}
+
 function Round(props: {
-  readonly isRepeat?: true;
+  readonly kind: Kind;
+  /** The unit. */
+  readonly name?: string;
+  readonly onAgain?: () => void;
   /** The questions that are left, the next one first. */
   readonly waiting: readonly Item[];
   readonly record: (progress: LearnerProgress, item: Item, result: StepResult, now: Date) => LearnerProgress;
@@ -71,7 +135,7 @@ function Round(props: {
   const { lessons, badges } = useContext(CurriculumContext);
   const { change } = useContext(ProgressContext);
   const [answered, setAnswered] = createSignal<readonly Answered[]>([]);
-  const left = createMemo(() => props.waiting.slice(0, ROUND - answered().length));
+  const left = createMemo(() => props.waiting.filter(({ key }) => !answered().some(old => old.key === key)).slice(0, ROUND - answered().length));
   const current = createMemo(() => left()[0], { equals: (a, b) => a?.key === b?.key });
   const total = () => answered().length + left().length;
 
@@ -80,19 +144,33 @@ function Round(props: {
     // A lesson without a question shows a page to read again.
     const own = result ?? { stepId: stepId as StepResult['stepId'], correct: true, tries: 1 };
     void change(saved => earnBadges(props.record(saved, item, own, now), badges, lessons, now));
-    setAnswered(before => [...before, { lesson: item.lesson, isRight: own.correct }]);
+    setAnswered(before => [...before, { key: item.key, lesson: item.lesson, isRight: own.correct }]);
     window.scrollTo(0, 0);
   };
 
   return (
-    <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
-      <Title page={props.isRepeat ? 'My mistakes' : 'Review'} />
+    <div class="player">
+      <Title page={{ review: 'Review', mistakes: 'My mistakes', topic: `Practice: ${props.name}` }[props.kind]} />
       <PlayerHeader
-        closeLabel={props.isRepeat ? 'Close questions' : 'Close review'}
-        closeTo={props.isRepeat ? links.mistakes : links.practice}
+        closeLabel={props.kind === 'review' ? 'Close review' : 'Close questions'}
+        closeTo={props.kind === 'mistakes' ? links.mistakes : links.practice}
         share={total() === 0 ? 1 : answered().length / total()}
       />
-      <Show when={current()} keyed fallback={<Outcome answered={answered()} isRepeat={props.isRepeat === true} />}>
+      <Show
+        when={current()}
+        keyed
+        fallback={
+          <Outcome
+            answered={answered()}
+            kind={props.kind}
+            name={props.name}
+            onAgain={() => {
+              setAnswered([]);
+              props.onAgain?.();
+            }}
+          />
+        }
+      >
         {item => (
           <>
             <p class="px-5 pt-2 text-base text-muted">
@@ -109,7 +187,7 @@ function Round(props: {
 }
 
 /** The end of a round, or what to say when there is nothing to review. */
-function Outcome(props: { readonly answered: readonly Answered[]; readonly isRepeat: boolean }) {
+function Outcome(props: { readonly answered: readonly Answered[]; readonly kind: Kind; readonly name: string | undefined; readonly onAgain: () => void }) {
   const { lessons } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
   const next = () => nextReviewAt(progress(), lessons);
@@ -118,17 +196,26 @@ function Outcome(props: { readonly answered: readonly Answered[]; readonly isRep
   onSettled(() => heading.focus());
   const left = () => mistakesOf(progress(), lessons).length;
   const when = () => {
-    if (props.isRepeat) return left() === 0 ? 'There are no mistakes to repeat.' : `${left()} ${left() === 1 ? 'question is' : 'questions are'} left in your list.`;
+    if (props.kind === 'topic') return `Topic: ${props.name}.`;
+    if (props.kind === 'mistakes')
+      return left() === 0 ? 'There are no mistakes to repeat.' : `${left()} ${left() === 1 ? 'question is' : 'questions are'} left in your list.`;
     const at = next();
     if (at === null) return 'Questions from finished lessons return after a few days to help you remember them.';
     if (new Date(at) <= new Date()) return 'More questions are due.';
     return `The next question is due on ${onDay(at)}.`;
   };
   return (
-    <main class="flex-1 px-5 pb-10">
-      <Stage class="-mx-5 h-[34svh] min-h-34" label="The attention formula." body={0} />
+    <main class="player-page">
       <h1 ref={heading} tabindex="-1" class="text-title">
-        {props.answered.length === 0 ? (!props.isRepeat ? 'No questions due' : left() === 0 ? 'No questions left' : 'Question already answered') : props.isRepeat ? 'Practice finished' : 'Review finished'}
+        {props.answered.length === 0
+          ? props.kind === 'review'
+            ? 'No questions due'
+            : left() === 0
+              ? 'No questions left'
+              : 'Question already answered'
+          : props.kind === 'review'
+            ? 'Review finished'
+            : 'Practice finished'}
       </h1>
       <Show when={props.answered.length > 0}>
         <p class="mt-2">
@@ -151,12 +238,20 @@ function Outcome(props: { readonly answered: readonly Answered[]; readonly isRep
         </ul>
       </Show>
       <div class="mt-8 grid gap-3">
-        <Show when={props.isRepeat && left() > 0}>
+        <Show when={props.kind === 'topic'}>
+          <button type="button" class="button" onClick={() => props.onAgain()}>
+            {ROUND} more questions
+          </button>
+          <a href={links.practice} class="button button-quiet">
+            Choose topic
+          </a>
+        </Show>
+        <Show when={props.kind === 'mistakes' && left() > 0}>
           <a href={links.mistakes} class="button button-quiet">
             Show my mistakes
           </a>
         </Show>
-        <a href={links.home} class="button">
+        <a href={links.home} class={['button', { 'button-quiet': props.kind === 'topic' }]}>
           Go to Today
         </a>
       </div>

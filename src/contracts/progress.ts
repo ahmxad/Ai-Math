@@ -17,7 +17,7 @@ import type {
 } from './curriculum.ts';
 
 /** Bump on every incompatible change to `LearnerProgress`, together with a migration in `backup.ts`. */
-export const PROGRESS_SCHEMA_VERSION = 5;
+export const PROGRESS_SCHEMA_VERSION = 6;
 
 /** UTC instant, for example `2026-01-31T09:30:00.000Z`. */
 export type IsoDateTime = string;
@@ -141,6 +141,8 @@ export interface LearnerProgress {
   readonly reviews: readonly ReviewItem[];
   /** The oldest first, and each question at most once. */
   readonly mistakes: readonly Mistake[];
+  /** Lessons and symbols to find again, the oldest first. */
+  readonly bookmarks: readonly (LessonId | SymbolId)[];
   readonly migrations: readonly MigrationRecord[];
 }
 

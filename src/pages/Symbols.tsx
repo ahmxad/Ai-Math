@@ -1,8 +1,7 @@
 import { useLocation } from '@solidjs/router';
 import { createMemo, createSignal, For, Show, useContext } from 'solid-js';
 import { LibraryTabs } from '../components/LibraryTabs.tsx';
-import { RichText } from '../components/RichText.tsx';
-import { SymbolSheet } from '../components/SymbolDecoder.tsx';
+import { SymbolSheet, SymbolTile } from '../components/SymbolDecoder.tsx';
 import { Title } from '../components/Title.tsx';
 import type { SymbolEntry } from '../contracts/curriculum.ts';
 import { asked } from '../services/links.ts';
@@ -49,19 +48,8 @@ export function Symbols() {
         {level => (
           <section class="mt-5">
             <h2 class="text-lg text-muted">{level().name}</h2>
-            <ul class="mt-2 grid grid-cols-3 gap-2 min-[30rem]:grid-cols-4">
-              <For each={level().symbols}>
-                {symbol => (
-                  <li class="grid">
-                    <button type="button" class="token flex-col gap-1 px-1.5 py-2.5" onClick={() => setChosen(symbol)}>
-                      <span class="grid h-9 place-items-center text-2xl" aria-hidden="true">
-                        <RichText text={`$${symbol.latex}$`} />
-                      </span>
-                      <span class="text-sm leading-tight text-muted">{symbol.name}</span>
-                    </button>
-                  </li>
-                )}
-              </For>
+            <ul class="symbol-wall">
+              <For each={level().symbols}>{symbol => <SymbolTile symbol={symbol} onOpen={() => setChosen(symbol)} />}</For>
             </ul>
           </section>
         )}

@@ -14,6 +14,7 @@ const ICONS = {
   lab: { line: 'M8.5 3h7M10 3v6L4 21h16L14 9V3', pane: 'M7 15h10l3 6H4z' },
   goal: { line: 'M6 21V3M6 4h13l-4 4 4 4H6', pane: 'M6 4h13l-4 4 4 4H6z' },
   map: { line: 'M12 2l3 3-3 3-3-3zM6 16l3 3-3 3-3-3zM18 16l3 3-3 3-3-3zM12 8v4M6 16v-4h12v4', pane: 'M12 2l3 3-3 3-3-3z' },
+  bookmark: { line: 'M6 3h12v18l-6-5-6 5z', pane: 'M6 3h12v18l-6-5-6 5z' },
   mistake: { line: 'M4 4h11l5 5v11H4zM9 10.5l6 6M15 10.5l-6 6', pane: 'M15 4l5 5h-5z' },
   download: { line: 'M12 3v11M7 9.5l5 5 5-5M4 16v5h16v-5', pane: 'M4 17h16v4H4z' },
   backup: { line: 'M4 4h12l4 4v12H4zM8 4v5h7V4M8 20v-6h8v6', pane: 'M8 14h8v6H8z' },

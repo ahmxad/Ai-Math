@@ -3,6 +3,7 @@ import { Shell } from './components/Shell.tsx';
 import { AllLessons } from './pages/AllLessons.tsx';
 import { Backup } from './pages/Backup.tsx';
 import { Book, Chapter } from './pages/Book.tsx';
+import { Bookmarks } from './pages/Bookmarks.tsx';
 import { About, Course, Level, Part } from './pages/Course.tsx';
 import { Downloads } from './pages/Downloads.tsx';
 import { Formula } from './pages/Formula.tsx';
@@ -18,7 +19,7 @@ import { Papers } from './pages/Papers.tsx';
 import { Placement } from './pages/Placement.tsx';
 import { Practice } from './pages/Practice.tsx';
 import { Progress } from './pages/Progress.tsx';
-import { Repeat, Review } from './pages/Review.tsx';
+import { Repeat, Review, Topic } from './pages/Review.tsx';
 import { Search } from './pages/Search.tsx';
 import { Settings } from './pages/Settings.tsx';
 import { Symbols } from './pages/Symbols.tsx';
@@ -41,6 +42,7 @@ export function createApp(history?: RouterHistory) {
       { path: '/placement', component: Placement },
       { path: '/review', component: Review },
       { path: '/repeat', component: Repeat },
+      { path: '/practice/topic/:topic', component: Topic },
       { path: '/formula', component: Formula },
       { path: '/lab/:instrument', component: InstrumentPage },
       {
@@ -63,6 +65,7 @@ export function createApp(history?: RouterHistory) {
           { path: '/book', component: Book },
           { path: '/book/:level', component: Chapter },
           { path: '/papers', component: Papers },
+          { path: '/bookmarks', component: Bookmarks },
           { path: '/symbols', component: Symbols },
           { path: '/settings', component: Settings },
           { path: '/settings/backup', component: Backup },

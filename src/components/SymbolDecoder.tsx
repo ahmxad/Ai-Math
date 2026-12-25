@@ -1,6 +1,7 @@
 import { createSignal, For, Show, useContext } from 'solid-js';
 import type { SymbolEntry } from '../contracts/curriculum.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
+import { BookmarkButton } from './BookmarkButton.tsx';
 import { Formula, RichText } from './RichText.tsx';
 import { Sheet } from './Sheet.tsx';
 
@@ -44,6 +45,7 @@ export function SymbolSheet(props: { readonly symbol: SymbolEntry; readonly onCl
     <Sheet
       title={props.symbol.name}
       onClose={() => props.onClose()}
+      action={<BookmarkButton id={props.symbol.id} name={props.symbol.name} />}
       sign={
         <span class="text-3xl">
           <RichText text={`$${props.symbol.latex}$`} />
@@ -52,6 +54,20 @@ export function SymbolSheet(props: { readonly symbol: SymbolEntry; readonly onCl
     >
       <SymbolCard symbol={props.symbol} />
     </Sheet>
+  );
+}
+
+/** A sign on the wall of symbols. */
+export function SymbolTile(props: { readonly symbol: SymbolEntry; readonly onOpen: () => void }) {
+  return (
+    <li class="grid">
+      <button type="button" class="token flex-col gap-1 px-1.5 py-2.5" onClick={() => props.onOpen()}>
+        <span class="grid h-9 place-items-center text-2xl" aria-hidden="true">
+          <RichText text={`$${props.symbol.latex}$`} />
+        </span>
+        <span class="text-sm leading-tight text-muted">{props.symbol.name}</span>
+      </button>
+    </li>
   );
 }
 

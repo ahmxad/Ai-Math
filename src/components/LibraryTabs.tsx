@@ -1,4 +1,5 @@
 import { For } from 'solid-js';
+import { Icon } from './Icon.tsx';
 import { links } from '../services/links.ts';
 
 const SHELVES = [
@@ -7,10 +8,10 @@ const SHELVES = [
   ['Papers', links.papers],
 ] as const;
 
-/** The three shelves of the library. */
+/** The three shelves of the library, and what the learner has marked. */
 export function LibraryTabs() {
   return (
-    <nav aria-label="Library" class="mb-1 flex gap-x-5 text-lg min-[400px]:gap-x-6 min-[400px]:text-xl">
+    <nav aria-label="Library" class="mb-1 flex items-center justify-between gap-x-3 min-[400px]:text-xl md:justify-start md:gap-x-8">
       <For each={SHELVES}>
         {([name, to]) => (
           <a href={to} class="flex min-h-11 items-center text-muted aria-[current=page]:font-bold aria-[current=page]:text-primary">
@@ -18,6 +19,9 @@ export function LibraryTabs() {
           </a>
         )}
       </For>
+      <a href={links.bookmarks} class="icon-button text-muted aria-[current=page]:text-primary" aria-label="Bookmarks">
+        <Icon name="bookmark" />
+      </a>
     </nav>
   );
 }

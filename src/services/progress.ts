@@ -1,4 +1,4 @@
-import type { GoalId, Lesson, LessonId, NodeId, StepId } from '../contracts/curriculum.ts';
+import type { GoalId, Lesson, LessonId, NodeId, StepId, SymbolId } from '../contracts/curriculum.ts';
 import {
   PROGRESS_SCHEMA_VERSION,
   type LearnerProgress,
@@ -37,6 +37,7 @@ export function newProgress(now: Date): LearnerProgress {
     attempts: [],
     reviews: [],
     mistakes: [],
+    bookmarks: [],
     migrations: [],
   };
 }
@@ -136,6 +137,12 @@ export const aimAt = (progress: LearnerProgress, goalId: GoalId | null, now: Dat
   updatedAt: now.toISOString(),
   goalId,
 });
+
+/** Sets a bookmark, or takes it away. It says what is wanted, so that doing it twice changes nothing. */
+export const bookmark = (progress: LearnerProgress, id: LessonId | SymbolId, isWanted: boolean, now: Date): LearnerProgress => {
+  const others = progress.bookmarks.filter(own => own !== id);
+  return { ...progress, updatedAt: now.toISOString(), bookmarks: isWanted ? [...others, id] : others };
+};
 
 export function finishLesson(progress: LearnerProgress, lesson: Lesson, now: Date): LearnerProgress {
   const right = unfinishedAttempt(progress, lesson.id)?.answers.filter(({ correct }) => correct).length ?? 0;

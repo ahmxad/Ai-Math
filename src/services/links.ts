@@ -22,6 +22,9 @@ export const links = {
   map: `${base}/course/map`,
   practice: `${base}/practice`,
   mistakes: `${base}/practice/mistakes`,
+  bookmarks: `${base}/bookmarks`,
+  /** A round of questions about one unit. */
+  topic: (part: Pick<CoursePart, 'id'>) => `${base}/practice/topic/${partSlug(part)}`,
   /** A round of questions that were wrong before. */
   repeat: `${base}/repeat`,
   lab: `${base}/lab`,

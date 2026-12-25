@@ -33,6 +33,8 @@ const PAGES = [
   ['Attention formula', 'whole finished', links.formula],
 
   ['Progress', 'badges points days you', links.progress],
+  ['Practice by topic', 'practice questions exercise unit train', links.practice],
+  ['Bookmarks', 'saved favourites favorites marked star', links.bookmarks],
   ['Placement test', 'find start skip level know already', links.placement],
   ['Install app', 'put phone offline home screen', links.install],
   ['All lessons', 'list course map overview', links.allLessons],

@@ -116,6 +116,7 @@ const checkProgress = object<LearnerProgress>({
     }),
   ),
   mistakes: list(object<Mistake>({ lessonId: text, stepId: text, madeAt: instant, said: nullable(text), why: nullable(text) })),
+  bookmarks: list(text),
   migrations: list(object<MigrationRecord>({ fromVersion: count, toVersion: count, migratedAt: instant })),
 });
 
@@ -194,6 +195,8 @@ const MIGRATIONS: Readonly<Record<number, (old: Fields) => Fields>> = {
     }
     return { ...old, goalId: null, mistakes: [...mistakes.values()] };
   },
+  // Bookmarks are new.
+  5: old => ({ ...old, bookmarks: [] }),
 };
 
 /** Brings progress of any known version up to date, and checks every field of the result. */
