@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, Show, useContext } from 'solid-js';
+import { FinishedFormula } from '../components/FinishedFormula.tsx';
 import { Icon, levelIcon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { LessonRow } from '../components/LessonRow.tsx';
@@ -77,9 +78,12 @@ export function Course() {
           )}
         </For>
       </ol>
-      <a href={links.allLessons} class="button button-quiet mt-6">
-        <Icon name="list" /> View all lessons
-      </a>
+      <div class="mt-6 grid gap-3">
+        <FinishedFormula />
+        <a href={links.allLessons} class="button button-quiet">
+          <Icon name="list" /> View all lessons
+        </a>
+      </div>
     </>
   );
 }

@@ -14,6 +14,8 @@ export const asked = (location: { readonly search: string }, name: string) => ne
 /** Full addresses inside the app, whatever path it is served from. */
 export const links = {
   home: `${base}/`,
+  /** The formula alone, as large as the screen allows. */
+  formula: `${base}/formula`,
   course: `${base}/course`,
   allLessons: `${base}/course/list`,
   practice: `${base}/practice`,

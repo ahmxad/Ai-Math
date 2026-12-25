@@ -26,24 +26,46 @@ const goOn = () => {
   flush();
 };
 
-test('home offers the test to a new learner only, and questions to repeat only when there are any', () => {
-  const today = finishLesson(newProgress(new Date()), adding!, new Date());
+test('start asks a new learner where to begin, and nobody else', () => {
   renderApp('/');
-  expect(main()).toContain('Take placement test');
-  expect(main()).not.toContain('Start review');
-  document.body.innerHTML = '';
-  renderApp('/', today);
   expect(main()).not.toContain('Take placement test');
-  expect(main()).not.toContain('Start review');
+  click('Start');
+  expect([...document.querySelectorAll('dialog a')].map(link => [link.textContent, link.getAttribute('href')])).toEqual([
+    ['Start from beginning', '/lesson/adding'],
+    ['Take placement test', '/placement'],
+  ]);
   document.body.innerHTML = '';
   renderApp('/', one);
-  expect(main()).toContain('Start review1 question');
+  expect(main()).toContain('Continue');
+  expect(document.querySelector('main button')).toBeNull();
+});
+
+test('the number of questions that are due stands on Practice, in every place', () => {
+  const tab = () => [...document.querySelectorAll('nav[aria-label=Main] a')].find(link => link.textContent.includes('Practice'))!.textContent;
+  renderApp('/', finishLesson(newProgress(new Date()), adding!, new Date()));
+  expect(tab()).toBe('Practice');
+  document.body.innerHTML = '';
+  renderApp('/course', one);
+  expect(tab()).toBe('1Practice1 question due');
+});
+
+test('the large formula says what each part is and leads to its level', () => {
+  renderApp('/formula');
+  expect(text('h1')).toBe('Attention');
+  click('Show finished formula');
+  click('Show my progress');
+  const part = document.querySelector<HTMLButtonElement>('[role=group] button')!;
+  const tap = () => (part.click(), flush());
+  tap();
+  expect(document.querySelector('[role=status] a')?.getAttribute('href')).toBe('/course/basics');
+  tap();
+  expect(document.querySelector('[role=status] a')).toBeNull();
 });
 
 test('with everything finished there is no next lesson, and every lesson still opens', () => {
   const all = [adding!, dots!, extra!].reduce((progress, lesson) => finishLesson(progress, lesson, now), empty);
   renderApp('/', all);
-  expect(main()).toContain('Course finished');
+  expect(main()).toContain('You can now read the whole formula.');
   document.body.innerHTML = '';
   renderApp('/course/list', all);
   expect(document.querySelectorAll('main li a')).toHaveLength(3);
@@ -84,12 +106,13 @@ test('without a placement test its page and its links are gone', () => {
   expect(text('h1')).toBe('Page not found');
   document.body.innerHTML = '';
   renderApp('/', empty, storage, true, without);
-  expect(main()).not.toContain('Take placement test');
+  // There is nothing to choose, so the button starts the first lesson.
+  expect([...document.querySelectorAll('main a')].at(-1)!.getAttribute('href')).toBe('/lesson/adding');
 });
 
 test('a skipped lesson says so, and can still be opened', () => {
   renderApp('/', startAt(empty, dots!.nodeId, now));
-  expect(text('section')).toContain('Fixture dots');
+  expect(main()).toContain('ContinueFixture dots');
   document.body.innerHTML = '';
   renderApp('/course/list', startAt(empty, dots!.nodeId, now));
   const [first] = document.querySelectorAll('main li a');

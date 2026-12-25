@@ -21,7 +21,7 @@ test('an installed app opens and works without a network', async ({ page, contex
   await offline.goto('/some/page');
   await expect(offline.getByRole('heading', { level: 1 })).toHaveText('Page not found');
   await offline.getByRole('link', { name: 'Go to Today' }).tap();
-  await expect(offline.getByRole('heading', { level: 1 })).toHaveText('Learn the maths behind AI');
+  await expect(offline.getByRole('heading', { level: 1 })).toHaveText('You will learn to read this formula.');
   const fonts = await offline.evaluate(async () => {
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').length;
@@ -60,6 +60,7 @@ test('a question of a finished lesson comes back after some days, also without a
 
   const offline = await context.newPage();
   await offline.goto('/');
+  await offline.getByRole('link', { name: 'Practice 1 question due' }).tap();
   await offline.getByRole('link', { name: 'Start review' }).tap();
   const prompt = await offline.getByRole('heading', { level: 1 }).textContent();
   const step = lesson!.steps.find(step => step.type !== 'story' && !(step.type === 'slider-lab' && step.goal === null))!;
@@ -67,7 +68,7 @@ test('a question of a finished lesson comes back after some days, also without a
   await playStep(offline, step, false);
   await expect(offline.getByRole('heading', { level: 1 })).toHaveText('Review finished');
   await offline.getByRole('link', { name: 'Go to Today' }).tap();
-  await expect(offline.getByRole('link', { name: 'Start review' })).toHaveCount(0);
+  await expect(offline.getByRole('link', { name: 'Practice', exact: true })).toBeVisible();
   await offline.goto('/progress');
   await expect(offline.getByText('First lesson')).toBeVisible();
 });

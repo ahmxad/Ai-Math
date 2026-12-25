@@ -8,6 +8,7 @@ const placement: PlacementTest = JSON.parse(readFileSync('src/content/placement-
 test('the placement test skips a topic that was answered right, and the next lesson follows', async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto('/');
+  await page.getByRole('button', { name: 'Start' }).tap();
   await page.getByRole('link', { name: 'Take placement test' }).tap();
   await page.getByRole('button', { name: 'Start test' }).tap();
   const [first, second] = placement.groups as unknown as PlacementTest['groups'][0][]; // Read from a file, where all are alike.
@@ -25,7 +26,7 @@ test('the placement test skips a topic that was answered right, and the next les
   const start = lessons.find(({ nodeId }) => nodeId === second!.startNodeId)!;
   await expect(page).toHaveURL(new RegExp(`${start.id.replace('lesson.', '')}$`));
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(start.metadata.title);
+  await expect(page.getByRole('link', { name: `Continue ${start.metadata.title}` })).toBeVisible();
   await page.goto('/course/list');
   await expect(page.getByText('Optional', { exact: true }).first()).toBeVisible();
 });

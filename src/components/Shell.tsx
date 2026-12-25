@@ -1,7 +1,10 @@
 import { useLocation } from '@solidjs/router';
 import type { JSX } from '@solidjs/web';
-import { Show } from 'solid-js';
+import { createMemo, Show, useContext } from 'solid-js';
 import { links } from '../services/links.ts';
+import { dueReviews } from '../services/reviews.ts';
+import { CurriculumContext } from '../state/curriculum.ts';
+import { ProgressContext } from '../state/progress.ts';
 import { Icon, type IconName } from './Icon.tsx';
 import { SaveNotice } from './SaveNotice.tsx';
 
@@ -15,6 +18,9 @@ function above(path: string): string | null {
 /** The frame around every page except the lesson player, which uses the whole screen. */
 export function Shell(props: { readonly children?: JSX.Element }) {
   const location = useLocation();
+  const { lessons } = useContext(CurriculumContext);
+  const { progress } = useContext(ProgressContext);
+  const due = createMemo(() => dueReviews(progress(), lessons, new Date()).length);
   const isIn = (...paths: readonly string[]) => paths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
@@ -38,14 +44,14 @@ export function Shell(props: { readonly children?: JSX.Element }) {
       <nav aria-label="Main" class="sticky bottom-0 z-10 grid grid-cols-4 bg-surface pb-[env(safe-area-inset-bottom)]">
         <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
         <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
-        <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} />
+        <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
         <Tab href={links.book} icon="book" label="Library" isOn={isIn(links.book, links.symbols)} />
       </nav>
     </div>
   );
 }
 
-function Tab(props: { readonly href: string; readonly icon: IconName; readonly label: string; readonly isOn: boolean }) {
+function Tab(props: { readonly href: string; readonly icon: IconName; readonly label: string; readonly isOn: boolean; readonly due?: number }) {
   return (
     <a
       href={props.href}
@@ -55,8 +61,20 @@ function Tab(props: { readonly href: string; readonly icon: IconName; readonly l
         props.isOn ? 'font-bold text-primary' : 'text-muted',
       ]}
     >
-      <Icon name={props.icon} isOn={props.isOn} />
+      <span class="relative">
+        <Icon name={props.icon} isOn={props.isOn} />
+        <Show when={props.due}>
+          <span class="absolute -top-1.5 left-4.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-on-primary" aria-hidden="true">
+            {props.due}
+          </span>
+        </Show>
+      </span>
       {props.label}
+      <Show when={props.due}>
+        <span class="sr-only">
+          {props.due} {props.due === 1 ? 'question' : 'questions'} due
+        </span>
+      </Show>
     </a>
   );
 }

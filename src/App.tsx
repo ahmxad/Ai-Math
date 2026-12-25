@@ -3,6 +3,7 @@ import { Shell } from './components/Shell.tsx';
 import { AllLessons } from './pages/AllLessons.tsx';
 import { Book } from './pages/Book.tsx';
 import { About, Course, Level, Part } from './pages/Course.tsx';
+import { Formula } from './pages/Formula.tsx';
 import { Home } from './pages/Home.tsx';
 import { Install } from './pages/Install.tsx';
 import { LessonPage } from './pages/LessonPage.tsx';
@@ -32,6 +33,7 @@ export function createApp(history?: RouterHistory) {
       { path: '/lesson/:id', component: LessonPage },
       { path: '/placement', component: Placement },
       { path: '/review', component: Review },
+      { path: '/formula', component: Formula },
       {
         path: '/',
         component: Shell,

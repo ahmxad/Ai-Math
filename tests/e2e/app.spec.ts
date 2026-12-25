@@ -3,7 +3,7 @@ import { expect, test } from './test.ts';
 
 test('the home page fits a phone and its navigation can be tapped', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Learn the maths behind AI');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('You will learn to read this formula.');
 
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
   await expect(tabs).toHaveCount(4);
@@ -14,14 +14,22 @@ test('the home page fits a phone and its navigation can be tapped', async ({ pag
   expect(overflow).toBe(0);
 });
 
-test('on the first day, both ways to begin are on the screen without scrolling', async ({ page }) => {
+test('on the first day, the formula and one button fill the screen without scrolling, and the button offers both ways to begin', async ({ page }) => {
   for (const [width, height] of [[320, 568], [360, 640], [390, 664], [412, 732]] as const) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     const bar = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
-    for (const name of ['Start lesson', 'Take placement test']) {
-      const button = await page.getByRole('link', { name }).boundingBox();
-      expect(button!.y + button!.height, `${name} at ${width}`).toBeLessThanOrEqual(bar!.y);
+    const start = page.getByRole('button', { name: 'Start' });
+    const button = await start.boundingBox();
+    expect(button!.y + button!.height, `at ${width}`).toBeLessThanOrEqual(bar!.y);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), `at ${width}`).toBe(0);
+    // The formula is the page: it takes all the room above the creature.
+    const formula = await page.getByRole('link', { name: /attention formula/ }).getByRole('img').boundingBox();
+    expect(formula!.height, `at ${width}`).toBeGreaterThan(height * 0.35);
+    await start.tap();
+    for (const name of ['Start from beginning', 'Take placement test']) {
+      const link = await page.getByRole('link', { name }).boundingBox();
+      expect(link!.y + link!.height, `${name} at ${width}`).toBeLessThanOrEqual(height);
     }
   }
 });

@@ -165,7 +165,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
         body={Math.max(0, level())}
         lamp={() => lamp}
       />
-      <Show when={says()}>{words => <Creature ref={element => (lamp = element)} says={words()} />}</Show>
+      <Show when={says()}>{words => <Creature ref={element => (lamp = element)}>{words()}</Creature>}</Show>
       <h1 ref={heading} tabindex="-1" class="mt-3 text-title">
         {HEADING[completed() ?? 'lesson']}
       </h1>
