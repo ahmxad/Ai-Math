@@ -24,7 +24,7 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 ### One thing at a time
 
 - One new idea per screen. A new word, a new symbol and a new method are three ideas.
-- A story step has at most three short paragraphs and one formula.
+- A story step has at most three short paragraphs, about 70 words in all, and one formula.
 - At most one new symbol per lesson. It has a Symbol Decoder entry with an example that does not answer
   a question of the lesson.
 - A question comes at most three steps after the idea it tests.

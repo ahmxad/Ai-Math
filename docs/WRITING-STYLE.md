@@ -27,7 +27,7 @@ All changed interface texts, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). What
 | placement test | the test that suggests a first lesson | find your start |
 | summary | the short version of a lesson in the Library | book, chapter |
 | symbol | a sign such as $\sum$ | sign, decoder entry |
-| backup | the file with the learner's progress | save file, export |
+| backup | the file with the learner's progress. It is *downloaded* and *restored* | save file, export |
 | finished | every step of a lesson is done | lit, complete, done |
 
 10. **Messages say what happened, then what to do.** First the state, then the next action. Never blame the reader or the device.
@@ -40,6 +40,7 @@ All changed interface texts, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). What
 |---|---|---|
 | Put the app on your phone | Install app | 1, 2 |
 | I know some maths already | Take placement test | 2, 9 |
+| Learn the maths behind AI. First lesson: Steps to the right. Start lesson | Start | 2, 4 |
 | Check | Check answer | 2 |
 | Give me a hint | Show hint | 2 |
 | Not yet | Not correct | 1, 5 |
@@ -60,11 +61,18 @@ Write like an experienced teacher who sits beside the reader.
 3. **Name the numbers.** "The first entries are 3 and 2, so their product is 6" is better than "multiply place by place".
 4. **Feedback explains the error in this question.** First say what the answer would mean, then how it can happen, then what to do next. Do not repeat the question or the explanation, and do not begin every reason with "You may have".
 5. **An everyday picture is an aid, not the explanation.** Introduce it once ("think of ..."), then go on with the mathematics.
-6. The rules of the lesson standard stay: nothing is used before it is taught, and one word has one meaning in the whole course.
+6. **At most about 70 words of explanation on one screen**, with a formula counted as one word. Split a longer one into two screens, each with one idea and a heading of its own. The first keeps the id
+   of the step, and the second gets a new one. Ids that exist never change. Afterwards run `npx tsx scripts/make-glass.ts`, because each step is a piece of glass.
+7. **Feedback names the mistake that leads to this answer.** Calculate where each mistake ends. If an overlooked minus sign leads to the choice, say so, with the numbers: "If you overlook the minus sign of $-2$, you get
+   $18 + 27 = 45$".
+8. **No stiff phrases.** Say what the person does or sees.
+9. The rules of the lesson standard stay: nothing is used before it is taught, and one word has one meaning in the whole course.
 
 | Before | After |
 |---|---|
 | A number line goes on and on. This picture starts at 0. Every step to the right makes the number one bigger. | On a number line, every number has its own place. This one starts at 0, and each step to the right increases the number by one. |
 | Tap the plus once for each step. | Count three steps from 2, one at a time. |
+| To write this walk in a short way, we use the sign $+$. | We write this walk with the sign $+$. |
+| It is of importance that both lists have the same length. | Both lists must have the same number of entries. |
 
 Whole lessons, old and new: [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.md).
