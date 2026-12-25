@@ -275,7 +275,7 @@ Decided while the user slept, always the braver choice that can be undone. All o
 
 - **Today is one sentence and one button.** What it said before has a place elsewhere: the goal of the lesson on the page of the lesson, reviews in Practice, the text about the formula on `/formula`. The
   notice about AI assistance stands where a new learner chooses how to start, and in Settings.
-- **The number on the tab Practice is one round, 12 at most.** A larger number would look like a debt.
+- **The number on the tab Practice is one round, 5 at most.** A larger number would look like a debt.
 - **`/formula` is a page and not a dialog**, so that the back button of the phone closes it. The glass turns under a finger, so a tap that moved more than 8 pixels opens nothing.
 - **A reset saves an empty progress instead of deleting the database.** A second tab can go on working. That tab gets a message (`BroadcastChannel`) and forgets what it holds, above all answers that
   could not be saved before. A lesson that is open there goes on, and what is finished after the reset counts from zero.
