@@ -36,7 +36,7 @@ export function Search() {
         ref={input}
         type="search"
         aria-label="Search the course"
-        placeholder="A word, or a description of a symbol"
+        placeholder="Word or symbol"
         enterkeyhint="search"
         class="block min-h-13 w-full rounded-card border border-edge bg-surface px-4"
         value={words()}
