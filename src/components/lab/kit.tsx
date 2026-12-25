@@ -18,6 +18,8 @@ export interface SceneProps {
   /** A finger holds something: these are its exact numbers. */
   readonly onDrag?: (held: Values) => void;
   readonly onDrop?: () => void;
+  /** Somebody wants to know what this part of the picture is. */
+  readonly onExplain?: (id: string) => void;
 }
 
 /** The picture from edge to edge. One unit of the drawing is one pixel. */
@@ -73,9 +75,10 @@ export function Knob(props: { readonly x: number; readonly y: number; readonly i
 }
 
 /** Takes hold of a place in the picture. */
-export function Grab(props: { readonly scene: SceneProps; readonly x: number; readonly y: number; readonly onDrag: (x: number, y: number) => void }) {
+export function Grab(props: { readonly scene: SceneProps; readonly x: number; readonly y: number; readonly part?: string; readonly onDrag: (x: number, y: number) => void }) {
   return (
     <DragHandle
+      part={props.part}
       left={(props.x / props.scene.width) * 100}
       top={(props.y / props.scene.height) * 100}
       onDrag={event => {
@@ -87,12 +90,24 @@ export function Grab(props: { readonly scene: SceneProps; readonly x: number; re
   );
 }
 
-/** On a wide screen the words stand on the right, and the drawing goes on behind them. This many pixels are enough. */
-export const BEHIND = 400;
+/** The name of a part, beside it. A tap explains it. It goes along with the drawing, and stays inside the picture. */
+export function Tag(props: { readonly scene: SceneProps; readonly part: string; readonly x: number; readonly y: number; readonly children: JSX.Element }) {
+  return (
+    <button
+      type="button"
+      class="lab-tag"
+      data-part={props.part}
+      style={{ transform: `translate(${Math.min(props.scene.width - 34, Math.max(34, props.x))}px, ${Math.min(props.scene.height - 14, Math.max(14, props.y))}px) translate(-50%, -50%)` }}
+      onClick={() => props.scene.onExplain?.(props.part)}
+    >
+      <span>{props.children}</span>
+    </button>
+  );
+}
 
 /** Points of a curve from edge to edge, as the inside of a path. */
 export function trace(width: number, y: (x: number) => number, step = 4): string {
   let path = '';
-  for (let x = -step; x <= width + BEHIND; x += step) path += `${path ? 'L' : ''}${x} ${y(x).toFixed(2)}`;
+  for (let x = -step; x <= width + step; x += step) path += `${path ? 'L' : ''}${x} ${y(x).toFixed(2)}`;
   return path;
 }

@@ -15,7 +15,8 @@ import {
   wordShares,
 } from '../../services/lab.ts';
 import { TOKENS } from '../../services/mini-transformer.ts';
-import { Canvas, Grab, Knob, type SceneProps } from './kit.tsx';
+import { Look } from './Look.tsx';
+import { Canvas, Grab, Knob, Tag, type SceneProps } from './kit.tsx';
 
 const OTHER: Record<MiniToken, MiniToken> = { Mia: 'Tom', Tom: 'Mia', calls: 'helps', helps: 'calls', '.': '.' };
 const SCORE_IDS = ['s1', 's2', 's3', 's4'] as const;
@@ -34,7 +35,7 @@ export function Softmax(props: SceneProps) {
   const wide = () => Math.min(56, column() * 0.6);
   const floor = () => props.height - (props.isTile ? 14 : 54);
   /** On a wide screen the title stands beside it. */
-  const stripTop = () => (props.isTile ? 22 : props.width > 700 ? 64 : 12);
+  const stripTop = () => (props.isTile ? 22 : 30);
   const stripLow = () => stripTop() + (props.isTile ? 26 : 34);
   const tall = () => (floor() - stripLow()) * 0.62;
   const Y = (score: number) => floor() - (score / MOST_SCORE) * tall();
@@ -58,16 +59,27 @@ export function Softmax(props: SceneProps) {
       scene={props}
       label={INSTRUMENTS[5]!.altText(props.values)}
       overlay={
-        <For each={SCORE_IDS}>
+        <>
+          <Tag scene={props} part="share" x={left() + 40} y={16}>
+            shares
+          </Tag>
+          <Show when={floor() - Y(props.shown.s1!) > 64}>
+            <Tag scene={props} part="score" x={middle(0)} y={(Y(props.shown.s1!) + 12 + floor()) / 2}>
+              score
+            </Tag>
+          </Show>
+          <For each={SCORE_IDS}>
           {(id, index) => (
             <Grab
+              part="score"
               scene={props}
               x={middle(index())}
               y={Y(props.values[id]!)}
               onDrag={(_, py) => props.onDrag?.({ [id]: ((floor() - py) / tall()) * MOST_SCORE })}
             />
           )}
-        </For>
+          </For>
+        </>
       }
     >
       <For each={SCORE_IDS}>
@@ -81,6 +93,7 @@ export function Softmax(props: SceneProps) {
                 d={ribbon(middle(index()) - wide() / 2, middle(index()) + wide() / 2, y(), piece()[0], piece()[1], stripLow())}
                 fill={colour()}
                 opacity="0.28"
+                data-part="band"
               />
               <rect
                 x={piece()[0]}
@@ -89,14 +102,15 @@ export function Softmax(props: SceneProps) {
                 height={stripLow() - stripTop()}
                 fill={colour()}
                 data-testid="share"
+                data-part="share"
               />
-              <rect x={middle(index()) - wide() / 2} y={y()} width={wide()} height={Math.max(0, floor() - y())} fill={colour()} opacity="0.85" />
+              <rect x={middle(index()) - wide() / 2} y={y()} width={wide()} height={Math.max(0, floor() - y())} fill={colour()} opacity="0.85" data-part="score" />
               <Knob x={middle(index())} y={y()} isFresh={props.isFresh} />
               <Show when={!props.isTile}>
                 <text x={middle(index())} y={floor() + 21} class="lab-word">
                   {ANIMALS[index()]}
                 </text>
-                <text x={middle(index())} y={floor() + 43} class="lab-number">
+                <text x={middle(index())} y={floor() + 43} class="lab-number" data-part="share">
                   <Show when={column() >= 88}>
                     <tspan class="lab-part">share </tspan>
                   </Show>
@@ -115,11 +129,13 @@ export function Softmax(props: SceneProps) {
 /** The sentence twice: on the left the word that looks, on the right the words that it looks at. */
 export function Attention(props: SceneProps) {
   const words = () => sentenceOf(props.values);
-  const row = () => props.height / words().length;
+  /** Above the words stand the names of the columns, if every word still has room for a finger. */
+  const head = () => (!props.isTile && props.height >= 7 * 44 + 26 ? 26 : 0);
+  const row = () => (props.height - head()) / words().length;
   const wide = () => Math.min(620, props.width);
   const from = () => (props.width - wide()) / 2 + (props.isTile ? 40 : 112);
   const to = () => (props.width + wide()) / 2 - (props.isTile ? 40 : 142);
-  const y = (index: number) => (index + 0.5) * row();
+  const y = (index: number) => head() + (index + 0.5) * row();
   const all = () => wordShares(props.values);
   const chosen = () => props.values.word!;
   return (
@@ -127,13 +143,25 @@ export function Attention(props: SceneProps) {
       scene={props}
       label={INSTRUMENTS[6]!.altText(props.values)}
       overlay={
-        <div class="absolute inset-y-0 left-1/2 flex w-full max-w-155 -translate-x-1/2 justify-between px-3">
+        <>
+        <Show when={head() > 0}>
+          <Tag scene={props} part="from" x={from() - 52} y={14}>
+            this word
+          </Tag>
+          <Tag scene={props} part="to" x={to() + 38} y={14}>
+            looks at
+          </Tag>
+          <Tag scene={props} part="share" x={to() + 110} y={14}>
+            share
+          </Tag>
+        </Show>
+        <div class="pointer-events-none absolute bottom-0 left-1/2 flex w-full max-w-155 -translate-x-1/2 justify-between px-3" style={{ top: `${head()}px` }}>
           <div class="grid" role="group" aria-label="Words of the sentence">
             <For each={words()} keyed={false}>
               {(word, index) => (
                 <button
                   type="button"
-                  class="lab-token my-auto w-24"
+                  class="lab-token pointer-events-auto my-auto w-24"
                   aria-pressed={chosen() === index ? 'true' : 'false'}
                   onClick={() => props.onMove?.({ word: index })}
                 >
@@ -153,11 +181,13 @@ export function Attention(props: SceneProps) {
             </For>
           </div>
         </div>
+        </>
       }
     >
       <For each={words()} keyed={false}>
         {(_, index) => (
           <path
+            data-part="line"
             class="lab-line"
             data-testid="share-line"
             d={`M${from()} ${y(chosen())}C${(from() + to()) / 2} ${y(chosen())} ${(from() + to()) / 2} ${y(index)} ${to()} ${y(index)}`}
@@ -190,6 +220,7 @@ function Cells(props: { readonly x: number; readonly y: number; readonly numbers
             <rect x={index * props.size + 1} y={1 - props.size / 2} width={props.size - 2} height={props.size - 2} fill="var(--color-surface)" />
             <Show when={Math.abs(value()) > 0.005}>
               <rect
+                data-part={value() > 0 ? 'plus' : 'minus'}
                 x={(index + 0.5) * props.size - side(value()) / 2}
                 y={-side(value()) / 2}
                 width={side(value())}
@@ -208,9 +239,10 @@ function Cells(props: { readonly x: number; readonly y: number; readonly numbers
 
 /** The parts of the model, and how far down each one is. */
 const PARTS = [
-  ['Numbers', 0.08],
-  ['Attention', 0.25],
-  ['Network', 0.6],
+  ['Numbers', 0.08, 'numbers'],
+  ['Attention', 0.24, 'head1'],
+  ['Network', 0.5, 'network'],
+  ['Chances', 0.72, 'chance'],
 ] as const;
 
 /** The text runs down through the model to the chances of the next word. */
@@ -229,7 +261,7 @@ export function Transformer(props: SceneProps) {
   const come = (number: number) => (isFinished(text()) ? 1 : Math.min(1, Math.max(0, (stage() - number) * 1.6)));
   const top = () => (props.isTile ? 12 : 56);
   /** On the left there is room for the names of the parts. */
-  const names = () => (props.isTile ? 0 : 76);
+  const names = () => (props.isTile ? 0 : 84);
   const low = () => props.height - (props.isTile ? 8 : 58);
   const wide = () => Math.min(560, props.width);
   const left = () => (props.width - wide()) / 2;
@@ -251,6 +283,24 @@ export function Transformer(props: SceneProps) {
           <p class="sr-only" data-testid="lab-text">
             {text().length > 0 ? `“${sentence(text())}”` : '…'}
           </p>
+          <For each={PARTS}>
+            {([name, share, part], index) => (
+              <Show when={come(index()) > 0.5}>
+                <Tag scene={props} part={part} x={left() + 42} y={y(share)}>
+                  {name}
+                </Tag>
+              </Show>
+            )}
+          </For>
+          {/* The key to the squares stands beside the words, where every phone has room. */}
+          <div class="lab-key" style={{ left: `${left() + 8}px` }}>
+            <button type="button" data-part="plus" onClick={() => props.onExplain?.('plus')}>
+              <Look look={['area', 'series-2']} /> above 0
+            </button>
+            <button type="button" data-part="minus" onClick={() => props.onExplain?.('minus')}>
+              <Look look={['frame', 'series-1']} /> below 0
+            </button>
+          </div>
           {/* Each word stands above its numbers. A tap changes it. */}
           <For each={run()?.words ?? []} keyed={false}>
             {(word, place) => (
@@ -286,17 +336,6 @@ export function Transformer(props: SceneProps) {
       <Show when={run()} keyed>
         {model => (
           <g opacity={isFinished(text()) ? 0.35 : 1}>
-            <Show when={!props.isTile}>
-              <g class="lab-part">
-                <For each={PARTS}>
-                  {([name, share], index) => (
-                    <text x={left() + 8} y={y(share) + 5} opacity={come(index())}>
-                      {name}
-                    </text>
-                  )}
-                </For>
-              </g>
-            </Show>
             <For each={model.words} keyed={false}>
               {(_, place) => (
                 <>
@@ -311,6 +350,7 @@ export function Transformer(props: SceneProps) {
                             <path
                               d={`M${x(source) + (number ? 5 : -5)} ${y(0.15)}C${x(source) + (number ? 5 : -5)} ${y(0.24)} ${x(place) + (number ? 5 : -5)} ${y(0.22)} ${x(place) + (number ? 5 : -5)} ${y(0.33)}`}
                               fill="none"
+                              data-part={number ? 'head2' : 'head1'}
                               stroke={number ? 'var(--color-series-4)' : 'var(--tint)'}
                               stroke-width={0.8 + 11 * head().rows[place]![source]!}
                               stroke-dasharray={`${come(1) * 600} 600`}
@@ -325,7 +365,7 @@ export function Transformer(props: SceneProps) {
                     <Cells x={x(place)} y={y(0.4)} numbers={model.normed.rows[place]!} size={size()} />
                   </g>
                   <g opacity={come(2)}>
-                    <path d={`M${x(place)} ${y(0.46)}V${y(0.53)}m-5 -5l5 5l5 -5`} fill="none" stroke="var(--color-edge)" stroke-width="2" />
+                    <path d={`M${x(place)} ${y(0.46)}V${y(0.53)}m-5 -5l5 5l5 -5`} fill="none" stroke="var(--color-edge)" stroke-width="2" data-part="network" />
                     <Cells x={x(place)} y={y(0.6)} numbers={model.y.rows[place]!} size={size()} />
                   </g>
                 </>
@@ -333,7 +373,7 @@ export function Transformer(props: SceneProps) {
             </For>
             <For each={model.next.rows.map(([chance]) => chance!)} keyed={false}>
               {(chance, index) => (
-                <g opacity={come(3)}>
+                <g opacity={come(3)} data-part="chance">
                   <path
                     d={`M${x(model.words.length - 1)} ${y(0.67)}C${x(model.words.length - 1)} ${y(0.74)} ${bar(index)} ${y(0.67)} ${bar(index)} ${y(0.76)}`}
                     fill="none"

@@ -344,3 +344,11 @@ The order of the user, with what was decided on the way.
   does not move yet. So the ball stood still in 9 of 10 frames, although the phone drew 118 frames a second. Now the ball is exactly below the finger, and it goes to the nearest step when the finger lets go.
 - **While something moves, words and formulas are written at most ten times a second.** They cost more than the picture, and nobody can read faster.
 - **What never moves in an instrument has a layer of its own**, and a grid has only the lines that can be seen.
+
+### The Lab
+
+- Every instrument has the same four texts in the same place: what it is, a task, where AI uses it and the names of the parts, and then its lesson. On a phone one of them is open at a time and "What it is" is open first. On a laptop all of them stand in the panel on the right. This replaces the earlier limit of two sentences. "How it works" was removed, because the four texts and the lesson say the same.
+- A tap on a part of the picture explains it, and everything else in the picture steps back. The short names in the picture are buttons. The other parts are named in the list, which shows the same line or shape beside each name.
+- The texts above and below a picture have a fixed height. Without it, the picture moved under the finger when a sentence became longer.
+- The instruments stand in four groups: Arrows and tables, Slopes and valleys, Probability, Language models. The Lab page is now longer than one screen of a phone, because each tile says what it shows.
+- Below 624 px of height the picture keeps its size and the page of the instrument scrolls.

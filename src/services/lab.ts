@@ -8,6 +8,15 @@ export interface Part extends Parameter {
   readonly by: number;
 }
 
+/** A part of the picture that a tap explains. */
+export interface Named {
+  readonly id: string;
+  readonly name: string;
+  readonly text: string;
+  /** How it looks, so that it can be found: its shape and its colour. */
+  readonly look: readonly ['line' | 'dashes' | 'area' | 'frame' | 'dot' | 'ring', string];
+}
+
 /** A picture to play with. It asks nothing and counts nothing. */
 export interface Instrument {
   readonly id: InstrumentId;
@@ -16,10 +25,18 @@ export interface Instrument {
   readonly tint: string;
   /** The lesson that explains it. */
   readonly lessonId: LessonId;
+  /** One line on the page of the Lab. */
+  readonly line: string;
+  /** What it is, in one or two sentences that a beginner understands. */
+  readonly what: string;
+  /** One small task with something to discover. */
+  readonly task: string;
+  /** Where AI uses it. */
+  readonly use: string;
   /** The first thing to do. It disappears when the learner does something. */
   readonly hint: string;
-  /** Behind "How it works". */
-  readonly how: readonly string[];
+  /** The parts of the picture. In the drawing each one carries its id as `data-part`. */
+  readonly names: readonly Named[];
   readonly parts: readonly Part[];
   /** Other numbers of its state, with their first values. */
   readonly state?: Values;
@@ -179,18 +196,30 @@ const STAGES = [
 
 // ---- the instruments
 
+/** Two that belong together stand beside each other. */
+export const GROUPS: readonly { readonly name: string; readonly ids: readonly InstrumentId[] }[] = [
+  { name: 'Arrows and tables', ids: ['vectors', 'matrices'] },
+  { name: 'Slopes and valleys', ids: ['slopes', 'gradient-descent'] },
+  { name: 'Probability', ids: ['distributions', 'softmax'] },
+  { name: 'Language models', ids: ['attention', 'transformer'] },
+];
+
 export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
   {
     id: 'vectors',
     name: 'Vectors',
     tint: 'level-7',
     lessonId: 'lesson.same-way-or-not',
-    hint: 'Drag the tips of both arrows. AI compares words in this way.',
-    how: [
-      'The dot product multiplies the two arrows place by place and adds the results: $u \\cdot v = u_1 v_1 + u_2 v_2$.',
-      'The dashed line meets the line of $v$ at a right angle. The thick bar is the shadow of $u$. The dot product is the length of this shadow times the length of $v$, with a minus sign if the shadow points against $v$.',
-      'If $u$ points against $v$, the shadow lies on the other side of zero. If the arrows are at a right angle, there is no shadow, so the dot product is $0$. One box is one unit.',
-      'An AI model stores each word as a list of numbers, which is an arrow with many more numbers than two. A large dot product says that two such arrows are long and point in similar directions.',
+    line: 'Two arrows, and how well they match',
+    what: 'Each arrow is a vector: a list of two numbers, how far right and how far up. The dot product says how well two vectors match.',
+    task: 'Turn $u$ until the dot product is $0$. Look at the corner between the arrows. Then turn it further: what happens to the number?',
+    use: 'AI models store each word as a long vector, and use dot products to measure how well two words fit together.',
+    hint: 'Drag the tips of the two arrows.',
+    names: [
+      { id: 'u', name: 'Arrow u', text: 'The first vector. Its two numbers say how far its tip is to the right of zero, and how far up.', look: ['line', 'series-1'] },
+      { id: 'v', name: 'Arrow v', text: 'The second vector. The other arrow throws its shadow on the line of this one.', look: ['line', 'series-2'] },
+      { id: 'shadow', name: 'Shadow', text: 'The part of $u$ that goes along $v$. Its length times the length of $v$ is the dot product. It counts as negative if it points against $v$.', look: ['line', 'ink'] },
+      { id: 'light', name: 'Dashed line', text: 'It goes from the tip of $u$ to the line of $v$ and meets it at a right angle. The shadow ends there.', look: ['dashes', 'way'] },
     ],
     parts: [part('ux', '$u_1$', -5, 5, 1.5), part('uy', '$u_2$', -5, 5, 3.5), part('vx', '$v_1$', -5, 5, 4), part('vy', '$v_2$', -5, 5, 1)],
     altText: ({ ux = 0, uy = 0, vx = 0, vy = 0 }) =>
@@ -217,11 +246,17 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Matrices',
     tint: 'level-8',
     lessonId: 'lesson.rows-meet-vector',
+    line: 'A table of numbers that moves a whole grid',
+    what: 'A matrix is a table of numbers. This one moves every point of the grid. Its two columns say where the two arrows end.',
+    task: 'Drag both arrows onto one straight line. What is left of the letter F?',
+    use: 'The layers of a neural network change lists of numbers with matrices like this one, only much larger.',
     hint: 'Drag the two arrows to move the whole grid.',
-    how: [
-      'A matrix with two rows and two columns moves every point of the plane. The point $(x, y)$ goes to $(ax + by, \\; cx + dy)$. That is the matrix times the vector.',
-      'The first column shows where arrow 1 ends. It started at $(1, 0)$. The second column shows where arrow 2 ends. It started at $(0, 1)$. The rest of the grid follows these two.',
-      'Every area is multiplied by the same number, which is $ad - bc$ without its sign. If $ad - bc$ is negative, the letter F is seen from behind. If it is $0$, the whole grid falls onto one line or one point.',
+    names: [
+      { id: 'one', name: 'Arrow 1', text: 'Before the move, it ended one box to the right of zero. The first column of the matrix says where it ends now.', look: ['line', 'series-1'] },
+      { id: 'two', name: 'Arrow 2', text: 'Before the move, it ended one box above zero. The second column of the matrix says where it ends now.', look: ['line', 'series-2'] },
+      { id: 'letter', name: 'Letter F', text: 'It moves with the grid, so you can see how the matrix turns, stretches or flips every shape.', look: ['area', 'tint'] },
+      { id: 'old', name: 'F before', text: 'This is where the letter F was before the matrix moved it.', look: ['dashes', 'edge'] },
+      { id: 'grid', name: 'Moved grid', text: 'The lines of the old grid after the move. Straight lines stay straight, and zero stays in its place.', look: ['line', 'tint'] },
     ],
     parts: [part('a', '$a$', -3, 3, 1.5), part('b', '$b$', -3, 3, -0.5), part('c', '$c$', -3, 3, 0.5), part('d', '$d$', -3, 3, 1.5)],
     state: { move: 1 },
@@ -244,12 +279,17 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Slopes',
     tint: 'lab-orange',
     lessonId: 'lesson.slope-at-a-place',
+    line: 'How steep a curve is at one point',
+    what: 'The slope says how steep a curve is at one point. The straight line touches the curve there and has the same slope.',
+    task: 'Drag the point slowly from left to right and watch the green dots. How high are they where the curve is flat?',
+    use: 'During training, slopes tell an AI model whether to make each of its numbers larger or smaller.',
     hint: 'Drag the point along the curve. The dots record its slope.',
-    how: [
-      'The straight line touches the curve at the point and has the same slope there. The slope says how much the line rises on one step to the right.',
-      'The blue line is this step, the run. The green line is the rise. The slope is the rise divided by the run.',
-      'The green dots show the slope at places where the point has been, one dot for each tenth. Together they draw a new curve, the derivative.',
-      'On top of the hill and at the bottom of the valley the slope is $0$. The curve is $f(x) = \\frac{1}{3}x^3 - x$. One box is one unit.',
+    names: [
+      { id: 'curve', name: 'Curve', text: 'This is the graph of $f(x) = \\frac{1}{3}x^3 - x$. One box is one unit.', look: ['line', 'tint'] },
+      { id: 'line', name: 'Straight line', text: 'It touches the curve at the point and is exactly as steep as the curve is there.', look: ['line', 'ink'] },
+      { id: 'run', name: 'Run', text: 'One step to the right, from the point.', look: ['line', 'series-2'] },
+      { id: 'rise', name: 'Rise', text: 'How far the straight line goes up or down on this one step. This is the slope.', look: ['line', 'series-3'] },
+      { id: 'dots', name: 'Slope dots', text: 'Each dot is as high as the slope at that place. Together they draw a new curve, the derivative.', look: ['dot', 'series-3'] },
     ],
     parts: [part('x', '$x$', -2, 2, -1.6, 0.2)],
     altText: ({ x = 0 }) => `A curve with a hill and a valley, and the straight line that touches it at x = ${formatNumber(x)}. Dots show the slope at places where the point has been.`,
@@ -266,11 +306,17 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Gradient descent',
     tint: 'lab-blue',
     lessonId: 'lesson.size-of-the-move',
-    hint: 'The ball looks for a low place. Drag it, or change the learning rate.',
-    how: [
-      'The ball looks only at the slope below it, and moves against it. The new place is $x - \\eta \\cdot f\'(x)$. The learning rate $\\eta$ decides how far one move goes.',
-      'With a small learning rate the ball needs many moves. With a large one it jumps over the valley, and it can even leave the picture.',
-      'The left valley is deeper. Which valley the ball finds depends on its start and on the learning rate. The curve is $f(x) = \\frac{1}{8}x^4 - x^2 + \\frac{1}{4}x$.',
+    line: 'A ball that looks for the lowest place',
+    what: 'The height of the curve shows how large the error of a model is. The ball goes downhill to find a place with a small error.',
+    task: 'Press Play. Then set the learning rate to $1$ and press Play again. Why does the ball not reach a valley?',
+    use: 'Large AI models learn in this way, but they move billions of numbers at once instead of one.',
+    hint: 'Drag the ball, or change the learning rate.',
+    names: [
+      { id: 'curve', name: 'Error curve', text: 'The higher the curve, the larger the error. The left valley is the deepest place, but the ball cannot see that.', look: ['line', 'tint'] },
+      { id: 'ball', name: 'Ball', text: 'Where the model is now. The ball knows only the slope below it, and it moves against this slope.', look: ['dot', 'ball'] },
+      { id: 'start', name: 'Start', text: 'Here the ball began. Drag it to another place: it may end in the other valley.', look: ['ring', 'ink'] },
+      { id: 'place', name: 'Small dots', text: 'The places where the ball has been, one for each move.', look: ['dot', 'ink'] },
+      { id: 'move', name: 'Dashed path', text: 'One move. It is long where the curve is steep, and longer still with a larger learning rate.', look: ['dashes', 'way'] },
     ],
     parts: [part('start', 'Start', -3.2, 3.2, 3)],
     state: { rate: 0.2, moves: 0 },
@@ -296,12 +342,17 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Distributions',
     tint: 'series-3',
     lessonId: 'lesson.bell',
+    line: 'Which random numbers are common, and which are rare',
+    what: 'The curve is a normal distribution. Where it is high, random numbers come up often. Where it is low, they are rare.',
+    task: 'Make the bell wide and press Play. Then make it narrow and press Play again. Compare how many numbers lie in the coloured part.',
+    use: 'Before training, the numbers inside an AI model are often drawn at random from a distribution like this.',
     hint: 'Drag the top or the side of the bell, or press Play to drop numbers.',
-    how: [
-      'This is the normal distribution. The mean $\\mu$ is the middle of the bell. The standard deviation $\\sigma$ says how far the numbers spread around it.',
-      'The coloured part goes from $\\mu - \\sigma$ to $\\mu + \\sigma$. About $68\\%$ of all numbers lie there, for every mean and every standard deviation.',
-      'The whole area below the curve is always $1$. That is why a wide bell is low, and a narrow bell is high.',
-      'Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. With very many numbers their share comes close to $68\\%$. After $500$ numbers, Play starts again with new ones.',
+    names: [
+      { id: 'curve', name: 'Bell curve', text: 'The area below it is always $1$. That is why a wide bell is low and a narrow bell is high.', look: ['line', 'tint'] },
+      { id: 'mean', name: 'Mean', text: 'The middle of the bell. Drag its top to move it.', look: ['dashes', 'ink'] },
+      { id: 'spread', name: 'Spread', text: 'The distance from the middle to the edge of the coloured part. It is called the standard deviation, $\\sigma$.', look: ['line', 'edge'] },
+      { id: 'middle', name: 'Coloured part', text: 'About $68\\%$ of all numbers fall between its two edges, however wide the bell is.', look: ['area', 'tint'] },
+      { id: 'ball', name: 'Balls', text: 'Each ball is one random number. The filled ones lie in the coloured part. They appear when you press Play.', look: ['dot', 'tint'] },
     ],
     parts: [part('mean', 'Mean $\\mu$', -3, 3, 0), part('sd', 'Spread $\\sigma$', 0.5, 3, 1)],
     // From here the first rounds differ visibly: 59, 69, 60 and 67 of 100.
@@ -329,11 +380,15 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Softmax',
     tint: 'level-7',
     lessonId: 'lesson.sharper-or-flatter',
-    hint: 'The bars are scores for the next word. Drag them up and down.',
-    how: [
-      'A model wants to continue the text “My pet is a …”. It gives each word a score, which is the height of its bar. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share.',
-      'The share of a word is $e^{s/T}$ divided by the sum of these powers for all words. Here $s$ is its score and $T$ is the temperature.',
-      'The lower the temperature, the more the highest score gets. A high temperature makes the shares more equal. The shares are rounded, but together they are always exactly $1$.',
+    line: 'Turns scores into shares of a whole',
+    what: 'The bars are scores for the next word of a text. Softmax turns the scores into shares, which together make one whole.',
+    task: 'Set the temperature as low as it goes, then as high as it goes. The scores stay the same. What happens to the shares?',
+    use: 'Chatbots use softmax to turn scores into a probability for every possible next word.',
+    hint: 'Drag the bars up and down.',
+    names: [
+      { id: 'score', name: 'Score', text: 'The height of a bar is the score of its word. A model gives a high score to a word that fits well. Drag it.', look: ['area', 'series-1'] },
+      { id: 'share', name: 'Share', text: 'The strip is the whole, divided among the four words. All shares add up to $1$.', look: ['frame', 'ink'] },
+      { id: 'band', name: 'Band', text: 'It leads from the score of a word to its share. It becomes wider or narrower on the way.', look: ['area', 'series-2'] },
     ],
     parts: [part('s1', 'cat', 0, 5, 4), part('s2', 'dog', 0, 5, 3), part('s3', 'horse', 0, 5, 1.5), part('s4', 'fish', 0, 5, 2.5)],
     state: { temperature: 1 },
@@ -361,12 +416,16 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Attention',
     tint: 'level-7',
     lessonId: 'lesson.shares-in-every-row',
+    line: 'Which words a word looks at',
+    what: 'To work out what a word means, attention collects information from the other words. A thicker line means more information.',
+    task: 'Choose “they” on the left. Then change the last word from “lazy” to “soft”. Who are “they” now?',
+    use: 'Attention is the main part of almost every modern chatbot, because it connects the words of a text.',
     hint: 'Tap a word on the left, or change the last word.',
-    how: [
-      'In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects.',
-      'A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded.',
-      'With “lazy” the word “they” means the cats, and with “soft” it means the sofas. Attention lets a model find this out from the other words. It needs several layers: first “they” collects information from the last word, and a later layer can then find what it means.',
-      'The scores here were made up for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words.',
+    names: [
+      { id: 'from', name: 'Left word', text: 'The word that collects information. Tap another word on the left to see where it looks.', look: ['area', 'ball'] },
+      { id: 'to', name: 'Right words', text: 'The same sentence again. These are the words that the chosen word collects information from.', look: ['frame', 'edge'] },
+      { id: 'line', name: 'Line', text: 'The thicker the line, the more information the chosen word collects from this word.', look: ['line', 'tint'] },
+      { id: 'share', name: 'Share', text: 'The part that comes from this word. All shares together make $1$. The scores behind them were made up for this example.', look: ['frame', 'ink'] },
     ],
     parts: [],
     state: { word: 4, ending: 0 },
@@ -389,11 +448,19 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Mini transformer',
     tint: 'lab-blue',
     lessonId: 'lesson.mini-transformer',
+    line: 'A tiny language model that predicts the next word',
+    what: 'A tiny language model. It reads the words at the top, calculates downwards, and predicts the next word at the bottom.',
+    task: 'Tap “Mia” at the top to change it to “Tom”. Which word does the model predict now?',
+    use: 'Chatbots are built in the same way, but with billions of trained numbers. The $146$ numbers here were chosen by hand.',
     hint: 'Tap a word at the bottom to add it, or a word at the top to change it.',
-    how: [
-      'This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows four words and the full stop, and reads three of them at most.',
-      'Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero or almost zero. The lines show how much each word collects from itself and from the words before it, in two heads.',
-      'The last word gives a score to each possible next word, and softmax turns the scores into chances. The numbers inside are not trained. They were chosen so that you can follow them. Large models work the same way, with billions of trained numbers.',
+    names: [
+      { id: 'plus', name: 'Filled square', text: 'A number above zero. The larger the square, the larger the number.', look: ['area', 'series-2'] },
+      { id: 'minus', name: 'Empty square', text: 'A number below zero. The larger the square, the further the number is from zero. No square means almost zero.', look: ['frame', 'series-1'] },
+      { id: 'numbers', name: 'Numbers', text: 'The model cannot read letters, so each word becomes a list of four numbers.', look: ['area', 'edge'] },
+      { id: 'head1', name: 'Blue lines', text: 'Attention, first head: how much each word collects from itself and from the words before it. Thicker means more.', look: ['line', 'tint'] },
+      { id: 'head2', name: 'Violet lines', text: 'Attention, second head: it does the same as the first one, but looks at the words in another way.', look: ['line', 'series-4'] },
+      { id: 'network', name: 'Network', text: 'A small neural network. It takes the numbers of each word and calculates new ones, for each word alone.', look: ['area', 'edge'] },
+      { id: 'chance', name: 'Chances', text: 'The last word gives every possible next word a probability. The highest bar is the most likely next word.', look: ['area', 'ball'] },
     ],
     parts: [],
     state: { ...withText(['Mia', 'calls']), stage: 4 },

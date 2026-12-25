@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { flush } from 'solid-js';
 import { expect, test, vi } from 'vitest';
 import type { MiniToken } from '../../src/contracts/curriculum.ts';
-import { applied, areaOf, bell, chancesOf, cubic, cubicSlope, descent, draws, DROPS, firstValues, INSTRUMENTS, inside, MOST_DROPS, sentenceOf, shadow, shares, table, valley, valleySlope, withText, wordShares } from '../../src/services/lab.ts';
+import { applied, areaOf, bell, chancesOf, cubic, cubicSlope, descent, draws, DROPS, firstValues, GROUPS, INSTRUMENTS, inside, MOST_DROPS, sentenceOf, shadow, shares, table, valley, valleySlope, withText, wordShares } from '../../src/services/lab.ts';
 import type { Values } from '../../src/services/math.ts';
 import { TOKENS } from '../../src/services/mini-transformer.ts';
 import { click, renderApp, text } from './render-app.tsx';
@@ -102,7 +102,8 @@ test('each instrument leads to a lesson of the course', () => {
 
 test('the Lab shows all instruments', () => {
   renderApp('/lab');
-  expect([...document.querySelectorAll('main li')].map(item => item.textContent)).toEqual(INSTRUMENTS.map(({ name }) => name));
+  expect([...document.querySelectorAll('main li')].map(item => item.textContent)).toEqual(INSTRUMENTS.map(({ name, line }) => name + line));
+  expect(GROUPS.flatMap(({ ids }) => ids)).toEqual(INSTRUMENTS.map(({ id }) => id));
   click('Slopes');
   expect(text('h1')).toBe('Slopes');
   click('Back to Lab');
@@ -135,6 +136,26 @@ for (const instrument of INSTRUMENTS) {
       }
     }
   });
+  test(`${instrument.name} says what it is, gives a task and names its parts`, () => {
+    renderApp(`/lab/${instrument.id}`);
+    const about = document.querySelector('[aria-label="Explanation"]')!;
+    expect([...about.querySelectorAll('h2')].map(title => title.textContent)).toEqual(['What it is', 'Try this', 'Where AI uses it', 'Parts of the picture']);
+    // They have to fit the same place on a phone.
+    for (const words of [instrument.what, instrument.task, instrument.use]) expect(words.replaceAll('$', '').length).toBeLessThanOrEqual(130);
+    for (const { name, text: words } of instrument.names) {
+      expect(words.replaceAll('$', '').length, name).toBeLessThanOrEqual(140);
+      [...about.querySelectorAll<HTMLButtonElement>('ul button')].find(button => button.textContent === name)!.click();
+      flush();
+      expect(text('[data-testid="lab-part"]')).toContain(`${name}.`);
+    }
+    // Whatever the drawing can be asked about has a name, and every name can be found.
+    const drawn = new Set([...document.querySelectorAll('[data-part]')].map(part => part.getAttribute('data-part')));
+    const known = new Set(instrument.names.map(({ id }) => id));
+    expect([...drawn].filter(id => !known.has(id!))).toEqual([]);
+    // These appear only after a move or a Play.
+    const later = ['start', 'place', 'move', 'ball'];
+    expect([...known].filter(id => !drawn.has(id) && !later.includes(id))).toEqual([]);
+  });
   test(`${instrument.name} says at most two short sentences`, () => {
     for (const values of [firstValues(instrument), ...(instrument.demo ?? []).map(state => ({ ...firstValues(instrument), ...state }))]) {
       const [result, about] = instrument.says(values);
@@ -160,12 +181,12 @@ test('the way to the next instrument goes through all of them', () => {
 test('a tap on a word changes the shares', () => {
   renderApp('/lab/attention');
   click('love');
-  expect(document.querySelector('[aria-pressed="true"]')?.textContent).toBe('love');
-  expect(text('[role="status"]')).toContain('“love” looks most at “Cats”');
+  expect(document.querySelector('[data-testid="lab-scene"] [aria-pressed="true"]')?.textContent).toBe('love');
+  expect(text('[data-testid="lab-status"]')).toContain('“love” looks most at “Cats”');
   click('they');
-  expect(text('[role="status"]')).toContain('“they” looks most at “Cats”');
+  expect(text('[data-testid="lab-status"]')).toContain('“they” looks most at “Cats”');
   click('Change “lazy” to “soft”');
-  expect(text('[role="status"]')).toContain('“they” looks most at “sofas”');
+  expect(text('[data-testid="lab-status"]')).toContain('“they” looks most at “sofas”');
 });
 
 test('a word at a time, the text grows, ends and starts again', () => {
@@ -179,13 +200,13 @@ test('a word at a time, the text grows, ends and starts again', () => {
   add('Tom');
   add('full stop');
   expect(text('[data-testid="lab-text"]')).toBe('“Mia calls Tom.”');
-  expect(text('[role="status"]')).toContain('The text is finished');
+  expect(text('[data-testid="lab-status"]')).toContain('The text is finished');
   add('Tom');
   expect(text('[data-testid="lab-text"]')).toBe('“Tom”');
   click('Change “Tom” to “Mia”, word 1');
   expect(text('[data-testid="lab-text"]')).toBe('“Mia”');
   click('Delete word');
-  expect(text('[role="status"]')).toContain('Tap a word');
+  expect(text('[data-testid="lab-status"]')).toContain('Tap a word');
   expect(withText([])).toEqual({ t1: 0, t2: 0, t3: 0, t4: 0 });
   vi.useRealTimers();
 });

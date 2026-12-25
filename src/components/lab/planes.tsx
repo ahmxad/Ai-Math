@@ -1,6 +1,6 @@
 import { For, Show } from 'solid-js';
 import { applied, INSTRUMENTS, shadow, table, type Table } from '../../services/lab.ts';
-import { BEHIND, Canvas, Grab, Knob, type SceneProps } from './kit.tsx';
+import { Canvas, Grab, Knob, Tag, type SceneProps } from './kit.tsx';
 
 type Point = readonly [number, number];
 
@@ -28,9 +28,9 @@ function gridPath({ at }: Ground, matrix: Table, reach: number) {
 }
 
 /** The knob sits at the tip, so the arrow stops at its edge. */
-function Beam(props: { readonly from: Point; readonly to: Point; readonly colour: string }) {
+function Beam(props: { readonly from: Point; readonly to: Point; readonly colour: string; readonly part: string }) {
   return (
-    <>
+    <g data-part={props.part}>
       <line
         x1={props.from[0]}
         y1={props.from[1]}
@@ -42,7 +42,7 @@ function Beam(props: { readonly from: Point; readonly to: Point; readonly colour
         stroke-linecap="round"
       />
       <line x1={props.from[0]} y1={props.from[1]} x2={props.to[0]} y2={props.to[1]} stroke={props.colour} stroke-width="5" stroke-linecap="round" />
-    </>
+    </g>
   );
 }
 
@@ -65,6 +65,12 @@ export function Vectors(props: SceneProps) {
     const length = Math.hypot(x, y) || 1;
     return [tip[0] + (x / length) * 10 - side * (y / length) * 27, tip[1] - (y / length) * 10 - side * (x / length) * 27];
   };
+  /** Beside the middle of the shadow, on the side where u is not. */
+  const under = (): Point => {
+    const long = Math.hypot(props.shown.vx!, props.shown.vy!) || 1;
+    const [x, y] = [props.shown.vx! / long, props.shown.vy! / long];
+    return [(zero()[0] + foot()[0]) / 2 + side() * y * 34, (zero()[1] + foot()[1]) / 2 + side() * x * 22];
+  };
   const side = () => (props.shown.vx! * props.shown.uy! - props.shown.vy! * props.shown.ux! >= 0 ? 1 : -1);
   return (
     <Canvas
@@ -73,12 +79,18 @@ export function Vectors(props: SceneProps) {
       back={
         <>
           <path d={gridPath(ground, SAME, 30)} stroke="var(--color-line)" />
-          <path d={`M0 ${zero()[1]}H${props.width + BEHIND}M${zero()[0]} ${-BEHIND}V${props.height + BEHIND}`} stroke="var(--color-edge)" stroke-width="1.5" />
+          <path d={`M0 ${zero()[1]}H${props.width}M${zero()[0]} 0V${props.height}`} stroke="var(--color-edge)" stroke-width="1.5" />
         </>
       }
       overlay={
         <>
+          <Show when={Math.hypot(foot()[0] - zero()[0], foot()[1] - zero()[1]) > 36}>
+            <Tag scene={props} part="shadow" x={under()[0]} y={under()[1]}>
+              shadow
+            </Tag>
+          </Show>
           <Grab
+            part="v"
             scene={props}
             x={ground.at(props.values.vx!, props.values.vy!)[0]}
             y={ground.at(props.values.vx!, props.values.vy!)[1]}
@@ -88,6 +100,7 @@ export function Vectors(props: SceneProps) {
             }}
           />
           <Grab
+            part="u"
             scene={props}
             x={ground.at(props.values.ux!, props.values.uy!)[0]}
             y={ground.at(props.values.ux!, props.values.uy!)[1]}
@@ -100,11 +113,11 @@ export function Vectors(props: SceneProps) {
       }
     >
       {/* The light that falls, and the shadow. */}
-      <polygon points={`${zero()} ${u()} ${foot()}`} fill="var(--color-ball)" opacity="0.14" />
-      <line x1={u()[0]} y1={u()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-way)" stroke-width="2" stroke-dasharray="5 6" />
-      <Beam from={zero()} to={v()} colour="var(--color-series-2)" />
-      <line x1={zero()[0]} y1={zero()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-ink)" stroke-width="9" opacity="0.85" data-testid="shadow" />
-      <Beam from={zero()} to={u()} colour="var(--color-series-1)" />
+      <polygon points={`${zero()} ${u()} ${foot()}`} fill="var(--color-ball)" opacity="0.14" data-part="light" />
+      <line x1={u()[0]} y1={u()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-way)" stroke-width="2" stroke-dasharray="5 6" data-part="light" />
+      <Beam part="v" from={zero()} to={v()} colour="var(--color-series-2)" />
+      <line x1={zero()[0]} y1={zero()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-ink)" stroke-width="9" opacity="0.85" data-testid="shadow" data-part="shadow" />
+      <Beam part="u" from={zero()} to={u()} colour="var(--color-series-1)" />
       <Show when={isSquare()}>
         <path d={corner()} fill="none" stroke="var(--color-ink)" stroke-width="2.5" data-testid="right-angle" />
       </Show>
@@ -147,10 +160,17 @@ export function Matrices(props: SceneProps) {
     const [[a, b], [c, d]] = now();
     const [sum, area] = [a * a + b * b + c * c + d * d, a * d - b * c];
     const least = Math.sqrt(Math.max(0, (sum - Math.sqrt(Math.max(0, sum * sum - 4 * area * area))) / 2));
-    const corner = Math.hypot(props.width / 2 + (props.width > 700 ? BEHIND : 0), props.height / 2) / ground.unit() + 1;
+    const corner = Math.hypot(props.width, props.height) / 2 / ground.unit() + 1;
     return Math.min(14, Math.ceil(corner / Math.max(least, 0.01)));
   };
   const tips = () => [ground.at(...applied(now(), 1, 0)), ground.at(...applied(now(), 0, 1))] as const;
+  /** The name of an arrow stands behind its tip. */
+  const beyond = (index: 0 | 1): Point => {
+    const [x, y] = tips()[index];
+    const [fromX, fromY] = ground.at(0, 0);
+    const long = Math.hypot(x - fromX, y - fromY) || 1;
+    return [x + ((x - fromX) / long) * 50, y + ((y - fromY) / long) * 28];
+  };
   const set = (x: 'a' | 'b', y: 'c' | 'd') => (px: number, py: number) => {
     const [toX, toY] = ground.back(px, py);
     props.onDrag?.({ [x]: toX, [y]: toY });
@@ -162,22 +182,33 @@ export function Matrices(props: SceneProps) {
       back={
         <>
           <path d={gridPath(ground, SAME, 16)} stroke="var(--color-line)" />
-          <polygon points={letter(SAME)} fill="none" stroke="var(--color-edge)" stroke-dasharray="4 4" stroke-width="1.5" />
+          <polygon points={letter(SAME)} fill="none" stroke="var(--color-edge)" stroke-dasharray="4 4" stroke-width="1.5" data-part="old" />
         </>
       }
       overlay={
         <>
-          <Grab scene={props} x={ground.at(props.values.b!, props.values.d!)[0]} y={ground.at(props.values.b!, props.values.d!)[1]} onDrag={set('b', 'd')} />
-          <Grab scene={props} x={ground.at(props.values.a!, props.values.c!)[0]} y={ground.at(props.values.a!, props.values.c!)[1]} onDrag={set('a', 'c')} />
+          <Show when={props.height > 240}>
+            <Tag scene={props} part="old" x={ground.at(0.95, 0)[0]} y={ground.at(0, 0)[1] + 16}>
+              before
+            </Tag>
+            <Tag scene={props} part="one" x={beyond(0)[0]} y={beyond(0)[1]}>
+              column 1
+            </Tag>
+            <Tag scene={props} part="two" x={beyond(1)[0]} y={beyond(1)[1]}>
+              column 2
+            </Tag>
+          </Show>
+          <Grab part="two" scene={props} x={ground.at(props.values.b!, props.values.d!)[0]} y={ground.at(props.values.b!, props.values.d!)[1]} onDrag={set('b', 'd')} />
+          <Grab part="one" scene={props} x={ground.at(props.values.a!, props.values.c!)[0]} y={ground.at(props.values.a!, props.values.c!)[1]} onDrag={set('a', 'c')} />
         </>
       }
     >
-      <path d={gridPath(ground, now(), seen())} stroke="var(--tint)" stroke-width="1.5" opacity="0.75" />
-      <polygon points={letter(now())} fill="var(--tint)" opacity="0.9" data-testid="letter" />
+      <path d={gridPath(ground, now(), seen())} stroke="var(--tint)" stroke-width="1.5" opacity="0.75" data-part="grid" />
+      <polygon points={letter(now())} fill="var(--tint)" opacity="0.9" data-testid="letter" data-part="letter" />
       <For each={tips()} keyed={false}>
         {(tip, index) => (
           <>
-            <Beam from={ground.at(0, 0)} to={tip()} colour={`var(--color-series-${index + 1})`} />
+            <Beam part={index ? 'two' : 'one'} from={ground.at(0, 0)} to={tip()} colour={`var(--color-series-${index + 1})`} />
             <Knob x={tip()[0]} y={tip()[1]} isFresh={props.isFresh} />
             {/* Arrow 1 and arrow 2, so that nobody has to tell them apart by colour. */}
             <Show when={!props.isTile}>

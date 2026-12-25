@@ -2,15 +2,15 @@ import { useNavigate, useParams } from '@solidjs/router';
 import { createEffect, createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import type { Component } from 'solid-js';
 import { Icon } from '../components/Icon.tsx';
+import { Look } from '../components/lab/Look.tsx';
 import { Distributions, GradientDescent, Slopes } from '../components/lab/curves.tsx';
 import type { SceneProps } from '../components/lab/kit.tsx';
 import { Matrices, Vectors } from '../components/lab/planes.tsx';
 import { Attention, Softmax, Transformer } from '../components/lab/words.tsx';
 import { RichText } from '../components/RichText.tsx';
-import { Sheet } from '../components/Sheet.tsx';
 import { Title } from '../components/Title.tsx';
 import { savedGraphics } from '../services/graphics.ts';
-import { firstValues, INSTRUMENTS, sentenceOf, textOf, withText, type Instrument, type InstrumentId, type Part } from '../services/lab.ts';
+import { firstValues, GROUPS, INSTRUMENTS, sentenceOf, textOf, withText, type Instrument, type InstrumentId, type Part } from '../services/lab.ts';
 import { links } from '../services/links.ts';
 import { formatNumber, type Values } from '../services/math.ts';
 import { speakText } from '../services/speech.ts';
@@ -30,36 +30,44 @@ const SCENES: Readonly<Record<InstrumentId, Component<SceneProps>>> = {
 };
 const tint = (instrument: Instrument) => ({ '--tint': `var(--color-${instrument.tint})` });
 
-/** All instruments at once, each with a picture of itself. */
+/** All instruments, two and two, each with a picture of itself. */
 export function Lab() {
   return (
-    <div class="first-screen -mb-8">
+    <>
       <Title page="Lab" />
-      <div class="mb-2 flex items-baseline gap-4 min-[23rem]:mb-3">
-        <h1 class="text-2xl min-[23rem]:text-title">Lab</h1>
-        <p class="text-base text-muted">Move each picture by hand.</p>
-      </div>
-      <ul class="grid flex-1 auto-rows-fr grid-cols-2 gap-2 min-[23rem]:gap-2.5 md:gap-4 lg:grid-cols-4">
-        <For each={INSTRUMENTS}>
-          {instrument => {
-            const Scene = SCENES[instrument.id];
-            const values = firstValues(instrument);
-            return (
-              <li class="flex">
-                <a href={links.instrument(instrument.id)} class="lab-tile" style={tint(instrument)}>
-                  <span class="relative min-h-14 flex-1 overflow-hidden">
-                    <Scene width={300} height={210} shown={values} values={values} isTile />
-                  </span>
-                  <span class="px-1.5 py-1 text-sm leading-tight font-semibold tracking-tight min-[23rem]:px-2.5 min-[23rem]:py-1.5 min-[23rem]:text-base">
-                    {instrument.name}
-                  </span>
-                </a>
-              </li>
-            );
-          }}
+      <h1 class="text-title">Lab</h1>
+      <p class="mt-1 text-base text-muted">Pictures that you move by hand, to see how the mathematics behaves.</p>
+      <div class="mt-3 grid gap-x-8 gap-y-5 md:mt-5 lg:grid-cols-2 lg:gap-y-7">
+        <For each={GROUPS}>
+          {group => (
+            <section>
+              <h2 class="text-lg">{group.name}</h2>
+              <ul class="mt-1.5 grid grid-cols-2 gap-2.5 md:gap-4">
+                <For each={INSTRUMENTS.filter(({ id }) => group.ids.includes(id))}>
+                  {instrument => {
+                    const Scene = SCENES[instrument.id];
+                    const values = firstValues(instrument);
+                    return (
+                      <li class="flex">
+                        <a href={links.instrument(instrument.id)} class="lab-tile" style={tint(instrument)}>
+                          <span class="relative aspect-3/2 overflow-hidden">
+                            <Scene width={300} height={200} shown={values} values={values} isTile />
+                          </span>
+                          <span class="block px-3 pt-2 pb-3 leading-snug">
+                            <span class="block font-semibold tracking-tight">{instrument.name}</span>
+                            <span class="block text-base leading-tight text-muted">{instrument.line}</span>
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  }}
+                </For>
+              </ul>
+            </section>
+          )}
         </For>
-      </ul>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -88,6 +96,16 @@ const SWIPE = 56;
 /** From which side the next instrument comes in. */
 let side: 'left' | 'right' | null = null;
 const [isExact, setExact] = createSignal(false);
+/** Pixels. Around a tap, a thin line is looked for in these places too. */
+const NEAR = [[0, 0], [0, -9], [9, 0], [0, 9], [-9, 0], [13, -13], [13, 13], [-13, 13], [-13, -13]] as const;
+
+type Topic = 'what' | 'task' | 'use' | 'parts';
+/** The same three for every instrument, in the same place. Then come the parts of its picture and its lesson. */
+const TOPICS = [
+  ['what', 'What it is'],
+  ['task', 'Try this'],
+  ['use', 'In AI'],
+] as const;
 
 function OneInstrument(props: { readonly instrument: Instrument }) {
   const { lessons } = useContext(CurriculumContext);
@@ -101,7 +119,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const [isHeld, setHeld] = createSignal(false);
   const [isFresh, setFresh] = createSignal(true);
   const [isPlaying, setPlaying] = createSignal(false);
-  const [isReading, setReading] = createSignal(false);
+  const [topic, setTopic] = createSignal<Topic>('what');
+  const [part, setPart] = createSignal<string | null>(null);
   const [room, setRoom] = createSignal({ width: 360, height: 380 });
   const [pull, setPull] = createSignal(0);
   // Both are read for every point of a curve, so they are worked out once for each change.
@@ -260,24 +279,48 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     side = step === 1 ? 'right' : 'left';
     navigate(links.instrument(beside(step).id), { replace: true });
   };
-  let begin: { readonly x: number; readonly y: number; readonly id: number } | null = null;
+  const choose = (next: Topic) => {
+    setTopic(next);
+    setPart(null);
+  };
+  const explain = (id: string) => {
+    const isOpen = part() === id;
+    setTopic('parts');
+    setPart(isOpen ? null : id);
+  };
+  const explained = () => props.instrument.names.find(({ id }) => id === part());
+  let begin: { readonly x: number; readonly y: number; readonly id: number; readonly isHandle: boolean } | null = null;
   const press = (event: PointerEvent) => {
     if (!props.instrument.play) halt();
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    if (!(event.target as Element).closest('[data-testid="drag-handle"], input, dialog')) begin = { x: event.clientX, y: event.clientY, id: event.pointerId };
-    else halt();
+    const target = event.target as Element;
+    if (target.closest('input, .lab-about, .lab-now')) return;
+    const isHandle = target.closest('[data-testid="drag-handle"]') !== null;
+    if (isHandle) halt();
+    begin = { x: event.clientX, y: event.clientY, id: event.pointerId, isHandle };
   };
   const follow = (event: PointerEvent) => {
-    if (begin?.id !== event.pointerId) return;
+    if (begin?.id !== event.pointerId || begin.isHandle) return;
     const way = event.clientX - begin.x;
     if (Math.abs(way) > 10 && Math.abs(way) > Math.abs(event.clientY - begin.y)) setPull(way * 0.5);
   };
   const release = (event: PointerEvent) => {
     if (begin?.id !== event.pointerId) return;
+    const { isHandle } = begin;
     const [x, y] = [event.clientX - begin.x, event.clientY - begin.y];
     begin = null;
     setPull(0);
-    if (event.type === 'pointerup' && Math.abs(x) > SWIPE && Math.abs(x) > 1.5 * Math.abs(y)) go(x < 0 ? 1 : -1);
+    if (event.type !== 'pointerup') return;
+    if (!isHandle && Math.abs(x) > SWIPE && Math.abs(x) > 1.5 * Math.abs(y)) go(x < 0 ? 1 : -1);
+    // A tap on a part of the picture. Buttons in the picture answer for themselves.
+    else if (Math.hypot(x, y) < 6 && !(event.target as Element).closest('button, a')) {
+      const found = NEAR.map(([dx, dy]) => document.elementsFromPoint(event.clientX + dx, event.clientY + dy).find(own => own.closest('.lab-picture [data-part]')))
+        .find(own => own)
+        ?.closest('[data-part]')
+        ?.getAttribute('data-part');
+      if (found) explain(found);
+      else if (part()) choose('what');
+    }
   };
 
   let picture!: HTMLDivElement;
@@ -310,20 +353,87 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
         <a href={links.lab} class="icon-button" aria-label="Back to Lab">
           <Icon name="back" />
         </a>
-        <h1 ref={element => (heading = element)} tabindex="-1" class="text-xl font-semibold">
+        <h1 ref={element => (heading = element)} tabindex="-1" class="flex-1 text-xl font-semibold">
           {props.instrument.name}
         </h1>
+        <nav aria-label="Instrument" class="flex">
+          <button type="button" class="icon-button" aria-label={`Previous: ${beside(-1).name}`} onClick={() => go(-1)}>
+            <span class="-scale-x-100">
+              <Icon name="right" />
+            </span>
+          </button>
+          <button type="button" class="icon-button" aria-label={`Next: ${beside(1).name}`} onClick={() => go(1)}>
+            <Icon name="right" />
+          </button>
+        </nav>
       </header>
       <main class={['lab-main', from && `lab-from-${from}`]} style={{ translate: `${pull()}px` }}>
-        <div ref={element => (picture = element)} class="lab-picture">
-          <Scene {...room()} shown={shown()} values={values()} isFresh={isFresh()} onMove={move} onDrag={drag} onDrop={drop} />
+        <section class="lab-about" aria-label="Explanation" data-topic={topic()}>
+          <div class="lab-topics">
+            <For each={TOPICS}>
+              {([id, name]) => (
+                <button type="button" class="lab-topic-button" aria-pressed={topic() === id ? 'true' : 'false'} onClick={() => choose(id)}>
+                  {name}
+                </button>
+              )}
+            </For>
+            <button type="button" class="lab-topic-button" aria-pressed={topic() === 'parts' ? 'true' : 'false'} onClick={() => choose('parts')}>
+              Parts
+            </button>
+            <Show when={lesson()}>
+              {own => (
+                <a href={links.lesson(own())} class="lab-topic-button" aria-label={`Open lesson: ${own().metadata.title}`}>
+                  Lesson
+                </a>
+              )}
+            </Show>
+          </div>
+          <Paragraph id="what" title="What it is" text={props.instrument.what} />
+          <Paragraph id="task" title="Try this" text={props.instrument.task} />
+          <Paragraph id="use" title="Where AI uses it" text={props.instrument.use} />
+          <div class="lab-topic" data-id="parts">
+            <h2>Parts of the picture</h2>
+            <ul class={['lab-names', { 'lab-names-away': part() !== null }]} aria-label="Parts of the picture">
+              <For each={props.instrument.names}>
+                {own => (
+                  <li>
+                    <button type="button" aria-pressed={part() === own.id ? 'true' : 'false'} onClick={() => explain(own.id)}>
+                      <Look look={own.look} />
+                      {own.name}
+                    </button>
+                  </li>
+                )}
+              </For>
+            </ul>
+            <p role="status" data-testid="lab-part">
+              <Show when={explained()} fallback={<span class="text-muted">Tap a name here or a part of the picture.</span>}>
+                {own => (
+                  <>
+                    <strong>{own().name}.</strong> <RichText text={own().text} />
+                  </>
+                )}
+              </Show>
+            </p>
+          </div>
+          <Show when={lesson()}>
+            {own => (
+              <a href={links.lesson(own())} class="button button-quiet lab-lesson">
+                Open lesson: {own().metadata.title}
+              </a>
+            )}
+          </Show>
+        </section>
+        <div ref={element => (picture = element)} class="lab-picture" data-testid="lab-scene">
+          {/* Everything else steps back while one part is explained. */}
+          <Show when={part()}>{id => <style>{`.lab-picture [data-part]:not([data-part='${id()}']) { opacity: 0.22; }`}</style>}</Show>
+          <Scene {...room()} shown={shown()} values={values()} isFresh={isFresh()} onMove={move} onDrag={drag} onDrop={drop} onExplain={explain} />
         </div>
-        <div class="lab-panel">
+        <div class="lab-now">
           {/* The words that are seen go along with the picture. A screen reader hears only the numbers at the end. */}
           <div class="lab-says" aria-hidden="true" data-testid="lab-words">
             <Words says={said()} hint={hint()} />
           </div>
-          <div role="status" class="sr-only">
+          <div role="status" class="sr-only" data-testid="lab-status">
             <Words
               says={props.instrument.says(settled())}
               hint={isFresh() ? `${props.instrument.hint}${props.instrument.parts.length > 0 ? ' To set exact values, use Numbers.' : ''}` : undefined}
@@ -336,51 +446,25 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
             onPlay={() => (isPlaying() ? halt() : (setFresh(false), play()))}
             onMove={move}
           />
-          <nav aria-label="Instrument" class="lab-bar">
-            <button type="button" class="icon-button" aria-label={`Previous: ${beside(-1).name}`} onClick={() => go(-1)}>
-              <span class="-scale-x-100">
-                <Icon name="right" />
-              </span>
-            </button>
-            <Show when={props.instrument.parts.length > 0}>
-              <button type="button" class="lab-quiet" aria-expanded={isExact() ? 'true' : 'false'} onClick={() => setExact(before => !before)}>
-                Numbers
-              </button>
-            </Show>
-            <button type="button" class="lab-quiet" onClick={() => setReading(true)}>
-              How it works
-            </button>
-            <button type="button" class="icon-button" aria-label={`Next: ${beside(1).name}`} onClick={() => go(1)}>
-              <Icon name="right" />
-            </button>
-          </nav>
           <Show when={props.instrument.parts.length > 0 && isExact()}>
-            <div class="grid grid-cols-2 gap-x-3 px-3" role="group" aria-label="Exact numbers">
+            <div class="lab-exact" role="group" aria-label="Exact numbers">
               <For each={props.instrument.parts}>{part => <Stepper part={part} value={values()[part.id]!} onMove={move} />}</For>
             </div>
           </Show>
         </div>
       </main>
-      <Show when={isReading()}>
-        <Sheet title="How it works" onClose={() => setReading(false)}>
-          <div class="grid gap-3">
-            <For each={props.instrument.how}>
-              {paragraph => (
-                <p>
-                  <RichText text={paragraph} />
-                </p>
-              )}
-            </For>
-            <Show when={lesson()}>
-              {own => (
-                <a href={links.lesson(own())} class="button button-quiet mt-1">
-                  Open lesson: {own().metadata.title}
-                </a>
-              )}
-            </Show>
-          </div>
-        </Sheet>
-      </Show>
+    </div>
+  );
+}
+
+/** On a phone one of them is open at a time. On a wide screen all of them stand below each other. */
+function Paragraph(props: { readonly id: Topic; readonly title: string; readonly text: string }) {
+  return (
+    <div class="lab-topic" data-id={props.id}>
+      <h2>{props.title}</h2>
+      <p>
+        <RichText text={props.text} />
+      </p>
     </div>
   );
 }
@@ -454,6 +538,11 @@ function Controls(props: {
           onClick={() => props.onMove(withText(text().slice(0, -1)))}
         >
           Delete word
+        </button>
+      </Show>
+      <Show when={props.instrument.parts.length > 0}>
+        <button type="button" class="lab-quiet" aria-expanded={isExact() ? 'true' : 'false'} onClick={() => setExact(before => !before)}>
+          Numbers
         </button>
       </Show>
     </div>

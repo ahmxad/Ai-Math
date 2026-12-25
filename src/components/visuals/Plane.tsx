@@ -59,11 +59,14 @@ export function DragHandle(props: {
   readonly top: number;
   readonly onDrag: (event: PointerEvent) => void;
   readonly onDrop?: () => void;
+  /** What a tap on it is about. */
+  readonly part?: string | undefined;
 }) {
   return (
     <div
       aria-hidden="true"
       data-testid="drag-handle"
+      data-part={props.part}
       class="absolute size-12 -translate-1/2 cursor-grab touch-none rounded-full active:cursor-grabbing"
       style={{ left: `${props.left}%`, top: `${props.top}%` }}
       onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
