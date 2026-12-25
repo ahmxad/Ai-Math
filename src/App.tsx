@@ -10,6 +10,7 @@ import { Goals } from './pages/Goals.tsx';
 import { Home } from './pages/Home.tsx';
 import { IdeaMap } from './pages/IdeaMap.tsx';
 import { Install } from './pages/Install.tsx';
+import { Lab } from './pages/Lab.tsx';
 import { LessonPage } from './pages/LessonPage.tsx';
 import { Mistakes } from './pages/Mistakes.tsx';
 import { NotFound } from './pages/NotFound.tsx';
@@ -56,6 +57,8 @@ export function createApp(history?: RouterHistory) {
           { path: '/course/:level/:part/:lesson', component: About },
           { path: '/practice', component: Practice },
           { path: '/practice/mistakes', component: Mistakes },
+          { path: '/lab', component: Lab },
+          { path: '/lab/:instrument', component: Lab },
           { path: '/search', component: Search },
           { path: '/book', component: Book },
           { path: '/book/:level', component: Chapter },

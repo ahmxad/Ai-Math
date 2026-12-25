@@ -24,6 +24,8 @@ export const links = {
   mistakes: `${base}/practice/mistakes`,
   /** A round of questions that were wrong before. */
   repeat: `${base}/repeat`,
+  lab: `${base}/lab`,
+  instrument: (id: string) => `${base}/lab/${id}`,
   search: `${base}/search`,
   book: `${base}/book`,
   papers: `${base}/papers`,

@@ -45,10 +45,11 @@ export function Shell(props: { readonly children?: JSX.Element }) {
       </header>
       <UpdateNotice />
       <main class="flex flex-1 flex-col px-5 pt-2 pb-10">{props.children}</main>
-      <nav aria-label="Main" class="sticky bottom-0 z-10 grid grid-cols-4 bg-surface pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Main" class="sticky bottom-0 z-10 grid grid-cols-5 bg-surface pb-[env(safe-area-inset-bottom)]">
         <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
         <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
         <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
+        <Tab href={links.lab} icon="lab" label="Lab" isOn={isIn(links.lab)} />
         <Tab href={links.symbols} icon="book" label="Library" isOn={isIn(links.symbols, links.book, links.papers)} />
       </nav>
     </div>

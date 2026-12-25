@@ -11,6 +11,7 @@ const ICONS = {
   practice: { line: 'M4 11V8l3-3h9M13 2l3 3-3 3M20 13v3l-3 3H8M11 22l-3-3 3-3', pane: 'M12 8.5l3.5 3.5-3.5 3.5L8.5 12z' },
   book: { line: 'M12 6L4 4v14l8 2 8-2V4zM12 6v14', pane: 'M12 6l8-2v14l-8 2z' },
   symbols: { line: 'M18 4H6l7 8-7 8h12', pane: 'M6 4h12l-3 3H8.6z' },
+  lab: { line: 'M8.5 3h7M10 3v6L4 21h16L14 9V3', pane: 'M7 15h10l3 6H4z' },
   goal: { line: 'M6 21V3M6 4h13l-4 4 4 4H6', pane: 'M6 4h13l-4 4 4 4H6z' },
   map: { line: 'M12 2l3 3-3 3-3-3zM6 16l3 3-3 3-3-3zM18 16l3 3-3 3-3-3zM12 8v4M6 16v-4h12v4', pane: 'M12 2l3 3-3 3-3-3z' },
   mistake: { line: 'M4 4h11l5 5v11H4zM9 10.5l6 6M15 10.5l-6 6', pane: 'M15 4l5 5h-5z' },

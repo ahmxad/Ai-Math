@@ -1,5 +1,6 @@
 import type { LessonId, SymbolEntry } from '../contracts/curriculum.ts';
 import type { Curriculum } from './content.ts';
+import { INSTRUMENTS } from './lab.ts';
 import { links } from './links.ts';
 
 /** Symbols whose name, spoken form or LaTeX contains these letters. Without any, all of them. */
@@ -35,6 +36,7 @@ const PAGES = [
   ['Placement test', 'find start skip level know already', links.placement],
   ['Install app', 'put phone offline home screen', links.install],
   ['All lessons', 'list course map overview', links.allLessons],
+  ...INSTRUMENTS.map(({ id, name }) => [`Lab: ${name}`, 'play instrument try interactive', links.instrument(id)] as const),
 ] as const;
 const EMPTY = new Set('a the of is what to in does mean symbol with an and how do i work works'.split(' '));
 /** Signs that somebody can type or paste, as the words that their symbols are found by. */
