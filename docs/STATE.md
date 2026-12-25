@@ -6,29 +6,25 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage 5C is reworked after the first judgement of the user, and waits for the second.** The user approved the direction and asked for a readable formula, new texts, three lessons in a new style and six
-  repairs. All of it is done on the branch `stage-5c`, not merged. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). Every changed text, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). The three lessons,
-  old and new: [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.md). The reasons: the section "Stage 5C" in [DECISIONS.md](DECISIONS.md).
-- **Next action, in this order:**
-  1. The user judges the look, the texts and the three lessons. **Their feedback comes before everything else.**
-  2. If they approve the style of the lessons, ask how the other 175 should follow. Do not change them before.
-  3. Tick 5C in PLAN.md and merge into local `main`, only after the approval.
-  4. Stage 5D is **not approved**. Ask, then wait.
-- **Branches:** `stage-5b` and `stage-5c` are on GitHub as a backup, with the user's permission, `stage-5c` with the whole rework since 2026-12-25. Neither is merged. `main` ends with stage 5A (`bd1edde`).
+- **Stage 5C is approved and finished** (2026-12-25): the look, the interface text and the style of the three lessons. The small fixes of the user are done: Today with one sentence and one button, the large
+  formula, "Reset progress", the profile icon, the results of a level, and shorter screens in the three lessons. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). The reasons: "Stage 5C" and
+  "Small fixes" in [DECISIONS.md](DECISIONS.md).
+- **Next action:** stage 5D, **part 1** is approved: the whole app except the texts of the lessons. It is on the branch `stage-5d`. After its report, stop.
+- **Part 2, the other 175 lessons in the new style, is not approved.** Do not change them before.
+- **Branches:** `main` and `stage-5c` were pushed on 2026-12-25 with the user's permission, `stage-5b` before that. Nothing is deployed.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
-- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1840 steps. Six
+- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1845 steps. Six
   goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows it since 5C, without the Lab and the page of goals. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
 - **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
-- **On GitHub:** `main` up to `9e8f943`, `authoring-tools` at `c93ebb3`, and the two backup branches above. `main` after `9e8f943` is only here
-  until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the
+- **`authoring-tools`:** on GitHub at `c93ebb3`. `authoring-tools-clean` is the local name of what is there. The local branch `authoring-tools` has the
   same files, with 65 MB of screenshots in its history: never push it.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
   read something in the form it has now. So the beginner comes last, after solver and examiner are done.
-- **Feedback comes first:** the user tests three lessons on a phone. Their findings go before everything else.
+- **Feedback comes first:** findings of the user go before everything else.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
 - **Work that is not in `main`:** the branch `authoring-tools`, with the scripts that write the lessons from a
@@ -83,7 +79,7 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 | First load, Today, course, level, unit, lesson, end, search, plain list | Built, with new texts |
 | Practice, Progress, Settings, Library | Rearranged: cards, summaries by level, a small formula on Practice and Search |
 | Sums of products as light and shadow | Built, 20 questions |
-| Judgement of the user | The direction is approved. The rework is finished, and the user has not judged it yet |
+| Judgement of the user | Approved on 2026-12-25, with small fixes, which are done |
 
 **Checks of the last version of the code, `f313c48`, on 2026-12-25, all on the laptop.** Only documents changed after it.
 
@@ -141,7 +137,7 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 11. Close up, the painted and the live glass still differ a little in texture, not in brightness. The numbers are in [design/LIGHT.md](design/LIGHT.md).
 12. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
 
-**For the user to decide:** night is the default, and Simple keeps all 1840 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
+**For the user to decide:** night is the default, and Simple keeps all 1845 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
 **The laptop is the place for browser tests now.** On 2026-12-25 the Linux machine of the phone stopped answering twice, each time when browsers ran in it. The full check without Lean ran there without
 trouble. A second copy of the project, `git worktree add --detach ~/.cache/ai-math-e2e`, lets tests run while the first one is being changed.

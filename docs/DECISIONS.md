@@ -270,3 +270,15 @@ Decided while the user slept, always the braver choice that can be undone. All o
 - **The Graphics setting "Still" is called "No motion".** The code and the documents keep the short name.
 - **The level is still called "Chance"**, although a reviewer (AI) asked for "Probability": all lessons use the word chance, and the first unit of the level is called Probability.
 - **The texts of the symbol help are unchanged.** They belong to lessons, and the user opened only three of them.
+
+## Small fixes after the approval of 5C, 2026-12-25
+
+- **Today is one sentence and one button.** What it said before has a place elsewhere: the goal of the lesson on the page of the lesson, reviews in Practice, the text about the formula on `/formula`. The
+  notice about AI assistance stands where a new learner chooses how to start, and in Settings.
+- **The number on the tab Practice is one round, 12 at most.** A larger number would look like a debt.
+- **`/formula` is a page and not a dialog**, so that the back button of the phone closes it. The glass turns under a finger, so a tap that moved more than 8 pixels opens nothing.
+- **A reset saves an empty progress instead of deleting the database.** A second tab can go on working. That tab gets a message (`BroadcastChannel`) and forgets what it holds, above all answers that
+  could not be saved before. A lesson that is open there goes on, and what is finished after the reset counts from zero.
+- **The word RESET must be typed in capitals, exactly.** The first focus is on Cancel, and Enter in the field does nothing.
+- **Theme and graphics stay after a reset**, because they belong to the device and not to the learning.
+- **A new step takes a new id, and the first half keeps the old one**, so saved answers still fit.

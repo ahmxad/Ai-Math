@@ -61,35 +61,51 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | Level …, all … lessons |
 | *new* | Start lesson |
 
+### Formula
+
+`src/pages/Formula.tsx`
+
+| Old | New |
+|---|---|
+| *new* | Attention formula |
+| *new* | Close formula |
+| *new* | The attention formula: softmax of Q times K transposed, divided by the root of d k. All of that times V. … of … lessons are finished and lit. |
+| *new* | Attention |
+| *new* | AI models that write text, such as ChatGPT, use this formula to calculate how much each word depends on the other words. Tap a part to enlarge it. |
+| *new* | The |
+| *new* | Open level: … |
+| *new* | Parts of the formula |
+
 ### Today
 
 `src/pages/Home.tsx`
 
 | Old | New |
 |---|---|
-| …. It says: Q times K with its rows made into columns, divided by the root of d k. Softmax of all that, then times V. | The attention formula: softmax of Q times K transposed, divided by the root of d k. All of that times V. … |
-| The whole formula of glass, lit | All of it is lit. |
-| A formula made of many small pieces of glass. … of … lessons are lit | … of … lessons are finished and lit. |
-| You lit all of it | Course finished |
+| …. It says: Q times K with its rows made into columns, divided by the root of d k. Softmax of all that, then times V. | *deleted* |
+| The whole formula of glass, lit | *deleted* |
+| A formula made of many small pieces of glass. … of … lessons are lit | *deleted* |
+| You lit all of it | *deleted* |
 | You have finished every lesson. Now open a paper that interests you. | *deleted* |
 | Fly through what you know | Open course |
-| The maths behind AI, from zero | Learn the maths behind AI |
+| The maths behind AI, from zero | *deleted* |
 | Each step lights a piece of glass. You do not need to understand the picture yet. At the end you can read it. | You will learn to read this formula. |
-| Your next lesson | …, lesson … of … |
-| The first lesson: | First lesson: … |
+| Your next lesson | *deleted* |
+| The first lesson: | *deleted* |
 | about … minutes | *deleted* |
 | I know some maths already | Take placement test |
-| Repeat … … | Start review |
+| Repeat … … | *deleted* |
 | Keep it fresh, in about three minutes | *deleted* |
-| Together the pieces are one formula. It is at the heart of ChatGPT and of most other AI that writes text. | It is called attention. AI models that write text, such as ChatGPT, use it to calculate how much each word depends on the other words. The course starts with whole numbers, so you do not need any maths to begin. |
-| Back to where I am | Show my progress |
-| Show me the finished picture | Show finished formula |
+| Together the pieces are one formula. It is at the heart of ChatGPT and of most other AI that writes text. | *deleted* |
+| Back to where I am | *deleted* |
+| Show me the finished picture | *deleted* |
 | No maths needed to start. This course was made with AI assistance. Software checks the calculations, but mistakes are possible. | This course was made with AI assistance. Software checks the calculations, but mistakes are possible. |
 | *new* | You can now read the whole formula. |
-| *new* | This level explains …. |
-| *new* | Start lesson |
-| *new* | About the formula |
-| *new* | You will learn to …. |
+| *new* | Welcome back |
+| *new* | Open the attention formula: softmax of Q times K transposed, divided by the root of d k. All of that times V. … of … lessons are finished and lit. |
+| *new* | Starting point |
+| *new* | The course starts with whole numbers. If you know some maths, a short test finds a later lesson to start with. |
+| *new* | Start from beginning |
 
 ### Install app
 
@@ -104,7 +120,7 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Put the app on your phone | Install app |
 | You have opened the app from its icon. There is nothing left to do. | The app is installed on this device. |
 | Then it opens like any other app, also without the internet. It costs nothing and needs no store. | The installed app opens from your Home Screen and works offline. It is free, and you do not need an app store. |
-| On an iPhone, the app on the Home Screen keeps its own progress. It does not see what you did in Safari. If you have finished lessons already, save a backup file first, and restore it in the new app. Both are in the settings . | On iPhone, the installed app and Safari store your progress separately. If you have finished lessons in Safari, save a backup first, and then restore it in the installed app. You can do both in Settings . |
+| On an iPhone, the app on the Home Screen keeps its own progress. It does not see what you did in Safari. If you have finished lessons already, save a backup file first, and restore it in the new app. Both are in the settings . | On iPhone, the installed app and Safari store your progress separately. If you have finished lessons in Safari, download a backup first, and then restore it in the installed app. You can do both in Settings . |
 | It is worth the minute: Safari can delete the progress of a page that you have not opened for a week. An app on the Home Screen is not part of that rule. | Safari can delete your progress if you do not open the page for seven days. This does not apply to the installed app. |
 
 ### Lesson: start and end
@@ -253,17 +269,21 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | Find my start with a short test | Take placement test |
 | Suggest the first lesson again | Start from beginning |
 | Your progress | Progress |
-| …. Progress is kept only on this device, and a browser may delete it, for example when space runs out. A backup file keeps it safe and moves it to another device. | Your progress is saved only on this device, and the browser can delete it, for example when storage is full. Save a backup to keep your progress safe or to move it to another device. |
-| Save a backup file | Save backup |
+| …. Progress is kept only on this device, and a browser may delete it, for example when space runs out. A backup file keeps it safe and moves it to another device. | Your progress is saved only on this device, and the browser can delete it, for example when storage is full. Download a backup to keep your progress safe or to move it to another device. |
+| Save a backup file | *deleted* |
 | Restore from a backup file | Restore backup |
 | The backup has . Using it replaces the progress on this device, which has . | The backup will replace the progress on this device. |
 | Replace with the backup | Replace progress |
 | Keep what I have | Cancel |
-| This device is almost out of space. Save a backup file now. | Storage on this device is almost full. Save a backup now. |
+| This device is almost out of space. Save a backup file now. | Storage on this device is almost full. Download a backup now. |
 | This browser has agreed to keep your progress unless you delete it yourself. | This browser will not delete your progress automatically. |
 | *new* | Backup |
+| *new* | Download backup |
 | *new* | Backup: |
 | *new* | This device: |
+| *new* | Reset progress |
+| *new* | Delete all progress on this device and start again. |
+| *new* | Your progress was deleted. |
 
 ### Library: Symbols
 
@@ -289,6 +309,25 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | The course could not be loaded. The connection may be slow, or this device may be full. | The course could not be downloaded. Check your connection and your free storage. |
 | Still coming. It is only slow this first time. | The download is taking longer than usual. |
 | Nothing has arrived for a while. | The download has stopped. |
+
+### Finished Formula
+
+`src/components/FinishedFormula.tsx`
+
+| Old | New |
+|---|---|
+| *new* | Show my progress |
+| *new* | Show finished formula |
+
+### Icon
+
+`src/components/Icon.tsx`
+
+| Old | New |
+|---|---|
+| M12 3l3.5 2v4L12 12 8.5 9V5zM4 21l2-6 6-1 6 1 2 6z | *deleted* |
+| *new* | M10 3h4l2.5 2.5v4L14 12h-4L7.5 9.5v-4zM3 21v-2l3.5-3.5h11L21 19v2 |
+| *new* | M10 3h4l2.5 2.5v4L14 12h-4L7.5 9.5v-4zM3 21v-2l3.5-3.5h11L21 19v2z |
 
 ### Lesson loading
 
@@ -319,6 +358,29 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 |---|---|
 | Book | Summaries |
 
+### Reset Progress
+
+`src/components/ResetProgress.tsx`
+
+| Old | New |
+|---|---|
+| *new* | Reset progress |
+| *new* | This will be deleted |
+| *new* | … and all your answers |
+| *new* | finished lesson |
+| *new* | …, … of learning and … |
+| *new* | Your review dates and your starting point |
+| *new* | This will stay |
+| *new* | All lessons, also offline |
+| *new* | Your settings for appearance and graphics |
+| *new* | Backups that you have downloaded |
+| *new* | You cannot undo this. With a backup, you can restore your progress later. |
+| *new* | Download backup |
+| *new* | The download has started. Check that the file is there. |
+| *new* | Type … to confirm |
+| *new* | Your progress could not be deleted. Nothing has changed. Try again. |
+| *new* | Cancel |
+
 ### Messages about saving
 
 `src/components/SaveNotice.tsx`
@@ -334,7 +396,9 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 
 | Old | New |
 |---|---|
-| You | Progress |
+| You | *deleted* |
+| *new* | Progress |
+| *new* | … … due |
 
 ### Symbol help
 
@@ -443,6 +507,14 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 |---|---|
 | The shadows go …. There they end. | The sum goes …. |
 | …: the shadow goes to …. Now …. | … goes to …. Now add …. |
+
+### links
+
+`src/services/links.ts`
+
+| Old | New |
+|---|---|
+| *new* | …/formula |
 
 ### Search results
 

@@ -5,7 +5,7 @@ know about it. How it was found: [DIRECTIONS.md](DIRECTIONS.md). What the app mu
 
 ## The idea
 
-**Understanding is standing in the right place.** Every step of the course is one piece of coloured glass in the air, 1840 in all. From most places their shadow is dust. From
+**Understanding is standing in the right place.** Every step of the course is one piece of coloured glass in the air, 1845 in all. From most places their shadow is dust. From
 one place it is a formula. The learner holds the lamp.
 
 The mathematics behind it is **projection**: the dot product is the length of a shadow, and the same idea carries vectors, matrices, mean and spread, correlation, the slope in a direction and attention.

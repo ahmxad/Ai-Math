@@ -1,7 +1,7 @@
 # Three lessons, old and new
 
 The explanations and the feedback of three lessons in the style of [WRITING-STYLE.md](WRITING-STYLE.md), next to the text from commit `386d75d`.
-Numbers, answers and ids are the same. Rows without a change are left out. No other lesson was changed.
+Numbers, answers and the ids from before are the same. Long screens were split: a step without an old text is the second half of the one before it. Rows without a change are left out. No other lesson was changed.
 
 ## Level 0: Steps to the right
 
@@ -32,7 +32,7 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | | Old | New |
 |---|---|---|
 | Heading | A short way to write a walk | The plus sign |
-| Text | You start at $3$, go $2$ steps to the right, and stop at $5$.<br><br>The walk is written below. The sign $+$ is called plus. It says: go right.<br><br>Read it aloud: three plus two. | The picture shows a walk that starts at $3$ and goes $2$ steps to the right, so it ends at $5$.<br><br>To write this walk in a short way, we use the sign $+$, which is called plus. The number before it is the start, and the number after it says how many steps to go to the right.<br><br>Read it aloud as “three plus two”. |
+| Text | You start at $3$, go $2$ steps to the right, and stop at $5$.<br><br>The walk is written below. The sign $+$ is called plus. It says: go right.<br><br>Read it aloud: three plus two. | The picture shows a walk that starts at $3$ and goes $2$ steps to the right, so it ends at $5$.<br><br>We write this walk with the sign $+$, which is called plus. The number before it is the start, and the number after it says how many steps to go to the right.<br><br>Read it aloud as “three plus two”. |
 
 ### Step 4
 
@@ -125,7 +125,7 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | | Old | New |
 |---|---|---|
 | Heading | How a computer stores a picture | How a computer stores a photo |
-| Text | A computer stores a picture as many small points. In a photo without colours, each point has one number for its brightness. $0$ is black, and a larger number is brighter.<br><br>To make a dark picture brighter, a program adds the same number to every point. Here one point goes from $2$ to $6$: that is $2 + 4$. These numbers are made up. | A computer stores a photo as many small points. In a black-and-white photo, each point is one number that says how bright the point is. Black is $0$, and brighter points have larger numbers.<br><br>To make a dark photo brighter, a program can add the same number to every point. In this made-up example, the program adds $4$ to every point, so a point with the number $2$ now has the number $6$. |
+| Text | A computer stores a picture as many small points. In a photo without colours, each point has one number for its brightness. $0$ is black, and a larger number is brighter.<br><br>To make a dark picture brighter, a program adds the same number to every point. Here one point goes from $2$ to $6$: that is $2 + 4$. These numbers are made up. | A computer stores a photo as many small points. In a black-and-white photo, each point is one number that says how bright it is. Black is $0$, and brighter points have larger numbers.<br><br>To make a dark photo brighter, a program can add the same number to every point. In this made-up example it adds $4$, so a point with the number $2$ now has the number $6$. |
 
 ### Lesson page and end
 
@@ -150,7 +150,7 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | | Old | New |
 |---|---|---|
 | Heading | The dot between two lists | The dot product |
-| Text | Papers write a dot between the two lists. It is called the dot product. Read it aloud: u dot v.<br><br>Between two numbers the dot means times. Between two lists it means: multiply place by place, then add up.<br><br>The result is one number. Both lists need the same number of entries. | This calculation is so common that it has its own name and sign. It is called the dot product, and it is written as a dot between the two lists. Read $u \cdot v$ as “u dot v”.<br><br>To calculate it, multiply the entries at the same place and then add all the products. Between two single numbers, the dot still means times.<br><br>Both lists must have the same number of entries. The result is always one number. |
+| Text | Papers write a dot between the two lists. It is called the dot product. Read it aloud: u dot v.<br><br>Between two numbers the dot means times. Between two lists it means: multiply place by place, then add up.<br><br>The result is one number. Both lists need the same number of entries. | This calculation is called the dot product, and it is written as a dot between the two lists. Read $u \cdot v$ as “u dot v”.<br><br>To calculate it, multiply the entries at the same place and then add all the products. Between two single numbers, the dot still means times.<br><br>Both lists must have the same number of entries. The result is always one number. |
 
 ### Step 3
 
@@ -191,7 +191,7 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | | Old | New |
 |---|---|---|
 | Heading | A shorter neuron | A neuron as a dot product |
-| Text | You know the weighted sum of a neuron: $\sum_i w_i x_i$. That is exactly the dot product of the two lists.<br><br>So a whole neuron fits into a few signs: the dot product, plus the bias.<br><br>The order does not matter: $w \cdot x$ and $x \cdot w$ are the same number. | You know the weighted sum of a neuron, $\sum_i w_i x_i$. Each input is multiplied by its own weight, and then the products are added. This is exactly the dot product of the weights and the inputs.<br><br>With the numbers in the picture, it is $8 + 5 + 0 = 13$. Papers write the weighted sum with its bias as $w \cdot x + b$. A function such as ReLU may follow.<br><br>The order of the lists does not matter, because $w \cdot x$ and $x \cdot w$ have the same products. |
+| Text | You know the weighted sum of a neuron: $\sum_i w_i x_i$. That is exactly the dot product of the two lists.<br><br>So a whole neuron fits into a few signs: the dot product, plus the bias.<br><br>The order does not matter: $w \cdot x$ and $x \cdot w$ are the same number. | You know the weighted sum of a neuron, $\sum_i w_i x_i$. Each input is multiplied by its own weight, and then the products are added. This is exactly the dot product of the weights and the inputs.<br><br>With the numbers in the picture, it is $8 + 5 + 0 = 13$. Papers write the weighted sum with its bias as $w \cdot x + b$.<br><br>The order does not matter, because $w \cdot x$ and $x \cdot w$ have the same products. |
 
 ### Step 6
 
@@ -213,31 +213,59 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 
 | | Old | New |
 |---|---|---|
-| Heading | Why it measures a match | The dot product as a score |
-| Text | Each list has two places: action and jokes. The person likes action, $2$, and does not like jokes, $-1$. Film A has much action, film B has many jokes.<br><br>If someone likes what a film has, the product is above zero. If they do not like it, the product is below zero. The sum weighs both.<br><br>Film A gets $6 - 1 = 5$, film B gets $2 - 3 = -1$. So film A is the better match. | We want to know which film fits a person better. Each list has one entry for action and one for jokes. This person likes action, so the first entry is $2$. The second entry is $-1$, because the person does not like jokes. Film A has a lot of action, and film B has a lot of jokes.<br><br>The dot product of the person’s list and a film’s list is the score of the film. When a film has what the person likes, the product at that place is above zero and raises the score. When it has what the person does not like, the product is below zero and lowers the score.<br><br>Film A gets $2 \cdot 3 - 1 \cdot 1 = 5$, and film B gets $2 \cdot 1 - 1 \cdot 3 = -1$. The higher score means that film A fits this person better. |
+| Heading | Why it measures a match | A person and two films |
+| Text | Each list has two places: action and jokes. The person likes action, $2$, and does not like jokes, $-1$. Film A has much action, film B has many jokes.<br><br>If someone likes what a film has, the product is above zero. If they do not like it, the product is below zero. The sum weighs both.<br><br>Film A gets $6 - 1 = 5$, film B gets $2 - 3 = -1$. So film A is the better match. | We want to know which film fits a person better. Each list has one entry for action and one for jokes.<br><br>This person likes action, so the first entry is $2$. The second entry is $-1$, because the person does not like jokes.<br><br>Film A has a lot of action, and film B has a lot of jokes. |
 
 ### Step 8
+
+| | Old | New |
+|---|---|---|
+| Heading | *new* | The dot product as a score |
+| Text | *new* | The score of a film is the dot product of the person’s list and the film’s list.<br><br>When a film has what the person likes, the product at that place is above zero and raises the score. When it has what the person does not like, the product is below zero and lowers it.<br><br>Film A gets $2 \cdot 3 - 1 \cdot 1 = 5$, and film B gets $2 \cdot 1 - 1 \cdot 3 = -1$, so film A fits this person better. |
+| id | *new* | step.match-score |
+| type | *new* | story |
+| visual kind | *new* | matrix-grid |
+| visual altText | *new* | Three lists for action and jokes. The person is 2, minus 1. Film A is 3, 1. Film B is 1, 3. |
+| visual matrices 1 label | *new* | person |
+| visual matrices 2 label | *new* | film A |
+| visual matrices 3 label | *new* | film B |
+
+### Step 9
 
 | | Old | New |
 |---|---|---|
 | choices none feedback explanation | Its score is $0 + 12$, so $12$. | The score of this film is $0 + 12 = 12$, and another film gets more. |
 | choices none feedback hint | How much do the jokes count for this person? | The number of jokes counts as well. Calculate the score of each film and compare. |
 | choices both feedback explanation | Its score is $-18 + 27$, so $9$. | The score of this film is $-18 + 27 = 9$, and other films get more. |
-| choices both feedback misconception | You may have overlooked the minus sign, or looked only at the jokes. | You may have looked only at the jokes. |
+| choices both feedback misconception | You may have overlooked the minus sign, or looked only at the jokes. | If you overlook the minus sign of $-2$, you get $18 + 27 = 45$, which looks like the highest score. |
 | choices both feedback hint | Much action counts against this film. | This person does not like action, so a lot of action lowers the score. |
 | choices jokes feedback explanation | Its score is $-14 + 24$, so $10$. | The score of this film is $-14 + 24 = 10$, and other films get more. |
 | choices jokes feedback misconception | You may have seen the many jokes and not worked out the action. | The many jokes raise the score, but the action lowers it again. |
 | choices jokes feedback hint | How much does the action count against it? | Calculate the scores of the other films in the same way. |
 | whyCorrect | $-2 \cdot 5$ is $-10$ and $3 \cdot 8$ is $24$. The score is $14$, and no other film gets more. | The products are $-2 \cdot 5 = -10$ and $3 \cdot 8 = 24$, so the score is $14$. The other films get $12$, $10$ and $9$. |
 
-### Step 9
+### Step 10
 
 | | Old | New |
 |---|---|---|
 | Heading | Which word matters here? | Dot products between words |
-| Text | “The dog did not chase the ball, because it was tired.” What does “it” mean here?<br><br>A chatbot makes lists from the words and works out dot products. A high score lets one word take in more from the other. This is called attention.<br><br>With these made-up lists, “dog” gets $7$ and “ball” gets $2$. So “it” takes in more from “dog”. | In the sentence “The dog did not chase the ball, because it was tired”, the word “it” means the dog. We want to see how a chatbot can connect these two words.<br><br>The chatbot has a list of numbers for each word. It calculates the dot product of the list of “it” with the lists of the words before it. A word with a higher score passes on more information. This method is called attention.<br><br>With the made-up lists in the picture, “dog” gets $7$ and “ball” gets $2$. So “it” receives more information from “dog” than from “ball”. |
+| Text | “The dog did not chase the ball, because it was tired.” What does “it” mean here?<br><br>A chatbot makes lists from the words and works out dot products. A high score lets one word take in more from the other. This is called attention.<br><br>With these made-up lists, “dog” gets $7$ and “ball” gets $2$. So “it” takes in more from “dog”. | In the sentence “The dog did not chase the ball, because it was tired”, the word “it” means the dog. We want to see how a chatbot can connect these two words.<br><br>The chatbot has a list of numbers for each word. The lists in the picture are made up. It calculates the dot product of the list for “it” with the list of each word that comes before “it”. |
 
-### Step 10
+### Step 11
+
+| | Old | New |
+|---|---|---|
+| Heading | *new* | Attention |
+| Text | *new* | With the lists in the picture, “dog” gets $2 \cdot 3 + 1 \cdot 1 = 7$ and “ball” gets $2 \cdot 0 + 1 \cdot 2 = 2$.<br><br>A word with a higher score passes on more of its information. So “it” receives more information from “dog” than from “ball”. This method is called attention. |
+| id | *new* | step.attention-result |
+| type | *new* | story |
+| visual kind | *new* | matrix-grid |
+| visual altText | *new* | Three lists. The word it is 2, 1. The word dog is 3, 1. The word ball is 0, 2. |
+| visual matrices 1 label | *new* | “it” |
+| visual matrices 2 label | *new* | “dog” |
+| visual matrices 3 label | *new* | “ball” |
+
+### Step 12
 
 | | Old | New |
 |---|---|---|
@@ -268,16 +296,42 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | | Old | New |
 |---|---|---|
 | Heading | A score is a sum | How many products are in a score |
-| Text | A score is a sum of products, one for each entry of the query. The number of these entries is called $d_k$. In our model it is $4$.<br><br>In a large model a query has many more entries. So a score has many more parts.<br><br>Read it aloud: d k equals four. | The score of a query and a key is a dot product. It is a sum with one product for each entry of the query. The number of these entries is called $d_k$, and in our model it is $4$.<br><br>In a large model, a query has many more entries, so each score is a sum of many more products. In this lesson we find out what this does to the scores, and why the formula divides them by $\sqrt{d_k}$.<br><br>Read the formula below aloud as “d k equals four”. |
+| Text | A score is a sum of products, one for each entry of the query. The number of these entries is called $d_k$. In our model it is $4$.<br><br>In a large model a query has many more entries. So a score has many more parts.<br><br>Read it aloud: d k equals four. | The score of a query and a key is a dot product. It is a sum with one product for each entry of the query. The number of these entries is called $d_k$, and in our model it is $4$.<br><br>Read the formula below aloud as “d k equals four”. |
 
 ### Step 2
 
 | | Old | New |
 |---|---|---|
-| Heading | More parts spread wider | Longer queries give larger scores |
-| Text | You know this from the chapter about chance. Say the entries are independent, with the mean $0$ and the variance $1$.<br><br>Then a score of $d_k$ products has the variance $d_k$. Its standard deviation is $\sqrt{d_k}$. This is how far a score usually lies from $0$. | First we need to know how far a score usually is from $0$. Suppose that all entries are independent, with the mean $0$ and the variance $1$. Then each product also has the mean $0$. You know from the lesson “Spreads add up” that its variance is $1$, and that the variances of independent products add up.<br><br>A score with $d_k$ products therefore has the mean $0$ and the variance $d_k$, so its standard deviation is $\sqrt{d_k}$. With $64$ entries, a score is usually about $8$ away from $0$. With $4$ entries, it is only about $2$ away. |
+| Heading | *new* | Queries in larger models |
+| Text | *new* | In a large model, a query has many more entries. In our model, $d_k$ is $4$. In the first transformer it is $64$, so each score is a sum of $64$ products.<br><br>In this lesson we find out what this does to the scores, and why the attention formula divides them by $\sqrt{d_k}$. |
+| id | *new* | step.larger-models |
+| type | *new* | story |
+| visual kind | *new* | number-line |
+| visual altText | *new* | A number line from 0 to 100. Two dots for the number of entries of a query: at 4 for our model, at 64 for the first transformer. |
+| visual marks 1 label | *new* | 4 |
+| visual marks 2 label | *new* | 64 |
 
 ### Step 3
+
+| | Old | New |
+|---|---|---|
+| Heading | *new* | The variance of a score |
+| Text | *new* | We want to know how far a score usually is from $0$. Suppose that all entries of the query and the key are independent, with the mean $0$ and the variance $1$.<br><br>In the lesson “Spreads add up”, you saw what follows from this: each product has the mean $0$ and the variance $1$, and the variances of the products add up. So a score with $d_k$ products has the mean $0$ and the variance $d_k$. |
+| id | *new* | step.variance |
+| type | *new* | story |
+| visual kind | *new* | matrix-grid |
+| visual altText | *new* | Two lists. The number of products is 1, 4, 16, 64. The variance of their sum is also 1, 4, 16, 64. |
+| visual matrices 1 label | *new* | number of products |
+| visual matrices 2 label | *new* | variance |
+
+### Step 4
+
+| | Old | New |
+|---|---|---|
+| Heading | More parts spread wider | Longer queries give larger scores |
+| Text | You know this from the chapter about chance. Say the entries are independent, with the mean $0$ and the variance $1$.<br><br>Then a score of $d_k$ products has the variance $d_k$. Its standard deviation is $\sqrt{d_k}$. This is how far a score usually lies from $0$. | The standard deviation is the root of the variance, so for a score it is $\sqrt{d_k}$. The mean is $0$, so this number says how far a score usually is from $0$.<br><br>With $64$ entries, a score is usually about $8$ away from $0$. With $4$ entries, it is only about $2$ away. |
+
+### Step 5
 
 | | Old | New |
 |---|---|---|
@@ -292,21 +346,36 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | fallbackFeedback hint | The variance of the score is $100$. What is the root of it? | What is the variance of a sum of $100$ such products? Take the root of it. |
 | whyCorrect | $100$ products with the variance $1$ give the variance $100$. The root of $100$ is $10$. | Each of the $100$ products has the variance $1$, so the score has the variance $100$. The root of $100$ is $10$. |
 
-### Step 4
+### Step 6
 
 | | Old | New |
 |---|---|---|
 | Heading | Large scores make softmax sharp | What large scores do to softmax |
-| Text | Large scores have large differences. You know what softmax does then: nearly everything goes to one token.<br><br>With the scores $8$, $0$ and $-8$ the first token gets more than $0.999$. The others give almost nothing. | The scores go into softmax, which turns them into shares. When the scores are large, the differences between them are usually large too, and then softmax gives almost everything to one token.<br><br>The picture shows this. With the scores $1$, $0$ and $-1$, every token gets a noticeable share. With the scores $8$, $0$ and $-8$, the first token gets more than $0.999$, which is rounded to $1$ in the picture. |
+| Text | Large scores have large differences. You know what softmax does then: nearly everything goes to one token.<br><br>With the scores $8$, $0$ and $-8$ the first token gets more than $0.999$. The others give almost nothing. | The scores go into softmax, which turns them into shares. When the scores are large, the differences between them are usually large too, and then softmax gives almost everything to one token.<br><br>With the scores $1$, $0$ and $-1$, every token gets a noticeable share. With the scores $8$, $0$ and $-8$, the first token gets more than $0.999$, which is rounded to $1$ in the picture. |
 
-### Step 5
+### Step 7
 
 | | Old | New |
 |---|---|---|
-| Heading | Then learning is slow | Why this slows down training |
-| Text | How much does a share $p$ change when its own score grows a little? The slope is $p(1 - p)$, as for the sigmoid.<br><br>In the middle it is $0.25$. Near $0$ and near $1$ it is almost $0$. Then a move of gradient descent hardly changes the shares, and the model learns slowly. | During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. The slope $p(1 - p)$ tells us how strongly a share $p$ reacts to its own score. You know this slope from the sigmoid.<br><br>The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$, and a small change of the scores has almost no effect.<br><br>The slope for a weight is a product of all slopes in the chain. One factor near $0$ makes this product small, so the weights behind the queries and keys hardly change. |
+| Heading | Then learning is slow | How a share reacts to its score |
+| Text | How much does a share $p$ change when its own score grows a little? The slope is $p(1 - p)$, as for the sigmoid.<br><br>In the middle it is $0.25$. Near $0$ and near $1$ it is almost $0$. Then a move of gradient descent hardly changes the shares, and the model learns slowly. | During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. In softmax, the slope $p(1 - p)$ tells us how strongly a share $p$ reacts to its own score. The sigmoid has a slope of the same form.<br><br>The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$.<br><br>Read the formula aloud as “p times one minus p”. |
 
-### Step 6
+### Step 8
+
+| | Old | New |
+|---|---|---|
+| Heading | *new* | Why this slows down training |
+| Text | *new* | If softmax gives one token almost everything, all shares are close to $0$ or $1$. Then their slopes are close to $0$, and a small change of the scores has almost no effect.<br><br>The slope for a weight is a product of all slopes in the chain. If one factor is near $0$ and the others are not very large, the product is small, and the weights behind the queries and keys hardly change. |
+| id | *new* | step.slow-training |
+| type | *new* | story |
+| visual kind | *new* | matrix-grid |
+| visual altText | *new* | Two lists of shares and their slopes, rounded. Shares 0.5, 0.5 have the slopes 0.25, 0.25. Shares 0.99, 0.01 have the slopes 0.01, 0.01. |
+| visual matrices 1 label | *new* | shares |
+| visual matrices 2 label | *new* | slopes |
+| visual matrices 3 label | *new* | shares |
+| visual matrices 4 label | *new* | slopes |
+
+### Step 9
 
 | | Old | New |
 |---|---|---|
@@ -324,14 +393,14 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | fallbackFeedback hint | Work out $1 - p$ first. Then multiply by $p$. | Calculate $1 - p$ first, and then multiply the result by $p$. |
 | whyCorrect | $0.9 \cdot 0.1$ is $0.09$. In the middle, at $p = 0.5$, it would be $0.25$. | The slope is $0.9 \cdot 0.1 = 0.09$. This is much less than $0.25$, the slope in the middle at $p = 0.5$. |
 
-### Step 7
+### Step 10
 
 | | Old | New |
 |---|---|---|
 | Heading | Divide before softmax | The solution: divide by the root |
-| Text | So each score is divided by $\sqrt{d_k}$. Then the usual distance from $0$ is $1$ again, however long the queries are.<br><br>In our model $\sqrt{4}$ is $2$. So each score is halved.<br><br>Read it aloud: Q times K transposed, divided by the root of d k. | We want the scores to have the same spread for every $d_k$. Their standard deviation is $\sqrt{d_k}$, so we divide every score by $\sqrt{d_k}$ before softmax. Under the same assumptions, the standard deviation is then $1$, however long the queries are.<br><br>In our model, $\sqrt{4}$ is $2$, so every score is halved. The second table in the picture shows the result.<br><br>Read the formula aloud as “Q times K transposed, divided by the root of d k”. |
+| Text | So each score is divided by $\sqrt{d_k}$. Then the usual distance from $0$ is $1$ again, however long the queries are.<br><br>In our model $\sqrt{4}$ is $2$. So each score is halved.<br><br>Read it aloud: Q times K transposed, divided by the root of d k. | We want the scores to have the same spread for every $d_k$. Their standard deviation is $\sqrt{d_k}$, so we divide every score by $\sqrt{d_k}$ before softmax. Under the same assumptions, the standard deviation is then $1$.<br><br>In our model, $\sqrt{4}$ is $2$, so every score is halved, as the second table shows.<br><br>Read the formula aloud as “Q times K transposed, divided by the root of d k”. |
 
-### Step 8
+### Step 11
 
 | | Old | New |
 |---|---|---|
@@ -352,7 +421,7 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | fallbackFeedback hint | Take the root of $d_k$. Then divide the score by it. | Take the root of $d_k = 25$, and then divide the score by it. |
 | whyCorrect | $\sqrt{25}$ is $5$, and $\frac{30}{5}$ is $6$. | The root of $25$ is $5$, and $\frac{30}{5}$ is $6$. This number goes into softmax. |
 
-### Step 9
+### Step 12
 
 | | Old | New |
 |---|---|---|
@@ -363,12 +432,12 @@ Numbers, answers and ids are the same. Rows without a change are left out. No ot
 | choices added feedback misconception | You may have looked only at the lengths. | You may have compared the numbers of entries instead of the standard deviations. |
 | whyCorrect | $\sqrt{16}$ is $4$, and $\sqrt{64}$ is $8$. That is twice as much. | The standard deviation is the root of $d_k$. It grows from $\sqrt{16} = 4$ to $\sqrt{64} = 8$, so it is twice as large. |
 
-### Step 10
+### Step 13
 
 | | Old | New |
 |---|---|---|
 | Heading | A good start, no guarantee | When the assumptions hold |
-| Text | The rule needs independent entries with the variance $1$. At the start of training this is about right, because the weights are random and of a fitting size.<br><br>Later the entries are no longer independent. That is wanted: good matches should get high scores. But the model began with shares that it could change.<br><br>Our small model would also work without the root. In a large model it matters much more. | The calculation assumed independent entries with the mean $0$ and the variance $1$. At the start of training this is approximately true, because the first weights are random numbers, and their variance is chosen for this purpose.<br><br>During training, the entries stop being independent, and this is intended: a query and a key that match should get a high score. The division still helps, because the model starts with shares that react to small changes. |
+| Text | The rule needs independent entries with the variance $1$. At the start of training this is about right, because the weights are random and of a fitting size.<br><br>Later the entries are no longer independent. That is wanted: good matches should get high scores. But the model began with shares that it could change.<br><br>Our small model would also work without the root. In a large model it matters much more. | The calculation assumed independent entries with the mean $0$ and the variance $1$. At the start of training this is approximately true, because the first weights are random numbers with a suitable variance.<br><br>During training, the entries stop being independent, and this is intended: a query and a key that match should get a high score. The division still helps, because the model starts with shares that react to small changes. |
 
 ### Lesson page and end
 
