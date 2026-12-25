@@ -14,7 +14,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   2. If they approve the style of the lessons, ask how the other 175 should follow. Do not change them before.
   3. Tick 5C in PLAN.md and merge into local `main`, only after the approval.
   4. Stage 5D is **not approved**. Ask, then wait.
-- **Branches:** `stage-5b` and `stage-5c` are on GitHub as a backup, with the user's permission. Neither is merged. `main` ends with stage 5A (`bd1edde`).
+- **Branches:** `stage-5b` and `stage-5c` are on GitHub as a backup, with the user's permission, `stage-5c` with the whole rework since 2026-12-25. Neither is merged. `main` ends with stage 5A (`bd1edde`).
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1840 steps. Six
@@ -83,9 +83,9 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 | First load, Today, course, level, unit, lesson, end, search, plain list | Built, with new texts |
 | Practice, Progress, Settings, Library | Rearranged: cards, summaries by level, a small formula on Practice and Search |
 | Sums of products as light and shadow | Built, 20 questions |
-| Judgement of the user | The direction is approved. The rework is open |
+| Judgement of the user | The direction is approved. The rework is finished, and the user has not judged it yet |
 
-**Checks of the last version of the code, `25b08ce`, on 2026-12-25, all on the laptop.** Only documents changed after it.
+**Checks of the last version of the code, `f313c48`, on 2026-12-25, all on the laptop.** Only documents changed after it.
 
 | Check | Result |
 |---|---|
@@ -104,7 +104,7 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
    env PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH" npx vite preview --port 5191 --strictPort
    ```
 
-   "Port 5191 is already in use" means that a server still runs. It serves a copy of the build of `25b08ce` from `/tmp`, not `dist/`: after a change of the code, end it (`ss -ltnp` shows its number)
+   "Port 5191 is already in use" means that a server still runs. It is gone after a restart of the laptop. It serves a copy of the build of `f313c48` from `/tmp`, not `dist/`: after a change of the code, end it (`ss -ltnp` shows its number)
    and start this one.
 3. In a second terminal: `adb reverse tcp:5191 tcp:5191`. **This link is lost whenever the cable reconnects.** If the page does not open, run it again.
 4. In Chrome on the phone: `http://localhost:5191`. The app stores itself on the phone. After a new build, load the page twice to see the new version.
@@ -137,7 +137,9 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 7. Nothing explains why the creature gets a new body with each level.
 8. "max" for the level about slopes is the weakest link between a level and its part of the formula.
 9. The level names Chance and Change look alike.
-10. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
+10. The formula was read at once at 320 px by a fresh AI reviewer who already knew it. The unlit letters were made brighter after that. No person who does not know the formula was asked.
+11. Close up, the painted and the live glass still differ a little in texture, not in brightness. The numbers are in [design/LIGHT.md](design/LIGHT.md).
+12. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
 
 **For the user to decide:** night is the default, and Simple keeps all 1840 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
