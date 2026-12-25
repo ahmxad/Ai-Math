@@ -9,12 +9,13 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 5C is approved and finished** (2026-12-25): the look, the interface text and the style of the three lessons. The small fixes of the user are done: Today with one sentence and one button, the large
   formula, "Reset progress", the profile icon, the results of a level, and shorter screens in the three lessons. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). The reasons: "Stage 5C" and
   "Small fixes" in [DECISIONS.md](DECISIONS.md).
-- **Stage 5D, part 1, is finished** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
+- **Stage 5D, part 1, is finished, merged into `main` (`10c5c4d`) and pushed** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
 - **Level 0 is written in the approved style** (2026-12-25), on the branch `level-0-style`, neither merged nor pushed. Old and new side by side: [LESSON-STYLE-REVIEW-0.md](LESSON-STYLE-REVIEW-0.md).
-  **Next: the user reads Level 0.** Do not touch Level 1 before the user approves it. Checks and open points: below.
-- **Branches:** `main`, `stage-5d`, `stage-5c` and `stage-5b` were pushed with the permission of the user, the first two after part 1 on 2026-12-25. Pushing Level 0 is not approved. Nothing is deployed.
+  **Next: the user reads Level 0.** Then change what the user finds. Merging `level-0-style` into local `main` and starting Level 1 were asked about on 2026-12-25 and not answered yet: do neither before the user says so.
+  Checks and open points: below.
+- **Branches:** the current branch is `level-0-style`, from `main` at `10c5c4d`. `main`, `stage-5d`, `stage-5c` and `stage-5b` were pushed with the permission of the user, the first two after part 1 on 2026-12-25. Pushing Level 0 is not approved. Nothing is deployed.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1846 steps. Six
@@ -38,6 +39,21 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Progress is at version 6** (goal and notebook of mistakes in 5, bookmarks in 6). The migrations and their tests are in `backup.ts` and `backup.test.ts`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
+
+### Start the app and the checks
+
+| What | Command |
+|---|---|
+| App on the laptop | `npm run build`, then `npx vite preview --port 5190 --strictPort`, then `http://localhost:5190/` |
+| App on the phone, by USB | the same server, then `adb reverse tcp:5190 tcp:5190` and `http://localhost:5190/` in Chrome on the phone |
+| Full check | `npm run remote -- npm run check -- --skip=verify:lean` on the phone, `npm run verify:lean` on the laptop |
+| All browser tests, about 20 minutes | `npm run remote -- npm run test:e2e` |
+| One lesson after a change of its text | `npm run validate:content`, `npm run verify:answers`, `npm run check:methods`, `npm run check:reviews` |
+
+- A preview server on port 5190 was running on 2026-12-25 and serves `dist/`, so a new build is enough. "Found another Vite preview process" means that it still runs. After a restart of the laptop, start it again.
+- The links by USB (`adb reverse` for the app, `adb forward tcp:8022 tcp:8022` for `npm run remote`) are lost when the cable or `adb` restarts. Both were gone at the end of this session.
+- **A phone that had the app before opens its old copy first.** On 2026-12-25 the phone of the user still showed the first Lab, and so Softmax and the mini transformer seemed to be missing. The new version was loaded and waiting.
+  Close the other tabs, open Today and tap "Update now". The user has not said yet whether it worked. Before saying that the phone shows the new version, check it.
 
 ### Where things run
 
@@ -99,7 +115,12 @@ The numbers in brackets are the files in [reviews](reviews/README.md). All revie
 - A few screens have 71 to 75 words, because an explanation would have lost its reason.
 - The summaries of Level 0 in the Library still have the old wording. They were not part of the order.
 
-**Only on this laptop, not in Git:** `reports/level-0-style/`, every step in light and dark.
+- `which-power` in Level 1 still says "minus four" where Level 0 now says "negative four". Change it when Level 1 is approved.
+- The empty number lines above some questions, for example `very-big-very-small` 7, give no help. They are old pictures.
+
+**Only on this laptop, not in Git:** `reports/level-0-style/`, every step in light and dark. `tools/stage-5c/level0_doc.py` writes LESSON-STYLE-REVIEW-0.md again. `tools/stage-5c/level-texts/` has the helpers for the next level:
+`apply.py` puts drafts from a folder `new` beside it (`<slug>.txt`, a line is path, tab, text) into the lessons, `draft-words.py` lists drafts with more than 70 words, `cmp.py <file> <folder>` compares a solver's answers with the key, and
+`sym.py` does the help for symbols. They point to the folder `numbers`, and their paths must be changed for another level.
 
 ## Stage 5D, part 1: checks
 
