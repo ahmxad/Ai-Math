@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import type { Badge } from '../../src/contracts/curriculum.ts';
 import type { Streak } from '../../src/contracts/progress.ts';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
-import { badgeState, countDay, daysInARow, earnBadges, levelFor, localDate, rewardsOf, xpForLevel } from '../../src/services/rewards.ts';
+import { badgeState, countDay, daysInARow, earnBadges, levelFor, localDate, resultsOf, rewardsOf, xpForLevel } from '../../src/services/rewards.ts';
 import { fixtureCurriculum, fixtureLessons } from './render-app.tsx';
 
 const now = new Date(2026, 0, 31, 9, 30);
@@ -92,4 +92,16 @@ test('the last page shows what this round brought, not what an earlier one did',
   const again = finishLesson(recordAnswer(first, adding!, { stepId: 'step.mcq', correct: true, tries: 1 }, later), adding!, later);
   expect(rewardsOf(again, adding!, [badge])).toEqual({ points: 2, badges: [], isFirst: false });
   expect(rewardsOf(newProgress(now), adding!, [badge])).toEqual({ points: 0, badges: [], isFirst: false });
+});
+
+test('the results of several lessons: the last round of each, and the points of all rounds', () => {
+  const answer = (correct: boolean) => ({ stepId: 'step.mcq', correct, tries: correct ? 1 : 2 }) as const;
+  const later = new Date(now.getTime() + 1000);
+  let progress = finishLesson(recordAnswer(newProgress(now), adding!, answer(false), now), adding!, now);
+  progress = finishLesson(recordAnswer(progress, adding!, answer(true), later), adding!, later);
+  progress = finishLesson(recordAnswer(progress, dots!, answer(false), later), dots!, later);
+  // Started again and not finished: that is no result yet.
+  progress = recordAnswer(progress, dots!, answer(true), later);
+  expect(resultsOf(progress, lessons)).toEqual({ right: 1, answers: 2, points: progress.xp });
+  expect(resultsOf(progress, [dots!])).toEqual({ right: 0, answers: 1, points: 10 });
 });

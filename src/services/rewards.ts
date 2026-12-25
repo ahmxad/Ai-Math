@@ -109,3 +109,16 @@ export function rewardsOf(progress: LearnerProgress, lesson: Pick<LessonInfo, 'i
     badges: badges.filter(({ id }) => progress.badges[id]?.unlockedAt === attempt.finishedAt),
   };
 }
+
+/** What the learner has done in these lessons: the answers of the last finished round of each, and all points that they brought. */
+export function resultsOf(progress: LearnerProgress, lessons: readonly Pick<LessonInfo, 'id' | 'nodeId'>[]) {
+  const sum = { right: 0, answers: 0, points: 0 };
+  for (const { id, nodeId } of lessons) {
+    const rounds = progress.attempts.filter(({ lessonId, finishedAt }) => lessonId === id && finishedAt);
+    const rightIn = (round: (typeof rounds)[number] | undefined) => round?.answers.filter(({ correct }) => correct).length ?? 0;
+    sum.right += rightIn(rounds.at(-1));
+    sum.answers += rounds.at(-1)?.answers.length ?? 0;
+    for (const round of rounds) sum.points += pointsFor(rightIn(round), progress.nodes[nodeId]?.completedAt === round.finishedAt);
+  }
+  return sum;
+}

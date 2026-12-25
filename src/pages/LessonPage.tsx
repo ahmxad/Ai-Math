@@ -15,7 +15,7 @@ import { doneIn, isDone, nextLesson } from '../services/journey.ts';
 import { formulaPart } from '../services/formula.ts';
 import { asked, lessonSlug, links } from '../services/links.ts';
 import { finishLesson, recordAnswer, resumeIndex, type StepResult } from '../services/progress.ts';
-import { earnBadges, rewardsOf } from '../services/rewards.ts';
+import { earnBadges, resultsOf, rewardsOf } from '../services/rewards.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 import type { Places } from '../world/glass.ts';
@@ -116,8 +116,6 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
   const { progress } = useContext(ProgressContext);
   const next = () => nextLesson(progress(), lessons);
   const rewards = () => rewardsOf(progress(), props.lesson, badges);
-  const answers = () =>
-    progress().attempts.findLast(({ lessonId, finishedAt }) => lessonId === props.lesson.id && finishedAt)?.answers ?? [];
   const part = () => map.parts.find(({ lessonIds }) => lessonIds.includes(props.lesson.id));
   const level = () => units.findIndex(({ unit }) => unit.id === part()?.unitId);
   const unitLessons = () => lessons.filter(({ id }) => part()?.lessonIds.includes(id));
@@ -129,12 +127,30 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
     if (isLit(units[level()]?.lessons ?? [])) return 'level';
     return isLit(unitLessons()) ? 'part' : null;
   });
+  /** What the page reports on: the whole course, a level or a unit when it is finished now, and otherwise this lesson. */
+  const scope = createMemo(() => {
+    const [now, own] = [completed(), units[level()]];
+    if (now === 'course') return { name: 'Course', lessons };
+    if (now === 'level' && own) return { name: own.unit.metadata.title, lessons: own.lessons };
+    return { name: part()?.title ?? '', lessons: unitLessons() };
+  });
+  const results = createMemo(() => {
+    if (completed()) return resultsOf(progress(), scope().lessons);
+    const own = resultsOf(progress(), [props.lesson]);
+    // A repeated lesson says what this round brought.
+    return { ...own, points: rewards().points };
+  });
   /** The creature speaks only when a level is finished. */
   const says = () => {
     const name = part() && formulaPart(part()!.unitId)?.name;
     if (completed() === 'course') return 'You can now read the whole formula.';
     return completed() === 'level' && name ? `You can now read ${name} in the formula.` : undefined;
   };
+  /** A finished level names what each of its units taught. */
+  const learned = () =>
+    completed() === 'level'
+      ? map.parts.filter(({ unitId }) => unitId === part()?.unitId).map(({ purpose }) => purpose)
+      : props.lesson.objectives.map(({ statement }) => statement);
   const [distance, setDistance] = createSignal<'lesson' | 'part' | 'level' | 'course'>('lesson');
   let heading!: HTMLHeadingElement;
   let lamp: HTMLSpanElement | undefined;
@@ -170,20 +186,18 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
         {HEADING[completed() ?? 'lesson']}
       </h1>
       <dl class="card mt-4 grid gap-2 px-5 py-4">
-        <Show when={part()}>
-          {own => (
-            <Fact name={own().title}>
-              {doneIn(progress(), { lessons: unitLessons() })} of {own().lessonIds.length} lessons
-            </Fact>
-          )}
-        </Show>
-        <Show when={answers().length > 0}>
-          <Fact name="Correct on the first try">
-            {answers().filter(({ correct }) => correct).length} of {answers().length}
+        <Show when={scope().lessons.length > 0}>
+          <Fact name={scope().name}>
+            {doneIn(progress(), scope())} of {scope().lessons.length} lessons
           </Fact>
         </Show>
-        <Show when={rewards().points > 0}>
-          <Fact name="Points">{rewards().points}</Fact>
+        <Show when={results().answers > 0}>
+          <Fact name="Correct on the first try">
+            {results().right} of {results().answers}
+          </Fact>
+        </Show>
+        <Show when={results().points > 0}>
+          <Fact name="Points">{results().points}</Fact>
         </Show>
       </dl>
       <div class="mt-5 grid gap-3">
@@ -218,14 +232,14 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
 
       <h2 class="mt-8 text-xl">What you learned</h2>
       <ul class="mt-2 grid gap-2">
-        <For each={props.lesson.objectives}>
-          {objective => (
+        <For each={learned()}>
+          {text => (
             <li class="flex gap-3">
               <span class="mt-0.5 text-right-ink">
                 <Icon name="check" />
               </span>
               <span>
-                <RichText text={objective.statement} />
+                <RichText text={text} />
               </span>
             </li>
           )}
@@ -233,7 +247,8 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
       </ul>
 
       <h2 class="mt-8 text-xl">Use in AI</h2>
-      <For each={props.lesson.aiApplications}>
+      <Show when={completed() === 'level' && units[level()]}>{own => <p class="mt-2">{own().unit.metadata.aiMotivation}</p>}</Show>
+      <For each={completed() === 'level' ? [] : props.lesson.aiApplications}>
         {application => (
           <section class="card mt-3 p-5">
             <h3 class="text-lg">
