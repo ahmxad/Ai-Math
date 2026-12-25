@@ -55,7 +55,8 @@ REMOTE
 status=0
 "${ssh[@]}" -tt "$host" "$(printf '%q ' flock -w 20 -E 75 ".$dir.lock" bash -c "$script" remote "$dir" "$@")" || status=$?
 
-rsync -az --delete -e "${ssh[*]}" "$host:$dir/test-results" "$host:$dir/reports" ./ ||
+# Reports are only added: some exist on this machine alone.
+{ rsync -az --delete -e "${ssh[*]}" "$host:$dir/test-results" ./ && rsync -az -e "${ssh[*]}" "$host:$dir/reports" ./; } ||
   { echo 'remote: the reports could not be copied back' >&2; [ $status -ne 0 ] || status=1; }
 echo "remote: exit code $status" >&2
 exit $status
