@@ -8,14 +8,13 @@ export function SaveNotice() {
     <div role="status">
       <Show when={unread()}>
         <p class="bg-hint-soft px-5 py-3 text-base text-hint-ink">
-          Your saved progress could not be read just now, so it is not shown. It was not deleted. You can keep learning. If
-          this message stays, close the app and open it again.
+          Your saved progress could not be loaded. It has not been deleted, and you can continue learning. If this message
+          stays, close the app and open it again.
         </p>
       </Show>
       <Show when={unsaved()}>
         <p class="bg-hint-soft px-5 py-3 text-base text-hint-ink">
-          Your latest progress could not be saved on this device. You can keep learning, and the app will try again after your
-          next answer.
+          Your latest progress could not be saved. You can continue learning. The app will try again after your next answer.
         </p>
       </Show>
     </div>

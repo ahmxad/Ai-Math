@@ -3,7 +3,7 @@ import { expect, test } from './test.ts';
 
 test('the home page fits a phone and its navigation can be tapped', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The maths behind AI, from zero');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('You will learn to read this formula.');
 
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
   await expect(tabs).toHaveCount(4);
@@ -14,9 +14,29 @@ test('the home page fits a phone and its navigation can be tapped', async ({ pag
   expect(overflow).toBe(0);
 });
 
-test('every section of the book fits a phone, and its symbols open the Decoder', async ({ page }) => {
+test('on the first day, the formula and one button fill the screen without scrolling, and the button offers both ways to begin', async ({ page }) => {
+  for (const [width, height] of [[320, 568], [360, 640], [390, 664], [412, 732]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const bar = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
+    const start = page.getByRole('button', { name: 'Start' });
+    const button = await start.boundingBox();
+    expect(button!.y + button!.height, `at ${width}`).toBeLessThanOrEqual(bar!.y);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), `at ${width}`).toBe(0);
+    // The formula is the page: it takes all the room above the creature.
+    const formula = await page.getByRole('link', { name: /attention formula/ }).getByRole('img').boundingBox();
+    expect(formula!.height, `at ${width}`).toBeGreaterThan(height * 0.35);
+    await start.tap();
+    for (const name of ['Start from beginning', 'Take placement test']) {
+      const link = await page.getByRole('link', { name }).boundingBox();
+      expect(link!.y + link!.height, `${name} at ${width}`).toBeLessThanOrEqual(height);
+    }
+  }
+});
+
+test('every summary fits a phone, and its symbols can be opened', async ({ page }) => {
   await page.goto('/book');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Book');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Summaries');
   await page.evaluate(() => document.querySelectorAll('details').forEach(section => (section.open = true)));
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -34,7 +54,7 @@ test('text is drawn with the bundled font', async ({ page }) => {
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family);
   });
-  expect(loaded.join()).toContain('Figtree Variable');
+  expect(loaded.join()).toContain('Geologica');
 });
 
 test('Dexie stores and reads data in this browser', async ({ page }) => {
@@ -86,7 +106,7 @@ test('progress saved by version 0 is kept and brought up to date', async ({ page
       record,
     );
   await saved({ id: 'learner', schemaVersion: 0, progress });
-  await page.reload();
+  await page.goto('/course/list');
   await expect(page.getByText(`4 of ${lessons.length} lessons finished`)).toBeVisible();
 
   // The next answer writes the new version, with the old progress still in it.

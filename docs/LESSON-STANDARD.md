@@ -24,7 +24,7 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 ### One thing at a time
 
 - One new idea per screen. A new word, a new symbol and a new method are three ideas.
-- A story step has at most three short paragraphs and one formula.
+- A story step has at most three short paragraphs, about 70 words in all, and one formula.
 - At most one new symbol per lesson. It has a Symbol Decoder entry with an example that does not answer
   a question of the lesson.
 - A question comes at most three steps after the idea it tests.
@@ -38,7 +38,8 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 
 ### Plain English
 
-- Short sentences, at most about 15 words. One thought each. Common words.
+- Common words and connected sentences of about 8 to 20 words, as in [WRITING-STYLE.md](WRITING-STYLE.md). Three lessons are written like
+  this so far: `steps-to-the-right`, `matching-score` and `why-the-root`. The others follow only when the user approves it.
 - One word for one thing in the whole course: **step** is a unit on a line, **move** is what descent
   does, **row** is a line of a solution, **line** is a drawn line.
 - No idioms, jokes that need culture, or "simply", "just", "obviously", "easy".

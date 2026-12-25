@@ -35,13 +35,13 @@ export function Review() {
 
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
-      <Title page="Repeat" />
-      <PlayerHeader closeLabel="Close the round" share={total() === 0 ? 1 : answered().length / total()} />
+      <Title page="Review" />
+      <PlayerHeader closeLabel="Close review" share={total() === 0 ? 1 : answered().length / total()} />
       <Show when={current()} keyed fallback={<Outcome answered={answered()} />}>
         {lesson => (
           <>
             <p class="px-5 pt-2 text-base text-muted">
-              Question {answered().length + 1} of {total()}, from “{lesson.metadata.title}”
+              Question {answered().length + 1} of {total()}: {lesson.metadata.title}
             </p>
             <LessonLoader id={lesson.id}>
               {loaded => (
@@ -58,7 +58,7 @@ export function Review() {
   );
 }
 
-/** The end of a round, or what to say when there is nothing to repeat. */
+/** The end of a round, or what to say when there is nothing to review. */
 function Outcome(props: { readonly answered: readonly Answered[] }) {
   const { lessons } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
@@ -68,23 +68,23 @@ function Outcome(props: { readonly answered: readonly Answered[] }) {
   onSettled(() => heading.focus());
   const when = () => {
     const at = next();
-    if (at === null) return 'When you have finished a lesson, one of its questions comes back here after a few days.';
-    if (new Date(at) <= new Date()) return 'There are more questions, whenever you like.';
-    return `The next question comes back on ${new Date(at).toLocaleDateString('en', { day: 'numeric', month: 'long' })}.`;
+    if (at === null) return 'Questions from finished lessons return after a few days to help you remember them.';
+    if (new Date(at) <= new Date()) return 'More questions are due.';
+    return `The next question is due on ${new Date(at).toLocaleDateString('en', { day: 'numeric', month: 'long' })}.`;
   };
   return (
     <main class="flex-1 px-5 pt-4 pb-10">
       <h1 ref={heading} tabindex="-1" class="text-title">
-        {props.answered.length > 0 ? 'Round finished' : 'Nothing to repeat now'}
+        {props.answered.length > 0 ? 'Review finished' : 'No questions due'}
       </h1>
       <Show when={props.answered.length > 0}>
         <p class="mt-2">
-          {props.answered.length - missed().length} of {props.answered.length} right on the first try.
+          {props.answered.length - missed().length} of {props.answered.length} correct on the first try.
         </p>
       </Show>
       <p class="mt-2 text-muted">{when()}</p>
       <Show when={missed().length > 0}>
-        <h2 class="mt-8 text-xl">Worth another look</h2>
+        <h2 class="mt-8 text-xl">Lessons to repeat</h2>
         <ul class="mt-3 grid gap-3">
           <For each={missed()}>
             {({ lesson }) => (
@@ -98,7 +98,7 @@ function Outcome(props: { readonly answered: readonly Answered[] }) {
         </ul>
       </Show>
       <a href={links.home} class="button mt-8">
-        Back to the lessons
+        Go to Today
       </a>
     </main>
   );

@@ -67,7 +67,6 @@ export function MatchPairs(props: StepProps<MatchPairsStep>) {
         canCheck: false,
         onCheck: () => {},
         onReveal: () => setMatched(props.step.pairs.map(({ id }) => id)),
-        waiting: 'Match all the pairs',
       }}
     >
       <div class="grid grid-cols-2 gap-3">

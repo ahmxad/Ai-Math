@@ -171,3 +171,114 @@ Choices that are not obvious from the code, newest last. Each says why, so that 
 - **Points no longer make a "level".** The word belongs to the course. The points stay saved.
 
 Structure and test results: [design/STRUCTURE.md](design/STRUCTURE.md).
+
+## Stage 5B, 2026-12-24
+
+- **Prototypes are plain TypeScript and WebGL, without a library.** A direction must show what is possible on the user's phone, and a 3D library would have been the
+  largest file of the app. No dependency was added.
+- **Speed is measured in the Chrome of the user's phone**, over USB, not in a simulated one. The script fails when a page throws an error, because an empty page
+  is always fast.
+- **Contrast is measured against the pixels behind the words.** Over a moving picture the colours in the CSS say nothing.
+- **Light is the look of the app.** The user's choice, after the three were open on their phone. Cloth had been recommended. The user gave no reason.
+- **The three share no layout on purpose.** The reviewers called the first nine "the same app with a different picture in the hole".
+
+## Stage 5C, night of 2026-12-24 to 25
+
+Decided while the user slept, always the braver choice that can be undone. All of it is on the branch `stage-5c`.
+
+**The place**
+
+- **The slice is in `src`, not in a prototype.** It works with real progress, all 178 lessons and all 36 units, so nothing has to be built twice.
+- **One idea at every distance: the right place to stand.** Each piece hangs at its own depth. From one spot the lit pieces stand exactly at their place in the formula; from
+  anywhere else they are a cloud. Every page has such a spot, and changing pages is a flight to it. `src/world/space.ts` has the calculation, and a test proves it.
+- **Each level owns the part of the formula that it teaches:** Numbers the root and the fraction bar, Functions the brackets, Vectors K and T, Chance d with k, Change "max",
+  Learning "soft", Attention Q, Papers V. A mathematician (AI) checked the sentences. "max" is the weakest link: slopes do not make softmax, they train what goes into it.
+- **A lit piece is a step that was done.** It is worked out from the saved progress. Nothing about the glass is saved, so there is no migration.
+- **The pages are `/`, `/course`, `/course/<level>`, `/course/<level>/<unit>`, `/course/<level>/<unit>/<lesson>` and `/course/list`.** `/lesson/<id>` stays the player, so old links work.
+  Lab is stage D. Search and You are on top of every page.
+- **On the first day nobody sees the formula written out.** A beginner (AI) would have closed the app there: "This is the maths I failed."
+
+**The look**
+
+- **Night is the default** for everybody who has not chosen. Day and "Same as my device" are choices. Who had chosen before keeps the choice.
+- **Colours are the colours of heat**, from ember to white to ice to violet, because a level that comes later burns hotter. No rainbow from left to right.
+- **Night adds light, day takes it away.** At night the glass burns and colours the dark behind it. By day the sun shines through it and it throws coloured shadows on plaster.
+- **The sky is light folded by glass** and not a photograph of a nebula. The first version was one, and the art director (AI) called it stock wallpaper.
+- **The creature is the lamp, and the plain lamp is gone.** It has one body from the mathematics of each level and it is the button that starts the next lesson. The lamp of the
+  prototype said nothing about where one is. It can still be seen in `prototypes/worlds/light.ts`.
+- **The eyes are two dark drops of glass.** White eyes looked stuck on.
+- **Everything that can be pressed has cut corners** (`corner-shape: bevel`). Browsers without it draw round ones.
+
+**Light that teaches**
+
+- **Only sums of products got a picture of light:** rods and their shadow on a ruler, 20 questions in the course. It works below zero: [2, −1, 4] · [3, 5, −2] ends at −7. Everything else keeps
+  its clear picture. No lesson was bent to fit the idea.
+- **2 · 5 is two rods of 5**, because lesson `groups` teaches that the first number counts the groups. The first version had it the other way round.
+- **A right answer throws its colour on the page for one second**, and its piece flies to its place above. This is the only spectacle inside a lesson.
+
+**Weak phones**
+
+- **All 1840 pieces stay at every level of graphics**, because each of them is a step of the learner. "Fewer pieces" in Simple means a third of the dust. Simple also has no refraction and no glow,
+  half the resolution, and 30 frames a second.
+- **Still is the ground floor.** The finished picture is painted first, on every device. Live glass fades in above it, and when WebGL is missing or crashes the picture is simply there.
+- **Automatic goes up once and comes down for the day.** It starts simple and looks at 36 real frames. When Full is too slow it first draws fewer pixels, then goes back to Simple and does not try
+  again until tomorrow or until "Automatic" is chosen again. Heat shows itself as slow frames; a browser tells no temperature.
+- **When nothing moves, nothing is drawn.** The creature falls asleep after 14 seconds.
+
+**First load**
+
+- **Loose glass gathers into a 0**, because the course starts from zero, and it gathers by the bytes that have really arrived. `vite.config.ts` writes the files and their sizes into `index.html`.
+- **Browser tests run at Still**, because the test browser computes live glass on the processor. `graphics.spec.ts` goes through every level, a crash and a browser without WebGL.
+
+**What the second and third version changed**
+
+- **Unlit glass stays near its letter.** The user asked for a scattered nebula at the start; two reviewers saw only rubble. Now 12 of 100 pieces are far out and the others tremble around their place, so the
+  formula can be guessed from the first day. The numbers are in `spread()` in `src/world/space.ts` and in `light()` in `world.ts`: larger ones bring the nebula back.
+- **The formula burns only at the end.** Heat is the finished share to the power of five: hardly anything for a long time, then everything in the last level. "Show me the finished picture" on Today shows it to anybody.
+- **At the end of each lesson a ring of fire runs outwards from its pieces**, once for each distance to which the view flies back.
+- **"Try again" instead of "Check" after a wrong answer.** It leads back to the question. The same wrong answer can no longer be checked twice, so "Show me the answer" comes after two real tries.
+- **The first load never lies over a page**, and on later visits it is left out.
+- **The shaders are built beside the page.** Before that the page froze for about three seconds on the laptop. The longest pause is now 0.1 s, and 0.3 s with the processor slowed four times.
+- **Tried and rejected:** the soft light of the learner's own letter on top of Practice, Settings and Library, an idea of the art director. It looked like a stain. These pages stay plain.
+- **Not taken from the reviews:** new names for levels and units ("Lists and tables of numbers"). Lesson texts and titles are frozen; the proposals are worth a look when they are opened again.
+
+**What the fourth version changed**, after a review of the code and two more fresh reviewers (AI)
+
+- **Today begins as a galaxy** in the order of the course: the first step in the middle, the last papers far outside. Lit pieces leave it for their place in the formula, and after a quarter of the course the
+  galaxy is gone. This brings back the nebula that the user asked for, and the beginner is no longer met by a formula. The course page shows the formula from the first day, because there a finger must find its part.
+  The numbers: `galaxyAt()` in `src/world/space.ts` and `gather()` in `world.ts`.
+- **Unlit glass is clear**, with its colour only in the sides. Before that it was tinted all through and looked like olive plastic.
+- **A letter is lit as one body.** `edges()` in `space.ts` works out how near each piece is to the edge of its letter, so upper edges catch light and lower ones lie in the shade. Every pane is cut from another
+  depth of the same colour. Without these two the finished formula looked like felt from far away.
+- **The creature is built ten times faster:** 0.6 s instead of 6.2 s on the laptop. The compiler had copied all eight bodies to ten places. The loops with `min(STEPS,0)` in `creature.ts` prevent that. Do not "simplify" them.
+- **Every piece has a back now.** Before, a piece that had turned away was an open shell, which several reviewers called resin or debris. Lit glass has its own light behind it, so it stands out also where the lamp is far away.
+- **After a wrong answer the field and the number keys are away until "Try again"**, so that question, picture and explanation fit on one screen. The words below the shadow say what is drawn: "2 · 5: the shadow goes to 10. Now −3 · 2."
+- **Looking at a step of a finished lesson through its piece of glass writes nothing down.** Before, one right answer counted as a whole new round.
+- **The app stores itself for offline use only after the first page is there**, so the two do not compete for a slow connection. After a failed first load "Try again" loads the page anew, because the old page can
+  ask for files that a new version no longer has.
+- **The course page says what the formula is for** on the first day: with it, an AI like ChatGPT finds out which words matter to each other. "softmax" itself is not explained there, it is the end of the course.
+- **Not taken from the reviews:** a white key light from one side for the finished formula, and a smaller picture on the page about a lesson.
+
+### After the first judgement of the user, 2026-12-25
+
+- **The formula on Today is complete from the first day.** This takes back "Today begins as a galaxy". The user could not read the scattered pieces. The galaxy is now the background.
+- **Unfinished letters are matt and calm from far away.** Clear glass showed the sky and the dust behind it, and the edges of the letters got lost. Close up they are still glass.
+- **The painted and the live picture share their tones.** Both take the same numbers for tone, light and ground, so nothing changes colour when the live glass appears.
+- **Still paints pieces of the same tone in one go, after the page is shown.** Before, it was slower than Full.
+- **Standard words for the units**, such as "Fractions" and "Derivatives". Titles of lessons and all ids stay, because lessons are frozen.
+- **The feedback has no label before the reason.** "Possible reason: You may have ..." says the same thing twice, in 890 questions.
+- **The Graphics setting "Still" is called "No motion".** The code and the documents keep the short name.
+- **The level is still called "Chance"**, although a reviewer (AI) asked for "Probability": all lessons use the word chance, and the first unit of the level is called Probability.
+- **The texts of the symbol help are unchanged.** They belong to lessons, and the user opened only three of them.
+
+## Small fixes after the approval of 5C, 2026-12-25
+
+- **Today is one sentence and one button.** What it said before has a place elsewhere: the goal of the lesson on the page of the lesson, reviews in Practice, the text about the formula on `/formula`. The
+  notice about AI assistance stands where a new learner chooses how to start, and in Settings.
+- **The number on the tab Practice is one round, 5 at most.** A larger number would look like a debt.
+- **`/formula` is a page and not a dialog**, so that the back button of the phone closes it. The glass turns under a finger, so a tap that moved more than 8 pixels opens nothing.
+- **A reset saves an empty progress instead of deleting the database.** A second tab can go on working. That tab gets a message (`BroadcastChannel`) and forgets what it holds, above all answers that
+  could not be saved before. A lesson that is open there goes on, and what is finished after the reset counts from zero.
+- **The word RESET must be typed in capitals, exactly.** The first focus is on Cancel, and Enter in the field does nothing.
+- **Theme and graphics stay after a reset**, because they belong to the device and not to the learning.
+- **A new step takes a new id, and the first half keeps the old one**, so saved answers still fit.

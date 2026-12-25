@@ -126,6 +126,17 @@ export function exportProgress(progress: LearnerProgress, now: Date): string {
   return JSON.stringify(file, null, 2);
 }
 
+/** Hands the backup to the browser as a file to download. */
+export function downloadBackup(progress: LearnerProgress, now: Date): void {
+  const url = URL.createObjectURL(new Blob([exportProgress(progress, now)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `ai-math-quest-${now.toISOString().slice(0, 10)}.json`;
+  link.click();
+  // Safari starts the download a moment after the click.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 type Fields = Record<string, unknown>;
 type Failure = Extract<ProgressImportResult, { ok: false }>;
 
@@ -175,7 +186,7 @@ export function upgradeProgress(saved: Fields, now: Date): ProgressImportResult 
   const fail = (reason: Failure['reason'], detail: string): Failure => ({ ok: false, reason, detail });
   const from = saved.schemaVersion;
   if (typeof from === 'number' && from > PROGRESS_SCHEMA_VERSION) {
-    return fail('newer-version', 'This backup was made by a newer version of the app. Update the app and try again.');
+    return fail('newer-version', 'This backup was made with a newer version of the app. Update the app and try again.');
   }
   let progress = saved;
   for (let version = from as number; version < PROGRESS_SCHEMA_VERSION; version++) {
@@ -187,7 +198,7 @@ export function upgradeProgress(saved: Fields, now: Date): ProgressImportResult 
     progress = { ...old, schemaVersion: version + 1, migrations };
   }
   const problem = checkProgress(progress, 'progress');
-  if (problem) return fail('invalid-data', `This backup is damaged and was not used (${problem}).`);
+  if (problem) return fail('invalid-data', `This backup file is damaged and cannot be used (${problem}).`);
   // Every field was checked above.
   return {
     ok: true,

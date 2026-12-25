@@ -27,12 +27,15 @@ const size = { width: 390, height: 844 };
 async function photograph(browser: Browser, lesson: Lesson, theme: 'light' | 'dark') {
   const slug = lesson.id.replace('lesson.', '');
   const context = await browser.newContext({ viewport: size, colorScheme: theme, serviceWorkers: 'block' });
+  await context.addInitScript(chosen => localStorage.setItem('ai-math-quest-theme', chosen), theme);
   const page = await context.newPage();
   await page.goto(`http://localhost:${PORT}/`);
   await page.locator('h1').waitFor();
   const shots: string[] = [];
   for (const index of lesson.steps.keys()) {
     await openStep(page, lesson, index, `http://localhost:${PORT}`);
+    // The first load fades out over the page.
+    await page.locator('#first').waitFor({ state: 'detached' });
     await page.evaluate(() => document.fonts.ready);
     const isCut = await page.evaluate(() => [...document.querySelectorAll('main *')].some(box => box.scrollWidth > box.clientWidth + 1 && getComputedStyle(box).overflowX === 'auto'));
     if (isCut && theme === 'light') console.log(`${slug}, step ${index + 1}: a formula is wider than the screen`);

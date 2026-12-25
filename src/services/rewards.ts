@@ -101,10 +101,24 @@ export function earnBadges(
 /** What the last finished round of a lesson brought: its points, and the badges that came with it. */
 export function rewardsOf(progress: LearnerProgress, lesson: Pick<LessonInfo, 'id' | 'nodeId'>, badges: readonly Badge[]) {
   const attempt = progress.attempts.findLast(({ lessonId, finishedAt }) => lessonId === lesson.id && finishedAt);
-  if (!attempt) return { points: 0, badges: [] };
+  if (!attempt) return { points: 0, badges: [], isFirst: false };
   const isFirst = progress.nodes[lesson.nodeId]?.completedAt === attempt.finishedAt;
   return {
+    isFirst,
     points: pointsFor(attempt.answers.filter(({ correct }) => correct).length, isFirst),
     badges: badges.filter(({ id }) => progress.badges[id]?.unlockedAt === attempt.finishedAt),
   };
+}
+
+/** What the learner has done in these lessons: the answers of the last finished round of each, and all points that they brought. */
+export function resultsOf(progress: LearnerProgress, lessons: readonly Pick<LessonInfo, 'id' | 'nodeId'>[]) {
+  const sum = { right: 0, answers: 0, points: 0 };
+  for (const { id, nodeId } of lessons) {
+    const rounds = progress.attempts.filter(({ lessonId, finishedAt }) => lessonId === id && finishedAt);
+    const rightIn = (round: (typeof rounds)[number] | undefined) => round?.answers.filter(({ correct }) => correct).length ?? 0;
+    sum.right += rightIn(rounds.at(-1));
+    sum.answers += rounds.at(-1)?.answers.length ?? 0;
+    for (const round of rounds) sum.points += pointsFor(rightIn(round), progress.nodes[nodeId]?.completedAt === round.finishedAt);
+  }
+  return sum;
 }

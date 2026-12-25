@@ -1,35 +1,80 @@
+import { useLocation } from '@solidjs/router';
 import type { JSX } from '@solidjs/web';
+import { createMemo, Show, useContext } from 'solid-js';
 import { links } from '../services/links.ts';
+import { dueReviews } from '../services/reviews.ts';
+import { CurriculumContext } from '../state/curriculum.ts';
+import { ProgressContext } from '../state/progress.ts';
 import { Icon, type IconName } from './Icon.tsx';
 import { SaveNotice } from './SaveNotice.tsx';
 
+/** The page above this one, for pages that are not in the bar at the bottom. */
+function above(path: string): string | null {
+  if (path === links.settings || path === links.install) return links.progress;
+  if (path.startsWith(`${links.course}/`)) return path.replace(/\/[^/]*\/?$/, '');
+  return null;
+}
+
 /** The frame around every page except the lesson player, which uses the whole screen. */
 export function Shell(props: { readonly children?: JSX.Element }) {
+  const location = useLocation();
+  const { lessons } = useContext(CurriculumContext);
+  const { progress } = useContext(ProgressContext);
+  const due = createMemo(() => dueReviews(progress(), lessons, new Date()).length);
+  const isIn = (...paths: readonly string[]) => paths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   return (
     <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
       <SaveNotice />
-      <main class="flex-1 px-5 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-10">{props.children}</main>
-      <nav
-        aria-label="Main"
-        class="sticky bottom-0 grid grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
-      >
-        <Tab href={links.home} icon="learn" label="Learn" />
-        <Tab href={links.book} icon="book" label="Book" />
-        <Tab href={links.symbols} icon="symbols" label="Symbols" />
-        <Tab href={links.settings} icon="settings" label="Settings" />
+      <header class="flex items-center px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
+        <Show when={above(location.pathname)} fallback={<span class="pl-2 text-base font-semibold">AI Math Quest</span>}>
+          {to => (
+            <a href={to()} class="icon-button" aria-label="Back">
+              <Icon name="back" />
+            </a>
+          )}
+        </Show>
+        <a href={links.search} class="icon-button ml-auto" aria-label="Search">
+          <Icon name="search" isOn={isIn(links.search)} />
+        </a>
+        <a href={links.progress} class="icon-button" aria-label="Progress">
+          <Icon name="you" isOn={isIn(links.progress, links.settings)} />
+        </a>
+      </header>
+      <main class="flex flex-1 flex-col px-5 pt-2 pb-10">{props.children}</main>
+      <nav aria-label="Main" class="sticky bottom-0 z-10 grid grid-cols-4 bg-surface pb-[env(safe-area-inset-bottom)]">
+        <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
+        <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
+        <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
+        <Tab href={links.book} icon="book" label="Library" isOn={isIn(links.book, links.symbols)} />
       </nav>
     </div>
   );
 }
 
-function Tab(props: { readonly href: string; readonly icon: IconName; readonly label: string }) {
+function Tab(props: { readonly href: string; readonly icon: IconName; readonly label: string; readonly isOn: boolean; readonly due?: number }) {
   return (
     <a
       href={props.href}
-      class="flex min-h-16 flex-col items-center justify-center text-sm text-muted -outline-offset-4 aria-[current=page]:font-bold aria-[current=page]:text-primary"
+      aria-current={props.isOn ? 'page' : undefined}
+      class={[
+        'flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm -outline-offset-4',
+        props.isOn ? 'font-bold text-primary' : 'text-muted',
+      ]}
     >
-      <Icon name={props.icon} />
+      <span class="relative">
+        <Icon name={props.icon} isOn={props.isOn} />
+        <Show when={props.due}>
+          <span class="absolute -top-1.5 left-4.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-on-primary" aria-hidden="true">
+            {props.due}
+          </span>
+        </Show>
+      </span>
       {props.label}
+      <Show when={props.due}>
+        <span class="sr-only">
+          {props.due} {props.due === 1 ? 'question' : 'questions'} due
+        </span>
+      </Show>
     </a>
   );
 }

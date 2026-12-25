@@ -26,7 +26,6 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
         canCheck: order().length > 0,
         onCheck: () => attempt.submit(gradeTapBuild(props.step, order())),
         onReveal: () => setOrder(props.step.answers[0]),
-        waiting: 'Tap the pieces',
       }}
     >
       <div
@@ -37,10 +36,10 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
           attempt.isOver() ? 'border-right-ink bg-right-soft' : 'border-edge',
         ]}
       >
-        <For each={order()} fallback={<span class="text-muted">Tap the pieces below</span>}>
+        <For each={order()} fallback={<span class="text-muted">Tap the parts below</span>}>
           {id => (
             <button type="button" class="token" onClick={() => toggle(id)}>
-              <span class="sr-only">Take back </span>
+              <span class="sr-only">Remove </span>
               <span>
                 <RichText text={label(id)} />
               </span>
@@ -49,7 +48,7 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
         </For>
       </div>
       <Show when={!attempt.isOver()}>
-        <div role="group" aria-label="Pieces" class="mt-4 flex flex-wrap justify-center gap-2">
+        <div role="group" aria-label="Parts" class="mt-4 flex flex-wrap justify-center gap-2">
           <For each={tray()}>
             {token => (
               // A used piece keeps its place, so nothing jumps and the keyboard focus is not lost.

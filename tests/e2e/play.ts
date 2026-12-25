@@ -60,7 +60,12 @@ const repeat = async (times: number, action: () => Promise<void>) => {
 
 async function type(page: Page, value: Expr, notation?: 'decimal') {
   const keys = page.getByRole('group', { name: 'Number keys' });
-  while ((await page.getByLabel('Your answer').inputValue()) !== '') await keys.getByLabel('Delete the last digit').tap();
+  // After a wrong answer the field is away until the learner touches "Try again". The button ignores a tap that comes too soon.
+  if (!(await keys.isVisible())) {
+    await page.waitForTimeout(420);
+    await mainButton(page).tap();
+  }
+  while ((await page.getByLabel('Your answer').inputValue()) !== '') await keys.getByLabel('Delete last digit').tap();
   if (value.op !== 'rat') throw new Error('An answer to type must be a plain number');
   const text = notation === 'decimal' ? String(value.num / value.den) : `${value.num}${value.den === 1 ? '' : `/${value.den}`}`;
   for (const key of text) {
@@ -100,7 +105,7 @@ function entries(page: Page, step: LessonStep): { right: Entry; wrong: Entry[] }
       const build = async (order: readonly string[]) => {
         const answer = page.getByRole('group', { name: 'Your answer' }).getByRole('button');
         while ((await answer.count()) > 0) await answer.last().tap();
-        for (const id of order) await page.getByRole('group', { name: 'Pieces' }).locator(`button[value="${id}"]`).tap();
+        for (const id of order) await page.getByRole('group', { name: 'Parts' }).locator(`button[value="${id}"]`).tap();
       };
       return {
         right: { enter: () => build(step.answers[0]) },
@@ -173,19 +178,19 @@ export async function playStep(page: Page, step: LessonStep, mistakes: boolean, 
     for (const { enter, feedback } of mistakes ? known.wrong : []) {
       await enter();
       await submit();
-      await expect(status).toContainText('Not yet');
+      await expect(status).toContainText('Not correct');
       // In a review the hint waits. Once opened, it stays open for the next wrong answer.
       const closed = status.locator('details:not([open]) summary');
       if ((await closed.count()) > 0) await closed.tap();
       if (feedback) for (const text of Object.values(feedback)) await expect(status).toContainText(opening(text));
     }
     if ('help' in step && step.help) {
-      await page.getByText('Help me with this step').tap();
+      await page.getByText('Show help').tap();
       await expect(page.locator('main')).toContainText(opening(step.help));
     }
     await known.right.enter();
     await submit();
-    await expect(status).toContainText('That’s right');
+    await expect(status).toContainText('Correct');
     await expect(status).toContainText(opening('whyCorrect' in step ? step.whyCorrect : step.type === 'slider-lab' ? step.goal!.whyCorrect : ''));
   }
   await expect(check).toHaveText('Continue');

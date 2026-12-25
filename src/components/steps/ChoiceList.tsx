@@ -44,7 +44,7 @@ export function ChoiceList<T extends Option>(props: {
             <Show when={isShown(option) && !props.answerIsMistake}>
               <span class="text-right-ink">
                 <Icon name="check" />
-                <span class="sr-only">Right answer</span>
+                <span class="sr-only">Correct answer</span>
               </span>
             </Show>
             <Show when={isTried(option)}>

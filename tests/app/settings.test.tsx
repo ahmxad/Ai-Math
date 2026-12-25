@@ -3,7 +3,7 @@ import { expect, test, vi } from 'vitest';
 import type { LearnerProgress } from '../../src/contracts/progress.ts';
 import { exportProgress } from '../../src/services/backup.ts';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
-import { click, fixtureLessons, renderApp } from './render-app.tsx';
+import { click, fixtureLessons, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
 const empty = newProgress(now);
@@ -21,7 +21,7 @@ async function restore(change: () => Promise<void>) {
   Object.defineProperty(input, 'files', { value: [new File([exportProgress(learned, now)], 'backup.json')] });
   input.dispatchEvent(new Event('change', { bubbles: true }));
   await settle();
-  click('Replace with the backup');
+  click('Replace progress');
   await settle();
 }
 
@@ -50,10 +50,9 @@ test('a backup holds what another tab saved in the meantime', async () => {
   renderApp('/settings', empty, { load: async () => stored, change: async () => {} });
   await settle();
   stored = learned;
-  click('Save a backup file');
+  click('Download backup');
   await settle();
   expect(JSON.parse(await file!.text()).progress.nodes['node.adding'].status).toBe('completed');
-  expect(page()).toContain('1 lesson finished');
 });
 
 test('progress that could not be read is explained, and shown once it can be', async () => {
@@ -63,10 +62,67 @@ test('progress that could not be read is explained, and shown once it can be', a
     return learned;
   };
   const state = renderApp('/', empty, { load, change: async () => {} }, false);
-  expect(page()).toContain('Your saved progress could not be read');
+  expect(page()).toContain('Your saved progress could not be loaded');
   works = true;
   await state.refresh();
   flush();
-  expect(page()).not.toContain('Your saved progress could not be read');
-  expect(page()).toContain('1 of 3 lessons finished');
+  expect(page()).not.toContain('Your saved progress could not be loaded');
+  expect(page()).toContain('Welcome back');
+});
+
+const type = (words: string) => {
+  const field = document.querySelector<HTMLInputElement>('dialog input')!;
+  field.value = words;
+  field.dispatchEvent(new Event('input', { bubbles: true }));
+  flush();
+};
+const buttonIn = (selector: string, name: string) => [...document.querySelectorAll<HTMLButtonElement>(`${selector} button`)].find(({ textContent }) => textContent === name)!;
+const openReset = async (reset: () => Promise<void>) => {
+  let stored = learned;
+  const state = renderApp('/settings', learned, { load: async () => stored, reset: async () => reset().then(() => void (stored = empty)) });
+  await settle();
+  buttonIn('section', 'Reset progress').click();
+  await settle();
+  return state;
+};
+
+test('a reset says what goes and what stays, and needs the whole word', async () => {
+  const state = await openReset(async () => {});
+  expect(text('dialog')).toContain('1 finished lesson and all your answers');
+  expect(text('dialog')).toContain('All lessons, also offline');
+  expect(document.querySelector('dialog [autofocus]')?.textContent).toBe('Cancel');
+  const red = buttonIn('dialog', 'Reset progress');
+  for (const words of ['', 'RESE', 'reset', 'RESET NOW']) {
+    type(words);
+    expect(red.disabled, words).toBe(true);
+  }
+  type('RESET');
+  expect(red.disabled).toBe(false);
+  red.click();
+  await settle();
+  expect(document.querySelector('dialog')).toBeNull();
+  expect(page()).toContain('Your progress was deleted.');
+  expect(state.progress().nodes).toEqual({});
+});
+
+test('cancel changes nothing', async () => {
+  const reset = vi.fn(async () => {});
+  const state = await openReset(reset);
+  type('RESET');
+  buttonIn('dialog', 'Cancel').click();
+  await settle();
+  expect(document.querySelector('dialog')).toBeNull();
+  expect(reset).not.toHaveBeenCalled();
+  expect(state.progress()).toBe(learned);
+});
+
+test('when the device refuses, the reset says so and everything is still there', async () => {
+  const state = await openReset(async () => {
+    throw new Error('blocked');
+  });
+  type('RESET');
+  buttonIn('dialog', 'Reset progress').click();
+  await settle();
+  expect(text('dialog [role=alert]')).toContain('could not be deleted');
+  expect(state.progress().nodes['node.adding']?.status).toBe('completed');
 });

@@ -1,13 +1,17 @@
+import { flush } from 'solid-js';
 import { render } from '@solidjs/web';
 import 'katex/dist/katex.min.css';
 import './styles/index.css';
+import { WorldLayer } from './components/WorldLayer.tsx';
 import { createApp } from './App.tsx';
 import { curriculum } from './services/content.ts';
 import { newProgress } from './services/progress.ts';
 import { earnBadges } from './services/rewards.ts';
-import { changeStoredProgress, loadProgress } from './services/storage.ts';
+import { changeStoredProgress, loadProgress, onResetElsewhere, resetStoredProgress } from './services/storage.ts';
 import { applyTheme, savedTheme } from './services/theme.ts';
-import { createProgressState, type ProgressChange } from './state/progress.ts';
+import { CurriculumContext } from './state/curriculum.ts';
+import { stage } from './world/stage.ts';
+import { createProgressState, ProgressContext, type ProgressChange } from './state/progress.ts';
 
 applyTheme(savedTheme());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(savedTheme()));
@@ -21,14 +25,35 @@ const saved = await Promise.race([
 ]);
 const progress = createProgressState(
   saved ?? newProgress(new Date()),
-  { load: loadProgress, change: changeStoredProgress },
+  { load: loadProgress, change: changeStoredProgress, reset: resetStoredProgress },
   saved !== null,
 );
 if (!saved) void progress.refresh();
 // Progress from an older version or a backup can hold badges already. They are not news at the end of the next lesson.
 const withBadges: ProgressChange = value => earnBadges(value, curriculum.badges, curriculum.lessons, new Date());
 if (saved && withBadges(saved) !== saved) void progress.change(withBadges);
+onResetElsewhere(() => void progress.forget());
 // Another tab may have saved something while this one was in the background.
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && void progress.refresh());
 
 render(() => <App curriculum={curriculum} progress={progress} />, document.getElementById('root')!);
+render(
+  () => (
+    <CurriculumContext value={curriculum}>
+      <ProgressContext value={progress}>
+        <WorldLayer />
+      </ProgressContext>
+    </CurriculumContext>
+  ),
+  document.getElementById('world')!,
+);
+
+// The first load hands over to the glass where a page shows some. Everywhere else, and after a moment, the page is simply there.
+const first = document.getElementById('first');
+flush();
+void Promise.race([stage.isUp, new Promise(done => setTimeout(done, stage.isWanted() ? 900 : 0))]).then(() => {
+  first?.classList.add('gone');
+  setTimeout(() => first?.remove(), 600);
+  // Everything for offline use comes only now, so that it does not compete with the first page.
+  if (import.meta.env.PROD) void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {});
+});

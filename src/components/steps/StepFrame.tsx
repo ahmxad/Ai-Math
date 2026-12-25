@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onSettled, Show, useContext } from 'solid-js';
+import { createEffect, createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { LessonStep, MistakeFeedback } from '../../contracts/curriculum.ts';
 import { scrollBehavior } from '../../services/motion.ts';
@@ -17,6 +17,8 @@ export interface StepProps<S extends LessonStep> {
   readonly onDone: (result: StepResult | null) => void;
   /** Goes to the previous step. Absent on the first one. */
   readonly onBack?: () => void;
+  /** The question was answered right. */
+  readonly onRight?: () => void;
 }
 
 interface Question {
@@ -27,8 +29,8 @@ interface Question {
   readonly onCheck: () => void;
   /** Puts the right answer on the screen. */
   readonly onReveal: () => void;
-  /** Said on the button while there is nothing to check yet. */
-  readonly waiting?: string;
+  /** The last answer, repeated beside the feedback, because it can have left the screen. */
+  readonly said?: string;
 }
 
 interface StepFrameProps extends StepProps<LessonStep> {
@@ -41,7 +43,9 @@ interface StepFrameProps extends StepProps<LessonStep> {
 
 /** After this many wrong tries, the learner may look at the answer. */
 const TRIES_BEFORE_ANSWER = 2;
-/** Milliseconds in which a second tap still belongs to the tap on "Check". */
+/** More symbol buttons than this would push everything else off a phone. They wait behind one line. */
+const MANY_SIGNS = 4;
+/** Milliseconds in which a second tap still belongs to the tap on "Check answer". */
 export const DOUBLE_TAP = 400;
 
 /** The layout and the flow shared by all steps: prompt, picture, answer, feedback, next. */
@@ -55,6 +59,11 @@ export function StepFrame(props: StepFrameProps) {
   let end!: HTMLDivElement;
   let overSince = -Infinity;
   const [hasMore, setMore] = createSignal(false);
+  // As a memo, because `question` is a new object after every key, and only a new grade counts.
+  const grade = createMemo(() => props.question?.attempt.grade() ?? null);
+  /** The answer on the screen is still the wrong one, so there is nothing new to check. Every new grade sets it, and touching the answer clears it. */
+  const [isStale, setStale] = createSignal(() => grade()?.correct === false);
+  let staleSince = -Infinity;
   onSettled(() => {
     heading.focus();
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
@@ -75,9 +84,28 @@ export function StepFrame(props: StepFrameProps) {
     },
   );
 
+  createEffect(grade, now => {
+    staleSince = performance.now();
+    // The field that had the focus is away now.
+    if (now?.correct === false && document.activeElement instanceof HTMLInputElement) button.focus({ preventScroll: true });
+  });
+  createEffect(
+    () => (grade()?.correct ? props.onRight : undefined),
+    // In braces: what an effect returns is its cleanup.
+    onRight => {
+      onRight?.();
+    },
+  );
+
   const next = () => {
     const { question } = props;
     if (!question) return props.onDone(null);
+    if (!isOver() && isStale()) {
+      if (performance.now() - staleSince < DOUBLE_TAP) return;
+      setStale(false);
+      heading.focus({ preventScroll: true });
+      return window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    }
     if (!isOver()) return question.onCheck();
     if (performance.now() - overSince < DOUBLE_TAP) return;
     const tries = question.attempt.tries();
@@ -86,15 +114,18 @@ export function StepFrame(props: StepFrameProps) {
 
   return (
     <>
-      <main class="flex-1 px-5 pt-4 pb-8">
-        <h1 ref={heading} tabindex="-1" class="mb-4 text-2xl">
+      <main class="flex-1 px-5 pt-3 pb-8">
+        <h1 ref={heading} tabindex="-1" class={props.question ? 'mb-3 text-xl' : 'mb-4 text-2xl'}>
           <RichText text={props.step.prompt} />
         </h1>
-        {props.picture ?? <Picture visual={props.step.visual} />}
-        <div class="mt-5">{props.children}</div>
+        {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. Until then the field for a number is away, so that the question and the explanation fit on one screen. */}
+        <div class="group" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
+          {props.picture ?? <Picture visual={props.step.visual} />}
+          <div class="mt-4">{props.children}</div>
+        </div>
         <Show when={help()}>
           {text => (
-            <OnRequest label="Help me with this step">
+            <OnRequest label="Show help">
               <RichText text={text()} />
             </OnRequest>
           )}
@@ -103,6 +134,7 @@ export function StepFrame(props: StepFrameProps) {
           {question => (
             <Feedback
               attempt={question().attempt}
+              said={question().said}
               whyCorrect={question().whyCorrect}
               hintWaits={help() !== undefined}
               onReveal={() => {
@@ -114,7 +146,11 @@ export function StepFrame(props: StepFrameProps) {
         </Show>
         <Show when={used().length > 0}>
           <div class="mt-6">
-            <SymbolChips symbols={used()} />
+            <Show when={used().length > MANY_SIGNS} fallback={<SymbolChips symbols={used()} />}>
+              <OnRequest label="Show symbols">
+                <SymbolChips symbols={used()} />
+              </OnRequest>
+            </Show>
           </div>
         </Show>
         <div ref={end} />
@@ -126,13 +162,13 @@ export function StepFrame(props: StepFrameProps) {
           </button>
         </Show>
         <button ref={button} data-testid="main-button" type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
-          {isOver() ? 'Continue' : ((!props.question?.canCheck && props.question?.waiting) || 'Check')}
+          {isOver() ? 'Continue' : isStale() && props.question?.canCheck ? 'Try again' : 'Check answer'}
         </button>
         <Show when={hasMore()}>
           <button
             type="button"
             class="icon-button size-13 bg-primary-soft text-primary"
-            aria-label="More below"
+            aria-label="Scroll down"
             onClick={() => window.scrollBy({ top: window.innerHeight / 2, behavior: scrollBehavior() })}
           >
             <Icon name="down" />
@@ -155,6 +191,7 @@ function OnRequest(props: { readonly label: string; readonly children: JSX.Eleme
 
 function Feedback(props: {
   readonly attempt: Attempt;
+  readonly said: string | undefined;
   readonly whyCorrect: string;
   /** The hint opens only when the learner asks for it. */
   readonly hintWaits: boolean;
@@ -173,11 +210,11 @@ function Feedback(props: {
     },
   );
   return (
-    <div ref={panel} role="status" class="scroll-mb-28">
+    <div ref={panel} role="status">
       <Show when={props.attempt.grade()?.correct}>
         <div class="mt-5 rounded-card bg-right-soft p-5">
           <p class="flex items-center gap-2 text-xl font-bold text-right-ink">
-            <Icon name="check" /> That’s right
+            <Icon name="check" /> Correct
           </p>
           <p class="mt-2">
             <RichText text={props.whyCorrect} />
@@ -186,30 +223,30 @@ function Feedback(props: {
       </Show>
       <Show when={props.attempt.isRevealed()}>
         <div class="mt-5 rounded-card bg-primary-soft p-5">
-          <p class="text-xl font-bold">Here is why</p>
+          <p class="text-xl font-bold">Explanation</p>
           <p class="mt-2">
             <RichText text={props.whyCorrect} />
           </p>
-          <p class="mt-3 text-base">The answer is shown above. You can practise this lesson again whenever you like.</p>
         </div>
       </Show>
       <Show when={wrong()}>
         {feedback => (
           <div class="mt-5 rounded-card bg-hint-soft p-5">
-            <p class="flex items-center gap-2 text-xl font-bold text-hint-ink">
-              <Icon name="hint" /> Not yet
+            <p class="flex flex-wrap items-center gap-x-2 text-xl font-bold text-hint-ink">
+              <Icon name="hint" /> Not correct
+              <Show when={props.said}>{said => <span class="text-base font-normal">Your answer: {said()}</span>}</Show>
             </p>
             <p class="mt-2">
               <RichText text={feedback().explanation} />
             </p>
             <Show when={props.hintWaits} fallback={<Hint feedback={feedback()} />}>
-              <OnRequest label="Give me a hint">
+              <OnRequest label="Show hint">
                 <Hint feedback={feedback()} />
               </OnRequest>
             </Show>
             <Show when={props.attempt.tries() >= TRIES_BEFORE_ANSWER}>
               <button type="button" class="button button-quiet mt-4 w-full" onClick={() => props.onReveal()}>
-                Show me the answer
+                Show answer
               </button>
             </Show>
           </div>
@@ -223,10 +260,10 @@ function Hint(props: { readonly feedback: MistakeFeedback }) {
   return (
     <>
       <p class="mt-3">
-        <strong>An easy mix-up:</strong> <RichText text={props.feedback.misconception} />
+        <RichText text={props.feedback.misconception} />
       </p>
       <p class="mt-3">
-        <strong>Try this:</strong> <RichText text={props.feedback.hint} />
+        <strong>Hint:</strong> <RichText text={props.feedback.hint} />
       </p>
     </>
   );

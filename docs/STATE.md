@@ -6,18 +6,25 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage:** 5A, the structure, is finished: 36 units, what each lesson rests on, six goals and search words, in `src/content/course-map.json` and
-  `search-words.json`. The app does not show them yet; that is stage 5C and later. The course has 178 lessons, 890 questions and 1840 steps.
-- **Next action:** stage 5B of [PLAN.md](../PLAN.md): directions for the look in `prototypes/`, see [design/DIRECTIONS.md](design/DIRECTIONS.md). Then stop, and the
-  user chooses one of three. 5C and everything after it is **not approved**.
+- **Stage 5C is approved and finished** (2026-12-25): the look, the interface text and the style of the three lessons. The small fixes of the user are done: Today with one sentence and one button, the large
+  formula, "Reset progress", the profile icon, the results of a level, and shorter screens in the three lessons. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). The reasons: "Stage 5C" and
+  "Small fixes" in [DECISIONS.md](DECISIONS.md).
+- **Next action:** stage 5D, **part 1** is approved: the whole app except the texts of the lessons. It is on the branch `stage-5d`. After its report, stop.
+- **Part 2, the other 175 lessons in the new style, is not approved.** Do not change them before.
+- **Branches:** `main` and `stage-5c` were pushed on 2026-12-25 with the user's permission, `stage-5b` before that. Nothing is deployed.
+- **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
+  made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
+- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1845 steps. Six
+  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows it since 5C, without the Lab and the page of goals. Rules, taps and
+  what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
+- **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
-- **On GitHub:** `main` up to `9e8f943`, and `authoring-tools` at `c93ebb3`, both pushed on 2026-12-24. Everything after that is only here, the design files
-  too, until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the
+- **`authoring-tools`:** on GitHub at `c93ebb3`. `authoring-tools-clean` is the local name of what is there. The local branch `authoring-tools` has the
   same files, with 65 MB of screenshots in its history: never push it.
 - **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
   read something in the form it has now. So the beginner comes last, after solver and examiner are done.
-- **Feedback comes first:** the user tests three lessons on a phone. Their findings go before everything else.
+- **Feedback comes first:** findings of the user go before everything else.
 - **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
   need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
 - **Work that is not in `main`:** the branch `authoring-tools`, with the scripts that write the lessons from a
@@ -63,6 +70,77 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 | `npm run test:e2e` | 66 of 66: 199 s | 66 of 66: 109 s |
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
+
+## Stage 5C: what is done and what is open
+
+| Part | State |
+|---|---|
+| Glass, three levels of graphics, Automatic | Built, and the final version measured on the phone, see [design/LIGHT.md](design/LIGHT.md) |
+| First load, Today, course, level, unit, lesson, end, search, plain list | Built, with new texts |
+| Practice, Progress, Settings, Library | Rearranged: cards, summaries by level, a small formula on Practice and Search |
+| Sums of products as light and shadow | Built, 20 questions |
+| Judgement of the user | Approved on 2026-12-25, with small fixes, which are done |
+
+**Checks of the last version of the code, `f313c48`, on 2026-12-25, all on the laptop.** Only documents changed after it.
+
+| Check | Result |
+|---|---|
+| `npm run check` | 10 of 10 passed: 626 tests, 793 answers, 24 Lean claims, no review missing |
+| Browser tests | 272 of 272 passed, in 17 minutes with three workers |
+| Phone, its own Chrome | Speed, memory and 15 minutes of heat measured, see [design/LIGHT.md](design/LIGHT.md) |
+| Three lessons | Read by fresh solvers, examiners and beginners (AI), reviews 151 to 163. Last result: no High |
+
+### Run the slice on the phone
+
+1. Connect the USB cable and unlock the phone. `adb devices` must show it. The Linux VM of the phone is not needed for this.
+2. On the laptop, in the project. The `env` part is needed in the user's own terminal, because Node.js 22 there is too old:
+
+   ```sh
+   env PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH" npm run build
+   env PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH" npx vite preview --port 5191 --strictPort
+   ```
+
+   "Port 5191 is already in use" means that a server still runs. It is gone after a restart of the laptop. It serves a copy of the build of `f313c48` from `/tmp`, not `dist/`: after a change of the code, end it (`ss -ltnp` shows its number)
+   and start this one.
+3. In a second terminal: `adb reverse tcp:5191 tcp:5191`. **This link is lost whenever the cable reconnects.** If the page does not open, run it again.
+4. In Chrome on the phone: `http://localhost:5191`. The app stores itself on the phone. After a new build, load the page twice to see the new version.
+
+The first prototype, with the old lamp: `npx vite prototypes`, `adb reverse tcp:4200 tcp:4200`, then `http://localhost:4200/#light/today`.
+
+**Measure there**, with the unlocked phone and a build served on port 5193 (`node tools/stage-5c/serve.mjs dist 5193`):
+
+```sh
+node tools/stage-5c/measure.mjs --port=5193 full,simple,still
+```
+
+**Only on this laptop, not in Git:** pictures in `reports/stage-5c/`: `before` and `final` (screens), `lessons` (the three lessons), `measure` and `heat-full.txt` (phone). Tools in `tools/stage-5c/`: `measure.mjs`
+(speed and memory of each mode, against an empty tab), `heat.mjs` (a long run), `same.mjs` (painted against live colours), `review_docs.py` (writes COPY-REVIEW.md and LESSON-STYLE-REVIEW.md), `serve.mjs` (serves a build).
+`scripts/.look.ts` takes pictures of any screen or step.
+
+### Open problems
+
+**Never tested**
+
+1. A phone with a weak graphics chip, the battery without a cable, Safari, Firefox and real screen readers.
+
+**Weak**
+
+2. 175 lessons still have the old style. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
+3. The texts of the symbol help sound stiff in places, such as "The small T is no power". They belong to lessons, so they were not changed.
+4. In `why-the-root`, step 9 uses the numbers 16 and 64, whose roots the picture of step 2 shows. The numbers were to stay.
+5. After a wrong answer the page can stop with the question half under the bar at the top.
+6. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
+7. Nothing explains why the creature gets a new body with each level.
+8. "max" for the level about slopes is the weakest link between a level and its part of the formula.
+9. The level names Chance and Change look alike.
+10. The formula was read at once at 320 px by a fresh AI reviewer who already knew it. The unlit letters were made brighter after that. No person who does not know the formula was asked.
+11. Close up, the painted and the live glass still differ a little in texture, not in brightness. The numbers are in [design/LIGHT.md](design/LIGHT.md).
+12. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
+
+**For the user to decide:** night is the default, and Simple keeps all 1845 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
+
+**The laptop is the place for browser tests now.** On 2026-12-25 the Linux machine of the phone stopped answering twice, each time when browsers ran in it. The full check without Lean ran there without
+trouble. A second copy of the project, `git worktree add --detach ~/.cache/ai-math-e2e`, lets tests run while the first one is being changed.
 
 ## Done
 
@@ -274,6 +352,10 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 
 ## Known problems
 
+- The open problems of the new look are in [design/LIGHT.md](design/LIGHT.md), those of the structure at the end of [design/STRUCTURE.md](design/STRUCTURE.md).
+
+- The link that lets the phone open the prototypes (`adb reverse`) is lost whenever the USB cable reconnects. Run it again.
+
 - The phone answers only while its Linux VM runs, and only the user can start it, in the Terminal app of the phone. "Connection closed by
   127.0.0.1 port 8022" means that it is off.
 
@@ -285,7 +367,7 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 - `/tmp` has a quota and was full once ("Unknown system error -122"). Tests then fail for no reason of their
   own. Run them with `TMPDIR=$PWD/node_modules/.tmp-check`.
 
-- iPhone, Safari, a real Android phone, Firefox and real screen readers are **untested**.
+- iPhone, Safari, Firefox and real screen readers are **untested**. On Android only speed and memory were measured, in Chrome on a Pixel 6 Pro. No person has tried the app there.
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.

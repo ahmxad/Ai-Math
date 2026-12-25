@@ -82,7 +82,7 @@ function equationLines({ visual }: LessonStep): string[] {
 }
 
 const say = ({ explanation, misconception, hint }: MistakeFeedback) =>
-  `${explanation} An easy mix-up: ${misconception} Try this: ${hint}`;
+  `${explanation} ${misconception} Hint: ${hint}`;
 
 /** What the app says after an answer. */
 function feedbackLines(step: LessonStep): string[] {

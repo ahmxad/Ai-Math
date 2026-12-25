@@ -1,134 +1,123 @@
-import { createMemo, For, Show, useContext } from 'solid-js';
-import { Icon } from '../components/Icon.tsx';
-import { ProgressCurve } from '../components/ProgressCurve.tsx';
+import { createEffect, createMemo, createSignal, Show, useContext } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { Creature } from '../components/Creature.tsx';
+import { Sheet } from '../components/Sheet.tsx';
+import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
-import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
-import { doneIn, lessonState, nextLesson, type LessonState } from '../services/journey.ts';
+import type { LessonInfo } from '../services/content.ts';
+import { doneIn, nextLesson } from '../services/journey.ts';
 import { links } from '../services/links.ts';
-import { dueReviews } from '../services/reviews.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
+import { stage } from '../world/stage.ts';
 
-const ACTION: Readonly<Record<LessonState, string>> = {
-  done: 'Practise again',
-  started: 'Continue',
-  skipped: 'Open',
-  open: 'Start',
-};
-
+/** Today: the formula as far as it is lit, one sentence, and one button. */
 export function Home() {
   const { units, lessons, placement } = useContext(CurriculumContext);
   const { progress } = useContext(ProgressContext);
   const next = createMemo(() => nextLesson(progress(), lessons));
   const done = () => doneIn(progress(), { lessons });
-  const due = createMemo(() => dueReviews(progress(), lessons, new Date()).length);
-  const isNew = () => done() === 0 && progress().startNodeId === null;
+  const isNew = () => done() === 0 && progress().startNodeId === null && Object.keys(progress().nodes).length === 0;
+  const level = () => Math.max(0, units.findIndex(({ unit }) => unit.id === next()?.unitId));
+  const [isChoosing, setChoosing] = createSignal(false);
+  createEffect(
+    () => (isNew() ? undefined : next()?.id),
+    id => {
+      stage.mark(id ? [id] : []);
+      return () => stage.mark([]);
+    },
+  );
+  let lamp: HTMLSpanElement | undefined;
+  /** The one sentence of the creature. */
+  const says = () => {
+    if (lessons.length === 0) return 'There are no lessons in this version yet.';
+    if (!next()) return 'You can now read the whole formula.';
+    return isNew() ? 'You will learn to read this formula.' : 'Welcome back';
+  };
 
   return (
-    <>
+    <div class="first-screen -mb-10 pb-2">
       <Title />
-      <h1 class="text-title">The maths behind AI, from zero</h1>
-      <p class="mt-2 text-muted">Short lessons with pictures you can move. No maths needed to start.</p>
-      <p class="mt-2 text-base text-muted">
-        This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
-      </p>
-
-      <Show when={lessons.length > 0} fallback={<p class="card mt-8 p-5">There are no lessons in this version yet.</p>}>
-        <a href={links.progress} class="mt-5 flex items-center gap-4 rounded-card">
-          <ProgressCurve share={done() / lessons.length} />
-          <span>
-            {done()} of {lessons.length} lessons finished
-            <span class="block text-base font-semibold text-primary underline">Points, days and badges</span>
-          </span>
-        </a>
-
-        <Show when={next()} fallback={<p class="card mt-6 p-5">You have finished every lesson. Now open a paper that interests you.</p>}>
-          {lesson => (
-            <section class="card mt-6 p-5">
-              <h2 class="text-base text-muted">{isNew() ? 'The first lesson' : 'Your next lesson'}</h2>
-              <p class="mt-1 text-xl font-bold">{lesson().metadata.title}</p>
-              <p class="mt-1">{lesson().metadata.summary}</p>
-              <a href={links.lesson(lesson())} class="button mt-4">
-                {progress().nodes[lesson().nodeId] ? 'Continue' : 'Start'}
-                <span class="sr-only">: {lesson().metadata.title}</span>
+      <FormulaLink>
+        <Stage
+          class="flex-1"
+          label={`Open the attention formula: softmax of Q times K transposed, divided by the root of d k. All of that times V. ${done()} of ${lessons.length} lessons are finished and lit.`}
+          body={next() ? level() : 7}
+          isGathering
+          lamp={() => lamp}
+        />
+      </FormulaLink>
+      <Creature ref={element => (lamp = element)}>
+        <h1 class="text-xl">{says()}</h1>
+      </Creature>
+      <Show
+        when={next()}
+        fallback={
+          <a href={links.course} class="button mt-5 w-full">
+            Open course
+          </a>
+        }
+      >
+        {lesson => (
+          <Show
+            when={isNew() && placement}
+            fallback={
+              <a href={links.lesson(lesson())} class="button mt-5 w-full flex-col gap-0 leading-snug">
+                {isNew() ? 'Start' : 'Continue'}
+                <Show when={!isNew()}>
+                  <span class="text-base font-normal">{lesson().metadata.title}</span>
+                </Show>
               </a>
-              <Show when={isNew() && placement}>
-                <a href={links.placement} class="button button-quiet mt-3">
-                  I know some maths already
-                </a>
-              </Show>
-            </section>
-          )}
-        </Show>
-
-        <Show when={due() > 0}>
-          <section class="card mt-3 p-5">
-            <h2 class="text-xl">Keep it fresh</h2>
-            <p class="mt-1">A few questions from lessons that you have finished. It takes about three minutes.</p>
-            <a href={links.review} class="button button-quiet mt-4">
-              Repeat {due()} {due() === 1 ? 'question' : 'questions'}
-            </a>
-          </section>
-        </Show>
-
-        <h2 class="mt-10 text-2xl">All lessons</h2>
-        <div class="mt-4 grid grid-cols-1 gap-3">
-          <For each={units}>{level => <Level level={level} next={next()} />}</For>
-        </div>
-      </Show>
-    </>
-  );
-}
-
-/** One level of the map. The level with the next lesson is open at first. */
-function Level(props: { readonly level: CurriculumUnit; readonly next: LessonInfo | undefined }) {
-  const { lessons } = useContext(CurriculumContext);
-  const { progress } = useContext(ProgressContext);
-  const done = () => doneIn(progress(), props.level);
-  return (
-    <details class="card group" open={props.next?.unitId === props.level.unit.id}>
-      <summary class="flex min-h-16 cursor-pointer items-center gap-4 rounded-card px-5 py-3">
-        <h3 class="flex-1 text-xl">{props.level.unit.metadata.title}</h3>
-        <span class="text-base text-muted">
-          {done()} of {props.level.lessons.length}
-          <span class="sr-only"> lessons finished</span>
-        </span>
-        <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
-          +
-        </span>
-      </summary>
-      <div class="px-5 pb-5">
-        <p class="text-muted">{props.level.unit.metadata.aiMotivation}</p>
-        <ol class="mt-3 divide-y divide-line">
-          <For each={props.level.lessons}>
-            {lesson => <Lesson lesson={lesson} state={lessonState(progress(), lessons, lesson)} isNext={props.next === lesson} />}
-          </For>
-        </ol>
-      </div>
-    </details>
-  );
-}
-
-function Lesson(props: { readonly lesson: LessonInfo; readonly state: LessonState; readonly isNext: boolean }) {
-  return (
-    <li>
-      <a href={links.lesson(props.lesson)} class="flex min-h-14 items-center gap-3 py-2">
-        <span class="flex-1">
-          <span class={{ 'font-bold': props.isNext }}>{props.lesson.metadata.title}</span>
-          <span class="block text-base text-muted">
-            {props.state === 'skipped' ? 'You can skip this' : `About ${props.lesson.metadata.estimatedMinutes} minutes`}
-          </span>
-        </span>
-        <span
-          class={['flex items-center gap-1 text-base font-semibold', props.state === 'done' ? 'text-right-ink' : 'text-primary']}
-        >
-          <Show when={props.state === 'done'}>
-            <Icon name="check" />
-            <span class="sr-only">Done. </span>
+            }
+          >
+            <button type="button" class="button mt-5 w-full" onClick={() => setChoosing(true)}>
+              Start
+            </button>
+            <Show when={isChoosing()}>
+              <Start first={lesson()} onClose={() => setChoosing(false)} />
+            </Show>
           </Show>
-          {ACTION[props.state]}
-        </span>
-      </a>
-    </li>
+        )}
+      </Show>
+    </div>
+  );
+}
+
+/** Pixels. A finger or mouse that moved further looked around the glass and did not tap. */
+const TAP = 8;
+/** The formula opens large. Dragging a mouse over it only turns the glass. */
+function FormulaLink(props: { readonly children: JSX.Element }) {
+  let from = [0, 0];
+  return (
+    <a
+      href={links.formula}
+      draggable="false"
+      class="-mx-5 flex min-h-34 flex-1 flex-col -outline-offset-4"
+      onPointerDown={event => (from = [event.clientX, event.clientY])}
+      onClick={event => {
+        // A click from the keyboard has no place.
+        if (event.detail > 0 && Math.hypot(event.clientX - from[0]!, event.clientY - from[1]!) > TAP) event.preventDefault();
+      }}
+    >
+      {props.children}
+    </a>
+  );
+}
+
+/** Two ways into the course. Everything stays open, whatever is chosen. */
+function Start(props: { readonly first: LessonInfo; readonly onClose: () => void }) {
+  return (
+    <Sheet title="Starting point" onClose={() => props.onClose()}>
+      <p>The course starts with whole numbers. If you know some maths, a short test finds a later lesson to start with.</p>
+      <div class="mt-5 grid gap-3">
+        <a href={links.lesson(props.first)} class="button">
+          Start from beginning
+        </a>
+        <a href={links.placement} class="button button-quiet">
+          Take placement test
+        </a>
+      </div>
+      <p class="mt-5 text-base text-muted">This course was made with AI assistance. Software checks the calculations, but mistakes are possible.</p>
+    </Sheet>
   );
 }

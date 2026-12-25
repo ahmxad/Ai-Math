@@ -1,10 +1,12 @@
-import { createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { FillNumberStep } from '../../contracts/curriculum.ts';
+import { walkInWords, walkOf } from '../../services/light-walk.ts';
 import { gradeNumber } from '../../services/grading.ts';
 import { evaluate, formatNumber, parseNumber, toLatex } from '../../services/math.ts';
 import { createAttempt } from '../../state/attempt.ts';
 import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
+import { LightWalk } from '../visuals/LightWalk.tsx';
 import { StepFrame, type StepProps } from './StepFrame.tsx';
 
 export function FillNumber(props: StepProps<FillNumberStep>) {
@@ -17,18 +19,27 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
     const possible = [props.step.answer, ...props.step.mistakes.map(mistake => mistake.value)].map(expr => evaluate(expr));
     const minus = possible.some(number => number < 0) ? '−' : '';
     const part = possible.some(number => !Number.isInteger(number)) ? (isDecimal() ? '.' : '/') : '';
-    return [...'123456789', minus || part, '0', 'delete', minus && part];
+    return [...'1234567890', minus, part, 'delete'].filter(Boolean);
   };
+  /** A sum of products has a second picture: its rods of glass and their shadow. */
+  const walk = createMemo(() =>
+    props.step.check.kind === 'numeric' ? walkOf(props.step.check.expression, props.step.mistakes.map(({ value }) => evaluate(value))) : null,
+  );
+  /** Every wrong try lights one more product, but never the last one: that would show the answer. */
+  const lit = (parts: number) => (attempt.isOver() ? parts : Math.min(attempt.tries(), parts - 1));
+  const [said, setSaid] = createSignal<string>();
   const press = (key: string) => setTyped(text => (key === 'delete' ? text.slice(0, -1) : text + key));
   const check = () => {
     const number = value();
-    if (number !== null) attempt.submit(gradeNumber(props.step, number));
+    if (number === null) return;
+    setSaid(typed());
+    attempt.submit(gradeNumber(props.step, number));
   };
 
   return (
     <StepFrame
       {...props}
-      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), waiting: 'Enter a number' }}
+      question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), said: said() }}
     >
       <Show
         when={!attempt.isOver()}
@@ -38,40 +49,59 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
           </p>
         }
       >
-        {/* The keys below replace the phone's keyboard, which has no minus sign on iOS. */}
-        <input
-          type="text"
-          inputmode="none"
-          autocomplete="off"
-          aria-label="Your answer"
-          class="h-16 w-full rounded-card border-2 border-edge bg-surface text-center text-3xl"
-          value={typed()}
-          onInput={event => setTyped(event.currentTarget.value)}
-          onKeyDown={event => event.key === 'Enter' && check()}
-        />
-        <div role="group" aria-label="Number keys" class="mx-auto mt-3 grid max-w-xs grid-cols-3 gap-2">
-          <For each={keys()}>
-            {key => (
-              <Show when={key} fallback={<span />}>
-                <button type="button" class="token" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
+        <div class="group-data-stale:hidden">
+          {/* The keys below replace the phone's keyboard, which has no minus sign on iOS. */}
+          <input
+            type="text"
+            inputmode="none"
+            autocomplete="off"
+            aria-label="Your answer"
+            class="h-12 w-full rounded-card border-2 border-edge bg-surface text-center font-(family-name:--font-tick) text-3xl"
+            value={typed()}
+            onInput={event => setTyped(event.currentTarget.value)}
+            onKeyDown={event => event.key === 'Enter' && check()}
+          />
+          <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px]">
+            <For each={keys()}>
+              {key => (
+                <button type="button" class="token min-w-0 px-0" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
                   {key === 'delete' ? <Icon name="delete" /> : key}
                 </button>
-              </Show>
-            )}
-          </For>
+              )}
+            </For>
+          </div>
+          <Show when={keys().includes('/')}>
+            <p class="mt-3 text-center text-base text-muted">
+              Use / to write a fraction. For example, 3/4 is three quarters.
+            </p>
+          </Show>
         </div>
-        <Show when={keys().includes('/')}>
-          <p class="mt-3 text-center text-base text-muted">
-            The key / writes a fraction: 3/4 is three quarters.
-          </p>
-        </Show>
+      </Show>
+      <Show when={walk()}>
+        {found => (
+          <div class="mt-5">
+            <LightWalk
+              walk={found()}
+              lit={lit(found().parts.length)}
+              mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
+            />
+            <Show when={lit(found().parts.length)} keyed>
+              {parts => (
+                // The words come when the last shadow has fallen.
+                <p class="light-said text-center text-base text-muted" style={{ '--delay': `${parts * 420}ms` }}>
+                  {walkInWords(found(), parts)}
+                </p>
+              )}
+            </Show>
+          </div>
+        )}
       </Show>
     </StepFrame>
   );
 }
 
 const KEY_NAMES: Readonly<Record<string, string>> = {
-  delete: 'Delete the last digit',
+  delete: 'Delete last digit',
   '−': 'minus',
   '.': 'decimal point',
   '/': 'divided by',

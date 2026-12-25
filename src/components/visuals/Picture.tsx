@@ -78,7 +78,7 @@ export function MovablePicture(props: {
   /** Two controls sit side by side without sliders, to leave room for the text on a phone. */
   const isCompact = () => props.parameters.length > 1;
   return (
-    <div class="card p-4">
+    <div class="card p-3">
       <Drawing visual={props.visual} values={props.values} onMove={move} />
       <p role="status" class="mt-3 text-center font-semibold">
         <RichText text={describe(props.visual, props.values)} />
@@ -162,7 +162,7 @@ export function Picture(props: { readonly visual: VisualSpec }) {
     <Show
       when={props.visual.interactive && parameters().length > 0}
       fallback={
-        <div class="card p-4">
+        <div class="card p-3">
           <Drawing visual={props.visual} values={{}} />
         </div>
       }
