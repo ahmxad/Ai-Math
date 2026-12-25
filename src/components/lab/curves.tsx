@@ -139,6 +139,9 @@ export function Distributions(props: SceneProps) {
   const size = () => Math.sqrt(((props.width / (2 * SIDE)) * (floor() - 6)) / TOP / total());
   /** So many columns, a little wider or narrower than a ball, fill exactly one spread. So each column is inside or outside. */
   const columns = () => Math.max(1, Math.round((X(sd()) - X(0)) / size()));
+  const wide = () => (X(sd()) - X(0)) / columns();
+  /** What a ball adds to its column, so that the pile keeps its area whatever the width of the columns is. */
+  const high = () => size() ** 2 / wide();
   const random = createMemo(() => draws(props.values.seed!, MOST_DROPS));
   /** Each ball lands on those that are there already. */
   const drops = () => {
@@ -149,11 +152,12 @@ export function Distributions(props: SceneProps) {
         const column = Math.floor(number * columns());
         const below = piles.get(column) ?? 0;
         piles.set(column, below + 1);
-        const rest = floor() - (below + 0.5) * size();
+        const rest = floor() - (below + 0.5) * high();
         const fallen = Math.min(1, (props.shown.drops! - index) / 14);
         return {
           x: X(mean() + (sd() * (column + 0.5)) / columns()),
-          y: props.shown.drops! >= total() ? rest : -10 + (rest + 10) * fallen ** 2,
+          // Only while it runs the count has a fraction, and balls are in the air.
+          y: Number.isInteger(props.shown.drops!) ? rest : -10 + (rest + 10) * fallen ** 2,
           isInside: Math.abs(number) <= 1,
         };
       });
@@ -187,7 +191,7 @@ export function Distributions(props: SceneProps) {
           <circle
             cx={drop().x}
             cy={drop().y}
-            r={size() / 2 - 0.5}
+            r={Math.min(wide(), high()) / 2 - 0.5}
             fill={drop().isInside ? 'var(--tint)' : 'var(--color-ground)'}
             stroke={drop().isInside ? 'var(--color-ground)' : 'var(--tint)'}
             data-testid="drop"

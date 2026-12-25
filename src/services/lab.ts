@@ -85,14 +85,14 @@ export interface Descent {
 }
 export function descent({ start = 0, rate = 0 }: Values): Descent {
   const path = [start];
-  while (path.length <= MOST_MOVES) {
+  for (;;) {
     const x = path.at(-1)!;
     // Between -1 and 1 the ground is flat only on top of the hill, and there the ball rolls on.
     if (Math.abs(valleySlope(x)) < 0.01 && Math.abs(x) > 1) return { path, end: 'rests' };
+    if (path.length > MOST_MOVES) return { path, end: 'moves' };
     path.push(x - rate * valleySlope(x));
     if (Math.abs(path.at(-1)!) > VALLEY_EDGE) return { path, end: 'gone' };
   }
-  return { path, end: 'moves' };
 }
 
 /** The height of the normal distribution. */
@@ -185,7 +185,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Vectors',
     tint: 'level-7',
     lessonId: 'lesson.same-way-or-not',
-    hint: 'Drag the tips of both arrows.',
+    hint: 'Drag the tips of both arrows. AI compares words in this way.',
     how: [
       'The dot product multiplies the two arrows place by place and adds the results: $u \\cdot v = u_1 v_1 + u_2 v_2$.',
       'The dashed line meets the line of $v$ at a right angle. The thick bar is the shadow of $u$. The dot product is the length of this shadow times the length of $v$, with a minus sign if the shadow points against $v$.',
@@ -203,7 +203,9 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       if (Math.abs(length) < 0.005) return [result, 'The shadow is less than $0.01$ long, because the arrows are nearly at a right angle.'];
       const long = Math.hypot(values.vx!, values.vy!);
       const isExact = ![length, long, score].some(isRounded);
-      return [result, `Shadow times length of $v$: $${formatNumber(length)} \\cdot ${formatNumber(long)} ${isExact ? '=' : '\\approx'} ${formatNumber(score)}$.${score < 0 ? ' The shadow points against $v$.' : ''}`];
+      // Rounded factors keep their zeros, and a small one gets more places, so that the product is right.
+      const factor = (value: number) => (isExact ? formatNumber(value) : value.toFixed(Math.abs(value) < 0.1 ? 4 : 2).replace('-', '−'));
+      return [result, `Shadow times length of $v$: $${factor(length)} \\cdot ${factor(long)} ${isExact ? '=' : '\\approx'} ${formatNumber(score)}$.${score < 0 ? ' The shadow points against $v$.' : ''}`];
     },
     demo: [{ ux: -2.5, uy: 3 }, { ux: 1.5, uy: 3.5 }],
   },
@@ -220,8 +222,10 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     ],
     parts: [part('a', '$a$', -3, 3, 1.5), part('b', '$b$', -3, 3, -0.5), part('c', '$c$', -3, 3, 0.5), part('d', '$d$', -3, 3, 1.5)],
     state: { move: 1 },
-    altText: ({ a = 0, b = 0, c = 0, d = 0 }) =>
-      `A grid that the matrix has moved. Arrow 1 now ends at ${formatNumber(a)}, ${formatNumber(c)}, and arrow 2 at ${formatNumber(b)}, ${formatNumber(d)}. The old grid is faint behind it.`,
+    altText: values => {
+      const [[a, b], [c, d]] = table(values);
+      return `A grid that the matrix has moved. Arrow 1 now ends at ${formatNumber(a)}, ${formatNumber(c)}, and arrow 2 at ${formatNumber(b)}, ${formatNumber(d)}. The old grid is faint behind it.`;
+    },
     says: values => {
       const [a, b, c, d] = of(values, 'a', 'b', 'c', 'd').map(value => formatNumber(value).replace('−', '-'));
       const result = `$\\begin{bmatrix} ${a} & ${b} \\\\ ${c} & ${d} \\end{bmatrix}$`;
@@ -241,11 +245,11 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     how: [
       'The straight line touches the curve at the point and has the same slope there. The slope says how much the line rises on one step to the right.',
       'The blue line is this step, the run. The green line is the rise. The slope is the rise divided by the run.',
-      'The green dots show the slope at every place where the point has been. Together they draw a new curve, the derivative.',
+      'The green dots show the slope at places where the point has been, one dot for each tenth. Together they draw a new curve, the derivative.',
       'On top of the hill and at the bottom of the valley the slope is $0$. The curve is $f(x) = \\frac{1}{3}x^3 - x$. One box is one unit.',
     ],
     parts: [part('x', '$x$', -2, 2, -1.6, 0.2)],
-    altText: ({ x = 0 }) => `A curve with a hill and a valley, and the straight line that touches it at x = ${formatNumber(x)}. Dots show the slope at every place where the point has been.`,
+    altText: ({ x = 0 }) => `A curve with a hill and a valley, and the straight line that touches it at x = ${formatNumber(x)}. Dots show the slope at places where the point has been.`,
     says: ({ x = 0 }) => {
       const slope = cubicSlope(x);
       const result = `Slope $${formatNumber(slope)}$ at $x = ${formatNumber(x)}$`;
@@ -294,10 +298,10 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       'This is the normal distribution. The mean $\\mu$ is the middle of the bell. The standard deviation $\\sigma$ says how far the numbers spread around it.',
       'The coloured part goes from $\\mu - \\sigma$ to $\\mu + \\sigma$. About $68\\%$ of all numbers lie there, for every mean and every standard deviation.',
       'The whole area below the curve is always $1$. That is why a wide bell is low, and a narrow bell is high.',
-      'Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. The more numbers there are, the closer their share usually comes to $68\\%$.',
+      'Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. With very many numbers their share comes close to $68\\%$. After $500$ numbers, Play starts again with new ones.',
     ],
     parts: [part('mean', 'Mean $\\mu$', -3, 3, 0), part('sd', 'Spread $\\sigma$', 0.5, 3, 1)],
-    state: { seed: 1, drops: 0 },
+    state: { seed: 0, drops: 0 },
     altText: ({ mean = 0, sd = 1 }) => `A bell curve with its top above ${formatNumber(mean)}. The part from ${formatNumber(mean - sd)} to ${formatNumber(mean + sd)} is coloured.`,
     says: ({ mean = 0, sd = 1, seed = 1, drops = 0 }) => {
       const result = `Mean $\\mu = ${formatNumber(mean)}$, spread $\\sigma = ${formatNumber(sd)}$`;
@@ -310,8 +314,10 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       pace: 26,
       from: ({ drops = 0 }) => (drops >= MOST_DROPS ? 0 : Math.floor(drops / DROPS) * DROPS),
       end: ({ drops = 0 }) => (drops >= MOST_DROPS ? 0 : Math.floor(drops / DROPS) * DROPS) + DROPS,
-      begin: ({ seed = 1, drops = 0 }) => ({ seed: drops >= MOST_DROPS ? seed + 1 : seed }),
-      after: (_, { drops = 0 }) => Math.floor(drops / DROPS) * DROPS,
+      // New numbers, unless the pile grows.
+      begin: ({ seed = 0, drops = 0 }) => ({ seed: drops >= DROPS && drops < MOST_DROPS ? seed : seed + 1 }),
+      // Numbers of another bell do not belong to this one.
+      after: () => 0,
     },
   },
   {
@@ -319,9 +325,9 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     name: 'Softmax',
     tint: 'level-7',
     lessonId: 'lesson.sharper-or-flatter',
-    hint: 'Drag the bars up and down, and change the temperature.',
+    hint: 'The bars are scores for the next word. Drag them up and down.',
     how: [
-      'The height of each bar is a score. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share.',
+      'A model wants to continue the text “My pet is a …”. It gives each word a score, which is the height of its bar. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share.',
       'The share of a word is $e^{s/T}$ divided by the sum of these powers for all words. Here $s$ is its score and $T$ is the temperature.',
       'The lower the temperature, the more the highest score gets. A high temperature makes the shares more equal. The shares are rounded, but together they are always exactly $1$.',
     ],
@@ -334,7 +340,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const isTied = all.filter(share => Math.abs(share - all[best]!) < 1e-9).length > 1;
       const { temperature = 1 } = values;
       return [
-        isTied ? `The largest share is ${aboutShare(all[best]!)}` : `“${ANIMALS[best]}” gets ${aboutShare(all[best]!)}`,
+        isTied ? `The largest share is ${aboutShare(all[best]!)}` : `“My pet is a ${ANIMALS[best]}”: ${aboutShare(all[best]!)}`,
         isTied
           ? 'Equal scores get equal shares.'
           : temperature <= 0.5
@@ -355,7 +361,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     how: [
       'In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects.',
       'A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded.',
-      'With “lazy” the word “they” means the cats, and with “soft” it means the sofas. Attention lets a model find this out from the other words.',
+      'With “lazy” the word “they” means the cats, and with “soft” it means the sofas. Attention lets a model find this out from the other words. It needs several layers: first “they” collects information from the last word, and a later layer can then find what it means.',
       'The scores here were made up for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words.',
     ],
     parts: [],
@@ -370,7 +376,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const words = sentenceOf(values);
       const word = words[values.word ?? 0];
       const tied = words.filter((_, index) => Math.abs(all[index]! - all[best]!) < 1e-9);
-      return [`“${word}” looks most at ${tied.map(name => `“${name}”`).join(' and ')}`, `It takes ${aboutShare(all[best]!)} of its information from ${tied.length > 1 ? 'each of them' : 'there'}.`];
+      return [`“${word}” looks most at ${tied.map(name => `“${name}”`).join(' and ')}`, tied.length > 1 ? `It takes ${aboutShare(all[best]!)} from each.` : `It takes ${aboutShare(all[best]!)} of its information from there.`];
     },
     demo: [{ ending: 1 }, { ending: 0 }],
   },
@@ -382,7 +388,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     hint: 'Tap a word at the bottom to add it, or a word at the top to change it.',
     how: [
       'This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows four words and the full stop, and reads three of them at most.',
-      'Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero. The lines show how much each word collects from itself and from the words before it, in two heads.',
+      'Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero or almost zero. The lines show how much each word collects from itself and from the words before it, in two heads.',
       'The last word gives a score to each possible next word, and softmax turns the scores into chances. The numbers inside are not trained. They were chosen so that you can follow them. Large models work the same way, with billions of trained numbers.',
     ],
     parts: [],

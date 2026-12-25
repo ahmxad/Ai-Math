@@ -182,8 +182,8 @@ test('a word at a time, the text grows, ends and starts again', () => {
   expect(text('[role="status"]')).toContain('The text is finished');
   add('Tom');
   expect(text('[data-testid="lab-text"]')).toBe('“Tom”');
-  click('Change “Tom”, word 1');
-  expect(text('[data-testid="lab-text"]')).toBe('“calls”');
+  click('Change “Tom” to “Mia”, word 1');
+  expect(text('[data-testid="lab-text"]')).toBe('“Mia”');
   click('Delete word');
   expect(text('[role="status"]')).toContain('Tap a word');
   expect(withText([])).toEqual({ t1: 0, t2: 0, t3: 0, t4: 0 });
@@ -214,8 +214,11 @@ test('the words stay true in the special cases', () => {
   expect(says('vectors', { ux: 0, uy: 0 })).toContain('$u$ has length $0$');
   expect(says('vectors', { ux: 1, uy: 0, vx: 0, vy: 2 })).toContain('right angle');
   expect(says('vectors', { ux: -5, uy: -4.7, vx: -3.2, vy: 3.4 })).toContain('less than $0.01$ long');
-  expect(says('vectors', {})).toBe('Shadow times length of $v$: $2.3 \\cdot 4.12 \\approx 9.5$.');
+  expect(says('vectors', {})).toBe('Shadow times length of $v$: $2.30 \\cdot 4.12 \\approx 9.5$.');
   expect(says('vectors', { ux: 3, uy: 0, vx: -2, vy: 0 })).toBe('Shadow times length of $v$: $−3 \\cdot 2 = −6$. The shadow points against $v$.');
+  // A small factor gets more places, so that the product is right.
+  expect(says('vectors', { ux: -4, uy: -0.2, vx: -0.2, vy: 3.9 })).toBe('Shadow times length of $v$: $0.0051 \\cdot 3.91 \\approx 0.02$.');
+  expect(INSTRUMENTS[4]!.play!.after({ mean: 1 }, { mean: 1, drops: 300 })).toBe(0);
   expect(says('distributions', { seed: 1, drops: 300 })).toContain(`$${inside(draws(1, MOST_DROPS).slice(0, 300))}$ of these $300$`);
   expect(says('softmax', { temperature: 0.25, s1: 5, s2: 0, s3: 0, s4: 0 })).toBe('A low temperature makes the largest share larger.');
   expect(says('matrices', { a: 1, b: 0, c: 0, d: 1 })).toBe('Every area keeps its size.');

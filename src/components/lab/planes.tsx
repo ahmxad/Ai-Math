@@ -57,7 +57,7 @@ export function Vectors(props: SceneProps) {
   /** The small square that marks a right angle. */
   const corner = () => {
     const [ux = 0, uy = 0, vx = 0, vy = 0] = [props.shown.ux, props.shown.uy, props.shown.vx, props.shown.vy];
-    const [a, b] = [0.6 / (Math.hypot(ux, uy) || 1), 0.6 / (Math.hypot(vx, vy) || 1)];
+    const [a, b] = [Math.min(1, 0.6 / (Math.hypot(ux, uy) || 1)), Math.min(1, 0.6 / (Math.hypot(vx, vy) || 1))];
     return `M${ground.at(ux * a, uy * a)}L${ground.at(ux * a + vx * b, uy * a + vy * b)}L${ground.at(vx * b, vy * b)}`;
   };
   /** Each name stands beside its tip, on the side where the other arrow is not. */

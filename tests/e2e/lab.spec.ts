@@ -140,3 +140,13 @@ test('a phone on its side, or 200 % on a laptop: every word can be reached', asy
   await page.getByRole('button', { name: 'Next' }).tap();
   await expect(page.getByRole('heading', { level: 1, name: 'Vectors' })).toBeFocused();
 });
+
+test('on the smallest phone, every word of Attention stays on the screen, also with two equal shares', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/lab/attention');
+  await page.getByRole('button', { name: 'because', exact: true }).tap();
+  await expect(page.getByTestId('lab-words')).toContainText('from each');
+  const picture = (await page.locator('main svg').first().boundingBox())!;
+  const last = (await page.getByRole('button', { name: 'lazy', exact: true }).boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual(picture.y + picture.height + 1);
+});

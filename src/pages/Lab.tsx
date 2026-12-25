@@ -106,6 +106,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const lesson = () => lessons.find(({ id }) => id === props.instrument.lessonId);
   /** What the picture shows at this moment, while it still glides to its place. */
   const seen = () => ({ ...values(), ...Object.fromEntries(props.instrument.parts.map(own => [own.id, Math.round(shown()[own.id]! * 100) / 100])) });
+  /** The first run of the transformer says what each part does. */
+  const hint = () => (isFresh() && !(isPlaying() && props.instrument.id === 'transformer') ? props.instrument.hint : undefined);
   const from = side;
   side = null;
 
@@ -141,6 +143,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     timers.forEach(clearTimeout);
     timers = [];
     setPlaying(false);
+    // Balls in the air land.
+    if (props.instrument.id === 'distributions') setMoved(before => ({ ...before, drops: Math.floor(before.drops ?? 0) }));
     setDemo({});
   };
   const play = () => {
@@ -267,7 +271,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
         <div class="lab-panel">
           {/* The words that are seen go along with the picture. A screen reader hears only the numbers at the end. */}
           <div class="lab-says" aria-hidden="true" data-testid="lab-words">
-            <Words says={props.instrument.says(seen())} hint={isFresh() ? props.instrument.hint : undefined} />
+            <Words says={props.instrument.says(seen())} hint={hint()} />
           </div>
           <div role="status" class="sr-only">
             <Words

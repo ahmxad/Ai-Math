@@ -1,4 +1,5 @@
 import { createMemo, For, Show } from 'solid-js';
+import type { MiniToken } from '../../contracts/curriculum.ts';
 import {
   ANIMALS,
   animalShares,
@@ -16,6 +17,7 @@ import {
 import { TOKENS } from '../../services/mini-transformer.ts';
 import { Canvas, Grab, Knob, type SceneProps } from './kit.tsx';
 
+const OTHER: Record<MiniToken, MiniToken> = { Mia: 'Tom', Tom: 'Mia', calls: 'helps', helps: 'calls', '.': '.' };
 const SCORE_IDS = ['s1', 's2', 's3', 's4'] as const;
 const MOST_SCORE = 5;
 /** A band that begins `from` wide at the bottom and ends `to` wide at the top. */
@@ -31,11 +33,13 @@ export function Softmax(props: SceneProps) {
   const middle = (index: number) => left() + (index + 0.5) * column();
   const wide = () => Math.min(56, column() * 0.6);
   const floor = () => props.height - (props.isTile ? 14 : 54);
-  const stripTop = () => (props.isTile ? 22 : 12);
+  /** On a wide screen the title stands beside it. */
+  const stripTop = () => (props.isTile ? 22 : props.width > 700 ? 64 : 12);
   const stripLow = () => stripTop() + (props.isTile ? 26 : 34);
   const tall = () => (floor() - stripLow()) * 0.62;
   const Y = (score: number) => floor() - (score / MOST_SCORE) * tall();
-  const all = () => animalShares(props.shown);
+  /** From the numbers that the words use too, so that both always agree. */
+  const all = () => animalShares(Object.fromEntries(Object.entries(props.shown).map(([id, value]) => [id, Math.round(value * 100) / 100])));
   const strip = () => {
     const [from, whole] = [left() + 14, 4 * column() - 28];
     let before = 0;
@@ -232,12 +236,8 @@ export function Transformer(props: SceneProps) {
   const bar = (index: number) => left() + ((index + 0.5) * wide()) / TOKENS.length;
   const best = () => (chances() ? chances()!.indexOf(Math.max(...chances()!)) : -1);
   const add = (index: number) => props.onMove?.(withText([...(isFinished(text()) ? [] : text()), TOKENS[index]!]));
-  /** The next word of the list takes its place, and everything below follows at once. */
-  const swap = (place: number) => {
-    const names = TOKENS.slice(0, -1);
-    const next = names[(names.indexOf(text()[place]!) + 1) % names.length]!;
-    props.onMove?.({ ...withText(text().map((word, index) => (index === place ? next : word))), stage: 4 });
-  };
+  /** A name changes to the other name, and a verb to the other verb. Everything below follows at once. */
+  const swap = (place: number) => props.onMove?.({ ...withText(text().map((word, index) => (index === place ? OTHER[word] : word))), stage: 4 });
   return (
     <Canvas
       scene={props}
@@ -254,10 +254,11 @@ export function Transformer(props: SceneProps) {
                 type="button"
                 class="lab-token absolute top-2 -translate-x-1/2 px-0"
                 style={{ left: `${x(place)}px`, width: `${Math.min(80, (wide() - names() - 8) / 3 - 4)}px` }}
-                aria-label={`Change “${word()}”, word ${place + 1}`}
+                aria-label={`Change “${word()}” to “${OTHER[word()]}”, word ${place + 1}`}
                 onClick={() => swap(place)}
               >
                 {word()}
+                {text().at(-1) === '.' && place === text().length - 2 ? '.' : ''}
               </button>
             )}
           </For>
