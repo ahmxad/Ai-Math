@@ -33,16 +33,20 @@ The final build. "Still" is called "No motion" in the settings.
 |---|---|---|---|
 | Frames of the browser, at rest and in flight | 60 per second | 60 per second | 59 to 60 per second |
 | Pictures of the glass that are really drawn, at rest | 30 per second | 30 per second | 0 |
-| The same in flight | 60 per second | 30 per second | one for each page, painted in 6 to 16 ms |
-| Longest frame in flight | 33 ms | 33 ms | 75 ms |
+| The same in flight | 60 per second | 30 per second | one for each page, painted in 10 to 21 ms |
+| Longest frame in flight | 42 ms | 50 ms | 75 ms |
 | Longest frame in flight, processor slowed 4 times | 58 ms | not measured | 58 ms |
-| Memory of the graphics process that is ours | 207 MB, of which the glass 142 | 173 MB, of which the glass 103 | 87 MB, of which the glass 17 |
-| Memory of the page process that is ours | 32 MB | 20 MB | 13 MB |
+| Memory of the graphics process that is ours | 210 MB, of which the glass 143 | 169 MB, of which the glass 98 | 86 MB, of which the glass 5 |
+| Memory of the page process that is ours | 31 MB | 21 MB | 11 MB |
 
 **Chrome alone needs about 550 MB in its graphics process and 130 MB in an empty tab.** "Ours" is what the app adds to that; "the glass" is what is left after the same app without glass is taken away. Two runs
 differ by up to 15 MB.
 
 **Heat, Full, 15 minutes with a new page every 2.5 seconds, on the USB cable:** the skin went from 29.6 to 35.9 °C and the battery from 24.9 to 32.1 °C. Android reported no heat problem, and the frames stayed at 60 per second.
+
+**From the painted to the live picture**, on the laptop, as the distance in OKLab × 100, where nobody sees less than about 2: the whole formula 0.6 to 1.7, a level 2.3 to 2.7, a unit 2.9 to 3.9. Before, close glass
+differed by up to 6 and became up to 5 lighter; now it is at most 1.2. The rest is the grain of the live glass, not another colour. The painter does the same calculation as the shader, `closeUp()` in `still.ts`:
+change both together.
 
 **Why the older numbers looked wrong:** they counted frames of the browser, not pictures of the glass, so Simple seemed to run at 57 and not at 30. The modes themselves were right: Still never asks for WebGL. It was slow
 because the whole picture was painted again in the middle of a page change, up to 76 ms. Now it paints by tone, after the page is shown. The 567 MB were mostly Chrome's own.
