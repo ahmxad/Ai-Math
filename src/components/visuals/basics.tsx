@@ -179,7 +179,7 @@ const SIGN = { count: '', add: '+', subtract: '', multiply: '', divide: '' } as 
 const DOTS = ['bg-series-1', 'bg-series-2', 'bg-series-3'];
 
 /**
- * Dots in rows of five, which the eye can count at a glance. Subtracting crosses out dots of the
+ * Dots in rows of five, which the eye can count at a glance, or of `perRow`. Subtracting crosses out dots of the
  * first group; the other operations show every group side by side.
  */
 export function ArithmeticGroups(props: BasicProps<'arithmetic-groups'>) {
