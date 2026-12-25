@@ -62,8 +62,9 @@ within three through search or the list.
 
 `src/content/search-words.json` holds other words for lessons, and how each of the 104 symbols looks.
 
-## Still open, for the stages that build it
+## Built in stage 5D, part 1, and what is open
 
-- Instruments, formula sheet, mistake notebook, bookmarks, notes and downloads are only names in the skeleton.
-- What a mistake notebook needs is mostly saved already: every answer with its tries. The wrong value itself is not, so that needs a migration.
+Built: the Lab, goals, the map of ideas, the notebook of mistakes, downloads, the papers. What each page shows: [../SCREENS.md](../SCREENS.md).
+
+- Not built: sessions of 5, 10 or 20 minutes, weak topics, mixed practice and one topic, bookmarks and notes, a sheet of formulas. The user wants Today to have one button, and nobody has missed the others yet.
 - The product of two chances that depend on each other is taught only in `word-after-word`, behind the logs. This makes the way to Bayes' rule long.

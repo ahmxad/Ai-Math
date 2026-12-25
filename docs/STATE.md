@@ -9,13 +9,15 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 5C is approved and finished** (2026-12-25): the look, the interface text and the style of the three lessons. The small fixes of the user are done: Today with one sentence and one button, the large
   formula, "Reset progress", the profile icon, the results of a level, and shorter screens in the three lessons. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). The reasons: "Stage 5C" and
   "Small fixes" in [DECISIONS.md](DECISIONS.md).
-- **Next action:** stage 5D, **part 1** is approved: the whole app except the texts of the lessons. It is on the branch `stage-5d`. After its report, stop.
+- **Stage 5D, part 1, is built** on the branch `stage-5d`: every screen, state and step kind, the Lab, goals, the map of ideas, the notebook of mistakes, downloads, the new names of the levels and "Update
+  available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in [DECISIONS.md](DECISIONS.md). Checks: below.
+- **Next action:** the user looks at part 1. **Stop until then.** `stage-5d` is not merged and not pushed.
 - **Part 2, the other 175 lessons in the new style, is not approved.** Do not change them before.
-- **Branches:** `main` and `stage-5c` were pushed on 2026-12-25 with the user's permission, `stage-5b` before that. Nothing is deployed.
+- **Branches:** `main` (merge `6272f09`) and `stage-5c` were pushed on 2026-12-25 with the user's permission, `stage-5b` before that. Nothing is deployed.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1845 steps. Six
-  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows it since 5C, without the Lab and the page of goals. Rules, taps and
+  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows all of it since 5D. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
 - **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
@@ -32,6 +34,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first. **The scripts of levels 0, 2 and 3 are older than 15 of their lessons:
   running them undoes corrections. Change the JSON there, and look at `git status` after every run.**
+- **Progress is at version 5** (goal and notebook of mistakes). The migration from 4 and its test are in `backup.ts` and `backup.test.ts`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
@@ -70,6 +73,26 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 | `npm run test:e2e` | 66 of 66: 199 s | 66 of 66: 109 s |
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
+
+## Stage 5D, part 1: checks
+
+On 2026-12-25. The code is that of `6ed929e`; only the time limits of two tests and documents changed after it.
+
+| Check | Machine | Result |
+|---|---|---|
+| `npm run check -- --skip=verify:lean` | Phone | 9 of 9 passed: 662 tests, 793 answers, 317 content files, no review missing |
+| `npm run verify:lean` | Laptop | 24 claims accepted. No proof and no lesson changed after it |
+| All 310 browser tests, at `c9e3c3a` | Phone | 309 passed in 19 minutes. The other one looked for offline storage on the development server, where there is none. It is now in `pwa.spec.ts` |
+| The 91 browser tests outside the long runs through lessons, final version | Phone | 91 of 91 passed. The run before had 2 failures: at 39 °C two time limits were too short |
+
+**Weak or not tested**
+
+- Nobody but the author (AI) has judged the new screens. That is stage 5E. No screen reader, no Safari, no weak phone was used.
+- The texts of the Lab are new and were checked only by the author (AI), its softmax calculation by a test.
+- On a phone of 320 by 568 pixels, the two tables of the attention instrument push its buttons below the edge.
+- Not built, see [design/STRUCTURE.md](design/STRUCTURE.md): short sessions, practice by topic, bookmarks and notes. Also open in 5D: sound and wide screens.
+
+**Only on this laptop, not in Git:** `reports/5d/`: five sheets with all screens in both themes, `shots` (single pictures) and `before`.
 
 ## Stage 5C: what is done and what is open
 
@@ -128,19 +151,19 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 2. 175 lessons still have the old style. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
 3. The texts of the symbol help sound stiff in places, such as "The small T is no power". They belong to lessons, so they were not changed.
 4. In `why-the-root`, step 9 uses the numbers 16 and 64, whose roots the picture of step 2 shows. The numbers were to stay.
-5. After a wrong answer the page can stop with the question half under the bar at the top.
+5. Solved in 5D: after a wrong answer the question stays below the bar.
 6. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
 7. Nothing explains why the creature gets a new body with each level.
 8. "max" for the level about slopes is the weakest link between a level and its part of the formula.
-9. The level names Chance and Change look alike.
+9. Solved in 5D: the levels have new names.
 10. The formula was read at once at 320 px by a fresh AI reviewer who already knew it. The unlit letters were made brighter after that. No person who does not know the formula was asked.
 11. Close up, the painted and the live glass still differ a little in texture, not in brightness. The numbers are in [design/LIGHT.md](design/LIGHT.md).
 12. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
 
 **For the user to decide:** night is the default, and Simple keeps all 1845 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
-**The laptop is the place for browser tests now.** On 2026-12-25 the Linux machine of the phone stopped answering twice, each time when browsers ran in it. The full check without Lean ran there without
-trouble. A second copy of the project, `git worktree add --detach ~/.cache/ai-math-e2e`, lets tests run while the first one is being changed.
+**The phone runs the browser tests again.** On the morning of 2026-12-25 its Linux machine stopped answering twice while browsers ran in it. After that, two full runs went through. If it happens again, use the
+laptop with one worker.
 
 ## Done
 

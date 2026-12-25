@@ -282,3 +282,18 @@ Decided while the user slept, always the braver choice that can be undone. All o
 - **The word RESET must be typed in capitals, exactly.** The first focus is on Cancel, and Enter in the field does nothing.
 - **Theme and graphics stay after a reset**, because they belong to the device and not to the learning.
 - **A new step takes a new id, and the first half keeps the old one**, so saved answers still fit.
+
+## Stage 5D, part 1, 2026-12-25
+
+- **Progress has version 5: a goal and a notebook of mistakes.** The notebook keeps the first wrong answer as text and the reason that the app gave. Older progress gets its notebook from the saved answers. It
+  knows which questions were wrong, but not what was answered.
+- **A question leaves the notebook after a right first answer**, wherever that happens: in the notebook, in a review or in the lesson. A wrong one waits for the next round, so a round always ends.
+- **A goal changes only what is suggested next.** It locks nothing, and after the goal the course goes on. The way is everything that the lesson about the paper is based on.
+- **The map of ideas shows one idea and its neighbours.** 178 points with all lines cannot be read on a phone. The whole way is highlighted in the formula instead.
+- **The Lab opens with an instrument and not with a menu.** The picture comes first, then the explanation, so that both fit a small phone. It uses the pictures of the lessons and counts nothing.
+- **Downloads look at what is really stored**, and do not trust a saved note. The whole app is about 7.5 MB, so single levels cannot be removed: it would save very little and could break a lesson offline.
+- **Backup has its own page.** Settings starts with the formula, which shows at once what a choice of appearance or graphics does. *Reset progress* stays in Settings.
+- **The library opens with the symbols**, because looking one up is its most common use. Summaries are one page for each level, because most of them are only a few lines.
+- **A new version waits for the learner.** The app shows "Update available" outside lessons and never reloads by itself. Another tab in a lesson goes on undisturbed.
+- **After a wrong answer the question stays below the bar** while the page scrolls to the reason.
+- **The levels have standard names**, their ids are the old ones. This takes back "The level is still called Chance".

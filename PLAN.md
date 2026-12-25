@@ -30,7 +30,8 @@ A box is ticked only after the work was checked.
   - [x] 5A Structure: audit, named units, places, search, goals, the map of what each lesson needs. Tested with a plain skeleton.
   - [x] 5B Exploration: at least 8 running directions, the best 3 rebuilt. The user chose **Light** on 2026-12-24: [docs/design/LIGHT.md](docs/design/LIGHT.md).
   - [x] 5C One perfect slice of the chosen direction, Light, measured on the phone. Approved by the user on 2026-12-25.
-  - [ ] 5D Everything: all places, states, step kinds, Lab, map of ideas, downloads, icons, pictures, sound, wide screens.
+  - [ ] 5D Everything. Part 1: all places, states and step kinds, Lab, goals, map of ideas, notebook of mistakes, downloads. Done on `stage-5d`, waits for the user. Part 2: the texts of the other 175 lessons,
+    only after approval. Open from the first plan: sound, wide screens.
   - [ ] 5E Attack it with fresh reviewers until they run out of real complaints.
 - [ ] **6. Textbook.** One sample chapter, then wait for the user's approval. Not offered or started before this point.
 - [ ] **7. Release check.** Fresh audits, GitHub Pages workflow and README prepared, not pushed.
