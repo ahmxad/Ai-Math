@@ -42,7 +42,7 @@ export function Lab() {
           {group => (
             <section>
               <h2 class="text-lg">{group.name}</h2>
-              <ul class="mt-1.5 grid grid-cols-2 gap-2.5 md:gap-4">
+              <ul class="mt-1.5 grid grid-cols-2 gap-2.5 max-[17rem]:grid-cols-1 md:gap-4">
                 <For each={INSTRUMENTS.filter(({ id }) => group.ids.includes(id))}>
                   {instrument => {
                     const Scene = SCENES[instrument.id];
@@ -75,7 +75,7 @@ export function Lab() {
 export function InstrumentPage() {
   const params = useParams();
   return (
-    <Show when={INSTRUMENTS.find(({ id }) => id === params.instrument)} keyed fallback={<NotFound />}>
+    <Show when={INSTRUMENTS.find(({ id }) => id === params.instrument)} keyed fallback={<main class="mx-auto max-w-xl px-5 pt-10"><NotFound /></main>}>
       {found => <OneInstrument instrument={found} />}
     </Show>
   );
@@ -370,6 +370,10 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
       </header>
       <main class={['lab-main', from && `lab-from-${from}`]} style={{ translate: `${pull()}px` }}>
         <section class="lab-about" aria-label="Explanation" data-topic={topic()}>
+          {/* It is always here, because a screen reader often misses a text that appears together with its place. */}
+          <p role="status" class="sr-only">
+            <Show when={explained()}>{own => <RichText text={`${own().name}. ${own().text}`} />}</Show>
+          </p>
           <div class="lab-topics">
             <For each={TOPICS}>
               {([id, name]) => (
@@ -406,7 +410,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
                 )}
               </For>
             </ul>
-            <p role="status" data-testid="lab-part">
+            <p data-testid="lab-part">
               <Show when={explained()} fallback={<span class="text-muted">Tap a name here or a part of the picture.</span>}>
                 {own => (
                   <>
@@ -425,8 +429,12 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
           </Show>
         </section>
         <div ref={element => (picture = element)} class="lab-picture" data-testid="lab-scene">
-          {/* Everything else steps back while one part is explained. Some parts are drawn only after Play. */}
-          <Show when={part()}>{id => <style>{`.lab-picture:has([data-part='${id()}']) [data-part]:not([data-part='${id()}']) { opacity: 0.22; }`}</style>}</Show>
+          {/* Everything else steps back while one part is explained, but no words. Some parts are drawn only after Play. */}
+          <Show when={part()}>
+            {id => (
+              <style>{`.lab-picture:has([data-part='${id()}']) :is([data-part]:not(g, .lab-tag, .lab-key span, [data-part='${id()}']), g[data-part]:not([data-part='${id()}']) > :not(text, [data-part])) { opacity: 0.22; }`}</style>
+            )}
+          </Show>
           <Scene {...room()} shown={shown()} values={values()} isFresh={isFresh()} onMove={move} onDrag={drag} onDrop={drop} onExplain={explain} />
         </div>
         <div class="lab-now">
@@ -570,7 +578,7 @@ function Stepper(props: { readonly part: Part; readonly value: number; readonly 
         <Icon name="minus" />
       </button>
       <span class="text-base tabular-nums">
-        <RichText text={props.part.label} /> <strong aria-live="polite">{formatNumber(props.value)}</strong>
+        <RichText text={props.part.label} /> <strong>{formatNumber(props.value)}</strong>
       </span>
       <button
         type="button"

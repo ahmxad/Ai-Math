@@ -78,7 +78,7 @@ function Tab(props: { readonly href: string; readonly icon: IconName; readonly l
       href={props.href}
       aria-current={props.isOn ? 'page' : undefined}
       class={[
-        'flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm -outline-offset-4',
+        'flex min-h-16 flex-col items-center justify-center gap-0.5 text-[min(var(--text-sm),5vw)] -outline-offset-4',
         props.isOn ? 'font-bold text-primary' : 'text-muted',
       ]}
     >

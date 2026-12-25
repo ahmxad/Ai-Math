@@ -174,6 +174,10 @@
   }
   /* High contrast colours of the device remove backgrounds and shadows, so the state of a control needs a frame of its own. */
   @media (forced-colors: active) {
+    /* The glass reads the colours of the page, and here they are not ours. It keeps its size, because it is still drawn. */
+    .world {
+      visibility: hidden;
+    }
     .button,
     .lab-quiet,
     .lab-topic-button,
@@ -927,6 +931,7 @@
 .lab-topic-button {
   position: relative;
   display: grid;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   place-items: center;
   padding-inline: 0.375rem;
@@ -980,11 +985,19 @@ a.lab-topic-button {
   padding-inline: 0.75rem;
   white-space: nowrap;
 }
+/* The row cuts off whatever stands out, so the frame of the focus is inside. */
+.lab-names button:focus-visible {
+  outline-offset: -3px;
+}
 .lab-names button[aria-pressed='true'] {
   box-shadow: inset 0 0 0 2px var(--color-ink);
 }
 .lab-names + p {
   margin-top: 0.125rem;
+}
+/* A formula makes no line taller. */
+.lab-topic .katex {
+  line-height: 1;
 }
 @media (max-width: 55.99rem) {
   .lab-topic,
@@ -1011,7 +1024,8 @@ a.lab-topic-button {
   min-width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  font-size: 0.875rem;
+  /* The picture does not grow with the letters, so its names have a limit. */
+  font-size: min(0.875rem, 18px);
   line-height: 1;
   white-space: nowrap;
 }
@@ -1026,12 +1040,12 @@ a.lab-topic-button {
   top: 0;
   display: grid;
 }
-.lab-key button {
+.lab-key span {
   display: flex;
   height: 1.75rem;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.875rem;
+  font-size: min(0.875rem, 18px);
 }
 .lab-now {
   display: grid;
@@ -1169,8 +1183,8 @@ a.lab-topic-button {
 .lab-from-left {
   animation: from-left 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
-/* A very small phone, a phone on its side, or a page at 200 %: the picture keeps its height, and the page scrolls. */
-@media (max-height: 39rem) and (max-width: 55.99rem) {
+/* A very small phone, a phone on its side, or large letters: the picture keeps its height, and the page scrolls. */
+@media (max-height: 39rem) and (max-width: 55.99rem), (max-width: 21.5rem) {
   .lab {
     overflow-y: auto;
   }
@@ -1178,8 +1192,42 @@ a.lab-topic-button {
     flex: none;
   }
   .lab-picture {
-    height: 21rem;
+    height: 336px;
     flex: none;
+  }
+}
+/* Letters of 150 % and more on a phone: a long word breaks before the page becomes wider than the screen. */
+@media (max-width: 17rem) {
+  main {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .lab-says {
+    flex-wrap: wrap;
+  }
+  .level-sign {
+    display: none;
+  }
+  .player-foot .button {
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+}
+/* Large letters need more lines. The picture may move here, because the page scrolls anyway. */
+@media (max-width: 21.5rem) {
+  .lab-topic {
+    height: auto;
+    min-height: 6.75rem;
+    padding-bottom: 0.5rem;
+  }
+  .lab-says {
+    height: auto;
+    min-height: 6rem;
+  }
+  .lab-head,
+  .lab-topics,
+  .lab-controls {
+    flex-wrap: wrap;
   }
 }
 /* On a wide screen the words stand beside the picture. */

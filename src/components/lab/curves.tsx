@@ -141,6 +141,20 @@ export function GradientDescent(props: SceneProps) {
       <For each={moves() > 0.02 ? made() : []} keyed={false}>
         {at => <circle cx={X(at())} cy={Y(valley(at()))} r="5" fill="var(--color-ink)" data-part="place" />}
       </For>
+      <Show when={!props.isTile}>
+        <g class="tick" text-anchor="middle">
+          <For each={[-2, 0, 2]}>
+            {number => (
+              <>
+                <path d={`M${X(number)} ${props.height}v-7`} stroke="var(--color-edge)" stroke-width="1.5" />
+                <text x={X(number)} y={props.height - 13}>
+                  {number === 0 ? 'x = 0' : formatNumber(number)}
+                </text>
+              </>
+            )}
+          </For>
+        </g>
+      </Show>
       <Show when={moves() > 0.02}>
         <Knob x={start()[0]} y={start()[1]} isGhost />
       </Show>

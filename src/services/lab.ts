@@ -218,8 +218,8 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     names: [
       { id: 'u', name: 'Arrow u', text: 'The first vector. Its two numbers say how far its tip is to the right of zero, and how far up.', look: ['line', 'series-1'] },
       { id: 'v', name: 'Arrow v', text: 'The second vector. The other arrow throws its shadow on the line of this one.', look: ['line', 'series-2'] },
-      { id: 'shadow', name: 'Shadow', text: 'The part of $u$ along $v$. Its length times the length of $v$ is the dot product, with a minus if it points against $v$.', look: ['line', 'ink'] },
-      { id: 'light', name: 'Dashed line', text: 'It goes from the tip of $u$ to the line of $v$ and meets it at a right angle. The shadow ends there.', look: ['dashes', 'way'] },
+      { id: 'shadow', name: 'Shadow', text: 'The part of $u$ along $v$. It is long if the arrows point the same way. Then the dot product is large.', look: ['line', 'ink'] },
+      { id: 'light', name: 'Dashed line', text: 'From the tip of $u$ to the line of $v$, which it meets at a right angle. The shadow ends there.', look: ['dashes', 'way'] },
     ],
     parts: [part('ux', '$u_1$', -5, 5, 1.5), part('uy', '$u_2$', -5, 5, 3.5), part('vx', '$v_1$', -5, 5, 4), part('vy', '$v_2$', -5, 5, 1)],
     altText: ({ ux = 0, uy = 0, vx = 0, vy = 0 }) =>
@@ -231,13 +231,10 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       if (!values.ux && !values.uy) return [result, 'There is no shadow because $u$ has length $0$.'];
       if (Math.abs(score) < 1e-9) return [result, 'There is no shadow because the arrows are at a right angle.'];
       if (Math.abs(length) < 0.005) return [result, 'The shadow is less than $0.01$ long, because the arrows are nearly at a right angle.'];
-      const long = Math.hypot(values.vx!, values.vy!);
-      const isExact = ![length, long, score].some(isRounded);
-      // Rounded factors keep their zeros, and a small one gets more places, so that the product is right.
-      const factor = (value: number) => (isExact ? formatNumber(value) : value.toFixed(Math.abs(value) < 0.1 ? 4 : 2).replace('-', '−'));
+      const factor = (value: number) => (value < 0 ? `(${formatNumber(value)})` : formatNumber(value));
       const alike = length / Math.hypot(values.ux!, values.uy!);
       const how = Math.abs(alike) > 1 - 1e-9 ? 'exactly' : Math.abs(alike) > 0.95 ? 'almost' : 'partly';
-      return [result, `Shadow $${factor(length)}$ times length $${factor(long)}$. $u$ and $v$ ${Math.abs(alike) < 0.05 ? 'are almost at a right angle' : alike > 0 ? `point ${how} the same way` : `are ${how} opposite`}.`];
+      return [result, `$${formatNumber(values.ux!)} \\cdot ${factor(values.vx!)} + ${factor(values.uy!)} \\cdot ${factor(values.vy!)}$: right times right plus up times up. They ${Math.abs(alike) < 0.05 ? 'are almost at a right angle' : alike > 0 ? `point ${how} the same way` : `are ${how} opposite`}.`];
     },
     demo: [{ ux: -2.5, uy: 3 }, { ux: 1.5, uy: 3.5 }],
   },
@@ -307,13 +304,14 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     tint: 'lab-blue',
     lessonId: 'lesson.size-of-the-move',
     line: 'A ball that looks for the lowest place',
-    what: 'The height of the curve shows how large the error of a model is. The ball goes downhill to find a place with a small error.',
+    what: 'The curve shows the error of an AI model for each value of a number $x$. The ball goes downhill to find a small error.',
     task: 'Press Play. Then set the learning rate to $1$ and press Play again. Why does the ball not reach a valley?',
     use: 'Large AI models learn in this way, but they move billions of numbers at once instead of one.',
     hint: 'Drag the ball, or change the learning rate.',
     names: [
-      { id: 'curve', name: 'Error curve', text: 'The higher the curve, the larger the error. The left valley is the deepest place, but the ball cannot see that.', look: ['line', 'tint'] },
-      { id: 'ball', name: 'Ball', text: 'Where the model is now. The ball knows only the slope below it, and it moves against this slope.', look: ['dot', 'ball'] },
+      { id: 'curve', name: 'Error curve', text: 'The higher the curve, the larger the error. The left valley is the deepest, but the ball cannot see that.', look: ['line', 'tint'] },
+      { id: 'ball', name: 'Ball', text: 'It stands at the $x$ that the model uses now. It knows only the slope at this place, and always goes downhill.', look: ['dot', 'ball'] },
+      { id: 'rate', name: 'Learning rate', text: 'How far the ball goes at once: every move is this number times the slope. You set it below the picture.', look: ['dot', 'ball'] },
       { id: 'start', name: 'Start', text: 'Here the ball began. You see it after you press Play. Drag it to another place: it may end in the other valley.', look: ['ring', 'ink'] },
       { id: 'place', name: 'Small dots', text: 'The places where the ball has been, one for each move. They appear when you press Play.', look: ['dot', 'ink'] },
       { id: 'move', name: 'Dashed path', text: 'One move. It is longer where the curve is steep or the learning rate is large. It appears when you press Play.', look: ['dashes', 'way'] },
@@ -348,7 +346,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     use: 'Before training, the numbers inside an AI model are often drawn at random from a distribution like this.',
     hint: 'Drag the top or the side of the bell, or press Play to drop numbers.',
     names: [
-      { id: 'curve', name: 'Bell curve', text: 'The area below it is always $1$. That is why a wide bell is low and a narrow bell is high.', look: ['line', 'tint'] },
+      { id: 'curve', name: 'Bell curve', text: 'The higher it is, the more numbers fall there. The area below it never changes, so a wide bell is low.', look: ['line', 'tint'] },
       { id: 'mean', name: 'Mean', text: 'The middle of the bell. Drag its top to move it.', look: ['dashes', 'ink'] },
       { id: 'spread', name: 'Spread', text: 'The distance from the middle to the edge of the coloured part. It is called the standard deviation, $\\sigma$.', look: ['line', 'ink'] },
       { id: 'middle', name: 'Coloured part', text: 'About $68\\%$ of all numbers fall between its two edges, however wide the bell is.', look: ['area', 'tint'] },
@@ -399,7 +397,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const isTied = all.filter(share => Math.abs(share - all[best]!) < 1e-9).length > 1;
       const { temperature = 1 } = values;
       return [
-        isTied ? `The largest share is ${aboutShare(all[best]!)}` : `“My pet is a ${ANIMALS[best]}”: ${aboutShare(all[best]!)}`,
+        isTied ? `The largest share is ${aboutShare(all[best]!)}` : `“My pet is a ${ANIMALS[best]}”: share ${aboutShare(all[best]!)}`,
         isTied
           ? 'Equal scores get equal shares.'
           : temperature <= 0.5
@@ -425,7 +423,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       { id: 'from', name: 'Left word', text: 'The word that collects information. Tap another word on the left to see where it looks.', look: ['area', 'ball'] },
       { id: 'to', name: 'Right words', text: 'The same sentence again. These are the words that the chosen word collects information from.', look: ['frame', 'edge'] },
       { id: 'line', name: 'Line', text: 'The thicker the line, the more information the chosen word collects from this word.', look: ['line', 'tint'] },
-      { id: 'share', name: 'Share', text: 'The part that comes from this word. All shares together make $1$. The scores behind them are made up.', look: ['frame', 'ink'] },
+      { id: 'share', name: 'Share', text: 'The part that comes from this word. Before rounding, all shares together make $1$.', look: ['frame', 'ink'] },
     ],
     parts: [],
     state: { word: 4, ending: 0 },
@@ -457,9 +455,9 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       { id: 'plus', name: 'Filled square', text: 'A number above zero. The larger the square, the larger the number.', look: ['area', 'series-2'] },
       { id: 'minus', name: 'Empty square', text: 'A number below zero. A larger square is further from zero. No square means almost zero.', look: ['frame', 'series-1'] },
       { id: 'numbers', name: 'Numbers', text: 'The model cannot read letters, so each word becomes a list of four numbers.', look: ['area', 'edge'] },
-      { id: 'head1', name: 'Blue lines', text: 'Attention, first head: how much each word collects from itself and the words before it. Thicker is more.', look: ['line', 'tint'] },
-      { id: 'head2', name: 'Violet lines', text: 'Attention, second head: it does the same as the first one, but looks at the words in another way.', look: ['line', 'series-4'] },
-      { id: 'network', name: 'Network', text: 'A small neural network. It takes the numbers of each word and calculates new ones, for each word alone.', look: ['area', 'edge'] },
+      { id: 'head1', name: 'Left lines (blue)', text: 'Attention: how much a word collects from itself and the words before it. This is the first head.', look: ['line', 'tint'] },
+      { id: 'head2', name: 'Right lines (violet)', text: 'The second head: attention again, with other numbers. It looks mostly at the first word.', look: ['line', 'series-4'] },
+      { id: 'network', name: 'Network', text: 'A small neural network: it multiplies and adds the four numbers of one word, and gets four new ones.', look: ['area', 'edge'] },
       { id: 'chance', name: 'Chances', text: 'The last word gives every possible next word a probability. The highest bar is the most likely next word.', look: ['area', 'ball'] },
     ],
     parts: [],

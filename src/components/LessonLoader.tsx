@@ -1,5 +1,5 @@
 import { createMemo, Errored, Loading, onSettled, Show, useContext } from 'solid-js';
-import type { JSX } from '@solidjs/web';
+import { dynamic, type JSX } from '@solidjs/web';
 import type { Lesson, LessonId } from '../contracts/curriculum.ts';
 import { links } from '../services/links.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -15,7 +15,7 @@ export function LessonLoader(props: {
     <Errored
       fallback={(_, retry) => (
         <Show when={props.isInMain} fallback={<main><Unavailable onRetry={retry} /></main>}>
-          <Unavailable onRetry={retry} />
+          <Unavailable isInMain onRetry={retry} />
         </Show>
       )}
     >
@@ -32,14 +32,16 @@ function Loaded(props: { readonly id: LessonId; readonly children: (lesson: Less
   return <>{props.children(lesson())}</>;
 }
 
-function Unavailable(props: { readonly onRetry: () => void }) {
+function Unavailable(props: { readonly isInMain?: boolean; readonly onRetry: () => void }) {
+  // Inside the frame, the page has its own title.
+  const Heading = dynamic(() => (props.isInMain ? 'h2' : 'h1'));
   let heading!: HTMLHeadingElement;
   onSettled(() => heading.focus());
   return (
     <div class="mx-auto max-w-xl px-5 pt-10">
-      <h1 ref={heading} tabindex="-1" class="text-title">
+      <Heading ref={(element: HTMLHeadingElement) => (heading = element)} tabindex="-1" class="text-title">
         Lesson not available
-      </h1>
+      </Heading>
       <p class="mt-2">
         The lesson could not be loaded. Connect to the internet and try again. After the first download, all lessons work offline.
       </p>

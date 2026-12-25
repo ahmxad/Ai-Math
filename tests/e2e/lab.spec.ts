@@ -51,7 +51,7 @@ test('a tap on a part of the picture explains it, and a second tap closes it', a
   const said = page.getByTestId('lab-part');
   await page.waitForTimeout(6000);
   await page.locator('[data-part="head2"]').first().click({ force: true });
-  await expect(said).toContainText('Violet lines.');
+  await expect(said).toContainText('Right lines (violet).');
   await page.locator('rect[data-part="minus"]').first().click({ force: true });
   await expect(said).toContainText('A number below zero.');
   await page.getByRole('button', { name: 'Network' }).first().click();
@@ -209,4 +209,35 @@ test('on the smallest phone, every word of Attention stays on the screen, also w
   const picture = (await page.getByRole('main').getByRole('img').first().boundingBox())!;
   const last = (await page.getByRole('button', { name: 'lazy', exact: true }).boundingBox())!;
   expect(last.y + last.height).toBeLessThanOrEqual(picture.y + picture.height + 1);
+});
+
+test('with the numbers open, a screen reader does not hear every step of a drag', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/lab/vectors');
+  await page.getByRole('button', { name: 'Numbers', exact: true }).tap();
+  await page.evaluate(() => {
+    const seen = ((window as unknown as { heard: string[] }).heard = []) as string[];
+    const live = [...document.querySelectorAll('[aria-live], [role="status"]')];
+    new MutationObserver(changes => {
+      if (changes.some(({ target }) => live.some(region => region.contains(target)))) seen.push('');
+    }).observe(document.body, { subtree: true, childList: true, characterData: true });
+  });
+  const handle = (await page.getByTestId('drag-handle').last().boundingBox())!;
+  const [x, y] = [handle.x + handle.width / 2, handle.y + handle.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (let k = 1; k <= 20; k++) await page.mouse.move(x - k * 4, y + k * 2);
+  const heard = () => page.evaluate(() => (window as unknown as { heard: string[] }).heard.length);
+  // The hint goes away with the first move.
+  expect(await heard()).toBeLessThanOrEqual(1);
+  await page.mouse.up();
+  await expect(page.getByText(/right times right/).first()).toBeAttached();
+  expect(await heard()).toBeLessThanOrEqual(2);
+});
+
+test('in forced colours the glass is gone, because it cannot follow them', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/course');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('.world')).toBeHidden();
 });

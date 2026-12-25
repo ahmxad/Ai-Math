@@ -191,7 +191,7 @@ export function Attention(props: SceneProps) {
             class="lab-line"
             data-testid="share-line"
             d={`M${from()} ${y(chosen())}C${(from() + to()) / 2} ${y(chosen())} ${(from() + to()) / 2} ${y(index)} ${to()} ${y(index)}`}
-            style={{ 'stroke-width': `${1.5 + 0.55 * row() * all()[index]!}px`, opacity: `${0.6 + 0.4 * all()[index]!}` }}
+            style={{ 'stroke-width': `${1.5 + 0.55 * row() * all()[index]!}px`, opacity: `${0.75 + 0.25 * all()[index]!}` }}
           />
         )}
       </For>
@@ -294,12 +294,12 @@ export function Transformer(props: SceneProps) {
           </For>
           {/* The key to the squares stands beside the words, where every phone has room. */}
           <div class="lab-key" style={{ left: `${left() + 8}px` }}>
-            <button type="button" data-part="plus" onClick={() => props.onExplain?.('plus')}>
+            <span data-part="plus">
               <Look look={['area', 'series-2']} /> above 0
-            </button>
-            <button type="button" data-part="minus" onClick={() => props.onExplain?.('minus')}>
+            </span>
+            <span data-part="minus">
               <Look look={['frame', 'series-1']} /> below 0
-            </button>
+            </span>
           </div>
           {/* Each word stands above its numbers. A tap changes it. */}
           <For each={run()?.words ?? []} keyed={false}>

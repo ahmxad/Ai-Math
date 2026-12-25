@@ -152,8 +152,8 @@ for (const instrument of INSTRUMENTS) {
     const drawn = new Set([...document.querySelectorAll('[data-part]')].map(part => part.getAttribute('data-part')));
     const known = new Set(instrument.names.map(({ id }) => id));
     expect([...drawn].filter(id => !known.has(id!))).toEqual([]);
-    // These appear only after a move or a Play.
-    const later = ['start', 'place', 'move', 'ball'];
+    // These appear only after a move or a Play, and the learning rate is set below the picture.
+    const later = ['start', 'place', 'move', 'ball', 'rate'];
     expect([...known].filter(id => !drawn.has(id) && !later.includes(id))).toEqual([]);
   });
   test(`${instrument.name} says at most two short sentences`, () => {
@@ -235,10 +235,9 @@ test('the words stay true in the special cases', () => {
   expect(says('vectors', { ux: 0, uy: 0 })).toContain('$u$ has length $0$');
   expect(says('vectors', { ux: 1, uy: 0, vx: 0, vy: 2 })).toContain('right angle');
   expect(says('vectors', { ux: -5, uy: -4.7, vx: -3.2, vy: 3.4 })).toContain('less than $0.01$ long');
-  expect(says('vectors', {})).toBe('Shadow $2.30$ times length $4.12$. $u$ and $v$ point partly the same way.');
-  expect(says('vectors', { ux: 3, uy: 0, vx: -2, vy: 0 })).toBe('Shadow $−3$ times length $2$. $u$ and $v$ are exactly opposite.');
-  // A small factor gets more places, so that the product is right.
-  expect(says('vectors', { ux: -4, uy: -0.2, vx: -0.2, vy: 3.9 })).toBe('Shadow $0.0051$ times length $3.91$. $u$ and $v$ are almost at a right angle.');
+  expect(says('vectors', {})).toBe('$1.5 \\cdot 4 + 3.5 \\cdot 1$: right times right plus up times up. They point partly the same way.');
+  expect(says('vectors', { ux: 3, uy: 0, vx: -2, vy: 0 })).toBe('$3 \\cdot (−2) + 0 \\cdot 0$: right times right plus up times up. They are exactly opposite.');
+  expect(says('vectors', { ux: -4, uy: -0.2, vx: -0.2, vy: 3.9 })).toBe('$−4 \\cdot (−0.2) + (−0.2) \\cdot 3.9$: right times right plus up times up. They are almost at a right angle.');
   expect(INSTRUMENTS[4]!.play!.after({ mean: 1 }, { mean: 1, drops: 300 })).toBe(0);
   expect(says('distributions', { seed: 1, drops: 300 })).toContain(`$${inside(draws(1, MOST_DROPS).slice(0, 300))}$ of these $300$`);
   expect(says('softmax', { temperature: 0.25, s1: 5, s2: 0, s3: 0, s4: 0 })).toBe('A low temperature makes the largest share larger.');
