@@ -175,7 +175,7 @@
       "fallbackFeedback": {
         "explanation": "This is not the standard deviation of the score.",
         "misconception": "You may have forgotten that the variances of the products add up.",
-        "hint": "The variance of the score is $100$. Take its root."
+        "hint": "What is the variance of a sum of $100$ such products? Take the root of it."
       },
       "check": {
         "kind": "numeric",
@@ -297,7 +297,7 @@
       },
       "body": [
         "During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. How strongly a share $p$ reacts to its own score is given by the slope $p(1 - p)$, the same as for the sigmoid.",
-        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$. A small change of the scores then has almost no effect, and the model learns very slowly."
+        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$. If softmax gives one token almost everything, all shares are close to $0$ or $1$. A small change of the scores then has almost no effect, so the weights that make the queries and keys hardly change."
       ],
       "latex": "p(1 - p)"
     },
@@ -419,7 +419,7 @@
         ]
       },
       "body": [
-        "We want the scores to have the same spread for every $d_k$. Their standard deviation is $\\sqrt{d_k}$, so we divide every score by $\\sqrt{d_k}$ before softmax. The standard deviation is then $1$, however long the queries are.",
+        "We want the scores to have the same spread for every $d_k$. Their standard deviation is $\\sqrt{d_k}$, so we divide every score by $\\sqrt{d_k}$ before softmax. Under the same assumptions, the standard deviation is then $1$, however long the queries are.",
         "In our model, $\\sqrt{4}$ is $2$, so every score is halved. The second table in the picture shows the result.",
         "Read the formula aloud as “Q times K transposed, divided by the root of d k”."
       ],
@@ -490,7 +490,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ is the score before it is scaled.",
+            "explanation": "$30$ is the score before dividing.",
             "misconception": "You may have left out the division.",
             "hint": "What does the formula do with each score before softmax?"
           }
@@ -579,7 +579,7 @@
           "correct": false,
           "feedback": {
             "explanation": "The standard deviation stays the same only after the scores have been divided by $\\sqrt{d_k}$.",
-            "misconception": "You may have thought of the scaled scores.",
+            "misconception": "You may have thought of the scores after dividing.",
             "hint": "The question is about the scores before dividing. Compare $\\sqrt{16}$ and $\\sqrt{64}$."
           }
         },
@@ -671,7 +671,7 @@
       "body": [
         "The calculation assumed independent entries with the mean $0$ and the variance $1$. At the start of training this is approximately true, because the weights are random numbers of a suitable size.",
         "During training, the entries stop being independent, and this is intended: a query and a key that match should get a high score. The division still helps, because the model starts with shares that react to small changes.",
-        "Our small model would also work without the root. The larger $d_k$ is, the more the division matters."
+        "The larger $d_k$ is, the more the division matters."
       ]
     }
   ]
