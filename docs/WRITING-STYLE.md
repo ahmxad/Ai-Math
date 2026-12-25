@@ -40,7 +40,7 @@ All changed interface texts, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). What
 |---|---|---|
 | Put the app on your phone | Install app | 1, 2 |
 | I know some maths already | Take placement test | 2, 9 |
-| Learn the maths behind AI. First lesson: Steps to the right. Start lesson | Start | 2, 4 |
+| Learn the maths behind AI. First lesson: Adding on the number line. Start lesson | Start | 2, 4 |
 | Check | Check answer | 2 |
 | Give me a hint | Show hint | 2 |
 | Not yet | Not correct | 1, 5 |
@@ -66,7 +66,10 @@ Write like an experienced teacher who sits beside the reader.
 7. **Feedback names the mistake that leads to this answer.** Calculate where each mistake ends. If an overlooked minus sign leads to the choice, say so, with the numbers: "If you overlook the minus sign of $-2$, you get
    $18 + 27 = 45$".
 8. **No stiff phrases.** Say what the person does or sees.
-9. The rules of the lesson standard stay: nothing is used before it is taught, and one word has one meaning in the whole course.
+9. **A new text is not longer than the old one.** This holds from Level 1 on, for each lesson, counted once for its steps and once for its feedback. It may be longer only where a reviewer shows that something was missing.
+   Level 0 became 20% longer in its steps and 15% longer in its feedback. A guess such as "It is easy to miscount" is no reason for a mistake: leave the reason out.
+10. **Use the real word, once it is taught.** Subtract, numerator, denominator, base and exponent are taught in Level 0, where the idea first appears. After that, write these words, and not "take away", "top number" or "small number".
+11. The rules of the lesson standard stay: nothing is used before it is taught, and one word has one meaning in the whole course.
 
 | Before | After |
 |---|---|

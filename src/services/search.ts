@@ -98,10 +98,12 @@ export function find({ symbols, lessons, map, words, chapters }: Curriculum, wan
   // “a” alone is a search for the letter.
   const asked = all.some(word => !EMPTY.has(word)) ? all.filter(word => !EMPTY.has(word)) : all;
   if (asked.length === 0) return [];
+  // Whoever types a sign looks for the sign first, and then for its lesson.
+  const isSign = wanted.trim() in SPOKEN;
   const partOf = (id: LessonId) => map.parts.find(({ lessonIds }) => lessonIds.includes(id));
   const found: (readonly [number, Found])[] = [
     ...symbols.map(({ id, name, spokenAs, latex }) => [
-      score(asked, name, `${spokenAs} ${words.symbols[id] ?? ''} ${latex}`) + 0.3,
+      score(asked, name, `${spokenAs} ${words.symbols[id] ?? ''} ${latex}`) + (isSign ? 0.4 : 0.3),
       { kind: 'Symbol', name, detail: `Read as “${spokenAs}”`, to: `${links.symbols}?open=${id.slice('symbol.'.length)}`, latex, lessonIds: lessons.filter(lesson => lesson.introducesSymbolId === id).map(lesson => lesson.id) },
     ] as const),
     ...lessons.map(lesson => {

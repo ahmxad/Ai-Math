@@ -361,3 +361,12 @@ The order of the user, with what was decided on the way.
 - Each of the 36 units has a small drawing of what it teaches (`TopicPicture.tsx`).
 - The symbols have one tab for each level, because that is the order in which the learner meets them, and six symbols that no lesson introduces are under More. The last tab is kept in `localStorage`, like the choice of colours, and is not part of the progress.
 - "0 of 178 finished" together with "Continue: lesson 2" cannot come from one device: both read the same progress, no goal leads past lesson 1, and no start of the placement test is lesson 2. A test now goes through every number of finished lessons and every goal. After a placement test, Continue starts at the chosen lesson on purpose.
+
+### Level 0
+
+- **The real words are taught where the idea first appears**, and used from then on: *subtracting* with the minus sign, *denominator* and *numerator* with the first fraction, *base* and *exponent* with the first power. The user asked for four words. *Base* came along, because "the large number must not be zero" is as wrong as "a small number makes the result small". The logarithm in level 1 now uses the known word instead of teaching it again.
+- **Levels 1 to 7 changed in only four texts**, where they taught one of these words again or called an exponent a "small number". They still say "the number on top" and "take away", which is right and easy to read. Each level gets the new words when it is rewritten, because every changed question needs the whole gate.
+- **The reason in a feedback may be left out** (`misconception`). Many of them were guesses, such as "It is easy to miscount", or said the explanation again. 108 are left out in level 0. The explanation and the hint always stay.
+- The lessons have plain titles, such as Fractions or Division. Ids are the same. The other titles of level 0 were plain already.
+- The dots of two questions stood in rows of five, which suggested groups of five. They now stand in two equal rows. The sharing question had the same picture, so it changed too.
+- On a wide screen the tabs come before the page for the keyboard and for screen readers, as the eye finds them. On a phone they come after it.
