@@ -88,6 +88,17 @@
   --color-level-7: light-dark(#1c4fe0, #4f8dff);
   --color-level-8: light-dark(#6a2bdc, #9a5bff);
 
+  /* The light of a level on its pages: the colour of its glass, moved away from the red of a wrong answer (level 0) and from the
+     green of a right one (level 4). */
+  --color-theme-1: light-dark(#b5215c, #ff7fa3);
+  --color-theme-2: light-dark(#d9620a, #ff9440);
+  --color-theme-3: light-dark(#b87c00, #ffc04d);
+  --color-theme-4: light-dark(#a08c22, #ffe39a);
+  --color-theme-5: light-dark(#74901c, #dcec8a);
+  --color-theme-6: light-dark(#1789b8, #8fdcff);
+  --color-theme-7: light-dark(#1c4fe0, #6a9dff);
+  --color-theme-8: light-dark(#6a2bdc, #b48aff);
+
   /* Glass has two colours: the one that shines through, and another one that its edges throw back. */
   --color-flash-1: #2be0c4;
   --color-flash-2: #4a7dff;
@@ -169,11 +180,18 @@
     .lab-names button {
       border: 1.5px solid ButtonText;
     }
+    .level-bar {
+      border: 1px solid CanvasText;
+    }
+    .level-bar > span {
+      background: Highlight;
+    }
     .segment:has(:checked),
     .token[aria-pressed='true'],
     .lab-token[aria-pressed='true'],
     .lab-topic-button[aria-pressed='true'],
     .lab-names button[aria-pressed='true'],
+    .symbol-tabs button[aria-pressed='true'],
     .lab-token-best {
       forced-color-adjust: none;
       background: Highlight !important;
@@ -491,6 +509,136 @@
   background: var(--color-surface);
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* The light of a level lies on its pages and lessons. Controls keep their own colours. */
+.level-light {
+  display: contents;
+}
+.level-light::before {
+  position: fixed;
+  inset: 0;
+  /* Over the glass, which has a background of its own, as a thin veil. */
+  z-index: -1;
+  background: linear-gradient(color-mix(in oklab, var(--level) 16%, transparent) 4rem, transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+.level-light .player-head {
+  background: color-mix(in srgb, var(--level) 16%, var(--color-ground));
+}
+/* A level on the page Course: soft before it starts, brighter with every lesson, and full light at the end. */
+.level-row {
+  display: flex;
+  min-height: 5rem;
+  align-items: center;
+  gap: 0.875rem;
+  border: 1.5px solid color-mix(in oklab, var(--level) calc(22% + 78% * var(--done)), var(--color-line));
+  border-radius: var(--radius-card);
+  corner-shape: bevel;
+  background: linear-gradient(100deg, color-mix(in oklab, var(--level) calc(14% + 16% * var(--done)), var(--color-ground)), color-mix(in oklab, var(--level) 5%, var(--color-ground)) 85%);
+  padding: 0.625rem 0.875rem 0.625rem 0.5rem;
+}
+.level-row-done {
+  background: color-mix(in oklab, var(--level) 32%, var(--color-ground));
+  box-shadow: 0 0 1.25rem color-mix(in oklab, var(--level) 45%, transparent);
+}
+.level-sign {
+  display: grid;
+  width: 3.75rem;
+  height: 3.25rem;
+  flex: none;
+  place-items: center;
+  font-size: 1.375rem;
+  color: color-mix(in oklab, var(--level) 25%, var(--color-muted));
+}
+.level-sign-on {
+  color: color-mix(in oklab, var(--level) 50%, var(--color-ink));
+}
+.level-row-done .level-sign {
+  filter: drop-shadow(0 0 0.5rem var(--level));
+}
+/* How much of a level or a topic is finished. The numbers are written beside it. */
+.level-bar {
+  height: 0.375rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+.level-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--level);
+}
+.topic-card {
+  display: grid;
+  height: 100%;
+  grid-template: auto 1fr / 4.5rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  row-gap: 0.625rem;
+  border: 1.5px solid color-mix(in oklab, var(--level) 38%, var(--color-edge));
+  border-radius: var(--radius-card);
+  corner-shape: bevel;
+  background: color-mix(in oklab, var(--level) 5%, var(--color-surface));
+  padding: 0.875rem;
+}
+.topic-card-now {
+  border-width: 3px;
+  border-color: var(--level);
+  background: color-mix(in oklab, var(--level) 15%, var(--color-surface));
+  padding: calc(0.875rem - 1.5px);
+}
+.topic-picture {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.625rem;
+  corner-shape: bevel;
+  background: color-mix(in oklab, var(--level) 14%, var(--color-ground));
+  padding: 0.5rem;
+  color: color-mix(in oklab, var(--level) 75%, var(--color-ink));
+}
+.level-tag {
+  display: inline-block;
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--level) 30%, var(--color-ground));
+  padding: 0.0625rem 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+/* The categories of the symbols: a row that scrolls on a phone, a list on the left on a wide screen. */
+.symbol-tabs {
+  display: flex;
+  gap: 0.375rem;
+  /* Words for screen readers inside it must scroll along, or they make the page wider. */
+  position: relative;
+  overflow-x: auto;
+  margin-inline: -1.25rem;
+  padding: 0.5rem 1.25rem;
+  scrollbar-width: none;
+}
+.symbol-tabs button {
+  display: flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid color-mix(in oklab, var(--level) 45%, var(--color-line));
+  border-radius: 0.75rem;
+  corner-shape: bevel;
+  padding-inline: 0.875rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.symbol-tabs button[aria-pressed='true'] > span {
+  color: inherit;
+}
+.symbol-tabs button[aria-pressed='true'] {
+  border-color: var(--level);
+  background: color-mix(in oklab, var(--level) 28%, var(--color-ground));
+  font-weight: 650;
+}
+.symbol-topic {
+  color: color-mix(in oklab, var(--level) 45%, var(--color-ink));
+}
 .symbol-wall {
   display: grid;
   gap: 0.5rem;
@@ -568,6 +716,27 @@
   }
   .symbol-wall {
     grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  }
+  .symbols {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2rem;
+  }
+  .symbol-topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 0.5rem 2rem;
+  }
+  .symbol-tabs {
+    position: sticky;
+    top: 1rem;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.75rem 0;
+  }
+  .symbol-tabs button {
+    justify-content: space-between;
   }
   /* Today: the formula above, and one line below it with the sentence and the button. */
   .today {

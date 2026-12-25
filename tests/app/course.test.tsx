@@ -43,3 +43,17 @@ test('an address that does not exist inside the course explains itself', () => {
     document.body.innerHTML = '';
   }
 });
+
+for (const [progress, button, count] of [
+  [newProgress(now), 'Start: Fixture adding', '0 of 3 lessons'],
+  [finishLesson(newProgress(now), adding!, now), 'Continue: Fixture dots', '1 of 3 lessons'],
+] as const) {
+  test(`with ${count}, Course and the level agree, and one main button opens the first unfinished lesson`, () => {
+    renderApp('/course', progress);
+    expect(text('main')).toContain(`${count} finished`);
+    click('Basics');
+    expect([...document.querySelectorAll('main a[href^="/lesson/"]')].map(link => link.textContent)).toEqual([button]);
+    expect(text('main ol')).toContain('Current unit');
+    expect(text('main ol')).toContain(count);
+  });
+}

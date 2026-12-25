@@ -352,3 +352,12 @@ The order of the user, with what was decided on the way.
 - The texts above and below a picture have a fixed height. Without it, the picture moved under the finger when a sentence became longer.
 - The instruments stand in four groups: Arrows and tables, Slopes and valleys, Probability, Language models. The Lab page is now longer than one screen of a phone, because each tile says what it shows.
 - Below 624 px of height the picture keeps its size and the page of the instrument scrolls.
+
+### Themes of the levels, level page, symbols, Today
+
+- Each level has a light of its own, `--color-theme-1` to `-8`. It is the colour of its glass, with two changes: the red of level 0 became a ruby, and the green of level 4 a yellow lime, so that no theme looks like a wrong or a right answer. The glass itself keeps its colours. The light lies only on backgrounds, borders, small pictures and progress bars. Buttons, answers and feedback keep their own colours, and feedback always has an icon and words.
+- On Course, `--done` (0 to 1) makes a row brighter with every finished lesson. The same is always written as a number, so nothing depends on the colour.
+- A level page has one filled button, Start or Continue, which opens the first unfinished lesson of this level. When the level is finished, it continues with the course. The ways to the other levels are plain links.
+- Each of the 36 units has a small drawing of what it teaches (`TopicPicture.tsx`).
+- The symbols have one tab for each level, because that is the order in which the learner meets them, and six symbols that no lesson introduces are under More. The last tab is kept in `localStorage`, like the choice of colours, and is not part of the progress.
+- "0 of 178 finished" together with "Continue: lesson 2" cannot come from one device: both read the same progress, no goal leads past lesson 1, and no start of the placement test is lesson 2. A test now goes through every number of finished lessons and every goal. After a placement test, Continue starts at the chosen lesson on purpose.

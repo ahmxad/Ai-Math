@@ -40,6 +40,8 @@ export function renderApp(
   isRead = true,
   curriculum: Curriculum = fixtureCurriculum,
 ) {
+  // A test may render twice. The first app must not hear the clicks of the second.
+  dispose();
   const App = createApp(memoryHistory(path));
   const state = createProgressState(progress, { load: async () => progress, change: async () => {}, reset: async () => {}, ...storage }, isRead);
   dispose = render(() => <App curriculum={curriculum} progress={state} />, document.body);

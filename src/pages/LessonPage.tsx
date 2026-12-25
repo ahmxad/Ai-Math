@@ -4,6 +4,7 @@ import { BookmarkButton } from '../components/BookmarkButton.tsx';
 import { Creature } from '../components/Creature.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
+import { LevelLight } from '../components/LevelSign.tsx';
 import { Fact } from '../components/Fact.tsx';
 import { PlayerHeader } from '../components/PlayerHeader.tsx';
 import { RichText } from '../components/RichText.tsx';
@@ -37,7 +38,11 @@ export function LessonPage() {
         </main>
       }
     >
-      {found => <LessonLoader id={found.id}>{lesson => <Player lesson={lesson} />}</LessonLoader>}
+      {found => (
+        <LevelLight unitId={found.unitId}>
+          <LessonLoader id={found.id}>{lesson => <Player lesson={lesson} />}</LessonLoader>
+        </LevelLight>
+      )}
     </Show>
   );
 }
