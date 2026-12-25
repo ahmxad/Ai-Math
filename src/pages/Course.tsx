@@ -1,18 +1,20 @@
 import { useNavigate, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, Show, useContext } from 'solid-js';
+import { BookmarkButton } from '../components/BookmarkButton.tsx';
 import { FinishedFormula } from '../components/FinishedFormula.tsx';
 import { Icon, levelIcon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { LessonRow } from '../components/LessonRow.tsx';
 import { LevelSign } from '../components/LevelSign.tsx';
 import { RichText } from '../components/RichText.tsx';
+import { Row } from '../components/Row.tsx';
 import { Stage } from '../components/Stage.tsx';
 import { SymbolChips } from '../components/SymbolDecoder.tsx';
 import { Title } from '../components/Title.tsx';
 import type { CoursePart, Lesson, LessonId } from '../contracts/curriculum.ts';
 import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
 import { formulaPart } from '../services/formula.ts';
-import { doneIn, isDone, nextLesson } from '../services/journey.ts';
+import { doneIn, goalOf, isDone, nextLesson } from '../services/journey.ts';
 import { lessonSlug, links, partSlug, unitSlug } from '../services/links.ts';
 import { resumeIndex } from '../services/progress.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -21,9 +23,10 @@ import { NotFound } from './NotFound.tsx';
 
 /** What the four pages of the course share. */
 function useCourse() {
-  const { units, lessons, map } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { units, lessons, map } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = createMemo(() => nextLesson(progress(), lessons));
+  const next = createMemo(() => nextLesson(progress(), curriculum));
   return {
     units,
     lessons,
@@ -39,15 +42,18 @@ const count = (progress: Parameters<typeof doneIn>[0], lessons: readonly LessonI
 
 /** The whole formula. Tapping a piece opens its level. */
 export function Course() {
-  const { units, lessons, progress, next, partOf } = useCourse();
+  const { units, lessons, map, progress, next, partOf } = useCourse();
   const navigate = useNavigate();
   return (
     <>
       <Title page="Course" />
       <Stage
-        class="-mx-5 h-[40svh] min-h-52"
+        class="-mx-5 h-[40svh] min-h-52 md:mx-0"
         label={`The attention formula. ${count(progress(), lessons)} are finished and lit. Every level is one part of the formula.`}
-        body={Math.max(0, units.findIndex(({ unit }) => unit.id === next()?.unitId))}
+        body={Math.max(
+          0,
+          units.findIndex(({ unit }) => unit.id === next()?.unitId),
+        )}
         onPick={id => navigate(links.level(partOf(id)!.unitId))}
       />
       <div class="flex items-baseline justify-between gap-3">
@@ -55,7 +61,7 @@ export function Course() {
         <p class="text-base text-muted">{count(progress(), lessons)} finished</p>
       </div>
       <p class="mt-1 text-base text-muted">Each level covers one part of the formula. Tap a part to open its level.</p>
-      <ol class="mt-4 grid gap-px">
+      <ol class="mt-4 grid gap-px md:grid-cols-2 md:gap-x-10 xl:grid-cols-4 xl:gap-x-6">
         <For each={units}>
           {(level, index) => (
             <li>
@@ -78,12 +84,20 @@ export function Course() {
           )}
         </For>
       </ol>
-      <div class="mt-6 grid gap-3">
+      <div class="mt-6 grid max-w-xl gap-3">
         <FinishedFormula />
-        <a href={links.allLessons} class="button button-quiet">
-          <Icon name="list" /> View all lessons
-        </a>
       </div>
+      <ul class="mt-4 divide-y divide-line border-y border-line md:grid md:grid-cols-3 md:gap-x-8 md:divide-y-0">
+        <Row href={links.goals} name="Goal" icon="goal">
+          {goalOf(progress(), { map })?.title ?? 'Choose a paper that you want to read'}
+        </Row>
+        <Row href={links.map} name="Map of ideas" icon="map">
+          What each lesson is based on
+        </Row>
+        <Row href={links.allLessons} name="All lessons" icon="list">
+          The whole course as a list
+        </Row>
+      </ul>
     </>
   );
 }
@@ -107,7 +121,7 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
     <>
       <Title page={props.level.unit.metadata.title} />
       <Stage
-        class="-mx-5 h-[38svh] min-h-48"
+        class="-mx-5 h-[38svh] min-h-48 md:mx-0"
         run={places => places.level(props.level.unit.id)}
         label={`The part of the formula that belongs to this level: ${formulaPart(props.level.unit.id)?.name ?? ''}. ${count(progress(), props.level.lessons)} are finished and lit.`}
         body={index()}
@@ -128,7 +142,7 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
           </p>
         )}
       </Show>
-      <ol class="mt-5 grid gap-px">
+      <ol class="mt-5 grid gap-px md:grid-cols-2 md:gap-x-10 xl:grid-cols-3">
         <For each={partsOf(props.level)}>
           {part => (
             <li>
@@ -189,7 +203,7 @@ function OnePart(props: { readonly part: CoursePart }) {
     <>
       <Title page={props.part.title} />
       <Stage
-        class="-mx-5 h-[36svh] min-h-44"
+        class="-mx-5 h-[36svh] min-h-44 md:mx-0"
         run={places => places.part(props.part)}
         label={`The part of the formula that belongs to this unit. ${count(progress(), own())} are finished and lit.`}
         body={units.findIndex(({ unit }) => unit.id === props.part.unitId)}
@@ -201,7 +215,7 @@ function OnePart(props: { readonly part: CoursePart }) {
       <p class="text-base text-muted">{units.find(({ unit }) => unit.id === props.part.unitId)?.unit.metadata.title}</p>
       <h1 class="text-title">{props.part.title}</h1>
       <p class="mt-2">{props.part.purpose}</p>
-      <ol class="mt-4 divide-y divide-line">
+      <ol class="mt-4 divide-y divide-line md:grid md:grid-cols-2 md:gap-x-10 md:divide-y-0">
         <For each={own()}>{lesson => <LessonRow lesson={lesson} href={links.about(props.part, lesson)} isNext={next() === lesson} />}</For>
       </ol>
     </>
@@ -244,97 +258,107 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
   return (
     <>
       <Title page={props.info.metadata.title} />
-      <Stage
-        class="-mx-5 h-[32svh] min-h-40"
-        run={places => places.lesson(props.info.id)}
-        label="The part of the formula that belongs to this lesson, with one piece for each step."
-        body={units.findIndex(({ unit }) => unit.id === props.part.unitId)}
-        onPick={(id, picked) => id === props.info.id && setStep(picked)}
-      />
-      <p class="text-base text-muted">
-        {props.part.title}, {props.info.metadata.estimatedMinutes} minutes
-      </p>
-      <h1 class="text-title">{props.info.metadata.title}</h1>
-      <a href={links.lesson(props.info)} class="button mt-4">
-        {isDone(progress(), props.info) ? 'Repeat lesson' : progress().nodes[props.info.nodeId] ? 'Continue' : 'Start lesson'}
-      </a>
-      <LessonLoader id={props.info.id}>
-        {lesson => {
-          /** How many pieces are lit. */
-          const lit = () => (isDone(progress(), lesson) ? lesson.steps.length : resumeIndex(progress(), lesson));
-          const own = () => symbols.filter(({ id }) => id === lesson.introducesSymbolId);
-          return (
-            <>
-              <div role="status">
-                <Show when={step() !== null && lesson.steps[step()!]}>
-                  {found => (
-                    <p class="card mt-4 p-5">
-                      <strong>Step {step()! + 1}</strong> of {lesson.steps.length}: {KIND[found().type]}.{' '}
-                      <Show when={step()! < lit()} fallback="Not finished.">
-                        <a href={`${links.lesson(props.info)}?step=${step()! + 1}`} class="font-semibold text-primary underline">
-                          Open step
-                        </a>
-                      </Show>
-                    </p>
-                  )}
-                </Show>
-              </div>
-              <h2 class="mt-7 text-xl">You will learn to</h2>
-              <ul class="mt-1 grid gap-1">
-                <For each={lesson.objectives}>
-                  {({ statement }) => (
-                    <li>
-                      <RichText text={statement} />
-                    </li>
-                  )}
-                </For>
-              </ul>
-              <Show when={own().length > 0}>
-                <h2 class="mt-6 text-xl">New symbol</h2>
-                <div class="mt-2">
-                  <SymbolChips symbols={own()} />
-                </div>
-              </Show>
-              <h2 class="mt-6 text-xl">Use in AI</h2>
-              <p class="mt-1">
-                <RichText text={lesson.aiApplications[0].title} />. <RichText text={lesson.aiApplications[0].explanation} />
-              </p>
-              <Ways title="Before this lesson" lessons={needs()} partOf={partOf} empty="No other lesson is needed." />
-              <Ways title="After this lesson" lessons={opens()} partOf={partOf} />
-              <details class="group mt-6">
-                <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-xl">
-                  <span class="flex-1">All {lesson.steps.length} steps</span>
-                  <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <ol class="grid gap-1 pt-1">
-                  <For each={lesson.steps}>
-                    {({ type }, index) => (
-                      <li class="flex min-h-11 items-center gap-3">
-                        <Icon name={index() < lit() ? 'check' : 'open'} />
-                        <Show
-                          when={index() < lit()}
-                          fallback={
-                            <span class="text-muted">
-                              {KIND[type]}
-                              <span class="sr-only">, not finished</span>
-                            </span>
-                          }
-                        >
-                          <a href={`${links.lesson(props.info)}?step=${index() + 1}`} class="py-2 underline">
-                            {KIND[type]}
-                          </a>
-                        </Show>
-                      </li>
-                    )}
-                  </For>
-                </ol>
-              </details>
-            </>
-          );
-        }}
-      </LessonLoader>
+      <div class="split">
+        <Stage
+          class="-mx-5 h-[32svh] min-h-40"
+          run={places => places.lesson(props.info.id)}
+          label="The part of the formula that belongs to this lesson, with one piece for each step."
+          body={units.findIndex(({ unit }) => unit.id === props.part.unitId)}
+          onPick={(id, picked) => id === props.info.id && setStep(picked)}
+        />
+        <div>
+          <p class="text-base text-muted">
+            {props.part.title}, {props.info.metadata.estimatedMinutes} minutes
+          </p>
+          <div class="flex items-start justify-between gap-2">
+            <h1 class="text-title">{props.info.metadata.title}</h1>
+            <BookmarkButton id={props.info.id} name={props.info.metadata.title} />
+          </div>
+          <a href={links.lesson(props.info)} class="button mt-4">
+            {isDone(progress(), props.info) ? 'Repeat lesson' : progress().nodes[props.info.nodeId] ? 'Continue' : 'Start lesson'}
+          </a>
+          <LessonLoader id={props.info.id}>
+            {lesson => {
+              /** How many pieces are lit. */
+              const lit = () => (isDone(progress(), lesson) ? lesson.steps.length : resumeIndex(progress(), lesson));
+              const own = () => symbols.filter(({ id }) => id === lesson.introducesSymbolId);
+              return (
+                <>
+                  <div role="status">
+                    <Show when={step() !== null && lesson.steps[step()!]}>
+                      {found => (
+                        <p class="card mt-4 p-5">
+                          <strong>Step {step()! + 1}</strong> of {lesson.steps.length}: {KIND[found().type]}.{' '}
+                          <Show when={step()! < lit()} fallback="Not finished.">
+                            <a href={`${links.lesson(props.info)}?step=${step()! + 1}`} class="font-semibold text-primary underline">
+                              Open step
+                            </a>
+                          </Show>
+                        </p>
+                      )}
+                    </Show>
+                  </div>
+                  <h2 class="mt-7 text-xl">You will learn to</h2>
+                  <ul class="mt-1 grid gap-1">
+                    <For each={lesson.objectives}>
+                      {({ statement }) => (
+                        <li>
+                          <RichText text={statement} />
+                        </li>
+                      )}
+                    </For>
+                  </ul>
+                  <Show when={own().length > 0}>
+                    <h2 class="mt-6 text-xl">New symbol</h2>
+                    <div class="mt-2">
+                      <SymbolChips symbols={own()} />
+                    </div>
+                  </Show>
+                  <h2 class="mt-6 text-xl">Use in AI</h2>
+                  <p class="mt-1">
+                    <RichText text={lesson.aiApplications[0].title} />. <RichText text={lesson.aiApplications[0].explanation} />
+                  </p>
+                  <Ways title="Before this lesson" lessons={needs()} partOf={partOf} empty="No other lesson is needed." />
+                  <Ways title="After this lesson" lessons={opens()} partOf={partOf} />
+                  <a href={links.idea(props.info)} class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary">
+                    <Icon name="map" /> Show on map
+                  </a>
+                  <details class="group mt-6">
+                    <summary class="flex min-h-11 cursor-pointer items-center gap-4 text-xl">
+                      <span class="flex-1">All {lesson.steps.length} steps</span>
+                      <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
+                        +
+                      </span>
+                    </summary>
+                    <ol class="grid gap-1 pt-1">
+                      <For each={lesson.steps}>
+                        {({ type }, index) => (
+                          <li class="flex min-h-11 items-center gap-3">
+                            <Icon name={index() < lit() ? 'check' : 'open'} />
+                            <Show
+                              when={index() < lit()}
+                              fallback={
+                                <span class="text-muted">
+                                  {KIND[type]}
+                                  <span class="sr-only">, not finished</span>
+                                </span>
+                              }
+                            >
+                              <a href={`${links.lesson(props.info)}?step=${index() + 1}`} class="py-2 underline">
+                                {KIND[type]}
+                              </a>
+                            </Show>
+                          </li>
+                        )}
+                      </For>
+                    </ol>
+                  </details>
+                </>
+              );
+            }}
+          </LessonLoader>
+        </div>
+      </div>
     </>
   );
 }

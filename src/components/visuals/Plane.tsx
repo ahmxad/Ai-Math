@@ -73,7 +73,7 @@ export function DragHandle(props: {
 
 /** Keeps a picture of this shape low enough that the question under it can be seen on a short screen. */
 export const fitScreen = (width: number, height: number) => ({
-  'max-width': `calc(max(11rem, 34svh) * ${(width / height).toFixed(3)})`,
+  'max-width': `calc(max(11rem, var(--fit, 34svh)) * ${(width / height).toFixed(3)})`,
 });
 
 interface PlaneProps {
@@ -84,6 +84,8 @@ interface PlaneProps {
   readonly equalUnits?: boolean;
   readonly labels?: readonly PlaneLabel[];
   readonly handle?: Handle;
+  /** The numbers of the upright axis stand on its right, because something is drawn on its left. */
+  readonly hasNumbersRight?: boolean;
   /** A close-up: without axes and numbers, which would only show long decimals. */
   readonly isCloseUp?: boolean;
   /** Drawn inside the axes, clipped to them. */
@@ -153,9 +155,9 @@ export function Plane(props: PlaneProps) {
                 </text>
               )}
             </For>
-            <For each={ticks(props.y).filter(tick => tick !== 0 && !isCovered(zeroX() - 10, scale.y(tick)))}>
+            <For each={ticks(props.y).filter(tick => tick !== 0 && !isCovered(zeroX() + (props.hasNumbersRight ? 10 : -10), scale.y(tick)))}>
               {tick => (
-                <text data-testid="height-number" x={zeroX() - 5} y={scale.y(tick) + 5} text-anchor="end">
+                <text data-testid="height-number" x={zeroX() + (props.hasNumbersRight ? 5 : -5)} y={scale.y(tick) + 5} text-anchor={props.hasNumbersRight ? 'start' : 'end'}>
                   {formatNumber(tick)}
                 </text>
               )}

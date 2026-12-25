@@ -13,7 +13,7 @@ const files = import.meta.glob('../fixtures/content/valid/**/*.json', { eager: t
 /** The lessons of the mock curriculum. The first has all seven step types. */
 export const fixtureLessons = Object.keys(files).filter(path => path.includes('/lessons/')).map(path => files[path] as Lesson);
 /** The mock curriculum. Its lessons load at once, so that tests need not wait. */
-export const fixtureCurriculum = buildCurriculum(files, id => fixtureLessons.find(lesson => lesson.id === id)!);
+export const fixtureCurriculum = buildCurriculum(files, id => fixtureLessons.find(lesson => lesson.id === id)!, id => `/${id}.json`);
 
 // jsdom has no layout, so there is nothing to scroll.
 window.scrollTo = () => {};

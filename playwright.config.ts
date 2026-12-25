@@ -18,7 +18,7 @@ export default defineConfig({
   reporter: 'list',
   use: { ...devices['Pixel 7'], trace: 'retain-on-failure' },
   projects: [
-    { name: 'dev', testIgnore: ['**/pwa.spec.ts', '**/fit.spec.ts'], use: { baseURL: DEV_URL } },
+    { name: 'dev', testIgnore: ['**/pwa.spec.ts', '**/fit.spec.ts', '**/wide.spec.ts'], use: { baseURL: DEV_URL } },
     { name: 'built', use: { baseURL: BUILT_URL } },
     {
       name: 'built-small-phone',

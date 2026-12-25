@@ -67,6 +67,9 @@ export const dueReviews = (progress: LearnerProgress, lessons: readonly LessonIn
 export const nextReviewAt = (progress: LearnerProgress, lessons: readonly LessonInfo[]) =>
   byDate(progress, lessons)[0]?.card.due ?? null;
 
+/** A saved instant as the learner's own day, for example “28 December”. */
+export const onDay = (instant: string) => new Date(instant).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+
 /** Another question of the lesson each time. */
 export function reviewStep(lesson: Lesson, card: FsrsCardData): LessonStep {
   const questions = lesson.steps.filter(isQuestion);

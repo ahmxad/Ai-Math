@@ -21,6 +21,8 @@ export interface Curriculum {
   /** The units inside the levels, what each lesson rests on, and the goals. */
   readonly map: CourseMap;
   readonly words: SearchWords;
+  /** Where the file of a lesson is. */
+  readonly lessonFile: (id: LessonId) => string;
   /** Rejects when the lesson cannot be read, for example on a first visit that lost the network. */
   readonly loadLesson: (id: LessonId) => Lesson | Promise<Lesson>;
 }
@@ -29,6 +31,7 @@ export interface Curriculum {
 export function buildCurriculum(
   files: Readonly<Record<string, unknown>>,
   loadLesson: Curriculum['loadLesson'],
+  lessonFile: Curriculum['lessonFile'],
 ): Curriculum {
   const entries = Object.entries(files);
   const folder = (name: string) => entries.filter(([path]) => path.includes(`/${name}/`)).map(([, file]) => file);
@@ -58,6 +61,7 @@ export function buildCurriculum(
     words: named('search-words.json') as SearchWords,
     placement: named('placement-test.json') as PlacementTest | undefined,
     loadLesson,
+    lessonFile,
   };
 }
 
@@ -74,6 +78,8 @@ const infos = Object.keys(ids).map((path): [string, LessonInfo] => [
   { id: ids[path]!, unitId: unitIds[path]!, nodeId: nodeIds[path]!, metadata: metadata[path]!, introducesSymbolId: newSymbols[path] ?? null },
 ]);
 
+const fileOf = (id: LessonId) => urls[infos.find(([, info]) => info.id === id)?.[0] ?? ''] ?? '';
+
 export const curriculum = buildCurriculum(
   {
     ...import.meta.glob(['../content/{units,glossary,book,badges}/**/*.json', '../content/{manifest,placement-test,course-map,search-words}.json'], {
@@ -83,9 +89,9 @@ export const curriculum = buildCurriculum(
     ...Object.fromEntries(infos),
   },
   async id => {
-    const path = infos.find(([, info]) => info.id === id)?.[0];
-    const answer = await fetch(urls[path ?? ''] ?? '');
+    const answer = await fetch(fileOf(id));
     if (!answer.ok) throw new Error(`${id} could not be loaded: ${answer.status}`);
     return answer.json();
   },
+  fileOf,
 );

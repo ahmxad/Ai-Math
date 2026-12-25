@@ -1,17 +1,25 @@
 import { createRouter, type RouterHistory } from '@solidjs/router';
 import { Shell } from './components/Shell.tsx';
 import { AllLessons } from './pages/AllLessons.tsx';
-import { Book } from './pages/Book.tsx';
+import { Backup } from './pages/Backup.tsx';
+import { Book, Chapter } from './pages/Book.tsx';
+import { Bookmarks } from './pages/Bookmarks.tsx';
 import { About, Course, Level, Part } from './pages/Course.tsx';
+import { Downloads } from './pages/Downloads.tsx';
 import { Formula } from './pages/Formula.tsx';
+import { Goals } from './pages/Goals.tsx';
 import { Home } from './pages/Home.tsx';
+import { IdeaMap } from './pages/IdeaMap.tsx';
 import { Install } from './pages/Install.tsx';
+import { InstrumentPage, Lab } from './pages/Lab.tsx';
 import { LessonPage } from './pages/LessonPage.tsx';
+import { Mistakes } from './pages/Mistakes.tsx';
 import { NotFound } from './pages/NotFound.tsx';
+import { Papers } from './pages/Papers.tsx';
 import { Placement } from './pages/Placement.tsx';
 import { Practice } from './pages/Practice.tsx';
 import { Progress } from './pages/Progress.tsx';
-import { Review } from './pages/Review.tsx';
+import { Repeat, Review, Topic } from './pages/Review.tsx';
 import { Search } from './pages/Search.tsx';
 import { Settings } from './pages/Settings.tsx';
 import { Symbols } from './pages/Symbols.tsx';
@@ -33,7 +41,10 @@ export function createApp(history?: RouterHistory) {
       { path: '/lesson/:id', component: LessonPage },
       { path: '/placement', component: Placement },
       { path: '/review', component: Review },
+      { path: '/repeat', component: Repeat },
+      { path: '/practice/topic/:topic', component: Topic },
       { path: '/formula', component: Formula },
+      { path: '/lab/:instrument', component: InstrumentPage },
       {
         path: '/',
         component: Shell,
@@ -41,14 +52,24 @@ export function createApp(history?: RouterHistory) {
           { path: '/', component: Home },
           { path: '/course', component: Course },
           { path: '/course/list', component: AllLessons },
+          { path: '/course/goals', component: Goals },
+          { path: '/course/map', component: IdeaMap },
+          { path: '/course/map/:lesson', component: IdeaMap },
           { path: '/course/:level', component: Level },
           { path: '/course/:level/:part', component: Part },
           { path: '/course/:level/:part/:lesson', component: About },
           { path: '/practice', component: Practice },
+          { path: '/practice/mistakes', component: Mistakes },
+          { path: '/lab', component: Lab },
           { path: '/search', component: Search },
           { path: '/book', component: Book },
+          { path: '/book/:level', component: Chapter },
+          { path: '/papers', component: Papers },
+          { path: '/bookmarks', component: Bookmarks },
           { path: '/symbols', component: Symbols },
           { path: '/settings', component: Settings },
+          { path: '/settings/backup', component: Backup },
+          { path: '/settings/downloads', component: Downloads },
           { path: '/progress', component: Progress },
           { path: '/install', component: Install },
           { path: '*404', component: NotFound },

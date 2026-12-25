@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { evaluate } from '../../src/services/math.ts';
 import { openStep } from './open-step.ts';
-import { lessons, mainButton, openLesson, playStep, sample } from './play.ts';
+import { answerWrong, lessons, mainButton, openLesson, playStep, sample } from './play.ts';
 import { expect, test } from './test.ts';
 
 /** A finger that goes down at the middle of `selector` and slides by the given pixels. */
@@ -28,6 +28,36 @@ for (const lesson of sample) {
     await openLesson(page, lesson);
     for (const step of lesson.steps) await playStep(page, step, true);
     await expect(page.locator('h1')).toHaveText(/^(Lesson|Unit|Level|Course) finished/);
+  });
+}
+
+/** The longest question of each kind. */
+const longest = ['mcq', 'fill-number', 'match-pairs', 'tap-build', 'slider-lab', 'spot-error'].map(
+  type =>
+    lessons
+      .flatMap(lesson => lesson.steps.flatMap((step, index) => (step.type === type && !(step.type === 'slider-lab' && !step.goal) ? [{ lesson, step, index }] : [])))
+      .sort((a, b) => b.step.prompt.length - a.step.prompt.length)[0]!,
+);
+for (const { lesson, step, index } of longest) {
+  test(`after a wrong answer the question stays in sight: ${step.type}`, async ({ page }) => {
+    await page.goto('/');
+    for (const [width, height] of [[320, 568], [412, 732]] as const) {
+      await page.setViewportSize({ width, height });
+      await openStep(page, lesson, index);
+      await answerWrong(page, step);
+      const seen = () =>
+        page.evaluate(() => {
+          const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+          const [bar, question, foot] = [box('header'), box('h1'), box('footer')];
+          const said = [...document.querySelectorAll('main [role=status]')].at(-1)!.getBoundingClientRect();
+          return { isBelowBar: question.top >= bar.bottom - 1, isWhole: question.bottom <= foot.top, isExplained: said.top < foot.top - 60 && said.bottom > question.bottom };
+        });
+      const good = { isBelowBar: true, isWhole: true, isExplained: true };
+      await expect.poll(seen, { message: `at ${width}` }).toEqual(good);
+      // Also at the end of the explanation.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      expect(await seen(), `scrolled at ${width}`).toMatchObject({ isBelowBar: true, isWhole: true });
+    }
   });
 }
 

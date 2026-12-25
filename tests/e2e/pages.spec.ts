@@ -28,5 +28,17 @@ test('the placement test skips a topic that was answered right, and the next les
   await page.goto('/');
   await expect(page.getByRole('link', { name: `Continue ${start.metadata.title}` })).toBeVisible();
   await page.goto('/course/list');
-  await expect(page.getByText('Optional', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/^Optional\. /).first()).toBeVisible();
+});
+
+test('a tap on a goal shows how far it is, and the keyboard stays with the choices', async ({ page }) => {
+  await page.goto('/course/goals');
+  const goal = page.getByRole('radio', { name: /Read a formula for generating images/ });
+  await goal.tap();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('117 lessons left');
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+  await page.getByRole('radio', { name: /Finish the whole course/ }).focus();
+  await page.keyboard.press('ArrowUp');
+  await expect(goal).toBeFocused();
+  await expect(goal).toBeInViewport();
 });

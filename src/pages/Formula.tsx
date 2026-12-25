@@ -13,7 +13,8 @@ import { ProgressContext } from '../state/progress.ts';
 
 /** The formula alone. A tap on a part flies close to it, and says what it is and which level explains it. */
 export function Formula() {
-  const { units, lessons, map } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { units, lessons, map } = curriculum;
   const { progress } = useContext(ProgressContext);
   const [near, setNear] = createSignal<UnitId | null>(null);
   const level = () => units.find(({ unit }) => unit.id === near());
@@ -22,9 +23,9 @@ export function Formula() {
     return id === null ? undefined : (places: Parameters<NonNullable<Parameters<typeof Stage>[0]['run']>>[0]) => places.level(id);
   };
   const choose = (id: UnitId | undefined) => setNear(before => (id === undefined || before === id ? null : id));
-  const body = () => Math.max(0, units.findIndex(({ unit }) => unit.id === (near() ?? nextLesson(progress(), lessons)?.unitId)));
+  const body = () => Math.max(0, units.findIndex(({ unit }) => unit.id === (near() ?? nextLesson(progress(), curriculum)?.unitId)));
   return (
-    <div class="mx-auto flex min-h-dvh max-w-3xl flex-col">
+    <div class="mx-auto flex min-h-dvh max-w-6xl flex-col">
       <Title page="Attention formula" />
       <header class="px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
         <a href={links.home} class="icon-button" aria-label="Close formula">

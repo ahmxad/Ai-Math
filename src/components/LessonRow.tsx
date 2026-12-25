@@ -4,6 +4,7 @@ import { lessonState, type LessonState } from '../services/journey.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 import { Icon, type IconName } from './Icon.tsx';
+import { RichText } from './RichText.tsx';
 
 const ACTION: Readonly<Record<LessonState, string>> = {
   done: 'Repeat lesson',
@@ -25,9 +26,13 @@ export function LessonRow(props: { readonly lesson: LessonInfo; readonly href: s
           <Icon name={ICON[state()]} isOn={state() !== 'open'} />
         </span>
         <span class="flex-1 leading-snug">
+          <Show when={props.isNext}>
+            <span class="sr-only">Next lesson: </span>
+          </Show>
           <span class={{ 'font-bold': props.isNext }}>{props.lesson.metadata.title}</span>
           <span class="block text-base text-muted">
-            {state() === 'skipped' ? 'Optional' : `About ${props.lesson.metadata.estimatedMinutes} minutes`}
+            {state() === 'skipped' && 'Optional. '}
+            <RichText text={props.lesson.metadata.summary} />
           </span>
         </span>
         <span class={['text-base font-semibold', state() === 'done' ? 'text-right-ink' : 'text-primary']}>

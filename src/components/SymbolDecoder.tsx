@@ -1,11 +1,12 @@
 import { createSignal, For, Show, useContext } from 'solid-js';
 import type { SymbolEntry } from '../contracts/curriculum.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
+import { BookmarkButton } from './BookmarkButton.tsx';
 import { Formula, RichText } from './RichText.tsx';
 import { Sheet } from './Sheet.tsx';
 
 /** Everything the learner needs to read one symbol. */
-export function SymbolCard(props: { readonly symbol: SymbolEntry }) {
+function SymbolCard(props: { readonly symbol: SymbolEntry }) {
   const { symbols } = useContext(CurriculumContext);
   const related = () => symbols.filter(({ id }) => props.symbol.relatedSymbolIds.includes(id));
   return (
@@ -38,6 +39,38 @@ export function SymbolCard(props: { readonly symbol: SymbolEntry }) {
   );
 }
 
+/** The explanation of one symbol, on top of the page. */
+export function SymbolSheet(props: { readonly symbol: SymbolEntry; readonly onClose: () => void }) {
+  return (
+    <Sheet
+      title={props.symbol.name}
+      onClose={() => props.onClose()}
+      action={<BookmarkButton id={props.symbol.id} name={props.symbol.name} />}
+      sign={
+        <span class="text-3xl">
+          <RichText text={`$${props.symbol.latex}$`} />
+        </span>
+      }
+    >
+      <SymbolCard symbol={props.symbol} />
+    </Sheet>
+  );
+}
+
+/** A sign on the wall of symbols. */
+export function SymbolTile(props: { readonly symbol: SymbolEntry; readonly onOpen: () => void }) {
+  return (
+    <li class="grid">
+      <button type="button" class="token flex-col gap-1 px-1.5 py-2.5" onClick={() => props.onOpen()}>
+        <span class="grid h-9 place-items-center text-2xl" aria-hidden="true">
+          <RichText text={`$${props.symbol.latex}$`} />
+        </span>
+        <span class="text-sm leading-tight text-muted">{props.symbol.name}</span>
+      </button>
+    </li>
+  );
+}
+
 /** Buttons for the given symbols. Each one opens its explanation on top of the page. */
 export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] }) {
   const [open, setOpen] = createSignal<SymbolEntry | null>(null);
@@ -66,19 +99,7 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
         </For>
       </ul>
       <Show when={open()} keyed>
-        {symbol => (
-          <Sheet
-            title={symbol.name}
-            onClose={() => setOpen(null)}
-            sign={
-              <span class="text-3xl">
-                <RichText text={`$${symbol.latex}$`} />
-              </span>
-            }
-          >
-            <SymbolCard symbol={symbol} />
-          </Sheet>
-        )}
+        {symbol => <SymbolSheet symbol={symbol} onClose={() => setOpen(null)} />}
       </Show>
     </>
   );

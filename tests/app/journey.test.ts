@@ -10,19 +10,19 @@ const file = (index: number) => fixtureLessons.find(({ id }) => id === lessons[i
 const states = (progress: typeof empty) => lessons.map(lesson => lessonState(progress, lessons, lesson));
 
 test('without a chosen start, the first unfinished lesson is next', () => {
-  expect(nextLesson(empty, lessons)).toBe(lessons[0]);
-  expect(nextLesson(finishLesson(empty, file(0), now), lessons)).toBe(lessons[1]);
+  expect(nextLesson(empty, fixtureCurriculum)).toBe(lessons[0]);
+  expect(nextLesson(finishLesson(empty, file(0), now), fixtureCurriculum)).toBe(lessons[1]);
   expect(states(empty)).toEqual(['open', 'open', 'open']);
 });
 
 test('a chosen start skips what is before it, and those lessons come at the very end', () => {
   let progress = startAt(empty, lessons[1]!.nodeId, now);
   expect(states(progress)).toEqual(['skipped', 'open', 'open']);
-  expect(nextLesson(progress, lessons)).toBe(lessons[1]);
+  expect(nextLesson(progress, fixtureCurriculum)).toBe(lessons[1]);
   progress = finishLesson(finishLesson(progress, file(1), now), file(2), now);
-  expect(nextLesson(progress, lessons)).toBe(lessons[0]);
+  expect(nextLesson(progress, fixtureCurriculum)).toBe(lessons[0]);
   progress = finishLesson(progress, file(0), now);
-  expect(nextLesson(progress, lessons)).toBeUndefined();
+  expect(nextLesson(progress, fixtureCurriculum)).toBeUndefined();
   expect(doneIn(progress, { lessons })).toBe(3);
 });
 
@@ -33,6 +33,6 @@ test('a finished or started lesson says so, also before the chosen start', () =>
 });
 
 test('a start that a later version does not know is the same as none', () => {
-  expect(nextLesson(startAt(empty, 'node.gone', now), lessons)).toBe(lessons[0]);
+  expect(nextLesson(startAt(empty, 'node.gone', now), fixtureCurriculum)).toBe(lessons[0]);
   expect(states(startAt(empty, 'node.gone', now))).toEqual(['open', 'open', 'open']);
 });

@@ -55,6 +55,7 @@ test('the backup from the dialog holds the progress that is deleted', async ({ p
   await page.getByLabel('Type RESET to confirm').fill('RESET');
   await page.getByRole('dialog').getByRole('button', { name: 'Reset progress' }).click();
   await expect(page.getByText('Your progress was deleted.')).toBeVisible();
+  await page.goto('/settings/backup');
   await page.getByLabel('Restore backup').setInputFiles(path);
   await page.getByRole('button', { name: 'Replace progress' }).click();
   await expect(page.getByText('Your progress was restored.')).toBeVisible();

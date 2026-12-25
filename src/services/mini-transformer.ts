@@ -1,7 +1,7 @@
 /**
  * The mini transformer of level 6: one block with two attention heads and 146 weights, small enough to follow by hand.
  * It is built like the first transformer, with the norm after each addition. Every number in the lessons comes from here.
- * The weights were chosen by people and a search, not by training. They are whole numbers, so that nothing is rounded early.
+ * The weights were chosen with a search, not by training. They are whole numbers, so that nothing is rounded early.
  */
 import type { MiniTable, MiniToken } from '../contracts/curriculum.ts';
 import { formatNumber } from './math.ts';

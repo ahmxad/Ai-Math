@@ -101,7 +101,7 @@ earlier levels.
 | `where-it-lives` | $\mathbb{R}^3$ and $\mathbb{R}^{2 \times 3}$: lists and tables of real numbers | $\mathbb{R}^n$ | Shapes in papers |
 | `review-vectors` | Mixed review | | |
 
-## Level 3. Chance (`unit.chance`)
+## Level 3. Probability (`unit.chance`)
 
 | Lesson | Idea | New symbol | AI |
 |---|---|---|---|
@@ -122,7 +122,7 @@ earlier levels.
 | `surprise` | $-\log p$: rare is surprising | | The loss of one word |
 | `review-chance` | Mixed review | | |
 
-## Level 4. Change (`unit.change`)
+## Level 4. Calculus (`unit.change`)
 
 | Lesson | Idea | New symbol | AI |
 |---|---|---|---|
@@ -149,7 +149,7 @@ earlier levels.
 | `all-slopes-zero` | Several inputs: the gradient is zero. Saddles | | What training looks for |
 | `review-change` | Mixed review | | |
 
-## Level 5. Learning (`unit.learning`)
+## Level 5. How models learn (`unit.learning`)
 
 | Lesson | Idea | New symbol | AI |
 |---|---|---|---|
@@ -172,7 +172,7 @@ earlier levels.
 | `prediction-minus-truth` | The gradient of softmax with cross-entropy | | The first step backwards |
 | `review-learning` | Mixed review | | |
 
-## Level 6. Attention (`unit.attention`)
+## Level 6. Transformers (`unit.attention`)
 
 One mini transformer runs through the whole level. Each lesson adds one part. Why it is built this way: [DECISIONS.md](DECISIONS.md).
 
@@ -205,7 +205,7 @@ One mini transformer runs through the whole level. Each lesson adds one part. Wh
 | `mini-transformer-writes` | From chances to the next token, and again. When to stop |  |  |
 | `review-attention` | Mixed review |  |  |
 
-## Level 7. Papers (`unit.papers`)
+## Level 7. Reading papers (`unit.papers`)
 
 Planned from the notation of eight papers, see [PAPER-NOTATION.md](PAPER-NOTATION.md). The method of the first lesson
 comes back in every lesson: find what the letters mean, check the shapes, say it in words, try small numbers, ask what it is for.

@@ -165,6 +165,13 @@ const opening = (text: string) =>
     .map(part => part.trim())
     .reduce((longest, part) => (part.length > longest.length ? part : longest), '');
 
+/** Gives the first wrong answer that the content knows. */
+export async function answerWrong(page: Page, step: LessonStep) {
+  await entries(page, step)!.wrong[0]!.enter();
+  if (step.type !== 'match-pairs') await mainButton(page).tap();
+  await expect(page.locator('main [role=status]').last()).toContainText('Not correct');
+}
+
 /** Goes through one step. With `mistakes`, first gives every wrong answer and reads what the app says. */
 export async function playStep(page: Page, step: LessonStep, mistakes: boolean, onAnswered?: () => Promise<void>) {
   await expect(page.locator('h1')).toBeVisible();

@@ -6,7 +6,7 @@ test('the home page fits a phone and its navigation can be tapped', async ({ pag
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('You will learn to read this formula.');
 
   const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-  await expect(tabs).toHaveCount(4);
+  await expect(tabs).toHaveCount(5);
   for (const tab of await tabs.all()) expect((await tab.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -35,13 +35,17 @@ test('on the first day, the formula and one button fill the screen without scrol
 });
 
 test('every summary fits a phone, and its symbols can be opened', async ({ page }) => {
+  test.setTimeout(60_000); // Nine pages, two of them long.
+  await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/book');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Summaries');
-  await page.evaluate(() => document.querySelectorAll('details').forEach(section => (section.open = true)));
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBe(0);
+  const links = page.getByRole('main').getByRole('link', { name: /summaries/ });
+  await expect(links).toHaveCount(8);
+  const levels = await links.evaluateAll(all => all.map(link => link.getAttribute('href')!));
+  for (const level of levels.toReversed()) {
+    await page.goto(level);
+    await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), level).toBe(0);
+  }
   await page.getByRole('button', { name: 'plus sign' }).first().tap();
   await expect(page.getByRole('dialog', { name: 'plus sign' })).toBeVisible();
 });
@@ -116,7 +120,7 @@ test('progress saved by version 0 is kept and brought up to date', async ({ page
     await playStep(page, step, false);
     if (step.type !== 'story') break;
   }
-  await expect.poll(async () => (await saved()).schemaVersion).toBe(4);
+  await expect.poll(async () => (await saved()).schemaVersion).toBe(6);
   const nodes = ['node.slope-between', 'node.slope-at-a-place', 'node.derivative', lessons[0]!.nodeId, second.nodeId];
   expect(Object.keys((await saved()).progress.nodes).sort()).toEqual(nodes.sort());
 });

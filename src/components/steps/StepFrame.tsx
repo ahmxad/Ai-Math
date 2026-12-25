@@ -109,18 +109,28 @@ export function StepFrame(props: StepFrameProps) {
     if (!isOver()) return question.onCheck();
     if (performance.now() - overSince < DOUBLE_TAP) return;
     const tries = question.attempt.tries();
-    props.onDone({ stepId: props.step.id, correct: tries === 1 && !question.attempt.isRevealed(), tries });
+    const mistake = question.attempt.mistake();
+    props.onDone({ stepId: props.step.id, correct: tries === 1 && !question.attempt.isRevealed(), tries, ...(mistake && { mistake }) });
   };
 
   return (
     <>
-      <main class="flex-1 px-5 pt-3 pb-8">
-        <h1 ref={heading} tabindex="-1" class={props.question ? 'mb-3 text-xl' : 'mb-4 text-2xl'}>
+      <main class="player-main">
+        {/* While something is explained, the question stays below the bar, however far the page scrolls. */}
+        <h1
+          ref={heading}
+          tabindex="-1"
+          class={[
+            props.question ? 'text-xl' : 'mb-1 text-2xl',
+            '-mx-5 px-5 pb-3',
+            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 bg-ground': grade()?.correct === false },
+          ]}
+        >
           <RichText text={props.step.prompt} />
         </h1>
         {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. Until then the field for a number is away, so that the question and the explanation fit on one screen. */}
-        <div class="group" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
-          {props.picture ?? <Picture visual={props.step.visual} />}
+        <div class="group player-work" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
+          <div class="player-picture">{props.picture ?? <Picture visual={props.step.visual} />}</div>
           <div class="mt-4">{props.children}</div>
         </div>
         <Show when={help()}>
@@ -137,6 +147,7 @@ export function StepFrame(props: StepFrameProps) {
               said={question().said}
               whyCorrect={question().whyCorrect}
               hintWaits={help() !== undefined}
+              below={() => heading}
               onReveal={() => {
                 question().onReveal();
                 question().attempt.reveal();
@@ -155,7 +166,7 @@ export function StepFrame(props: StepFrameProps) {
         </Show>
         <div ref={end} />
       </main>
-      <footer class="sticky bottom-0 flex gap-3 border-t border-line bg-ground px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <footer class="player-foot">
         <Show when={props.onBack}>
           <button type="button" class="button button-quiet px-4" aria-label="Previous step" onClick={() => props.onBack?.()}>
             <Icon name="back" />
@@ -195,6 +206,8 @@ function Feedback(props: {
   readonly whyCorrect: string;
   /** The hint opens only when the learner asks for it. */
   readonly hintWaits: boolean;
+  /** Stays above the panel, so scrolling to the panel leaves room for it. */
+  readonly below: () => HTMLElement;
   readonly onReveal: () => void;
 }) {
   let panel!: HTMLDivElement;
@@ -206,7 +219,9 @@ function Feedback(props: {
   createEffect(
     () => props.attempt.grade() !== null || props.attempt.isRevealed(),
     isShown => {
-      if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
+      if (!isShown) return;
+      panel.style.scrollMarginTop = `${props.below().offsetHeight}px`;
+      panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
     },
   );
   return (

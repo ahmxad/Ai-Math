@@ -11,9 +11,10 @@ import { ProgressContext } from '../state/progress.ts';
 
 /** The whole course without any picture: levels, units and lessons in one plain list. */
 export function AllLessons() {
-  const { units, lessons } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { units, lessons } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = createMemo(() => nextLesson(progress(), lessons));
+  const next = createMemo(() => nextLesson(progress(), curriculum));
   return (
     <>
       <Title page="All lessons" />
@@ -46,11 +47,11 @@ function Level(props: { readonly level: CurriculumUnit; readonly index: number; 
           <Icon name="down" />
         </span>
       </summary>
-      <div class="px-5 pb-5">
+      <div class="px-5 pb-5 lg:columns-2 lg:gap-x-12">
         <p class="text-muted">{props.level.unit.metadata.aiMotivation}</p>
         <For each={parts()}>
           {part => (
-            <section class="mt-6">
+            <section class="mt-6 break-inside-avoid">
               <h3 class="text-lg">
                 <a href={links.part(part)} class="underline">
                   {part.title}

@@ -135,6 +135,8 @@ export function VectorPlane(props: PictureProps<'vector-plane'>) {
     const side = (isLeft ? 1 : -1) * gap;
     return { x: middle.x + (-y / length) * side, y: middle.y + (x / length) * side, text };
   };
+  /** Steep arrows that start at zero run through the numbers beside the upright axis. */
+  const isSteep = (side: 1 | -1) => vectors().some(({ x, y, from }) => !from && x * side > 0 && Math.abs(y) > Math.abs(x));
   const handle = () => {
     const [first] = vectors();
     if (!props.onMove || !first) return undefined;
@@ -147,6 +149,7 @@ export function VectorPlane(props: PictureProps<'vector-plane'>) {
       y={props.visual.y}
       altText={props.visual.altText}
       equalUnits
+      hasNumbersRight={isSteep(-1) && !isSteep(1)}
       labels={vectors().map(label)}
       handle={handle()}
     >

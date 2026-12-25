@@ -24,7 +24,7 @@ export function ResetProgress(props: { readonly onClose: () => void; readonly on
         <li>
           {many(progress().xp, 'point')}, {many(progress().streak.daysLearned, 'day')} of learning and {many(badges(), 'badge')}
         </li>
-        <li>Your review dates and your starting point</li>
+        <li>Your mistakes, bookmarks, review dates, goal and starting point</li>
       </ul>
       <h3 class="mt-4 text-lg">This will stay</h3>
       <ul class="mt-1 list-disc pl-5 text-base">

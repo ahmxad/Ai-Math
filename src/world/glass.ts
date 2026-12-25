@@ -87,9 +87,11 @@ export function placesOf({ parts }: Pick<CourseMap, 'parts'>, counts: readonly n
 }
 
 /** The smallest box around some shards. */
-export function boxOf(shards: readonly Shard[], { from, to }: Run): Box {
+export function boxOf(shards: readonly Shard[], { from, to }: Run, isIn: (id: number) => boolean = () => true): Box {
   let [left, right, low, high] = [Infinity, -Infinity, Infinity, -Infinity];
-  for (const { x, y, corners } of shards.slice(from, to)) {
+  for (let id = from; id < to; id++) {
+    if (!isIn(id)) continue;
+    const { x, y, corners } = shards[id]!;
     for (let i = 0; i < corners.length; i += 2) {
       left = Math.min(left, x + corners[i]!);
       right = Math.max(right, x + corners[i]!);

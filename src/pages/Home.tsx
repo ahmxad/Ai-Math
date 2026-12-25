@@ -13,9 +13,10 @@ import { stage } from '../world/stage.ts';
 
 /** Today: the formula as far as it is lit, one sentence, and one button. */
 export function Home() {
-  const { units, lessons, placement } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { units, lessons, placement } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = createMemo(() => nextLesson(progress(), lessons));
+  const next = createMemo(() => nextLesson(progress(), curriculum));
   const done = () => doneIn(progress(), { lessons });
   const isNew = () => done() === 0 && progress().startNodeId === null && Object.keys(progress().nodes).length === 0;
   const level = () => Math.max(0, units.findIndex(({ unit }) => unit.id === next()?.unitId));
@@ -36,7 +37,7 @@ export function Home() {
   };
 
   return (
-    <div class="first-screen -mb-10 pb-2">
+    <div class="first-screen today -mb-10 pb-2">
       <Title />
       <FormulaLink>
         <Stage
@@ -92,7 +93,7 @@ function FormulaLink(props: { readonly children: JSX.Element }) {
     <a
       href={links.formula}
       draggable="false"
-      class="-mx-5 flex min-h-34 flex-1 flex-col -outline-offset-4"
+      class="today-formula -mx-5 flex min-h-34 flex-1 flex-col -outline-offset-4 md:mx-0"
       onPointerDown={event => (from = [event.clientX, event.clientY])}
       onClick={event => {
         // A click from the keyboard has no place.

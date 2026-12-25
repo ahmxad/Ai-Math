@@ -8,7 +8,7 @@ const links = () => [...document.querySelectorAll('main a')].map(link => link.ge
 
 test('from the whole course to one lesson, each page leads to the next and back', () => {
   renderApp('/course');
-  expect(links()).toEqual(['/course/basics', '/course/list']);
+  expect(links()).toEqual(['/course/basics', '/course/goals', '/course/map', '/course/list']);
   click('Basics');
   expect(text('h1')).toBe('Basics');
   click('First steps');

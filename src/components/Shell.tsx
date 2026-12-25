@@ -7,11 +7,14 @@ import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 import { Icon, type IconName } from './Icon.tsx';
 import { SaveNotice } from './SaveNotice.tsx';
+import { UpdateNotice } from './UpdateNotice.tsx';
 
 /** The page above this one, for pages that are not in the bar at the bottom. */
 function above(path: string): string | null {
   if (path === links.settings || path === links.install) return links.progress;
-  if (path.startsWith(`${links.course}/`)) return path.replace(/\/[^/]*\/?$/, '');
+  // A long way over the map still has one way out.
+  if (path.startsWith(`${links.map}/`)) return links.course;
+  if ([links.course, links.practice, links.book, links.settings].some(place => path.startsWith(`${place}/`))) return path.replace(/\/[^/]*\/?$/, '');
   return null;
 }
 
@@ -23,9 +26,9 @@ export function Shell(props: { readonly children?: JSX.Element }) {
   const due = createMemo(() => dueReviews(progress(), lessons, new Date()).length);
   const isIn = (...paths: readonly string[]) => paths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   return (
-    <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
+    <div class="shell">
       <SaveNotice />
-      <header class="flex items-center px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
+      <header class="shell-head flex items-center px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
         <Show when={above(location.pathname)} fallback={<span class="pl-2 text-base font-semibold">AI Math Quest</span>}>
           {to => (
             <a href={to()} class="icon-button" aria-label="Back">
@@ -40,12 +43,14 @@ export function Shell(props: { readonly children?: JSX.Element }) {
           <Icon name="you" isOn={isIn(links.progress, links.settings)} />
         </a>
       </header>
-      <main class="flex flex-1 flex-col px-5 pt-2 pb-10">{props.children}</main>
-      <nav aria-label="Main" class="sticky bottom-0 z-10 grid grid-cols-4 bg-surface pb-[env(safe-area-inset-bottom)]">
+      <UpdateNotice />
+      <main class={['shell-main', { 'shell-reading': isIn(links.backup, links.downloads, links.install) || location.pathname.startsWith(`${links.book}/`) }]}>{props.children}</main>
+      <nav aria-label="Main" class="shell-nav">
         <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
         <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
         <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
-        <Tab href={links.book} icon="book" label="Library" isOn={isIn(links.book, links.symbols)} />
+        <Tab href={links.lab} icon="lab" label="Lab" isOn={isIn(links.lab)} />
+        <Tab href={links.symbols} icon="book" label="Library" isOn={isIn(links.symbols, links.book, links.papers, links.bookmarks)} />
       </nav>
     </div>
   );

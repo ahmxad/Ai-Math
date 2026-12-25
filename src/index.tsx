@@ -8,12 +8,15 @@ import { curriculum } from './services/content.ts';
 import { newProgress } from './services/progress.ts';
 import { earnBadges } from './services/rewards.ts';
 import { changeStoredProgress, loadProgress, onResetElsewhere, resetStoredProgress } from './services/storage.ts';
+import { markStill } from './services/graphics.ts';
 import { applyTheme, savedTheme } from './services/theme.ts';
 import { CurriculumContext } from './state/curriculum.ts';
 import { stage } from './world/stage.ts';
 import { createProgressState, ProgressContext, type ProgressChange } from './state/progress.ts';
+import { keepOffline } from './state/update.ts';
 
 applyTheme(savedTheme());
+markStill();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(savedTheme()));
 
 const App = createApp();
@@ -55,5 +58,5 @@ void Promise.race([stage.isUp, new Promise(done => setTimeout(done, stage.isWant
   first?.classList.add('gone');
   setTimeout(() => first?.remove(), 600);
   // Everything for offline use comes only now, so that it does not compete with the first page.
-  if (import.meta.env.PROD) void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {});
+  if (import.meta.env.PROD) void keepOffline().catch(() => {});
 });

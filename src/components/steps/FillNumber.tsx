@@ -33,7 +33,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
     const number = value();
     if (number === null) return;
     setSaid(typed());
-    attempt.submit(gradeNumber(props.step, number));
+    attempt.submit(gradeNumber(props.step, number), typed());
   };
 
   return (

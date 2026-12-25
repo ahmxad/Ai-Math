@@ -1,5 +1,6 @@
 import type { LessonId, SymbolEntry } from '../contracts/curriculum.ts';
 import type { Curriculum } from './content.ts';
+import { INSTRUMENTS } from './lab.ts';
 import { links } from './links.ts';
 
 /** Symbols whose name, spoken form or LaTeX contains these letters. Without any, all of them. */
@@ -23,11 +24,21 @@ export interface Found {
 const PAGES = [
   ['Appearance', 'colours colors night day theme dark light mode settings', links.settings],
   ['Graphics', 'slow battery hot animation motion settings', links.settings],
-  ['Backup', 'restore export import save file progress settings', links.settings],
+  ['Backup', 'restore export import save file progress settings', links.backup],
+  ['Reset progress', 'delete erase start again new settings', links.settings],
+  ['Downloads', 'offline internet storage space size', links.downloads],
+  ['My mistakes', 'wrong repeat notebook errors practice', links.mistakes],
+  ['Goal', 'paper aim path plan', links.goals],
+  ['Map of ideas', 'needs before stuck difficult graph', links.map],
+  ['Attention formula', 'whole finished', links.formula],
+
   ['Progress', 'badges points days you', links.progress],
+  ['Practice by topic', 'practice questions exercise unit train', links.practice],
+  ['Bookmarks', 'saved favourites favorites marked star', links.bookmarks],
   ['Placement test', 'find start skip level know already', links.placement],
   ['Install app', 'put phone offline home screen', links.install],
   ['All lessons', 'list course map overview', links.allLessons],
+  ...INSTRUMENTS.map(({ id, name }) => [`Lab: ${name}`, 'play instrument try interactive', links.instrument(id)] as const),
 ] as const;
 const EMPTY = new Set('a the of is what to in does mean symbol with an and how do i work works'.split(' '));
 /** Signs that somebody can type or paste, as the words that their symbols are found by. */
@@ -111,10 +122,10 @@ export function find({ symbols, lessons, map, words, chapters }: Curriculum, wan
         { kind: 'Paper', name: paper, detail: title, to: part && lesson ? links.about(part, lesson) : links.course, lessonIds: [lessonId] },
       ] as const;
     }),
-    ...chapters.flatMap(({ title, sections }) =>
+    ...chapters.flatMap(({ unitId, title, sections }) =>
       sections.map(section => [
         score(asked, section.title, ''),
-        { kind: 'Summary', name: section.title, detail: title, to: `${links.book}?open=${section.id}`, lessonIds: [] },
+        { kind: 'Summary', name: section.title, detail: title, to: `${links.summaries(unitId)}?open=${section.id}`, lessonIds: [] },
       ] as const),
     ),
     ...PAGES.map(([name, more, to]) => [score(asked, name, more), { kind: 'Page', name, detail: '', to, lessonIds: [] }] as const),

@@ -17,8 +17,15 @@ import { NotFound } from './NotFound.tsx';
 export function Placement() {
   const { placement } = useContext(CurriculumContext);
   return (
-    <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
-      <Show when={placement} fallback={<main class="px-5 pt-10"><NotFound /></main>}>
+    <div class="player">
+      <Show
+        when={placement}
+        fallback={
+          <main class="px-5 pt-10">
+            <NotFound />
+          </main>
+        }
+      >
         {test => <Test test={test()} />}
       </Show>
     </div>
@@ -53,7 +60,7 @@ function Test(props: { readonly test: PlacementTest }) {
   return (
     <>
       <Title page="Placement test" />
-      <PlayerHeader closeLabel="Close test" share={share()} />
+      <PlayerHeader closeLabel="Close test" share={answers() === null ? 1 : share()} />
       <Switch fallback={<Intro topics={topics()} onStart={() => setAnswers([])} />}>
         <Match when={result()}>{state => <Result state={state()} onRestart={() => setAnswers(null)} />}</Match>
         <Match when={question()} keyed>
@@ -68,12 +75,7 @@ function Test(props: { readonly test: PlacementTest }) {
                 </button>
               </div>
               <LessonLoader id={lessonId}>
-                {lesson => (
-                  <StepPlayer
-                    step={lesson.steps.find(({ id }) => id === stepId)!}
-                    onDone={given => answer(given?.correct ?? false)}
-                  />
-                )}
+                {lesson => <StepPlayer step={lesson.steps.find(({ id }) => id === stepId)!} onDone={given => answer(given?.correct ?? false)} />}
               </LessonLoader>
             </>
           )}
@@ -87,17 +89,13 @@ function Intro(props: { readonly topics: number; readonly onStart: () => void })
   let heading!: HTMLHeadingElement;
   onSettled(() => heading.focus());
   return (
-    <main class="flex-1 px-5 pt-4 pb-10">
+    <main class="player-page">
       <h1 ref={heading} tabindex="-1" class="text-title">
         Placement test
       </h1>
+      <p class="mt-3">Answer a few questions, from easy to hard. The test ends at the first topic that is new to you and suggests a lesson to start with.</p>
       <p class="mt-3">
-        Answer a few questions, from easy to hard. The test ends at the first topic that is new to you and suggests a lesson to
-        start with.
-      </p>
-      <p class="mt-3">
-        There are {props.topics} topics, and only your first answer to each question counts. You can open every lesson at any
-        time, whatever the result.
+        There are {props.topics} topics, and only your first answer to each question counts. You can open every lesson at any time, whatever the result.
       </p>
       <div class="mt-8 grid gap-3">
         <button type="button" class="button" onClick={() => props.onStart()}>
@@ -119,7 +117,7 @@ function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' 
   let heading!: HTMLHeadingElement;
   onSettled(() => heading.focus());
   return (
-    <main class="flex-1 px-5 pt-4 pb-10">
+    <main class="player-page">
       <h1 ref={heading} tabindex="-1" class="text-title">
         Test result
       </h1>
@@ -154,11 +152,7 @@ function Result(props: { readonly state: Extract<PlacementNow, { kind: 'result' 
                 Start lesson
               </a>
               <Show when={!isBeginning()}>
-                <a
-                  href={links.home}
-                  class="button button-quiet"
-                  onClick={() => void change(saved => startAt(saved, null, new Date()))}
-                >
+                <a href={links.home} class="button button-quiet" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
                   Start from beginning
                 </a>
               </Show>

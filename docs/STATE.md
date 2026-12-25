@@ -9,15 +9,18 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 5C is approved and finished** (2026-12-25): the look, the interface text and the style of the three lessons. The small fixes of the user are done: Today with one sentence and one button, the large
   formula, "Reset progress", the profile icon, the results of a level, and shorter screens in the three lessons. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). The reasons: "Stage 5C" and
   "Small fixes" in [DECISIONS.md](DECISIONS.md).
-- **Next action:** stage 5D, **part 1** is approved: the whole app except the texts of the lessons. It is on the branch `stage-5d`. After its report, stop.
-- **Part 2, the other 175 lessons in the new style, is not approved.** Do not change them before.
-- **Branches:** `main` and `stage-5c` were pushed on 2026-12-25 with the user's permission, `stage-5b` before that. Nothing is deployed.
+- **Stage 5D, part 1, is finished** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
+  bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
+  [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
+- **Part 2, Level 0 only, is approved** and is the next action, on the branch `level-0-style`: the other 24 lessons of Level 0 and the help for its symbols in the style of [WRITING-STYLE.md](WRITING-STYLE.md),
+  through the whole lesson gate, then `docs/LESSON-STYLE-REVIEW-0.md`. **Then stop.** The user reads Level 0 before Level 1 is touched.
+- **Branches:** `main`, `stage-5d`, `stage-5c` and `stage-5b` were pushed with the permission of the user, the first two after part 1 on 2026-12-25. Pushing Level 0 is not approved. Nothing is deployed.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1845 steps. Six
-  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows it since 5C, without the Lab and the page of goals. Rules, taps and
+  goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows all of it since 5D. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
-- **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above.
+- **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above and those of Level 0.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
 - **`authoring-tools`:** on GitHub at `c93ebb3`. `authoring-tools-clean` is the local name of what is there. The local branch `authoring-tools` has the
   same files, with 65 MB of screenshots in its history: never push it.
@@ -32,6 +35,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
   committing it. Read its README first. **The scripts of levels 0, 2 and 3 are older than 15 of their lessons:
   running them undoes corrections. Change the JSON there, and look at `git status` after every run.**
+- **Progress is at version 6** (goal and notebook of mistakes in 5, bookmarks in 6). The migrations and their tests are in `backup.ts` and `backup.test.ts`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
 
@@ -70,6 +74,32 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 | `npm run test:e2e` | 66 of 66: 199 s | 66 of 66: 109 s |
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
+
+## Stage 5D, part 1: checks
+
+On 2026-12-25, the code of `bd5dfcb`. Only documents changed after it.
+
+| Check | Machine | Result |
+|---|---|---|
+| `npm run check -- --skip=verify:lean` | Phone | 9 of 9 passed: 690 tests, 793 answers, no review missing |
+| All browser tests | Phone | 340 of 340 passed in 20 minutes |
+| `npm run verify:lean` | Laptop | 24 claims accepted |
+
+**Reviews, all by fresh AI reviewers.** Beginner, art director, mathematician and accessibility reviewer: every Critical, High and Medium finding is fixed. "Would you show this to a friend?" was asked three
+times. The first two times the answer was no for up to five instruments, which were rebuilt. The third time it was yes for seven of eight, for the mini transformer only just. Vectors was a no, because nobody
+said what the number means. The sentence that says it came after that and no reviewer has seen it.
+
+**Download.** The first page loads 13 files, 0.61 MB (1.44 MB unpacked). Everything for offline use is 207 files, 1.42 MB (4.19 MB unpacked). Before the cleaning it was 1.61 MB (6.54 MB unpacked). The numbers
+2.06 and 7.5 MB in older notes were two different things: the first was compressed, the second was the whole folder unpacked.
+
+**Weak or not tested**
+
+- No real screen reader, no Safari or iPhone, no forced colours on a real screen and no weak phone was used.
+- Four small findings about accessibility are open: the order of the navigation on wide screens, the position in a round is not announced, the focus after removing a bookmark in its sheet, and a second `main` when a
+  lesson cannot be loaded.
+- Left out on purpose, see [DECISIONS.md](DECISIONS.md): notes, sound and short sessions.
+
+**Only on this laptop, not in Git:** `reports/5d/final/`: eight sheets with the pages and the Lab on phone, tablet and laptop, and `films` with a short film of each instrument.
 
 ## Stage 5C: what is done and what is open
 
@@ -128,19 +158,19 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 2. 175 lessons still have the old style. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
 3. The texts of the symbol help sound stiff in places, such as "The small T is no power". They belong to lessons, so they were not changed.
 4. In `why-the-root`, step 9 uses the numbers 16 and 64, whose roots the picture of step 2 shows. The numbers were to stay.
-5. After a wrong answer the page can stop with the question half under the bar at the top.
+5. Solved in 5D: after a wrong answer the question stays below the bar.
 6. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
 7. Nothing explains why the creature gets a new body with each level.
 8. "max" for the level about slopes is the weakest link between a level and its part of the formula.
-9. The level names Chance and Change look alike.
+9. Solved in 5D: the levels have new names.
 10. The formula was read at once at 320 px by a fresh AI reviewer who already knew it. The unlit letters were made brighter after that. No person who does not know the formula was asked.
 11. Close up, the painted and the live glass still differ a little in texture, not in brightness. The numbers are in [design/LIGHT.md](design/LIGHT.md).
 12. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
 
 **For the user to decide:** night is the default, and Simple keeps all 1845 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
-**The laptop is the place for browser tests now.** On 2026-12-25 the Linux machine of the phone stopped answering twice, each time when browsers ran in it. The full check without Lean ran there without
-trouble. A second copy of the project, `git worktree add --detach ~/.cache/ai-math-e2e`, lets tests run while the first one is being changed.
+**The phone runs the browser tests again.** On the morning of 2026-12-25 its Linux machine stopped answering twice while browsers ran in it. After that, two full runs went through. If it happens again, use the
+laptop with one worker.
 
 ## Done
 

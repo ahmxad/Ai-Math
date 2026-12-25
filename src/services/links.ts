@@ -18,11 +18,26 @@ export const links = {
   formula: `${base}/formula`,
   course: `${base}/course`,
   allLessons: `${base}/course/list`,
+  goals: `${base}/course/goals`,
+  map: `${base}/course/map`,
   practice: `${base}/practice`,
+  mistakes: `${base}/practice/mistakes`,
+  bookmarks: `${base}/bookmarks`,
+  /** A round of questions about one unit. */
+  topic: (part: Pick<CoursePart, 'id'>) => `${base}/practice/topic/${partSlug(part)}`,
+  /** A round of questions that were wrong before. */
+  repeat: `${base}/repeat`,
+  lab: `${base}/lab`,
+  instrument: (id: string) => `${base}/lab/${id}`,
   search: `${base}/search`,
   book: `${base}/book`,
+  papers: `${base}/papers`,
   symbols: `${base}/symbols`,
+  /** The summaries of one level. */
+  summaries: (level: CoursePart['unitId']) => `${base}/book/${unitSlug(level)}`,
   settings: `${base}/settings`,
+  backup: `${base}/settings/backup`,
+  downloads: `${base}/settings/downloads`,
   progress: `${base}/progress`,
   placement: `${base}/placement`,
   review: `${base}/review`,
@@ -32,5 +47,6 @@ export const links = {
   /** What a lesson is about, before it starts. */
   about: (part: Pick<CoursePart, 'id' | 'unitId'>, lesson: Pick<Lesson, 'id'>) =>
     `${base}/course/${unitSlug(part.unitId)}/${partSlug(part)}/${lessonSlug(lesson)}`,
+  idea: (lesson: Pick<Lesson, 'id'>) => `${base}/course/map/${lessonSlug(lesson)}`,
   lesson: (lesson: Pick<Lesson, 'id'>) => `${base}/lesson/${lessonSlug(lesson)}`,
 };

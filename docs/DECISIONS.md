@@ -282,3 +282,39 @@ Decided while the user slept, always the braver choice that can be undone. All o
 - **The word RESET must be typed in capitals, exactly.** The first focus is on Cancel, and Enter in the field does nothing.
 - **Theme and graphics stay after a reset**, because they belong to the device and not to the learning.
 - **A new step takes a new id, and the first half keeps the old one**, so saved answers still fit.
+
+## Stage 5D, part 1, 2026-12-25
+
+- **Progress has version 5: a goal and a notebook of mistakes.** The notebook keeps the first wrong answer as text and the reason that the app gave. Older progress gets its notebook from the saved answers. It
+  knows which questions were wrong, but not what was answered.
+- **A question leaves the notebook after a right first answer**, wherever that happens: in the notebook, in a review or in the lesson. A wrong one waits for the next round, so a round always ends.
+- **A goal changes only what is suggested next.** It locks nothing, and after the goal the course goes on. The way is everything that the lesson about the paper is based on.
+- **The map of ideas shows one idea and its neighbours.** 178 points with all lines cannot be read on a phone. The whole way is highlighted in the formula instead.
+- **The Lab opens with an instrument and not with a menu.** The picture comes first, then the explanation, so that both fit a small phone. It uses the pictures of the lessons and counts nothing.
+- **Downloads look at what is really stored**, and do not trust a saved note. The whole app is about 4 MB on the device, so single levels cannot be removed: it would save very little and could break a lesson offline.
+- **Backup has its own page.** Settings starts with the formula, which shows at once what a choice of appearance or graphics does. *Reset progress* stays in Settings.
+- **The library opens with the symbols**, because looking one up is its most common use. Summaries are one page for each level, because most of them are only a few lines.
+- **A new version waits for the learner.** The app shows "Update available" outside lessons and never reloads by itself. Another tab in a lesson goes on undisturbed.
+- **After a wrong answer the question stays below the bar** while the page scrolls to the reason.
+- **The levels have standard names**, their ids are the old ones. This takes back "The level is still called Chance".
+
+## Stage 5D, part 1, after the judgement of the user, 2026-12-25
+
+- **Left out: notes, sound and short sessions.** The user's decision. Practice by topic and bookmarks were built instead.
+- **Practice by topic asks about finished lessons first.** If no lesson of the unit is finished, it takes questions from all of them, because practice is never blocked. A round changes no review dates and no lesson,
+  only the notebook of mistakes.
+- **Progress has version 6: bookmarks.** One list for lessons and symbols, the newest first. It is part of every backup, and a reset deletes it.
+- **The Lab shows all eight instruments, and each one fills the screen.** This takes back "The Lab opens with an instrument and not with a menu". The picture itself is the control. The exact values with minus and plus are behind
+  "Numbers", and what an instrument means is behind "How it works", so that at most two sentences are visible.
+- **An instrument moves by itself once, until the first touch.** With "No motion", or when the device asks for less motion, it does not, and everything runs in whole steps. What it says always fits what it shows at that moment.
+- **The Lab shows its own small sentence and made-up scores in Attention, and says so.** Its last word can be changed, and then “they” looks at another noun. The mini transformer is the one of level 6, with its real numbers.
+- **Five instruments were changed after two reviewers would not show them to a friend.** The point on the curve leaves its slopes behind as dots. Each Play adds 100 numbers to the pile below the bell, up to 500. The words of the sentence can be
+  changed in Attention and in the mini transformer. Vectors shows that the shadow times the length of $v$ is the dot product. The four shares of Softmax are plain text, because the fonts for formulas load later.
+- **On a screen less than 480 px high the Lab scrolls.** This is a phone on its side, or a laptop at 200 %. Everywhere else an instrument fits without scrolling.
+- **"No motion" in the settings now stops all motion of the app**, as the setting of the device does.
+- **The large formula stands only on Today and Course**, on the pages below Course and at the end of a lesson, where a piece lights up. Practice, Search, Settings and the map of ideas have none, so that their own content comes first. The page about
+  a goal shows only the pieces that the goal needs. This takes back "Settings starts with the formula".
+- **Wide screens have their own layout.** From 768 px the tabs stand on the left, and pages use two to four columns. From 1024 px a lesson shows the picture on the left and the question on the right, and the page about a lesson keeps its glass in
+  view while the text scrolls. Long texts stay narrow, because long lines are hard to read.
+- **The download was measured in two ways before.** "2.06 MB" was what is sent over the network, and "about 7.5 MB" was the size of the folder with files that no browser asks for. Now both numbers are always named. Fonts that nothing uses, old font formats
+  and the spaces in the lesson files are left out of the build.
