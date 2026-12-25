@@ -128,7 +128,7 @@ test('a new version waits for the learner, and never reloads a lesson', async ({
     expect(await isSame(player)).toBe(true);
     await player.getByRole('link', { name: 'Close lesson' }).tap();
     await expect.poll(() => isSame(player).catch(() => true)).toBe(false);
-    await expect(player.getByRole('link', { name: `Continue ${lesson.metadata.title}` })).toBeVisible();
+    await expect(player.getByRole('link', { name: `Continue: ${lesson.metadata.title}` })).toBeVisible();
   } finally {
     site.close();
   }

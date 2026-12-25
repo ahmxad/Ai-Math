@@ -112,7 +112,7 @@ test('without a placement test its page and its links are gone', () => {
 
 test('a skipped lesson says so, and can still be opened', () => {
   renderApp('/', startAt(empty, dots!.nodeId, now));
-  expect(main()).toContain('ContinueFixture dots');
+  expect(main()).toContain('Continue: Fixture dots');
   document.body.innerHTML = '';
   renderApp('/course/list', startAt(empty, dots!.nodeId, now));
   const [first] = document.querySelectorAll('main li a');
