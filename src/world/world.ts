@@ -36,6 +36,8 @@ class Spring {
   }
 }
 
+/** Milliseconds: two frames. */
+const AFTER_PAGE = 34;
 const SIMPLE_FRAME = 31;
 const BREATH_FRAME = 31;
 /** The lamp falls asleep, and then nothing is drawn any more. */
@@ -107,6 +109,7 @@ export class World implements Drawing {
   private readonly scale = new Spring(0.5, 14);
   private gaze: readonly [number, number] = [0, 0];
   private frame = 0;
+  private painting = 0;
   private last = 0;
   private drawn = 0;
   private clock = 1;
@@ -194,6 +197,7 @@ export class World implements Drawing {
     this.off.abort();
     this.layout.disconnect();
     cancelAnimationFrame(this.frame);
+    clearTimeout(this.painting);
     this.stopLive();
     this.still.remove();
   }
@@ -366,8 +370,15 @@ export class World implements Drawing {
   private writeStates() {
     for (let id = 0; id < this.now.length / 3; id++) for (let k = 0; k < 3; k++) this.states[id * 4 + k] = Math.round(this.now[id * 3 + k]! * 255);
   }
-  /** The picture below everything. It is only painted while it can be seen. */
+  /** The picture below everything. It is painted after the frame that shows the new page, so that a tap is answered first, and only once for several changes. */
   private repaint() {
+    if (this.painting) return;
+    this.painting = window.setTimeout(() => {
+      this.painting = 0;
+      this.paintNow();
+    }, AFTER_PAGE);
+  }
+  private paintNow() {
     if (!this.isDressed || !this.view || this.live) return;
     if (this.level === 'still') this.settle();
     const states = new Uint8Array(this.states);
