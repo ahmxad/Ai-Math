@@ -276,9 +276,13 @@ function Feedback(props: {
 function Hint(props: { readonly feedback: MistakeFeedback }) {
   return (
     <>
-      <p class="mt-3">
-        <RichText text={props.feedback.misconception} />
-      </p>
+      <Show when={props.feedback.misconception}>
+        {reason => (
+          <p class="mt-3">
+            <RichText text={reason()} />
+          </p>
+        )}
+      </Show>
       <p class="mt-3">
         <strong>Hint:</strong> <RichText text={props.feedback.hint} />
       </p>

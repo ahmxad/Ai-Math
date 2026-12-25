@@ -64,8 +64,9 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 
 ### Feedback
 
-- A wrong answer says why it is wrong (`explanation`), what the learner may have thought
-  (`misconception`), not always beginning with "You may have", and the next thought to have (`hint`), without the answer.
+- A wrong answer says why it is wrong (`explanation`) and the next thought to have (`hint`), without the answer.
+  In between, `misconception` names the mistake that leads to this answer, not always beginning with "You may have".
+  Leave it out when it could only be a guess ("It is easy to miscount") or when the explanation says it already.
 - A right answer says why it is right (`whyCorrect`), with the numbers of this question. Do not repeat it
   in the next step.
 - Never blame, take something away, lock anything, or limit tries.
