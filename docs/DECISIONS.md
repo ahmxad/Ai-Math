@@ -318,3 +318,12 @@ Decided while the user slept, always the braver choice that can be undone. All o
   view while the text scrolls. Long texts stay narrow, because long lines are hard to read.
 - **The download was measured in two ways before.** "2.06 MB" was what is sent over the network, and "about 7.5 MB" was the size of the folder with files that no browser asks for. Now both numbers are always named. Fonts that nothing uses, old font formats
   and the spaces in the lesson files are left out of the build.
+
+## Stage 5D, part 2: level 0 in the approved style, 2026-12-25
+
+- **Only texts changed.** Numbers, answers, the choices with formulas, pictures and ids are the same. One crowded screen was split in *A part of something*: it has 12 steps now, and the new one is `step.top-and-bottom`.
+- **"Negative number" is the word for a number below zero** from *Steps to the left* on. "Below zero" stays where the place on the line is meant.
+- **A part is divided, not cut.** This also applies to the descriptions of the pictures. "Small number" stays the word for the raised number of a power, because the later levels use it too.
+- **Feedback does not say "only the minus sign is missing".** In a question about a number, that is the answer. The text names the mistake instead.
+- **The help for the dot and the brackets says which meanings come in later lessons.** Two beginners met vectors and functions there and were afraid of them.
+- **The summaries in the Library are still in the old style.** They were not part of the order.
