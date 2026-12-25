@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest';
 import type { MiniToken } from '../../src/contracts/curriculum.ts';
 import { applied, areaOf, bell, chancesOf, cubic, cubicSlope, descent, draws, DROPS, firstValues, GROUPS, INSTRUMENTS, inside, MOST_DROPS, sentenceOf, shadow, shares, table, valley, valleySlope, withText, wordShares } from '../../src/services/lab.ts';
 import type { Values } from '../../src/services/math.ts';
-import { TOKENS } from '../../src/services/mini-transformer.ts';
+import { TOKENS, traceMini } from '../../src/services/mini-transformer.ts';
 import { click, renderApp, text } from './render-app.tsx';
 
 const sum = (numbers: readonly number[]) => numbers.reduce((all, one) => all + one, 0);
@@ -164,6 +164,20 @@ for (const instrument of INSTRUMENTS) {
     }
   });
 }
+
+test('the two heads of the mini transformer look where their explanations say', () => {
+  const kinds = { Mia: 'name', Tom: 'name', calls: 'verb', helps: 'verb' } as const;
+  const words = Object.keys(kinds) as (keyof typeof kinds)[];
+  for (const text of words.flatMap(a => words.flatMap(b => words.map(c => [a, b, c])))) {
+    const { a1, a2 } = traceMini(text);
+    for (const [place, word] of text.entries()) {
+      const [first, second] = [a1.rows[place]!, a2.rows[place]!];
+      const others = text.slice(0, place + 1).map(other => kinds[other] !== kinds[word]);
+      if (others.includes(true)) expect(others[first.indexOf(Math.max(...first))], `${text.join(' ')}, ${word}`).toBe(true);
+      expect(second.indexOf(Math.max(...second)), `${text.join(' ')}, ${word}`).toBe(0);
+    }
+  }
+});
 
 test('the way to the next instrument goes through all of them', () => {
   renderApp('/lab/vectors');
