@@ -87,7 +87,7 @@ test('tap-build: pieces can be added, taken back and checked', () => {
   };
   ['+', '1', '2', '= 3'].forEach(piece);
   next();
-  expect(status()).toContain('Not correct yet');
+  expect(status()).toContain('Not correct');
   click('Remove +');
   click('Remove 2');
   ['+', '2'].forEach(piece);
@@ -111,7 +111,7 @@ test('match-pairs: a wrong pair explains itself, and matched pairs are numbered'
   expect([...document.querySelectorAll('[role="group"] button')].map(({ children }) => children.length)).toEqual([1, 1, 1, 1]);
   tap('First column', '1 + 1');
   tap('Second column', '3');
-  expect(status()).toContain('Not correct yet');
+  expect(status()).toContain('Not correct');
   tap('Second column', '2');
   tap('First column', '1 + 1');
   expect(text('[aria-label="First column"]')).toContain('Matched, pair 1');
@@ -137,7 +137,7 @@ test('fill-number: the keys on the screen type the number', () => {
 test('slider-lab: the buttons move the picture to the goal', () => {
   openStep('slider-lab');
   next();
-  expect(status()).toContain('Not correct yet');
+  expect(status()).toContain('Not correct');
   for (let tap = 0; tap < 3; tap++) click('x: more');
   next();
   expect(status()).toContain('Correct');
@@ -166,9 +166,9 @@ test('spot-error: the right line shows its correction, and the lesson ends', () 
 test('slider-lab: feedback disappears as soon as the learner moves on', () => {
   openStep('slider-lab');
   next();
-  expect(status()).toContain('Not correct yet');
+  expect(status()).toContain('Not correct');
   click('x: more');
-  expect(status()).not.toContain('Not correct yet');
+  expect(status()).not.toContain('Not correct');
 });
 
 test('Enter checks a number, and a second Enter can continue', () => {

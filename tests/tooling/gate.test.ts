@@ -21,7 +21,7 @@ test('the sheet of the solver holds no answer and no feedback', () => {
       expect(full).toContain(step.whyCorrect);
     }
   }
-  expect(blind).not.toMatch(/RIGHT|easy mix-up|Try this|You can now/);
+  expect(blind).not.toMatch(/RIGHT|Hint:|After an answer|You can now/);
 });
 
 test('exactly the right answers pass', () => {

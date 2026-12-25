@@ -28,8 +28,7 @@ export function Progress() {
         </Show>
       </dl>
       <p class="mt-3 text-base text-muted">
-        You earn points for finished lessons and for answers that are correct on the first try. Missing one day does not end your days
-        in a row.
+        You earn points for finished lessons and for answers that are correct on the first try.
       </p>
       <a href={links.settings} class="button button-quiet mt-5">
         <Icon name="settings" /> Open settings

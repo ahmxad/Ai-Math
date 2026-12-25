@@ -26,7 +26,7 @@ export function Symbols() {
             type="search"
             aria-label="Search symbols"
             placeholder="Search symbols"
-            class="mt-4 block min-h-12 w-full rounded-card border border-edge bg-surface px-4"
+            class="mt-4 block min-h-12 w-full rounded-card border border-edge bg-surface px-4 placeholder:text-muted"
             value={words()}
             onInput={event => setWords(event.currentTarget.value)}
           />
@@ -37,11 +37,11 @@ export function Symbols() {
           <For each={found()}>
             {symbol => (
               <details class="group" open={isWanted(symbol.id)}>
-                <summary class="flex min-h-16 cursor-pointer items-center gap-3 rounded-card py-1 pr-5 pl-3">
-                  <span class="min-w-14 text-center text-xl" aria-hidden="true">
+                <summary class="flex min-h-16 cursor-pointer items-center gap-3 rounded-card px-5 py-1">
+                  <h2 class="flex-1 text-lg">{symbol.name}</h2>
+                  <span class="text-xl" aria-hidden="true">
                     <RichText text={`$${symbol.latex}$`} />
                   </span>
-                  <h2 class="flex-1 text-lg">{symbol.name}</h2>
                   <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
                     +
                   </span>

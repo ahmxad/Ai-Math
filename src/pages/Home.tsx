@@ -44,7 +44,7 @@ export function Home() {
     const own = units[level()];
     const part = own && formulaPart(own.unit.id);
     if (!next()) return 'You can now read the whole formula.';
-    return isNew() || !part ? 'You will learn to read this formula.' : `This level lights up ${part.name}.`;
+    return isNew() || !part ? 'You will learn to read this formula.' : `This level explains ${part.name}.`;
   };
 
   return (

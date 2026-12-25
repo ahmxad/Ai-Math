@@ -1,6 +1,7 @@
 import { createEffect, createMemo, For, Show, useContext } from 'solid-js';
 import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
+import { nextLesson } from '../services/journey.ts';
 import { links } from '../services/links.ts';
 import { dueReviews } from '../services/reviews.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -32,7 +33,16 @@ export function Practice() {
         <Show
           when={due().length > 0}
           fallback={
-            <p class="mt-1 text-muted">No questions are due. Questions from finished lessons return after a few days to help you remember them.</p>
+            <>
+              <p class="mt-1 text-muted">No questions are due. Questions from finished lessons return after a few days to help you remember them.</p>
+              <Show when={nextLesson(progress(), lessons)}>
+                {next => (
+                  <a href={links.lesson(next())} class="button mt-4 w-full">
+                    Start next lesson
+                  </a>
+                )}
+              </Show>
+            </>
           }
         >
           <ul class="mt-3 divide-y divide-line border-y border-line">

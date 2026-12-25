@@ -16,10 +16,10 @@ const THEMES: readonly { readonly id: Theme; readonly label: string }[] = [
   { id: 'system', label: 'System' },
 ];
 const GRAPHICS: readonly { readonly id: Choice; readonly label: string; readonly detail: string }[] = [
-  { id: 'auto', label: 'Automatic', detail: 'The app chooses what this device can show smoothly.' },
+  { id: 'auto', label: 'Automatic', detail: 'The best graphics that run smoothly on this device.' },
   { id: 'full', label: 'Full', detail: 'All 3D effects.' },
   { id: 'simple', label: 'Simple', detail: 'Fewer 3D effects and lower battery use.' },
-  { id: 'still', label: 'Still', detail: 'No 3D and no motion.' },
+  { id: 'still', label: 'No motion', detail: 'No 3D and no motion.' },
 ];
 
 const finishedLessons = (progress: LearnerProgress) => {
@@ -55,8 +55,8 @@ export function Settings() {
         }}
       >
         <p class="mt-3 text-base text-muted">
-          {GRAPHICS.find(({ id }) => id === graphics())!.detail} The lessons are the same with every setting. If your device reduces motion, the app
-          always uses Still.
+          {GRAPHICS.find(({ id }) => id === graphics())!.detail} The lessons are the same with every setting. If reduced motion is on in your
+          device settings, the app shows no motion.
         </p>
       </Choices>
       <Start />

@@ -233,7 +233,7 @@ function Feedback(props: {
         {feedback => (
           <div class="mt-5 rounded-card bg-hint-soft p-5">
             <p class="flex flex-wrap items-center gap-x-2 text-xl font-bold text-hint-ink">
-              <Icon name="hint" /> Not correct yet
+              <Icon name="hint" /> Not correct
               <Show when={props.said}>{said => <span class="text-base font-normal">Your answer: {said()}</span>}</Show>
             </p>
             <p class="mt-2">
@@ -260,7 +260,7 @@ function Hint(props: { readonly feedback: MistakeFeedback }) {
   return (
     <>
       <p class="mt-3">
-        <strong>Possible reason:</strong> <RichText text={props.feedback.misconception} />
+        <RichText text={props.feedback.misconception} />
       </p>
       <p class="mt-3">
         <strong>Hint:</strong> <RichText text={props.feedback.hint} />

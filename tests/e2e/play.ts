@@ -178,7 +178,7 @@ export async function playStep(page: Page, step: LessonStep, mistakes: boolean, 
     for (const { enter, feedback } of mistakes ? known.wrong : []) {
       await enter();
       await submit();
-      await expect(status).toContainText('Not correct yet');
+      await expect(status).toContainText('Not correct');
       // In a review the hint waits. Once opened, it stays open for the next wrong answer.
       const closed = status.locator('details:not([open]) summary');
       if ((await closed.count()) > 0) await closed.tap();

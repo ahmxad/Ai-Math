@@ -133,7 +133,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
   const says = () => {
     const name = part() && formulaPart(part()!.unitId)?.name;
     if (completed() === 'course') return 'You can now read the whole formula.';
-    return completed() === 'level' && name ? `You lit up ${name}.` : undefined;
+    return completed() === 'level' && name ? `You can now read ${name} in the formula.` : undefined;
   };
   const [distance, setDistance] = createSignal<'lesson' | 'part' | 'level' | 'course'>('lesson');
   let heading!: HTMLHeadingElement;

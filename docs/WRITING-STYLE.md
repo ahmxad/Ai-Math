@@ -42,7 +42,7 @@ All changed interface texts, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). What
 | I know some maths already | Take placement test | 2, 9 |
 | Check | Check answer | 2 |
 | Give me a hint | Show hint | 2 |
-| Not yet | Not correct yet | 1 |
+| Not yet | Not correct | 1, 5 |
 | You lit all of it | Course finished | 3, 6 |
 | Do you know some of this already? | Placement test | 3 |
 | Keep it fresh, in about three minutes | *deleted* | 4, 5 |
@@ -58,7 +58,7 @@ Write like an experienced teacher who sits beside the reader.
 1. **Say what we want to find, why, how, and what the result means.** Not every step needs all four, but the reader must never ask "why are we doing this?"
 2. **One idea in each paragraph**, in two to four connected sentences.
 3. **Name the numbers.** "The first entries are 3 and 2, so their product is 6" is better than "multiply place by place".
-4. **Feedback explains the error in this question.** First say what the answer would mean or where it comes from, then what to do next. Do not repeat the question.
+4. **Feedback explains the error in this question.** First say what the answer would mean, then how it can happen, then what to do next. Do not repeat the question or the explanation, and do not begin every reason with "You may have".
 5. **An everyday picture is an aid, not the explanation.** Introduce it once ("think of ..."), then go on with the mathematics.
 6. The rules of the lesson standard stay: nothing is used before it is taught, and one word has one meaning in the whole course.
 

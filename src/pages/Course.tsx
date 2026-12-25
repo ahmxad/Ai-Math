@@ -63,12 +63,12 @@ export function Course() {
                 <span class="flex-1 leading-snug">
                   <span class={{ 'font-bold': next()?.unitId === level.unit.id }}>{level.unit.metadata.title}</span>
                   <span class="block text-base text-muted">
-                    <Show when={doneIn(progress(), level) === level.lessons.length} fallback={count(progress(), level.lessons)}>
+                    <Show when={doneIn(progress(), level) === level.lessons.length} fallback={`Level ${index()}, ${count(progress(), level.lessons)}`}>
                       <span class="flex items-center gap-1 text-right-ink">
-                        <Icon name="check" /> All {level.lessons.length} lessons
+                        <Icon name="check" /> Level {index()}, all {level.lessons.length} lessons
                       </span>
                     </Show>
-                    <Show when={next()?.unitId === level.unit.id}>, current level</Show>
+                    <Show when={next()?.unitId === level.unit.id}>, current</Show>
                   </span>
                 </span>
                 <Icon name="right" />
@@ -194,6 +194,7 @@ function OnePart(props: { readonly part: CoursePart }) {
           if (lesson && props.part.lessonIds.includes(id)) navigate(links.about(props.part, lesson));
         }}
       />
+      <p class="text-base text-muted">{units.find(({ unit }) => unit.id === props.part.unitId)?.unit.metadata.title}</p>
       <h1 class="text-title">{props.part.title}</h1>
       <p class="mt-2">{props.part.purpose}</p>
       <ol class="mt-4 divide-y divide-line">
