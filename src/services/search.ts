@@ -3,12 +3,6 @@ import type { Curriculum } from './content.ts';
 import { INSTRUMENTS } from './lab.ts';
 import { links } from './links.ts';
 
-/** Symbols whose name, spoken form or LaTeX contains these letters. Without any, all of them. */
-export function findSymbols(symbols: readonly SymbolEntry[], words: string): readonly SymbolEntry[] {
-  const wanted = words.trim().toLowerCase();
-  return symbols.filter(({ name, spokenAs, latex }) => [name, spokenAs, latex].some(text => text.toLowerCase().includes(wanted)));
-}
-
 export type FoundKind = 'Symbol' | 'Lesson' | 'Unit' | 'Paper' | 'Summary' | 'Page';
 export interface Found {
   readonly kind: FoundKind;
@@ -43,7 +37,7 @@ const PAGES = [
 const EMPTY = new Set('a the of is what to in does mean symbol with an and how do i work works'.split(' '));
 /** Signs that somebody can type or paste, as the words that their symbols are found by. */
 const SPOKEN: Readonly<Record<string, string>> = {
-  '%': 'percent', '=': 'equals', '+': 'plus', '−': 'minus', '<': 'less', '≤': 'less', '√': 'root', '∑': 'sum', '≈': 'about equal', '∇': 'gradient', '∂': 'partial',
+  '%': 'percent', '=': 'equals', '+': 'plus', '−': 'minus', '<': 'less', '≤': 'less', '≥': 'greater than', '√': 'root', '±': 'plus or minus', '∝': 'proportional', '∏': 'product', 'λ': 'lambda', 'π': 'pi', '∑': 'sum', '≈': 'about equal', '∇': 'gradient', '∂': 'partial',
   '∈': '\\in', '∞': 'infinity', '·': 'times', '×': 'times', '⊙': 'place by place', 'α': 'alpha', 'β': 'beta', 'δ': 'delta', 'ε': 'epsilon', 'η': 'eta', 'θ': 'theta',
   'μ': 'mu', 'σ': 'sigma',
 };
@@ -91,12 +85,25 @@ function score(asked: readonly string[], name: string, more: string): number {
   return sum / asked.length;
 }
 
-/** Everything in the app that fits these words, the best first. Signs can be described: “upside-down triangle”. */
-export function find({ symbols, lessons, map, words, chapters }: Curriculum, wanted: string): readonly Found[] {
+/** What somebody asks for, word by word. */
+function wordsOf(wanted: string): readonly string[] {
   // A hyphen inside a word is no minus.
   const all = plain(wanted.trim().replace(/^[-–]$/, '−')).split(/\s+/).filter(Boolean);
   // “a” alone is a search for the letter.
-  const asked = all.some(word => !EMPTY.has(word)) ? all.filter(word => !EMPTY.has(word)) : all;
+  return all.some(word => !EMPTY.has(word)) ? all.filter(word => !EMPTY.has(word)) : all;
+}
+
+/** Symbols by their name, their sign or how they look. One letter must begin a word. Without any words, all of them. */
+export function findSymbols({ symbols, words }: Pick<Curriculum, 'symbols' | 'words'>, wanted: string): readonly SymbolEntry[] {
+  if (wanted.trim() === '') return symbols;
+  const asked = wordsOf(wanted);
+  const least = asked.join('').length === 1 ? 2 : 1;
+  return symbols.filter(({ id, name, spokenAs, latex }) => asked.length > 0 && score(asked, name, `${spokenAs} ${words.symbols[id] ?? ''} ${latex}`) >= least);
+}
+
+/** Everything in the app that fits these words, the best first. Signs can be described: “upside-down triangle”. */
+export function find({ symbols, lessons, map, words, chapters }: Curriculum, wanted: string): readonly Found[] {
+  const asked = wordsOf(wanted);
   if (asked.length === 0) return [];
   // Whoever types a sign looks for the sign first, and then for its lesson.
   const isSign = wanted.trim() in SPOKEN;

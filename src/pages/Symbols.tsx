@@ -13,7 +13,8 @@ import { CurriculumContext } from '../state/curriculum.ts';
 
 /** One tab for each level, and in it the symbols of each unit, in the order in which the course teaches them. A tap explains one. */
 export function Symbols() {
-  const { symbols, units, lessons, map } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { symbols, units, lessons, map } = curriculum;
   const location = useLocation();
   const [words, setWords] = createSignal('');
   /** Undefined until the learner chooses. Until then the address decides, because a search can lead to one symbol. */
@@ -37,7 +38,7 @@ export function Symbols() {
   const tabs = [...taught, { id: 'more', name: 'More', topics: [{ name: 'More symbols', symbols: others }] }].filter(tab => all(tab).length > 0);
 
   const isSearch = () => words().trim() !== '';
-  const found = createMemo(() => findSymbols(symbols, words()));
+  const found = createMemo(() => findSymbols(curriculum, words()));
   const saved = savedTab();
   const [picked, setPicked] = createSignal<string | null>(null);
   /** The tab that was tapped, or the one with the symbol from the address, or the one from last time. */
