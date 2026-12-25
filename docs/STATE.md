@@ -6,21 +6,21 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Now
 
-- **Stage 5C is built and waits for the user.** It is on the branch `stage-5c`, not merged. The user chose the look Light. The slice is in `src` and works with all lessons: first load, Today, course, level,
-  unit, lesson, end of a lesson, search, plain list, and three levels of graphics. Why it is like this: the section "Stage 5C" in [DECISIONS.md](DECISIONS.md). What the look is: [design/LIGHT.md](design/LIGHT.md).
+- **Stage 5C is reworked after the first judgement of the user, and waits for the second.** The user approved the direction and asked for a readable formula, new texts, three lessons in a new style and six
+  repairs. All of it is done on the branch `stage-5c`, not merged. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). Every changed text, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). The three lessons,
+  old and new: [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.md). The reasons: the section "Stage 5C" in [DECISIONS.md](DECISIONS.md).
 - **Next action, in this order:**
-  1. The user opens the slice on the phone (see "Run the slice on the phone") and says what they think. **Their feedback comes before everything else.**
-  2. While the phone is connected, measure the final graphics there (the same section), and write the numbers into LIGHT.md.
-  3. Repair what the user and the phone show, and run all checks again.
-  4. Tick 5C in PLAN.md. Merge into local `main` only after that.
-  5. Stage 5D is **not approved**. Ask, then wait.
+  1. The user judges the look, the texts and the three lessons. **Their feedback comes before everything else.**
+  2. If they approve the style of the lessons, ask how the other 175 should follow. Do not change them before.
+  3. Tick 5C in PLAN.md and merge into local `main`, only after the approval.
+  4. Stage 5D is **not approved**. Ask, then wait.
 - **Branches:** `stage-5b` and `stage-5c` are on GitHub as a backup, with the user's permission. Neither is merged. `main` ends with stage 5A (`bd1edde`).
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1840 steps. Six
   goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows it since 5C, without the Lab and the page of goals. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
-- **Lessons, answers and ids are finished and frozen.**
+- **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
 - **On GitHub:** `main` up to `9e8f943`, `authoring-tools` at `c93ebb3`, and the two backup branches above. `main` after `9e8f943` is only here
   until the user asks for another push. `authoring-tools-clean` is the local name of what is on GitHub. The local branch `authoring-tools` has the
@@ -79,18 +79,20 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 
 | Part | State |
 |---|---|
-| Glass, three levels of graphics, Automatic | Built. An earlier version was measured in the phone's real Chrome on 2026-12-25, see [design/LIGHT.md](design/LIGHT.md). **The final shaders have never run on the phone** |
-| First load, Today, course, level, unit, lesson, end, search, plain list | Built. Fifth version, after five rounds of reviews by AI: beginner, art director, mathematician, code |
+| Glass, three levels of graphics, Automatic | Built, and the final version measured on the phone, see [design/LIGHT.md](design/LIGHT.md) |
+| First load, Today, course, level, unit, lesson, end, search, plain list | Built, with new texts |
+| Practice, Progress, Settings, Library | Rearranged: cards, summaries by level, a small formula on Practice and Search |
 | Sums of products as light and shadow | Built, 20 questions |
-| Judgement of the user, and a test on a phone by the user | Open. **No human has judged it yet** |
+| Judgement of the user | The direction is approved. The rework is open |
 
-**Checks of the last version of the code, `1b73028`, on 2026-12-25, all on the laptop.** Only documents changed after it.
+**Checks of the last version of the code, `25b08ce`, on 2026-12-25, all on the laptop.** Only documents changed after it.
 
 | Check | Result |
 |---|---|
-| `npm run check` | 10 of 10 passed: 626 tests, 793 answers, 24 Lean claims |
-| Browser tests | 269 of 269 passed, in 17 minutes with two workers |
-| The phone | Not connected since about 01:10, so nothing of the final version ran there |
+| `npm run check` | 10 of 10 passed: 626 tests, 793 answers, 24 Lean claims, no review missing |
+| Browser tests | 272 of 272 passed, in 17 minutes with three workers |
+| Phone, its own Chrome | Speed, memory and 15 minutes of heat measured, see [design/LIGHT.md](design/LIGHT.md) |
+| Three lessons | Read by fresh solvers, examiners and beginners (AI), reviews 151 to 163. Last result: no High |
 
 ### Run the slice on the phone
 
@@ -102,51 +104,42 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
    env PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH" npx vite preview --port 5191 --strictPort
    ```
 
-   "Port 5191 is already in use" means that a server still runs. The one of the night serves its own copy of `1b73028` from `/tmp`, not `dist/`: after a change of the code, end it (`ss -ltnp` shows its number)
+   "Port 5191 is already in use" means that a server still runs. It serves a copy of the build of `25b08ce` from `/tmp`, not `dist/`: after a change of the code, end it (`ss -ltnp` shows its number)
    and start this one.
 3. In a second terminal: `adb reverse tcp:5191 tcp:5191`. **This link is lost whenever the cable reconnects.** If the page does not open, run it again.
 4. In Chrome on the phone: `http://localhost:5191`. The app stores itself on the phone. After a new build, load the page twice to see the new version.
 
 The first prototype, with the old lamp: `npx vite prototypes`, `adb reverse tcp:4200 tcp:4200`, then `http://localhost:4200/#light/today`.
 
-**Measure the final graphics there**, with the server and the unlocked phone from above:
+**Measure there**, with the unlocked phone and a build served on port 5193 (`node tools/stage-5c/serve.mjs dist 5193`):
 
 ```sh
-node tools/stage-5c/phone.mjs reports/stage-5c/phone --graphics=full --slow=4 "course=/course|wait:6000|fps:rest|fly:/course/vectors|mem"
+node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 ```
 
-Do it for `--graphics=full`, `simple` and `still`, each with `--slow=1`, `4` and `6`, and look at the pictures it saves. A line with `ERROR`, or `still` where `full` was asked for, means that the shaders do not work there.
-It sets the theme and the graphics choice of the app in that Chrome: put them back afterwards.
-
-**Only on this laptop, not in Git:** pictures of all main screens and all 36 units, day and night, in `reports/stage-5c/`. The tools of this stage in `tools/stage-5c/`: `phone.mjs` (above), `units.sh` (pictures of all
-units), `glsl.mts` (builds every shader and says how long it takes), `stuck.mjs` (first load without a network, or with a slow one), `appear2.mjs` (when the live glass appears), `size.mjs` (download size). `scripts/.look.ts`
-takes pictures of any screen or step. All of them expect the app on port 5191.
+**Only on this laptop, not in Git:** pictures in `reports/stage-5c/`: `before` and `final` (screens), `lessons` (the three lessons), `measure` and `heat-full.txt` (phone). Tools in `tools/stage-5c/`: `measure.mjs`
+(speed and memory of each mode, against an empty tab), `heat.mjs` (a long run), `same.mjs` (painted against live colours), `review_docs.py` (writes COPY-REVIEW.md and LESSON-STYLE-REVIEW.md), `serve.mjs` (serves a build).
+`scripts/.look.ts` takes pictures of any screen or step.
 
 ### Open problems
 
 **Never tested**
 
-1. The final glass on the phone. If its shaders fail there, the app shows Still instead.
-2. A really weak phone. A slow processor was only pretended, and that does not slow the graphics chip. Also heat, battery, Safari, Firefox and real screen readers.
-3. The glass was changed once more after the last review (AI): closed backs, light inside lit glass, no grid in the glow. No fresh reviewer has seen that. Before it, the art director found the finished formula flat
-   from far away and lit glass at night dull.
+1. A phone with a weak graphics chip, the battery without a cable, Safari, Firefox and real screen readers.
 
 **Weak**
 
-4. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
-5. The painted and the live glass do not look the same. When live glass fades in after one to four seconds, the colours change a little.
-6. Practice, Settings, Library and the plain list are calm but plain. They do not belong to the world yet.
-7. The last beginner (AI) gave 6 of 10 for "I want to come back tomorrow": "1 of 178 lessons" feels endless.
-8. On the first day the second button, "I know some maths already", is cut by the bar at the bottom.
-9. After a wrong answer, question, picture and explanation fit on one screen at 390 px, but not at 320 px.
-10. After some wrong answers the explanation says what is right, not what the learner did: "First comes the dot product, then the bias." A beginner (AI) still felt lost there. The words are frozen, so only the
-    picture became better.
-11. Nothing explains why the creature gets a new body with each level, or what points are for.
-12. "max" for the level about slopes is the weakest link between a level and its part of the formula.
-13. Red shadows by day still look slightly doubled.
-14. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
+2. 175 lessons still have the old style. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
+3. The texts of the symbol help sound stiff in places, such as "The small T is no power". They belong to lessons, so they were not changed.
+4. In `why-the-root`, step 9 uses the numbers 16 and 64, whose roots the picture of step 2 shows. The numbers were to stay.
+5. After a wrong answer the page can stop with the question half under the bar at the top.
+6. Light teaches only in 20 questions of 890. All other pictures are the clear ones from before, in new colours.
+7. Nothing explains why the creature gets a new body with each level.
+8. "max" for the level about slopes is the weakest link between a level and its part of the formula.
+9. The level names Chance and Change look alike.
+10. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
 
-**For the user to decide:** night is the default; the creature replaces the lamp; the galaxy is only on Today; Simple keeps all 1840 pieces. All four can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
+**For the user to decide:** night is the default, and Simple keeps all 1840 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
 **The laptop is the place for browser tests now.** On 2026-12-25 the Linux machine of the phone stopped answering twice, each time when browsers ran in it. The full check without Lean ran there without
 trouble. A second copy of the project, `git worktree add --detach ~/.cache/ai-math-e2e`, lets tests run while the first one is being changed.
