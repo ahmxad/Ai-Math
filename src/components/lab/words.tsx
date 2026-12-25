@@ -39,7 +39,11 @@ export function Softmax(props: SceneProps) {
   const tall = () => (floor() - stripLow()) * 0.62;
   const Y = (score: number) => floor() - (score / MOST_SCORE) * tall();
   /** From the numbers that the words use too, so that both always agree. */
-  const all = () => animalShares(Object.fromEntries(Object.entries(props.shown).map(([id, value]) => [id, Math.round(value * 100) / 100])));
+  const all = () =>
+    animalShares({
+      ...Object.fromEntries(Object.entries(props.shown).map(([id, value]) => [id, Math.round(value * 100) / 100])),
+      temperature: props.values.temperature!,
+    });
   const strip = () => {
     const [from, whole] = [left() + 14, 4 * column() - 28];
     let before = 0;

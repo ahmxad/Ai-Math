@@ -622,7 +622,7 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | Numbers |
 | *new* | Attention |
 | *new* | Network |
-| *new* | Change “…”, word … |
+| *new* | Change “…” to “…”, word … |
 | *new* | Add a word |
 | *new* | full stop |
 
@@ -739,9 +739,10 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | Each word collects numbers from itself and the words before it. |
 | *new* | Network |
 | *new* | A small network calculates new numbers for each word. |
-| *new* | Drag the tips of both arrows. |
+| *new* | Drag the tips of both arrows. AI compares words in this way. |
 | *new* | The dashed line meets the line of $v$ at a right angle. The thick bar is the shadow of $u$. The dot product is the length of this shadow times the length of $v$, with a minus sign if the shadow points against $v$. |
 | *new* | If $u$ points against $v$, the shadow lies on the other side of zero. If the arrows are at a right angle, there is no shadow, so the dot product is $0$. One box is one unit. |
+| *new* | An AI model stores each word as a list of numbers, which is an arrow with many more numbers than two. A large dot product says that two such arrows are long and point in similar directions. |
 | *new* | Two arrows from zero: u ends at …, …, and v ends at …, ….… |
 | *new* | There is no shadow. |
 | *new* | The shadow of u lies on the line of v. |
@@ -749,8 +750,9 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | There is no shadow because $u$ has length $0$. |
 | *new* | There is no shadow because the arrows are at a right angle. |
 | *new* | The shadow is less than $0.01$ long, because the arrows are nearly at a right angle. |
-| *new* | Shadow times length of $v$: $… \cdot … … …$.… |
-| *new* | The shadow points against $v$. |
+| *new* | Shadow $…$ times length $…$. $u$ and $v$ …. |
+| *new* | are almost at a right angle |
+| *new* | point … the same way |
 | *new* | Drag the two arrows to move the whole grid. |
 | *new* | A matrix with two rows and two columns moves every point of the plane. The point $(x, y)$ goes to $(ax + by, \; cx + dy)$. That is the matrix times the vector. |
 | *new* | The first column shows where arrow 1 ends. It started at $(1, 0)$. The second column shows where arrow 2 ends. It started at $(0, 1)$. The rest of the grid follows these two. |
@@ -765,7 +767,7 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | Drag the point along the curve. The dots record its slope. |
 | *new* | The straight line touches the curve at the point and has the same slope there. The slope says how much the line rises on one step to the right. |
 | *new* | The blue line is this step, the run. The green line is the rise. The slope is the rise divided by the run. |
-| *new* | The green dots show the slope at every place where the point has been. Together they draw a new curve, the derivative. |
+| *new* | The green dots show the slope at places where the point has been, one dot for each tenth. Together they draw a new curve, the derivative. |
 | *new* | The curve is flat here. |
 | *new* | On one step to the right, the line … by $…$. |
 | *new* | The ball looks for a low place. Drag it, or change the learning rate. |
@@ -782,18 +784,18 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | This is the normal distribution. The mean $\mu$ is the middle of the bell. The standard deviation $\sigma$ says how far the numbers spread around it. |
 | *new* | The coloured part goes from $\mu - \sigma$ to $\mu + \sigma$. About $68\%$ of all numbers lie there, for every mean and every standard deviation. |
 | *new* | The whole area below the curve is always $1$. That is why a wide bell is low, and a narrow bell is high. |
-| *new* | Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. The more numbers there are, the closer their share usually comes to $68\%$. |
+| *new* | Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. With very many numbers their share comes close to $68\%$. After $500$ numbers, Play starts again with new ones. |
 | *new* | Mean $\mu$ |
 | *new* | Spread $\sigma$ |
 | *new* | A bell curve with its top above …. The part from … to … is coloured. |
 | *new* | $…$ of these $…$ numbers lie …. |
 | *new* | About $68\%$ of the numbers lie …. |
-| *new* | Drag the bars up and down, and change the temperature. |
-| *new* | The height of each bar is a score. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share. |
+| *new* | The bars are scores for the next word. Drag them up and down. |
+| *new* | A model wants to continue the text “My pet is a …”. It gives each word a score, which is the height of its bar. The strip at the top is the whole, and softmax divides it among the four words. The number below each word is its share. |
 | *new* | The lower the temperature, the more the highest score gets. A high temperature makes the shares more equal. The shares are rounded, but together they are always exactly $1$. |
 | *new* | Four bars for the scores, and a strip that is divided among them: …. |
 | *new* | The largest share is … |
-| *new* | “…” gets … |
+| *new* | “My pet is a …”: … |
 | *new* | Equal scores get equal shares. |
 | *new* | A low temperature makes the largest share larger. |
 | *new* | A high temperature makes the shares more equal. |
@@ -801,15 +803,15 @@ The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.
 | *new* | Tap a word on the left, or change the last word. |
 | *new* | In a transformer, each word looks at the words of the text and collects information from them. The thicker the line, the larger the share that this word collects. |
 | *new* | A score for each pair of words is turned into shares with softmax, so the shares of one word add up to $1$. On the screen they are rounded. |
-| *new* | With “lazy” the word “they” means the cats, and with “soft” it means the sofas. Attention lets a model find this out from the other words. |
+| *new* | With “lazy” the word “they” means the cats, and with “soft” it means the sofas. Attention lets a model find this out from the other words. It needs several layers: first “they” collects information from the last word, and a later layer can then find what it means. |
 | *new* | The scores here were made up for this sentence. A trained model calculates them from queries and keys. A model that writes text also hides all later words. |
 | *new* | Lines from “…” to every word of the sentence “…”. …. |
 | *new* | “…” looks most at … |
-| *new* | It takes … of its information from …. |
-| *new* | each of them |
+| *new* | It takes … from each. |
+| *new* | It takes … of its information from there. |
 | *new* | Tap a word at the bottom to add it, or a word at the top to change it. |
 | *new* | This is a complete transformer with $146$ numbers. It runs on your device each time you add a word. It knows four words and the full stop, and reads three of them at most. |
-| *new* | Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero. The lines show how much each word collects from itself and from the words before it, in two heads. |
+| *new* | Each word becomes four numbers. A filled square is a positive number, and an empty one is negative. The larger the square, the further the number is from zero. No square means zero or almost zero. The lines show how much each word collects from itself and from the words before it, in two heads. |
 | *new* | The last word gives a score to each possible next word, and softmax turns the scores into chances. The numbers inside are not trained. They were chosen so that you can follow them. Large models work the same way, with billions of trained numbers. |
 | *new* | The text “…” runs through numbers, attention and a network to the chances of the next word: …. |
 | *new* | full stop |

@@ -190,6 +190,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       'The dot product multiplies the two arrows place by place and adds the results: $u \\cdot v = u_1 v_1 + u_2 v_2$.',
       'The dashed line meets the line of $v$ at a right angle. The thick bar is the shadow of $u$. The dot product is the length of this shadow times the length of $v$, with a minus sign if the shadow points against $v$.',
       'If $u$ points against $v$, the shadow lies on the other side of zero. If the arrows are at a right angle, there is no shadow, so the dot product is $0$. One box is one unit.',
+      'An AI model stores each word as a list of numbers, which is an arrow with many more numbers than two. A large dot product says that two such arrows are long and point in similar directions.',
     ],
     parts: [part('ux', '$u_1$', -5, 5, 1.5), part('uy', '$u_2$', -5, 5, 3.5), part('vx', '$v_1$', -5, 5, 4), part('vy', '$v_2$', -5, 5, 1)],
     altText: ({ ux = 0, uy = 0, vx = 0, vy = 0 }) =>
@@ -205,7 +206,9 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const isExact = ![length, long, score].some(isRounded);
       // Rounded factors keep their zeros, and a small one gets more places, so that the product is right.
       const factor = (value: number) => (isExact ? formatNumber(value) : value.toFixed(Math.abs(value) < 0.1 ? 4 : 2).replace('-', '−'));
-      return [result, `Shadow times length of $v$: $${factor(length)} \\cdot ${factor(long)} ${isExact ? '=' : '\\approx'} ${formatNumber(score)}$.${score < 0 ? ' The shadow points against $v$.' : ''}`];
+      const alike = length / Math.hypot(values.ux!, values.uy!);
+      const how = Math.abs(alike) > 1 - 1e-9 ? 'exactly' : Math.abs(alike) > 0.95 ? 'almost' : 'partly';
+      return [result, `Shadow $${factor(length)}$ times length $${factor(long)}$. $u$ and $v$ ${Math.abs(alike) < 0.05 ? 'are almost at a right angle' : alike > 0 ? `point ${how} the same way` : `are ${how} opposite`}.`];
     },
     demo: [{ ux: -2.5, uy: 3 }, { ux: 1.5, uy: 3.5 }],
   },
@@ -301,7 +304,8 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       'Each Play drops $100$ more random numbers from this distribution. Each ball is one number, and the filled ones lie in the coloured part. With very many numbers their share comes close to $68\\%$. After $500$ numbers, Play starts again with new ones.',
     ],
     parts: [part('mean', 'Mean $\\mu$', -3, 3, 0), part('sd', 'Spread $\\sigma$', 0.5, 3, 1)],
-    state: { seed: 0, drops: 0 },
+    // From here the first rounds differ visibly: 59, 69, 60 and 67 of 100.
+    state: { seed: 5, drops: 0 },
     altText: ({ mean = 0, sd = 1 }) => `A bell curve with its top above ${formatNumber(mean)}. The part from ${formatNumber(mean - sd)} to ${formatNumber(mean + sd)} is coloured.`,
     says: ({ mean = 0, sd = 1, seed = 1, drops = 0 }) => {
       const result = `Mean $\\mu = ${formatNumber(mean)}$, spread $\\sigma = ${formatNumber(sd)}$`;
