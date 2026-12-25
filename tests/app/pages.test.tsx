@@ -168,7 +168,7 @@ test('the progress page: points, days and badges, and nothing about a row of day
 });
 
 test('the install guide has both kinds of phone', () => {
-  window.matchMedia = () => ({ matches: false }) as MediaQueryList; // jsdom has none.
+  window.matchMedia = () => Object.assign(new EventTarget(), { matches: false }) as MediaQueryList; // jsdom has none.
   renderApp('/install');
   expect(main()).toContain('iPhone and iPad');
   expect(main()).toContain('Android');

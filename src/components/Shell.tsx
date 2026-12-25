@@ -1,6 +1,6 @@
 import { useLocation } from '@solidjs/router';
 import type { JSX } from '@solidjs/web';
-import { createMemo, Show, useContext } from 'solid-js';
+import { createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
 import { links } from '../services/links.ts';
 import { dueReviews } from '../services/reviews.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -25,8 +25,28 @@ export function Shell(props: { readonly children?: JSX.Element }) {
   const { progress } = useContext(ProgressContext);
   const due = createMemo(() => dueReviews(progress(), lessons, new Date()).length);
   const isIn = (...paths: readonly string[]) => paths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
+  // The tabs come where the eye finds them: before the page on a wide screen, and after it on a phone.
+  const wide = window.matchMedia?.('(min-width: 48rem)');
+  const [isWide, setWide] = createSignal(wide?.matches ?? false);
+  onSettled(() => {
+    const read = () => setWide(wide.matches);
+    wide?.addEventListener('change', read);
+    return () => wide?.removeEventListener('change', read);
+  });
+  const Tabs = () => (
+    <nav aria-label="Main" class="shell-nav">
+      <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
+      <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
+      <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
+      <Tab href={links.lab} icon="lab" label="Lab" isOn={isIn(links.lab)} />
+      <Tab href={links.symbols} icon="book" label="Library" isOn={isIn(links.symbols, links.book, links.papers, links.bookmarks)} />
+    </nav>
+  );
   return (
     <div class="shell">
+      <Show when={isWide()}>
+        <Tabs />
+      </Show>
       <SaveNotice />
       <header class="shell-head flex items-center px-3 pt-[calc(0.375rem+env(safe-area-inset-top))]">
         <Show when={above(location.pathname)} fallback={<span class="pl-2 text-base font-semibold">AI Math Quest</span>}>
@@ -45,13 +65,9 @@ export function Shell(props: { readonly children?: JSX.Element }) {
       </header>
       <UpdateNotice />
       <main class={['shell-main', { 'shell-reading': isIn(links.backup, links.downloads, links.install) || location.pathname.startsWith(`${links.book}/`) }]}>{props.children}</main>
-      <nav aria-label="Main" class="shell-nav">
-        <Tab href={links.home} icon="today" label="Today" isOn={location.pathname === links.home} />
-        <Tab href={links.course} icon="course" label="Course" isOn={isIn(links.course)} />
-        <Tab href={links.practice} icon="practice" label="Practice" isOn={isIn(links.practice)} due={due()} />
-        <Tab href={links.lab} icon="lab" label="Lab" isOn={isIn(links.lab)} />
-        <Tab href={links.symbols} icon="book" label="Library" isOn={isIn(links.symbols, links.book, links.papers, links.bookmarks)} />
-      </nav>
+      <Show when={!isWide()}>
+        <Tabs />
+      </Show>
     </div>
   );
 }

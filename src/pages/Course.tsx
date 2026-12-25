@@ -307,7 +307,7 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
           <a href={links.lesson(props.info)} class="button mt-4">
             {isDone(progress(), props.info) ? 'Repeat lesson' : progress().nodes[props.info.nodeId] ? 'Continue' : 'Start lesson'}
           </a>
-          <LessonLoader id={props.info.id}>
+          <LessonLoader id={props.info.id} isInMain>
             {lesson => {
               /** How many pieces are lit. */
               const lit = () => (isDone(progress(), lesson) ? lesson.steps.length : resumeIndex(progress(), lesson));

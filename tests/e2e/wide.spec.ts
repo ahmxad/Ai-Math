@@ -18,6 +18,8 @@ for (const [width, height] of [[768, 1024], [1024, 768], [1440, 900]] as const) 
         if (await tabs.count()) {
           const [bar, main] = [(await tabs.boundingBox())!, (await page.getByRole('main').boundingBox())!];
           expect(bar.x, path).toBe(0);
+          // The keyboard reaches them first too.
+          expect(await tabs.evaluate(nav => Boolean(nav.compareDocumentPosition(document.querySelector('main')!) & Node.DOCUMENT_POSITION_FOLLOWING)), path).toBe(true);
           expect(main.x, path).toBeGreaterThanOrEqual(bar.width);
         }
       }
@@ -59,4 +61,9 @@ test('a lesson and a symbol stay under Bookmarks', async ({ page }) => {
     await page.reload();
     await expect(page.getByRole('main')).toContainText('plus sign', { timeout: 1500 });
   }).toPass();
+  // Without its bookmark the tile is gone, so the focus goes to the heading.
+  await page.getByRole('button', { name: 'plus sign' }).tap();
+  await page.getByRole('dialog').getByRole('button', { name: /^Bookmark/ }).tap();
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).tap();
+  await expect(page.getByRole('heading', { name: 'Bookmarks', level: 1 })).toBeFocused();
 });

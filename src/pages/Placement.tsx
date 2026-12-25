@@ -67,7 +67,7 @@ function Test(props: { readonly test: PlacementTest }) {
           {({ group, question: { lessonId, stepId } }) => (
             <>
               <div class="flex flex-wrap items-center justify-between gap-x-4 px-5 pt-2">
-                <p class="text-base text-muted">
+                <p id="position" class="text-base text-muted">
                   Topic {props.test.groups.indexOf(group) + 1} of {topics()}: {group.title}
                 </p>
                 <button type="button" class="min-h-11 text-base font-semibold text-primary underline" onClick={() => answer(false)}>

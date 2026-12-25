@@ -98,7 +98,7 @@ function Player(props: { readonly lesson: Lesson }) {
         pieces={index() < total() ? { lessonId: props.lesson.id, total: total(), lit: lit(), isRight: isRight() } : undefined}
       >
         <Show when={index() < total()}>
-          <span class="pr-2 text-base text-muted tabular-nums">
+          <span id="position" class="pr-2 text-base text-muted tabular-nums">
             <span class="sr-only">Step </span>
             {index() + 1}
             <span aria-hidden="true"> / </span>

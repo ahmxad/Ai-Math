@@ -16,6 +16,12 @@ export function Bookmarks() {
   const ownLessons = createMemo(() => newest().flatMap(id => lessons.find(lesson => lesson.id === id) ?? []));
   const ownSymbols = createMemo(() => newest().flatMap(id => symbols.find(symbol => symbol.id === id) ?? []));
   const [open, setOpen] = createSignal<SymbolEntry | null>(null);
+  let heading!: HTMLHeadingElement;
+  const close = () => {
+    setOpen(null);
+    // The browser gives the focus back to the tile. Without its bookmark, the tile is gone.
+    if (!document.activeElement || document.activeElement === document.body) heading.focus();
+  };
   const to = (lesson: (typeof lessons)[number]) => {
     const part = map.parts.find(({ lessonIds }) => lessonIds.includes(lesson.id));
     return part ? links.about(part, lesson) : links.lesson(lesson);
@@ -24,7 +30,9 @@ export function Bookmarks() {
     <>
       <Title page="Bookmarks" />
       <LibraryTabs />
-      <h1 class="mt-1 text-title">Bookmarks</h1>
+      <h1 ref={heading} tabindex="-1" class="mt-1 text-title">
+        Bookmarks
+      </h1>
       <Show when={ownLessons().length + ownSymbols().length === 0}>
         <p class="mt-2">There are no bookmarks yet. To add one, open the page of a lesson or a symbol and tap its bookmark button.</p>
       </Show>
@@ -41,7 +49,7 @@ export function Bookmarks() {
         </ul>
       </Show>
       <Show when={open()} keyed>
-        {symbol => <SymbolSheet symbol={symbol} onClose={() => setOpen(null)} />}
+        {symbol => <SymbolSheet symbol={symbol} onClose={close} />}
       </Show>
     </>
   );

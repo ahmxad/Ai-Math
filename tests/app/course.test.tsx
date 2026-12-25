@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
-import { click, fixtureLessons, renderApp, text } from './render-app.tsx';
+import { click, fixtureCurriculum, fixtureLessons, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
 const [adding] = fixtureLessons;
@@ -57,3 +57,12 @@ for (const [progress, button, count] of [
     expect(text('main ol')).toContain(count);
   });
 }
+
+test('the page of a lesson that cannot be loaded still has one main part', async () => {
+  const loadLesson = async () => {
+    throw new Error('offline');
+  };
+  renderApp('/course/basics/first/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
+  await expect.poll(() => document.body.textContent).toContain('Lesson not available');
+  expect(document.querySelectorAll('main')).toHaveLength(1);
+});

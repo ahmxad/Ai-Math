@@ -120,6 +120,8 @@ export function StepFrame(props: StepFrameProps) {
         <h1
           ref={heading}
           tabindex="-1"
+          // Which question of how many, for whoever hears the page. The page around the step writes it.
+          aria-describedby="position"
           class={[
             props.question ? 'text-xl' : 'mb-1 text-2xl',
             '-mx-5 px-5 pb-3',

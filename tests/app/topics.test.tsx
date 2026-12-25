@@ -19,6 +19,9 @@ test('Practice lists the units of every level, and each one opens a round of que
   topic.click();
   flush();
   expect(document.body.textContent).toContain(`Question 1 of ${ROUND}`);
+  // The heading takes the focus, so it says where the round is.
+  const position = document.querySelector('h1')!.getAttribute('aria-describedby')!;
+  expect(document.getElementById(position)!.textContent).toContain(`Question 1 of ${ROUND}`);
 });
 
 test('a round about a unit takes finished lessons first, and never runs out of questions', () => {
