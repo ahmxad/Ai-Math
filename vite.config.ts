@@ -29,6 +29,25 @@ const firstLoad = (): Plugin => {
   };
 };
 
+/** The formula fonts that no formula of the course needs. tests/tooling/fonts.test.ts fails when one does. */
+export const UNUSED_FONTS = /KaTeX_(?:Caligraphic-Bold|Fraktur-\w+|Main-(?:Bold)?Italic|SansSerif-\w+|Script-\w+|Typewriter-\w+)\./;
+
+/** Leaves out what no learner needs to download: fonts nobody sees, old font formats, and the spaces in the lesson files. */
+const smallDownload = (): Plugin => ({
+  name: 'small-download',
+  apply: 'build',
+  enforce: 'pre',
+  transform: (code, id) =>
+    /katex[\w.]*\.css/.test(id)
+      ? code.replace(/@font-face\s*\{[^}]*\}/g, face => (UNUSED_FONTS.test(face) ? '' : face.replace(/,\s*url\([^)]*\.(?:woff|ttf)\)\s*format\([^)]*\)/g, '')))
+      : undefined,
+  generateBundle(_, bundle) {
+    for (const file of Object.values(bundle)) {
+      if (file.type === 'asset' && file.fileName.endsWith('.json')) file.source = JSON.stringify(JSON.parse(String(file.source)));
+    }
+  },
+});
+
 export default defineConfig({
   // A GitHub Pages build sets BASE_PATH=/Ai-Math/; everything else is served from the root.
   base: process.env.BASE_PATH ?? '/',
@@ -39,6 +58,7 @@ export default defineConfig({
     solid(),
     tailwindcss(),
     firstLoad(),
+    smallDownload(),
     VitePWA({
       strategies: 'generateSW',
       // A new version waits until the learner asks for it: src/state/update.ts.
@@ -64,7 +84,6 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // KaTeX also ships woff and ttf; every browser that runs this app uses woff2.
         globPatterns: ['**/*.{html,js,css,json,svg,png,webp,bin,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
