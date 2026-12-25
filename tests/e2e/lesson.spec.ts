@@ -104,6 +104,7 @@ test('answers and formulas have spoken names', async ({ page }) => {
 
 test('formulas are drawn with the bundled KaTeX fonts', async ({ page }) => {
   await page.goto('/symbols');
+  await page.getByRole('button', { name: /^Functions/ }).tap(); // The signs of level 0 have no letters.
   await expect(page.getByTestId('formula').first()).toBeVisible();
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;

@@ -18,9 +18,9 @@ export function Bookmarks() {
   const [open, setOpen] = createSignal<SymbolEntry | null>(null);
   let heading!: HTMLHeadingElement;
   const close = () => {
-    setOpen(null);
     // The browser gives the focus back to the tile. Without its bookmark, the tile is gone.
-    if (!document.activeElement || document.activeElement === document.body) heading.focus();
+    if (!ownSymbols().some(({ id }) => id === open()?.id)) heading.focus();
+    setOpen(null);
   };
   const to = (lesson: (typeof lessons)[number]) => {
     const part = map.parts.find(({ lessonIds }) => lessonIds.includes(lesson.id));

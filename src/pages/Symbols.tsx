@@ -49,7 +49,10 @@ export function Symbols() {
   );
   let row!: HTMLDivElement;
   // The row may begin with other tabs, so the open one comes into view.
-  onSettled(() => row.querySelector('[aria-pressed="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' }));
+  onSettled(() => {
+    // A new browser returns a promise here, which Solid would take for a cleanup.
+    row.querySelector('[aria-pressed="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+  });
   /** A search looks through all tabs. Otherwise only the chosen one is shown. */
   const topics = createMemo(() =>
     (isSearch() ? tabs : tabs.filter(tab => tab === now())).flatMap(tab =>

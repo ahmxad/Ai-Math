@@ -112,7 +112,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const navigate = useNavigate();
   const [moved, setMoved] = createSignal<Values>({});
   const [demo, setDemo] = createSignal<Values>({});
-  /** Where the picture is, while a finger holds it or it glides to its place. */
+  /** Where the picture is, while a finger holds it or it glides to its place. Empty without a finger when nothing may move by itself. */
   const [glided, setGlided] = createSignal<Values>({});
   /** What a demonstration shows at this moment, for the words. */
   const [told, setTold] = createSignal<Values>({});
@@ -164,8 +164,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     ({ to, isDemo, played, isStill }) => {
       target = Object.fromEntries(Object.entries(to).filter(([key]) => key !== played));
       pace = isDemo ? DEMO_GLIDE : GLIDE;
-      if (isStill || frame) return;
-      if (calm || Object.keys(at).length === 0) {
+      if (calm || isStill || frame) return;
+      if (Object.keys(at).length === 0) {
         at = target;
         setGlided(at);
         return;
@@ -270,6 +270,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     if (!held) return;
     setHeld(false);
     move(held);
+    if (calm) setGlided((at = {}));
     held = null;
   };
 
