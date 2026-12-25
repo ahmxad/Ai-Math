@@ -50,6 +50,38 @@ test('the picture itself is the control, and the buttons do the same', async ({ 
   await expect(page.getByRole('status')).toContainText('On one step to the right, the line rises by 3');
 });
 
+test('the picture is below the finger in the next frame, and lets go on a step', async ({ page }) => {
+  for (const [name, along] of [['vectors', 'xy'], ['matrices', 'xy'], ['slopes', 'x'], ['gradient-descent', 'x'], ['distributions', 'x'], ['softmax', 'y']] as const) {
+    await page.goto(`/lab/${name}`);
+    const handle = page.getByTestId('drag-handle');
+    const box = (await (name === 'softmax' ? handle.first() : handle.last()).boundingBox())!;
+    const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const way = name === 'gradient-descent' ? -1 : 1;
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    // Small, uneven ways, so that no place is a step of the instrument.
+    for (const far of [7, 12, 19, 23, 31]) {
+      const finger = { x: from.x + way * (along === 'y' ? 0 : far), y: from.y + (along === 'x' ? 0 : far) };
+      await page.mouse.move(finger.x, finger.y);
+      const off = await page.evaluate(
+        async ({ finger, along }) => {
+          await new Promise(requestAnimationFrame);
+          const svg = document.querySelector('.lab-picture svg[role="img"]')!;
+          const { left, top } = svg.getBoundingClientRect();
+          const balls = [...svg.querySelectorAll('[data-testid="ball"]')].map(ball => {
+            const [x, y] = ball.getAttribute('transform')!.match(/-?[\d.]+/g)!.map(Number);
+            return Math.hypot(along === 'y' ? 0 : left + x! - finger.x, along === 'x' ? 0 : top + y! - finger.y);
+          });
+          return Math.min(...balls);
+        },
+        { finger, along },
+      );
+      expect(off, `${name} after ${far} px`).toBeLessThan(1);
+    }
+    await page.mouse.up();
+  }
+});
+
 test('a swipe goes to the next instrument, and one tap goes back to the Lab', async ({ page }) => {
   await page.goto('/lab');
   await page.getByRole('link', { name: 'Vectors' }).click();

@@ -35,14 +35,18 @@ export function Slopes(props: SceneProps) {
     <Canvas
       scene={props}
       label={INSTRUMENTS[2]!.altText(props.values)}
+      back={
+        <>
+          <path d={ticks()} stroke="var(--color-line)" />
+          <path d={`M0 ${Y(0)}H${props.width + BEHIND}M${X(0)} ${-BEHIND}V${props.height + BEHIND}`} stroke="var(--color-edge)" stroke-width="1.5" />
+          <path d={`M${trace(props.width, px => Y(cubic((px - props.width / 2) / unit())))}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
+          <path d={`M${trace(props.width, px => Y(cubic((px - props.width / 2) / unit())))}`} fill="none" stroke="var(--tint)" stroke-width="5" />
+        </>
+      }
       overlay={
-        <Grab scene={props} x={X(props.values.x!)} y={Y(cubic(props.values.x!))} onDrag={px => props.onMove?.({ x: (px - props.width / 2) / unit() })} />
+        <Grab scene={props} x={X(props.values.x!)} y={Y(cubic(props.values.x!))} onDrag={px => props.onDrag?.({ x: (px - props.width / 2) / unit() })} />
       }
     >
-      <path d={ticks()} stroke="var(--color-line)" />
-      <path d={`M0 ${Y(0)}H${props.width + BEHIND}M${X(0)} ${-BEHIND}V${props.height + BEHIND}`} stroke="var(--color-edge)" stroke-width="1.5" />
-      <path d={`M${trace(props.width, px => Y(cubic((px - props.width / 2) / unit())))}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
-      <path d={`M${trace(props.width, px => Y(cubic((px - props.width / 2) / unit())))}`} fill="none" stroke="var(--tint)" stroke-width="5" />
       <line x1={X(-edge())} y1={Y(line(-edge()))} x2={X(edge())} y2={Y(line(edge()))} stroke="var(--color-ink)" stroke-width="3" />
       <Show when={!isFlat()}>
         <g stroke-width="6" stroke-linecap="round">
@@ -95,13 +99,17 @@ export function GradientDescent(props: SceneProps) {
     <Canvas
       scene={props}
       label={INSTRUMENTS[3]!.altText(props.values)}
+      back={
+        <>
+          <path d={`M${ground()}V${props.height}H0z`} fill="var(--tint)" opacity="0.2" />
+          <path d={`M${ground()}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
+          <path d={`M${ground()}`} fill="none" stroke="var(--tint)" stroke-width="5" />
+        </>
+      }
       overlay={
-        <Grab scene={props} x={start()[0]} y={start()[1]} onDrag={px => props.onMove?.({ start: ((px - props.width / 2) / props.width) * 2 * VALLEY_EDGE })} />
+        <Grab scene={props} x={start()[0]} y={start()[1]} onDrag={px => props.onDrag?.({ start: ((px - props.width / 2) / props.width) * 2 * VALLEY_EDGE })} />
       }
     >
-      <path d={`M${ground()}V${props.height}H0z`} fill="var(--tint)" opacity="0.2" />
-      <path d={`M${ground()}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
-      <path d={`M${ground()}`} fill="none" stroke="var(--tint)" stroke-width="5" />
       <For each={made().slice(0, moves() > made().length - 1 ? undefined : -1)} keyed={false}>
         {(_, index) => <path d={arc(index)} fill="none" stroke="var(--color-way)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" />}
       </For>
@@ -128,6 +136,8 @@ export function Distributions(props: SceneProps) {
   const sd = () => props.shown.sd!;
   const back = (px: number) => ((px - props.width / 2) / props.width) * 2 * SIDE;
   const height = (px: number) => Y(bell(back(px), mean(), sd()));
+  /** Drawn three times, worked out once. */
+  const curve = createMemo(() => trace(props.width, height, 4));
   const middle = () => {
     const [from, to] = [X(mean() - sd()), X(mean() + sd())];
     const points = Array.from({ length: 41 }, (_, k) => from + ((to - from) * k) / 40);
@@ -173,13 +183,13 @@ export function Distributions(props: SceneProps) {
             scene={props}
             x={X(props.values.mean! + props.values.sd!)}
             y={Y(bell(props.values.sd!, 0, props.values.sd!))}
-            onDrag={px => props.onMove?.({ sd: back(px) - props.values.mean! })}
+            onDrag={px => props.onDrag?.({ sd: back(px) - props.values.mean! })}
           />
-          <Grab scene={props} x={X(props.values.mean!)} y={Y(bell(0, 0, props.values.sd!))} onDrag={px => props.onMove?.({ mean: back(px) })} />
+          <Grab scene={props} x={X(props.values.mean!)} y={Y(bell(0, 0, props.values.sd!))} onDrag={px => props.onDrag?.({ mean: back(px) })} />
         </>
       }
     >
-      <path d={`M${trace(props.width, height, 3)}V${floor()}H0z`} fill="var(--tint)" opacity="0.16" />
+      <path d={`M${curve()}V${floor()}H0z`} fill="var(--tint)" opacity="0.16" />
       <path d={middle()} fill="var(--tint)" opacity="0.5" />
       <path
         d={`M${X(mean() - sd())} ${floor()}V${height(X(mean() - sd()))}M${X(mean() + sd())} ${floor()}V${height(X(mean() + sd()))}`}
@@ -199,8 +209,8 @@ export function Distributions(props: SceneProps) {
         )}
       </For>
       <path d={`M${X(mean())} ${floor()}V${Y(bell(0, 0, sd()))}`} stroke="var(--color-ink)" stroke-width="2" stroke-dasharray="5 6" />
-      <path d={`M${trace(props.width, height, 3)}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
-      <path d={`M${trace(props.width, height, 3)}`} fill="none" stroke="var(--tint)" stroke-width="5" />
+      <path d={`M${curve()}`} fill="none" stroke="var(--tint)" stroke-width="14" opacity="0.18" />
+      <path d={`M${curve()}`} fill="none" stroke="var(--tint)" stroke-width="5" />
       <path d={`M0 ${floor()}H${props.width + BEHIND}`} stroke="var(--color-edge)" stroke-width="1.5" />
       <Show when={!props.isTile}>
         <g class="tick" text-anchor="middle">

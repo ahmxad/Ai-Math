@@ -75,11 +75,13 @@ export function InstrumentPage() {
 
 /** Nothing moves by itself when the learner or the device asks for that. */
 const isCalm = () => savedGraphics() === 'still' || (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
-/** Milliseconds in which the picture comes two thirds of the way to a new place. */
+/** Milliseconds in which the picture comes two thirds of the way to a new place. A finger never waits for this: the picture is always below it. */
 const GLIDE = 35;
 const DEMO_GLIDE = 190;
 const DEMO_STEP = 850;
-/** A finger that comes this near to a whole number means the whole number. */
+/** Milliseconds. While something moves, formulas and numbers are written no more often than this. */
+const WORDS = 100;
+/** A finger that lets go this near to a whole number means the whole number. */
 const MAGNET = 0.13;
 /** Pixels. A shorter way over the screen is not a swipe. */
 const SWIPE = 56;
@@ -92,48 +94,68 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   const navigate = useNavigate();
   const [moved, setMoved] = createSignal<Values>({});
   const [demo, setDemo] = createSignal<Values>({});
+  /** Where the picture is, while a finger holds it or it glides to its place. */
   const [glided, setGlided] = createSignal<Values>({});
+  /** What a demonstration shows at this moment, for the words. */
+  const [told, setTold] = createSignal<Values>({});
+  const [isHeld, setHeld] = createSignal(false);
   const [isFresh, setFresh] = createSignal(true);
   const [isPlaying, setPlaying] = createSignal(false);
   const [isReading, setReading] = createSignal(false);
   const [room, setRoom] = createSignal({ width: 360, height: 380 });
   const [pull, setPull] = createSignal(0);
-  const values = (): Values => ({ ...firstValues(props.instrument), ...moved(), ...demo() });
+  // Both are read for every point of a curve, so they are worked out once for each change.
+  const values = createMemo<Values>(() => ({ ...firstValues(props.instrument), ...moved(), ...demo() }));
+  const shown = createMemo<Values>(() => ({ ...values(), ...glided() }));
   const calm = isCalm();
-  const shown = (): Values => (calm ? values() : { ...values(), ...glided() });
-  /** The numbers at the end. While something runs, a screen reader hears nothing new. */
-  const settled = createMemo<Values>(before => (before && (isPlaying() || Object.keys(demo()).length > 0) ? before : values()));
+  /** The numbers at the end. While something moves, a screen reader hears nothing new. */
+  const settled = createMemo<Values>(before => (before && (isHeld() || isPlaying() || Object.keys(demo()).length > 0) ? before : values()));
   const lesson = () => lessons.find(({ id }) => id === props.instrument.lessonId);
-  /** What the picture shows at this moment, while it still glides to its place. */
-  const seen = () => ({ ...values(), ...Object.fromEntries(props.instrument.parts.map(own => [own.id, Math.round(shown()[own.id]! * 100) / 100])) });
+  const said = createMemo(() => props.instrument.says({ ...values(), ...told() }));
   /** The first run of the transformer says what each part does. */
   const hint = () => (isFresh() && !(isPlaying() && props.instrument.id === 'transformer') ? props.instrument.hint : undefined);
   const from = side;
   side = null;
 
-  // The picture follows the numbers a little later, so that it glides. What runs by itself has its own pace.
+  // The picture glides to new numbers. What runs by itself has its own pace.
   let at: Values = {};
+  let target: Values = {};
+  let pace = GLIDE;
   let frame = 0;
+  let before = 0;
+  let written = 0;
+  /** One glide at a time. A new target changes where it goes: starting again with every number would stop it each time. */
+  const glide = (now: number) => {
+    const share = 1 - Math.exp(-(before ? Math.min(50, now - before) : 16) / pace);
+    before = now;
+    at = Object.fromEntries(
+      Object.entries(target).map(([key, value]) => [key, Math.abs(value - (at[key] ?? value)) < 0.015 ? value : at[key]! + (value - at[key]!) * share]),
+    );
+    setGlided(at);
+    const isThere = Object.entries(target).every(([key, value]) => at[key] === value);
+    if (isThere) setTold({});
+    else if (pace === DEMO_GLIDE && now - written > WORDS) {
+      written = now;
+      setTold(Object.fromEntries(props.instrument.parts.map(({ id }) => [id, Math.round(at[id]! * 100) / 100])));
+    }
+    frame = isThere ? 0 : requestAnimationFrame(glide);
+  };
   createEffect(
-    () => ({ to: values(), isDemo: Object.keys(demo()).length > 0, played: props.instrument.play?.key }),
-    ({ to, isDemo, played }) => {
-      const target = Object.fromEntries(Object.entries(to).filter(([key]) => key !== played));
-      at = Object.fromEntries(Object.entries(target).map(([key, value]) => [key, at[key] ?? value]));
-      if (calm) return;
-      let before = performance.now();
-      const step = (now: number) => {
-        const share = 1 - Math.exp(-Math.min(50, Math.max(0, now - before)) / (isDemo ? DEMO_GLIDE : GLIDE));
-        before = now;
-        at = Object.fromEntries(
-          Object.entries(target).map(([key, value]) => [key, Math.abs(value - at[key]!) < 0.015 ? value : at[key]! + (value - at[key]!) * share]),
-        );
+    () => ({ to: values(), isDemo: Object.keys(demo()).length > 0, played: props.instrument.play?.key, isStill: isHeld() }),
+    ({ to, isDemo, played, isStill }) => {
+      target = Object.fromEntries(Object.entries(to).filter(([key]) => key !== played));
+      pace = isDemo ? DEMO_GLIDE : GLIDE;
+      if (isStill || frame) return;
+      if (calm || Object.keys(at).length === 0) {
+        at = target;
         setGlided(at);
-        if (Object.entries(target).some(([key, value]) => at[key] !== value)) frame = requestAnimationFrame(step);
-      };
-      frame = requestAnimationFrame(step);
-      return () => cancelAnimationFrame(frame);
+        return;
+      }
+      before = 0;
+      if (Object.entries(target).some(([key, value]) => at[key] !== value)) frame = requestAnimationFrame(glide);
     },
   );
+  onSettled(() => () => cancelAnimationFrame(frame));
 
   // ---- what runs by itself
   let run = 0;
@@ -185,16 +207,11 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
     };
   });
 
-  const move = (wanted: Values) => {
-    const { parts, play: runs } = props.instrument;
-    halt();
-    setFresh(false);
-    const clean = Object.fromEntries(
-      Object.entries(wanted).map(([id, value]) => {
-        const own = parts.find(part => part.id === id);
-        return [id, own ? snap(Math.abs(value - Math.round(value)) < MAGNET ? Math.round(value) : value, own) : value];
-      }),
-    );
+  const partOf = (id: string) => props.instrument.parts.find(part => part.id === id);
+  const map = (wanted: Values, change: (value: number, part: Part) => number) =>
+    Object.fromEntries(Object.entries(wanted).map(([id, value]) => [id, partOf(id) ? change(value, partOf(id)!) : value]));
+  const set = (clean: Values) => {
+    const { play: runs } = props.instrument;
     const next = { ...values(), ...clean };
     const after = runs?.after(clean, next);
     setMoved({ ...next, ...(runs && typeof after === 'number' && { [runs.key]: after }) });
@@ -202,6 +219,39 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
       if (calm) setMoved({ ...next, [runs!.key]: runs!.end(next) });
       else queueMicrotask(play);
     }
+  };
+  /** Something was tapped or set. A place near a whole number means that number. */
+  const move = (wanted: Values) => {
+    halt();
+    setFresh(false);
+    set(map(wanted, (value, own) => snap(Math.abs(value - Math.round(value)) < MAGNET ? Math.round(value) : value, own)));
+  };
+  /** Where the finger is. It is null when nothing is held. */
+  let held: Values | null = null;
+  /** The picture goes along at once and exactly. The numbers follow in their own steps, a little less often. */
+  const drag = (wanted: Values) => {
+    if (!held) {
+      halt();
+      cancelAnimationFrame(frame);
+      frame = 0;
+      written = 0;
+      setTold({});
+      setFresh(false);
+      setHeld(true);
+    }
+    held = map(wanted, (value, { min, max }) => Math.min(max, Math.max(min, value)));
+    at = { ...at, ...held };
+    setGlided(at);
+    const now = performance.now();
+    if (now - written < WORDS) return;
+    written = now;
+    set(map(held, snap));
+  };
+  const drop = () => {
+    if (!held) return;
+    setHeld(false);
+    move(held);
+    held = null;
   };
 
   // ---- the way to the other instruments
@@ -266,12 +316,12 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
       </header>
       <main class={['lab-main', from && `lab-from-${from}`]} style={{ translate: `${pull()}px` }}>
         <div ref={element => (picture = element)} class="lab-picture">
-          <Scene {...room()} shown={shown()} values={values()} isFresh={isFresh()} onMove={move} />
+          <Scene {...room()} shown={shown()} values={values()} isFresh={isFresh()} onMove={move} onDrag={drag} onDrop={drop} />
         </div>
         <div class="lab-panel">
           {/* The words that are seen go along with the picture. A screen reader hears only the numbers at the end. */}
           <div class="lab-says" aria-hidden="true" data-testid="lab-words">
-            <Words says={props.instrument.says(seen())} hint={hint()} />
+            <Words says={said()} hint={hint()} />
           </div>
           <div role="status" class="sr-only">
             <Words

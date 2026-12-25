@@ -348,6 +348,7 @@ export class World implements Drawing {
     this.drag = { x: event.clientX, y: event.clientY, isMoved: false };
   }
   private move(event: PointerEvent) {
+    if (!this.view) return;
     const { width, height } = this.screen;
     this.gaze = [((event.clientX - this.lampSpots[0].value) / width) * 3, ((this.lampSpots[1].value - event.clientY) / height) * 3];
     if (!this.drag) return;

@@ -58,6 +58,7 @@ export function DragHandle(props: {
   readonly left: number;
   readonly top: number;
   readonly onDrag: (event: PointerEvent) => void;
+  readonly onDrop?: () => void;
 }) {
   return (
     <div
@@ -67,6 +68,7 @@ export function DragHandle(props: {
       style={{ left: `${props.left}%`, top: `${props.top}%` }}
       onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
       onPointerMove={event => event.currentTarget.hasPointerCapture(event.pointerId) && props.onDrag(event)}
+      onLostPointerCapture={() => props.onDrop?.()}
     />
   );
 }

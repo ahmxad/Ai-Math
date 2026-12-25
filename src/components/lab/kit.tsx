@@ -15,12 +15,31 @@ export interface SceneProps {
   /** Nobody has moved anything yet. */
   readonly isFresh?: boolean;
   readonly onMove?: (moved: Values) => void;
+  /** A finger holds something: these are its exact numbers. */
+  readonly onDrag?: (held: Values) => void;
+  readonly onDrop?: () => void;
 }
 
 /** The picture from edge to edge. One unit of the drawing is one pixel. */
-export function Canvas(props: { readonly scene: SceneProps; readonly label: string; readonly children: JSX.Element; readonly overlay?: JSX.Element }) {
+export function Canvas(props: {
+  readonly scene: SceneProps;
+  readonly label: string;
+  /** What never moves. It has a layer of its own, so that a finger does not draw it again and again. */
+  readonly back?: JSX.Element;
+  readonly children: JSX.Element;
+  readonly overlay?: JSX.Element;
+}) {
   return (
     <div class="absolute inset-0 select-none">
+      <Show when={props.back}>
+        <svg
+          viewBox={`0 0 ${props.scene.width} ${props.scene.height}`}
+          class={['absolute inset-0 size-full overflow-visible', { 'will-change-transform': !props.scene.isTile }]}
+          aria-hidden="true"
+        >
+          {props.back}
+        </svg>
+      </Show>
       <svg
         viewBox={`0 0 ${props.scene.width} ${props.scene.height}`}
         class="absolute inset-0 size-full overflow-visible"
@@ -38,7 +57,7 @@ export function Canvas(props: { readonly scene: SceneProps; readonly label: stri
 /** The amber ball. A ring runs out from it until the learner has moved something. */
 export function Knob(props: { readonly x: number; readonly y: number; readonly isFresh?: boolean | undefined; readonly isGhost?: boolean }) {
   return (
-    <g transform={`translate(${props.x} ${props.y})`}>
+    <g transform={`translate(${props.x} ${props.y})`} data-testid="ball">
       <Show when={props.isFresh}>
         <circle r="12" class="lab-halo" />
       </Show>
@@ -63,6 +82,7 @@ export function Grab(props: { readonly scene: SceneProps; readonly x: number; re
         const box = (event.currentTarget as HTMLElement).parentElement!.getBoundingClientRect();
         props.onDrag(event.clientX - box.left, event.clientY - box.top);
       }}
+      onDrop={() => props.scene.onDrop?.()}
     />
   );
 }

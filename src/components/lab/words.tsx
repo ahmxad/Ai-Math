@@ -64,7 +64,7 @@ export function Softmax(props: SceneProps) {
               scene={props}
               x={middle(index())}
               y={Y(props.values[id]!)}
-              onDrag={(_, py) => props.onMove?.({ [id]: ((floor() - py) / tall()) * MOST_SCORE })}
+              onDrag={(_, py) => props.onDrag?.({ [id]: ((floor() - py) / tall()) * MOST_SCORE })}
             />
           )}
         </For>

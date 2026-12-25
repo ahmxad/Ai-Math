@@ -70,6 +70,12 @@ export function Vectors(props: SceneProps) {
     <Canvas
       scene={props}
       label={INSTRUMENTS[0].altText(props.values)}
+      back={
+        <>
+          <path d={gridPath(ground, SAME, 30)} stroke="var(--color-line)" />
+          <path d={`M0 ${zero()[1]}H${props.width + BEHIND}M${zero()[0]} ${-BEHIND}V${props.height + BEHIND}`} stroke="var(--color-edge)" stroke-width="1.5" />
+        </>
+      }
       overlay={
         <>
           <Grab
@@ -78,7 +84,7 @@ export function Vectors(props: SceneProps) {
             y={ground.at(props.values.vx!, props.values.vy!)[1]}
             onDrag={(x, y) => {
               const [vx, vy] = ground.back(x, y);
-              props.onMove?.({ vx, vy });
+              props.onDrag?.({ vx, vy });
             }}
           />
           <Grab
@@ -87,14 +93,12 @@ export function Vectors(props: SceneProps) {
             y={ground.at(props.values.ux!, props.values.uy!)[1]}
             onDrag={(x, y) => {
               const [ux, uy] = ground.back(x, y);
-              props.onMove?.({ ux, uy });
+              props.onDrag?.({ ux, uy });
             }}
           />
         </>
       }
     >
-      <path d={gridPath(ground, SAME, 30)} stroke="var(--color-line)" />
-      <path d={`M0 ${zero()[1]}H${props.width + BEHIND}M${zero()[0]} ${-BEHIND}V${props.height + BEHIND}`} stroke="var(--color-edge)" stroke-width="1.5" />
       {/* The light that falls, and the shadow. */}
       <polygon points={`${zero()} ${u()} ${foot()}`} fill="var(--color-ball)" opacity="0.14" />
       <line x1={u()[0]} y1={u()[1]} x2={foot()[0]} y2={foot()[1]} stroke="var(--color-way)" stroke-width="2" stroke-dasharray="5 6" />
@@ -138,15 +142,29 @@ export function Matrices(props: SceneProps) {
   const ground = useGround(props, 3.3, 0.7);
   const now = () => table(props.shown);
   const letter = (matrix: Table) => LETTER.map(point => ground.at(...applied(matrix, ...point)).join(',')).join(' ');
+  /** So many lines on each side of zero fill the screen: the more the matrix pulls the grid apart, the fewer. */
+  const seen = () => {
+    const [[a, b], [c, d]] = now();
+    const [sum, area] = [a * a + b * b + c * c + d * d, a * d - b * c];
+    const least = Math.sqrt(Math.max(0, (sum - Math.sqrt(Math.max(0, sum * sum - 4 * area * area))) / 2));
+    const corner = Math.hypot(props.width / 2 + (props.width > 700 ? BEHIND : 0), props.height / 2) / ground.unit() + 1;
+    return Math.min(14, Math.ceil(corner / Math.max(least, 0.01)));
+  };
   const tips = () => [ground.at(...applied(now(), 1, 0)), ground.at(...applied(now(), 0, 1))] as const;
   const set = (x: 'a' | 'b', y: 'c' | 'd') => (px: number, py: number) => {
     const [toX, toY] = ground.back(px, py);
-    props.onMove?.({ [x]: toX, [y]: toY });
+    props.onDrag?.({ [x]: toX, [y]: toY });
   };
   return (
     <Canvas
       scene={props}
       label={INSTRUMENTS[1]!.altText(props.values)}
+      back={
+        <>
+          <path d={gridPath(ground, SAME, 16)} stroke="var(--color-line)" />
+          <polygon points={letter(SAME)} fill="none" stroke="var(--color-edge)" stroke-dasharray="4 4" stroke-width="1.5" />
+        </>
+      }
       overlay={
         <>
           <Grab scene={props} x={ground.at(props.values.b!, props.values.d!)[0]} y={ground.at(props.values.b!, props.values.d!)[1]} onDrag={set('b', 'd')} />
@@ -154,9 +172,7 @@ export function Matrices(props: SceneProps) {
         </>
       }
     >
-      <path d={gridPath(ground, SAME, 16)} stroke="var(--color-line)" />
-      <polygon points={letter(SAME)} fill="none" stroke="var(--color-edge)" stroke-dasharray="4 4" stroke-width="1.5" />
-      <path d={gridPath(ground, now(), 14)} stroke="var(--tint)" stroke-width="1.5" opacity="0.75" />
+      <path d={gridPath(ground, now(), seen())} stroke="var(--tint)" stroke-width="1.5" opacity="0.75" />
       <polygon points={letter(now())} fill="var(--tint)" opacity="0.9" data-testid="letter" />
       <For each={tips()} keyed={false}>
         {(tip, index) => (

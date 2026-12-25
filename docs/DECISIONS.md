@@ -333,3 +333,14 @@ Decided while the user slept, always the braver choice that can be undone. All o
 - **A hint must be true for every row that it sends the learner to.** "Is the first number further to the right?" made 4 ≥ 4 look false.
 - **The reviews stop when a round finds nothing above Low.** Every change needs a solver, an examiner and a beginner again, so the last four Low findings of a beginner stay open. They are in [STATE.md](STATE.md).
 - **Pictures stayed as they were**, also the twelve dots in rows of five in *A part of something*. The order was to change texts.
+
+## Stage 5E, 2026-12-25
+
+The order of the user, with what was decided on the way.
+
+- **One working branch.** There is `main` and at most one working branch. After the user approves a stage it is merged, `main` is pushed and the branch is deleted.
+- **Level 0 is approved** after the fixes of this stage. Level 1 has not started. The formula on Today and the look of the Lab stay.
+- **The finger moves the picture itself, and not a number that the picture then follows.** Before, each move rounded to steps of 0.1, stuck to whole numbers and started a new glide, and a glide that has just started
+  does not move yet. So the ball stood still in 9 of 10 frames, although the phone drew 118 frames a second. Now the ball is exactly below the finger, and it goes to the nearest step when the finger lets go.
+- **While something moves, words and formulas are written at most ten times a second.** They cost more than the picture, and nobody can read faster.
+- **What never moves in an instrument has a layer of its own**, and a grid has only the lines that can be seen.
