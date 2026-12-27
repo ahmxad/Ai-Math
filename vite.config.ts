@@ -55,7 +55,11 @@ export default defineConfig({
   cacheDir: process.env.VITE_CACHE_DIR ?? 'node_modules/.vite',
   server: { watch: { ignored: ['**/.claude/worktrees/**', '**/.venv/**', '**/formal/**'] } },
   // The licences of the packages must come along with their code. public/licenses has those that Vite does not see.
-  build: { license: { fileName: 'licenses/packages.md' } },
+  build: {
+    license: { fileName: 'licenses/packages.md' },
+    // The first load fetches these files itself. A second request would be for nothing, and Safari warns about it.
+    modulePreload: false,
+  },
   plugins: [
     solid(),
     tailwindcss(),
