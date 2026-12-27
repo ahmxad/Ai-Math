@@ -16,6 +16,8 @@ test('a sign that is typed or pasted finds its symbol', () => {
   const missing = ['=', '+', '-', '−', '<', '≤', '√', '∑', 'Σ', '≈', '∇', '∂', '∈', '∞', '·', '×', 'α', 'β', 'Δ', 'ε', 'η', 'θ', 'μ', 'σ', '⊙'].filter(sign => !find(curriculum, sign).some(({ kind }) => kind === 'Symbol'));
   expect(missing).toEqual([]);
   expect(find(curriculum, '=')[0]!.name).toBe('equals sign');
+  // Greek mu, and the micro sign that looks the same.
+  for (const sign of ['\u03bc', '\u00b5', 'mu']) expect(find(curriculum, sign)[0]!.name, sign).toBe('mean');
 });
 
 test('the symbols page finds a sign, and the words that the Lab uses', () => {
