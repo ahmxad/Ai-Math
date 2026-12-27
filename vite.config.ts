@@ -54,6 +54,8 @@ export default defineConfig({
   // The browser tests use a cache of their own, so they can run beside `npm run dev`.
   cacheDir: process.env.VITE_CACHE_DIR ?? 'node_modules/.vite',
   server: { watch: { ignored: ['**/.claude/worktrees/**', '**/.venv/**', '**/formal/**'] } },
+  // The licences of the packages must come along with their code. public/licenses has those that Vite does not see.
+  build: { license: { fileName: 'licenses/packages.md' } },
   plugins: [
     solid(),
     tailwindcss(),
