@@ -27,10 +27,11 @@ lessons and progress from the Safari tab may not be there. Start from the icon f
 There is no account and no copy elsewhere. The browser or system can delete website data, for example
 when storage runs low, after a long time without use, or when the user clears it. Installing the app
 can make that less likely but **does not guarantee anything**, and on iOS it must not be presented as
-protection from Safari's deletion of unused site data. Learners should export their progress now and
-then, once the app offers it.
+protection from Safari's deletion of unused site data. Learners should download a backup now and then,
+on the page Backup in the settings.
 
 ## What has been tested
 
-Only Chromium's mobile emulation on Linux. That says nothing about Safari. Test on a real iPhone
+Playwright tests the app in Chromium, Firefox and WebKit on Linux. WebKit is the engine of Safari, but this is
+not a real iPhone: installing, the Home Screen, storage limits and VoiceOver are not tested there. Test on a real iPhone
 before claiming iPhone support.
