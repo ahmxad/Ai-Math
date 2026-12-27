@@ -77,7 +77,7 @@ async function isReady(page: Page, url: string) {
 }
 
 test('every page can be reloaded, and opened and reloaded without a network', async ({ page, context, site }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(600_000); // 104 pages. WebKit needs some seconds for each without a graphics chip.
   await page.goto(site.url);
   await isStored(page);
   for (const path of PAGES) {

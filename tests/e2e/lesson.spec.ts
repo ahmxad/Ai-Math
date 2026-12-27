@@ -4,10 +4,16 @@ import { openStep } from './open-step.ts';
 import { answerWrong, lessons, mainButton, openLesson, playStep, sample } from './play.ts';
 import { expect, test } from './test.ts';
 
-/** A finger that goes down at the middle of `selector` and slides by the given pixels. */
+/** A finger that goes down at the middle of `selector` and slides by the given pixels. Only Chrome can be sent a finger, the others get the mouse. */
 async function slideFinger(page: Page, selector: string, by: { x: number; y: number }) {
   const box = (await page.locator(selector).first().boundingBox())!;
   const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  if (page.context().browser()!.browserType().name() !== 'chromium') {
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + by.x, from.y + by.y, { steps: 15 });
+    return page.mouse.up();
+  }
   const client = await page.context().newCDPSession(page);
   const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', share: number) =>
     client.send('Input.dispatchTouchEvent', {
@@ -69,13 +75,15 @@ test('a ball on the number line follows the finger all the way', async ({ page }
   await expect(page.locator('main [role=status]').first()).toContainText(/Now at 7/);
 });
 
-test('the tip of an arrow follows the finger, and the page still scrolls beside it', async ({ page }) => {
+test('the tip of an arrow follows the finger, and the page still scrolls beside it', async ({ page, browserName }) => {
   await page.goto('/lesson/arrow-and-list');
   const plane = (await page.locator('main svg[role=img]').boundingBox())!;
   const oneStep = (plane.width * 264) / 300 / 7;
   await slideFinger(page, '.cursor-grab', { x: oneStep, y: -2 * oneStep });
   await expect(page.locator('main [role=status]').first()).toContainText(/4 right, 3+ up/);
 
+  // A mouse does not scroll a page.
+  if (browserName !== 'chromium') return;
   await page.setViewportSize({ width: 390, height: 500 });
   await slideFinger(page, 'h1', { x: 0, y: -80 });
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(30);

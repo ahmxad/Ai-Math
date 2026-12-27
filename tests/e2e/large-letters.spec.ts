@@ -1,5 +1,7 @@
 import { expect, test } from './test.ts';
 
+test.skip(({ browserName }) => browserName !== 'chromium', 'Only Chrome can be started with larger letters.');
+
 // The learner has set the letters of the browser to twice their size.
 test.use({ viewport: { width: 390, height: 844 }, launchOptions: { args: ['--blink-settings=defaultFontSize=32'] } });
 
