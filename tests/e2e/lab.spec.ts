@@ -147,20 +147,20 @@ for (const graphics of ['simple', 'full'] as const) {
     });
     test('while an instrument shows that it can be moved, its words fit the picture', async ({ page }) => {
       test.setTimeout(60_000);
-      await page.goto('/lab/attention');
-      await page.getByTestId('lab-words').waitFor();
-      // Both are read at the same moment, again and again, while it shows itself.
-      const seen = await page.evaluate(async () => {
+      // Both are read at the same moment, again and again, from before the page is there until it has shown itself. So a slow start changes nothing.
+      await page.addInitScript(() => {
         const pairs = new Set<string>();
-        for (let look = 0; look < 45; look++) {
+        Object.assign(window, { pairs });
+        setInterval(() => {
           const chosen = document.querySelector('[data-testid="lab-scene"] [aria-pressed="true"]')?.textContent;
-          pairs.add(`${chosen}: ${document.querySelector('[data-testid="lab-words"] p')?.textContent}`);
-          await new Promise(done => setTimeout(done, 100));
-        }
-        return [...pairs];
+          const words = document.querySelector('[data-testid="lab-words"] p')?.textContent;
+          if (chosen && words) pairs.add(`${chosen}: ${words}`);
+        }, 50);
       });
-      expect(seen).toContain('they: “they” looks most at “Cats”');
-      expect(seen).toContain('they: “they” looks most at “sofas”');
+      await page.goto('/lab/attention');
+      const read = () => page.evaluate(() => [...(Reflect.get(window, 'pairs') as Set<string>)]);
+      await expect.poll(read, { timeout: 30_000 }).toEqual(expect.arrayContaining(['they: “they” looks most at “Cats”', 'they: “they” looks most at “sofas”']));
+      const seen = await read();
       expect(seen.length).toBeGreaterThan(1);
       for (const pair of seen) expect(pair).toMatch(/^(\w+): “\1” looks most at/);
       // Every other one also comes to rest without an error.
