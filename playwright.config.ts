@@ -11,7 +11,7 @@ const BUILT_URL = 'http://localhost:4183';
  */
 export default defineConfig({
   testDir: 'tests/e2e',
-  outputDir: 'test-results',
+  outputDir: process.env.RESULTS ?? 'test-results',
   forbidOnly: true,
   // Every test has its own browser context, so tests of one file can run side by side too.
   fullyParallel: true,
@@ -28,8 +28,13 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      // Firefox has no mode for phones, so this is a small window with touch.
-      use: { ...devices['Desktop Firefox'], baseURL: BUILT_URL, viewport: devices['Pixel 7'].viewport, hasTouch: true },
+      // Firefox has no mode for phones, so this is a small window with a mouse. FIREFOX=/usr/bin/firefox uses the one of the computer.
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: BUILT_URL,
+        viewport: devices['Pixel 7'].viewport,
+        ...(process.env.FIREFOX && { channel: 'moz-firefox', launchOptions: { executablePath: process.env.FIREFOX } }),
+      },
     },
     { name: 'webkit', use: { ...devices['iPhone 15'], baseURL: BUILT_URL } },
   ],

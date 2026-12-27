@@ -10,7 +10,9 @@ export const test = base.extend<{ cleanBrowser: void; graphics: string }>({
   /** The test browser has no graphics chip. Live glass is only drawn where a test asks for it. */
   graphics: ['still', { option: true }],
   cleanBrowser: [
-    async ({ context, graphics }, use) => {
+    async ({ context, page, browserName, graphics }, use) => {
+      // There is no touch in the Firefox of the tests, so it uses the mouse.
+      if (browserName === 'firefox') Object.getPrototypeOf(page.locator('html')).tap = Object.getPrototypeOf(page.locator('html')).click;
       await context.addInitScript(choice => {
         // Pages without an address have no storage.
         if (location.protocol.startsWith('http') && !localStorage.getItem('ai-math-quest-graphics')) localStorage.setItem('ai-math-quest-graphics', choice);
