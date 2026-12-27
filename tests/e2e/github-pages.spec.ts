@@ -70,22 +70,28 @@ test.describe('without a service worker, as on the very first visit', () => {
   });
 });
 
+/** The page is there and at rest. WebKit reports an error when a page is left while it still counts the stored files. */
+async function isReady(page: Page, url: string) {
+  await isThere(page, url);
+  if (url.endsWith('/downloads')) await expect(page.getByText('The whole course works offline.')).toBeVisible({ timeout: 30_000 });
+}
+
 test('every page can be reloaded, and opened and reloaded without a network', async ({ page, context, site }) => {
   test.setTimeout(240_000);
   await page.goto(site.url);
   await isStored(page);
   for (const path of PAGES) {
     await page.goto(site.url + path);
-    await isThere(page, site.url + path);
+    await isReady(page, site.url + path);
     await page.reload();
-    await isThere(page, site.url + path);
+    await isReady(page, site.url + path);
   }
   await context.setOffline(true);
   for (const path of PAGES) {
     await page.goto(site.url + path);
-    await isThere(page, site.url + path);
+    await isReady(page, site.url + path);
     await page.reload();
-    await isThere(page, site.url + path);
+    await isReady(page, site.url + path);
   }
 });
 
