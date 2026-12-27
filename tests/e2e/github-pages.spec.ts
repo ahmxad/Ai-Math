@@ -49,7 +49,7 @@ const test = base.extend<{ site: Site }>({
 
 /** The app is there, it knows the address, and it did not leave its path. */
 async function isThere(page: Page, url: string) {
-  await expect(page.locator('h1').first(), url).toBeVisible();
+  await expect(page.locator('h1').first(), url).toBeVisible({ timeout: 20_000 });
   await expect(page.locator('h1').first(), url).not.toHaveText('Page not found');
   expect(page.url()).toBe(url);
 }

@@ -23,7 +23,8 @@ for (const graphics of ['full', 'simple', 'still']) {
 
 test.describe('less motion', () => {
   test.use({ graphics: 'full', reducedMotion: 'reduce' });
-  test('a device that asks for less motion gets finished pictures, whatever was chosen', async ({ page }) => {
+  test('a device that asks for less motion gets finished pictures, whatever was chosen', async ({ page, browserName }) => {
+    test.skip(browserName === 'firefox', 'Playwright cannot ask the installed Firefox for this.');
     await page.goto('/');
     await expect(page.locator(world)).toHaveAttribute('data-graphics', 'still');
   });

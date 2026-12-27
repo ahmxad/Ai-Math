@@ -18,7 +18,11 @@ export const test = base.extend<{ cleanBrowser: void; graphics: string }>({
         if (location.protocol.startsWith('http') && !localStorage.getItem('ai-math-quest-graphics')) localStorage.setItem('ai-math-quest-graphics', choice);
       }, graphics);
       const problems: string[] = [];
-      context.on('weberror', error => problems.push(`uncaught: ${error.error().message}`));
+      context.on('weberror', error => {
+        // Firefox says this about a file that was still loading when a test left the page. At rest it says nothing.
+        if (browserName === 'firefox' && error.error().message.includes('A ServiceWorker intercepted the request')) return;
+        problems.push(`uncaught: ${error.error().message}`);
+      });
       // GitHub Pages sends 404.html, which is the app, together with the status 404 for every address that is no file.
       const isAppAt404 = (url: string) => url.includes('/Ai-Math/') && !/\.\w+$/.test(new URL(url).pathname);
       context.on('console', message => {

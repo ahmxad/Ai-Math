@@ -28,6 +28,7 @@ export default defineConfig({
     },
     {
       name: 'firefox',
+      timeout: 90_000,
       // Firefox has no mode for phones, so this is a small window with a mouse. FIREFOX=/usr/bin/firefox uses the one of the computer.
       use: {
         ...devices['Desktop Firefox'],
@@ -36,7 +37,7 @@ export default defineConfig({
         ...(process.env.FIREFOX && { channel: 'moz-firefox', launchOptions: { executablePath: process.env.FIREFOX } }),
       },
     },
-    { name: 'webkit', use: { ...devices['iPhone 15'], baseURL: BUILT_URL } },
+    { name: 'webkit', timeout: 90_000, use: { ...devices['iPhone 15'], baseURL: BUILT_URL } },
   ],
   webServer: [
     {

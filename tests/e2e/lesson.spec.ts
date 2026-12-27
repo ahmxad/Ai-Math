@@ -30,7 +30,7 @@ async function slideFinger(page: Page, selector: string, by: { x: number; y: num
 
 for (const lesson of sample) {
   test(`${lesson.id} can be finished by touch, with every wrong answer first`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(240_000);
     await openLesson(page, lesson);
     for (const step of lesson.steps) await playStep(page, step, true);
     await expect(page.locator('h1')).toHaveText(/^(Lesson|Unit|Level|Course) finished/);

@@ -235,7 +235,8 @@ test('with the numbers open, a screen reader does not hear every step of a drag'
   expect(await heard()).toBeLessThanOrEqual(2);
 });
 
-test('in forced colours the glass is gone, because it cannot follow them', async ({ page }) => {
+test('in forced colours the glass is gone, because it cannot follow them', async ({ page, browserName }) => {
+  test.skip(browserName === 'firefox', 'Playwright cannot ask the installed Firefox for this.');
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('/course');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
