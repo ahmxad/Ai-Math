@@ -381,3 +381,12 @@ The order of the user, with what was decided on the way.
 - **Letters of 150 % and more on a phone:** an instrument scrolls, its rows wrap and its picture has a fixed height. Only the names inside a picture and in the bottom bar have a largest size, because their places do not grow.
 - **In forced colours the glass is not shown.** It reads the colours of the page, and there they are not ours.
 - **Pages that were black in pictures** came from the tool that takes them: with several tabs at once, half of the pictures were taken before the first drawing, also with the old build. With one tab it was 0 of 66.
+
+## Release, from 2026-12-27
+
+- **The design and the features are final** (the user's decision). From now on only bugs, accessibility and speed are changed.
+- **There will be no textbook** (the user's decision). Stage 6 is dropped. The summaries in the Library stay.
+- **The two `authoring-tools` branches are tags now**, `archive/authoring-tools` and `archive/authoring-tools-clean`. Both hold the same files. Only the clean one is on GitHub: the history of the other one
+  has 65 MB of screenshots, which nobody could remove from there again. It stays on this laptop until the user decides.
+- **Levels 1 to 7 use the words of Level 0**: subtract, numerator, denominator, base and exponent, in lessons, feedback, symbol help and the summaries of the Library. Only these words changed, and what grammar needs.
+  "Take away" stays where nothing is subtracted, such as a square that takes the root away, and "small number" stays for an index, which is no exponent.
