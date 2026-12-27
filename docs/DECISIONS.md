@@ -390,3 +390,9 @@ The order of the user, with what was decided on the way.
   has 65 MB of screenshots, which nobody could remove from there again. It stays on this laptop until the user decides.
 - **Levels 1 to 7 use the words of Level 0**: subtract, numerator, denominator, base and exponent, in lessons, feedback, symbol help and the summaries of the Library. Only these words changed, and what grammar needs.
   "Take away" stays where nothing is subtracted, such as a square that takes the root away, and "small number" stays for an index, which is no exponent.
+- **GitHub Pages gets the app twice:** `404.html` is a copy of `index.html`, so a direct link opens the app before anything is stored on the device. GitHub sends it with the status 404. The learner sees no difference,
+  but a search engine would not list these pages.
+- **Publishing starts by hand only.** `.github/workflows/pages.yml` has no `push` trigger, works only on `main`, and its actions are fixed to exact commits. It checks types and content, but not the browser tests: those run here before.
+- **The build has no preload hints** (`modulePreload: false`). The script of the first load fetches the same files itself, and WebKit warned about the second request.
+- **Firefox and WebKit are part of `npm run test:e2e`.** Playwright cannot tap in the installed Firefox, so the tests use the mouse there. WebKit on Linux is the engine of Safari, but it is not a real iPhone.
+- **The licences of all bundled packages ship with the app**, in `licenses/`. Vite writes the list with every build. The one of Workbox is a file of its own, because Vite does not see that package.
