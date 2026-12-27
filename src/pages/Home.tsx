@@ -63,11 +63,11 @@ export function Home() {
           <Show
             when={isNew() && placement}
             fallback={
-              <a href={links.lesson(lesson())} class="button mt-5 w-full flex-col gap-0 leading-snug">
-                {isNew() ? 'Start' : 'Continue'}
-                <Show when={!isNew()}>
-                  <span class="text-base font-normal">{lesson().metadata.title}</span>
-                </Show>
+              <a href={links.lesson(lesson())} class="button mt-5 w-full">
+                <span>
+                  {isNew() ? 'Start' : 'Continue'}
+                  <span class="sr-only">: {lesson().metadata.title}</span>
+                </span>
               </a>
             }
           >

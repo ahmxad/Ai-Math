@@ -30,15 +30,15 @@ earlier levels.
 | `smaller-or-larger` | Further left is smaller, also below zero. $<$ and its mirror $>$ | $<$ | The largest score wins |
 | `groups` | Repeated adding | $\cdot$ | Counting the weights of a layer |
 | `brackets-first` | What belongs together: brackets, then times, then plus | $(\ )$ | Weigh first, then add up |
-| `below-zero-sums` | Adding and taking away numbers below zero |  | Scores for and against add up |
+| `below-zero-sums` | Adding and subtracting numbers below zero |  | Scores for and against add up |
 | `turn-around` | Multiplying numbers below zero. Two turns cancel |  | A negative weight on a negative input counts for |
 | `equal-parts` | A fraction: parts of one whole, and one place on the line | $\frac{3}{4}$ | A share of attention |
 | `same-place` | Different fractions for one place | | Shares are compared in equal parts |
-| `add-the-parts` | Adding and taking away fractions: first make equal parts |  | Shares add up to the whole |
+| `add-the-parts` | Adding and subtracting fractions: first make equal parts |  | Shares add up to the whole |
 | `sharing` | The fraction bar also divides. Never by zero | | An average shares a total equally |
 | `part-of` | Times a fraction: one quarter of 8, and half of a quarter |  | A small part of a correction |
 | `after-the-point` | Decimals: tenths and hundredths | $0.1$ | Weights are stored as decimals |
-| `decimal-sums` | Adding and taking away decimals |  | Updating a weight |
+| `decimal-sums` | Adding and subtracting decimals |  | Updating a weight |
 | `decimal-times` | Multiplying decimals |  | A learning rate times a slope |
 | `how-often-it-fits` | Dividing by a fraction or a decimal |  | The temperature of a chatbot |
 | `close-enough` | Rounding: near enough, and how near | $\approx$ | Results in papers are rounded |

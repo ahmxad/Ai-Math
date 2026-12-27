@@ -3,7 +3,7 @@ import type { LessonId } from '../contracts/curriculum.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { loadGlass, placesOf } from '../world/glass.ts';
 
-/** The real pieces of glass of a lesson in a row, one for each step. Decorative: the step is also written next to it. */
+/** The real pieces of glass of a lesson in a row, one for each step, in the light of its level: the red glass of level 0 would look like mistakes. Decorative: the step is also written next to it. */
 export function Pieces(props: { readonly lessonId: LessonId; readonly total: number; readonly lit: number; readonly isRight: boolean }) {
   const { map } = useContext(CurriculumContext);
   /** Until the glass is there, and when it cannot be read, all pieces are simple diamonds. */
@@ -39,7 +39,7 @@ export function Pieces(props: { readonly lessonId: LessonId; readonly total: num
     return units.indexOf(map.parts.find(({ lessonIds }) => lessonIds.includes(props.lessonId))?.unitId ?? units[0]!) + 1;
   };
   return (
-    <div ref={row} class="flex h-6 min-w-0 flex-1 items-center" style={{ '--glass': `var(--color-level-${level()})`, '--flash': `var(--color-flash-${level()})` }} aria-hidden="true">
+    <div ref={row} class="flex h-6 min-w-0 flex-1 items-center" style={{ '--glass': `var(--color-theme-${level()})`, '--flash': `var(--color-flash-${level()})` }} aria-hidden="true">
       <For each={Array.from({ length: props.total }, (_, i) => i)}>
         {index => (
           <svg viewBox="-1.15 -1.15 2.3 2.3" class={['piece h-full min-w-0 flex-1', { 'piece-lit': index < props.lit }]}>

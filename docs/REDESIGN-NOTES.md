@@ -28,6 +28,7 @@ Every screen and every state it can have: [SCREENS.md](SCREENS.md).
 | `src/components/lab/*.tsx`, `.lab-*` in `index.css` | Radii, line widths and distances inside a drawing, the widths 23, 48, 56 and 64 rem where the layout changes, the text colour `#1c1503` on a yellow word | Coordinates of a drawing. The yellow is the same in both themes, so its text colour is too |
 | `MiniTransformer.tsx` | Widths of 36 to 48 px and a height of 32 px for each entry of a table, chosen by what fits on 320 px | Check them with new fonts |
 | `Icon.tsx` | Line widths and radii | Own small drawings |
+| `TopicPicture.tsx`, `.level-*`, `.topic-*`, `.symbol-tabs` in `index.css` | Drawings of 48 by 48 with lines of 2, tiles of 4.5 rem, borders of 1.5 and 3 px, how much of a colour is mixed in | Own small drawings, and shares that were chosen by the measured contrast |
 | `src/world/shaders.ts`, `creature.ts`, `still.ts` | Colours of light, shadow and metal | A shader cannot read CSS. The ground and the colour of each level do come from the tokens |
 | `index.html` | Colours and font of the first load | It is on the screen before the CSS has arrived |
 

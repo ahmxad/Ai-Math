@@ -318,3 +318,66 @@ Decided while the user slept, always the braver choice that can be undone. All o
   view while the text scrolls. Long texts stay narrow, because long lines are hard to read.
 - **The download was measured in two ways before.** "2.06 MB" was what is sent over the network, and "about 7.5 MB" was the size of the folder with files that no browser asks for. Now both numbers are always named. Fonts that nothing uses, old font formats
   and the spaces in the lesson files are left out of the build.
+
+## Stage 5D, part 2: level 0 in the approved style, 2026-12-25
+
+- **Only texts changed.** Numbers, answers, the choices with formulas, pictures and ids are the same. One crowded screen was split in *A part of something*: it has 12 steps now, and the new one is `step.top-and-bottom`.
+- **"Negative number" is the word for a number below zero** from *Steps to the left* on. "Below zero" stays where the place on the line is meant.
+- **A part is divided, not cut.** This also applies to the descriptions of the pictures. "Small number" stays the word for the raised number of a power, because the later levels use it too.
+- **Feedback does not say "only the minus sign is missing".** In a question about a number, that is the answer. The text names the mistake instead.
+- **The help for the dot and the brackets says which meanings come in later lessons.** Two beginners met vectors and functions there and were afraid of them.
+- **The summaries in the Library are still in the old style.** They were not part of the order.
+- **"About 70 words" may be up to 75** when a shorter text would lose its reason. This is the case on 15 of 133 screens.
+- **One choice in words changed:** "The square root of negative four", not "minus four". The course teaches "negative" for the number, and two beginners stumbled over it. The right answer is the same.
+- **People chose the rule that the order does not matter for negative numbers too**, and the lesson says so. "Negative two groups" cannot be counted, and a beginner did not believe the rule without a reason.
+- **A hint must be true for every row that it sends the learner to.** "Is the first number further to the right?" made 4 ≥ 4 look false.
+- **The reviews stop when a round finds nothing above Low.** Every change needs a solver, an examiner and a beginner again, so the last four Low findings of a beginner stay open. They are in [STATE.md](STATE.md).
+- **Pictures stayed as they were**, also the twelve dots in rows of five in *A part of something*. The order was to change texts.
+
+## Stage 5E, 2026-12-25
+
+The order of the user, with what was decided on the way.
+
+- **One working branch.** There is `main` and at most one working branch. After the user approves a stage it is merged, `main` is pushed and the branch is deleted.
+- **Level 0 is approved** after the fixes of this stage. Level 1 has not started. The formula on Today and the look of the Lab stay.
+- **The finger moves the picture itself, and not a number that the picture then follows.** Before, each move rounded to steps of 0.1, stuck to whole numbers and started a new glide, and a glide that has just started
+  does not move yet. So the ball stood still in 9 of 10 frames, although the phone drew 118 frames a second. Now the ball is exactly below the finger, and it goes to the nearest step when the finger lets go.
+- **While something moves, words and formulas are written at most ten times a second.** They cost more than the picture, and nobody can read faster.
+- **What never moves in an instrument has a layer of its own**, and a grid has only the lines that can be seen.
+
+### The Lab
+
+- Every instrument has the same four texts in the same place: what it is, a task, where AI uses it and the names of the parts, and then its lesson. On a phone one of them is open at a time and "What it is" is open first. On a laptop all of them stand in the panel on the right. This replaces the earlier limit of two sentences. "How it works" was removed, because the four texts and the lesson say the same.
+- A tap on a part of the picture explains it, and everything else in the picture steps back, except the words, which must stay readable. On a phone the row of part names stays, so that the next one is one tap away. The short names in the picture are buttons. The other parts are named in the list, which shows the same line or shape beside each name.
+- The texts above and below a picture have a fixed height. Without it, the picture moved under the finger when a sentence became longer.
+- The instruments stand in four groups: Arrows and tables, Slopes and valleys, Probability, Language models. The Lab page is now longer than one screen of a phone, because each tile says what it shows.
+- Below 624 px of height the picture keeps its size and the page of the instrument scrolls.
+
+### Themes of the levels, level page, symbols, Today
+
+- Each level has a light of its own, `--color-theme-1` to `-8`. It is the colour of its glass, with two changes: the red of level 0 became a ruby, and the green of level 4 a yellow lime, so that no theme looks like a wrong or a right answer. The glass itself keeps its colours. The light lies only on backgrounds, borders, small pictures and progress bars. Buttons, answers and feedback keep their own colours, and feedback always has an icon and words.
+- On Course, `--done` (0 to 1) makes a row brighter with every finished lesson. The same is always written as a number, so nothing depends on the colour.
+- A level page has one filled button, Start or Continue, which opens the first unfinished lesson of this level. When the level is finished, it continues with the course. The ways to the other levels are plain links.
+- Each of the 36 units has a small drawing of what it teaches (`TopicPicture.tsx`).
+- The symbols have one tab for each level, because that is the order in which the learner meets them, and six symbols that no lesson introduces are under More. The last tab is kept in `localStorage`, like the choice of colours, and is not part of the progress.
+- "0 of 178 finished" together with "Continue: lesson 2" cannot come from one device: both read the same progress, no goal leads past lesson 1, and no start of the placement test is lesson 2. A test now goes through every number of finished lessons and every goal. After a placement test, Continue starts at the chosen lesson on purpose.
+
+### Level 0
+
+- **The real words are taught where the idea first appears**, and used from then on: *subtracting* with the minus sign, *denominator* and *numerator* with the first fraction, *base* and *exponent* with the first power. The user asked for four words. *Base* came along, because "the large number must not be zero" is as wrong as "a small number makes the result small". The logarithm in level 1 now uses the known word instead of teaching it again.
+- **Levels 1 to 7 changed in only four texts**, where they taught one of these words again or called an exponent a "small number". They still say "the number on top" and "take away", which is right and easy to read. Each level gets the new words when it is rewritten, because every changed question needs the whole gate.
+- **The reason in a feedback may be left out** (`misconception`). Many of them were guesses, such as "It is easy to miscount", or said the explanation again. 111 are left out in level 0. The explanation and the hint always stay.
+- The lessons have plain titles, such as Fractions or Division. Ids are the same. The other titles of level 0 were plain already.
+- The dots of two questions stood in rows of five, which suggested groups of five. They now stand in two equal rows. The sharing question had the same picture, so it changed too. The content says it with `perRow`.
+- The screen of Fractions that taught four words at once became two, with a new step `step.names-of-numbers`. The other ids are the same.
+- On a wide screen the tabs come before the page for the keyboard and for screen readers, as the eye finds them. On a phone they come after it.
+
+### After the reviewers
+
+- **The dot product is shown as right times right plus up times up**, and not as shadow times length. A beginner could check neither of the two lengths. The shadow is still explained as a part of the picture.
+- **The two heads of the mini transformer are called left lines and right lines**, with the colour in brackets, because the colours alone look alike to some people. The words "above 0" and "below 0" are no buttons: there is no room for 44 pixels, and a tap on a square says the same.
+- **The page of a finished level says "Continue with level N"**, because "Continue" opened a lesson of another level without a warning. On Course the level of the learner has the words "Current level".
+- **The search of the symbols uses the same words and signs as the search of the whole app**: σ, √, "spread" and "slope" find something. A single letter must begin a word.
+- **Letters of 150 % and more on a phone:** an instrument scrolls, its rows wrap and its picture has a fixed height. Only the names inside a picture and in the bottom bar have a largest size, because their places do not grow.
+- **In forced colours the glass is not shown.** It reads the colours of the page, and there they are not ours.
+- **Pages that were black in pictures** came from the tool that takes them: with several tabs at once, half of the pictures were taken before the first drawing, also with the old build. With one tab it was 0 of 66.

@@ -88,6 +88,17 @@
   --color-level-7: light-dark(#1c4fe0, #4f8dff);
   --color-level-8: light-dark(#6a2bdc, #9a5bff);
 
+  /* The light of a level on its pages: the colour of its glass, moved away from the red of a wrong answer (level 0) and from the
+     green of a right one (level 4). */
+  --color-theme-1: light-dark(#b5215c, #ff7fa3);
+  --color-theme-2: light-dark(#d9620a, #ff9440);
+  --color-theme-3: light-dark(#b87c00, #ffc04d);
+  --color-theme-4: light-dark(#a08c22, #ffe39a);
+  --color-theme-5: light-dark(#74901c, #dcec8a);
+  --color-theme-6: light-dark(#1789b8, #8fdcff);
+  --color-theme-7: light-dark(#1c4fe0, #6a9dff);
+  --color-theme-8: light-dark(#6a2bdc, #b48aff);
+
   /* Glass has two colours: the one that shines through, and another one that its edges throw back. */
   --color-flash-1: #2be0c4;
   --color-flash-2: #4a7dff;
@@ -163,16 +174,28 @@
   }
   /* High contrast colours of the device remove backgrounds and shadows, so the state of a control needs a frame of its own. */
   @media (forced-colors: active) {
+    /* The glass reads the colours of the page, and here they are not ours. It keeps its size, because it is still drawn. */
+    .world {
+      visibility: hidden;
+    }
     .button,
-    .lab .icon-button[aria-disabled='true'] {
-  opacity: 0.45;
-}
-.lab-quiet {
+    .lab-quiet,
+    .lab-topic-button,
+    .lab-names button {
       border: 1.5px solid ButtonText;
+    }
+    .level-bar {
+      border: 1px solid CanvasText;
+    }
+    .level-bar > span {
+      background: Highlight;
     }
     .segment:has(:checked),
     .token[aria-pressed='true'],
     .lab-token[aria-pressed='true'],
+    .lab-topic-button[aria-pressed='true'],
+    .lab-names button[aria-pressed='true'],
+    .symbol-tabs button[aria-pressed='true'],
     .lab-token-best {
       forced-color-adjust: none;
       background: Highlight !important;
@@ -490,6 +513,144 @@
   background: var(--color-surface);
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* The light of a level lies on its pages and lessons. Controls keep their own colours. */
+.level-light {
+  display: contents;
+}
+.level-light::before {
+  position: fixed;
+  inset: 0;
+  /* Over the glass, which has a background of its own, as a thin veil. */
+  z-index: -1;
+  background: linear-gradient(color-mix(in oklab, var(--level) 16%, transparent) 4rem, transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+.level-light .player-head,
+.level-light .player-question {
+  background: color-mix(in srgb, var(--level) 16%, var(--color-ground));
+}
+/* A level on the page Course: soft before it starts, brighter with every lesson, and full light at the end. */
+.level-row {
+  display: flex;
+  min-height: 5rem;
+  align-items: center;
+  gap: 0.875rem;
+  border: 1.5px solid color-mix(in oklab, var(--level) calc(40% + 60% * var(--done)), var(--color-line));
+  border-radius: var(--radius-card);
+  corner-shape: bevel;
+  background: linear-gradient(100deg, color-mix(in oklab, var(--level) calc(14% + 16% * var(--done)), var(--color-ground)), color-mix(in oklab, var(--level) 5%, var(--color-ground)) 85%);
+  padding: 0.625rem 0.875rem 0.625rem 0.5rem;
+}
+/* The same sign as for the current unit on the page of a level. Only a finished level glows. */
+.level-row-now {
+  border-width: 3px;
+  border-color: var(--level);
+  padding: calc(0.625rem - 1.5px) calc(0.875rem - 1.5px) calc(0.625rem - 1.5px) calc(0.5rem - 1.5px);
+}
+.level-row-done {
+  background: color-mix(in oklab, var(--level) 32%, var(--color-ground));
+  box-shadow: 0 0 1.25rem color-mix(in oklab, var(--level) 45%, transparent);
+}
+.level-sign {
+  display: grid;
+  width: 3.75rem;
+  height: 3.25rem;
+  flex: none;
+  place-items: center;
+  font-size: 1.375rem;
+  color: color-mix(in oklab, var(--level) 50%, var(--color-muted));
+}
+.level-sign-on {
+  color: color-mix(in oklab, var(--level) 50%, var(--color-ink));
+}
+.level-row-done .level-sign {
+  filter: drop-shadow(0 0 0.5rem var(--level));
+}
+/* How much of a level or a topic is finished. The numbers are written beside it. */
+.level-bar {
+  height: 0.375rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+.level-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--level);
+}
+.topic-card {
+  display: grid;
+  height: 100%;
+  grid-template: auto 1fr / 4.5rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  row-gap: 0.625rem;
+  border: 1.5px solid color-mix(in oklab, var(--level) 38%, var(--color-edge));
+  border-radius: var(--radius-card);
+  corner-shape: bevel;
+  background: color-mix(in oklab, var(--level) 5%, var(--color-surface));
+  padding: 0.875rem;
+}
+.topic-card-now {
+  border-width: 3px;
+  border-color: var(--level);
+  background: color-mix(in oklab, var(--level) 15%, var(--color-surface));
+  padding: calc(0.875rem - 1.5px);
+}
+.topic-picture {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.625rem;
+  corner-shape: bevel;
+  background: color-mix(in oklab, var(--level) 14%, var(--color-ground));
+  padding: 0.5rem;
+  color: color-mix(in oklab, var(--level) 75%, var(--color-ink));
+}
+.level-tag {
+  display: inline-block;
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--level) 30%, var(--color-ground));
+  padding: 0.0625rem 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+/* The categories of the symbols: a row that scrolls on a phone, a list on the left on a wide screen. */
+.symbol-tabs {
+  display: flex;
+  gap: 0.375rem;
+  /* Words for screen readers inside it must scroll along, or they make the page wider. */
+  position: relative;
+  overflow-x: auto;
+  margin-inline: -1.25rem;
+  padding: 0.5rem 1.25rem;
+  scrollbar-width: none;
+}
+.symbol-tabs button {
+  scroll-margin-inline: 1.25rem;
+  display: flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid color-mix(in oklab, var(--level) 45%, var(--color-line));
+  border-radius: 0.75rem;
+  corner-shape: bevel;
+  padding-inline: 0.875rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.symbol-tabs button[aria-pressed='true'] > span {
+  color: inherit;
+}
+.symbol-tabs button[aria-pressed='true'] {
+  border-color: var(--level);
+  background: color-mix(in oklab, var(--level) 28%, var(--color-ground));
+  font-weight: 650;
+}
+.symbol-topic {
+  color: color-mix(in oklab, var(--level) 45%, var(--color-ink));
+}
 .symbol-wall {
   display: grid;
   gap: 0.5rem;
@@ -567,6 +728,27 @@
   }
   .symbol-wall {
     grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  }
+  .symbols {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2rem;
+  }
+  .symbol-topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 0.5rem 2rem;
+  }
+  .symbol-tabs {
+    position: sticky;
+    top: 1rem;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.75rem 0;
+  }
+  .symbol-tabs button {
+    justify-content: space-between;
   }
   /* Today: the formula above, and one line below it with the sentence and the button. */
   .today {
@@ -737,18 +919,161 @@
   flex: 1;
   overflow: hidden;
 }
-.lab-panel {
-  display: grid;
-  gap: 0.375rem;
-  padding-bottom: calc(0.25rem + env(safe-area-inset-bottom));
+/* The explanation. Its height never changes, so that the picture below it stays where the finger is. */
+.lab-about {
+  padding-inline: 1rem;
 }
+.lab-topics {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: -0.375rem;
+}
+.lab-topic-button {
+  position: relative;
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  padding-inline: 0.375rem;
+  font-size: clamp(0.8125rem, 4vw, 0.9375rem);
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+.lab-topic-button[aria-pressed='true'] {
+  font-weight: 650;
+  color: var(--color-ink);
+}
+.lab-topic-button[aria-pressed='true']::after {
+  position: absolute;
+  inset: auto 0.375rem 0.375rem;
+  height: 3px;
+  background: var(--tint);
+  content: '';
+}
+a.lab-topic-button {
+  font-weight: 650;
+  color: var(--color-primary);
+}
+.lab-topic {
+  height: 6.75rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.lab-topic h2 {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.lab-names {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  scrollbar-width: none;
+}
+.lab-names button {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.625rem;
+  corner-shape: bevel;
+  background: var(--color-surface);
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+}
+/* The row cuts off whatever stands out, so the frame of the focus is inside. */
+.lab-names button:focus-visible {
+  outline-offset: -3px;
+}
+.lab-names button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+}
+.lab-names + p {
+  margin-top: 0.125rem;
+}
+/* A formula makes no line taller. */
+.lab-topic .katex {
+  line-height: 0.9;
+}
+@media (max-width: 55.99rem) {
+  .lab-topic,
+  .lab-lesson {
+    display: none;
+  }
+  .lab-about[data-topic='what'] > [data-id='what'],
+  .lab-about[data-topic='task'] > [data-id='task'],
+  .lab-about[data-topic='use'] > [data-id='use'],
+  .lab-about[data-topic='parts'] > [data-id='parts'] {
+    display: block;
+  }
+}
+/* An empty square can be tapped in its middle too. */
+.lab-picture rect[data-part] {
+  pointer-events: all;
+}
+/* The name of a part, in the picture. The finger has more room than the eye sees. */
+.lab-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  /* The picture does not grow with the letters, so its names have a limit. */
+  font-size: min(0.875rem, 18px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.lab-tag span {
+  /* A dotted line here is painted again for every frame of the grid behind it, and costs a quarter of the frames. */
+  border-bottom: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--color-ground) 72%, transparent);
+  padding: 0.125rem 0.25rem;
+}
+.lab-key {
+  position: absolute;
+  top: 0;
+  display: grid;
+}
+.lab-key span {
+  display: flex;
+  height: 1.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: min(0.875rem, 18px);
+}
+.lab-now {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+/* Room for the longest result: if it grew during a drag, the picture would move under the finger. */
 .lab-says {
-  min-height: 6rem;
-  padding: 0.625rem 1rem 0;
-  line-height: 1.35;
+  height: 6rem;
+  padding: 0.5rem 1rem 0;
+  line-height: 1.3;
 }
 .lab-says p + p {
-  margin-top: 0.25rem;
+  margin-top: 0.125rem;
+}
+/* A matrix is as tall as the words beside it. */
+.lab-says:has(.mtable) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0;
+}
+.lab-exact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 0.75rem;
+  padding-inline: 0.75rem;
 }
 .lab-controls {
   display: flex;
@@ -763,17 +1088,16 @@
 .lab-controls:empty {
   display: none;
 }
-.lab-bar {
-  display: flex;
-  justify-content: space-between;
-  padding-inline: 0.5rem;
-}
 .lab-quiet {
   min-height: 2.75rem;
+  margin-left: auto;
   padding-inline: 0.5rem;
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-primary);
+}
+.lab .icon-button[aria-disabled='true'] {
+  opacity: 0.45;
 }
 .lab-tile {
   display: flex;
@@ -824,7 +1148,6 @@
 }
 .lab-part {
   font-size: 14px;
-  fill: var(--color-ink);
 }
 .lab-line {
   fill: none;
@@ -861,8 +1184,8 @@
 .lab-from-left {
   animation: from-left 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
-/* A phone on its side, or a page at 200 %: the picture keeps its height, and the page scrolls. */
-@media (max-height: 30rem) {
+/* A very small phone, a phone on its side, or large letters: the picture keeps its height, and the page scrolls. */
+@media (max-height: 39rem) and (max-width: 55.99rem), (max-width: 21.5rem) {
   .lab {
     overflow-y: auto;
   }
@@ -870,41 +1193,137 @@
     flex: none;
   }
   .lab-picture {
-    height: 20rem;
+    height: 336px;
     flex: none;
+  }
+}
+/* Letters of 150 % and more on a phone: a long word breaks before the page becomes wider than the screen. */
+@media (max-width: 17rem) {
+  main {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .lab-says {
+    flex-wrap: wrap;
+  }
+  .level-sign {
+    display: none;
+  }
+  .player-foot .button {
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+}
+/* Large letters need more lines. The picture may move here, because the page scrolls anyway. */
+@media (max-width: 21.5rem) {
+  .lab-topic {
+    height: auto;
+    min-height: 6.75rem;
+    padding-bottom: 0.5rem;
+  }
+  .lab-says {
+    height: auto;
+    min-height: 6rem;
+  }
+  .lab-head,
+  .lab-topics,
+  .lab-controls {
+    flex-wrap: wrap;
   }
 }
 /* On a wide screen the words stand beside the picture. */
 @media (min-width: 56rem) {
-  .lab-main {
-    flex-direction: row;
+  /* The picture and its result on the left, everything about it on the right. */
+  .lab {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 27rem;
   }
-  .lab-picture {
-    flex: 1;
-    overflow: visible;
+  .lab-main {
+    display: grid;
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template: 3.25rem minmax(0, 1fr) auto / subgrid;
   }
   .lab-head {
     z-index: 1;
+    grid-area: 1 / 1;
   }
-  /* A soft shade, so that no line of a grid runs through the title. */
-  .lab-head::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0 auto auto 0;
-    width: 24rem;
-    height: 7rem;
-    background: radial-gradient(farthest-side at 0 0, var(--color-ground) 45%, transparent);
-    content: '';
-    pointer-events: none;
+  .lab-picture {
+    grid-area: 2 / 1;
   }
-  .lab-panel {
-    z-index: 1;
-    width: 26rem;
-    align-content: center;
+  .lab-now {
+    grid-area: 3 / 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.5rem 1.5rem 1rem;
+  }
+  .lab-says {
+    height: 4.25rem;
+    padding: 0;
+  }
+  .lab-controls {
+    min-width: 18rem;
+    justify-content: flex-end;
+    padding: 0;
+  }
+  .lab-exact {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  }
+  .lab-about {
+    display: flex;
+    grid-area: 1 / 2 / -1 / 3;
+    flex-direction: column;
     gap: 1.25rem;
-    margin-top: calc(-3.25rem - env(safe-area-inset-top));
-    padding: 0 1rem 0 4rem;
-    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--color-ground) 92%, transparent) 4rem);
+    overflow-y: auto;
+    background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+    padding: 1.5rem;
+  }
+  .lab-topics {
+    display: none;
+  }
+  .lab-topic {
+    height: auto;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  .lab-topic h2 {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-bottom: 0.25rem;
+    clip-path: none;
+    font-size: 1rem;
+    font-weight: 650;
+    color: color-mix(in oklab, var(--tint), var(--color-ink) 45%);
+  }
+  .lab-topic[data-id='what'] {
+    font-size: 1.25rem;
+  }
+  .lab-topic [data-testid='lab-part'] {
+    min-height: 6.5rem;
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+  }
+  .lab-names {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+  }
+  .lab-names button {
+    background: var(--color-ground);
+  }
+  .lab-lesson {
+    margin-top: auto;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 56rem) and (max-width: 79.99rem) {
+  .lab-now {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-controls {
+    justify-content: flex-start;
   }
 }
 @keyframes halo {

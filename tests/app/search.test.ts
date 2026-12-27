@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { curriculum } from '../../src/services/content.ts';
-import { find } from '../../src/services/search.ts';
+import { find, findSymbols } from '../../src/services/search.ts';
 
 const names = (words: string) => find(curriculum, words).map(({ kind, name }) => `${kind}: ${name}`);
 
@@ -16,6 +16,15 @@ test('a sign that is typed or pasted finds its symbol', () => {
   const missing = ['=', '+', '-', '−', '<', '≤', '√', '∑', 'Σ', '≈', '∇', '∂', '∈', '∞', '·', '×', 'α', 'β', 'Δ', 'ε', 'η', 'θ', 'μ', 'σ', '⊙'].filter(sign => !find(curriculum, sign).some(({ kind }) => kind === 'Symbol'));
   expect(missing).toEqual([]);
   expect(find(curriculum, '=')[0]!.name).toBe('equals sign');
+});
+
+test('the symbols page finds a sign, and the words that the Lab uses', () => {
+  const symbols = (words: string) => findSymbols(curriculum, words).map(({ id }) => id as string);
+  for (const [words, id] of [['σ', 'deviation'], ['μ', 'mean'], ['√', 'root'], ['∝', 'proportional'], ['spread', 'deviation'], ['average', 'mean'], ['slope', 'derivative']])
+    expect(symbols(words!), words).toContain(`symbol.${id}`);
+  // One letter begins a word.
+  expect(symbols('u').length).toBeLessThan(20);
+  expect(symbols('zzzz')).toEqual([]);
 });
 
 test('nothing is invented, and every hit leads to an address of the app', () => {

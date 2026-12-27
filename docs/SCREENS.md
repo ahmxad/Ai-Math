@@ -20,20 +20,20 @@ Each page has one main thing, set in bold.
 
 | Page | Main thing | States |
 |---|---|---|
-| Today `/` | **The formula and one button** | New: *Start*, then from the beginning or the placement test. Returning: "Welcome back", *Continue* with the lesson. Everything finished |
+| Today `/` | **The formula and one button** | New: *Start*, then from the beginning or the placement test. Returning: "Welcome back", *Continue*, with the name of the lesson for screen readers only. Everything finished |
 | The large formula `/formula` | **The formula** | My progress; finished. A tap on a part names it and leads to its level |
-| Course `/course` | **The formula and the eight levels** | Below: *Show finished formula*, Goal, Map of ideas, All lessons |
-| Level, unit, lesson `/course/…` | **What is inside, and what it is for** | Lessons: finished, started, optional, open, next. A lesson page shows what it is based on and what it leads to |
+| Course `/course` | **The formula and the eight levels** | Each level in its own colour: soft before the start, stronger in progress, bright when finished. Below: *Show finished formula*, Goal, Map of ideas, All lessons |
+| Level, unit, lesson `/course/…` | **What is inside, and what it is for** | A level: one button, *Start* or *Continue*, a card with a picture and progress for each unit, the current one marked, and a quiet link to the next level. Lessons: finished, started, optional, open, next. A lesson page shows what it is based on and what it leads to |
 | Goal `/course/goals` | **How many lessons are left**, *Continue* | No goal: a choice of six papers or the whole course. With a goal: its lessons behind one tap. Goal reached |
 | Map of ideas `/course/map/…` | **One idea**, *Open lesson* | Based on, leads to. A hint when an earlier lesson is not finished |
 | All lessons `/course/list` | **The list** | Levels open and close |
 | Practice `/practice` | **The number of questions due**, *Start review* | None due: *Continue course*. Below: My mistakes, Placement test, *Practice by topic* with the units of each level |
 | Topic `/practice/topic/…` | **Five questions about one unit** | Full screen. From finished lessons, or from all when none is finished. Finished: five more |
 | My mistakes `/practice/mistakes` | *Repeat 5 questions* | Empty. Each entry: the question, my answer, why it was wrong, *Try again*. More than ten: *Show more*. Older entries have no answer |
-| Lab `/lab` | **Eight small pictures** | Vectors, matrices, slopes, gradient descent, distributions, softmax, attention, mini transformer |
-| Instrument `/lab/…` | **The picture, moved by hand** | Full screen. Moves by itself until the first touch; moved; playing. *Numbers* opens minus and plus, *How it works* a sheet with the lesson. A swipe or the arrows go to the next one |
+| Lab `/lab` | **Eight small pictures in four groups** | Arrows and tables: vectors, matrices. Slopes and valleys: slopes, gradient descent. Probability: distributions, softmax. Language models: attention, mini transformer. One line for each |
+| Instrument `/lab/…` | **The picture, moved by hand** | Full screen. Moves by itself until the first touch; moved; playing. *What it is*, *Try this*, *In AI*, *Parts* and the lesson: tabs on a phone, a panel at the side on a laptop. A tap on a part of the picture explains it, and the row of part names stays. *Numbers* opens minus and plus. A swipe or the arrows go to the next one |
 | Bookmarks `/bookmarks` | **Marked lessons and symbols** | None yet; the newest first |
-| Symbols `/symbols` | **The wall of 104 symbols** | By level; search with and without results; a sheet with one symbol |
+| Symbols `/symbols` | **104 symbols** | One tab for each level and one for more, grouped by unit, the last one is remembered; search in all tabs by name, sign or look, with and without results; a sheet with one symbol |
 | Summaries `/book`, `/book/…` | **Eight levels**, then all summaries of one | |
 | Papers `/papers` | **The six papers** | |
 | Progress `/progress` | **Lessons finished, and "You can now"** | New: what will appear here. Badges: earned; next ones behind one tap. Days in a row only from 2 on |

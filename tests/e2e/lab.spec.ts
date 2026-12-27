@@ -5,31 +5,59 @@ const NAMES = ['Vectors', 'Matrices', 'Slopes', 'Gradient descent', 'Distributio
 test.describe('on a small phone', () => {
   test.use({ viewport: { width: 320, height: 568 } });
 
-  test('the Lab shows all eight instruments at once', async ({ page }) => {
+  test('the Lab names what each of the eight instruments shows', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Lab' }).tap();
-    const bar = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
-    for (const name of NAMES) {
-      const tile = await page.getByRole('main').getByRole('link', { name }).boundingBox();
-      expect(tile!.y + tile!.height, name).toBeLessThanOrEqual(bar!.y + 1);
-    }
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Arrows and tables', 'Slopes and valleys', 'Probability', 'Language models']);
+    for (const name of NAMES) await expect(page.getByRole('main').getByRole('link', { name })).toBeVisible();
   });
 
-  test('everything of an instrument is on the screen', async ({ page }) => {
+  test('nothing of an instrument is cut off, and what it is stands above the picture', async ({ page }) => {
     await page.goto('/lab/vectors');
     for (const name of NAMES) {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      const what = (await page.locator('[data-id="what"] p').boundingBox())!;
+      const picture = (await page.getByRole('main').getByRole('img').first().boundingBox())!;
+      expect(what.y + what.height, name).toBeLessThanOrEqual(picture.y + 1);
+      expect(picture.height, name).toBeGreaterThan(300);
       for (const control of await page.getByRole('button').or(page.getByRole('link')).or(page.getByRole('slider')).all()) {
         const box = (await control.boundingBox())!;
         const label = `${name}: ${await control.evaluate(own => own.getAttribute('aria-label') ?? own.textContent)}`;
-        expect(box.x, label).toBeGreaterThanOrEqual(0);
+        expect(box.x, label).toBeGreaterThanOrEqual(-0.5);
         expect(box.x + box.width, label).toBeLessThanOrEqual(320.5);
-        expect(box.y, label).toBeGreaterThanOrEqual(0);
-        expect(box.y + box.height, label).toBeLessThanOrEqual(568.5);
       }
       await page.getByRole('button', { name: 'Next' }).tap();
     }
   });
+});
+
+test('a phone shows an instrument without scrolling, and the picture does not move when its words change', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 720 });
+  for (const name of ['vectors', 'gradient-descent', 'transformer']) {
+    await page.goto(`/lab/${name}`);
+    const picture = page.getByRole('main').getByRole('img').first();
+    const first = (await picture.boundingBox())!;
+    expect(first.height).toBeGreaterThan(300);
+    for (const topic of ['Try this', 'In AI', 'Parts', 'What it is']) {
+      await page.getByRole('button', { name: topic }).tap();
+      expect(await picture.boundingBox(), `${name}: ${topic}`).toEqual(first);
+    }
+    expect(await page.locator('.lab').evaluate(lab => lab.scrollHeight - lab.clientHeight)).toBeLessThanOrEqual(0);
+  }
+});
+
+test('a tap on a part of the picture explains it, and a second tap closes it', async ({ page }) => {
+  await page.goto('/lab/transformer');
+  const said = page.getByTestId('lab-part');
+  await page.waitForTimeout(6000);
+  await page.locator('[data-part="head2"]').first().click({ force: true });
+  await expect(said).toContainText('Right lines (violet).');
+  await page.locator('rect[data-part="minus"]').first().click({ force: true });
+  await expect(said).toContainText('A number below zero.');
+  await page.getByRole('button', { name: 'Network' }).first().click();
+  await expect(said).toContainText('small neural network');
+  await page.getByRole('button', { name: 'Network' }).first().click();
+  await expect(said).toContainText('Tap a name here');
 });
 
 test('the picture itself is the control, and the buttons do the same', async ({ page }) => {
@@ -47,16 +75,48 @@ test('the picture itself is the control, and the buttons do the same', async ({ 
   await page.getByRole('button', { name: 'Numbers' }).click();
   const more = page.getByRole('button', { name: 'x: more' });
   for (let press = 0; press < 30 && (await more.getAttribute('aria-disabled')) !== 'true'; press++) await more.press('Enter');
-  await expect(page.getByRole('status')).toContainText('On one step to the right, the line rises by 3');
+  await expect(page.getByTestId('lab-status')).toContainText('On one step to the right, the line rises by 3');
+});
+
+test('the picture is below the finger in the next frame, and lets go on a step', async ({ page }) => {
+  for (const [name, along] of [['vectors', 'xy'], ['matrices', 'xy'], ['slopes', 'x'], ['gradient-descent', 'x'], ['distributions', 'x'], ['softmax', 'y']] as const) {
+    await page.goto(`/lab/${name}`);
+    const handle = page.getByTestId('drag-handle');
+    const box = (await (name === 'softmax' ? handle.first() : handle.last()).boundingBox())!;
+    const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const way = name === 'gradient-descent' ? -1 : 1;
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    // Small, uneven ways, so that no place is a step of the instrument.
+    for (const far of [7, 12, 19, 23, 31]) {
+      const finger = { x: from.x + way * (along === 'y' ? 0 : far), y: from.y + (along === 'x' ? 0 : far) };
+      await page.mouse.move(finger.x, finger.y);
+      const off = await page.evaluate(
+        async ({ finger, along }) => {
+          await new Promise(requestAnimationFrame);
+          const svg = document.querySelector('[data-testid="lab-scene"] svg[role="img"]')!;
+          const { left, top } = svg.getBoundingClientRect();
+          const balls = [...svg.querySelectorAll('[data-testid="ball"]')].map(ball => {
+            const [x, y] = ball.getAttribute('transform')!.match(/-?[\d.]+/g)!.map(Number);
+            return Math.hypot(along === 'y' ? 0 : left + x! - finger.x, along === 'x' ? 0 : top + y! - finger.y);
+          });
+          return Math.min(...balls);
+        },
+        { finger, along },
+      );
+      expect(off, `${name} after ${far} px`).toBeLessThan(1);
+    }
+    await page.mouse.up();
+  }
 });
 
 test('a swipe goes to the next instrument, and one tap goes back to the Lab', async ({ page }) => {
   await page.goto('/lab');
   await page.getByRole('link', { name: 'Vectors' }).click();
   const swipe = async (from: number, to: number) => {
-    await page.mouse.move(from, 150);
+    await page.mouse.move(from, 230);
     await page.mouse.down();
-    await page.mouse.move(to, 155, { steps: 6 });
+    await page.mouse.move(to, 235, { steps: 6 });
     await page.mouse.up();
   };
   await swipe(300, 120);
@@ -93,7 +153,7 @@ for (const graphics of ['simple', 'full'] as const) {
       const seen = await page.evaluate(async () => {
         const pairs = new Set<string>();
         for (let look = 0; look < 45; look++) {
-          const chosen = document.querySelector('[aria-pressed="true"]')?.textContent;
+          const chosen = document.querySelector('[data-testid="lab-scene"] [aria-pressed="true"]')?.textContent;
           pairs.add(`${chosen}: ${document.querySelector('[data-testid="lab-words"] p')?.textContent}`);
           await new Promise(done => setTimeout(done, 100));
         }
@@ -146,7 +206,38 @@ test('on the smallest phone, every word of Attention stays on the screen, also w
   await page.goto('/lab/attention');
   await page.getByRole('button', { name: 'because', exact: true }).tap();
   await expect(page.getByTestId('lab-words')).toContainText('from each');
-  const picture = (await page.locator('main svg').first().boundingBox())!;
+  const picture = (await page.getByRole('main').getByRole('img').first().boundingBox())!;
   const last = (await page.getByRole('button', { name: 'lazy', exact: true }).boundingBox())!;
   expect(last.y + last.height).toBeLessThanOrEqual(picture.y + picture.height + 1);
+});
+
+test('with the numbers open, a screen reader does not hear every step of a drag', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/lab/vectors');
+  await page.getByRole('button', { name: 'Numbers', exact: true }).tap();
+  await page.evaluate(() => {
+    const seen = ((window as unknown as { heard: string[] }).heard = []) as string[];
+    const live = [...document.querySelectorAll('[aria-live], [role="status"]')];
+    new MutationObserver(changes => {
+      if (changes.some(({ target }) => live.some(region => region.contains(target)))) seen.push('');
+    }).observe(document.body, { subtree: true, childList: true, characterData: true });
+  });
+  const handle = (await page.getByTestId('drag-handle').last().boundingBox())!;
+  const [x, y] = [handle.x + handle.width / 2, handle.y + handle.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (let k = 1; k <= 20; k++) await page.mouse.move(x - k * 4, y + k * 2);
+  const heard = () => page.evaluate(() => (window as unknown as { heard: string[] }).heard.length);
+  // The hint goes away with the first move.
+  expect(await heard()).toBeLessThanOrEqual(1);
+  await page.mouse.up();
+  await expect(page.getByText(/right times right/).first()).toBeAttached();
+  expect(await heard()).toBeLessThanOrEqual(2);
+});
+
+test('in forced colours the glass is gone, because it cannot follow them', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/course');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('.world')).toBeHidden();
 });

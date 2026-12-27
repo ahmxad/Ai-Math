@@ -229,6 +229,7 @@ test('a lesson that cannot be loaded says so, and can be tried again', async () 
   renderApp('/lesson/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
   expect(document.body.textContent).toContain('Loading lesson');
   await expect.poll(() => text('h1')).toBe('Lesson not available');
+  expect(document.querySelectorAll('main')).toHaveLength(1);
   isOnline = true;
   click('Try again');
   await expect.poll(() => text('h1')).toBe('Fixture prompt.');

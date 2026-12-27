@@ -120,10 +120,12 @@ export function StepFrame(props: StepFrameProps) {
         <h1
           ref={heading}
           tabindex="-1"
+          // Which question of how many, for whoever hears the page. The page around the step writes it.
+          aria-describedby="position"
           class={[
             props.question ? 'text-xl' : 'mb-1 text-2xl',
             '-mx-5 px-5 pb-3',
-            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 bg-ground': grade()?.correct === false },
+            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 player-question bg-ground shadow-[0_1px_0_var(--color-line)]': grade()?.correct === false },
           ]}
         >
           <RichText text={props.step.prompt} />
@@ -274,9 +276,13 @@ function Feedback(props: {
 function Hint(props: { readonly feedback: MistakeFeedback }) {
   return (
     <>
-      <p class="mt-3">
-        <RichText text={props.feedback.misconception} />
-      </p>
+      <Show when={props.feedback.misconception}>
+        {reason => (
+          <p class="mt-3">
+            <RichText text={reason()} />
+          </p>
+        )}
+      </Show>
       <p class="mt-3">
         <strong>Hint:</strong> <RichText text={props.feedback.hint} />
       </p>

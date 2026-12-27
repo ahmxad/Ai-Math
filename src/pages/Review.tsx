@@ -173,7 +173,7 @@ function Round(props: {
       >
         {item => (
           <>
-            <p class="px-5 pt-2 text-base text-muted">
+            <p id="position" class="px-5 pt-2 text-base text-muted">
               Question {answered().length + 1} of {total()}: {item.lesson.metadata.title}
             </p>
             <LessonLoader id={item.lesson.id}>

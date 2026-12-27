@@ -162,8 +162,8 @@ course or website. State in the app that it was made with AI assistance.
 
 ## F. Stages
 
-The stages are in [PLAN.md](PLAN.md). Work on one branch per stage or level, and merge into local `main`
-only when all checks pass. In stage 5 the stops are after 5B, 5C and 5E. After the report of any other stage or level, **stop and wait**: start the next one, also its
+The stages are in [PLAN.md](PLAN.md). There is `main` and at most one working branch, for one stage or level. After the user
+approves a stage, merge it into `main`, push `main`, and delete its branch, here and on GitHub. Merge only when all checks pass. In stage 5 the stops are after 5B, 5C and 5E. After the report of any other stage or level, **stop and wait**: start the next one, also its
 branch or preparations, only when the user approves it. Inside an approved one, do not wait. Never start a level
 while the one before it fails the lesson gate: a level is finished only when every row of the gate in
 [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md) is done for every lesson. Feedback from the user takes priority over everything.
@@ -187,7 +187,7 @@ are not obvious in `docs/DECISIONS.md`.
 **Allowed without asking:** safe terminal commands, project-local dependencies, local commits and
 branches, merging into local `main`, tests and builds, fixing defects, editing any file in the repo.
 
-**Never without explicit approval:** starting the next stage or level, pushing, deploying, changing GitHub settings, deleting user
+**Never without explicit approval:** starting the next stage or level, pushing (the approval of a stage includes pushing `main`), deploying, changing GitHub settings, deleting user
 files, deleting a branch or worktree with unmerged or uncommitted work, rewriting history (amend,
 rebase, squash, `reset --hard`, force-push), or `clean -fd`.
 

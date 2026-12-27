@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import map from '../../src/content/course-map.json' with { type: 'json' };
 import type { CourseMap, LessonId } from '../../src/contracts/curriculum.ts';
+import { TOPICS } from '../../src/components/TopicPicture.tsx';
 import { curriculum } from '../../src/services/content.ts';
 import { pathTo, restsOn } from '../../src/services/course-map.ts';
 
@@ -32,4 +33,9 @@ test('a unit has four to eight lessons', () => {
     expect(lessonIds.length).toBeGreaterThanOrEqual(4);
     expect(lessonIds.length).toBeLessThanOrEqual(8);
   }
+});
+
+test('every unit has a picture of its own', () => {
+  expect(Object.keys(TOPICS).sort()).toEqual(course.parts.map(({ id }) => id).sort());
+  expect(new Set(Object.values(TOPICS).map(([lines]) => lines)).size).toBe(course.parts.length);
 });

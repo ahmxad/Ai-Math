@@ -5,7 +5,8 @@ subagent produces. The user talks only to this session.
 
 ## Branches
 
-- One branch per stage or level, in the original checkout: `stage-1`, `level-0`. No worktrees.
+- `main` and at most one working branch, for one stage or level, in the original checkout: `stage-1`, `level-0`. No worktrees. After the user
+  approves the stage: merge, push `main`, and delete the branch, here and on GitHub.
 - Merge into local `main` with `git merge --no-ff` when the full `npm run check` and `npm run test:e2e`
   pass on the phone (on the laptop if it is not connected) and `npm run verify:lean` on the laptop, all on the branch. Before a commit, only the relevant
   checks. Never squash. Then run both again only if `main` had moved.

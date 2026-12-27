@@ -112,7 +112,7 @@ test('without a placement test its page and its links are gone', () => {
 
 test('a skipped lesson says so, and can still be opened', () => {
   renderApp('/', startAt(empty, dots!.nodeId, now));
-  expect(main()).toContain('ContinueFixture dots');
+  expect(main()).toContain('Continue: Fixture dots');
   document.body.innerHTML = '';
   renderApp('/course/list', startAt(empty, dots!.nodeId, now));
   const [first] = document.querySelectorAll('main li a');
@@ -168,7 +168,7 @@ test('the progress page: points, days and badges, and nothing about a row of day
 });
 
 test('the install guide has both kinds of phone', () => {
-  window.matchMedia = () => ({ matches: false }) as MediaQueryList; // jsdom has none.
+  window.matchMedia = () => Object.assign(new EventTarget(), { matches: false }) as MediaQueryList; // jsdom has none.
   renderApp('/install');
   expect(main()).toContain('iPhone and iPad');
   expect(main()).toContain('Android');

@@ -5,12 +5,13 @@ import { FinishedFormula } from '../components/FinishedFormula.tsx';
 import { Icon, levelIcon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { LessonRow } from '../components/LessonRow.tsx';
-import { LevelSign } from '../components/LevelSign.tsx';
+import { LevelBar, levelColour, LevelLight, LevelSign } from '../components/LevelSign.tsx';
 import { RichText } from '../components/RichText.tsx';
 import { Row } from '../components/Row.tsx';
 import { Stage } from '../components/Stage.tsx';
 import { SymbolChips } from '../components/SymbolDecoder.tsx';
 import { Title } from '../components/Title.tsx';
+import { TopicPicture } from '../components/TopicPicture.tsx';
 import type { CoursePart, Lesson, LessonId } from '../contracts/curriculum.ts';
 import type { CurriculumUnit, LessonInfo } from '../services/content.ts';
 import { formulaPart } from '../services/formula.ts';
@@ -61,27 +62,39 @@ export function Course() {
         <p class="text-base text-muted">{count(progress(), lessons)} finished</p>
       </div>
       <p class="mt-1 text-base text-muted">Each level covers one part of the formula. Tap a part to open its level.</p>
-      <ol class="mt-4 grid gap-px md:grid-cols-2 md:gap-x-10 xl:grid-cols-4 xl:gap-x-6">
+      <ol class="mt-4 grid gap-2.5 md:grid-cols-2 md:gap-4 xl:grid-cols-4">
         <For each={units}>
-          {(level, index) => (
-            <li>
-              <a href={links.level(level.unit.id)} class="flex min-h-16 items-center gap-4 rounded-card py-2">
-                <LevelSign unitId={level.unit.id} index={index()} isOn={doneIn(progress(), level) > 0} />
-                <span class="flex-1 leading-snug">
-                  <span class={{ 'font-bold': next()?.unitId === level.unit.id }}>{level.unit.metadata.title}</span>
-                  <span class="block text-base text-muted">
-                    <Show when={doneIn(progress(), level) === level.lessons.length} fallback={`Level ${index()}, ${count(progress(), level.lessons)}`}>
-                      <span class="flex items-center gap-1 text-right-ink">
-                        <Icon name="check" /> Level {index()}, all {level.lessons.length} lessons
-                      </span>
-                    </Show>
-                    <Show when={next()?.unitId === level.unit.id}>, current</Show>
+          {(level, index) => {
+            const done = () => doneIn(progress(), level);
+            const isFull = () => done() === level.lessons.length;
+            const isNow = () => next()?.unitId === level.unit.id;
+            return (
+              <li class="grid">
+                <a href={links.level(level.unit.id)} class={['level-row', { 'level-row-done': isFull(), 'level-row-now': isNow() }]} style={{ ...levelColour(index()), '--done': `${done() / level.lessons.length}` }}>
+                  <LevelSign unitId={level.unit.id} index={index()} isOn={done() > 0} />
+                  <span class="min-w-0 flex-1 leading-snug">
+                    <span class="block text-base">
+                      Level {index()}
+                      <Show when={isNow()}>
+                        {' '}
+                        <span class="level-tag">Current level</span>
+                      </Show>
+                    </span>
+                    <span class={['block', { 'font-bold': isNow() }]}>{level.unit.metadata.title}</span>
+                    <span class="flex items-center gap-1 text-base">
+                      <Show when={isFull()} fallback={count(progress(), level.lessons)}>
+                        <Icon name="check" /> All {level.lessons.length} lessons
+                      </Show>
+                    </span>
+                    <span class="mt-1 block">
+                      <LevelBar share={done() / level.lessons.length} />
+                    </span>
                   </span>
-                </span>
-                <Icon name="right" />
-              </a>
-            </li>
-          )}
+                  <Icon name="right" />
+                </a>
+              </li>
+            );
+          }}
         </For>
       </ol>
       <div class="mt-6 grid max-w-xl gap-3">
@@ -114,11 +127,13 @@ export function Level() {
   );
 }
 function OneLevel(props: { readonly level: CurriculumUnit }) {
-  const { units, progress, next, partOf, partsOf, lessonsOf } = useCourse();
+  const { units, map, progress, next, partOf, partsOf, lessonsOf } = useCourse();
   const navigate = useNavigate();
   const index = () => units.indexOf(props.level);
+  /** The lesson of this level that comes next, also when the course goes on in another level. */
+  const own = createMemo(() => nextLesson(progress(), { lessons: props.level.lessons, map }));
   return (
-    <>
+    <LevelLight unitId={props.level.unit.id}>
       <Title page={props.level.unit.metadata.title} />
       <Stage
         class="-mx-5 h-[38svh] min-h-48 md:mx-0"
@@ -142,45 +157,63 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
           </p>
         )}
       </Show>
-      <ol class="mt-5 grid gap-px md:grid-cols-2 md:gap-x-10 xl:grid-cols-3">
+      <Show when={own() ?? next()}>
+        {lesson => (
+          <a href={links.lesson(lesson())} class="button mt-4 w-full max-w-md">
+            <span>
+              {own() ? (progress().nodes[lesson().nodeId] || doneIn(progress(), props.level) > 0 ? 'Continue' : 'Start') : `Continue with level ${units.findIndex(({ unit }) => unit.id === lesson().unitId)}`}
+              <span class="sr-only">: {lesson().metadata.title}</span>
+            </span>
+          </a>
+        )}
+      </Show>
+      <ol class="mt-5 grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
         <For each={partsOf(props.level)}>
-          {part => (
-            <li>
-              <a href={links.part(part)} class="flex min-h-16 items-center gap-4 py-2">
-                <span class="flex-1 leading-snug">
-                  <span class={{ 'font-bold': part.lessonIds.some(id => id === next()?.id) }}>{part.title}</span>
-                  <span class="block text-base text-muted">
-                    <span class="block">{part.about}</span>
-                    <Show when={doneIn(progress(), { lessons: lessonsOf(part) }) === part.lessonIds.length} fallback={count(progress(), lessonsOf(part))}>
-                      <span class="flex items-center gap-1 text-right-ink">
-                        <Icon name="check" /> All {part.lessonIds.length} lessons
-                      </span>
+          {part => {
+            const done = () => doneIn(progress(), { lessons: lessonsOf(part) });
+            const isNow = () => part.lessonIds.some(id => id === next()?.id);
+            return (
+              <li>
+                <a href={links.part(part)} class={['topic-card', { 'topic-card-now': isNow() }]}>
+                  <TopicPicture part={part} />
+                  <span class="leading-snug">
+                    <Show when={isNow()}>
+                      <span class="level-tag mb-1">Current unit</span>
                     </Show>
+                    <span class={['block', isNow() ? 'font-bold' : 'font-semibold']}>{part.title}</span>
+                    <span class="block text-base text-muted">{part.about}</span>
                   </span>
-                </span>
-                <Icon name="right" />
-              </a>
-            </li>
-          )}
+                  <span class="col-span-2 self-end text-base">
+                    <LevelBar share={done() / part.lessonIds.length} />
+                    <span class="mt-1.5 flex items-center gap-1">
+                      <Show when={done() === part.lessonIds.length} fallback={count(progress(), lessonsOf(part))}>
+                        <Icon name="check" /> All {part.lessonIds.length} lessons
+                      </Show>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          }}
         </For>
       </ol>
-      <nav aria-label="Levels" class="mt-6 flex justify-between gap-3">
+      <nav aria-label="Levels" class="mt-5 flex justify-between gap-3 text-base text-muted">
         <Show when={units[index() - 1]} fallback={<span />}>
           {before => (
-            <a href={links.level(before().unit.id)} class="button button-quiet">
+            <a href={links.level(before().unit.id)} class="flex min-h-11 items-center gap-1 pr-3">
               <Icon name="back" /> Level {index() - 1}
             </a>
           )}
         </Show>
         <Show when={units[index() + 1]}>
           {after => (
-            <a href={links.level(after().unit.id)} class="button button-quiet">
+            <a href={links.level(after().unit.id)} class="flex min-h-11 items-center gap-1 pl-3">
               Level {index() + 1} <Icon name="right" />
             </a>
           )}
         </Show>
       </nav>
-    </>
+    </LevelLight>
   );
 }
 
@@ -200,7 +233,7 @@ function OnePart(props: { readonly part: CoursePart }) {
   const navigate = useNavigate();
   const own = () => lessonsOf(props.part);
   return (
-    <>
+    <LevelLight unitId={props.part.unitId}>
       <Title page={props.part.title} />
       <Stage
         class="-mx-5 h-[36svh] min-h-44 md:mx-0"
@@ -218,7 +251,7 @@ function OnePart(props: { readonly part: CoursePart }) {
       <ol class="mt-4 divide-y divide-line md:grid md:grid-cols-2 md:gap-x-10 md:divide-y-0">
         <For each={own()}>{lesson => <LessonRow lesson={lesson} href={links.about(props.part, lesson)} isNext={next() === lesson} />}</For>
       </ol>
-    </>
+    </LevelLight>
   );
 }
 
@@ -256,7 +289,7 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
   const needs = () => named(map.needs[props.info.id] ?? []);
   const opens = () => lessons.filter(({ id }) => map.needs[id]?.includes(props.info.id));
   return (
-    <>
+    <LevelLight unitId={props.part.unitId}>
       <Title page={props.info.metadata.title} />
       <div class="split">
         <Stage
@@ -277,7 +310,7 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
           <a href={links.lesson(props.info)} class="button mt-4">
             {isDone(progress(), props.info) ? 'Repeat lesson' : progress().nodes[props.info.nodeId] ? 'Continue' : 'Start lesson'}
           </a>
-          <LessonLoader id={props.info.id}>
+          <LessonLoader id={props.info.id} isInMain>
             {lesson => {
               /** How many pieces are lit. */
               const lit = () => (isDone(progress(), lesson) ? lesson.steps.length : resumeIndex(progress(), lesson));
@@ -359,7 +392,7 @@ function AboutLesson(props: { readonly part: CoursePart; readonly info: LessonIn
           </LessonLoader>
         </div>
       </div>
-    </>
+    </LevelLight>
   );
 }
 

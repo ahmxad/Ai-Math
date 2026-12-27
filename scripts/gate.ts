@@ -82,7 +82,7 @@ function equationLines({ visual }: LessonStep): string[] {
 }
 
 const say = ({ explanation, misconception, hint }: MistakeFeedback) =>
-  `${explanation} ${misconception} Hint: ${hint}`;
+  [explanation, misconception, `Hint: ${hint}`].filter(Boolean).join(' ');
 
 /** What the app says after an answer. */
 function feedbackLines(step: LessonStep): string[] {

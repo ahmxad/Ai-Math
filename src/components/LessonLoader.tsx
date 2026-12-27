@@ -1,13 +1,24 @@
-import { createMemo, Errored, Loading, onSettled, useContext } from 'solid-js';
-import type { JSX } from '@solidjs/web';
+import { createMemo, Errored, Loading, onSettled, Show, useContext } from 'solid-js';
+import { dynamic, type JSX } from '@solidjs/web';
 import type { Lesson, LessonId } from '../contracts/curriculum.ts';
 import { links } from '../services/links.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 
 /** Reads a lesson and hands it on. Says so while that takes time, and when it is not on this device. */
-export function LessonLoader(props: { readonly id: LessonId; readonly children: (lesson: Lesson) => JSX.Element }) {
+export function LessonLoader(props: {
+  readonly id: LessonId;
+  /** On a page inside the frame, which is a `main` already. */
+  readonly isInMain?: boolean;
+  readonly children: (lesson: Lesson) => JSX.Element;
+}) {
   return (
-    <Errored fallback={(_, retry) => <Unavailable onRetry={retry} />}>
+    <Errored
+      fallback={(_, retry) => (
+        <Show when={props.isInMain} fallback={<main><Unavailable onRetry={retry} /></main>}>
+          <Unavailable isInMain onRetry={retry} />
+        </Show>
+      )}
+    >
       <Loading fallback={<p class="p-10 text-center text-muted">Loading lesson…</p>}>
         <Loaded id={props.id}>{props.children}</Loaded>
       </Loading>
@@ -21,14 +32,16 @@ function Loaded(props: { readonly id: LessonId; readonly children: (lesson: Less
   return <>{props.children(lesson())}</>;
 }
 
-function Unavailable(props: { readonly onRetry: () => void }) {
+function Unavailable(props: { readonly isInMain?: boolean; readonly onRetry: () => void }) {
+  // Inside the frame, the page has its own title.
+  const Heading = dynamic(() => (props.isInMain ? 'h2' : 'h1'));
   let heading!: HTMLHeadingElement;
   onSettled(() => heading.focus());
   return (
-    <main class="mx-auto max-w-xl px-5 pt-10">
-      <h1 ref={heading} tabindex="-1" class="text-title">
+    <div class="mx-auto max-w-xl px-5 pt-10">
+      <Heading ref={(element: HTMLHeadingElement) => (heading = element)} tabindex="-1" class="text-title">
         Lesson not available
-      </h1>
+      </Heading>
       <p class="mt-2">
         The lesson could not be loaded. Connect to the internet and try again. After the first download, all lessons work offline.
       </p>
@@ -40,6 +53,6 @@ function Unavailable(props: { readonly onRetry: () => void }) {
           View all lessons
         </a>
       </div>
-    </main>
+    </div>
   );
 }

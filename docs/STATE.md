@@ -9,15 +9,18 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 5C is approved and finished** (2026-12-25): the look, the interface text and the style of the three lessons. The small fixes of the user are done: Today with one sentence and one button, the large
   formula, "Reset progress", the profile icon, the results of a level, and shorter screens in the three lessons. The rules for texts: [WRITING-STYLE.md](WRITING-STYLE.md). The reasons: "Stage 5C" and
   "Small fixes" in [DECISIONS.md](DECISIONS.md).
-- **Stage 5D, part 1, is finished** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
+- **Stage 5D, part 1, is finished, merged into `main` (`10c5c4d`) and pushed** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
-- **Part 2, Level 0 only, is approved** and is the next action, on the branch `level-0-style`: the other 24 lessons of Level 0 and the help for its symbols in the style of [WRITING-STYLE.md](WRITING-STYLE.md),
-  through the whole lesson gate, then `docs/LESSON-STYLE-REVIEW-0.md`. **Then stop.** The user reads Level 0 before Level 1 is touched.
-- **Branches:** `main`, `stage-5d`, `stage-5c` and `stage-5b` were pushed with the permission of the user, the first two after part 1 on 2026-12-25. Pushing Level 0 is not approved. Nothing is deployed.
+- **Level 0 is approved by the user after the fixes of stage 5E, part D.** Do not start Level 1.
+- **Stage 5E is finished on the branch `stage-5e` and waits for the user** (2026-12-25), from `level-0-style`. Not merged, not pushed, not deployed. After the approval: merge it into `main`, push `main`, delete `stage-5e` and
+  `level-0-style`, whose commits are all in it. Reasons: "Stage 5E" in [DECISIONS.md](DECISIONS.md). Checks, measurements and weak points: "Stage 5E: checks" below.
+- **Asked and not answered yet** (2026-12-25): "Do you approve stage 5E, so that I merge `stage-5e` into `main`, push `main`, and delete the branches `stage-5e` and `level-0-style`?" The user is trying the app on the phone first. Do none of it before a clear yes.
+- **Branches:** `main`, `level-0-style`, `stage-5e`, and `authoring-tools` with `authoring-tools-clean`. On GitHub only `main` and `authoring-tools`. `level-0-style` stays until the user says otherwise. There is also an old, clean worktree
+  in `~/.cache/ai-math-e2e`, at a commit that is in `main`. It was left alone.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
-- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1845 steps. Six
+- **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1847 steps. Six
   goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows all of it since 5D. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
 - **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above and those of Level 0.
@@ -38,6 +41,24 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Progress is at version 6** (goal and notebook of mistakes in 5, bookmarks in 6). The migrations and their tests are in `backup.ts` and `backup.test.ts`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
+
+### Start the app and the checks
+
+| What | Command |
+|---|---|
+| App on the laptop | `npm run build`, then `npx vite preview --port 5190 --strictPort`, then `http://localhost:5190/` |
+| App on the phone, by USB | the same server, then `adb reverse tcp:5190 tcp:5190` and `http://localhost:5190/` in Chrome on the phone |
+| Full check | `npm run remote -- npm run check -- --skip=verify:lean` on the phone, `npm run verify:lean` on the laptop |
+| All browser tests, about 20 minutes | `npm run remote -- npm run test:e2e` |
+| One lesson after a change of its text | `npm run validate:content`, `npm run verify:answers`, `npm run check:methods`, `npm run check:reviews` |
+
+- A preview server on port 5190 was running on 2026-12-25 and serves `dist/`, so a new build is enough. "Found another Vite preview process" means that it still runs. After a restart of the laptop, start it again.
+- The links by USB (`adb reverse` for the app, `adb forward tcp:8022 tcp:8022` for `npm run remote`) are lost when the cable or `adb` restarts. Set them again.
+- **A phone that had the app before opens its old copy first.** Close the other tabs, open Today and tap "Update now". On 2026-12-25 the final build of stage 5E was opened on the phone of the user: it still showed the old copy, with the new
+  one loaded and waiting. The user knows about the button, but has not said that it worked. The new version has tabs such as "Numbers 13" under Library, Symbols. Before saying that the phone shows the new version, check it.
+- **If the phone does not answer** ("banner exchange" or UNREACHABLE) although `adb devices` shows it: its Terminal app may have been put to sleep, for example because Chrome was in front during a measurement. Bring it back with
+  `adb shell am start -n $(adb shell cmd package resolve-activity --brief com.android.virtualization.terminal | tail -1)`, wait 15 seconds and try `ssh pixel true`. Never measure in Chrome while tests run on the phone.
+- **A filter behind `npm run remote` hides its exit code.** Write `set -o pipefail` first, and believe a run only when its output shows the number of passed tests.
 
 ### Where things run
 
@@ -75,6 +96,74 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
 
+## Stage 5E: checks
+
+On 2026-12-25, the code of `aa833a5`. Only documents changed after it.
+
+| Check | Machine | Result |
+|---|---|---|
+| `npm run check -- --skip=verify:lean` | Phone | 9 of 9 passed: 706 tests, 793 answers, no review missing |
+| All browser tests | Phone | 363 of 363 passed in 18 minutes |
+| `npm run verify:lean` | Laptop | 24 claims accepted |
+
+**Reviews, all by fresh AI reviewers:** an art director, an accessibility reviewer and a beginner who explained each instrument from the screen only. Every High and Medium finding is fixed, and there was no Critical one.
+The beginner looked a second time: four of five points were solved. The fifth, why the mini transformer has two colours, got a new text after that. A test proves it for all 64 texts of three words, but no reviewer has read it.
+
+After the fixes, the art director and the accessibility reviewer did not look again. Tests, measurements and pictures cover their High and Medium findings.
+
+**The drag in the Lab**, on the phone at 120 frames a second, before → after. "Behind" is the median distance between ball and finger, "still" the share of frames in which the ball did not move.
+
+| Instrument | Behind, px | Still, % | Input delay, ms | Frames a second |
+|---|---|---|---|---|
+| Vectors | 54 → 0 | 95 → 0 | 5.4 → 2.1 | 118 → 115 |
+| Matrices | 26 → 0 | 93 → 0 | 2.5 → 3.0 | 118 → 117 |
+| Slopes | 42 → 0 | 89 → 0 | 2.2 → 7.7 | 118 → 118 |
+| Gradient descent | 57 → 0 | 94 → 0 | 8.7 → 3.9 | 119 → 117 |
+| Distributions | 36 → 0 | 94 → 0 | 4.9 → 7.3 | 117 → 117 |
+| Softmax | 52 → 0 | 95 → 0 | 6.2 → 7.0 | 118 → 118 |
+
+Attention answers a tap after 14 → 13 ms and the mini transformer after 17 → 17 ms. The delay changes by some milliseconds from run to run. A dotted line under the names cost a quarter of the frames in Matrices, so it is solid.
+
+To measure again: `npm run build`, `node tools/stage-5c/serve.mjs dist 5193`, unlock the phone, then `node tools/stage-5e/lag.mjs phone --port=5193`, or `laptop` in place of `phone`. It takes about 50 seconds.
+
+**Weak or not tested**
+
+- **Mini transformer:** the beginner could only repeat what its two middle steps, attention and network, do. The network was clear after a new text. The new text about the two colours was read by no reviewer.
+- **The laptop was not measured on its power cable with the final version.** On the cable, right after the lag fix (`c610e90`), it drew 54 to 60 frames a second and the ball was 0 px behind (before 36 to 65). On battery, the final version drew
+  36 to 60, and the old build 30 to 58 in the three instruments that were compared. The ball stayed below the pointer.
+- No real screen reader, Safari, Firefox, iPhone or weak phone. Forced colours were only emulated.
+- `lab.spec.ts`, "its words fit the picture", failed once on the slow dev server of the phone. It looks for 4.5 seconds, and a slow start uses them up. It passed in four repeats and in the final run.
+- Low, open: a search for "μ" shows "times" first; at a dot product of 0 the calculation is not shown; "head" is only a name for a beginner; in Gradient descent nothing shows that the row of part names goes on; with letters of 200 % the names
+  inside a picture stay at 18 pixels.
+- Levels 1 to 7 still say "the number on top" and "take away", and have the old style.
+
+**Added beyond the order:** the word *base*, the split Fractions screen, a better sharing picture, the reason in a feedback may be missing, "Continue with level N", "Current level", signs in the symbol search, and large letters.
+
+**Only on this laptop, not in Git:** `reports/5e/`: all eight themes, the Lab, the level page and the Library on phone and laptop. `tools/stage-5e/`: `lag.mjs` (the drag), `shots.mjs` (pictures; use one size at a time), `cut.ts` (texts that
+are cut off), `large.ts` (large letters).
+
+## Level 0 in the new style: the gate
+
+On 2026-12-25, the lessons of `69ee521`. Only the Lab, the pages and documents changed after it.
+
+| | Row of the gate | Evidence |
+|---|---|---|
+| 1 | Answers and rules | `validate:content` passed, 317 files; `verify:answers` 793 answers |
+| 2 | Solver | All changed questions of 28 lessons solved. Every answer matches the key |
+| 3 | Beginner | Every changed text. Never stuck; 3 Medium, all fixed, and nothing in Level 0 in the last round |
+| 4 | Examiner | No Critical and no High; 8 Medium, all fixed, and nothing in the last round |
+| 5 | Pictures | Every step seen at 390 px, light and dark |
+| 6 | Wrong methods | `check:methods`: 12567 tried on 890 questions, none gives a right answer |
+| 7 | Reviews | `check:reviews`: 0 missing. This round is 188 to 198 in [reviews](reviews/README.md), the one before 169 to 187 |
+
+All reviewers are fresh AI reviewers. Compared with `main`, the steps are about 20 % longer and the feedback about 15 % (before this stage 26 % and 31 %).
+
+**For Level 1:** `which-power` still says "minus four" where Level 0 says "negative four", and its last page has a Medium about "same chance". A few Low ones are in the help of `the-number-e`, `which-power` and the logarithm.
+
+**Only on this laptop, not in Git:** `reports/level-0-style/`, every step in light and dark. `tools/stage-5c/level0_doc.py` writes LESSON-STYLE-REVIEW-0.md again. `tools/stage-5c/level-texts/` has the helpers for the next level:
+`apply.py` puts drafts from a folder `new` beside it (`<slug>.txt`, a line is path, tab, text) into the lessons, `draft-words.py` lists drafts with more than 70 words, `cmp.py <file> <folder>` compares a solver's answers with the key, and
+`sym.py` does the help for symbols. They point to the folder `numbers`, and their paths must be changed for another level.
+
 ## Stage 5D, part 1: checks
 
 On 2026-12-25, the code of `bd5dfcb`. Only documents changed after it.
@@ -95,8 +184,6 @@ said what the number means. The sentence that says it came after that and no rev
 **Weak or not tested**
 
 - No real screen reader, no Safari or iPhone, no forced colours on a real screen and no weak phone was used.
-- Four small findings about accessibility are open: the order of the navigation on wide screens, the position in a round is not announced, the focus after removing a bookmark in its sheet, and a second `main` when a
-  lesson cannot be loaded.
 - Left out on purpose, see [DECISIONS.md](DECISIONS.md): notes, sound and short sessions.
 
 **Only on this laptop, not in Git:** `reports/5d/final/`: eight sheets with the pages and the Lab on phone, tablet and laptop, and `films` with a short film of each instrument.
@@ -155,7 +242,7 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 
 **Weak**
 
-2. 175 lessons still have the old style. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
+2. The lessons of levels 1 to 7 still have the old style, except those of 5C. Their texts are correct, but short sentences follow each other, and many reasons in the feedback begin with "You may have".
 3. The texts of the symbol help sound stiff in places, such as "The small T is no power". They belong to lessons, so they were not changed.
 4. In `why-the-root`, step 9 uses the numbers 16 and 64, whose roots the picture of step 2 shows. The numbers were to stay.
 5. Solved in 5D: after a wrong answer the question stays below the bar.
@@ -167,7 +254,7 @@ node tools/stage-5c/measure.mjs --port=5193 full,simple,still
 11. Close up, the painted and the live glass still differ a little in texture, not in brightness. The numbers are in [design/LIGHT.md](design/LIGHT.md).
 12. The artists whose work is close to the idea were named from memory. Look them up before showing Light to anybody, see [design/LIGHT.md](design/LIGHT.md).
 
-**For the user to decide:** night is the default, and Simple keeps all 1845 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
+**For the user to decide:** night is the default, and Simple keeps all 1847 pieces. Both can be undone, the reasons are in [DECISIONS.md](DECISIONS.md).
 
 **The phone runs the browser tests again.** On the morning of 2026-12-25 its Linux machine stopped answering twice while browsers ran in it. After that, two full runs went through. If it happens again, use the
 laptop with one worker.

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
-import { click, fixtureLessons, renderApp, text } from './render-app.tsx';
+import { click, fixtureCurriculum, fixtureLessons, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
 const [adding] = fixtureLessons;
@@ -42,4 +42,27 @@ test('an address that does not exist inside the course explains itself', () => {
     expect(text('h1')).toBe('Page not found');
     document.body.innerHTML = '';
   }
+});
+
+for (const [progress, button, count] of [
+  [newProgress(now), 'Start: Fixture adding', '0 of 3 lessons'],
+  [finishLesson(newProgress(now), adding!, now), 'Continue: Fixture dots', '1 of 3 lessons'],
+] as const) {
+  test(`with ${count}, Course and the level agree, and one main button opens the first unfinished lesson`, () => {
+    renderApp('/course', progress);
+    expect(text('main')).toContain(`${count} finished`);
+    click('Basics');
+    expect([...document.querySelectorAll('main a[href^="/lesson/"]')].map(link => link.textContent)).toEqual([button]);
+    expect(text('main ol')).toContain('Current unit');
+    expect(text('main ol')).toContain(count);
+  });
+}
+
+test('the page of a lesson that cannot be loaded still has one main part', async () => {
+  const loadLesson = async () => {
+    throw new Error('offline');
+  };
+  renderApp('/course/basics/first/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
+  await expect.poll(() => document.body.textContent).toContain('Lesson not available');
+  expect(document.querySelectorAll('main')).toHaveLength(1);
 });

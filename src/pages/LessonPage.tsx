@@ -4,6 +4,7 @@ import { BookmarkButton } from '../components/BookmarkButton.tsx';
 import { Creature } from '../components/Creature.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
+import { LevelLight } from '../components/LevelSign.tsx';
 import { Fact } from '../components/Fact.tsx';
 import { PlayerHeader } from '../components/PlayerHeader.tsx';
 import { RichText } from '../components/RichText.tsx';
@@ -37,7 +38,11 @@ export function LessonPage() {
         </main>
       }
     >
-      {found => <LessonLoader id={found.id}>{lesson => <Player lesson={lesson} />}</LessonLoader>}
+      {found => (
+        <LevelLight unitId={found.unitId}>
+          <LessonLoader id={found.id}>{lesson => <Player lesson={lesson} />}</LessonLoader>
+        </LevelLight>
+      )}
     </Show>
   );
 }
@@ -93,7 +98,7 @@ function Player(props: { readonly lesson: Lesson }) {
         pieces={index() < total() ? { lessonId: props.lesson.id, total: total(), lit: lit(), isRight: isRight() } : undefined}
       >
         <Show when={index() < total()}>
-          <span class="pr-2 text-base text-muted tabular-nums">
+          <span id="position" class="pr-2 text-base text-muted tabular-nums">
             <span class="sr-only">Step </span>
             {index() + 1}
             <span aria-hidden="true"> / </span>

@@ -38,7 +38,7 @@ test('today and the list show what is finished and what was started', () => {
   renderApp('/', progress);
   expect(document.querySelector('[role=img]')!.getAttribute('aria-label')).toContain('1 of 3 lessons are finished');
   expect(text('h1')).toBe('Welcome back');
-  expect([...document.querySelectorAll('main a')].at(-1)!.textContent).toBe('ContinueFixture dots');
+  expect([...document.querySelectorAll('main a')].at(-1)!.textContent).toBe('Continue: Fixture dots');
   document.body.innerHTML = '';
   renderApp('/course/list', progress);
   expect(rows()).toEqual(['Finished. Repeat lesson', 'Continue', 'Start']);
