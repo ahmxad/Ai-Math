@@ -43,7 +43,7 @@ locks=$(cat package-lock.json requirements-dev.txt .nvmrc | sha256sum)
 stamp=node_modules/.remote-setup
 if [ "$(cat "$stamp" 2>/dev/null)" != "$locks" ]; then
   # npm ci removes node_modules, and with it the usual TMPDIR.
-  TMPDIR=/tmp bash -o pipefail -c '{ npm run setup && npx playwright install --with-deps chromium; } 2>&1 | cat' || exit
+  TMPDIR=/tmp bash -o pipefail -c '{ npm run setup && npx playwright install --with-deps chromium firefox webkit; } 2>&1 | cat' || exit
   echo "$locks" >"$stamp"
 fi
 mkdir -p "$TMPDIR"
