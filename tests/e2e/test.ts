@@ -17,7 +17,12 @@ export const test = base.extend<{ cleanBrowser: void; graphics: string }>({
       }, graphics);
       const problems: string[] = [];
       context.on('weberror', error => problems.push(`uncaught: ${error.error().message}`));
+      // GitHub Pages sends 404.html, which is the app, together with the status 404 for every address that is no file.
+      const isAppAt404 = (url: string) => url.includes('/Ai-Math/') && !/\.\w+$/.test(new URL(url).pathname);
       context.on('console', message => {
+        if (message.text().includes('404') && isAppAt404(message.location().url)) return;
+        // A test that blocks the service worker on purpose gets this from Playwright.
+        if (message.text() === 'Service Worker registration blocked by Playwright') return;
         // Chromium says this about itself when it has to show live glass without a graphics chip.
         if (message.text().includes('GPU stall due to ReadPixels')) return;
         if (message.type() === 'error' || message.type() === 'warning') {
@@ -25,7 +30,7 @@ export const test = base.extend<{ cleanBrowser: void; graphics: string }>({
         }
       });
       context.on('response', response => {
-        if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+        if (response.status() >= 400 && !(response.status() === 404 && response.request().isNavigationRequest() && isAppAt404(response.url()))) problems.push(`${response.status()} ${response.url()}`);
       });
       context.on('request', request => {
         const { hostname, protocol } = new URL(request.url());
