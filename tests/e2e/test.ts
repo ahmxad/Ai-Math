@@ -6,11 +6,13 @@ export { expect } from '@playwright/test';
  * Every test fails on uncaught errors, console errors and warnings (which is where Solid
  * prints its diagnostics), failed responses, and any request that leaves this machine.
  */
-export const test = base.extend<{ cleanBrowser: void; graphics: string }>({
+export const test = base.extend<{ cleanBrowser: void; graphics: string; mayFail: boolean }>({
   /** The test browser has no graphics chip. Live glass is only drawn where a test asks for it. */
   graphics: ['still', { option: true }],
+  /** For tests that break the connection on purpose: then failed requests are no mistake, and uncaught errors still are. */
+  mayFail: [false, { option: true }],
   cleanBrowser: [
-    async ({ context, page, browserName, graphics }, use) => {
+    async ({ context, page, browserName, graphics, mayFail }, use) => {
       // There is no touch in the Firefox of the tests, so it uses the mouse.
       if (browserName === 'firefox') Object.getPrototypeOf(page.locator('html')).tap = Object.getPrototypeOf(page.locator('html')).click;
       await context.addInitScript(choice => {
@@ -31,12 +33,17 @@ export const test = base.extend<{ cleanBrowser: void; graphics: string }>({
         if (message.text() === 'Service Worker registration blocked by Playwright') return;
         // Chromium says this about itself when it has to show live glass without a graphics chip.
         if (message.text().includes('GPU stall due to ReadPixels')) return;
+        // WebKit says this when a page is left while it asks what is stored. Nothing is lost: the next page asks again.
+        if (browserName === 'webkit' && message.text() === 'Cache API operation failed: Context is stopped') return;
+        // Advice of Firefox about the glass, which moves with the page. And what it says about files that were still loading when a page was left, as above.
+        if (browserName === 'firefox' && /scroll-linked positioning effect|A ServiceWorker intercepted the request/.test(message.text())) return;
+        if (mayFail) return;
         if (message.type() === 'error' || message.type() === 'warning') {
           problems.push(`console ${message.type()}: ${message.text()}`);
         }
       });
       context.on('response', response => {
-        if (response.status() >= 400 && !(response.status() === 404 && response.request().isNavigationRequest() && isAppAt404(response.url()))) problems.push(`${response.status()} ${response.url()}`);
+        if (!mayFail && response.status() >= 400 && !(response.status() === 404 && response.request().isNavigationRequest() && isAppAt404(response.url()))) problems.push(`${response.status()} ${response.url()}`);
       });
       context.on('request', request => {
         const { hostname, protocol } = new URL(request.url());

@@ -1,89 +1,96 @@
-import { createSignal, For, onSettled, Show, useContext } from 'solid-js';
+import { createSignal, For, Show, useContext } from 'solid-js';
+import { Download } from '../components/Download.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LevelSign } from '../components/LevelSign.tsx';
+import { Sheet } from '../components/Sheet.tsx';
 import { Title } from '../components/Title.tsx';
-import { inWords, readDownloads, type Downloads as Found } from '../services/downloads.ts';
+import { inWords } from '../services/downloads.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
-import { update } from '../state/update.ts';
+import { offline } from '../state/offline.ts';
 
-/** Milliseconds between two looks while files are still arriving. */
-const PAUSE = 1000;
-
-/** What works without a network. The browser stores everything after the first visit. This page says how far it is. */
+/** What works without a network, and the button that downloads the rest. */
 export function Downloads() {
-  const curriculum = useContext(CurriculumContext);
-  const { units, lessons } = curriculum;
-  /** Undefined until the first look. */
-  const [found, setFound] = createSignal<Found | null | undefined>(undefined);
-  const stored = () => found()?.levels.reduce((sum, level) => sum + level.lessons, 0) ?? 0;
-  const isComplete = () => stored() === lessons.length;
-  onSettled(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let isGone = false;
-    const look = async () => {
-      const now = await readDownloads(curriculum).catch(() => null);
-      if (isGone) return;
-      setFound(now);
-      if (now && now.levels.some(({ lessons: count }, index) => count < units[index]!.lessons.length)) timer = setTimeout(look, PAUSE);
-    };
-    void look();
-    return () => {
-      isGone = true;
-      clearTimeout(timer);
-    };
-  });
+  const { units, lessons, lessonFile } = useContext(CurriculumContext);
+  const [isRemoving, setRemoving] = createSignal(false);
+  const now = offline.now;
+  const isKnown = () => now().phase !== 'looking' && now().phase !== 'impossible';
+  const storedOf = (own: typeof lessons) => own.filter(({ id }) => now().stored.has(lessonFile(id))).length;
+  const used = () => [...now().list.app, ...now().list.course.filter(({ url }) => now().stored.has(url))].reduce((sum, { bytes }) => sum + bytes, 0);
   return (
     <>
       <Title page="Downloads" />
       <h1 class="text-title">Downloads</h1>
-      <div role="status">
-        <Show when={found() !== undefined} fallback={<p class="mt-2 text-muted">Checking this device…</p>}>
-          <Show when={found()} fallback={<p class="mt-2">This browser cannot store the course, for example in a private window. The lessons work while you are online.</p>}>
-            {now => (
-              <>
-                <p class="mt-2 text-xl">{isComplete() ? 'The whole course works offline.' : `${stored()} of ${lessons.length} lessons work offline.`}</p>
-                <p class="mt-1 text-base text-muted">
-                  The app uses {inWords(now().bytes)} on this device.
-                  <Show when={now().free !== null}> About {inWords(now().free!)} are free for it.</Show>
-                </p>
-              </>
-            )}
-          </Show>
+      <Show
+        when={isKnown()}
+        fallback={
+          <p role="status" class="mt-2 text-muted">
+            {now().phase === 'looking'
+              ? 'Checking this device…'
+              : 'This browser cannot store the course, for example in a private window. The lessons work while you are online.'}
+          </p>
+        }
+      >
+        <p class="mt-2 mb-4">
+          {now().phase === 'ready' ? `All ${lessons.length} lessons work offline.` : `${storedOf(lessons)} of ${lessons.length} lessons work offline. Every lesson that you open is stored.`}
+        </p>
+        <Download />
+        <Show when={now().phase === 'ready'}>
+          <button type="button" class="button button-quiet mt-3 w-full" onClick={() => setRemoving(true)}>
+            Remove download
+          </button>
         </Show>
-      </div>
-      <Show when={found() && !isComplete()}>
-        <p class="mt-3 text-base">The download starts by itself and continues when you are online. If it does not, start it here.</p>
-        <button type="button" class="button mt-4 w-full" onClick={() => void update.download().catch(() => {})}>
-          Download course
-        </button>
-      </Show>
-      <Show when={found()}>
-        {now => (
-          <ul class="mt-6 divide-y divide-line border-y border-line">
-            <For each={units}>
-              {({ unit, lessons: own }, index) => {
-                const level = () => now().levels[index()]!;
-                return (
-                  <li class="flex min-h-16 items-center gap-4 py-2">
-                    <LevelSign unitId={unit.id} index={index()} isOn={level().lessons === own.length} />
-                    <span class="flex-1 leading-snug">
-                      {unit.metadata.title}
-                      <span class="block text-base text-muted">
-                        {level().lessons === own.length ? `${own.length} lessons, ${inWords(level().bytes)}` : `${level().lessons} of ${own.length} lessons`}
-                      </span>
+        <p class="mt-4 text-base text-muted">The app uses {inWords(used())} of storage on this device.</p>
+        <ul class="mt-6 divide-y divide-line border-y border-line">
+          <For each={units}>
+            {({ unit, lessons: own }, index) => {
+              const isFull = () => storedOf(own) === own.length;
+              return (
+                <li class="flex min-h-16 items-center gap-4 py-2">
+                  <LevelSign unitId={unit.id} index={index()} isOn={isFull()} />
+                  <span class="flex-1 leading-snug">
+                    {unit.metadata.title}
+                    <span class="block text-base text-muted">
+                      {storedOf(own)} of {own.length} lessons
                     </span>
-                    <Show when={level().lessons === own.length} fallback={<span class="text-base text-muted">Waiting</span>}>
-                      <span class="flex items-center gap-1 text-base text-right-ink">
-                        <Icon name="check" /> Offline
-                      </span>
-                    </Show>
-                  </li>
-                );
-              }}
-            </For>
-          </ul>
-        )}
+                  </span>
+                  <Show when={isFull()}>
+                    <span class="flex items-center gap-1 text-base text-right-ink">
+                      <Icon name="check" /> Offline
+                    </span>
+                  </Show>
+                </li>
+              );
+            }}
+          </For>
+        </ul>
+      </Show>
+      <Show when={isRemoving()}>
+        <Remove onClose={() => setRemoving(false)} />
       </Show>
     </>
+  );
+}
+
+function Remove(props: { readonly onClose: () => void }) {
+  return (
+    <Sheet title="Remove download" onClose={() => props.onClose()}>
+      <p>The lessons will be deleted from this device, also those that you have opened. After that, you need a connection to open a lesson.</p>
+      <p class="mt-3">Your progress stays.</p>
+      <div class="mt-5 grid gap-3">
+        <button
+          type="button"
+          class="button"
+          onClick={event => {
+            void offline.remove();
+            event.currentTarget.closest('dialog')!.close();
+          }}
+        >
+          Remove download
+        </button>
+        <button type="button" class="button button-quiet" autofocus onClick={event => event.currentTarget.closest('dialog')!.close()}>
+          Cancel
+        </button>
+      </div>
+    </Sheet>
   );
 }

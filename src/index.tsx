@@ -13,7 +13,8 @@ import { applyTheme, savedTheme } from './services/theme.ts';
 import { CurriculumContext } from './state/curriculum.ts';
 import { stage } from './world/stage.ts';
 import { createProgressState, ProgressContext, type ProgressChange } from './state/progress.ts';
-import { keepOffline } from './state/update.ts';
+import { offline } from './state/offline.ts';
+import { keepApp } from './state/update.ts';
 
 applyTheme(savedTheme());
 markStill();
@@ -57,6 +58,6 @@ flush();
 void Promise.race([stage.isUp, new Promise(done => setTimeout(done, stage.isWanted() ? 900 : 0))]).then(() => {
   first?.classList.add('gone');
   setTimeout(() => first?.remove(), 600);
-  // Everything for offline use comes only now, so that it does not compete with the first page.
-  if (import.meta.env.PROD) void keepOffline().catch(() => {});
+  // The service worker comes only now, so that it does not compete with the first page.
+  void (import.meta.env.PROD ? keepApp().catch(() => {}) : Promise.resolve()).then(offline.begin);
 });

@@ -28,7 +28,7 @@ export function ResetProgress(props: { readonly onClose: () => void; readonly on
       </ul>
       <h3 class="mt-4 text-lg">This will stay</h3>
       <ul class="mt-1 list-disc pl-5 text-base">
-        <li>All lessons, also offline</li>
+        <li>All lessons, also those stored on this device</li>
         <li>Your settings for appearance and graphics</li>
         <li>Backups that you have downloaded</li>
       </ul>

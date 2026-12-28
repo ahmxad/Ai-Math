@@ -1,7 +1,10 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import solid from '@solidjs/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { isCourseFile } from './src/services/course-files.ts';
 
 /**
  * Tells the first load in index.html which files the first page needs and how large they are, so that it can show real progress. The script and the
@@ -48,6 +51,22 @@ const smallDownload = (): Plugin => ({
   },
 });
 
+/**
+ * Writes course.json: the files of the app, and those of the course with their size on the device and on the way there. The download shows real sizes
+ * with it, and checks that nothing is missing. GitHub Pages sends lessons packed, and what is packed already as it is.
+ */
+const courseList = (): Plugin => ({
+  name: 'course-list',
+  apply: 'build',
+  writeBundle({ dir }, bundle) {
+    const names = Object.keys(bundle).filter(name => name === 'index.html' || name.startsWith('assets/'));
+    const read = (name: string) => readFileSync(`${dir}/${name}`);
+    const app = names.filter(name => !isCourseFile(name)).map(name => [name, read(name).length]);
+    const course = names.filter(isCourseFile).map(name => [name, read(name).length, name.endsWith('.json') ? gzipSync(read(name)).length : read(name).length]);
+    writeFileSync(`${dir}/course.json`, JSON.stringify({ app, course }));
+  },
+});
+
 export default defineConfig({
   // A GitHub Pages build sets BASE_PATH=/Ai-Math/; everything else is served from the root.
   base: process.env.BASE_PATH ?? '/',
@@ -65,13 +84,17 @@ export default defineConfig({
     tailwindcss(),
     firstLoad(),
     smallDownload(),
+    courseList(),
     VitePWA({
-      strategies: 'generateSW',
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
       // A new version waits until the learner asks for it: src/state/update.ts.
       registerType: 'prompt',
       // src/index.tsx does it, after the first page is there.
       injectRegister: false,
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      // Only the browser asks for the icons, when it installs the app.
+      includeManifestIcons: false,
       manifest: {
         name: 'AI Math Quest',
         short_name: 'Math Quest',
@@ -89,12 +112,10 @@ export default defineConfig({
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
       },
-      workbox: {
-        globPatterns: ['**/*.{html,js,css,json,svg,png,webp,bin,woff2}'],
-        navigateFallback: 'index.html',
-        cleanupOutdatedCaches: true,
-        // The first version also serves the page that is open already.
-        clientsClaim: true,
+      injectManifest: {
+        globPatterns: ['index.html', 'course.json', 'icon.svg', 'assets/*.{js,css,json,webp,bin,woff2}'],
+        // Firefox starts only classic service workers.
+        rollupFormat: 'iife',
       },
     }),
   ],

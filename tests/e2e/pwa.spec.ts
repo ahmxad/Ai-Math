@@ -2,10 +2,19 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname } from 'node:path';
+import type { Page } from '@playwright/test';
+import type { Lesson } from '../../src/contracts/curriculum.ts';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
 import { saveProgress } from './open-step.ts';
 import { lessons, openLesson, playStep } from './play.ts';
 import { expect, test } from './test.ts';
+
+/** Opens a lesson, so that it is stored on the device with the fonts of its formulas. */
+async function openOnce(page: Page, lesson: Lesson) {
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await openLesson(page, lesson);
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open('ai-math-quest-course')).keys()).filter(({ url }) => url.includes('KaTeX')).length)).toBeGreaterThan(7);
+}
 
 test('the manifest and its icons are available', async ({ page, request }) => {
   await page.goto('/');
@@ -37,7 +46,7 @@ test('a whole lesson can be done without a network, and is still finished after 
   test.setTimeout(60_000);
   const [lesson] = lessons;
   await page.goto('/');
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await openOnce(page, lesson!);
   await context.setOffline(true);
 
   const offline = await context.newPage();
@@ -59,7 +68,7 @@ test('a question of a finished lesson comes back after some days, also without a
   const [lesson] = lessons;
   const before = new Date(Date.now() - 10 * 86_400_000);
   await saveProgress(page, finishLesson(newProgress(before), lesson!, before));
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await openOnce(page, lesson!);
   await context.setOffline(true);
 
   const offline = await context.newPage();
@@ -132,12 +141,4 @@ test('a new version waits for the learner, and never reloads a lesson', async ({
   } finally {
     site.close();
   }
-});
-
-test('the downloads say that the whole course is stored, and that stays true without a network', async ({ page, context }) => {
-  await page.goto('/settings/downloads');
-  await expect(page.getByText('The whole course works offline.')).toBeVisible({ timeout: 30_000 });
-  await context.setOffline(true);
-  await page.reload();
-  await expect(page.getByText('The whole course works offline.')).toBeVisible();
 });
