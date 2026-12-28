@@ -8,7 +8,8 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 **The app is online at <https://ahmxad.github.io/Ai-Math/>** since 2026-12-28, published from `9ebfae8`. Later commits on `main` changed only documents. All stages of [PLAN.md](../PLAN.md) are finished.
 
-**Next action: none without the user.** The user wants to install the app on an Android phone and an iPhone and try flight mode. Wait for that result; what the user finds comes first.
+**Next action: the user judges the branch `offline-download`.** Not merged, not pushed, not published. What it does: "Download for offline use" below. After an approval: merge, push `main`, delete the branch, and publish only if the user says so.
+The user also wants to install the app on an Android phone and an iPhone and try flight mode. What the user finds comes first.
 
 ### Checks on the real address
 
@@ -25,8 +26,6 @@ downloads broke off. The likely reason is a slow connection, not proven. The app
 
 ### Open points
 
-- **The first screen promises too much:** "Downloading the course. After this, it works offline." The app opens before all lessons are stored, so a learner who goes offline in the first minute or so may not be able to open it. You, Settings,
-  Downloads says when "The whole course works offline." Suggested to the user for the next version, not approved yet.
 - **Never tested:** a real iPhone, installing from the real address, and an update of the online app. The update was tested only on a local copy.
 - **Firefox on the phone:** two failures without a proven reason, see "Release: checks". There are also the smaller open points of the texts.
 
@@ -38,8 +37,32 @@ Only after the user says so, for each update. A push to `main` publishes nothing
 2. Push `main`.
 3. `gh workflow run pages.yml --ref main`, then `gh run watch <id> --exit-status`, with the id from `gh run list --workflow pages.yml --limit 1`. Or on GitHub: Actions, "Publish to GitHub Pages", "Run workflow", branch `main`. It took about a
    minute. The source of GitHub Pages is already "GitHub Actions", and `gh` is signed in on this laptop.
-4. Check the real address: first visit, reload, a direct link, and offline after Downloads says that everything is stored. Give it up to three minutes.
+4. Check the real address: first visit, reload, a direct link, and offline after "Ready to use offline" in Downloads.
 5. Learners who have the app see "Update available" and tap "Update now". Their progress stays.
+
+## Download for offline use: branch `offline-download`
+
+The first visit loads only the app: 0.43 MB in 9 files, packed, and the picture of the sky. The course has 191 files with 0.98 MB, packed, and is downloaded only when the learner asks. Reasons: the section of the same name in
+[DECISIONS.md](DECISIONS.md). Code: `src/sw.ts`, `src/state/offline.ts`, `src/services/downloads.ts`, `src/components/Download.tsx`. Tests: `tests/app/downloads.test.tsx` and `tests/e2e/offline.spec.ts`, which serves the build like
+GitHub and breaks things on purpose. `ONLINE=<folder>` lets the update start from a real old build instead of an imitated one.
+
+On 2026-12-28:
+
+| Check | Machine | Result |
+|---|---|---|
+| `npm run check` without Lean, on `22c468b` | Phone | 9 of 9 passed, 717 tests |
+| `npm run verify:lean` | Laptop | 24 claims accepted |
+| All browser tests in Chromium | Phone | 403 of 404 passed. One Lab test ran out of time at 39 °C skin temperature; alone it passed 4 of 4 |
+| All browser tests in WebKit | Laptop | 317 passed, 13 left out, 1 failed at a limit of 5 seconds under load; alone it passed |
+| All browser tests in Firefox 162 | Laptop | 309 passed, 15 left out, 7 failed: six tests waited for a signal that this Firefox never gives offline, and one found an uncaught error in the service worker. Both corrected, all 7 passed |
+| After that correction: offline, PWA, GitHub Pages and start | Phone: Chromium, WebKit. Laptop: Firefox | 71 passed and 1 left out; 34 passed, 1 left out and 1 failed, which gave up after 5 seconds while the app was still loading: it has 30 now and passed |
+| Update from the real build that is online | Laptop, the three browsers | Passed, before the last corrections |
+
+**Found by the tests, and fixed:** after an update WebKit showed the old page again for an address that was open before; offline that was a blank page. **Reviews, both by fresh AI reviewers:** a beginner (10 findings) and an accessibility
+reviewer (8 findings). Not followed: the size on the first screen and in "Update available", a warning about mobile data, and another word for "Close" in the offer.
+
+**Weak or not tested:** a real iPhone, a real screen reader, a phone whose storage is really full, and the real address. In flight mode a server over USB can still be reached, so only the real address proves offline use on a phone.
+Whoever updates from the version that is online now may, in Safari, get its old page once more for up to ten minutes. Online it then loads the new one by itself; offline it may stay blank until then.
 
 ## Now
 
