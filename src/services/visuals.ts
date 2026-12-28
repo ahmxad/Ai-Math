@@ -214,7 +214,7 @@ export function describe(visual: VisualSpec, values: Values): string {
     case 'function-machine': {
       const outputs = machineOutputs(visual, values).map(value => `$${formatNumber(value)}$`);
       const between = outputs.slice(0, -1).map(output => `, then ${output}`);
-      return `$${formatNumber(values[visual.variable] ?? visual.input)}$ goes in${between.join('')}, and ${outputs.at(-1)} comes out`;
+      return `Input $${formatNumber(values[visual.variable] ?? visual.input)}$${between.join('')}, output ${outputs.at(-1)}`;
     }
     case 'matrix-grid': {
       const [first, second] = visual.matrices;
