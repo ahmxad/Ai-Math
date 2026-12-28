@@ -1,4 +1,5 @@
 import type { Badge, BookChapter, CourseMap, CurriculumManifest, Lesson, LessonId, PlacementTest, SearchWords, SymbolEntry, Unit } from '../contracts/curriculum.ts';
+import { ANYONE, PATIENCE } from './course-files.ts';
 
 /** What the app knows about every lesson without loading it. */
 export type LessonInfo = Pick<Lesson, 'id' | 'unitId' | 'nodeId' | 'metadata' | 'introducesSymbolId'>;
@@ -89,7 +90,10 @@ export const curriculum = buildCurriculum(
     ...Object.fromEntries(infos),
   },
   async id => {
-    const answer = await fetch(fileOf(id));
+    const url = fileOf(id);
+    // The answer is known without asking, and a browser writes every failed request into its console.
+    if (import.meta.env.PROD && !navigator.onLine && !(await globalThis.caches?.match(url, ANYONE).catch(() => undefined))) throw new Error(`${id} is not stored on this device`);
+    const answer = await fetch(url, { signal: AbortSignal.timeout(PATIENCE) });
     if (!answer.ok) throw new Error(`${id} could not be loaded: ${answer.status}`);
     return answer.json();
   },
