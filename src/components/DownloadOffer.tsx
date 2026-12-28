@@ -24,6 +24,7 @@ function createOffer(isTime: () => boolean) {
   createEffect(
     () => offline.now().phase === 'idle' && !isOpen(),
     isMissing => {
+      // A hint of the browser is enough here: when it is wrong, the button on Course is still there.
       if (isMissing && isTime() && navigator.onLine && isFirstTime()) setOpen(true);
     },
   );

@@ -1,6 +1,7 @@
 import { createMemo, Errored, Loading, onSettled, Show, useContext } from 'solid-js';
 import { dynamic, type JSX } from '@solidjs/web';
 import type { Lesson, LessonId } from '../contracts/curriculum.ts';
+import { NoAnswer } from '../services/content.ts';
 import { links } from '../services/links.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { update } from '../state/update.ts';
@@ -16,9 +17,9 @@ export function LessonLoader(props: {
 }) {
   return (
     <Errored
-      fallback={(_, retry) => (
-        <Show when={props.isInMain} fallback={<main><Unavailable onRetry={retry} /></main>}>
-          <Unavailable isInMain onRetry={retry} />
+      fallback={(error, retry) => (
+        <Show when={props.isInMain} fallback={<main><Unavailable error={error()} onRetry={retry} /></main>}>
+          <Unavailable isInMain error={error()} onRetry={retry} />
         </Show>
       )}
     >
@@ -35,16 +36,17 @@ function Loaded(props: { readonly id: LessonId; readonly children: (lesson: Less
   return <>{props.children(lesson())}</>;
 }
 
-function Unavailable(props: { readonly isInMain?: boolean; readonly onRetry: () => void }) {
+function Unavailable(props: { readonly isInMain?: boolean; readonly error: unknown; readonly onRetry: () => void }) {
   // Inside the frame, the page has its own title.
   const Heading = dynamic(() => (props.isInMain ? 'h2' : 'h1'));
-  /** A lesson that is stored would have opened. */
-  const isOffline = !navigator.onLine;
-  let heading!: HTMLHeadingElement;
+  /** Decided by what happened, not by what the browser says about the connection. */
+  const isOffline = () => props.error instanceof NoAnswer;
+  const heading = () => (isOffline() ? 'No connection' : 'Lesson not available');
+  let title!: HTMLHeadingElement;
   onSettled(() => {
-    heading.focus();
+    title.focus();
     // After a new version was published, the files of this one can be gone.
-    if (!isOffline) void update.look().catch(() => {});
+    if (!isOffline()) void update.look().catch(() => {});
     const again = () => props.onRetry();
     window.addEventListener('online', again);
     return () => window.removeEventListener('online', again);
@@ -53,15 +55,15 @@ function Unavailable(props: { readonly isInMain?: boolean; readonly onRetry: () 
     <div class="mx-auto max-w-xl px-5 pt-10">
       {/* The pages in the frame have it already. */}
       <Show when={!props.isInMain}>
-        <Title page={isOffline ? 'You are offline' : 'Lesson not available'} />
+        <Title page={heading()} />
         <UpdateNotice />
       </Show>
-      <Heading ref={(element: HTMLHeadingElement) => (heading = element)} tabindex="-1" class="text-title">
-        {isOffline ? 'You are offline' : 'Lesson not available'}
+      <Heading ref={(element: HTMLHeadingElement) => (title = element)} tabindex="-1" class="text-title">
+        {heading()}
       </Heading>
-      <Show when={isOffline} fallback={<p class="mt-2">The lesson could not be loaded. Check your connection, then try again.</p>}>
-        <p class="mt-2">This lesson is not stored on this device. Connect to the internet, and it opens by itself.</p>
-        <p class="mt-2">Lessons that you have opened before work offline. When you are online, you can download all lessons in Settings, under Downloads.</p>
+      <Show when={isOffline()} fallback={<p class="mt-2">The lesson could not be loaded. Check your connection, then try again.</p>}>
+        <p class="mt-2">This lesson is not stored on this device yet. Connect to the internet, and it opens by itself.</p>
+        <p class="mt-2">Lessons that you have opened before work offline. When you have a connection, you can download all lessons in Settings, under Downloads.</p>
       </Show>
       <div class="mt-8 grid gap-3">
         <button type="button" class="button" onClick={() => props.onRetry()}>

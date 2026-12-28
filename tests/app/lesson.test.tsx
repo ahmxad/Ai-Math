@@ -1,6 +1,7 @@
 import { flush } from 'solid-js';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { LessonStepType } from '../../src/contracts/curriculum.ts';
+import { NoAnswer } from '../../src/services/content.ts';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
 import { click, fixtureCurriculum, fixtureLessons, renderApp, text } from './render-app.tsx';
 
@@ -259,6 +260,15 @@ test('a lesson that cannot be loaded says so, and can be tried again', async () 
   isOnline = true;
   click('Try again');
   await expect.poll(() => text('h1')).toBe('Fixture prompt.');
+});
+
+test('a lesson that nobody answers for names the connection, whatever the browser says about it', async () => {
+  const loadLesson = async () => {
+    throw new NoAnswer();
+  };
+  expect(navigator.onLine).toBe(true);
+  renderApp('/lesson/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
+  await expect.poll(() => text('h1')).toBe('No connection');
 });
 
 test('help and hint of a review wait until the learner asks', () => {
