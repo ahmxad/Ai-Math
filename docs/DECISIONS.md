@@ -437,4 +437,5 @@ The order of the user, with what was decided on the way.
   this one name.
 - **A push and a pull request of the same branch are both tested.** The second one tests the branch merged into `main`, which is what will be published.
 - **One script takes all pictures**, `scripts/look.ts`. It replaces `screenshots.ts` and the private `.look.ts`.
-- **The other scripts in `tools/` are deleted.** Those that wrote the lessons are in the tag `archive/authoring-tools-clean`, and running them today would undo later corrections. Two that measure the speed on the phone moved to `scripts/`.
+- **Two scripts that measure the speed on the phone moved from `tools/` to `scripts/`.** The rest of `tools/` is not used any more. It is only on the laptop, Git ignores it, and it can be deleted: the scripts that wrote the lessons are in the tag
+  `archive/authoring-tools-clean`, and running them today would undo later corrections.

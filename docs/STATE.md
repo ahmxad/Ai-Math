@@ -25,6 +25,7 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 | App on the laptop | `npm run build`, then `npx vite preview --port 5190 --strictPort`, then `http://localhost:5190/` |
 | The same on the phone, by USB | also `adb reverse tcp:5190 tcp:5190`, then the same address in Chrome on the phone. A phone that had the app before shows its old copy first: open Today and tap "Update now" |
 | Pictures of any page or step, at any size | `npm run look`: see the top of `scripts/look.ts` |
+| Speed on the phone | `scripts/measure-speed.mjs` and `scripts/measure-drag.mjs` |
 
 Claude's sessions use Node.js 24 through a hook. In the terminal of the user, `/usr/bin/node` is too old: put `env PATH="$HOME/.local/share/nodejs/node-v24.24.0-linux-x64/bin:$PATH"` before the command.
 

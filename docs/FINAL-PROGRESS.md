@@ -3,16 +3,16 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**Next:** part A, tests on GitHub.
+**Next:** part A1, the rule for `main`. Then part B, `docs/WORDS.md`.
 
 ## Parts
 
 | Part | What | State |
 |---|---|---|
 | A1 | Tests on GitHub, rule for `main`, publishing only what passed | in progress |
-| A2 | `STATE.md` on one page, `HISTORY.md`, `archive/`, `CLAUDE.md`, `PLAN.md` | open |
-| A3 | README: offline use needs the download | open |
-| A4 | Useful scripts from `tools/` to `scripts/` | open |
+| A2 | `STATE.md` on one page, `HISTORY.md`, `archive/`, `CLAUDE.md`, `PLAN.md` | done |
+| A3 | README: offline use needs the download | done |
+| A4 | Useful scripts from `tools/` to `scripts/` | done. The unused rest of `tools/` is still on the laptop: the user can delete it |
 | B | `WORDS.md`, and the validator checks it | open |
 | F | Lessons on a laptop | open |
 | G | Faults seen in the app, then every page at five widths | open |
