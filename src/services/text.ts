@@ -77,6 +77,12 @@ export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): Symbo
   );
 }
 
+/** How a symbol looks in this formula: a matrix is a W in one lesson and an A in another one. */
+export const signIn = (latex: string, symbol: SymbolEntry) =>
+  symbolsIn(latex, [{ ...symbol, foundIn: [symbol.latex] }]).length > 0
+    ? symbol.latex
+    : (symbol.foundIn?.find(piece => /^[A-Za-z]$/.test(piece) && symbolsIn(latex, [{ ...symbol, foundIn: [piece] }]).length > 0) ?? symbol.latex);
+
 /** Every formula in a step that the learner sees before answering. */
 export function formulasIn(step: LessonStep): string[] {
   const own = 'latex' in step && step.latex ? [step.latex] : [];

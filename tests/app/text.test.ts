@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { SymbolEntry } from '../../src/contracts/curriculum.ts';
-import { parseText, symbolsIn } from '../../src/services/text.ts';
+import { parseText, signIn, symbolsIn } from '../../src/services/text.ts';
 
 test('text is split into words and formulas, and an escaped dollar stays a dollar', () => {
   expect(parseText('Read $x + 2$ aloud. It costs \\$5.')).toEqual([
@@ -31,6 +31,13 @@ test('a shape is not called a power of ten, and the word for a table holds no le
   expect(found('3 \\times 10^{4}')).toEqual(['10']);
   expect(found('30 \\times 200')).toEqual(['shape']);
   expect(found('\\begin{bmatrix} 1 & 2 \\end{bmatrix}')).toEqual(['table']);
+});
+
+test('a symbol is shown as it looks in this formula', () => {
+  const matrix = { latex: 'W', foundIn: ['W', 'A', 'B', '\\begin{bmatrix}'] } as unknown as SymbolEntry; // The rest is not read.
+  expect(signIn('AB = C', matrix)).toBe('A');
+  expect(signIn('A W', matrix)).toBe('W');
+  expect(signIn('\\begin{bmatrix} 1 \\end{bmatrix}', matrix)).toBe('W');
 });
 
 test('only a real power is called a power', () => {

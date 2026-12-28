@@ -27,6 +27,8 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
   );
   /** Every wrong try lights one more product, but never the last one: that would show the answer. */
   const lit = (parts: number) => (attempt.isOver() ? parts : Math.min(attempt.tries(), parts - 1));
+  /** Before the first answer the picture would be an empty line, which explains nothing. */
+  const hasLight = createMemo(() => lit(walk()?.parts.length ?? 0) > 0);
   const [said, setSaid] = createSignal<string>();
   const press = (key: string) => setTyped(text => (key === 'delete' ? text.slice(0, -1) : text + key));
   const check = () => {
@@ -58,7 +60,7 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
     <StepFrame
       {...props}
       question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), said: said() }}
-      explains={walk() ? Walk : undefined}
+      explains={hasLight() ? Walk : undefined}
     >
       <Show
         when={!attempt.isOver()}

@@ -454,3 +454,5 @@ The order of the user, with what was decided on the way.
 - **A button for a symbol has two parts, the sign and its name.** The question mark is gone.
 - **A new word is bold where a lesson explains it**, as in a textbook: `**word**` in the file, `<dfn>` in the app. `npm run verify:words` checks that each word of [WORDS.md](WORDS.md) is bold in its lesson, and that nothing else is.
 - **The browser tests that go offline also stop the server.** Playwright's `setOffline` does not reach the service worker of Firefox.
+- **The rods of a sum of products appear only when they explain an answer.** Before the first answer, they were an empty number line below the keys.
+- **A button for a symbol shows it as it looks in the step**: a matrix is an $A$ here and a $W$ there. This holds for single letters.

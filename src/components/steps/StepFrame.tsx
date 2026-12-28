@@ -55,9 +55,10 @@ export function StepFrame(props: StepFrameProps) {
   const { symbols } = useContext(CurriculumContext);
   const isOver = () => props.question?.attempt.isOver() ?? true;
   const help = () => ('help' in props.step ? props.step.help : undefined);
-  /** Without a picture, a wide screen has one column in the middle. */
-  const hasPicture = () => Boolean(props.step.visual ?? props.explains);
-  const used = () => symbolsIn(formulasIn(props.step).join(' '), symbols);
+  /** Without a picture, a wide screen has one column in the middle, also when an explanation comes later. */
+  const hasPicture = () => Boolean(props.step.visual);
+  const latex = () => formulasIn(props.step).join(' ');
+  const used = () => symbolsIn(latex(), symbols);
   let heading!: HTMLHeadingElement;
   let button!: HTMLButtonElement;
   let foot!: HTMLElement;
@@ -141,7 +142,7 @@ export function StepFrame(props: StepFrameProps) {
         </h1>
         {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. Until then the field for a number is away, so that the question and the explanation fit on one screen. */}
         <div class="group player-work" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
-          <Show when={hasPicture()}>
+          <Show when={hasPicture() || props.explains}>
             <div class="player-picture">
               {props.picture ?? <Show when={props.step.visual}>{visual => <Picture visual={visual()} />}</Show>}
               <Show when={props.explains}>{explains => <div class="player-explains">{explains()()}</div>}</Show>
@@ -173,9 +174,9 @@ export function StepFrame(props: StepFrameProps) {
         </Show>
         <Show when={used().length > 0}>
           <div class="mt-6">
-            <Show when={used().length > MANY_SIGNS} fallback={<SymbolChips symbols={used()} />}>
+            <Show when={used().length > MANY_SIGNS} fallback={<SymbolChips symbols={used()} latex={latex()} />}>
               <OnRequest label="Show symbols">
-                <SymbolChips symbols={used()} />
+                <SymbolChips symbols={used()} latex={latex()} />
               </OnRequest>
             </Show>
           </div>

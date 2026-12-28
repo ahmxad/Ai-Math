@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import type { SymbolEntry } from '../contracts/curriculum.ts';
+import { signIn } from '../services/text.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { BookmarkButton } from './BookmarkButton.tsx';
 import { Formula, RichText } from './RichText.tsx';
@@ -79,8 +80,8 @@ export function SymbolTile(props: { readonly symbol: SymbolEntry; readonly onOpe
   );
 }
 
-/** Buttons for the given symbols. Each one opens its explanation on top of the page. */
-export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] }) {
+/** Buttons for the given symbols, as they look in `latex`. Each one opens its explanation on top of the page. */
+export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[]; readonly latex?: string }) {
   const [open, setOpen] = createSignal<SymbolEntry | null>(null);
   return (
     <>
@@ -94,7 +95,7 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
                 onClick={() => setOpen(symbol)}
               >
                 <span aria-hidden="true" class="grid min-w-11 place-items-center bg-primary-soft px-2.5">
-                  <RichText text={`$${symbol.latex}$`} />
+                  <RichText text={`$${signIn(props.latex ?? '', symbol)}$`} />
                 </span>
                 <span class="self-center px-3">
                   <span class="sr-only">Explain symbol: </span>
