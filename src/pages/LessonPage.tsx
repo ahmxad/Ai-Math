@@ -2,6 +2,7 @@ import { useLocation, useNavigate, useParams } from '@solidjs/router';
 import { createMemo, createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import { BookmarkButton } from '../components/BookmarkButton.tsx';
 import { Creature } from '../components/Creature.tsx';
+import { OfferAfterLesson } from '../components/DownloadOffer.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
 import { LevelLight } from '../components/LevelSign.tsx';
@@ -226,6 +227,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
             )}
           </Show>
         </div>
+        <OfferAfterLesson />
         <For each={rewards().badges}>
           {badge => (
             <p class="mt-3 flex gap-3 rounded-card bg-right-soft p-5">

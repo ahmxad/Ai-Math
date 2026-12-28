@@ -211,6 +211,26 @@ test('Course has the button until the course is complete, and Today has none', a
   expect(main()).not.toContain('Download for offline use');
 });
 
+test('the installed app offers the download once', async () => {
+  Object.defineProperty(navigator, 'standalone', { configurable: true, value: true });
+  try {
+    await open('/');
+    expect(text('dialog h2')).toBe('Learn offline');
+    click('Not now');
+    expect(document.querySelector('dialog')).toBeNull();
+    await open('/');
+    expect(document.querySelector('dialog')).toBeNull();
+    expect(asked).toEqual([]);
+  } finally {
+    Reflect.deleteProperty(navigator, 'standalone');
+  }
+});
+
+test('in the browser, opening the app offers nothing', async () => {
+  await open('/');
+  expect(document.querySelector('dialog')).toBeNull();
+});
+
 test('a browser that cannot store files is told apart from one that is still looking', async () => {
   vi.stubGlobal('caches', undefined);
   await open('/settings/downloads');
