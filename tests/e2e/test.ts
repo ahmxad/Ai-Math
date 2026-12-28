@@ -4,18 +4,20 @@ export { expect } from '@playwright/test';
 
 /**
  * Nothing loads any more, and the app has looked at what is stored. A page that is left earlier breaks off its own requests, and Firefox and WebKit report
- * each of them as an error. A person who does that loses nothing. After five seconds the page is left anyway, and then the test hears of it.
+ * each of them as an error. A person who does that loses nothing. `course.json` is the last file that the app asks for when it
+ * starts. After ten seconds the page is left anyway, and then the test hears of it.
  */
 export const isAtRest = (page: Page) =>
   page
     .evaluate(async () => {
       if (!location.protocol.startsWith('http')) return;
-      const end = performance.now() + 5000;
+      const end = performance.now() + 10_000;
       for (let quiet = 0, before = -1; quiet < 5 && performance.now() < end; ) {
         await new Promise(done => setTimeout(done, 100));
-        const files = performance.getEntriesByType('resource').length;
-        quiet = document.readyState === 'complete' && document.fonts.status === 'loaded' && files === before ? quiet + 1 : 0;
-        before = files;
+        const files = performance.getEntriesByType('resource');
+        const isStarted = files.some(({ name }) => name.endsWith('/course.json'));
+        quiet = isStarted && document.fonts.status === 'loaded' && files.length === before ? quiet + 1 : 0;
+        before = files.length;
       }
       // Answered after everything that the app has asked before.
       await globalThis.caches?.keys();
