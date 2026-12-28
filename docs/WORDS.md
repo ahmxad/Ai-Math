@@ -15,7 +15,7 @@ Where the word is explained, it is in bold, as in a textbook: `**variable**`, on
 
 A level loses "(planned)" when all of its lessons are rewritten. Words of Level 0 that are used from then on: add, subtract, multiply, divide, sum, product, quotient, negative number, fraction, numerator, denominator, average, decimal, round, power, base, exponent, square, square root.
 
-## Level 1 (planned)
+## Level 1
 
 | Word | In plain words | Lesson | Nickname | Not after it |
 |---|---|---|---|---|
