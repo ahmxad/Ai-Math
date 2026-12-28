@@ -10,6 +10,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import type { Expr, Lesson, LessonStep } from '../src/contracts/curriculum.ts';
 import { isQuestion } from '../src/services/grading.ts';
 import { evaluate } from '../src/services/math.ts';
@@ -142,31 +143,39 @@ function measure(commit: string | undefined) {
   console.table(rows);
 }
 
-const [command, ...args] = process.argv.slice(2);
-if (command === 'export' && args.length > 1) {
-  const [out, ...wanted] = args as [string, ...string[]];
-  writeFileSync(out, `${wanted.flatMap(filesFor).map(path => [`@ ${path}`, ...lines(read(path))].join('\n')).join('\n\n')}\n`);
-} else if (command === 'apply' && args.length > 0) {
-  const changed = new Map<string, Json>();
-  const problems: string[] = [];
-  for (const file of args) {
-    let path = '';
-    for (const line of readFileSync(file, 'utf8').split('\n')) {
-      if (line.startsWith('@ ')) path = line.slice(2).trim();
-      if (line.trim() === '' || /^[@#]/.test(line)) continue;
-      const tab = line.indexOf('\t');
-      if (!changed.has(path)) changed.set(path, read(path));
-      try {
-        if (tab < 0) throw new Error(`no tab in "${line.slice(0, 60)}"`);
-        put(changed.get(path)!, line.slice(0, tab), line.slice(tab + 1).trimEnd());
-      } catch (error) {
-        problems.push(`${path}: ${(error as Error).message}`);
+/** Every text of a file with its place, for the check of the words. */
+export const textsOf = (file: object) =>
+  lines(file as unknown as Json)
+    .filter(line => !line.startsWith('#'))
+    .map(line => ({ path: line.slice(0, line.indexOf('\t')), text: line.slice(line.indexOf('\t') + 1) }));
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [command, ...args] = process.argv.slice(2);
+  if (command === 'export' && args.length > 1) {
+    const [out, ...wanted] = args as [string, ...string[]];
+    writeFileSync(out, `${wanted.flatMap(filesFor).map(path => [`@ ${path}`, ...lines(read(path))].join('\n')).join('\n\n')}\n`);
+  } else if (command === 'apply' && args.length > 0) {
+    const changed = new Map<string, Json>();
+    const problems: string[] = [];
+    for (const file of args) {
+      let path = '';
+      for (const line of readFileSync(file, 'utf8').split('\n')) {
+        if (line.startsWith('@ ')) path = line.slice(2).trim();
+        if (line.trim() === '' || /^[@#]/.test(line)) continue;
+        const tab = line.indexOf('\t');
+        if (!changed.has(path)) changed.set(path, read(path));
+        try {
+          if (tab < 0) throw new Error(`no tab in "${line.slice(0, 60)}"`);
+          put(changed.get(path)!, line.slice(0, tab), line.slice(tab + 1).trimEnd());
+        } catch (error) {
+          problems.push(`${path}: ${(error as Error).message}`);
+        }
       }
     }
-  }
-  if (problems.length > 0) throw new Error(`Nothing is written:\n${problems.slice(0, 20).join("\n")}\n${problems.length} in all`);
-  for (const [path, json] of changed) writeFileSync(path, `${JSON.stringify(json, null, 2)}\n`);
-  console.log(`${changed.size} files written`);
-} else if (command === 'measure') measure(args[0]);
-else throw new Error('Usage: export, apply or measure. See the top of scripts/texts.ts');
+    if (problems.length > 0) throw new Error(`Nothing is written:\n${problems.slice(0, 20).join("\n")}\n${problems.length} in all`);
+    for (const [path, json] of changed) writeFileSync(path, `${JSON.stringify(json, null, 2)}\n`);
+    console.log(`${changed.size} files written`);
+  } else if (command === 'measure') measure(args[0]);
+  else throw new Error('Usage: export, apply or measure. See the top of scripts/texts.ts');
 
+}

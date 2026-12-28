@@ -15,7 +15,7 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 |---|---|
 | write a component | `node_modules/solid-js/CHEATSHEET.md` and [docs/solid-2-migration.md](docs/solid-2-migration.md) |
 | fix a Solid diagnostic | `node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md` |
-| write or change content | [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
+| write or change content | [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md), [docs/WORDS.md](docs/WORDS.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
 | write an answer key | [docs/MATH-VERIFICATION.md](docs/MATH-VERIFICATION.md) |
 | state a general theorem | [docs/FORMAL-VERIFICATION.md](docs/FORMAL-VERIFICATION.md) |
 | change how something looks or where it is found | [docs/design/APP-VISION.md](docs/design/APP-VISION.md), all of it, then [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md) |
