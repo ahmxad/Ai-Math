@@ -65,7 +65,7 @@ async function type(page: Page, value: Expr, notation?: 'decimal') {
     await page.waitForTimeout(420);
     await mainButton(page).tap();
   }
-  while ((await page.getByLabel('Your answer').inputValue()) !== '') await keys.getByLabel('Delete last digit').tap();
+  while ((await page.getByRole('textbox', { name: 'Your answer' }).inputValue()) !== '') await keys.getByLabel('Delete last digit').tap();
   if (value.op !== 'rat') throw new Error('An answer to type must be a plain number');
   const text = notation === 'decimal' ? String(value.num / value.den) : `${value.num}${value.den === 1 ? '' : `/${value.den}`}`;
   for (const key of text) {

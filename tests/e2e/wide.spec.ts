@@ -49,7 +49,7 @@ test.describe('a lesson on a laptop', () => {
   });
 
   test('keeps the question above the answers and the feedback, and the pictures beside them', async ({ page }) => {
-    // Its question has a second picture, which explains the answer.
+    // After an answer, its question has a second picture, which explains the answer.
     const { lesson, step, index } = all.find(({ lesson, step }) => lesson.id === 'lesson.matching-score' && step.type === 'fill-number')!;
     await page.goto('/');
     await openStep(page, lesson, index);
@@ -63,9 +63,10 @@ test.describe('a lesson on a laptop', () => {
         await expect(picture).toBeInViewport({ ratio: 1 });
       }
     };
-    await expect(pictures).toHaveCount(2);
+    await expect(pictures).toHaveCount(1);
     await areBeside();
     await answerWrong(page, step);
+    await expect(pictures).toHaveCount(2);
     for (const words of ['Not correct', 'Hint:']) await expect(page.getByText(words)).toBeInViewport();
     await expect(heading).toBeInViewport({ ratio: 1 });
     await areBeside();
@@ -80,7 +81,7 @@ test('a lesson and a symbol stay under Bookmarks', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: /^Bookmark/ }).tap();
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).tap();
   await page.getByRole('link', { name: 'Bookmarks' }).tap();
-  await expect(page.getByRole('main')).toContainText('One of many');
+  await expect(page.getByRole('main')).toContainText('Entries and subscripts');
   await expect(page.getByRole('main')).toContainText('plus sign');
   // They are saved a moment later.
   await expect(async () => {
