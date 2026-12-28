@@ -66,7 +66,8 @@ const read = createRoot(() =>
     const all = now.list.course.reduce((sum, { packed }) => sum + packed, 0);
     const got = sizeOf(now.stored, now.list);
     const room = now.list.course.reduce((sum, { url, bytes }) => sum + (now.stored.has(url) ? 0 : bytes), 0);
-    return { ...now, room, left: all - got, total: Math.max(0, all - now.before), done: Math.max(0, got + now.arrived - now.before) };
+    const needs = now.list.course.reduce((sum, { bytes }) => sum + bytes, 0);
+    return { ...now, needs, room, left: all - got, total: Math.max(0, all - now.before), done: Math.max(0, got + now.arrived - now.before) };
   }),
 );
 
@@ -179,7 +180,7 @@ const goOn = () => {
 
 /** The course on this device. */
 export const offline = {
-  /** What to show. `left`, `total` and `done` are bytes on the way here, `room` those that the rest needs on the device. */
+  /** What to show. `left`, `total` and `done` are bytes on the way here, `needs` those that the whole course takes on the device, `room` those that are missing there. */
   now: read,
   start() {
     before = sizeOf(stored);

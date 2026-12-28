@@ -1,4 +1,5 @@
 import { createEffect, createSignal, Show, useContext } from 'solid-js';
+import { inWords } from '../services/downloads.ts';
 import { isInstalled } from '../services/installed.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { offline } from '../state/offline.ts';
@@ -65,7 +66,7 @@ function Offer(props: { readonly onClose: () => void }) {
   const { lessons } = useContext(CurriculumContext);
   return (
     <>
-      <p class="mt-1 mb-4">Download the course, and all {lessons.length} lessons open without a connection. You can also do this later in Settings, under Downloads.</p>
+      <p class="mt-1 mb-4">Download the course, and all {lessons.length} lessons open without a connection. The course needs {inWords(offline.now().needs)} of storage on this device. You can also do this later in Settings, under Downloads.</p>
       <Download />
       <button type="button" class="button button-quiet mt-3 w-full" onClick={() => props.onClose()}>
         {offline.now().phase === 'idle' ? 'Not now' : 'Close'}

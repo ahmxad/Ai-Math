@@ -221,6 +221,8 @@ test('the installed app offers the download once', async () => {
   try {
     await open('/');
     expect(text('dialog h2')).toBe('Learn offline');
+    expect(text('dialog')).toContain('The course needs 1.6 MB of storage on this device.');
+    expect(text('dialog')).toContain('Download for offline use 0.8 MB');
     click('Not now');
     expect(document.querySelector('dialog')).toBeNull();
     await open('/');
