@@ -71,7 +71,7 @@ test('the picture itself is the control, and the buttons do the same', async ({ 
   await page.mouse.move(x + 60, y, { steps: 5 });
   await page.mouse.up();
   await expect(page.getByTestId('lab-words').getByText('Drag the point along the curve.')).toBeHidden();
-  expect((await handle.boundingBox())!.x).toBeGreaterThan(box.x + 40);
+  await expect.poll(async () => (await handle.boundingBox())!.x).toBeGreaterThan(box.x + 40);
   await page.getByRole('button', { name: 'Numbers' }).click();
   const more = page.getByRole('button', { name: 'x: more' });
   for (let press = 0; press < 30 && (await more.getAttribute('aria-disabled')) !== 'true'; press++) await more.press('Enter');
