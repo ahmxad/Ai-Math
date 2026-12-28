@@ -429,3 +429,4 @@ The order of the user, with what was decided on the way.
   - *"404" on the copy of GitHub Pages:* only for addresses of the app without a dot, never for a file. *"GPU stall":* Chromium about live glass without a graphics chip, only in the tests that ask for it.
   - `start.spec.ts` still does not look at messages at all: it blocks, slows and removes the files of the start itself.
 - **GitHub:** the working branch is pushed after every finished step, as a backup. Merging into `main` needs one approval for each stage, publishing always needs its own, and nothing is ever force-pushed.
+- **WebKit asks the computer whether there is a connection**, also for a page from the same computer. When the laptop has no Wi-Fi, WebKit tests fail with "You are offline". Then run them on the phone, and do not search for a fault in the app.

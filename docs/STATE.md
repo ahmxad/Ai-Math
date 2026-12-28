@@ -6,28 +6,38 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Online
 
-**The app is online at <https://ahmxad.github.io/Ai-Math/>** since 2026-12-28, published from `9ebfae8`. Later commits on `main` changed only documents. All stages of [PLAN.md](../PLAN.md) are finished.
+**The app is online at <https://ahmxad.github.io/Ai-Math/>** since 2026-12-28. The version with "Download for offline use" was published on the same day from `d350ea1` (run 52276707734). Later commits on `main` changed only documents.
+All stages of [PLAN.md](../PLAN.md) are finished.
 
-**Next action: the user judges the branch `offline-download`.** Not merged, not pushed, not published. What it does: "Download for offline use" below. After an approval: merge, push `main`, delete the branch, and publish only if the user says so.
-The user also wants to install the app on an Android phone and an iPhone and try flight mode. What the user finds comes first.
+**Next action: none. Wait for the user**, who wants to install the app on an Android phone and an iPhone and try flight mode. What the user finds comes first.
 
 ### Checks on the real address
 
-On 2026-12-28, on the laptop, each browser starting empty:
+On 2026-12-28, on the laptop, after the second publication. The files online are the same as the final build (`sw.js`, `index.html` and `course.json` compared).
 
-| Check | Chromium | WebKit | Firefox |
+| Check | Chromium | Firefox | WebKit |
 |---|---|---|---|
-| First visit, reload, direct link to a lesson | Passed | Passed | Passed |
-| Whole course stored (205 files) | after 55 s | after 37 s | after 36 s |
-| Offline: start page, reload, two lessons, the Lab | Passed | Passed | Passed |
+| **Update** of a profile with the first online version, its whole course and one finished lesson | Passed | Passed | Passed |
+| "Update available" after / new version after | 6 s / 10 s | 5 s / 7 s | 6 s / 8 s |
+| Afterwards: progress kept, 191 of 191 course files, offline start page, three lessons and the Lab | Passed | Passed | Passed |
+| **New visitor:** app open after | 3.3 s | 2.4 s | 3.0 s |
+| No lesson stored and no promise of offline use after the first visit; an opened lesson works offline | Passed | Passed | Passed |
+| A lesson that is not stored says "You are offline", and opens by itself when the connection is back | Passed | Passed | Passed |
+| Download with the bar, cancel (29 or 30 lessons stay), continue, connection cut in the middle | Passed | Passed | Passed |
+| All 178 lessons stored, after the connection was back | 9.4 s | 7.7 s | 9.9 s |
+| Everything opens offline | Passed | Passed | Passed |
 
-This was the second round. **In the first round offline use failed in Chromium and WebKit** (Firefox was not started, a mistake of the script): the course was not stored after 90 seconds. Another try took 78 seconds, and 3 of 205 direct
-downloads broke off. The likely reason is a slow connection, not proven. The app contacts only `ahmxad.github.io`. A direct link on a first visit has the status 404, as always on GitHub Pages; the lesson opens.
+The app contacted only `ahmxad.github.io`. Messages: Chromium about live glass without a graphics chip, and one (Chromium) and four (WebKit) about lesson files that could not be loaded. The test cuts the connection during the download, which is the
+likely cause; the files were all stored afterwards.
+
+**Real sizes, measured on the server:** the app 0.43 MB sent in 9 files, the course 0.98 MB sent in 191 files. On the device, as the app itself says: 1.6 MB after one opened lesson, 4.2 MB with the whole course.
+After one opened lesson the button says 0.7 MB, because the fonts and some pictures are already there.
 
 ### Open points
 
-- **Never tested:** a real iPhone, installing from the real address, and an update of the online app. The update was tested only on a local copy.
+- **Never tested:** a real iPhone, and installing from the real address.
 - **Firefox on the phone:** two failures without a proven reason, see "Release: checks". There are also the smaller open points of the texts.
+- **If a publication is bad:** `gh run rerun <id>` with the id of the last good run publishes it again. Not tried yet.
 
 ### To publish an update
 
@@ -37,7 +47,7 @@ Only after the user says so, for each update. A push to `main` publishes nothing
 2. Push `main`.
 3. `gh workflow run pages.yml --ref main`, then `gh run watch <id> --exit-status`, with the id from `gh run list --workflow pages.yml --limit 1`. Or on GitHub: Actions, "Publish to GitHub Pages", "Run workflow", branch `main`. It took about a
    minute. The source of GitHub Pages is already "GitHub Actions", and `gh` is signed in on this laptop.
-4. Check the real address: first visit, reload, a direct link, and offline after "Ready to use offline" in Downloads.
+4. Check the real address: the update of a profile with the old version, and as a new visitor the first visit, a direct link, the download, and offline after "Ready to use offline" in Downloads.
 5. Learners who have the app see "Update available" and tap "Update now". Their progress stays.
 
 ## Download for offline use
@@ -61,7 +71,7 @@ reviewer (8 findings). Not followed: the size on the first screen and in "Update
 
 **Weak or not tested:** a real iPhone, a real screen reader and a phone whose storage is really full.
 **The app believes the browser when it says that there is no connection.** A browser that is wrong about this cannot open lessons that are not stored, or download, until it says otherwise.
-Whoever updates from the version that is online now may, in Safari, get its old page once more for up to ten minutes. Online it then loads the new one by itself; offline it may stay blank until then.
+Whoever updates from the first online version may, in Safari, get its old page once more for up to ten minutes. Online it then loads the new one by itself; offline it may stay blank until then.
 
 ## Now
 
@@ -72,8 +82,9 @@ Whoever updates from the version that is online now may, in Safari, get its old 
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
 - **Stage 5E is approved** (2026-12-27), merged into `main` (`00e9d9c`) and pushed. Its branches are deleted. The design and the features are final, and there will be no textbook.
-- **Stage 7, the release check, is approved** (2026-12-28), merged into `main` and pushed. Its branch is deleted. **The app is online since 2026-12-28:** <https://ahmxad.github.io/Ai-Math/>, published from `9ebfae8`. See "Online" below. Checks and weak points:
+- **Stage 7, the release check, is approved** (2026-12-28), merged into `main` and pushed. Its branch is deleted. **The app is online since 2026-12-28:** <https://ahmxad.github.io/Ai-Math/>, published from `9ebfae8`. See "Online" above. Checks and weak points:
   "Release: checks". Reasons: "Release" in [DECISIONS.md](DECISIONS.md).
+- **"Download for offline use" is approved** (2026-12-28), merged into `main` (`d350ea1`), pushed and published. Its branch is deleted here and on GitHub.
 - **Branches:** only `main`, here and on GitHub. The old tools for writing lessons are the tag `archive/authoring-tools-clean`, on GitHub too. The tag `archive/authoring-tools` has the same files with 65 MB of
   screenshots in its history. It stays only on this laptop: never push it. An old, clean worktree is in `~/.cache/ai-math-e2e`, at a commit that is in `main`.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
