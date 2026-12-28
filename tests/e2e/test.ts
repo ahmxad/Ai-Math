@@ -19,8 +19,8 @@ export const isAtRest = (page: Page) =>
         quiet = isStarted && document.fonts.status === 'loaded' && files.length === before ? quiet + 1 : 0;
         before = files.length;
       }
-      // Answered after everything that the app has asked before.
-      await globalThis.caches?.keys();
+      // Then the app looks at what is stored, one question after the other. Each of these is answered after the one of the app that waits at that moment.
+      for (let question = 0; question < 8; question++) await globalThis.caches?.keys();
     })
     // The page is being replaced already, by the app itself.
     .catch(() => {});
