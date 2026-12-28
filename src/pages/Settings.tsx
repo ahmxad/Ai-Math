@@ -39,7 +39,7 @@ export function Settings() {
             name="Appearance"
             options={THEMES}
             chosen={theme()}
-            class="grid-cols-3"
+            class="grid-cols-[repeat(3,minmax(max-content,1fr))]"
             onChoose={id => {
               setTheme(id);
               chooseTheme(id);
@@ -49,7 +49,7 @@ export function Settings() {
             name="Graphics"
             options={GRAPHICS}
             chosen={graphics()}
-            class="grid-cols-2 min-[400px]:grid-cols-4"
+            class="grid-cols-2 @md:grid-cols-4"
             onChoose={id => {
               setGraphics(id);
               chooseGraphics(id);
@@ -103,7 +103,7 @@ function Choices<T extends string>(props: {
   readonly children?: JSX.Element;
 }) {
   return (
-    <fieldset class="mt-5">
+    <fieldset class="@container mt-5">
       <legend class="float-left mb-2 w-full text-xl font-[340]">{props.name}</legend>
       <div class={['clear-both grid gap-2', props.class]}>
         <For each={props.options}>
