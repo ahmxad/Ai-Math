@@ -4,7 +4,7 @@
   "nodeId": "node.cut-off",
   "metadata": {
     "title": "Maximum and ReLU",
-    "summary": "The larger of two numbers, and a line with a bend.",
+    "summary": "The maximum is the largest of several numbers, and the function ReLU replaces every negative number by zero.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.cut-off-1",
-      "statement": "Work out $\\max(a, b)$"
+      "statement": "Calculate $\\max(a, b)$"
     },
     {
       "id": "objective.cut-off-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.cut-off-3",
-      "statement": "Work out a neuron with ReLU"
+      "statement": "Calculate the output of a neuron with ReLU"
     }
   ],
   "introducesSymbolId": "symbol.max",
@@ -39,9 +39,9 @@
   ],
   "aiApplications": [
     {
-      "title": "ReLU",
-      "explanation": "ReLU cuts off everything below zero. It is simple and fast, and many AI models for pictures use it. Newer chatbots often use smoother functions with a similar shape.",
-      "example": "A neuron works out $-2$. After ReLU, $0$ is passed on. If it works out $7$, then $7$ is passed on."
+      "title": "ReLU in neural networks",
+      "explanation": "ReLU replaces every negative number by zero. It is fast to calculate, and many AI models for photos use it. Newer chatbots often use smoother functions with a similar shape.",
+      "example": "If a neuron calculates $-2$, ReLU passes on $0$. If it calculates $7$, ReLU passes on $7$."
     }
   ],
   "bookSectionIds": [
@@ -51,10 +51,10 @@
     {
       "id": "step.larger",
       "type": "story",
-      "prompt": "The larger of two",
+      "prompt": "The larger of two numbers",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots sit on 2 and on 5.",
+        "altText": "A number line from 0 to 10. Dots are at 2 and at 5.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -71,19 +71,19 @@
         ]
       },
       "body": [
-        "Two friends offer you a price for your bike: $2$ or $5$. You take the larger one.",
-        "The short word for this is max. It is a function with two inputs.",
-        "Read it aloud: the larger of two and five equals five."
+        "Two shops offer you $2$ euros and $5$ euros for an old book, and you take the larger amount.",
+        "The largest of several numbers is called their **maximum**, written $\\max$.",
+        "You say: the larger of two and five equals five."
       ],
       "latex": "\\max(2, 5) = 5"
     },
     {
       "id": "step.below",
       "type": "story",
-      "prompt": "Below zero too",
+      "prompt": "The maximum of negative numbers",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5. Dots sit on minus 4 and on minus 1.",
+        "altText": "A number line from minus 5 to 5. Dots are at minus 4 and at minus 1.",
         "interactive": false,
         "range": {
           "min": -5,
@@ -100,18 +100,18 @@
         ]
       },
       "body": [
-        "The larger number is always the one further right. So here it is $-1$, not $-4$.",
-        "If both numbers are the same, the result is that number."
+        "The larger number is further right on the number line. So the maximum of $-4$ and $-1$ is $-1$.",
+        "If both numbers are equal, this number is the maximum."
       ],
       "latex": "\\max(-4, -1) = -1"
     },
     {
       "id": "step.zero",
       "type": "story",
-      "prompt": "One of the two is zero",
+      "prompt": "The maximum of zero and a number",
       "visual": {
         "kind": "function-machine",
-        "altText": "A machine with the rule: the larger of 0 and x. The number 4 goes in on the left, and 4 comes out on the right.",
+        "altText": "The rule: the larger of 0 and x. The input 4 is on the left, and the output 4 is on the right.",
         "interactive": true,
         "variable": "x",
         "input": 4,
@@ -136,26 +136,15 @@
         ]
       },
       "body": [
-        "Now one of the two numbers is always $0$. Try inputs below zero, and above zero.",
-        "An input above zero comes out as it is. Everything below zero becomes $0$: it is cut off."
+        "Now one of the two numbers is always $0$. Try inputs above and below zero.",
+        "$4$ is larger than $0$, so it does not change. But $-4$ is smaller than $0$, so the output is $0$, as for every negative input."
       ],
       "latex": "f(x) = \\max(0, x)"
     },
     {
       "id": "step.results",
       "type": "match-pairs",
-      "prompt": "Match each row with its result.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Match each maximum with its value.",
       "pairs": [
         {
           "id": "cut",
@@ -263,56 +252,51 @@
           "leftPairId": "cut",
           "rightPairId": "both-below",
           "feedback": {
-            "explanation": "$-3$ is smaller than $0$.",
-            "misconception": "You may have taken the number without looking at the zero.",
-            "hint": "Which of the two is further right?"
+            "explanation": "$-3$ is further left than $0$, so it is the smaller number.",
+            "hint": "Which of the two numbers in $\\max(0, -3)$ is further right?"
           }
         },
         {
           "leftPairId": "cut",
           "rightPairId": "kept",
           "feedback": {
-            "explanation": "$3$ is not in the brackets, only $-3$.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "Which of the two is further right?"
+            "explanation": "If you overlook the minus sign of $-3$, you get $3$.",
+            "hint": "Where are $0$ and $-3$ on the number line?"
           }
         },
         {
           "leftPairId": "both-below",
           "rightPairId": "cut",
           "feedback": {
-            "explanation": "There is no zero in these brackets.",
-            "misconception": "You may have thought that zero is always one of the two.",
-            "hint": "Take only the numbers in the brackets. Which one is further right?"
+            "explanation": "$0$ is not one of the two numbers in $\\max(-3, -5)$.",
+            "hint": "Which of these two numbers is further right?"
           }
         },
         {
           "leftPairId": "both-above",
           "rightPairId": "kept",
           "feedback": {
-            "explanation": "$3$ is the smaller one here.",
-            "misconception": "You may have taken the first number.",
-            "hint": "Which of the two is further right?"
+            "explanation": "$3$ is the smaller number in $\\max(3, 5)$.",
+            "hint": "Compare both numbers in the brackets."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This is not the larger of the two numbers.",
-        "misconception": "Below zero it is easy to pick the wrong one.",
-        "hint": "Which of the two numbers is further right on the line?"
+        "explanation": "In at least one pair, the value is not the larger number.",
+        "hint": "Which number in the brackets is further right on the number line?"
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "Take the number further right: $0$ is right of $-3$, $3$ is right of $0$, $-3$ is right of $-5$, and $5$ is right of $3$."
+      "whyCorrect": "$0$ is larger than $-3$, $3$ is larger than $0$, $-3$ is larger than $-5$, and $5$ is larger than $3$."
     },
     {
       "id": "step.bend",
       "type": "story",
-      "prompt": "A line with a bend",
+      "prompt": "The graph of $\\max(0, x)$",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a graph made of two straight parts. Up to 0 it is flat at the height 0. From there it climbs 1 step with each step to the right. A ball sits at 0, 0.",
+        "altText": "Two axes and the graph of y = the larger of 0 and x. It has two straight parts. Up to the origin it is horizontal at the height 0, and from there it rises 1 step with each step to the right. A ball is at the origin.",
         "interactive": true,
         "variable": "x",
         "x": {
@@ -344,26 +328,15 @@
         ]
       },
       "body": [
-        "Left of zero the graph is flat. Right of zero it climbs with the slope $1$. At $0$ it has a bend.",
-        "So one bend is enough to make a graph that is no straight line."
+        "Move the ball from left to right. The graph is horizontal at first, because all negative inputs have the same output. Above zero the output is equal to the input, so the slope is $1$.",
+        "At the origin the graph has a bend, so it is not a straight line."
       ],
       "latex": "y = \\max(0, x)"
     },
     {
       "id": "step.slope-left",
       "type": "mcq",
-      "prompt": "How much does $\\max(0, x)$ change when $x$ goes from $-3$ to $-2$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "By how much does $\\max(0, x)$ change when $x$ changes from $-3$ to $-2$?",
       "choices": [
         {
           "id": "none",
@@ -385,9 +358,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is how much $x$ changes.",
-            "misconception": "You may have thought of the part above zero.",
-            "hint": "What comes out for $-3$? And for $-2$?"
+            "explanation": "$x$ changes by $1$, but the question is about the output.",
+            "hint": "What is $\\max(0, -3)$, and what is $\\max(0, -2)$?"
           }
         },
         {
@@ -400,9 +372,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then the output would fall.",
-            "misconception": "You may have thought that below zero everything is negative.",
-            "hint": "What comes out for $-3$? And for $-2$?"
+            "explanation": "If the output changed by $-1$, it would be smaller for $-2$ than for $-3$.",
+            "hint": "Which part of the graph belongs to negative inputs?"
           }
         }
       ],
@@ -450,25 +421,16 @@
           }
         }
       },
-      "whyCorrect": "For both inputs, $0$ comes out. So nothing changes: this part of the graph is flat."
+      "whyCorrect": "The output is $0$ for both inputs, so it does not change. This part of the graph is horizontal."
     },
     {
       "id": "step.relu",
       "type": "story",
-      "prompt": "The bend in a neuron",
+      "prompt": "ReLU in a neuron",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a graph made of two straight parts. Up to 1 it is flat at the height 0. From there it climbs 2 steps with each step to the right.",
+        "altText": "Two axes and two graphs. The dashed one is the straight line y = 2x minus 2, which crosses the x-axis at (1, 0). The other one is y = the larger of 0 and 2x minus 2. Up to (1, 0) it is horizontal at the height 0, and from there it is the same as the straight line.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -2,
-          "max": 6
-        },
         "functions": [
           {
             "expression": {
@@ -504,31 +466,54 @@
               ]
             },
             "label": "$y = \\max(0, 2x - 2)$"
+          },
+          {
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = 2x - 2$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -4,
+          "max": 6
+        }
       },
       "body": [
-        "In AI this function is called ReLU. A neuron first works out weight times input, plus bias. Then ReLU cuts off what is below zero. Say it like “ray-loo”.",
-        "In the picture the weight is $2$ and the bias is $-2$. The bend is where $2x - 2$ reaches zero, and that is at $1$.",
-        "Read it aloud: the larger of zero and w x plus b."
+        "In AI, $\\max(0, x)$ is called **ReLU**, spoken “ray-loo”. A neuron calculates weight times input, plus bias, and ReLU replaces a negative result by $0$.",
+        "In the picture, the weight is $2$ and the bias is $-2$. The dashed line $2x - 2$ reaches zero at $x = 1$, so the bend is there.",
+        "You say: the larger of zero and w x plus b."
       ],
       "latex": "\\max(0, wx + b)"
     },
     {
       "id": "step.neuron-off",
       "type": "fill-number",
-      "prompt": "A neuron with ReLU has the weight $0.5$ and the bias $-3$. The input is $4$. What comes out?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A neuron with ReLU has the weight $0.5$ and the bias $-3$. What is its output for the input $4$?",
       "answer": {
         "op": "rat",
         "num": 0,
@@ -542,9 +527,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-1$ is what you get before ReLU.",
-            "misconception": "You may have forgotten ReLU at the end.",
-            "hint": "Is this number above zero? What does ReLU do with it?"
+            "explanation": "$-1$ is the value before ReLU.",
+            "hint": "What does ReLU do with a negative number?"
           }
         },
         {
@@ -554,9 +538,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $0.5 \\cdot 4$, without the bias.",
-            "misconception": "You may have forgotten the bias.",
-            "hint": "What is $2 - 3$? And what does ReLU do with it?"
+            "explanation": "$2$ is only weight times input, $0.5 \\cdot 4$.",
+            "hint": "Add the bias. Is the result above or below zero?"
           }
         },
         {
@@ -566,16 +549,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "ReLU does not turn a number around.",
-            "misconception": "You may have taken the absolute value.",
-            "hint": "Which is larger, $0$ or $-1$?"
+            "explanation": "$1$ is the absolute value of $0.5 \\cdot 4 - 3$. ReLU is a different function.",
+            "hint": "Which number is further right, $0$ or $-1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not what this neuron gives.",
-        "misconception": "There are several calculations here.",
-        "hint": "Weight times input, plus bias. Then take the larger of $0$ and this number."
+        "explanation": "This is not the output of the neuron.",
+        "hint": "First multiply the input by the weight, and add the bias."
       },
       "check": {
         "kind": "numeric",
@@ -618,23 +599,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$0.5 \\cdot 4 - 3$ is $-1$. That is below zero, so ReLU makes it $0$."
+      "whyCorrect": "Before ReLU, the value is $0.5 \\cdot 4 - 3 = -1$. This is negative, so ReLU replaces it by $0$."
     },
     {
       "id": "step.neuron-on",
       "type": "fill-number",
-      "prompt": "Another neuron with ReLU has the weight $2$ and the bias $-1$. The input is $4$. What comes out?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Another neuron with ReLU has the weight $2$ and the bias $-1$. What is its output for the input $4$?",
       "answer": {
         "op": "rat",
         "num": 7,
@@ -648,9 +618,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$0$ comes out only if the number before ReLU is zero or below.",
-            "misconception": "You may have thought that the minus sign always leads to zero.",
-            "hint": "Work out $2 \\cdot 4 - 1$ first."
+            "explanation": "The output is $0$ only if the value before ReLU is zero or negative.",
+            "hint": "What is weight times input, plus bias?"
           }
         },
         {
@@ -660,9 +629,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is $2 \\cdot 4 + 1$.",
-            "misconception": "You may have lost the minus sign of the bias.",
-            "hint": "The bias is $-1$. What does adding it do?"
+            "explanation": "If you overlook the minus sign of the bias, you get $8 + 1 = 9$.",
+            "hint": "Does adding $-1$ make $8$ larger or smaller?"
           }
         },
         {
@@ -672,16 +640,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $2 \\cdot (4 - 1)$.",
-            "misconception": "You may have added the bias first.",
-            "hint": "Which comes first here, times or plus?"
+            "explanation": "If you add the bias to the input first, you get $2 \\cdot (4 - 1) = 6$.",
+            "hint": "Which comes first in $wx + b$, the multiplication or the addition?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not what this neuron gives.",
-        "misconception": "There are three steps here.",
-        "hint": "Weight times input, plus bias. Then take the larger of $0$ and this number."
+        "explanation": "This is not the output of the neuron.",
+        "hint": "First multiply the input by the weight, and add the bias."
       },
       "check": {
         "kind": "numeric",
@@ -724,7 +690,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$2 \\cdot 4 - 1$ is $7$. That is above zero, so ReLU leaves it as it is."
+      "whyCorrect": "Before ReLU, the value is $2 \\cdot 4 - 1 = 7$. This is above zero, so ReLU does not change it."
     },
     {
       "id": "step.many-bends",
@@ -732,7 +698,7 @@
       "prompt": "Many bends make a curve",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Four dots on graph paper, joined by straight lines. They sit at 0, 0, at 2, 1, at 4, 4 and at 6, 10. Each line is steeper than the one before.",
+        "altText": "Two axes and four dots, joined by straight lines. The dots are at (0, 0), (2, 1), (4, 4) and (6, 10), so each line is steeper than the one before.",
         "interactive": false,
         "x": {
           "min": 0,
@@ -763,8 +729,8 @@
         "joined": true
       },
       "body": [
-        "Without a bend, a neuron can only draw a straight line. Many things in the world are not straight.",
-        "Many neurons together make a graph with many bends. With enough of them, it can follow almost any curve closely."
+        "Many things in the world do not follow a straight line. But without ReLU, neurons only give straight lines, because a sum of straight lines is a straight line again.",
+        "With ReLU, each neuron can add a bend. The graph in the picture has two. With enough neurons, a graph can follow almost any curve closely."
       ]
     }
   ]

@@ -4,7 +4,7 @@
   "nodeId": "node.curves",
   "metadata": {
     "title": "Parabolas",
-    "summary": "The graph of $x^2$ is a curve. Its lowest place is at zero.",
+    "summary": "The graph of $x^2$ is a curve with a lowest point, and squares show how wrong a prediction is.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -17,11 +17,11 @@
     },
     {
       "id": "objective.curves-2",
-      "statement": "Find the lowest place of a curve such as $(x - 2)^2$"
+      "statement": "Find the lowest point of a parabola such as $y = (x - 2)^2$"
     },
     {
       "id": "objective.curves-3",
-      "statement": "Work out a squared error"
+      "statement": "Calculate a squared error"
     }
   ],
   "introducesSymbolId": null,
@@ -39,8 +39,8 @@
   "aiApplications": [
     {
       "title": "Squared errors",
-      "explanation": "To measure how wrong a prediction is, many programs square the error. Too high and too low count the same, and large errors count much more.",
-      "example": "The errors $2$ and $-2$ both give $4$. An error of $10$ gives $100$. Training looks for weights that make such numbers small on average."
+      "explanation": "Many programs measure how wrong a prediction is by squaring its error. Too high and too low then count the same, and large errors count much more than small ones.",
+      "example": "The errors $2$ and $-2$ both give $4$, but an error of $10$ gives $100$. Training changes the weights so that the average of such squares becomes smaller."
     }
   ],
   "bookSectionIds": [
@@ -85,10 +85,10 @@
     {
       "id": "step.square-graph",
       "type": "story",
-      "prompt": "Not every graph is straight",
+      "prompt": "The graph of $x^2$",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve. It comes down from the left, touches the point 0, 0 and climbs again to the right. A ball sits at 0, 0.",
+        "altText": "Two axes and the curve y = x squared. It falls from the left to the origin and rises again to the right. A ball is at the origin.",
         "interactive": true,
         "variable": "x",
         "x": {
@@ -118,28 +118,19 @@
         ]
       },
       "body": [
-        "Here the output is the input times itself. Move the ball and watch the height.",
-        "At $1$ the height is $1$, at $2$ it is $4$, at $3$ it is $9$. This is no straight line."
+        "In $f(x) = x^2$, the input is multiplied by itself. Move the ball to $1$, $2$ and $3$, and watch the height. It is $1$, then $4$, then $9$.",
+        "The height grows more with every step, so the graph is not a straight line. A curve of this shape is called a **parabola**."
       ],
       "latex": "f(x) = x^2"
     },
     {
       "id": "step.valley",
       "type": "story",
-      "prompt": "A valley at zero",
+      "prompt": "The lowest point and the two sides",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve. It comes down from the left, touches the point 0, 0 and climbs again to the right. At minus 2 and at 2 it has the height 4.",
+        "altText": "Two axes and the curve y = x squared. It falls from the left to the origin and rises again to the right. Two dots on it are at (minus 2, 4) and (2, 4).",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -1,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -156,30 +147,38 @@
             },
             "label": "$y = x^2$"
           }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        },
+        "points": [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
         ]
       },
       "body": [
-        "The lowest place is at $0$. We call it a valley. A number times itself is never below zero, so the curve never goes below the axis.",
-        "Both sides look the same, because $-2$ and $2$ have the same square. This holds for every number.",
-        "The brackets matter: $(-3)^2$ is $9$, but $-3^2$ is $-9$. Without brackets, only the $3$ is squared."
+        "A square is never negative, and $0^2$ is $0$. So the origin, $(0, 0)$, is the lowest point.",
+        "The dots at $-2$ and $2$ have the same height, because both numbers have the same square. This works for every number, so the two sides are mirror images.",
+        "The brackets matter: $(-3)^2$ is $9$, but $-3^2$ is $-9$, because without them only the $3$ is squared."
       ],
       "latex": "(-x)^2 = x^2"
     },
     {
       "id": "step.not-an-output",
       "type": "mcq",
-      "prompt": "The rule is $f(x) = -x^2$. Which number can never come out?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Which number is never an output of $f(x) = -x^2$?",
       "choices": [
         {
           "id": "four",
@@ -201,9 +200,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The input $0$ gives $0$.",
-            "misconception": "You may have thought that the minus always gives a number below zero.",
-            "hint": "Work out $x^2$ first. Then turn it around."
+            "explanation": "$0$ is the output for the input $0$, because $-0^2 = 0$.",
+            "hint": "Try the inputs $1$ and $-1$. Which sign do the outputs have?"
           }
         },
         {
@@ -216,9 +214,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The input $2$ gives $-(2 \\cdot 2) = -4$.",
-            "misconception": "You may have thought of $x^2$, which is never below zero.",
-            "hint": "Work out $x^2$ first. Then turn it around."
+            "explanation": "$-4$ is the output for the input $2$, because $-2^2 = -4$.",
+            "hint": "What is the output for the input $-2$?"
           }
         }
       ],
@@ -253,15 +250,15 @@
           }
         }
       },
-      "whyCorrect": "$x^2$ is zero or above zero. The minus in front turns it around, so $-x^2$ is zero or below zero. $4$ never comes out."
+      "whyCorrect": "$x^2$ is zero or above zero. With the minus sign in front, the output is zero or below zero, so it is never $4$."
     },
     {
       "id": "step.steeper",
       "type": "story",
-      "prompt": "Steeper and steeper",
+      "prompt": "The changing slope",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Four dots on graph paper, joined by lines. They sit at 0, 0, at 1, 1, at 2, 4 and at 3, 9.",
+        "altText": "Two axes and four dots, joined by straight lines. The dots are at (0, 0), (1, 1), (2, 4) and (3, 9).",
         "interactive": false,
         "x": {
           "min": 0,
@@ -292,26 +289,14 @@
         "joined": true
       },
       "body": [
-        "A straight line climbs by the same amount with every step. The curve of $x^2$ does not. The picture joins four of its points.",
-        "From $0$ to $1$ it climbs $1$. From $1$ to $2$ it climbs $3$. From $2$ to $3$ it climbs $5$.",
-        "So a curve has no single slope. Level 4 is about that."
+        "A straight line has the same slope everywhere, but a parabola does not. The picture joins four of its points.",
+        "From $0$ to $1$ the parabola rises by $1$, from $1$ to $2$ by $3$, and from $2$ to $3$ by $5$, so it becomes steeper and steeper. In Level 4 you will calculate its slope at one point."
       ]
     },
     {
       "id": "step.climb",
       "type": "fill-number",
-      "prompt": "How much does $x^2$ climb from $x = 1$ to $x = 4$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "By how much does $x^2$ grow when $x$ changes from $1$ to $4$?",
       "answer": {
         "op": "rat",
         "num": 15,
@@ -325,9 +310,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is the square of the three steps to the right.",
-            "misconception": "You may have squared the way to the right.",
-            "hint": "How high is the curve at $1$? And at $4$?"
+            "explanation": "If you square the change in $x$, you get $3^2 = 9$. But the question is about the change in $x^2$.",
+            "hint": "How high is the parabola at $1$, and how high is it at $4$?"
           }
         },
         {
@@ -337,9 +321,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is the height at $4$.",
-            "misconception": "You may have forgotten the height at $1$.",
-            "hint": "Where does the climb begin?"
+            "explanation": "$16$ is the height at $x = 4$.",
+            "hint": "What is the height at $x = 1$, where the change begins?"
           }
         },
         {
@@ -349,9 +332,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $4 \\cdot 2 - 1 \\cdot 2$.",
-            "misconception": "You may have doubled the numbers instead of squaring them.",
-            "hint": "What is $4 \\cdot 4$? And $1 \\cdot 1$?"
+            "explanation": "$2x$ grows by $6$, from $2$ to $8$. But $x^2$ means $x \\cdot x$.",
+            "hint": "What is $x \\cdot x$ for $x = 4$?"
           }
         },
         {
@@ -361,16 +343,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is the climb from $3$ to $4$ only.",
-            "misconception": "You may have looked at the last step only.",
-            "hint": "How high is the curve at $1$? And at $4$?"
+            "explanation": "$7$ is only the last part, from $x = 3$ to $x = 4$.",
+            "hint": "How high is the parabola at $x = 1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the climb between these two places.",
-        "misconception": "Height and climb are easy to mix up.",
-        "hint": "Find both heights. Then subtract the first from the second."
+        "explanation": "This is not the change in $x^2$.",
+        "hint": "First calculate $x^2$ for $x = 1$ and for $x = 4$."
       },
       "check": {
         "kind": "numeric",
@@ -409,25 +389,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "The heights are $1$ and $16$. The climb is $16 - 1 = 15$."
+      "whyCorrect": "$x^2$ is $1$ at the beginning and $16$ at the end, so it grows by $16 - 1 = 15$."
     },
     {
       "id": "step.moved",
       "type": "story",
-      "prompt": "Move the valley",
+      "prompt": "Moving a parabola",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve. It comes down from the left, touches the axis at 2 and climbs again to the right.",
+        "altText": "Two axes and two curves of the same shape. The dashed one, y = x squared, has its lowest point at the origin. The other one, y = (x minus 2) squared, has its lowest point at (2, 0).",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -3,
-          "max": 7
-        },
-        "y": {
-          "min": -1,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -451,30 +422,43 @@
               }
             },
             "label": "$y = (x - 2)^2$"
+          },
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -3,
+          "max": 7
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
       },
       "body": [
-        "Where is the valley of this curve? The square is smallest when it is $0$. That happens when the bracket is $0$.",
-        "$x - 2$ is $0$ when $x$ is $2$. So the valley is at $2$, not at $-2$."
+        "Where is the lowest point of $y = (x - 2)^2$? A square is smallest when it is $0$, so $x - 2 = 0$ and $x = 2$.",
+        "The dashed curve is $y = x^2$. The new one has the same shape but is $2$ steps further right, because $x$ must be larger by $2$ to give the same height."
       ],
       "latex": "y = (x - 2)^2"
     },
     {
       "id": "step.find-valley",
       "type": "fill-number",
-      "prompt": "At which $x$ is the valley of $y = (x + 3)^2$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "At which $x$ is the lowest point of $y = (x + 3)^2$?",
       "answer": {
         "op": "rat",
         "num": -3,
@@ -488,9 +472,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $3$ the height is $6 \\cdot 6 = 36$.",
-            "misconception": "You may have taken the number from the bracket as it is.",
-            "hint": "For which $x$ is the bracket zero?"
+            "explanation": "At $x = 3$ the bracket is $6$, so the height is $6^2 = 36$.",
+            "hint": "What must you add to $3$ to get zero?"
           }
         },
         {
@@ -500,9 +483,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $0$ the height is $3 \\cdot 3 = 9$.",
-            "misconception": "You may have thought of the curve $x^2$.",
-            "hint": "For which $x$ is the bracket zero?"
+            "explanation": "$0$ is right for $y = x^2$. Here the height at $0$ is $3^2 = 9$.",
+            "hint": "Which value of the bracket gives the smallest square?"
           }
         },
         {
@@ -512,16 +494,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $9$ the height is $12 \\cdot 12 = 144$.",
-            "misconception": "You may have squared the $3$.",
-            "hint": "For which $x$ is the bracket zero?"
+            "explanation": "$9$ is the height at $x = 0$. At $x = 9$ the height is $12^2 = 144$.",
+            "hint": "What is the smallest value that a square can have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The curve is lower at another place.",
-        "misconception": "The sign in the bracket points the other way.",
-        "hint": "For which $x$ is $x + 3$ zero?"
+        "explanation": "At this $x$ the bracket is not zero, so the curve is lower somewhere else.",
+        "hint": "Solve the equation $x + 3 = 0$."
       },
       "check": {
         "kind": "equation",
@@ -553,23 +533,12 @@
           }
         ]
       },
-      "whyCorrect": "$x + 3$ is zero when $x$ is $-3$. There the square is $0$, and it can never be less."
+      "whyCorrect": "$x + 3$ is zero for $x = -3$. There the height is $0^2 = 0$, and a square is never less than zero."
     },
     {
       "id": "step.second",
       "type": "fill-number",
       "prompt": "The equation $x^2 = 16$ is true for two numbers. One of them is $4$. What is the other one?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": -4,
@@ -583,9 +552,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the number you already have.",
-            "misconception": "You may have overlooked the word “other”.",
-            "hint": "Which other place on the curve is just as high?"
+            "explanation": "$4$ is the number that you already know.",
+            "hint": "Which other point of the parabola has the same height as the point at $4$?"
           }
         },
         {
@@ -595,9 +563,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8 \\cdot 8$ is $64$.",
-            "misconception": "You may have divided $16$ by $2$.",
-            "hint": "Which other place on the curve is just as high?"
+            "explanation": "If you read $x^2$ as $x + x$, you get $8$. But $8 \\cdot 8$ is $64$.",
+            "hint": "Can the square of a negative number be $16$?"
           }
         },
         {
@@ -607,9 +574,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-16$ times itself is $256$.",
-            "misconception": "You may have put a minus in front of $16$.",
-            "hint": "Which other place on the curve is just as high?"
+            "explanation": "$(-16)^2$ is $256$, not $16$. The minus sign is right, but the number is too far from zero.",
+            "hint": "Which negative number has the same square as $4$?"
           }
         },
         {
@@ -619,16 +585,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$0 \\cdot 0$ is $0$.",
-            "misconception": "You may have thought of the valley.",
-            "hint": "Which other place on the curve is just as high?"
+            "explanation": "$0^2$ is $0$, not $16$. At $0$ the parabola has its lowest point.",
+            "hint": "From there, the curve rises on both sides. Where does it reach the height $16$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This number times itself is not $16$.",
-        "misconception": "The left side of the curve is easy to forget.",
-        "hint": "Which other place on the curve is just as high?"
+        "explanation": "The square of this number is not $16$.",
+        "hint": "The two sides of the parabola are mirror images. Which point is the mirror image of the one at $4$?"
       },
       "check": {
         "kind": "numeric",
@@ -649,28 +613,46 @@
           "den": 1
         }
       },
-      "whyCorrect": "$-4 \\cdot (-4)$ is $16$ too. The curve has the height $16$ on both sides of the valley."
+      "whyCorrect": "$(-4)^2$ is $16$ too. The parabola reaches the height $16$ on both sides, at $-4$ and at $4$."
     },
     {
       "id": "step.error",
       "type": "story",
       "prompt": "Squared errors",
       "visual": {
-        "kind": "coordinate-plane",
-        "altText": "Three dots on graph paper, joined by lines. They sit at 1, 1, at 2, 4 and at 3, 9.",
+        "kind": "function-graph",
+        "altText": "Two axes and the curve y = x squared, where x is the error and y is its square. Three dots on it are at (minus 2, 4), (2, 4) and (3, 9).",
         "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$y = x^2$"
+          }
+        ],
+        "variable": "x",
         "x": {
-          "min": 0,
-          "max": 9
+          "min": -5,
+          "max": 5
         },
         "y": {
-          "min": 0,
+          "min": -1,
           "max": 9
         },
         "points": [
           {
-            "x": 1,
-            "y": 1
+            "x": -2,
+            "y": 4
           },
           {
             "x": 2,
@@ -680,30 +662,37 @@
             "x": 3,
             "y": 9
           }
-        ],
-        "joined": true
+        ]
       },
       "body": [
-        "A program predicts $5$, but the right answer is $3$. The error is $5 - 3 = 2$. Its square is $4$.",
-        "If it predicts $1$, the error is $-2$. The square is $4$ too. So too high and too low count the same.",
-        "In the picture, right is the error and up is its square. Large errors count much more: an error of $3$ already gives $9$."
+        "A program predicts $5$, but the right answer is $3$. The error is $5 - 3 = 2$, and its square is $4$. If it predicts $1$, the error is $-2$, and the square is $4$ again.",
+        "In the picture, $x$ is the error and the height is its square. Too low and too high count the same, but large errors count much more: an error of $3$ gives $9$."
       ],
       "latex": "(5 - 3)^2 = 4"
     },
     {
       "id": "step.squared-error",
       "type": "fill-number",
-      "prompt": "A program predicts $4$. The right answer is $9$. What is the squared error?",
+      "prompt": "A program predicts $4$, but the right answer is $9$. What is the squared error?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 50, with a number at every fifth step. There are no dots.",
+        "altText": "A number line from 0 to 10. A dot labelled prediction is at 4, and a dot labelled right answer is at 9.",
         "interactive": false,
         "range": {
           "min": 0,
-          "max": 50
+          "max": 10
         },
-        "tick": 5,
-        "marks": []
+        "tick": 1,
+        "marks": [
+          {
+            "value": 4,
+            "label": "prediction"
+          },
+          {
+            "value": 9,
+            "label": "right answer"
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -718,9 +707,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is how far apart the two numbers are.",
-            "misconception": "You may have forgotten to square.",
-            "hint": "Take the error times itself."
+            "explanation": "$5$ is how far apart the two numbers are. It is not squared yet.",
+            "hint": "Multiply the error by itself."
           }
         },
         {
@@ -730,8 +718,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A square is never below zero.",
-            "misconception": "You may have squared $5$ and kept the minus sign.",
+            "explanation": "If you square only the $5$ and keep the minus sign, you get $-25$. But a square is never negative.",
             "hint": "The whole error is squared: $(-5) \\cdot (-5)$."
           }
         },
@@ -742,16 +729,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$65$ is $81 - 16$.",
-            "misconception": "You may have squared both numbers first.",
-            "hint": "Work out the bracket first: $4 - 9$."
+            "explanation": "If you square both numbers first, you get $81 - 16 = 65$.",
+            "hint": "Calculate the error first: $4 - 9$."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the square of the error.",
-        "misconception": "There are two steps here, and the order matters.",
-        "hint": "First the error: $4 - 9$. Then square it."
+        "explanation": "This is not the square of the error.",
+        "hint": "First subtract the right answer from the prediction."
       },
       "check": {
         "kind": "numeric",
@@ -782,7 +767,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The error is $4 - 9 = -5$. Its square is $(-5) \\cdot (-5) = 25$."
+      "whyCorrect": "The error is $4 - 9 = -5$, and its square is $(-5) \\cdot (-5) = 25$."
     }
   ]
 }
