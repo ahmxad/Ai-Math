@@ -53,7 +53,7 @@ The final version, on 2026-12-28. No message of a browser is ignored in general 
 | `npm run check` without Lean | Phone | 9 of 9 passed, 717 tests |
 | `npm run verify:lean` | Laptop | 24 claims accepted |
 | All browser tests in Chromium | Phone | 403 of 404 passed. One Lab test did six instruments within 30 seconds; it is six tests now, all passed |
-| All browser tests in WebKit | Phone | 316 passed, 13 left out, 2 failed: nine summaries within one limit, now one test each, and a page that was left too early, see DECISIONS. Repeated on the laptop with both corrections: all passed. In between the laptop lost its Wi-Fi, and 101 tests failed with "You are offline": repeated, all passed |
+| All browser tests in WebKit | Phone | 316 passed, 13 left out, 2 failed: nine summaries within one limit, now one test each, and a page that was left too early, see DECISIONS. Repeated on the laptop with both corrections: all passed. The Wi-Fi of the laptop was down several times during that, and WebKit then told the app that it is offline: 101 tests failed with "You are offline". 70 of them passed on the laptop and the last 31 on the phone, which does not need its Wi-Fi |
 | All browser tests in Firefox 162 | Laptop | 315 passed, 15 left out, 1 failed: a page that was left too early. Passed after the correction |
 
 **Found by the tests, and fixed:** after an update WebKit showed the old page again for an address that was open before; offline that was a blank page. **Reviews, both by fresh AI reviewers:** a beginner (10 findings) and an accessibility
