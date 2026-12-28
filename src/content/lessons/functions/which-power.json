@@ -4,7 +4,7 @@
   "nodeId": "node.which-power",
   "metadata": {
     "title": "Logarithms",
-    "summary": "The logarithm asks for the exponent.",
+    "summary": "A logarithm is an exponent: it says, for example, which power of $2$ gives the number $8$.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -17,11 +17,11 @@
     },
     {
       "id": "objective.which-power-2",
-      "statement": "Say which numbers have a logarithm"
+      "statement": "Explain why only numbers above zero have a logarithm"
     },
     {
       "id": "objective.which-power-3",
-      "statement": "Count yes-or-no questions"
+      "statement": "Count yes-or-no questions with a logarithm"
     }
   ],
   "introducesSymbolId": "symbol.log",
@@ -37,8 +37,8 @@
   "aiApplications": [
     {
       "title": "Bits",
-      "explanation": "The log base $2$ counts yes-or-no questions. With it, papers measure information in bits.",
-      "example": "To name one of $64$ words that all have the same chance, you need $6$ bits. For $128$ words you need only one bit more."
+      "explanation": "The logarithm with the base $2$ counts the yes-or-no questions that lead to one answer, if each question halves what is left. Papers use it to measure information in bits.",
+      "example": "If $64$ words all have the same chance, it takes $6$ bits to say which one is meant. For $128$ words, it takes only one bit more."
     }
   ],
   "bookSectionIds": [
@@ -80,20 +80,42 @@
     {
       "id": "step.question",
       "type": "story",
-      "prompt": "A question backwards",
+      "prompt": "Looking for an exponent",
       "visual": {
-        "kind": "coordinate-plane",
-        "altText": "Four dots on graph paper. They sit at 1, 2, at 2, 4 and at 3, 8. A fourth one sits at 0, 1.",
+        "kind": "function-graph",
+        "altText": "The graph of y = 2 to the power of x. Dots are at the points 0, 1 and 1, 2 and 2, 4 and 3, 8.",
         "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              "exponent": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = 2^x$"
+          }
+        ],
+        "variable": "x",
         "x": {
-          "min": 0,
-          "max": 8
+          "min": -1,
+          "max": 9
         },
         "y": {
-          "min": 0,
-          "max": 8
+          "min": -1,
+          "max": 9
         },
         "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
           {
             "x": 1,
             "y": 2
@@ -105,41 +127,53 @@
           {
             "x": 3,
             "y": 8
-          },
-          {
-            "x": 0,
-            "y": 1
           }
         ]
       },
       "body": [
-        "You know that $2^3$ is $8$. Now turn it around: which power of $2$ gives $8$?",
-        "In the picture, look for the height $8$ first. Then read below: it is $3$."
+        "The number of cells doubles every hour. So after $3$ hours, one cell has become $2^3 = 8$ cells.",
+        "Now turn the question around: after how many hours are there $8$ cells? We know the result and look for the exponent.",
+        "In the picture, the dot at the height $8$ is above $3$, so the answer is $3$ hours."
       ]
     },
     {
       "id": "step.sign",
       "type": "story",
-      "prompt": "A name for this question",
+      "prompt": "A name for this exponent",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10. A dot sits on 3.",
+        "kind": "function-machine",
+        "altText": "A function called log base 2. The input 8 is on the left, and the output 3 is on the right.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": [
+        "variable": "x",
+        "input": 8,
+        "machines": [
           {
-            "value": 3
+            "label": "$\\log_2$",
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              "right": {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            }
           }
         ]
       },
       "body": [
-        "The answer is called the logarithm, or log. The small number below is the base of the power.",
-        "Read it aloud: log base two of eight equals three.",
-        "You already know a question like this one: the square root also asks backwards."
+        "With the base $2$, the exponent $3$ gives $8$. This exponent is called the **logarithm** of $8$ with the base $2$.",
+        "The small number below is the base. Read it aloud: log base two of eight equals three.",
+        "So $\\log_2$ is a function: for the input $8$, its output is $3$."
       ],
       "latex": "\\log_2 8 = 3, \\quad 2^3 = 8"
     },
@@ -147,17 +181,6 @@
       "id": "step.thirty-two",
       "type": "fill-number",
       "prompt": "What is $\\log_2 32$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 5,
@@ -171,9 +194,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is half of $32$.",
-            "misconception": "You may have divided by $2$.",
-            "hint": "How often must you double $1$ to get $32$?"
+            "explanation": "$16$ is half of $32$. But the logarithm is an exponent, and $2^{16}$ is $65536$, not $32$.",
+            "hint": "$2^3$ is $8$. How do you go on to $32$?"
           }
         },
         {
@@ -183,9 +205,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2^6$ is $64$.",
-            "misconception": "You may have counted the $1$ as the first doubling.",
-            "hint": "Begin with $1$. How often must you double to get $32$?"
+            "explanation": "$2^6$ is $64$, which is twice as much as $32$.",
+            "hint": "What happens to the exponent when the result is halved?"
           }
         },
         {
@@ -195,16 +216,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2^4$ is $16$.",
-            "misconception": "You may have stopped one doubling too early.",
-            "hint": "How often must you double $1$ to get $32$?"
+            "explanation": "$2^4$ is $16$, which is only half of $32$.",
+            "hint": "What happens to the exponent when the result is doubled?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "$2$ to the power of this number is not $32$.",
-        "misconception": "A question that runs backwards is easy to misread.",
-        "hint": "How often must you double $1$ to get $32$?"
+        "hint": "Begin with $2^3 = 8$ and go on until you reach $32$."
       },
       "check": {
         "kind": "numeric",
@@ -227,46 +246,70 @@
           "den": 1
         }
       },
-      "whyCorrect": "$2^5$ is $32$. So the exponent is $5$."
+      "whyCorrect": "Go on from $2^3 = 8$: $2^4$ is $16$, and $2^5$ is $32$. So the logarithm is $5$."
     },
     {
       "id": "step.special",
       "type": "story",
-      "prompt": "One, and numbers below one",
+      "prompt": "Zero and negative logarithms",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve that comes up from far below, just right of 0. At one half its height is minus 1. It crosses the axis at 1, and at 2 its height is 1. Then it climbs more and more slowly.",
+        "altText": "The graph of y = log base 2 of x. It comes up from far below, close to the y-axis, crosses the x-axis at 1, and then rises more and more slowly. Dots are at the points one half, minus 1 and 1, 0 and 4, 2 and 8, 3.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 8
-        },
-        "y": {
-          "min": -3,
-          "max": 5
-        },
         "functions": [
           {
             "expression": {
-              "op": "log",
-              "arg": {
-                "op": "var",
-                "name": "x"
+              "op": "div",
+              "left": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
               },
-              "base": {
-                "op": "rat",
-                "num": 2,
-                "den": 1
+              "right": {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
               }
             },
             "label": "$y = \\log_2 x$"
           }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 9
+        },
+        "y": {
+          "min": -4,
+          "max": 5
+        },
+        "points": [
+          {
+            "x": 0.5,
+            "y": -1
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 3
+          }
         ]
       },
       "body": [
-        "$2^0$ is $1$. So the log of $1$ is $0$. That is where the curve crosses the axis.",
-        "Between $0$ and $1$ the log is below zero. For example, $2^{-1}$ is $\\frac{1}{2}$."
+        "$2^0$ is $1$, so the logarithm of $1$ is $0$. There the graph crosses the x-axis.",
+        "Between $0$ and $1$, the logarithm is negative. For example, $2^{-1}$ is $\\frac{1}{2}$, so the logarithm of $\\frac{1}{2}$ is $-1$."
       ],
       "latex": "\\log_2 1 = 0, \\quad \\log_2 \\frac{1}{2} = -1"
     },
@@ -274,17 +317,6 @@
       "id": "step.values",
       "type": "match-pairs",
       "prompt": "Match each logarithm with its value.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
       "pairs": [
         {
           "id": "big",
@@ -384,8 +416,7 @@
           "leftPairId": "one",
           "rightPairId": "two",
           "feedback": {
-            "explanation": "$2^1$ is $2$, not $1$.",
-            "misconception": "You may have thought that the log of $1$ is $1$.",
+            "explanation": "If you use $1$ as the exponent of $2$, you get $2$, not $1$.",
             "hint": "Which power of $2$ gives $1$?"
           }
         },
@@ -393,8 +424,7 @@
           "leftPairId": "two",
           "rightPairId": "one",
           "feedback": {
-            "explanation": "$2^0$ is $1$, not $2$.",
-            "misconception": "You may have mixed up $2^0$ and $2^1$.",
+            "explanation": "If you use $0$ as the exponent of $2$, you get $1$, not $2$.",
             "hint": "Which power of $2$ gives $2$ itself?"
           }
         },
@@ -402,29 +432,27 @@
           "leftPairId": "quarter",
           "rightPairId": "two",
           "feedback": {
-            "explanation": "$2^1$ is $2$. A quarter is less than $1$.",
-            "misconception": "You may have overlooked that the number is below one.",
-            "hint": "Which power of $2$ gives $4$? And what turns $4$ into a quarter?"
+            "explanation": "$2^1$ is $2$. But $\\frac{1}{4}$ is less than $1$, so its logarithm is negative.",
+            "hint": "Which power of $2$ is $4$? Which exponent gives one divided by $4$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "$2$ to the power of this number gives something else.",
-        "misconception": "A logarithm is the exponent, not the result.",
-        "hint": "Use your answer as the exponent of $2$. Do you get the number after the log?"
+        "explanation": "In at least one pair, $2$ to the power of the value gives another number.",
+        "hint": "Use each value as the exponent of $2$, and compare the result with the number after $\\log_2$."
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "Check each one with a power: $2^4 = 16$, $2^1 = 2$, $2^{-2} = \\frac{1}{4}$ and $2^0 = 1$."
+      "whyCorrect": "Use each value as the exponent of $2$: $2^4 = 16$, $2^1 = 2$, $2^{-2} = \\frac{1}{4}$ and $2^0 = 1$."
     },
     {
       "id": "step.undo",
       "type": "story",
-      "prompt": "One undoes the other",
+      "prompt": "Powers and logarithms undo each other",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two machines in a row. The first takes 2 to the power of x, the second takes the log base 2. The number 3 goes in, 8 stands between them, and 3 comes out.",
+        "altText": "Two functions, one below the other. The first is 2 to the power of x, and the second is the logarithm with the base 2. The input 3 becomes 8, and then the output is 3 again.",
         "interactive": true,
         "variable": "x",
         "input": 3,
@@ -462,60 +490,46 @@
         ]
       },
       "body": [
-        "Take $2$ to the power of a number, then take the log. You are back where you began.",
-        "A power of $2$ is always above zero. So only numbers above zero have a log. There is none for $0$, and none below $0$."
+        "Take $2$ to the power of a number, and then the logarithm of the result: you are back at the first number.",
+        "No power of $2$ is $0$ or negative. So only numbers above zero have a logarithm."
       ],
       "latex": "\\log_2 2^x = x"
     },
     {
       "id": "step.impossible",
       "type": "mcq",
-      "prompt": "Which one does not exist?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Every logarithm here has the base two. Which one does not exist?",
       "choices": [
         {
           "id": "minus",
-          "label": "The log base two of minus four",
+          "label": "The logarithm of negative four",
           "correct": true
         },
         {
           "id": "front",
-          "label": "Minus the log base two of four",
+          "label": "Minus the logarithm of four",
           "correct": false,
           "feedback": {
-            "explanation": "It is minus two: the log is two, and the minus comes after.",
-            "misconception": "You may have thought that a minus and a log never go together.",
-            "hint": "Where does the minus stand: in the number, or in front of the log?"
+            "explanation": "The logarithm of four is two, and the minus sign in front makes this negative two.",
+            "hint": "Which of the numbers can never be the result of a power of two?"
           }
         },
         {
           "id": "small",
-          "label": "The log base two of one eighth",
+          "label": "The logarithm of one eighth",
           "correct": false,
           "feedback": {
-            "explanation": "It is minus three. One eighth is small, but above zero.",
-            "misconception": "You may have thought that numbers below one have no log.",
-            "hint": "Can a power of two be this number?"
+            "explanation": "Two to the power of negative three is one eighth, so this logarithm is negative three.",
+            "hint": "Which of the numbers can never be the result of a power of two?"
           }
         },
         {
           "id": "one",
-          "label": "The log base two of one",
+          "label": "The logarithm of one",
           "correct": false,
           "feedback": {
-            "explanation": "It is zero, because two to the power of zero is one.",
-            "misconception": "You may have mixed up “the log is zero” and “there is no log”.",
-            "hint": "Can a power of two be this number?"
+            "explanation": "Two to the power of zero is one, so this logarithm exists and is zero.",
+            "hint": "Which of the numbers can never be the result of a power of two?"
           }
         }
       ],
@@ -523,30 +537,47 @@
         "kind": "conceptual",
         "rationale": "Nothing to calculate: the point is that no power of two is below zero, while the other two logarithms exist."
       },
-      "whyCorrect": "A power of two is always above zero. So no power of two gives minus four."
+      "whyCorrect": "Two to the power of any number is above zero, so no exponent gives negative four."
     },
     {
       "id": "step.base-ten",
       "type": "story",
-      "prompt": "Another base",
+      "prompt": "Logarithms with the base ten",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 5. A dot sits on 3.",
+        "altText": "A number line from minus 2 to 4. A dot labelled 0.1 is at minus 1, a dot labelled 1 is at 0, a dot labelled 10 is at 1, a dot labelled 100 is at 2, and a dot labelled 1000 is at 3.",
         "interactive": false,
         "range": {
-          "min": 0,
-          "max": 5
+          "min": -2,
+          "max": 4
         },
         "tick": 1,
         "marks": [
           {
-            "value": 3
+            "value": -1,
+            "label": "$0.1$"
+          },
+          {
+            "value": 0,
+            "label": "$1$"
+          },
+          {
+            "value": 1,
+            "label": "$10$"
+          },
+          {
+            "value": 2,
+            "label": "$100$"
+          },
+          {
+            "value": 3,
+            "label": "$1000$"
           }
         ]
       },
       "body": [
-        "The base can also be another number above $1$. With base $10$, the question is: which power of ten? So the log counts the zeros of $1000$.",
-        "Between $0$ and $1$ the log is below zero: $10^{-1}$ is $0.1$, so the log of $0.1$ is $-1$."
+        "The base can also be another number above $1$, such as $10$. Then the logarithm of $1000$ is $3$, the number of its zeros.",
+        "In the picture, each number is at the place of its logarithm. Dividing a number by $10$ makes its logarithm smaller by $1$, so the logarithm of $0.1$ is $-1$."
       ],
       "latex": "\\log_{10} 1000 = 3"
     },
@@ -554,17 +585,6 @@
       "id": "step.hundredth",
       "type": "fill-number",
       "prompt": "What is $\\log_{10} 0.01$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": -2,
@@ -578,9 +598,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10^2$ is $100$.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "Is $0.01$ larger or smaller than $1$?"
+            "explanation": "$10^2$ is $100$, which is much larger than $0.01$.",
+            "hint": "Which sign must the exponent have, so that the result is less than $1$?"
           }
         },
         {
@@ -590,9 +609,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10^{-1}$ is $0.1$.",
-            "misconception": "You may have counted only the zero after the point.",
-            "hint": "In which place after the point does the $1$ stand?"
+            "explanation": "$10^{-1}$ is $0.1$, which is ten times as large as $0.01$.",
+            "hint": "What happens to the logarithm when you divide a number by $10$?"
           }
         },
         {
@@ -602,16 +620,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10^{-3}$ is $0.001$.",
-            "misconception": "You may have counted all the digits.",
-            "hint": "In which place after the point does the $1$ stand?"
+            "explanation": "$10^{-3}$ is $0.001$, which is only a tenth of $0.01$.",
+            "hint": "In which place after the decimal point is the $1$ of $0.01$?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "$10$ to the power of this number is not $0.01$.",
-        "misconception": "Small numbers are easy to miscount.",
-        "hint": "In which place after the point does the $1$ stand?"
+        "hint": "Write $0.01$ as a fraction. Which power of ten is the denominator?"
       },
       "check": {
         "kind": "numeric",
@@ -634,62 +650,50 @@
           "den": 1
         }
       },
-      "whyCorrect": "$10^{-2}$ is $0.01$: the $1$ stands in the second place after the point."
+      "whyCorrect": "$0.01$ is $\\frac{1}{100}$, which is one divided by $10^2$. This is $10^{-2}$, so the logarithm is $-2$."
     },
     {
       "id": "step.questions",
       "type": "story",
-      "prompt": "Counting questions",
+      "prompt": "Counting yes-or-no questions",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots sit on 8, on 4, on 2 and on 1. Their labels are start, after 1, after 2 and after 3.",
+        "kind": "fraction",
+        "altText": "Four bars with 8 equal parts each, one part for each word. At the start all 8 parts are filled, after question 1 there are 4, after question 2 there are 2, and after question 3 only 1.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": [
+        "bars": [
           {
-            "value": 8,
+            "numerator": 8,
+            "denominator": 8,
             "label": "start"
           },
           {
-            "value": 4,
+            "numerator": 4,
+            "denominator": 8,
             "label": "after 1"
           },
           {
-            "value": 2,
+            "numerator": 2,
+            "denominator": 8,
             "label": "after 2"
           },
           {
-            "value": 1,
+            "numerator": 1,
+            "denominator": 8,
             "label": "after 3"
           }
         ]
       },
       "body": [
-        "I think of one of $8$ words. You may ask questions with the answer yes or no. A good question halves what is left: $8$, $4$, $2$, $1$.",
-        "After $3$ questions you know the word. $3$ is the log base $2$ of $8$.",
-        "The answer to one such question gives you one bit. Papers use bits to measure how much a message tells us."
+        "Someone thinks of one of $8$ words, and you ask yes-or-no questions. A good question rules out half of the words, so $4$ are left, then $2$, then $1$.",
+        "After $3$ questions you know the word, and $3$ is the logarithm of $8$.",
+        "Each answer gives you one bit. Papers measure information in bits."
       ],
       "latex": "\\log_2 8 = 3"
     },
     {
       "id": "step.bits",
       "type": "fill-number",
-      "prompt": "One of $64$ words is hidden. Each question halves what is left. How many questions do you need until one word is left?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Someone thinks of one of $64$ words. Each question rules out half of the words that are left. After how many questions is one word left?",
       "answer": {
         "op": "rat",
         "num": 6,
@@ -703,9 +707,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "After one question there are still $32$ words.",
-            "misconception": "You may have halved only once.",
-            "hint": "Keep on halving until one word is left. Count the questions."
+            "explanation": "$32$ is the number of words that are left after the first question.",
+            "hint": "Go on until one word is left, and count all the questions."
           }
         },
         {
@@ -715,9 +718,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "After five questions there are still two words.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Keep on halving until one word is left. Count the questions."
+            "explanation": "After $5$ questions, two words are still left.",
+            "hint": "What does the next question do with these two words?"
           }
         },
         {
@@ -727,15 +729,13 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "You need fewer. This counts the start as a question.",
-            "misconception": "You may have counted the $64$ itself.",
+            "explanation": "If you count the start with $64$ words as a question, you get $7$.",
             "hint": "The first question leads from $64$ to $32$. Count from there."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this many questions you do not reach exactly one word.",
-        "misconception": "It is easy to miscount by one.",
+        "explanation": "After this number of questions, there is not exactly one word left.",
         "hint": "Which power of $2$ is $64$?"
       },
       "check": {
@@ -759,7 +759,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$64$, $32$, $16$, $8$, $4$, $2$, $1$: that is six halvings. And $2^6$ is $64$."
+      "whyCorrect": "The number of words falls from $64$ to $32$, $16$, $8$, $4$, $2$ and $1$, which takes six questions. So $\\log_2 64 = 6$, because $2^6 = 64$."
     }
   ]
 }

@@ -4,7 +4,7 @@
   "nodeId": "node.times-becomes-plus",
   "metadata": {
     "title": "The logarithm of a product",
-    "summary": "The log turns a multiplication into a sum.",
+    "summary": "The logarithm of a product is the sum of the logarithms, which helps computers with very small numbers.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.times-becomes-plus-1",
-      "statement": "Use $\\log(ab) = \\log a + \\log b$"
+      "statement": "Use the rule $\\log(ab) = \\log a + \\log b$"
     },
     {
       "id": "objective.times-becomes-plus-2",
-      "statement": "Bring an exponent down in front of the log"
+      "statement": "Write an exponent as a factor in front of the logarithm"
     },
     {
       "id": "objective.times-becomes-plus-3",
-      "statement": "Say why programs add logs instead of multiplying chances"
+      "statement": "Explain why programs add logarithms instead of multiplying chances"
     }
   ],
   "introducesSymbolId": null,
@@ -38,8 +38,8 @@
   "aiApplications": [
     {
       "title": "Adding instead of multiplying",
-      "explanation": "The chance of a whole text is a product of many small chances. Programs add the logs instead, so that nothing is rounded to zero.",
-      "example": "For $400$ words with the chance $0.1$ each, the product is $10^{-400}$. The sum of the logs is about $-921$."
+      "explanation": "The chance of a whole text is the product of many small chances. Programs add the logarithms of these chances instead, so that the result is not rounded to zero.",
+      "example": "For $400$ words with the chance $0.1$ each, the product is $10^{-400}$, but the sum of the logarithms is about $-921$."
     }
   ],
   "bookSectionIds": [
@@ -135,48 +135,34 @@
     {
       "id": "step.tops",
       "type": "story",
-      "prompt": "Add the exponents",
+      "prompt": "Adding exponents",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots labelled log base 2 of 4, of 8 and of 32 sit on 2, on 3 and on 5.",
+        "kind": "arithmetic-groups",
+        "altText": "Two groups of dots with a plus sign between them. The first group has 2 dots, and the second has 3.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": [
-          {
-            "value": 2,
-            "label": "$\\log_2 4$"
-          },
-          {
-            "value": 3,
-            "label": "$\\log_2 8$"
-          },
-          {
-            "value": 5,
-            "label": "$\\log_2 32$"
-          }
+        "operation": "add",
+        "groups": [
+          2,
+          3
         ]
       },
       "body": [
-        "$4$ is $2^2$ and $8$ is $2^3$. Multiply them, and the exponents are added: $2^5$, which is $32$.",
-        "The log is the exponent. The result of multiplying is called the product. So the log of the product is the sum of the two logs: $2 + 3 = 5$."
+        "The dots are the factors $2$: two in $4 = 2^2$, and three in $8 = 2^3$. The product $4 \\cdot 8$ has all five, so it is $2^5 = 32$.",
+        "The logarithms with the base $2$ are these exponents. So the logarithm of the product is the sum of the two logarithms: $2 + 3 = 5$."
       ],
       "latex": "\\log_2 (4 \\cdot 8) = \\log_2 4 + \\log_2 8"
     },
     {
       "id": "step.rule",
       "type": "story",
-      "prompt": "The rule",
+      "prompt": "The logarithm of a product",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots labelled log base 2 of 4, of 8 and of 32 sit on 2, on 3 and on 5.",
+        "altText": "A number line from 0 to 6. A dot labelled log base 2 of 4 is at 2, a dot labelled log base 2 of 8 is at 3, and a dot labelled log base 2 of 32 is at 5.",
         "interactive": false,
         "range": {
           "min": 0,
-          "max": 10
+          "max": 6
         },
         "tick": 1,
         "marks": [
@@ -195,7 +181,8 @@
         ]
       },
       "body": [
-        "This holds for every base, and for all numbers $a$ and $b$ above zero. The picture shows it for $4$ and $8$.",
+        "The logarithm of a product is the sum of the logarithms. This holds for every base, and for all numbers $a$ and $b$ above zero.",
+        "The number line shows it for $4$ and $8$: from $2$, go $3$ steps to the right, and you reach $\\log_2 32$.",
         "Read it aloud: the log of a times b equals log a plus log b."
       ],
       "latex": "\\log(ab) = \\log a + \\log b"
@@ -204,17 +191,6 @@
       "id": "step.three-and-five",
       "type": "fill-number",
       "prompt": "You know that $\\log_2 a = 3$ and $\\log_2 b = 5$. What is $\\log_2 (ab)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 8,
@@ -228,9 +204,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is $3 \\cdot 5$.",
-            "misconception": "You may have multiplied the logs.",
-            "hint": "$a$ is $2^3$ and $b$ is $2^5$. What is the exponent after multiplying?"
+            "explanation": "If you multiply the logarithms, you get $3 \\cdot 5 = 15$. But here $a$ and $b$ are multiplied, and not their logarithms.",
+            "hint": "$a$ is $2^3$ and $b$ is $2^5$. What happens to the exponents when you multiply?"
           }
         },
         {
@@ -240,9 +215,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$256$ is $ab$ itself.",
-            "misconception": "You may have stopped before taking the log.",
-            "hint": "Which power of $2$ is $ab$?"
+            "explanation": "$256$ is the product $ab$ itself, because $8 \\cdot 32 = 256$.",
+            "hint": "Which power of $2$ is this product?"
           }
         },
         {
@@ -252,16 +226,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $5 - 3$.",
-            "misconception": "You may have subtracted one from the other.",
-            "hint": "$a$ is $2^3$ and $b$ is $2^5$. What is the exponent after multiplying?"
+            "explanation": "$2$ is the difference $5 - 3$, but here $a$ and $b$ are multiplied.",
+            "hint": "How many factors $2$ are in $a$, and how many are in $b$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the log of the product.",
-        "misconception": "It is easy to use the same sign on both sides.",
-        "hint": "$a$ is $2^3$ and $b$ is $2^5$. What is the exponent after multiplying?"
+        "explanation": "This is not the logarithm of the product $ab$.",
+        "hint": "Write $a$ and $b$ as powers of $2$."
       },
       "check": {
         "kind": "numeric",
@@ -310,23 +282,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "Times becomes plus: $3 + 5 = 8$. Check: $2^3 \\cdot 2^5 = 2^8$."
+      "whyCorrect": "Add the logarithms: $3 + 5 = 8$. Check: $2^3 \\cdot 2^5 = 2^8$."
     },
     {
       "id": "step.two-and-five",
       "type": "mcq",
-      "prompt": "Which one is the same as $\\log 2 + \\log 7$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Which of these is equal to $\\log 2 + \\log 7$?",
       "choices": [
         {
           "id": "ten",
@@ -354,9 +315,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$9$ is $2 + 7$. But a sum of logs belongs to a multiplication.",
-            "misconception": "You may have added the numbers inside.",
-            "hint": "Which calculation turns into a plus when you take the log?"
+            "explanation": "$9$ is the sum $2 + 7$. But if you add logarithms, you do not add the numbers themselves.",
+            "hint": "Which calculation with $2$ and $7$ belongs to a sum of their logarithms?"
           }
         },
         {
@@ -372,9 +332,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$49$ is $7 \\cdot 7$. Here the numbers are $2$ and $7$.",
-            "misconception": "You may have used the $2$ as an exponent.",
-            "hint": "Which calculation turns into a plus when you take the log?"
+            "explanation": "$49$ is $7 \\cdot 7$, so this is $\\log 7 + \\log 7$.",
+            "hint": "Which numbers are inside the two logarithms of the question?"
           }
         },
         {
@@ -403,9 +362,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the logs are multiplied, not the numbers inside.",
-            "misconception": "You may have put the times sign in the wrong place.",
-            "hint": "The two numbers inside are multiplied. Then you take one log."
+            "explanation": "Here the logarithms are multiplied, which gives about $1.3$. But their sum is about $2.6$.",
+            "hint": "The rule leads to one logarithm. Which number is inside it?"
           }
         }
       ],
@@ -444,42 +402,69 @@
           }
         }
       },
-      "whyCorrect": "A sum of logs is the log of the product: $2 \\cdot 7 = 14$."
+      "whyCorrect": "A sum of logarithms is the logarithm of the product, and $2 \\cdot 7 = 14$."
     },
     {
       "id": "step.no-sum",
       "type": "story",
-      "prompt": "No rule for a sum inside",
+      "prompt": "The logarithm of a sum",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10. A dot labelled together sits on 3 and a dot labelled apart sits on 4.",
+        "kind": "function-graph",
+        "altText": "The graph of y = log base 2 of x. It crosses the x-axis at 1 and rises more and more slowly. Dots are at the points 4, 2 and 8, 3.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": [
+        "functions": [
           {
-            "value": 3,
-            "label": "together"
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "log",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              },
+              "right": {
+                "op": "log",
+                "arg": {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                }
+              }
+            },
+            "label": "$\\log_2$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 9
+        },
+        "y": {
+          "min": -4,
+          "max": 5
+        },
+        "points": [
+          {
+            "x": 4,
+            "y": 2
           },
           {
-            "value": 4,
-            "label": "apart"
+            "x": 8,
+            "y": 3
           }
         ]
       },
       "body": [
-        "What about the log of $a + b$? There is no short rule for it.",
-        "Look at $\\log_2 (4 + 4)$. That is the log of $8$, which is $3$. But $\\log_2 4 + \\log_2 4$ is $4$."
+        "There is no such rule for $\\log(a + b)$. For example, $\\log_2(4 + 4)$ is the logarithm of $8$, which is $3$. But $\\log_2 4 + \\log_2 4$ is $2 + 2 = 4$.",
+        "The dots show the reason: from $4$ to $8$ the number doubles, but its logarithm grows only by $1$."
       ],
       "latex": "\\log_2 (4 + 4) = 3"
     },
     {
       "id": "step.power",
       "type": "story",
-      "prompt": "The exponent comes down",
+      "prompt": "The logarithm of a power",
       "visual": {
         "kind": "arithmetic-groups",
         "altText": "Three groups of dots with plus signs between them. Each group has 2 dots.",
@@ -492,26 +477,16 @@
         ]
       },
       "body": [
-        "A power is a repeated multiplication. So its log is a repeated sum: $\\log_2 4^3$ is $\\log_2 4 + \\log_2 4 + \\log_2 4$. In the picture, that is $2 + 2 + 2$.",
-        "In short, the exponent comes down in front. $n \\log a$ means $n$ times $\\log a$. The exponent belongs to the $a$, not to the log. This holds for every number $n$, as long as $a$ is above zero."
+        "$4^3$ is $4 \\cdot 4 \\cdot 4$, so its logarithm is $\\log_2 4 + \\log_2 4 + \\log_2 4$. In the picture, this is $2 + 2 + 2$.",
+        "So the exponent $n$ becomes a factor in front of the logarithm, for every number $n$ and every $a$ above zero.",
+        "In $\\log a^n$, the exponent belongs to $a$. And $n \\log a$ means $n$ times $\\log a$."
       ],
       "latex": "\\log a^n = n \\log a"
     },
     {
       "id": "step.pairs",
       "type": "match-pairs",
-      "prompt": "Match what is the same.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Match the expressions that have the same value.",
       "pairs": [
         {
           "id": "twelve",
@@ -652,17 +627,15 @@
           "leftPairId": "twenty-five",
           "rightPairId": "ten",
           "feedback": {
-            "explanation": "A number in front of the log becomes an exponent, not a factor.",
-            "misconception": "You may have multiplied $2$ by $5$.",
-            "hint": "What is $\\log 5 + \\log 5$?"
+            "explanation": "If you multiply $5$ by $2$, you get $10$. But a factor in front of the logarithm becomes an exponent.",
+            "hint": "How do you write $\\log 5 + \\log 5$ as one logarithm?"
           }
         },
         {
           "leftPairId": "ten",
           "rightPairId": "twenty-five",
           "feedback": {
-            "explanation": "$25$ is $5 \\cdot 5$.",
-            "misconception": "You may have used the $2$ as an exponent.",
+            "explanation": "$25$ is $5 \\cdot 5$, so $\\log 25$ is $\\log 5 + \\log 5$. But here $\\log 2$ is added.",
             "hint": "Which two numbers are multiplied here?"
           }
         },
@@ -670,37 +643,24 @@
           "leftPairId": "six",
           "rightPairId": "twelve",
           "feedback": {
-            "explanation": "$6 \\cdot 1$ is not $12$.",
-            "misconception": "You may have multiplied by $2$.",
-            "hint": "What does multiplying by $1$ change?"
+            "explanation": "$12$ is $6 \\cdot 2$, but here the second number is $1$.",
+            "hint": "What is $\\log 1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "These two are not the same.",
-        "misconception": "A plus between two logs is easy to misread.",
-        "hint": "A sum of logs belongs to a multiplication. Which one?"
+        "explanation": "In at least one pair, the values are different.",
+        "hint": "Write each expression on the left as one logarithm."
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "$3 \\cdot 4 = 12$, $5^2 = 25$, $6 \\cdot 1 = 6$ and $5 \\cdot 2 = 10$. The log of $1$ is $0$, so it adds nothing."
+      "whyCorrect": "$3 \\cdot 4 = 12$, $5^2 = 25$, $6 \\cdot 1 = 6$ and $5 \\cdot 2 = 10$. Because $\\log 1$ is $0$, adding it changes nothing."
     },
     {
       "id": "step.false-row",
       "type": "spot-error",
-      "prompt": "One row is false. Which one?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Which row is false?",
       "lines": [
         {
           "id": "wrong",
@@ -811,9 +771,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $2 \\cdot 3$ is $6$.",
-            "misconception": "You may have looked for a sum that gives $6$.",
-            "hint": "For each row: which numbers are multiplied?"
+            "explanation": "This row is true, because $2 \\cdot 3 = 6$.",
+            "hint": "In the other rows with a sum, multiply the two numbers on the right."
           }
         },
         {
@@ -850,9 +809,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $8$ is $2^3$.",
-            "misconception": "You may have expected $\\log 6$, because $3 \\cdot 2$ is $6$.",
-            "hint": "A number in front of the log is an exponent inside."
+            "explanation": "This row is true, because $8$ is $2^3$ and the exponent becomes a factor.",
+            "hint": "Now check the rows with a sum on the right."
           }
         },
         {
@@ -892,24 +850,23 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $3 \\cdot 5$ is $15$.",
-            "misconception": "You may have looked for a sum that gives $15$.",
-            "hint": "For each row: which numbers are multiplied?"
+            "explanation": "This row is true, because $3 \\cdot 5 = 15$.",
+            "hint": "In the other rows with a sum, multiply the two numbers on the right."
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "$9$ is $4 + 5$, but a sum of logs belongs to a multiplication. $4 \\cdot 5$ is $20$."
+      "whyCorrect": "$9$ is $4 + 5$. But a sum of logarithms is the logarithm of a product, and $4 \\cdot 5 = 20$."
     },
     {
       "id": "step.tiny",
       "type": "story",
-      "prompt": "Too small for a computer",
+      "prompt": "Numbers that are too small for a computer",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 1000 to 0, with a number at every two hundredth step. A dot sits a little to the right of minus 1000, at minus 921.",
+        "altText": "A number line from minus 1000 to 0, with a number at every two hundredth step. A dot is at minus 921.",
         "interactive": false,
         "range": {
           "min": -1000,
@@ -923,27 +880,15 @@
         ]
       },
       "body": [
-        "Say each word of a text has the chance $0.1$: one time in ten. Two such words in a row come one time in a hundred. So the chances are multiplied.",
-        "$0.1$ is $10^{-1}$, so with $400$ words you get $10^{-400}$. Most programs round such a tiny number to zero.",
-        "With logs they add instead. $400$ times $\\log 0.1$ is about $-921$. That is no problem for a computer."
+        "Suppose each word of a text has the chance $0.1$, one time in ten. Two such words in a row come one time in a hundred, so the chances are multiplied.",
+        "For $400$ words this gives $10^{-400}$, which most programs round to zero. So programs add the logarithms instead: $400$ times $\\log 0.1$ is about $-921$."
       ],
       "latex": "\\log 0.1^{400} = 400 \\log 0.1"
     },
     {
       "id": "step.three-words",
       "type": "fill-number",
-      "prompt": "Three words have the chance $0.5$ each. The chances are multiplied. What is the log of the result? Calculate with $-0.69$ for $\\log 0.5$.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Three words have the chance $0.5$ each, and the chances are multiplied. What is the logarithm of the product? Use $-0.69$ for $\\log 0.5$.",
       "answer": {
         "op": "rat",
         "num": -207,
@@ -963,9 +908,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "A number between $0$ and $1$ has a log below zero.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "Is the result of $0.5 \\cdot 0.5 \\cdot 0.5$ above or below $1$?"
+            "explanation": "If you overlook the minus sign, you get $3 \\cdot 0.69 = 2.07$. But the product of the chances is less than $1$.",
+            "hint": "Which sign does the logarithm of a number between $0$ and $1$ have?"
           }
         },
         {
@@ -975,9 +919,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "This is the log for one word.",
-            "misconception": "You may have used only one word.",
-            "hint": "There are three words. What do their logs do?"
+            "explanation": "$-0.69$ is the logarithm of a single chance.",
+            "hint": "Three chances are multiplied. What do you do with their logarithms?"
           }
         },
         {
@@ -987,16 +930,14 @@
             "den": 50
           },
           "feedback": {
-            "explanation": "This is the log for two words.",
-            "misconception": "You may have added one time too few.",
-            "hint": "How many words are there?"
+            "explanation": "$-1.38$ is the sum of only two logarithms.",
+            "hint": "How many chances are multiplied?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the log of the three chances multiplied.",
-        "misconception": "It is easy to multiply where you should add.",
-        "hint": "Times becomes plus. Add the log of each word."
+        "explanation": "This is not the logarithm of $0.5 \\cdot 0.5 \\cdot 0.5$.",
+        "hint": "The logarithm of a product is the sum of the logarithms."
       },
       "check": {
         "kind": "numeric",
@@ -1021,7 +962,7 @@
           "den": 100
         }
       },
-      "whyCorrect": "Add the log three times: $3 \\cdot (-0.69) = -2.07$."
+      "whyCorrect": "The product is $0.5^3$, so its logarithm is $3 \\cdot (-0.69) = -2.07$."
     }
   ]
 }

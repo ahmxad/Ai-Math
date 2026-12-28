@@ -4,7 +4,7 @@
   "nodeId": "node.natural-log",
   "metadata": {
     "title": "The natural logarithm",
-    "summary": "Without a written base, log means base e.",
+    "summary": "The natural logarithm has the base $e$, and AI uses it to measure how good a prediction is.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -17,11 +17,11 @@
     },
     {
       "id": "objective.natural-log-2",
-      "statement": "Say when a log is below zero"
+      "statement": "Tell when a logarithm is negative"
     },
     {
       "id": "objective.natural-log-3",
-      "statement": "Say why the loss of a chatbot is small for a good guess"
+      "statement": "Explain why the loss of a chatbot is small for a good prediction"
     }
   ],
   "introducesSymbolId": null,
@@ -40,8 +40,8 @@
   "aiApplications": [
     {
       "title": "The loss of a chatbot",
-      "explanation": "For each word of a text, take the chance that the model gave to it, and work out minus the log. The average over many words is the number that training lowers.",
-      "example": "If the real word had the chance $0.9$, the loss is about $0.11$. With the chance $0.1$ it is about $2.30$."
+      "explanation": "For each word of a text, the loss is minus the logarithm of the chance that the model gave to this word. Training makes the average of these losses smaller.",
+      "example": "If the real word had the chance $0.9$, the loss is about $0.11$. With the chance $0.1$, it is about $2.30$."
     }
   ],
   "bookSectionIds": [
@@ -96,20 +96,11 @@
     {
       "id": "step.no-base",
       "type": "story",
-      "prompt": "No written base",
+      "prompt": "The logarithm with the base $e$",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve that comes up from far below, just right of 0. It crosses the axis at 1. At about 2.7 its height is 1. Then it climbs more and more slowly.",
+        "altText": "The graph of y = log x. It comes up from far below, close to the y-axis, crosses the x-axis at 1, and then rises more and more slowly. Dots are at the points 1, 0 and e, 1, where e is about 2.7.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 8
-        },
-        "y": {
-          "min": -3,
-          "max": 4
-        },
         "functions": [
           {
             "expression": {
@@ -121,12 +112,31 @@
             },
             "label": "$y = \\log x$"
           }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": -3,
+          "max": 4
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2.718,
+            "y": 1
+          }
         ]
       },
       "body": [
-        "In AI papers the base is usually left out. Then the base is $e$. So the question is: which power of $e$ gives this number?",
-        "$e^1$ is $e$, so $\\log e$ is $1$. $e^0$ is $1$, so $\\log 1$ is $0$.",
-        "Many calculators have a key “ln” for this log. Their key “log” often means base ten."
+        "A logarithm can also have the base $e$. It is called the **natural logarithm**, and it asks which power of $e$ gives a number.",
+        "AI papers usually write it as $\\log$, without a base, and so do we. The dots show that $\\log 1$ is $0$ and $\\log e$ is $1$, because $e^0 = 1$ and $e^1 = e$.",
+        "Many calculators call it “ln”, and their “log” has the base ten."
       ],
       "latex": "\\log e = 1, \\quad \\log 1 = 0"
     },
@@ -134,17 +144,6 @@
       "id": "step.one-over",
       "type": "fill-number",
       "prompt": "What is $\\log \\frac{1}{e^2}$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": -2,
@@ -158,9 +157,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$e^2$ is about $7.4$, more than $1$.",
-            "misconception": "You may have overlooked the fraction bar.",
-            "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+            "explanation": "$2$ is the logarithm of $e^2$, which is only the denominator.",
+            "hint": "How can you write $\\frac{1}{e^2}$ as a power of $e$?"
           }
         },
         {
@@ -170,9 +168,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$e$ to the power of one half is about $1.6$.",
-            "misconception": "You may have put the fraction bar into the result.",
-            "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+            "explanation": "If you take the logarithm only in the denominator, you get $\\frac{1}{2}$. But $e$ to the power of $\\frac{1}{2}$ is about $1.6$, and $\\frac{1}{e^2}$ is less than $1$.",
+            "hint": "Which kind of exponent means one divided by a power?"
           }
         },
         {
@@ -182,16 +179,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$e^0$ is $1$.",
-            "misconception": "You may have thought of the log of $1$.",
-            "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+            "explanation": "$0$ is the logarithm of $1$, which is only the numerator.",
+            "hint": "How can you write the whole fraction as a power of $e$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "$e$ to the power of this number is something else.",
-        "misconception": "There are two steps here.",
-        "hint": "How can you write one divided by $e^2$ as a power of $e$?"
+        "explanation": "$e$ to the power of this number is not $\\frac{1}{e^2}$.",
+        "hint": "How can you write $\\frac{1}{e^2}$ as a power of $e$?"
       },
       "check": {
         "kind": "numeric",
@@ -220,15 +215,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "One divided by $e^2$ is $e^{-2}$. The log asks for the exponent: $-2$."
+      "whyCorrect": "$\\frac{1}{e^2}$ is $e^{-2}$. The logarithm is the exponent, so it is $-2$."
     },
     {
       "id": "step.explore",
       "type": "slider-lab",
-      "prompt": "Move the ball along the graph of $\\log x$. Where is it above the axis, and where is it below?",
+      "prompt": "Move the ball along the graph of $\\log x$. Where is it above the x-axis, and where is it below?",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve. It comes up from far below, just right of 0, and crosses the axis at 1. A ball sits there.",
+        "altText": "The graph of y = log x. It comes up from far below, close to the y-axis, crosses the x-axis at 1, and then rises more and more slowly. A ball is at the point 1, 0.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -283,20 +278,11 @@
     {
       "id": "step.below-one",
       "type": "story",
-      "prompt": "Below one, below zero",
+      "prompt": "Numbers between zero and one",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve. It comes up from far below, just right of 0, and crosses the axis at 1. At one half its height is about minus 0.7.",
+        "altText": "The graph of y = log x. It comes up from far below, close to the y-axis, and crosses the x-axis at 1. A dot is at the point one half, minus 0.69.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 8
-        },
-        "y": {
-          "min": -3,
-          "max": 4
-        },
         "functions": [
           {
             "expression": {
@@ -308,29 +294,33 @@
             },
             "label": "$y = \\log x$"
           }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 8
+        },
+        "y": {
+          "min": -3,
+          "max": 4
+        },
+        "points": [
+          {
+            "x": 0.5,
+            "y": -0.69
+          }
         ]
       },
       "body": [
-        "Left of $1$, the log is below zero. For example, $\\log 0.5$ is about $-0.69$.",
-        "The closer you come to $0$, the further down it goes. At $0$ itself there is no log, so the curve never touches the upright axis."
+        "To give a number between $0$ and $1$, $e$ needs a negative exponent. So the logarithm of this number is negative. The dot shows that $\\log 0.5$ is about $-0.69$.",
+        "The closer $x$ is to $0$, the lower the graph. At $0$ itself there is no logarithm, so the graph never touches the y-axis."
       ],
       "latex": "\\log 0.5 \\approx -0.69"
     },
     {
       "id": "step.sign",
       "type": "mcq",
-      "prompt": "Which of these is below zero?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Which of these logarithms is negative?",
       "choices": [
         {
           "id": "small",
@@ -358,8 +348,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is exactly zero, because $e^0$ is $1$.",
-            "misconception": "You may have thought that $1$ is a small number, so its log is below zero.",
+            "explanation": "$\\log 1$ is exactly $0$, because $e^0$ is $1$, and $0$ is not negative.",
             "hint": "On which side of $1$ must the number be?"
           }
         },
@@ -376,9 +365,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is about $1.1$, because $3$ is a bit more than $e$.",
-            "misconception": "You may have thought that all logs are below zero.",
-            "hint": "On which side of $1$ must the number be?"
+            "explanation": "$\\log 3$ is about $1.1$, because $3$ is a little more than $e$.",
+            "hint": "Where does the graph of $\\log x$ cross the x-axis? Is $3$ to the left or to the right of this point?"
           }
         },
         {
@@ -394,9 +382,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is about $4.6$.",
-            "misconception": "You may have thought that a large number has a log below zero.",
-            "hint": "On which side of $1$ must the number be?"
+            "explanation": "$\\log 100$ is about $4.6$, which is the largest of the four.",
+            "hint": "For which numbers does $e$ need a negative exponent?"
           }
         }
       ],
@@ -451,15 +438,15 @@
           }
         }
       },
-      "whyCorrect": "$0.2$ lies between $0$ and $1$. To get it, $e$ needs a negative exponent."
+      "whyCorrect": "$0.2$ is between $0$ and $1$, so $e$ needs a negative exponent to give it. $\\log 0.2$ is about $-1.6$."
     },
     {
       "id": "step.undo",
       "type": "story",
-      "prompt": "Each undoes the other",
+      "prompt": "Equations with $e^x$",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two machines in a row. The first takes e to the power of x, the second takes the log. The number 2 goes in, about 7.39 stands between them, and 2 comes out.",
+        "altText": "Two functions, one below the other. The first is e to the power of x, and the second is the logarithm. The input 2 becomes about 7.39, and then the output is 2 again.",
         "interactive": true,
         "variable": "x",
         "input": 2,
@@ -487,26 +474,15 @@
         ]
       },
       "body": [
-        "$e^x$ and $\\log$ undo each other. The machines show one order. The other order works for every $x$ above zero: $e^{\\log x} = x$.",
-        "So you can solve $e^x = 5$: take the log of both sides. Then $x$ is $\\log 5$, about $1.6$."
+        "The logarithm undoes $e^x$, as the picture shows. The other order also works, for every $x$ above zero: $e^{\\log x} = x$.",
+        "So you can solve $e^x = 5$. Take the logarithm on both sides, and you get $x = \\log 5$, which is about $1.6$."
       ],
       "latex": "\\log e^x = x"
     },
     {
       "id": "step.solve",
       "type": "mcq",
-      "prompt": "For which $x$ is $\\log x = 7$ true?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Solve $\\log x = 7$. What is $x$?",
       "choices": [
         {
           "id": "power",
@@ -534,9 +510,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$\\log 7$ is only about $1.9$, and its log is less than $1$.",
-            "misconception": "You may have taken the log once more instead of undoing it.",
-            "hint": "What undoes the log?"
+            "explanation": "$\\log 7$ is about $1.9$, and the logarithm of $1.9$ is less than $1$, not $7$.",
+            "hint": "Which calculation undoes a logarithm?"
           }
         },
         {
@@ -558,9 +533,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$7e$ is about $19$, and its log is only about $2.9$.",
-            "misconception": "You may have multiplied by the base.",
-            "hint": "What undoes the log?"
+            "explanation": "$7e$ is about $19$, and its logarithm is only about $2.9$.",
+            "hint": "Is the $7$ a factor or an exponent here?"
           }
         },
         {
@@ -576,9 +550,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The log of this number is $-7$, not $7$.",
-            "misconception": "You may have put in a minus sign to undo the log.",
-            "hint": "Which power of $e$ has the log $7$?"
+            "explanation": "The logarithm of $e^{-7}$ is the exponent $-7$, not $7$.",
+            "hint": "The logarithm is the exponent. Which exponent do you need?"
           }
         }
       ],
@@ -611,25 +584,16 @@
           ]
         }
       },
-      "whyCorrect": "Take $e$ to the power of both sides. On the left only $x$ remains, and on the right stands $e^7$. That is more than a thousand."
+      "whyCorrect": "Take $e$ to the power of both sides. On the left, only $x$ remains, so $x = e^7$, which is about $1097$."
     },
     {
       "id": "step.loss",
       "type": "story",
-      "prompt": "How bad was the guess?",
+      "prompt": "The loss of a chatbot",
       "visual": {
         "kind": "function-graph",
-        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 0.1 its height is about 2.3, at 0.5 about 0.7. At 1 it reaches 0.",
+        "altText": "The graph of y = minus log x for x from 0 to 1. Close to x = 0 the curve is very high, and it falls to the height 0 at x = 1. Dots are at the points 0.1, 2.3 and 0.5, 0.69 and 1, 0.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 1
-        },
-        "y": {
-          "min": -1,
-          "max": 5
-        },
         "functions": [
           {
             "expression": {
@@ -642,24 +606,46 @@
                 }
               }
             },
-            "label": "$-\\log x$"
+            "label": "$y = -\\log x$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "points": [
+          {
+            "x": 0.1,
+            "y": 2.3
+          },
+          {
+            "x": 0.5,
+            "y": 0.69
+          },
+          {
+            "x": 1,
+            "y": 0
           }
         ]
       },
       "body": [
-        "A chatbot learns from texts. For each word it gives a chance from $0$ to $1$ that this word comes next. $1$ means: surely.",
-        "Then it sees the real next word. Take the chance that it gave to this word, and work out minus the log. This number is called the loss.",
-        "A chance close to $1$ gives a loss close to $0$. A tiny chance gives a large loss."
+        "In training, a chatbot gives every possible next word a chance from $0$ to $1$. Take the chance that it gave to the real next word. Minus the logarithm of this chance is called the loss.",
+        "In the picture, $x$ is the chance, and the height is the loss. A chance close to $1$ gives a loss close to $0$. The smaller the chance, the larger the loss."
       ],
       "latex": "-\\log 0.1 \\approx 2.30"
     },
     {
       "id": "step.worst-model",
       "type": "mcq",
-      "prompt": "Three models guess the next word. The real word had the chance $0.3$ in model A, $0.05$ in model B and $0.6$ in model C. Which model has the largest loss?",
+      "prompt": "Three models predict the next word of a text. The real word had the chance $0.3$ in model A, $0.05$ in model B and $0.6$ in model C. Which model has the largest loss?",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 0 to 1. Dots labelled A, B and C sit on 0.3, on 0.05 and on 0.6.",
+        "altText": "A number line from 0 to 1. A dot labelled A is at 0.3, a dot labelled B is at 0.05, and a dot labelled C is at 0.6.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -714,9 +700,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its loss is only about $0.5$, because the real word had a large chance.",
-            "misconception": "You may have thought that a large chance means a large loss.",
-            "hint": "Which model was furthest from saying “surely”?"
+            "explanation": "The loss of model C is only about $0.5$, because the real word had a large chance.",
+            "hint": "Does the loss grow or shrink when the chance becomes smaller?"
           }
         },
         {
@@ -735,9 +720,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its loss is about $1.2$. Another model did worse.",
-            "misconception": "You may have taken the model in the middle.",
-            "hint": "Which model was furthest from saying “surely”?"
+            "explanation": "The loss of model A is about $1.2$, and another model has a larger one.",
+            "hint": "Which chance is the furthest from $1$?"
           }
         }
       ],
@@ -796,15 +780,15 @@
           }
         }
       },
-      "whyCorrect": "The smaller the chance of the real word, the larger the loss. $0.05$ is the smallest chance, and its loss is about $3$."
+      "whyCorrect": "The smaller the chance of the real word, the larger the loss. $0.05$ is the smallest of the three chances, and its loss is about $3$."
     },
     {
       "id": "step.minus",
       "type": "story",
-      "prompt": "Why the minus?",
+      "prompt": "The minus sign in the loss",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 3 to 3. A dot labelled log sits on minus 2.3 and a dot labelled loss sits on 2.3.",
+        "altText": "A number line from minus 3 to 3. A dot labelled log is at minus 2.3, and a dot labelled loss is at 2.3.",
         "interactive": false,
         "range": {
           "min": -3,
@@ -823,25 +807,14 @@
         ]
       },
       "body": [
-        "A chance is at most $1$, so its log is never above zero. The minus turns it around.",
-        "So the loss is zero or above zero. Zero is the best possible loss, and training tries to come closer to it."
+        "A chance is at most $1$, so its logarithm is never above zero. With the minus sign, the loss is never negative. The picture shows both for the chance $0.1$.",
+        "The smaller the loss, the better the prediction. So training tries to make the loss smaller."
       ]
     },
     {
       "id": "step.perfect",
       "type": "fill-number",
       "prompt": "The real next word had the chance $1$. What is the loss, $-\\log 1$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 0,
@@ -855,8 +828,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the chance, not the loss.",
-            "misconception": "You may have left out the log.",
+            "explanation": "$1$ is the chance itself, without the logarithm.",
             "hint": "Which power of $e$ gives $1$?"
           }
         },
@@ -867,15 +839,13 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A loss is never below zero.",
-            "misconception": "You may have put a minus in front of the chance.",
+            "explanation": "$-1$ is minus the chance, without the logarithm. A loss is never negative.",
             "hint": "Which power of $e$ gives $1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not minus the log of $1$.",
-        "misconception": "The log of $1$ is easy to mix up with $1$ itself.",
+        "explanation": "This is not minus the logarithm of $1$.",
         "hint": "Which power of $e$ gives $1$?"
       },
       "check": {
@@ -897,7 +867,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$e^0$ is $1$, so $\\log 1$ is $0$. The guess was perfect, and the loss is $0$."
+      "whyCorrect": "$e^0$ is $1$, so $\\log 1$ is $0$, and minus zero is also zero. The prediction could not be better."
     }
   ]
 }
