@@ -268,7 +268,7 @@ export function FunctionGraph(props: PictureProps<'function-graph'>) {
           </>
         )}
       </Plane>
-      <ul class="mt-2 flex flex-wrap justify-center gap-x-5 text-base" aria-hidden="true">
+      <ul class="picture-legend mt-2 flex flex-wrap justify-center gap-x-5 text-base" aria-hidden="true">
         <For each={props.visual.functions}>
           {({ label }, index) => (
             <li class="flex items-center gap-2">

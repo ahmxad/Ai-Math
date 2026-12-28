@@ -65,7 +65,7 @@ test('the loss is the surprise about the token that really comes next', () => {
 
 const lessons = Object.values(import.meta.glob<Lesson>('../../src/content/lessons/attention/*.json', { eager: true, import: 'default' }));
 const pictures = lessons.flatMap(({ id, steps }) =>
-  steps.flatMap(({ id: step, visual }) => (visual.kind === 'mini-transformer' ? [[`${id} ${step}`, visual] as const] : [])),
+  steps.flatMap(({ id: step, visual }) => (visual?.kind === 'mini-transformer' ? [[`${id} ${step}`, visual] as const] : [])),
 );
 const said = (value: number) => {
   const digits = `${Math.abs(Number(value.toFixed(2)))}`;

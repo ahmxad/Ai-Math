@@ -23,7 +23,7 @@ const featuresOf = (lesson: Lesson): string[] => [
   lesson.unitId,
   ...lesson.steps.flatMap(step => [
     step.type,
-    step.visual.kind,
+    step.visual?.kind ?? 'no picture',
     ...(step.type === 'fill-number' ? [step.notation ?? 'plain', evaluate(step.answer) < 0 ? 'negative' : 'positive'] : []),
     ...(step.type === 'fill-number' && step.notation === undefined && !Number.isInteger(evaluate(step.answer)) ? ['fraction'] : []),
   ]),

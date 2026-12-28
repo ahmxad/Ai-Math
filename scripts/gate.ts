@@ -72,7 +72,7 @@ function questionLines(step: LessonStep): string[] {
 
 /** An equation is text to read, so the reviewers get it as text. */
 function equationLines({ visual }: LessonStep): string[] {
-  if (visual.kind !== 'equation') return [];
+  if (visual?.kind !== 'equation') return [];
   const { lines, letters = [], paper } = visual;
   return [
     ...lines.map(({ latex }) => `$$${latex}$$`),
@@ -135,7 +135,7 @@ export function sheet(lesson: Lesson, symbols: readonly SymbolEntry[], withFeedb
   const steps = lesson.steps.flatMap((step, index) => [
     `## Step ${index + 1}${isQuestion(step) ? ' (question)' : ''}`,
     step.prompt,
-    `[Picture: ${step.visual.altText}${step.visual.interactive || step.type === 'slider-lab' ? ' It can be moved.' : ''}]`,
+    step.visual ? `[Picture: ${step.visual.altText}${step.visual.interactive || step.type === 'slider-lab' ? ' It can be moved.' : ''}]` : '[No picture]',
     ...equationLines(step),
     ...questionLines(step),
     ...(withFeedback && 'help' in step && step.help ? [`Only when the learner asks for help: ${step.help} (Mix-ups and "Try this" below also wait until asked.)`] : []),

@@ -44,6 +44,11 @@ test('story: shows the text, the formula and the symbols in it', () => {
   expect(document.querySelectorAll('input[type=radio]')).toHaveLength(2);
 });
 
+test('a question without a picture shows none', () => {
+  openStep('match-pairs');
+  expect(document.querySelectorAll('main [role=img]')).toHaveLength(0);
+});
+
 test('mcq: a wrong answer explains itself, and the learner can try again', () => {
   const { progress } = openStep('mcq');
   expect(mainButton().disabled).toBe(true);

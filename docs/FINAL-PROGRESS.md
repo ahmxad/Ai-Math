@@ -3,7 +3,7 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**Next:** part A1, the rule for `main`. Then part F, the lesson page on a laptop.
+**Next:** part A1, the rule for `main`, as soon as a run on GitHub is green. Then part G, the faults seen in the app.
 
 ## Parts
 
@@ -14,7 +14,7 @@ from these two files alone. It is updated in the same commit as the work. Branch
 | A3 | README: offline use needs the download | done |
 | A4 | Useful scripts from `tools/` to `scripts/` | done. The unused rest of `tools/` is still on the laptop: the user can delete it |
 | B | `WORDS.md`, and the validator checks it | done. A level is checked as soon as its heading loses "(planned)" |
-| F | Lessons on a laptop | open |
+| F | Lessons on a laptop | done. Every third to sixth step was measured at 1366 × 768 and 1024 × 768: nothing is hidden |
 | G | Faults seen in the app, then every page at five widths | open |
 | Model | Three model lessons, two versions each, the winner in `WRITING-STYLE.md` | open |
 | C, D, E | Levels 1 to 7: see the units below | open |

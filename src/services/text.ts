@@ -80,7 +80,7 @@ export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): Symbo
 /** Every formula in a step that the learner sees before answering. */
 export function formulasIn(step: LessonStep): string[] {
   const own = 'latex' in step && step.latex ? [step.latex] : [];
-  const shown = step.visual.kind === 'equation' ? step.visual.lines.map(({ latex }) => latex) : [];
+  const shown = step.visual?.kind === 'equation' ? step.visual.lines.map(({ latex }) => latex) : [];
   const lines = step.type === 'spot-error' ? step.lines.map(({ latex }) => latex) : [];
   const texts = [
     step.prompt,

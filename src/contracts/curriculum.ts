@@ -319,7 +319,8 @@ export type VisualSpec = VisualBase &
 interface StepBase {
   readonly id: StepId;
   readonly prompt: string;
-  readonly visual: VisualSpec;
+  /** Left out when a picture would not help. */
+  readonly visual?: VisualSpec;
 }
 
 /** Every question says why its answer is right, after a right answer and after showing it. */
@@ -332,6 +333,7 @@ interface QuestionBase extends StepBase {
 /** Explanation without a question. */
 export interface StoryStep extends StepBase {
   readonly type: 'story';
+  readonly visual: VisualSpec;
   readonly body: readonly string[];
   readonly latex?: string;
 }
@@ -436,6 +438,7 @@ export interface SliderGoal {
 
 export interface SliderLabStep extends StepBase {
   readonly type: 'slider-lab';
+  readonly visual: VisualSpec;
   readonly parameters: readonly [SliderParameter, ...SliderParameter[]];
   /** `null` means free exploration with no right answer. */
   readonly goal: SliderGoal | null;

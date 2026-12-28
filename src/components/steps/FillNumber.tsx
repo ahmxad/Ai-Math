@@ -36,10 +36,29 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
     attempt.submit(gradeNumber(props.step, number), typed());
   };
 
+  const Walk = () => (
+    <Show when={walk()}>
+      {found => (
+        <>
+          <LightWalk walk={found()} lit={lit(found().parts.length)} mark={attempt.isOver() ? evaluate(props.step.answer) : value()} />
+          <Show when={lit(found().parts.length)} keyed>
+            {parts => (
+              // The words come when the last shadow has fallen.
+              <p class="light-said text-center text-base text-muted" style={{ '--delay': `${parts * 420}ms` }}>
+                {walkInWords(found(), parts)}
+              </p>
+            )}
+          </Show>
+        </>
+      )}
+    </Show>
+  );
+
   return (
     <StepFrame
       {...props}
       question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), said: said() }}
+      explains={walk() ? Walk : undefined}
     >
       <Show
         when={!attempt.isOver()}
@@ -76,25 +95,6 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
             </p>
           </Show>
         </div>
-      </Show>
-      <Show when={walk()}>
-        {found => (
-          <div class="mt-5">
-            <LightWalk
-              walk={found()}
-              lit={lit(found().parts.length)}
-              mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
-            />
-            <Show when={lit(found().parts.length)} keyed>
-              {parts => (
-                // The words come when the last shadow has fallen.
-                <p class="light-said text-center text-base text-muted" style={{ '--delay': `${parts * 420}ms` }}>
-                  {walkInWords(found(), parts)}
-                </p>
-              )}
-            </Show>
-          </div>
-        )}
       </Show>
     </StepFrame>
   );

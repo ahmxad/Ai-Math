@@ -705,11 +705,31 @@
   margin-inline: auto;
   padding: 0.5rem 1.25rem 2.5rem;
 }
+.player-work {
+  display: flex;
+  flex-direction: column;
+}
+/* On a phone, what explains the answer comes after the answer. */
+.player-picture {
+  display: contents;
+}
+.player-answer {
+  order: 1;
+}
+.player-picture ~ .player-answer {
+  margin-top: 1rem;
+}
+.player-explains {
+  order: 2;
+  margin-top: 1.25rem;
+}
+.player-keys {
+  display: flex;
+  gap: 0.75rem;
+}
 .player-foot {
   position: sticky;
   bottom: 0;
-  display: flex;
-  gap: 0.75rem;
   border-top: 1px solid var(--color-line);
   background: var(--color-ground);
   padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
@@ -739,6 +759,27 @@
   }
   .shell-reading {
     max-width: 44rem;
+  }
+  /* A step: one column in the middle, and bars from edge to edge. */
+  .player {
+    --side: max(1.25rem, calc((100% - 40rem) / 2));
+    max-width: none;
+  }
+  .player-bar {
+    margin-inline: calc(var(--side) - 0.75rem);
+    padding-inline: 0;
+  }
+  .player-main,
+  .player-foot {
+    padding-inline: var(--side);
+  }
+  /* The light of the level goes on behind the bar and the question as if they had no ground of their own. */
+  .level-light .player-head,
+  .level-light .player-main > h1 {
+    background: linear-gradient(color-mix(in oklab, var(--level) 16%, transparent) 4rem, transparent 70%) 0 0 / 100% 100vh no-repeat var(--color-ground);
+  }
+  .level-light .player-main > h1 {
+    background-position-y: calc(-4rem - env(safe-area-inset-top));
   }
   /* No bar at the bottom, so the first screen is higher. */
   .shell .first-screen {
@@ -872,38 +913,137 @@
     position: relative;
   }
 
-  /* A step: its picture on the left, and the question with the answers on the right. */
+  /* A step: its picture on the left, as high as the screen allows, and the question with the answers on the right. */
   .player {
-    max-width: 76rem;
+    --side: max(2.5rem, calc((100% - 80rem) / 2));
+  }
+  .player > .split {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+  }
+  .player-main,
+  .player-foot {
+    display: grid;
+    column-gap: 3rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
   .player-main {
-    --fit: 58svh;
-    display: grid;
     align-content: start;
     align-items: start;
-    column-gap: 3.5rem;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     /* The last row takes the height of the picture, so that the rows of the words stay close together. */
     grid-template-rows: repeat(6, min-content) 1fr;
-    padding-top: 2rem;
-  }
-  .player-main > * {
-    grid-column: 2;
+    padding-block: 0 1.5rem;
   }
   .player-work {
     display: contents;
   }
-  .player-work > * {
+  .player-main > *,
+  .player-work > *,
+  .player-keys {
     grid-column: 2;
   }
-  .player-work > .player-picture {
+  .player-answer,
+  .player-explains {
+    order: 0;
+  }
+  /* The question stays in sight. */
+  .player-main > h1 {
     position: sticky;
-    top: 6rem;
+    z-index: 5;
+    top: calc(4rem + env(safe-area-inset-top));
+    margin-bottom: 0;
+    padding-top: 1.5rem;
+    background-color: var(--color-ground);
+    box-shadow: none;
+  }
+  .player-picture {
+    /* What the two bars and the space around the picture leave. */
+    --stage: calc(100svh - 11.75rem - env(safe-area-inset-top));
+    /* The height that is left for the drawing itself. More than 36rem would only make its letters larger than the text. */
+    --fit: min(36rem, calc(var(--stage) - 2.75rem - var(--sliders, 0rem) - var(--legend, 0rem)));
+    position: sticky;
+    top: calc(5.5rem + env(safe-area-inset-top));
+    display: flex;
+    min-height: min(44rem, var(--stage));
+    max-height: var(--stage);
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+  }
+  .player-work > .player-picture {
     grid-column: 1;
     grid-row: 1 / -1;
   }
-  .player-foot {
-    padding-left: calc(53.5% + 1rem);
+  .player-picture:has(> .picture-movable) {
+    --sliders: 7.5rem;
+  }
+  .player-picture:has(.picture-legend) {
+    --legend: 2.5rem;
+  }
+  .player-picture > .picture {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  .player-picture .picture-drawing {
+    margin-block: auto;
+  }
+  .player-picture .katex-display {
+    margin-block: 0.5em;
+  }
+  .player-explains {
+    margin-top: 0;
+  }
+  .player-picture ~ .player-answer {
+    margin-top: 0.5rem;
+  }
+  /* A step without a picture: one calm column in the middle. */
+  .player-main.player-plain,
+  .player-foot.player-plain {
+    justify-content: center;
+    grid-template-columns: minmax(0, 40rem);
+  }
+  .player-plain > *,
+  .player-plain .player-work > * {
+    grid-column: 1;
+  }
+  .player-main.player-plain {
+    padding-top: clamp(0rem, 24svh - 9rem, 6rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  /* Tables, equations and rows of machines are text. Beside so much room they may be larger than the words. */
+  .player-picture .picture-text {
+    zoom: 1.25;
+  }
+}
+/* A large screen: everything grows a little, so that the lower part is not empty. */
+@media (min-width: 100rem) and (min-height: 56rem) {
+  .player {
+    --side: max(2.5rem, calc((100% - 100rem) / 2));
+  }
+  .player-main {
+    font-size: 1.25rem;
+  }
+  .player-main > h1 {
+    font-size: 1.875rem;
+  }
+  .player-main.player-plain,
+  .player-foot.player-plain {
+    grid-template-columns: minmax(0, 46rem);
+  }
+  .player-picture {
+    --fit: min(46rem, calc(var(--stage) - 2.75rem - var(--sliders, 0rem) - var(--legend, 0rem)));
+    min-height: min(56rem, var(--stage));
+  }
+  .player-picture .picture-text {
+    zoom: 1.6;
+  }
+  .player-picture .picture-drawing:not(.picture-text) .text-base {
+    font-size: 1.375rem;
   }
 }
 

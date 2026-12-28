@@ -439,3 +439,10 @@ The order of the user, with what was decided on the way.
 - **One script takes all pictures**, `scripts/look.ts`. It replaces `screenshots.ts` and the private `.look.ts`.
 - **Two scripts that measure the speed on the phone moved from `tools/` to `scripts/`.** The rest of `tools/` is not used any more. It is only on the laptop, Git ignores it, and it can be deleted: the scripts that wrote the lessons are in the tag
   `archive/authoring-tools-clean`, and running them today would undo later corrections.
+- **A wide screen has a stage.** From 1024 px, the picture stands in a panel on the left that has the height of the screen and never moves. The question stays at the top of the right column, and the answers and the feedback pass below it.
+  What explains an answer, such as the rods of light, stands with the picture. Before, the phone layout was only spread out. The whole page scrolls, not a part of it, so that wheel, keyboard and screen readers work as everywhere.
+- **Tables and short equations are enlarged on the stage**, because they are written signs without a size of their own. From 1600 px, the letters grow too.
+- **A question may have no picture.** Then a wide screen has one column in the middle. An explanation and a slider always have a picture.
+- **The pictures behind the pages cannot stop the start.** With automatic colours only the pictures of one theme were stored, so the app did not open without a connection after the theme had changed. A test does this now.
+- **Tests wait until something is saved, not only until it is shown.** The app shows a change at once and writes it a moment later. Only a test closes a page in between.
+- **Firefox gets a virtual screen on GitHub** (`xvfb-run`), because it refuses WebGL without one.

@@ -38,6 +38,8 @@ interface StepFrameProps extends StepProps<LessonStep> {
   readonly question?: Question;
   /** Replaces the picture of the step. */
   readonly picture?: JSX.Element;
+  /** A second picture, which explains the answer. It is below the answers on a phone, and with the first picture on a wide screen. */
+  readonly explains?: (() => JSX.Element) | undefined;
   readonly children?: JSX.Element;
 }
 
@@ -53,9 +55,12 @@ export function StepFrame(props: StepFrameProps) {
   const { symbols } = useContext(CurriculumContext);
   const isOver = () => props.question?.attempt.isOver() ?? true;
   const help = () => ('help' in props.step ? props.step.help : undefined);
+  /** Without a picture, a wide screen has one column in the middle. */
+  const hasPicture = () => Boolean(props.step.visual ?? props.explains);
   const used = () => symbolsIn(formulasIn(props.step).join(' '), symbols);
   let heading!: HTMLHeadingElement;
   let button!: HTMLButtonElement;
+  let foot!: HTMLElement;
   let end!: HTMLDivElement;
   let overSince = -Infinity;
   const [hasMore, setMore] = createSignal(false);
@@ -69,7 +74,7 @@ export function StepFrame(props: StepFrameProps) {
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
     const observer = new IntersectionObserver(
       ([entry]) => setMore(!entry!.isIntersecting && entry!.boundingClientRect.top > 0),
-      { rootMargin: `0px 0px -${button.parentElement!.offsetHeight}px` },
+      { rootMargin: `0px 0px -${foot.offsetHeight}px` },
     );
     observer.observe(end);
     return () => observer.disconnect();
@@ -115,7 +120,7 @@ export function StepFrame(props: StepFrameProps) {
 
   return (
     <>
-      <main class="player-main">
+      <main class={['player-main', { 'player-plain': !hasPicture() }]}>
         {/* While something is explained, the question stays below the bar, however far the page scrolls. */}
         <h1
           ref={heading}
@@ -132,8 +137,13 @@ export function StepFrame(props: StepFrameProps) {
         </h1>
         {/* Whatever changes the answer, in the picture or below it, makes it worth checking again. Until then the field for a number is away, so that the question and the explanation fit on one screen. */}
         <div class="group player-work" data-stale={isStale() ? '' : undefined} onInput={() => setStale(false)} onClick={() => setStale(false)} onPointerDown={() => setStale(false)} onKeyDown={() => setStale(false)}>
-          <div class="player-picture">{props.picture ?? <Picture visual={props.step.visual} />}</div>
-          <div class="mt-4">{props.children}</div>
+          <Show when={hasPicture()}>
+            <div class="player-picture">
+              {props.picture ?? <Show when={props.step.visual}>{visual => <Picture visual={visual()} />}</Show>}
+              <Show when={props.explains}>{explains => <div class="player-explains">{explains()()}</div>}</Show>
+            </div>
+          </Show>
+          <div class="player-answer">{props.children}</div>
         </div>
         <Show when={help()}>
           {text => (
@@ -168,25 +178,27 @@ export function StepFrame(props: StepFrameProps) {
         </Show>
         <div ref={end} />
       </main>
-      <footer class="player-foot">
-        <Show when={props.onBack}>
-          <button type="button" class="button button-quiet px-4" aria-label="Previous step" onClick={() => props.onBack?.()}>
-            <Icon name="back" />
+      <footer ref={foot} class={['player-foot', { 'player-plain': !hasPicture() }]}>
+        <div class="player-keys">
+          <Show when={props.onBack}>
+            <button type="button" class="button button-quiet px-4" aria-label="Previous step" onClick={() => props.onBack?.()}>
+              <Icon name="back" />
+            </button>
+          </Show>
+          <button ref={button} data-testid="main-button" type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
+            {isOver() ? 'Continue' : isStale() && props.question?.canCheck ? 'Try again' : 'Check answer'}
           </button>
-        </Show>
-        <button ref={button} data-testid="main-button" type="button" class="button flex-1" disabled={!isOver() && !props.question?.canCheck} onClick={next}>
-          {isOver() ? 'Continue' : isStale() && props.question?.canCheck ? 'Try again' : 'Check answer'}
-        </button>
-        <Show when={hasMore()}>
-          <button
-            type="button"
-            class="icon-button size-13 bg-primary-soft text-primary"
-            aria-label="Scroll down"
-            onClick={() => window.scrollBy({ top: window.innerHeight / 2, behavior: scrollBehavior() })}
-          >
-            <Icon name="down" />
-          </button>
-        </Show>
+          <Show when={hasMore()}>
+            <button
+              type="button"
+              class="icon-button size-13 bg-primary-soft text-primary"
+              aria-label="Scroll down"
+              onClick={() => window.scrollBy({ top: window.innerHeight / 2, behavior: scrollBehavior() })}
+            >
+              <Icon name="down" />
+            </button>
+          </Show>
+        </div>
       </footer>
     </>
   );

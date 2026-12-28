@@ -1,5 +1,5 @@
 import { openStep } from './open-step.ts';
-import { lessons } from './play.ts';
+import { answerWrong, lessons } from './play.ts';
 import { expect, test } from './test.ts';
 
 const PAGES = ['', 'course', 'course/list', 'course/vectors', 'course/vectors/arrows', 'course/vectors/arrows/one-of-many', 'course/goals', 'course/map/chain-rule', 'practice', 'practice/topic/arrows', 'lab', 'lab/vectors', 'symbols', 'book', 'papers', 'bookmarks', 'progress', 'settings', 'settings/backup', 'search'];
@@ -28,21 +28,47 @@ for (const [width, height] of [[768, 1024], [1024, 768], [1440, 900]] as const) 
 }
 
 test.describe('a lesson on a laptop', () => {
-  test.use({ viewport: { width: 1280, height: 800 } });
+  test.use({ viewport: { width: 1366, height: 768 } });
+  const all = lessons.flatMap(lesson => lesson.steps.map((step, index) => ({ lesson, step, index })));
 
-  test('shows the picture beside the question, and the answers without scrolling', async ({ page }) => {
-    const lesson = lessons.find(({ id }) => id === 'lesson.arrow-and-list')!;
-    const index = lesson.steps.findIndex(({ type }) => type === 'mcq');
+  test('shows every kind of picture that moves with all its controls, without scrolling', async ({ page }) => {
+    test.setTimeout(120_000);
+    const moving = all.filter(({ step }) => step.type === 'slider-lab' || step.visual?.interactive);
+    const kinds = new Map(moving.map(place => [`${place.step.visual?.kind} ${place.step.type}`, place]));
+    await page.goto('/');
+    for (const [kind, { lesson, step, index }] of kinds) {
+      await openStep(page, lesson, index);
+      const foot = (await page.getByRole('contentinfo').boundingBox())!;
+      const controls = page.getByRole('main').getByRole('button', { name: /: (less|more)$/ });
+      for (const control of await controls.all()) {
+        const box = (await control.boundingBox())!;
+        expect(box.y + box.height, `${kind}: ${lesson.id} ${step.id}`).toBeLessThan(foot.y);
+      }
+      expect(await controls.count(), `${lesson.id} ${step.id}`).toBeGreaterThan(0);
+    }
+  });
+
+  test('keeps the question above the answers and the feedback, and the pictures beside them', async ({ page }) => {
+    // Its question has a second picture, which explains the answer.
+    const { lesson, step, index } = all.find(({ lesson, step }) => lesson.id === 'lesson.matching-score' && step.type === 'fill-number')!;
     await page.goto('/');
     await openStep(page, lesson, index);
-    const picture = (await page.getByRole('main').getByRole('img').first().boundingBox())!;
-    const heading = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
-    expect(picture.x + picture.width).toBeLessThanOrEqual(heading.x);
-    const foot = (await page.getByTestId('main-button').boundingBox())!;
-    for (const answer of await page.getByRole('radio').all()) {
-      await expect(answer).toBeInViewport();
-      expect((await answer.boundingBox())!.y).toBeLessThan(foot.y);
-    }
+    const heading = page.getByRole('heading', { level: 1 });
+    const pictures = page.getByRole('main').getByRole('img');
+    const areBeside = async () => {
+      const { x } = (await heading.boundingBox())!;
+      for (const picture of await pictures.all()) {
+        const box = (await picture.boundingBox())!;
+        expect(box.x + box.width).toBeLessThanOrEqual(x);
+        await expect(picture).toBeInViewport({ ratio: 1 });
+      }
+    };
+    await expect(pictures).toHaveCount(2);
+    await areBeside();
+    await answerWrong(page, step);
+    for (const words of ['Not correct', 'Hint:']) await expect(page.getByText(words)).toBeInViewport();
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await areBeside();
   });
 });
 

@@ -592,10 +592,10 @@ function stepProblems(step: LessonStep): string[] {
   const uniqueIds = (items: readonly { readonly id: string }[], what: string) => {
     if (new Set(items.map(item => item.id)).size !== items.length) problems.push(`${what} ids must be unique`);
   };
-  if (step.visual.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
-  if (step.visual.kind === 'equation') problems.push(...equationProblems(step.visual));
-  if (step.visual.kind === 'mini-transformer') problems.push(...miniProblems(step.visual));
-  if (step.visual.kind === 'neural-network') problems.push(...networkProblems(step.visual));
+  if (step.visual?.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
+  if (step.visual?.kind === 'equation') problems.push(...equationProblems(step.visual));
+  if (step.visual?.kind === 'mini-transformer') problems.push(...miniProblems(step.visual));
+  if (step.visual?.kind === 'neural-network') problems.push(...networkProblems(step.visual));
   switch (step.type) {
     case 'story':
     case 'fill-number': // Its `check` is mandatory in the contract.

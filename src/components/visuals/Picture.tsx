@@ -60,6 +60,13 @@ function Drawing(props: DrawingProps) {
   );
 }
 
+/** Written signs and not a drawing, so a wide screen may show them larger. An equation with a list below it is high enough already. */
+const isText = (visual: VisualSpec) =>
+  visual.kind === 'matrix-grid' ||
+  visual.kind === 'mini-transformer' ||
+  visual.kind === 'function-machine' ||
+  (visual.kind === 'equation' && visual.lines.length < 3 && !visual.letters && !visual.paper);
+
 /** A picture with its controls: drag the ball, use a slider, or tap the buttons beside it. */
 export function MovablePicture(props: {
   readonly visual: VisualSpec;
@@ -78,8 +85,10 @@ export function MovablePicture(props: {
   /** Two controls sit side by side without sliders, to leave room for the text on a phone. */
   const isCompact = () => props.parameters.length > 1;
   return (
-    <div class="card p-3">
-      <Drawing visual={props.visual} values={props.values} onMove={move} />
+    <div class="card picture picture-movable p-3">
+      <div class={['picture-drawing', { 'picture-text': isText(props.visual) }]}>
+        <Drawing visual={props.visual} values={props.values} onMove={move} />
+      </div>
       <p role="status" class="mt-3 text-center font-semibold">
         <RichText text={describe(props.visual, props.values)} />
       </p>
@@ -162,8 +171,10 @@ export function Picture(props: { readonly visual: VisualSpec }) {
     <Show
       when={props.visual.interactive && parameters().length > 0}
       fallback={
-        <div class="card p-3">
-          <Drawing visual={props.visual} values={{}} />
+        <div class="card picture p-3">
+          <div class={['picture-drawing', { 'picture-text': isText(props.visual) }]}>
+            <Drawing visual={props.visual} values={{}} />
+          </div>
         </div>
       }
     >
