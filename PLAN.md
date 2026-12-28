@@ -1,6 +1,6 @@
 # Plan
 
-The stages, in order. Exact position, open findings and next action: [docs/STATE.md](docs/STATE.md).
+The stages, in order. Exact position, what is open and how to start: [docs/STATE.md](docs/STATE.md).
 A box is ticked only after the work was checked.
 
 ## Before
@@ -38,7 +38,10 @@ A box is ticked only after the work was checked.
   private data, licences, a start that cannot hang, hints and the README. Published on 2026-12-28.
 - [x] **After the release:** "Download for offline use", ordered and approved by the user, merged as `d350ea1` and published on 2026-12-28.
 
-**The design and the features are final** (the user's decision of 2026-12-27). From now on only bugs, accessibility and speed are changed.
+- [ ] **8. Final stage: one complete, professional course.** Ordered and approved as a whole by the user on 2026-12-28: [docs/FINAL-STAGE.md](docs/FINAL-STAGE.md).
+  What is done: [docs/FINAL-PROGRESS.md](docs/FINAL-PROGRESS.md). It ends with a pull request, which only the user merges.
+
+**The design and the features are final** (the user's decision of 2026-12-27). Apart from stage 8, only bugs, accessibility and speed are changed.
 
 This order is the user's decision of 2026-12-24. The user approved 5A and 5B together on the same day.
 
@@ -46,5 +49,5 @@ No coins, chests, boosters or boss battles: the user's decision of 2026-12-24.
 
 ## Needs the user
 
-- [ ] The user has tried the pilot on a phone.
-- [ ] Deployment approved.
+- [ ] Approve and merge the pull request of the final stage, and publish it.
+- [ ] Try the installed app on a real iPhone.

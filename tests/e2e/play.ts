@@ -172,6 +172,15 @@ export async function answerWrong(page: Page, step: LessonStep) {
   await expect(page.locator('main [role=status]').last()).toContainText('Not correct');
 }
 
+/** Gives the right answer. A step without a question stays as it is. */
+export async function answerRight(page: Page, step: LessonStep) {
+  const known = entries(page, step);
+  if (!known) return;
+  await known.right.enter();
+  if (step.type !== 'match-pairs') await mainButton(page).tap();
+  await expect(page.locator('main [role=status]').last()).toContainText('Correct');
+}
+
 /** Goes through one step. With `mistakes`, first gives every wrong answer and reads what the app says. */
 export async function playStep(page: Page, step: LessonStep, mistakes: boolean, onAnswered?: () => Promise<void>) {
   await expect(page.locator('h1')).toBeVisible();

@@ -1,7 +1,7 @@
 # The new structure
 
 Where everything is, and why. Tested on 2026-12-24 with a clickable skeleton that has no looks, only the real content:
-`npx tsx prototypes/skeleton/tap.ts <address> <lessons finished> [goal]`. What it replaces: [AUDIT.md](AUDIT.md).
+`npx tsx prototypes/skeleton/tap.ts <address> <lessons finished> [goal]`. What it replaces: [AUDIT.md](../archive/AUDIT.md).
 
 ## The places
 

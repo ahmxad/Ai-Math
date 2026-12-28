@@ -1,6 +1,6 @@
 # Changed texts, old and new
 
-Every text of the interface that changed in the text work of stage 5C, compared with commit `386d75d`. The rules are in [WRITING-STYLE.md](WRITING-STYLE.md).
+Every text of the interface that changed in the text work of stage 5C, compared with commit `386d75d`. The rules are in [WRITING-STYLE.md](../WRITING-STYLE.md).
 The three rewritten lessons are in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.md).
 
 `…` stands for a number, a name or a sign. *new* means that there was no text before, *deleted* means that the text is gone.

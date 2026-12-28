@@ -3,7 +3,7 @@
 For every text in the app: buttons, headings, messages, unit names, and the explanations in lessons. The model is a good
 textbook publisher or a well-made system app. Many readers are not native speakers of English, and all of them are adults.
 
-All changed interface texts, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). What a lesson must contain: [LESSON-STANDARD.md](LESSON-STANDARD.md).
+All changed interface texts, old and new: [COPY-REVIEW.md](archive/COPY-REVIEW.md). What a lesson must contain: [LESSON-STANDARD.md](LESSON-STANDARD.md).
 
 ## Rules
 
@@ -78,4 +78,4 @@ Write like an experienced teacher who sits beside the reader.
 | To write this walk in a short way, we use the sign $+$. | We write this walk with the sign $+$. |
 | It is of importance that both lists have the same length. | Both lists must have the same number of entries. |
 
-Whole lessons, old and new: [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.md).
+Whole lessons, old and new: [LESSON-STYLE-REVIEW.md](archive/LESSON-STYLE-REVIEW.md).

@@ -11,7 +11,7 @@ Say in the session which phone you have, and the session starts the server for y
 |---|---|---|---|
 | Android, USB cable | Turn on "USB debugging" in the developer options and connect the phone. The session runs `npm run build`, `npm run preview -- --port 4183` and `adb reverse tcp:4183 tcp:4183`. Open `http://localhost:4183` in Chrome | Everything, also installing and flight mode | |
 | Any phone, same Wi-Fi | The session runs `npm run build` and `npm run preview -- --host --port 4183` and gives you the address. Everyone in the same Wi-Fi can open it while it runs | Lessons, saving, backup | Installing and offline use: browsers allow them only over HTTPS |
-| iPhone, everything | Needs a public HTTPS address, so it needs your approval to deploy. Then follow [ios-install.md](ios-install.md) | Everything | |
+| iPhone, everything | Needs a public HTTPS address, so it needs your approval to deploy. Then follow [ios-install.md](../ios-install.md) | Everything | |
 
 ## Do this
 

@@ -1,6 +1,6 @@
 # Level 0, old and new
 
-Every text that changed in 24 lessons of level 0 and in the help for their 13 symbols, in the style of [WRITING-STYLE.md](WRITING-STYLE.md), next to the text from commit `10c5c4d`.
+Every text that changed in 24 lessons of level 0 and in the help for their 13 symbols, in the style of [WRITING-STYLE.md](../WRITING-STYLE.md), next to the text from commit `10c5c4d`.
 The first lesson, Adding on the number line, was approved before under its old title, Steps to the right, and is in [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.md).
 Mathematics, numbers, answers and ids are the same. Two crowded screens were split: step 3 of *Fractions* and step 7 of *Multiplying fractions* are new. A reason that was only a guess was left out. Rows without a change are left out. The formula of a step stands below its text in the app and did not change.
 

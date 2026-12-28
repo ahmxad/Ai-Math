@@ -430,3 +430,11 @@ The order of the user, with what was decided on the way.
   - `start.spec.ts` still does not look at messages at all: it blocks, slows and removes the files of the start itself.
 - **GitHub:** the working branch is pushed after every finished step, as a backup. Merging into `main` needs one approval for each stage, publishing always needs its own, and nothing is ever force-pushed.
 - **WebKit asks the computer whether there is a connection**, also for a page from the same computer. When the laptop has no Wi-Fi, WebKit tests fail with "You are offline". Then run them on the phone, and do not search for a fault in the app.
+
+## Final stage, from 2026-12-28
+
+- **GitHub runs all tests, in 17 jobs side by side.** The job "All tests" looks at the results of the others and always runs, because GitHub counts a skipped job as passed. The rule for `main` and the workflow that publishes ask only for
+  this one name.
+- **A push and a pull request of the same branch are both tested.** The second one tests the branch merged into `main`, which is what will be published.
+- **One script takes all pictures**, `scripts/look.ts`. It replaces `screenshots.ts` and the private `.look.ts`.
+- **The other scripts in `tools/` are deleted.** Those that wrote the lessons are in the tag `archive/authoring-tools-clean`, and running them today would undo later corrections. Two that measure the speed on the phone moved to `scripts/`.

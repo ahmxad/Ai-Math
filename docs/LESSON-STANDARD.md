@@ -104,7 +104,7 @@ table with these rows and the evidence for each: the command and its result, or 
 | 2 | Somebody else gets the same answers | A fresh **solver** gets only `<slug>.questions.md`. `npm run gate -- compare` lists every difference |
 | 3 | A beginner can follow | A fresh **beginner** gets `<slug>.learner.md` and the titles and objectives of the prerequisites |
 | 4 | Mathematics, AI claims and this standard | A fresh **examiner** gets the lesson, its book section and symbols, and the screenshots |
-| 5 | Pictures match the text | The session looks at every step at 390 px, light and dark: `npm run screenshots` |
+| 5 | Pictures match the text | The session looks at every step at 390 px, light and dark: `npm run look` |
 | 6 | No wrong method gives the right answer | `npm run check:methods`, part of `npm run check` |
 | 7 | Solver and examiner have read every question as it is now, and a beginner every text | `npm run check:reviews`, part of `npm run check` |
 
