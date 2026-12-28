@@ -29,6 +29,21 @@ const alongX = (id: string, { min, max }: AxisRange, initial: number): Parameter
   initial,
 });
 
+/** The same, but the ball stays on the paper: from the first place it goes only as far as the graph has a height inside the picture. */
+function alongGraph(expression: Expr | undefined, id: string, xs: AxisRange, ys: AxisRange, initial: number): Parameter {
+  const all = alongX(id, xs, initial);
+  // With other letters, the height is not known here.
+  if (!expression || variablesIn(expression).some(name => name !== id)) return all;
+  const isOn = (x: number) => {
+    const y = evaluate(expression, { [id]: x });
+    return x >= all.min && x <= all.max && y >= ys.min && y <= ys.max;
+  };
+  let [min, max] = [initial, initial];
+  while (isOn(min - all.step)) min -= all.step;
+  while (isOn(max + all.step)) max += all.step;
+  return { ...all, min, max };
+}
+
 const point = (x: AxisRange, y: AxisRange, first?: { readonly x: number; readonly y: number }): Parameter[] =>
   first
     ? [
@@ -65,13 +80,13 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
     case 'equation-balance':
       return [{ id: visual.variable, label: `$${visual.variable}$`, min: 0, max: 10, step: 1, initial: 0 }];
     case 'function-graph':
-      return [alongX(visual.variable, visual.x, Math.max(0, visual.x.min))];
+      return [alongGraph(visual.functions[0]?.expression, visual.variable, visual.x, visual.y, Math.max(0, visual.x.min))];
     case 'coordinate-plane':
       return point(visual.x, visual.y, visual.points[0]);
     case 'vector-plane':
       return point(visual.x, visual.y, visual.vectors[0]);
     case 'derivative-tangent':
-      return [alongX(visual.variable, visual.x, visual.at)];
+      return [alongGraph(visual.expression, visual.variable, visual.x, visual.y, visual.at)];
     case 'gradient-descent':
       return [{ id: 'steps', label: 'Moves made', min: 0, max: visual.steps, step: 1, initial: 0 }];
     case 'function-machine':

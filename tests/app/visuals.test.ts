@@ -69,6 +69,14 @@ test('each picture says in words what it shows', () => {
   expect(say(tangent, { x: -2 })).toBe('At $x = −2$ the slope is $−4$');
 });
 
+test('the ball on a graph stays on the paper', () => {
+  const paper = { x: { min: -5, max: 5 }, y: { min: -1, max: 9 } };
+  const graph = { ...base, kind: 'function-graph', variable: 'x', ...paper, functions: [{ label: 'f', expression: square }] } as const;
+  expect(visualParameters(graph)).toMatchObject([{ min: -3, max: 3, initial: 0 }]);
+  const tangent = { ...base, kind: 'derivative-tangent', expression: square, variable: 'x', at: 1, ...paper } as const;
+  expect(visualParameters(tangent)).toMatchObject([{ min: -3, max: 3, initial: 1 }]);
+});
+
 test('letters other than the graph variable can be controlled by a slider lab', () => {
   const graph = {
     ...base, kind: 'function-graph', variable: 'x', ...axes,
