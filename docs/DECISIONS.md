@@ -387,7 +387,13 @@ The order of the user, with what was decided on the way.
 - **The design and the features are final** (the user's decision). From now on only bugs, accessibility and speed are changed.
 - **There will be no textbook** (the user's decision). Stage 6 is dropped. The summaries in the Library stay.
 - **The two `authoring-tools` branches are tags now**, `archive/authoring-tools` and `archive/authoring-tools-clean`. Both hold the same files. Only the clean one is on GitHub: the history of the other one
-  has 65 MB of screenshots, which nobody could remove from there again. It stays on this laptop until the user decides.
+  has 65 MB of screenshots, which nobody could remove from there again. It stays only on this laptop and is never pushed (the user's decision of 2026-12-28).
+- **The address <https://ahmxad.github.io/Ai-Math/> is final** (the user's decision of 2026-12-28). Saved progress belongs to an address, so another one would start empty.
+- **The first screen draws no glass on a later visit.** It is hidden then, but drawing it kept WebKit without a graphics chip so busy that the app could not start. On a device that draws slowly it pauses after each picture.
+- **A start that is stuck is tried again once by itself**, after about 10 seconds without any progress, then there is a message and "Try again". Every byte that arrives counts as progress, so a slow download goes on. A note in
+  `sessionStorage` prevents an endless reload; where it cannot be saved, nothing reloads by itself. When all files are here, the limit is 10 seconds plus the time of the download, because the browser may fetch a file again.
+  An update that waits is used for the new try. Saved progress is never touched.
+- **A hint may end at a first step, but not at another listed wrong answer without saying that a step is left.** Only hints that broke this were changed. Hints that are only vague stay.
 - **Levels 1 to 7 use the words of Level 0**: subtract, numerator, denominator, base and exponent, in lessons, feedback, symbol help and the summaries of the Library. Only these words changed, and what grammar needs.
   "Take away" stays where nothing is subtracted, such as a square that takes the root away, and "small number" stays for an index, which is no exponent.
 - **GitHub Pages gets the app twice:** `404.html` is a copy of `index.html`, so a direct link opens the app before anything is stored on the device. GitHub sends it with the status 404. The learner sees no difference,

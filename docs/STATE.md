@@ -16,7 +16,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 7, the release check, is on the branch `release`** and waits for the user. Not merged, not pushed, not deployed. Checks, weak points and the steps to publish: "Release: checks" below. Reasons: "Release" in
   [DECISIONS.md](DECISIONS.md).
 - **Branches:** `main` and `release`. On GitHub only `main`. The old tools for writing lessons are the tag `archive/authoring-tools-clean`, on GitHub too. The tag `archive/authoring-tools` has the same files with 65 MB of
-  screenshots in its history. It is only on this laptop: do not push it before the user says so. An old, clean worktree is in `~/.cache/ai-math-e2e`, at a commit that is in `main`.
+  screenshots in its history. It stays only on this laptop: never push it. An old, clean worktree is in `~/.cache/ai-math-e2e`, at a commit that is in `main`.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1847 steps. Six
@@ -105,17 +105,20 @@ reviews are 199 to 209, all by fresh AI reviewers.
 **GitHub Pages:** `npm run build:pages` builds for `/Ai-Math/`. `tests/e2e/github-pages.spec.ts` serves it as GitHub does and tests the first visit, direct links to 26 pages, reload, offline use, installing (Chromium only) and an
 update that keeps the progress. It was never tried on the real address.
 
+**The hang on "Downloading the course" is explained and fixed.** On a later visit the first screen went on drawing its glass although it was hidden. Without a graphics chip, that took nearly all the time in WebKit, and the app's own
+timers and storage had to wait. Old and new build side by side in WebKit on the laptop: the slowest start took 22 and 47 seconds with the drawing, 1.2 and 0.3 seconds without. A real iPhone has a graphics chip, so there it may never have happened: not tested.
+The safety net for every other cause is in [DECISIONS.md](DECISIONS.md), "Release", and `tests/e2e/start.spec.ts` blocks, slows and removes files on purpose: first visit, later visit, offline and during an update.
+
+**Hints:** 76 hints led to another wrong answer or stopped one step early, `slope-between` 10 among them. Only hints changed: no number, answer or id. Reviews 210 to 217, all by fresh AI reviewers.
+
 **Found by the other browsers, and fixed:** in Firefox a slider made the page 32 px too wide on a phone of 320 px. WebKit warned about files that were requested twice on the first load.
 
 **Weak or not tested**
 
-- **WebKit sometimes hangs while it opens a page.** "Every page can be reloaded" opens 104 pages. It passed 5 of 6 times at the end, and had hung twice before that. The page stays on "Downloading the course" for more than 20 seconds,
-  although every file has arrived, and the browser draws nothing new meanwhile. In the last six runs it was 1 page in about 600. In about 300 page loads outside of this test it never happened. The cause is not known: probably how WebKit draws on Linux without
-  a graphics chip, but that is not proven. **Look at this first on a real iPhone.** The first screen offers "Try again" only while files are missing, so here the learner would have to close the app and open it again.
 - **WebKit on Linux is not a real iPhone.** Installing, the Home Screen, storage limits, VoiceOver and touch on iOS are untested. Real screen readers and a weak phone are untested too.
 - **Firefox was tested with a mouse and in a small window**, not on a phone. Playwright cannot ask the installed Firefox for less motion or forced colours: both were looked at once by hand with the real settings, and work.
   Letters of twice the size were only tested in Chromium.
-- `slope-between`, step 10 (Medium, older than this change): the hint for the wrong answer 4 asks for a step whose result, −0.8, is another wrong answer. Left, because the order was to change only the words.
+- Open, from the last beginner reading: three older hints name no next step (Medium: `corner-to-corner` 3, `no-looking-ahead` 6, `long-chains` 7). Others are only a little vague (Low). None of them ends at another listed wrong answer.
 - Low, open: "Which part of the slope does this move use?" is hard to understand (seven hints, first in `size-of-the-move`), "You may have used the other length" (`review-papers` 7), "the small T is a power" in `small-letters`,
   and "in each large language model" (`layer-norm`), which is too strong.
 - Levels 1 to 7 still have the old style. No mathematics teacher and no real beginner has read the course.

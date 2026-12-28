@@ -16,6 +16,8 @@ The address will be <https://ahmxad.github.io/Ai-Math/>. It is not online yet.
 from its new icon while you are still online. The installed app and Safari keep separate progress.
 More: [docs/ios-install.md](docs/ios-install.md).
 
+The app has not been tested on a real iPhone or iPad yet.
+
 ## Made with AI
 
 AI wrote the lessons, and AI also reviewed them. Software checks the calculated answers (SymPy) and 24 general rules (Lean 4).
