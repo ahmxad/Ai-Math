@@ -155,6 +155,8 @@ test('first visit: without a connection it says so, and goes on when the connect
   site.trouble = { files: APP, kind: 'never answers', times: Infinity };
   await page.goto(site.url, START);
   await expect.poll(() => site.met).toBe(1);
+  // The download starts before the page is read to its end, and that end must not count as another load.
+  await page.waitForLoadState('domcontentloaded');
   const loads = countLoads(page);
   await context.setOffline(true);
   await expect(page.getByText('You are offline.')).toBeVisible({
