@@ -10,7 +10,7 @@ pictures behave is in [PICTURES.md](PICTURES.md), how answers are proved in
 
 ## The shape of a lesson
 
-1. **See it.** A picture to move, before any notation.
+1. **See it.** A picture, best one to move, before any notation. A question has a picture only if it helps.
 2. **Say it.** Plain words, with something from everyday life.
 3. **Write it.** The notation, as a shorter way to write what is already understood.
 4. **Watch it.** A worked example, one move at a time.
@@ -38,8 +38,7 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 
 ### Plain English
 
-- Common words and connected sentences of about 8 to 20 words, as in [WRITING-STYLE.md](WRITING-STYLE.md). All of level 0
-  is written like this, and so are `matching-score` and `why-the-root`. The others follow only when the user approves it.
+- Common words and connected sentences of about 8 to 20 words, as in [WRITING-STYLE.md](WRITING-STYLE.md), which also has the model lessons.
 - One word for one thing in the whole course: **step** is a unit on a line, **move** is what descent
   does, **row** is a line of a solution, **line** is a drawn line.
 - No idioms, jokes that need culture, or "simply", "just", "obviously", "easy".
@@ -65,8 +64,7 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 ### Feedback
 
 - A wrong answer says why it is wrong (`explanation`) and the next thought to have (`hint`), without the answer.
-  In between, `misconception` names the mistake that leads to this answer, not always beginning with "You may have".
-  Leave it out when it could only be a guess ("It is easy to miscount") or when the explanation says it already.
+  The explanation also names the mistake that leads exactly to this answer, when there is one. `misconception`, a separate sentence for it, is empty in levels 1 to 7.
 - A right answer says why it is right (`whyCorrect`), with the numbers of this question. Do not repeat it
   in the next step.
 - Never blame, take something away, lock anything, or limit tries.

@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.three-views",
   "metadata": {
-    "title": "Three views of one row",
-    "summary": "Three tables of weights turn each row into a query, a key and a value.",
+    "title": "Computing Q, K and V",
+    "summary": "Three weight matrices turn each row of X into a query, a key and a value.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.three-views-1",
-      "statement": "Work out an entry of $Q = X W^Q$"
+      "statement": "Calculate an entry of $Q = X W^Q$"
     },
     {
       "id": "objective.three-views-2",
-      "statement": "Say what the query, the key and the value are for"
+      "statement": "Explain what the query, the key and the value are for"
     },
     {
       "id": "objective.three-views-3",
-      "statement": "Work out the shapes of the three tables"
+      "statement": "Find the shape of $V$, and count the weights of the three matrices"
     }
   ],
   "introducesSymbolId": "symbol.view-weights",
@@ -41,9 +41,9 @@
   ],
   "aiApplications": [
     {
-      "title": "What attention learns",
-      "explanation": "Training does not change the shares directly. It changes the tables $W^Q$, $W^K$ and $W^V$. The shares are worked out anew for every text.",
-      "example": "In the first transformer each of these tables had $512$ rows and $64$ columns."
+      "title": "What training changes in attention",
+      "explanation": "Training does not change the attention weights directly, because they are calculated again for every text. It changes the matrices $W^Q$, $W^K$ and $W^V$, which produce the queries, keys and values.",
+      "example": "In the first transformer, each of these matrices had $512$ rows and $64$ columns, and there were many of them."
     }
   ],
   "bookSectionIds": [
@@ -53,7 +53,7 @@
     {
       "id": "step.where-from",
       "type": "story",
-      "prompt": "Where do the queries come from?",
+      "prompt": "The weight matrix for the queries",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0.",
@@ -72,16 +72,16 @@
         ]
       },
       "body": [
-        "Multiply $X$ by a table of weights. The result is $Q$, the table of queries.",
-        "The table is called $W^Q$. The raised letter is only a label. It says: the weights for the queries. It is no power.",
-        "Read it aloud: Q equals X times W Q."
+        "Up to now, the queries were given. The model calculates them from $X$, the matrix with one row for each token.",
+        "It multiplies $X$ by a matrix of weights, and the result is the matrix $Q$ of all queries. The raised letter in $W^Q$ is only a label for the queries, not an exponent.",
+        "Read the formula aloud: Q equals X times W Q."
       ],
       "latex": "Q = X W^Q"
     },
     {
       "id": "step.follow",
       "type": "slider-lab",
-      "prompt": "Choose a row and a column of $Q$. Watch how the number is made.",
+      "prompt": "Choose a row and a column of $Q$, and follow how the entry is calculated.",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0.",
@@ -176,9 +176,8 @@
         ]
       },
       "body": [
-        "The row of “calls” in $X$ is $[0, 2, 1, 0]$. The $2$ says: I am a verb. In each column of $W^Q$, this $2$ meets the entry in row $2$: $1$, $0$, $0$ and $-1$. The $1$ at the third place meets row $3$, only zeros. So the query is $[2, 0, 0, -2]$.",
-        "In row $2$, the $1$ at the first place says: I look for a name. The $-1$ at the last place says: I look for something early.",
-        "Row $1$ does the same for names. They look for a verb."
+        "What does “calls” look for? Its row in $X$ is $[0, 2, 1, 0]$, and the $2$ means that it is a verb. This $2$ is multiplied by every weight in row $2$ of $W^Q$: $2 \\cdot [1, 0, 0, -1] = [2, 0, 0, -2]$. The $1$ adds nothing, because row $3$ holds only zeros.",
+        "So the query is $[2, 0, 0, -2]$. Its $2$ looks for a name, and its $-2$ looks for a token early in the text."
       ]
     },
     {
@@ -186,15 +185,39 @@
       "type": "fill-number",
       "prompt": "In another model, a row of $X$ is $[1, 8, 5, 3]$. The last column of $W^Q$ is $[0, -1, 0, 2]$, from top to bottom. What is the last entry of the query?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "A row of X with the entries 1, 8, 5 and 3. The last column of W Q with the entries 0, minus 1, 0 and 2, from top to bottom.",
         "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
+        "matrices": [
+          {
+            "label": "a row of $X$",
+            "rows": [
+              [
+                1,
+                8,
+                5,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "last column of $W^Q$",
+            "rows": [
+              [
+                0
+              ],
+              [
+                -1
+              ],
+              [
+                0
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -209,8 +232,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$14$ is $8 + 6$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-1$, you get $8 + 6 = 14$.",
             "hint": "What is $8 \\cdot (-1)$?"
           }
         },
@@ -221,9 +243,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-8$ is only one product.",
-            "misconception": "You may have stopped after the second place.",
-            "hint": "What does the last place give?"
+            "explanation": "$-8$ is only the second product, $8 \\cdot (-1)$.",
+            "hint": "Which other product is not zero?"
           }
         },
         {
@@ -233,16 +254,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $8 - 6$.",
-            "misconception": "You may have given the minus sign to the wrong product.",
-            "hint": "Which entry of the row meets the $-1$?"
+            "explanation": "$2$ is $8 - 6$, with the minus sign at the wrong product.",
+            "hint": "Which entry of the row is multiplied by $-1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the last entry.",
-        "misconception": "Rows meet columns.",
-        "hint": "Multiply the row and the column place by place. Then add up."
+        "explanation": "This is not the dot product of the row and the column.",
+        "hint": "Multiply the entries in the same place, and add the products."
       },
       "check": {
         "kind": "numeric",
@@ -287,12 +306,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$8 \\cdot (-1)$ is $-8$, and $3 \\cdot 2$ is $6$. Together that is $-2$."
+      "whyCorrect": "The entry is the dot product of the row and the column. Two products are zero, and the others give $8 \\cdot (-1) + 3 \\cdot 2 = -8 + 6 = -2$."
     },
     {
       "id": "step.right-side",
       "type": "story",
-      "prompt": "Why does $W$ stand on the right?",
+      "prompt": "Why the weights are on the right",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0.",
@@ -313,14 +332,15 @@
         }
       },
       "body": [
-        "Before, a layer was $Wx$, with $x$ as a column. Here each token is a row of $X$. So the weights stand on the right.",
-        "It is the same work: each token meets every column of the table. All tokens use the same weights."
+        "Before, the input $x$ was a column, and the weights were on the left: $Wx$. Here each token is a row of $X$, so the weights are on the right.",
+        "Every entry of the result is still a dot product, now of a row of $X$ and a column of $W^Q$.",
+        "In AI papers, turning vectors into new ones with a weight matrix is called a **projection**."
       ]
     },
     {
       "id": "step.three",
       "type": "story",
-      "prompt": "Two more tables",
+      "prompt": "Keys and values",
       "visual": {
         "kind": "mini-transformer",
         "altText": "W K. Row 1: 1, 0, 0, 0. Row 2: 0, 1, 0, 0. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 1. W V. Row 1: 0, 0. Row 2: 1, 0. Row 3: 0, 1. Row 4: 0, 0.",
@@ -338,46 +358,31 @@
         ]
       },
       "body": [
-        "In the same way, $K = X W^K$ gives the keys and $V = X W^V$ gives the values.",
-        "A key only says what a token can be found by. A value is what it hands over when another one collects from it. A value may be shorter than a query or a key.",
-        "So each row of $X$ is seen in three ways: as a query, as a key and as a value."
+        "Two more projections give the keys, $K = X W^K$, and the values, $V = X W^V$. The **value** of a token is the vector that it passes on to others.",
+        "In a library, the query is what you search for, the key is the title on the cover, and the value is the text inside.",
+        "A value may be shorter than a key, because it is never compared with a query."
       ],
       "latex": "K = X W^K, \\quad V = X W^V"
     },
     {
       "id": "step.jobs",
       "type": "match-pairs",
-      "prompt": "Match each vector of a token with its job.",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "Match each vector of a token with its purpose.",
       "pairs": [
         {
           "id": "query",
           "left": "query",
-          "right": "what I look for"
+          "right": "what the token looks for"
         },
         {
           "id": "key",
           "left": "key",
-          "right": "what I can be found by"
+          "right": "what the token can be found by"
         },
         {
           "id": "value",
           "left": "value",
-          "right": "what I hand over"
+          "right": "what the token passes on"
         }
       ],
       "mistakes": [
@@ -385,36 +390,33 @@
           "leftPairId": "query",
           "rightPairId": "key",
           "feedback": {
-            "explanation": "The query asks. It is not what the others compare with.",
-            "misconception": "You may have mixed up asking and being found.",
-            "hint": "Which of them does the search text in a shop look like?"
+            "explanation": "A token is not found by its own query.",
+            "hint": "In a library, what helps you to find a book?"
           }
         },
         {
           "leftPairId": "key",
           "rightPairId": "value",
           "feedback": {
-            "explanation": "A key is only used for the score.",
-            "misconception": "You may have mixed up being found and giving something.",
-            "hint": "Which one is used after the shares are known?"
+            "explanation": "A key is only compared with the queries. It is not passed on.",
+            "hint": "In a library, what do you read after you have found a book?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "The three jobs are easy to mix up.",
-        "hint": "Who asks, who is found, and what is taken along?"
+        "explanation": "At least one of the pairs does not fit.",
+        "hint": "Which vector searches, which one is found, and which one is passed on?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks for the meaning of three words. Nothing is calculated."
       },
-      "whyCorrect": "The query meets the keys and gives the scores. The scores become shares. The shares mix the values."
+      "whyCorrect": "Each query is compared with all keys, which gives the scores. The scores become attention weights, and these combine the values."
     },
     {
       "id": "step.shape-v",
       "type": "mcq",
-      "prompt": "A text has $7$ tokens and $d = 4$. The table $W^V$ has the shape $4 \\times 2$. Which shape does $V = X W^V$ have?",
+      "prompt": "A text has $7$ tokens, and $d = 4$. The matrix $W^V$ has the shape $4 \\times 2$. What is the shape of $V = X W^V$?",
       "visual": {
         "kind": "mini-transformer",
         "altText": "W V. Row 1: 0, 0. Row 2: 1, 0. Row 3: 0, 1. Row 4: 0, 0.",
@@ -539,9 +541,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the shape of $X$.",
-            "misconception": "You may have thought that a product keeps its shape.",
-            "hint": "Which number do rows and columns share? It disappears."
+            "explanation": "$7 \\times 4$ is the shape of $X$.",
+            "hint": "How many entries does each value have?"
           }
         },
         {
@@ -598,9 +599,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the shape of $W^V$.",
-            "misconception": "You may have forgotten the text.",
-            "hint": "How many tokens hand over a value?"
+            "explanation": "$4 \\times 2$ is the shape of $W^V$.",
+            "hint": "Each token has one row in $V$. How many tokens are there?"
           }
         },
         {
@@ -657,9 +657,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Rows and columns are turned around.",
-            "misconception": "You may have written the columns first.",
-            "hint": "How many tokens hand over a value? Each one is a row."
+            "explanation": "Here the rows and the columns are swapped.",
+            "hint": "Each token has one row in $V$. Which number of a shape counts the rows?"
           }
         }
       ],
@@ -767,12 +766,12 @@
           }
         }
       },
-      "whyCorrect": "$X$ is $7 \\times 4$. In $(7 \\times 4)$ times $(4 \\times 2)$ the two fours meet and disappear. What stays is $7 \\times 2$."
+      "whyCorrect": "$X$ is $7 \\times 4$, and $W^V$ is $4 \\times 2$. The inner numbers are equal, and the outer ones give $7 \\times 2$: a value with $2$ entries for each token."
     },
     {
       "id": "step.longer",
       "type": "story",
-      "prompt": "The same three tables for every length",
+      "prompt": "The same weights for every length",
       "visual": {
         "kind": "mini-transformer",
         "altText": "W Q. Row 1: 0, 1, 0, 0. Row 2: 1, 0, 0, minus 1. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 0. W K. Row 1: 1, 0, 0, 0. Row 2: 0, 1, 0, 0. Row 3: 0, 0, 0, 0. Row 4: 0, 0, 0, 1. W V. Row 1: 0, 0. Row 2: 1, 0. Row 3: 0, 1. Row 4: 0, 0.",
@@ -791,25 +790,14 @@
         ]
       },
       "body": [
-        "The three tables do not depend on the length of the text. A text with $1000$ tokens uses the same weights for each of its rows.",
-        "So the same weights are used at every place. Only a table of places, as in our model, needs a row for each place."
+        "Imagine a text with $1000$ tokens. Then $X$ has $1000$ rows, but each of them is multiplied by the same $W^Q$, $W^K$ and $W^V$. So these three matrices do not grow with the text.",
+        "Only the positional encoding of our model has a limit. Its table needs a row for each position in the text."
       ]
     },
     {
       "id": "step.count",
       "type": "fill-number",
-      "prompt": "In another model $d = 6$. The tables $W^Q$ and $W^K$ have $6$ rows and $3$ columns each, and $W^V$ has $6$ rows and $2$ columns. How many weights are that together?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "In another model, $W^Q$ and $W^K$ have $6$ rows and $3$ columns each, and $W^V$ has $6$ rows and $2$ columns. How many weights do the three matrices have together?",
       "answer": {
         "op": "rat",
         "num": 48,
@@ -823,9 +811,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ counts only one of the two larger tables.",
-            "misconception": "You may have forgotten $W^Q$ or $W^K$.",
-            "hint": "How many tables are there?"
+            "explanation": "If you count only one of the two larger matrices, you get $18 + 12 = 30$.",
+            "hint": "How many matrices have $6$ rows and $3$ columns?"
           }
         },
         {
@@ -835,8 +822,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$54$ is three times $18$.",
-            "misconception": "You may have given all three tables the same shape.",
+            "explanation": "If all three matrices had $3$ columns, there would be $3 \\cdot 18 = 54$ weights.",
             "hint": "How many columns does $W^V$ have?"
           }
         },
@@ -847,16 +833,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$26$ adds rows and columns.",
-            "misconception": "You may have added where you should multiply.",
-            "hint": "How many numbers does a table with $6$ rows and $3$ columns hold?"
+            "explanation": "$26$ is the sum of all rows and columns.",
+            "hint": "How many numbers does a matrix with $6$ rows and $3$ columns hold?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of weights.",
-        "misconception": "There are three tables.",
-        "hint": "Work out rows times columns for each table. Then add."
+        "explanation": "This is not the total number of weights.",
+        "hint": "For each matrix, multiply the number of rows by the number of columns. Then add."
       },
       "check": {
         "kind": "numeric",
@@ -916,7 +900,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$18 + 18 + 12$ is $48$."
+      "whyCorrect": "$W^Q$ and $W^K$ have $6 \\cdot 3 = 18$ weights each, and $W^V$ has $6 \\cdot 2 = 12$. Together that is $18 + 18 + 12 = 48$."
     }
   ]
 }
