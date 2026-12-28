@@ -21,7 +21,8 @@ test('progress can be reset with the keyboard alone, and Cancel is where it star
   await expect(cancel).toBeFocused();
   // Enter on the first focus changes nothing, and leads back to where the learner was.
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // A closed dialog is hidden a moment before the app has removed it, and only then can it open again.
+  await expect(page.getByRole('dialog', { includeHidden: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Reset progress' })).toBeFocused();
 
   await page.keyboard.press('Enter');
