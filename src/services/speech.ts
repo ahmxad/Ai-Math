@@ -24,7 +24,7 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\to': 'goes to',
   '\\partial': 'partial',
   '\\nabla': 'the gradient of',
-  '\\max': 'the larger of',
+  '\\max': 'the maximum of',
   '\\cos': 'the cosine of',
   '\\sin': 'the sine of',
   '\\dots': 'and so on',

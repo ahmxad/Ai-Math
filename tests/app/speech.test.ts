@@ -23,7 +23,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['f(g(3))', 'f of, open bracket, g of 3, close bracket'],
     ['a(b + c)', 'a, open bracket, b plus c, close bracket'],
     ['(3, -2)', 'the point 3, negative 2'],
-    ['\\max(0, wx + b)', 'the larger of 0 and w x plus b'],
+    ['\\max(0, wx + b)', 'the maximum of 0 and w x plus b'],
     ['\\lvert -3 \\rvert = 3', 'the absolute value of negative 3 equals 3'],
     ['\\frac{\\Delta y}{\\Delta x}', 'the change in y over the change in x'],
     ['\\log_2 8 = 3', 'log base 2 of 8 equals 3'],
