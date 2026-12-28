@@ -38,6 +38,9 @@ export function pattern(word: string): RegExp {
   return new RegExp(`(?<![a-z-])${forms}(?:s|es|d|ed|ing)?(?![a-z-])`, 'i');
 }
 
+/** The new words that a text sets in bold, as `**word**`. */
+const boldIn = (text: string) => text.split('**').filter((_, index) => index % 2 === 1);
+
 export function wordProblems(markdown: string, lessons: readonly Lesson[], symbols: readonly SymbolEntry[]): string[] {
   const problems: string[] = [];
   const { all, inUse } = wordsIn(markdown);
@@ -49,11 +52,22 @@ export function wordProblems(markdown: string, lessons: readonly Lesson[], symbo
   const texts = lessons.map(lesson => plain(lesson));
   // The help for a symbol belongs to the lesson that teaches it. It may look ahead ("in later lessons"), so only the old words are looked for.
   const help = lessons.map(lesson => [lesson.introducesSymbolId, ...(lesson.namesSymbolIds ?? [])].flatMap(id => (id && bySymbol.has(id) ? plain(bySymbol.get(id)!, `${id}.`) : [])));
+  texts.forEach((own, index) => {
+    const slug = lessons[index]!.id.replace('lesson.', '');
+    const taught = all.filter(({ lesson }) => lesson === slug).map(({ word }) => pattern(word));
+    for (const { path, text } of own) {
+      if (text.split('**').length % 2 === 0) problems.push(`${slug}#${path}: a ** has no partner outside of a formula`);
+      for (const term of boldIn(text)) {
+        if (!/^steps\..+\.body$/.test(path)) problems.push(`${slug}#${path}: only the body of a step sets a new word in bold`);
+        else if (!taught.some(word => word.test(term))) problems.push(`${slug}#${path}: "${term}" is in bold, but WORDS.md does not name it for this lesson`);
+      }
+    }
+  });
   for (const { word, isEveryday, lesson, gone } of inUse) {
     const taught = place.get(lesson);
     if (taught === undefined) continue;
     const isWord = pattern(word);
-    if (!texts[taught]!.some(({ path, text }) => path.startsWith('steps') && isWord.test(text))) problems.push(`WORDS.md: no step of "${lesson}" says "${word}"`);
+    if (!texts[taught]!.some(({ text }) => boldIn(text).some(term => isWord.test(term)))) problems.push(`WORDS.md: no step of "${lesson}" explains "${word}" and sets it in bold`);
     texts.forEach((own, index) => {
       const slug = lessons[index]!.id.replace('lesson.', '');
       const say = (phrase: RegExp, message: string, read = own) => {

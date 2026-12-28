@@ -5,10 +5,11 @@ help, descriptions for screen readers, Lab, Search and badges all use these word
 
 **How a word is taught.** First show the thing with an everyday picture and explain it in plain words. Then name it: "A letter that stands for a number is called a variable." At most one new word on a screen. After this lesson,
 use the real word everywhere. The nickname may come back once, as a reminder. It is not a second name.
+Where the word is explained, it is in bold, as in a textbook: `**variable**`, only there and only in the body of a step.
 
 **What `npm run validate:content` checks**, for every level without "(planned)" in its heading:
 
-1. The lesson exists, and a step of it says the word.
+1. The lesson exists, and a step of it sets the word in bold. Nothing else is in bold.
 2. No lesson before it uses the word. A word with `*` is not checked, because it also has an everyday meaning, or an example in Level 0 names and explains it: use it only in this way before.
 3. No later lesson uses a phrase from the last column, and neither do later summaries and symbol help. An exception for one lesson is written as `phrase (lesson-id)`.
 

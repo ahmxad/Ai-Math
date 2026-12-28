@@ -119,6 +119,7 @@ test('formulas are read the way a teacher reads them', () => {
 
 test('text with formulas becomes one sentence', () => {
   expect(speakText('At $-2$, because $\\frac{1}{2}$')).toBe('At negative 2, because one half');
+  expect(speakText('A **matrix** has the size $2$')).toBe('A matrix has the size 2');
 });
 
 test('waves, and the formula for the places in a text, are read in words', () => {

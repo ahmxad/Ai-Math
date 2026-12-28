@@ -6,6 +6,19 @@ import { parseText, renderLatex } from '../services/text.ts';
 const OPENING = /[(“‘]+$/;
 const CLOSING = /^[.,;:!?)”’%°]+/;
 
+/** A new word is written `**word**` where a lesson explains it, and looks as in a textbook. */
+function Words(props: { readonly text: string }) {
+  return (
+    <For each={props.text.split('**')} keyed={false}>
+      {(piece, index) => (
+        <Show when={index % 2 === 1} fallback={piece()}>
+          <dfn>{piece()}</dfn>
+        </Show>
+      )}
+    </For>
+  );
+}
+
 /** Text from the curriculum, with its inline formulas. */
 export function RichText(props: { readonly text: string }) {
   const parts = () => {
@@ -29,7 +42,7 @@ export function RichText(props: { readonly text: string }) {
   return (
     <For each={parts()} keyed={false}>
       {part => (
-        <Show when={part().latex} fallback={part().text}>
+        <Show when={part().latex} fallback={<Words text={part().text ?? ''} />}>
           {formula => (
             // As one block, a formula moves to the next line whole. It breaks, after a sign, only if a line is too short for it.
             <span class="relative inline-block" data-testid="formula">

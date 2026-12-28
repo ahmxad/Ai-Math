@@ -2,6 +2,7 @@ import { flush } from 'solid-js';
 import { render } from '@solidjs/web';
 import { afterEach, expect, test } from 'vitest';
 import type { Expr, VisualSpec } from '../../src/contracts/curriculum.ts';
+import { RichText } from '../../src/components/RichText.tsx';
 import { Picture } from '../../src/components/visuals/Picture.tsx';
 
 let dispose = () => {};
@@ -187,4 +188,11 @@ test('a graph numbers the first line below zero, also when it is close to the ze
   const zero = written.find(([text]) => text === '0');
   // The digits are less than 10 pixels high.
   expect(below![1] - zero![1]).toBeGreaterThan(12);
+});
+
+test('a new word is marked as the word that is defined here', () => {
+  dispose = render(() => <RichText text="The letter $x$ is a **variable**. It stands for a number." />, document.body);
+  flush();
+  expect(document.querySelector('dfn')!.textContent).toBe('variable');
+  expect(document.body.textContent).not.toContain('*');
 });

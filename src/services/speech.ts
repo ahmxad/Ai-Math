@@ -321,8 +321,8 @@ export function speak(latex: string): string {
   return read(tokens.length);
 }
 
-/** Text with formulas as one plain sentence, for names that cannot hold a formula. */
+/** Text with formulas as one plain sentence, for names that cannot hold a formula. Bold is only for the eye. */
 export const speakText = (text: string): string =>
   parseText(text)
-    .map(part => ('latex' in part ? speak(part.latex) : part.text))
+    .map(part => ('latex' in part ? speak(part.latex) : part.text.replaceAll('**', '')))
     .join('');
