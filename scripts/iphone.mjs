@@ -50,7 +50,7 @@ const tap = async selector => {
 };
 let count = 0;
 const photograph = async name => {
-  simctl('io', phone.udid, 'screenshot', `${out}/${String(++count).padStart(2, '0')}-${name}.png`);
+  simctl('io', phone.udid, 'screenshot', '--type=jpeg', `${out}/${String(++count).padStart(2, '0')}-${name}.jpg`);
   const page = await run('return { h1: document.querySelector("h1")?.textContent, width: innerWidth, height: innerHeight, content: document.documentElement.scrollWidth, still: document.documentElement.dataset.still ?? null }');
   console.log(name, JSON.stringify(page));
   if (page.content > page.width) problems.push(`${name}: the page is wider than the screen`);
@@ -77,8 +77,7 @@ try {
       await photograph(`${theme}-${name}`);
     }
   }
-  await open('/lesson/smaller-or-larger');
-  await tap('[data-testid=main-button]');
+  await open('/lesson/review-numbers');
   await photograph('question');
   await tap('main label, main [role=radio], main button.choice');
   await tap('[data-testid=main-button]');
@@ -95,7 +94,7 @@ try {
   await photograph('offline-lesson');
 } catch (error) {
   problems.push(String(error));
-  simctl('io', phone.udid, 'screenshot', `${out}/99-where-it-stopped.png`);
+  simctl('io', phone.udid, 'screenshot', '--type=jpeg', `${out}/99-where-it-stopped.jpg`);
 } finally {
   if (session) await send('DELETE', `/session/${session}`).catch(() => {});
   driver.kill();
