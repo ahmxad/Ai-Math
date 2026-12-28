@@ -44,6 +44,27 @@ test('story: shows the text, the formula and the symbols in it', () => {
   expect(document.querySelectorAll('input[type=radio]')).toHaveLength(2);
 });
 
+test('what is hidden below is offered, also when a busy device reports two changes at once', () => {
+  let report: IntersectionObserverCallback = () => {};
+  vi.stubGlobal('IntersectionObserver', class {
+    constructor(callback: IntersectionObserverCallback) {
+      report = callback;
+    }
+    observe() {}
+    disconnect() {}
+  });
+  openStep('story');
+  const entry = (isIntersecting: boolean) => ({ isIntersecting, boundingClientRect: { top: 700 } }) as IntersectionObserverEntry;
+  const down = () => document.querySelector('[aria-label="Scroll down"]');
+  report([entry(true), entry(false)], {} as IntersectionObserver);
+  flush();
+  expect(down()).not.toBeNull();
+  report([entry(false), entry(true)], {} as IntersectionObserver);
+  flush();
+  expect(down()).toBeNull();
+  vi.unstubAllGlobals();
+});
+
 test('a question without a picture shows none', () => {
   openStep('match-pairs');
   expect(document.querySelectorAll('main [role=img]')).toHaveLength(0);

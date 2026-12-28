@@ -73,7 +73,11 @@ export function StepFrame(props: StepFrameProps) {
     heading.focus();
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
     const observer = new IntersectionObserver(
-      ([entry]) => setMore(!entry!.isIntersecting && entry!.boundingClientRect.top > 0),
+      // A busy device reports several changes at once. Only the last one is true now.
+      entries => {
+        const { isIntersecting, boundingClientRect } = entries.at(-1)!;
+        setMore(!isIntersecting && boundingClientRect.top > 0);
+      },
       { rootMargin: `0px 0px -${foot.offsetHeight}px` },
     );
     observer.observe(end);
