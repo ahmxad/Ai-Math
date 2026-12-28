@@ -50,16 +50,9 @@ export function paint(canvas: HTMLCanvasElement, { shards, home, states, sky, co
   c.fillRect(0, 0, screen.width, screen.height);
   // The sky lies where the shader puts it.
   const zoom = Math.log2(FOCUS / pose.spot[2]);
-  const wide = half(screen) / (0.3 - 0.012 * zoom);
-  const [skyLeft, skyTop] = [screen.width / 2 - wide * (0.5 + pose.spot[0] * 0.055 + 0.02 * zoom), screen.height / 2 - wide * (0.75 - pose.spot[1] * 0.055)];
-  // It goes on as its own mirror image on both sides, as far as the screen is wide.
-  for (let turn = Math.floor(-skyLeft / wide); skyLeft + turn * wide < screen.width; turn++) {
-    c.save();
-    c.translate(skyLeft + (turn + (turn % 2 ? 1 : 0)) * wide, skyTop);
-    c.scale(turn % 2 ? -1 : 1, 1);
-    c.drawImage(sky, 0, 0, wide, wide * 1.5);
-    c.restore();
-  }
+  const unit = half(screen) / (0.3 - 0.012 * zoom);
+  const [high, wide] = [unit * 1.5, (unit * 1.5 * sky.width) / sky.height];
+  c.drawImage(sky, screen.width / 2 - wide / 2 - unit * (pose.spot[0] * 0.055 + 0.02 * zoom), screen.height / 2 - high / 2 + unit * pose.spot[1] * 0.055, wide, high);
   /** 1 when the whole formula is in view, 0 close to a few pieces. */
   const far = smooth(0.35, 1.4, pose.spot[2]);
   if (!isDay) {
