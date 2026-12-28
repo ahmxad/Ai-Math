@@ -26,13 +26,18 @@ export function pathTo(id: LessonId, { lessons, map }: Course): readonly LessonI
 /** The paper that the learner wants to read. Nothing when a later version no longer has it. */
 export const goalOf = ({ goalId }: LearnerProgress, { map }: Pick<Course, 'map'>) => map.goals.find(({ id }) => id === goalId);
 
-/** The first unfinished lesson from the chosen start on. After the last one, those that were skipped. A goal comes first, with only what it needs. */
-export const nextLesson = (progress: LearnerProgress, course: Course) => {
+/**
+ * The first unfinished lesson from the chosen start on. After the last one, those that were skipped. A goal comes first, with only what it needs.
+ * With `after`, the learner stands at the end of this lesson: the course goes on from there, and so does the goal when the lesson belongs to it.
+ */
+export const nextLesson = (progress: LearnerProgress, course: Course, after?: LessonId) => {
   const { lessons } = course;
   const goal = goalOf(progress, course);
-  const [start, isOpen] = [startIndex(progress, lessons), (lesson: LessonInfo) => !isDone(progress, lesson)];
+  const path = goal ? pathTo(goal.lessonId, course) : [];
+  const start = after ? lessons.findIndex(({ id }) => id === after) + 1 : startIndex(progress, lessons);
+  const isOpen = (lesson: LessonInfo) => !isDone(progress, lesson);
   const from = (own: readonly LessonInfo[]) => own.find(lesson => isOpen(lesson) && lessons.indexOf(lesson) >= start) ?? own.find(isOpen);
-  return (goal && from(pathTo(goal.lessonId, course))) ?? from(lessons);
+  return (!after || path.some(({ id }) => id === after) ? from(path) : undefined) ?? from(lessons);
 };
 
 export function lessonState(progress: LearnerProgress, lessons: readonly LessonInfo[], lesson: LessonInfo): LessonState {

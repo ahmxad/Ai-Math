@@ -120,7 +120,7 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
   const curriculum = useContext(CurriculumContext);
   const { lessons, badges, map, units } = curriculum;
   const { progress } = useContext(ProgressContext);
-  const next = () => nextLesson(progress(), curriculum);
+  const next = () => nextLesson(progress(), curriculum, props.lesson.id);
   const rewards = () => rewardsOf(progress(), props.lesson, badges);
   const part = () => map.parts.find(({ lessonIds }) => lessonIds.includes(props.lesson.id));
   const level = () => units.findIndex(({ unit }) => unit.id === part()?.unitId);
@@ -220,9 +220,9 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
             }
           >
             {lesson => (
-              <a href={links.lesson(lesson())} class="button">
+              <a href={links.lesson(lesson())} class="button flex-col gap-0.5 py-3">
                 Next lesson
-                <span class="min-w-0 truncate font-normal">{lesson().metadata.title}</span>
+                <span class="font-normal text-balance">{lesson().metadata.title}</span>
               </a>
             )}
           </Show>
