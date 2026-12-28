@@ -152,8 +152,8 @@ export class World implements Drawing {
     window.addEventListener(
       'scroll',
       () => {
-        // A painted picture moves with the page. It is not painted again.
-        this.follow();
+        // A painted picture moves with the page, in the same frame. It is not painted again.
+        requestAnimationFrame(() => this.follow());
         if (this.live) this.arrange(true);
       },
       { ...on, passive: true },
