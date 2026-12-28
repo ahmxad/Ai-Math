@@ -771,7 +771,8 @@
     padding-inline: 0;
   }
   .player-main,
-  .player-foot {
+  .player-foot,
+  .player-position {
     padding-inline: var(--side);
   }
   /* The light of the level goes on behind the bar and the question as if they had no ground of their own. */
@@ -923,6 +924,13 @@
     max-width: 84rem;
     margin-inline: auto;
   }
+  /* The line with the topic and the number of the question. */
+  .player:has(> .player-position) {
+    --position: 3.25rem;
+  }
+  .player-position {
+    min-height: 3.25rem;
+  }
   .player-main,
   .player-foot {
     display: grid;
@@ -960,7 +968,7 @@
   }
   .player-picture {
     /* What the two bars and the space around the picture leave. */
-    --stage: calc(100svh - 11.75rem - env(safe-area-inset-top));
+    --stage: calc(100svh - 11.75rem - var(--position, 0rem) - env(safe-area-inset-top));
     /* The height that is left for the drawing itself. More than 36rem would only make its letters larger than the text. */
     --fit: min(36rem, calc(var(--stage) - 2.75rem - var(--sliders, 0rem) - var(--legend, 0rem)));
     position: sticky;
@@ -1370,11 +1378,13 @@ a.lab-topic-button {
   }
   .player-foot .button {
     min-width: 0;
-    padding-inline: 0.5rem;
   }
 }
 /* Large letters need more lines. The picture may move here, because the page scrolls anyway. */
 @media (max-width: 21.5rem) {
+  .player-foot .button {
+    padding-inline: 0.5rem;
+  }
   .lab-topic {
     height: auto;
     min-height: 6.75rem;
