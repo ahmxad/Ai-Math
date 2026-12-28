@@ -40,28 +40,27 @@ Only after the user says so, for each update. A push to `main` publishes nothing
 4. Check the real address: first visit, reload, a direct link, and offline after "Ready to use offline" in Downloads.
 5. Learners who have the app see "Update available" and tap "Update now". Their progress stays.
 
-## Download for offline use: branch `offline-download`
+## Download for offline use
 
 The first visit loads only the app: 0.43 MB in 9 files, packed, and the picture of the sky. The course has 191 files with 0.98 MB, packed, and is downloaded only when the learner asks. Reasons: the section of the same name in
 [DECISIONS.md](DECISIONS.md). Code: `src/sw.ts`, `src/state/offline.ts`, `src/services/downloads.ts`, `src/components/Download.tsx`. Tests: `tests/app/downloads.test.tsx` and `tests/e2e/offline.spec.ts`, which serves the build like
 GitHub and breaks things on purpose. `ONLINE=<folder>` lets the update start from a real old build instead of an imitated one.
 
-On 2026-12-28:
+The final version, on 2026-12-28. No message of a browser is ignored in general any more: see DECISIONS. After the first complete run only tests were changed, not the app.
 
 | Check | Machine | Result |
 |---|---|---|
-| `npm run check` without Lean, on `22c468b` | Phone | 9 of 9 passed, 717 tests |
+| `npm run check` without Lean | Phone | 9 of 9 passed, 717 tests |
 | `npm run verify:lean` | Laptop | 24 claims accepted |
-| All browser tests in Chromium | Phone | 403 of 404 passed. One Lab test ran out of time at 39 °C skin temperature; alone it passed 4 of 4 |
-| All browser tests in WebKit | Laptop | 317 passed, 13 left out, 1 failed at a limit of 5 seconds under load; alone it passed |
-| All browser tests in Firefox 162 | Laptop | 309 passed, 15 left out, 7 failed: six tests waited for a signal that this Firefox never gives offline, and one found an uncaught error in the service worker. Both corrected, all 7 passed |
-| After that correction: offline, PWA, GitHub Pages and start | Phone: Chromium, WebKit. Laptop: Firefox | 71 passed and 1 left out; 34 passed, 1 left out and 1 failed, which gave up after 5 seconds while the app was still loading: it has 30 now and passed |
-| Update from the real build that is online | Laptop, the three browsers | Passed, before the last corrections |
+| All browser tests in Chromium | Phone | 403 of 404 passed. One Lab test did six instruments within 30 seconds; it is six tests now, all passed |
+| All browser tests in WebKit | Phone | 316 passed, 13 left out, 2 failed: nine summaries within one limit, now one test each, and a page that was left too early, see DECISIONS. Repeated on the laptop with both corrections: all passed. In between the laptop lost its Wi-Fi, and 101 tests failed with "You are offline": repeated, all passed |
+| All browser tests in Firefox 162 | Laptop | 315 passed, 15 left out, 1 failed: a page that was left too early. Passed after the correction |
 
 **Found by the tests, and fixed:** after an update WebKit showed the old page again for an address that was open before; offline that was a blank page. **Reviews, both by fresh AI reviewers:** a beginner (10 findings) and an accessibility
 reviewer (8 findings). Not followed: the size on the first screen and in "Update available", a warning about mobile data, and another word for "Close" in the offer.
 
-**Weak or not tested:** a real iPhone, a real screen reader, a phone whose storage is really full, and the real address. In flight mode a server over USB can still be reached, so only the real address proves offline use on a phone.
+**Weak or not tested:** a real iPhone, a real screen reader and a phone whose storage is really full.
+**The app believes the browser when it says that there is no connection.** A browser that is wrong about this cannot open lessons that are not stored, or download, until it says otherwise.
 Whoever updates from the version that is online now may, in Safari, get its old page once more for up to ten minutes. Online it then loads the new one by itself; offline it may stay blank until then.
 
 ## Now
