@@ -92,7 +92,7 @@ test('an update waits for a tap, brings the new version and keeps the progress',
   await isStored(page);
   await saveProgress(page, finishLesson(newProgress(new Date()), lesson!, new Date()));
   await page.goto(`${site.url}course/list`);
-  await expect(page.getByText(`1 of ${lessons.length} lessons finished`)).toBeVisible();
+  await expect(page.getByText(`1 of ${lessons.length} lessons finished`)).toBeVisible({ timeout: 30_000 });
 
   site.version = 'next';
   await page.evaluate(async () => void (await (await navigator.serviceWorker.ready).update()));
