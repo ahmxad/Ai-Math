@@ -14,12 +14,15 @@ const ready = (page: Page) => page.locator('main').getByText('Ready to use offli
 const percent = async (page: Page) => Number(await bar(page).getAttribute('aria-valuenow'));
 const LONG = { timeout: 25_000 };
 
+/** Nothing loads any more, so the page can be left. The Firefox of the computer never says so while it is offline, and there three seconds are enough. */
+const isAtRest = (page: Page) => page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
+
 /** The app is there, and its service worker answers. */
 async function visit(page: Page, site: Site, path = '') {
   await page.goto(site.url + path);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, { timeout: 30_000 });
   await expect(page.locator('h1').first()).toBeVisible(LONG);
-  await page.waitForLoadState('networkidle');
+  await isAtRest(page);
 }
 async function download(page: Page, site: Site) {
   await page.goto(`${site.url}settings/downloads`);
@@ -30,7 +33,7 @@ const withProgress = (page: Page) => saveProgress(page, finishLesson(newProgress
 const hasProgress = async (page: Page, site: Site) => {
   await page.goto(`${site.url}course/list`);
   await expect(page.getByText(`1 of ${lessons.length} lessons finished`)).toBeVisible(LONG);
-  await page.waitForLoadState('networkidle');
+  await isAtRest(page);
 };
 /** The names of the course files on this device. */
 const stored = (page: Page) =>
@@ -47,13 +50,13 @@ const goOnline = async (page: Page) => {
 const isUpdated = async (page: Page) => {
   await expect(page.locator('html[data-version="2"]')).toHaveCount(1, LONG);
   await expect(page.locator('h1').first()).toBeVisible(LONG);
-  await page.waitForLoadState('networkidle');
+  await isAtRest(page);
 };
 const update = (page: Page) => page.evaluate(() => void navigator.serviceWorker.ready.then(registration => registration.update()).catch(() => {}));
 const openLesson = async (page: Page, site: Site, lesson = first) => {
   await page.goto(`${site.url}lesson/${slug(lesson)}`);
   await expect(page.locator('#position')).toBeVisible(LONG);
-  await page.waitForLoadState('networkidle');
+  await isAtRest(page);
 };
 
 test.describe('with a good connection', () => {
@@ -124,7 +127,7 @@ test.describe('with a good connection', () => {
     for (const lesson of [first, second, lessons.at(-1)]) await openLesson(page, site, lesson);
     await page.goto(`${site.url}course`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Course');
-    await page.waitForLoadState('networkidle');
+    await isAtRest(page);
     await expect(page.getByText('Ready to use offline')).toHaveCount(0);
     await expect(button(page)).toHaveCount(0);
     await page.goto(`${site.url}settings/downloads`);
@@ -231,7 +234,7 @@ test.describe('with a good connection', () => {
     await page.getByRole('button', { name: 'Update now' }).click(LONG);
     await expect(page).not.toHaveTitle('old', LONG);
     await expect(page.locator('h1').first()).toBeVisible(LONG);
-    await page.waitForLoadState('networkidle');
+    await isAtRest(page);
     await expect.poll(() => stored(page).then(files => files.toSorted().join(), () => ''), LONG).toBe(site.course().toSorted().join());
     expect(site.asked.filter(file => site.course().includes(file) && before.includes(file))).toEqual([]);
     await context.setOffline(true);

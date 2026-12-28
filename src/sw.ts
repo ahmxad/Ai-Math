@@ -51,7 +51,8 @@ registerRoute(
     const kept = await caches.match(href, { ...ANYONE, cacheName: COURSE_CACHE }).catch(() => undefined);
     if (kept) return kept;
     // While an old request for the same lesson still waits for its answer, some browsers let a new one wait too.
-    const answer = await fetch(request, isLesson(href) ? { signal: AbortSignal.timeout(PATIENCE) } : undefined);
+    // Without an answer the page gets this one and says so. Anything else is an uncaught error in Firefox.
+    const answer = await fetch(request, isLesson(href) ? { signal: AbortSignal.timeout(PATIENCE) } : undefined).catch(() => new Response(null, { status: 504 }));
     if (isFile(answer)) {
       const copy = answer.clone();
       const store = async () => {
