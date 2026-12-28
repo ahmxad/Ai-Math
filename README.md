@@ -8,7 +8,7 @@ no advertising and no tracking. Your progress stays on your device, so download 
 
 ## Install it
 
-The address will be <https://ahmxad.github.io/Ai-Math/>. It is not online yet.
+The app is online at <https://ahmxad.github.io/Ai-Math/>.
 
 **Android:** open the address in Chrome, tap the three dots, then "Add to Home screen" or "Install app", and confirm.
 

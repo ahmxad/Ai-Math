@@ -13,7 +13,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
 - **Stage 5E is approved** (2026-12-27), merged into `main` (`00e9d9c`) and pushed. Its branches are deleted. The design and the features are final, and there will be no textbook.
-- **Stage 7, the release check, is approved** (2026-12-28), merged into `main` and pushed. Its branch is deleted. **The app is not published yet:** the user starts that by hand, "To publish" below. Checks and weak points:
+- **Stage 7, the release check, is approved** (2026-12-28), merged into `main` and pushed. Its branch is deleted. **The app is online since 2026-12-28:** <https://ahmxad.github.io/Ai-Math/>, published from `9ebfae8`. A new version is published by hand: "To publish" below. Checks and weak points:
   "Release: checks". Reasons: "Release" in [DECISIONS.md](DECISIONS.md).
 - **Branches:** only `main`, here and on GitHub. The old tools for writing lessons are the tag `archive/authoring-tools-clean`, on GitHub too. The tag `archive/authoring-tools` has the same files with 65 MB of
   screenshots in its history. It stays only on this laptop: never push it. An old, clean worktree is in `~/.cache/ai-math-e2e`, at a commit that is in `main`.
@@ -105,7 +105,10 @@ Downloads was still "Checking this device…" after 5 seconds, and files failed 
 reviews are 199 to 209, all by fresh AI reviewers.
 
 **GitHub Pages:** `npm run build:pages` builds for `/Ai-Math/`. `tests/e2e/github-pages.spec.ts` serves it as GitHub does and tests the first visit, direct links to 26 pages, reload, offline use, installing (Chromium only) and an
-update that keeps the progress. It was never tried on the real address.
+update that keeps the progress.
+
+**On the real address** (2026-12-28, Chromium, WebKit and Firefox on the laptop): first visit, reload, a direct link to a lesson, and offline the start page, a reload, two lessons and the Lab. All passed in the second round. In the first round
+offline use failed in Chromium and WebKit, because the 205 files were not all stored after 90 seconds. Later that took 36 to 78 seconds. The likely reason is a slow connection, 3 of 205 direct downloads broke off too, but this is not proven.
 
 **The hang on "Downloading the course" is explained and fixed.** On a later visit the first screen went on drawing its glass although it was hidden. Without a graphics chip, that took nearly all the time in WebKit, and the app's own
 timers and storage had to wait. Old and new build side by side in WebKit on the laptop: the slowest start took 22 and 47 seconds with the drawing, 1.2 and 0.3 seconds without. A real iPhone has a graphics chip, so there it may never have happened: not tested.
@@ -117,6 +120,8 @@ The safety net for every other cause is in [DECISIONS.md](DECISIONS.md), "Releas
 
 **Weak or not tested**
 
+- **The first screen promises too much:** "Downloading the course. After this, it works offline." The app opens before all lessons are stored, so a learner who goes offline in the first minute or so may not be able to open it. The page Downloads
+  says when everything is stored.
 - **WebKit on Linux is not a real iPhone.** Installing, the Home Screen, storage limits, VoiceOver and touch on iOS are untested. Real screen readers and a weak phone are untested too.
 - **Firefox was tested with a mouse and in a small window**, not on a phone. Playwright cannot ask the installed Firefox for less motion or forced colours: both were looked at once by hand with the real settings, and work.
   Letters of twice the size were only tested in Chromium.
@@ -131,11 +136,14 @@ The search used patterns, not a special tool. **Licences:** all bundled packages
 **Firefox and WebKit are installed on the phone since 2026-12-28.** WebKit has not run there yet. On this laptop: `FIREFOX=/usr/bin/firefox` for Firefox, and
 `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` for WebKit, whose three missing libraries lie in its own folder in `~/.cache/ms-playwright`.
 
-### To publish, by the user
+### To publish a new version, after the user says so
 
-1. On GitHub: Settings, Pages, Source: "GitHub Actions". Only the user can decide this.
-2. On GitHub: Actions, "Publish to GitHub Pages", "Run workflow", branch `main`. Nothing is published by a push.
-3. Open <https://ahmxad.github.io/Ai-Math/>, install it on an Android phone and an iPhone, and try flight mode. Then take "It is not online yet" out of the README.
+The source of GitHub Pages is "GitHub Actions".
+
+1. On GitHub: Actions, "Publish to GitHub Pages", "Run workflow", branch `main`. Nothing is published by a push.
+2. Open <https://ahmxad.github.io/Ai-Math/> and check it.
+
+Still open: install it from there on an Android phone and an iPhone, wait until Downloads says that the whole course works offline, and try flight mode.
 
 ## Stage 5E: checks
 
