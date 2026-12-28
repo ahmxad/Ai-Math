@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { PlacementTest } from '../../src/contracts/curriculum.ts';
+import { savedProgress } from './open-step.ts';
 import { lessons, playStep } from './play.ts';
 import { expect, test } from './test.ts';
 
@@ -25,8 +26,9 @@ test('the placement test skips a topic that was answered right, and the next les
   await page.getByRole('link', { name: 'Start lesson' }).tap();
   const start = lessons.find(({ nodeId }) => nodeId === second!.startNodeId)!;
   await expect(page).toHaveURL(new RegExp(`${start.id.replace('lesson.', '')}$`));
-  await page.goto('/');
+  await page.getByRole('link', { name: 'Close lesson' }).tap();
   await expect(page.getByRole('link', { name: new RegExp(`^Continue ?: ${start.metadata.title}`) })).toBeVisible();
+  await expect.poll(async () => (await savedProgress(page))?.startNodeId).toBe(second!.startNodeId);
   await page.goto('/course/list');
   await expect(page.getByText(/^Optional\. /).first()).toBeVisible();
 });

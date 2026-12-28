@@ -35,3 +35,17 @@ export async function saveProgress(page: Page, progress: LearnerProgress) {
     progress,
   );
 }
+
+/** What is saved on this device now. The app shows a change at once and saves it a moment later, so whoever leaves the page has to wait for it. */
+export const savedProgress = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<LearnerProgress | undefined>((done, fail) => {
+        const open = indexedDB.open('ai-math-quest');
+        open.onerror = () => fail(open.error);
+        open.onsuccess = () => {
+          const read = open.result.transaction('progress').objectStore('progress').get('learner');
+          read.onsuccess = () => (open.result.close(), done(read.result?.progress));
+        };
+      }),
+  );
