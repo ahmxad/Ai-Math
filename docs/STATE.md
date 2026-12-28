@@ -13,9 +13,9 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
 - **Stage 5E is approved** (2026-12-27), merged into `main` (`00e9d9c`) and pushed. Its branches are deleted. The design and the features are final, and there will be no textbook.
-- **Stage 7, the release check, is on the branch `release`** and waits for the user. Not merged, not pushed, not deployed. Checks, weak points and the steps to publish: "Release: checks" below. Reasons: "Release" in
-  [DECISIONS.md](DECISIONS.md).
-- **Branches:** `main` and `release`. On GitHub only `main`. The old tools for writing lessons are the tag `archive/authoring-tools-clean`, on GitHub too. The tag `archive/authoring-tools` has the same files with 65 MB of
+- **Stage 7, the release check, is approved** (2026-12-28), merged into `main` and pushed. Its branch is deleted. **The app is not published yet:** the user starts that by hand, "To publish" below. Checks and weak points:
+  "Release: checks". Reasons: "Release" in [DECISIONS.md](DECISIONS.md).
+- **Branches:** only `main`, here and on GitHub. The old tools for writing lessons are the tag `archive/authoring-tools-clean`, on GitHub too. The tag `archive/authoring-tools` has the same files with 65 MB of
   screenshots in its history. It stays only on this laptop: never push it. An old, clean worktree is in `~/.cache/ai-math-e2e`, at a commit that is in `main`.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
@@ -40,7 +40,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 | App on the laptop | `npm run build`, then `npx vite preview --port 5190 --strictPort`, then `http://localhost:5190/` |
 | App on the phone, by USB | the same server, then `adb reverse tcp:5190 tcp:5190` and `http://localhost:5190/` in Chrome on the phone |
 | Full check | `npm run remote -- npm run check -- --skip=verify:lean` on the phone, `npm run verify:lean` on the laptop |
-| All browser tests | Chromium on the phone, about 20 minutes, Firefox and WebKit on the laptop, about 25 minutes each: see "Release: checks" |
+| All browser tests | Chromium on the phone, about 20 minutes, Firefox and WebKit on the laptop, about 25 to 35 minutes each: see "Release: checks" |
 | One lesson after a change of its text | `npm run validate:content`, `npm run verify:answers`, `npm run check:methods`, `npm run check:reviews` |
 
 - A preview server on port 5190 was running on 2026-12-25 and serves `dist/`, so a new build is enough. "Found another Vite preview process" means that it still runs. After a restart of the laptop, start it again.
@@ -89,15 +89,17 @@ That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin
 
 ## Release: checks
 
-On 2026-12-27, on the branch `release`.
+On 2026-12-28, on the branch `release`, before the merge.
 
 | Check | Machine | Result |
 |---|---|---|
-| `npm run check -- --skip=verify:lean` | Phone | 9 of 9 passed: 706 tests, 793 answers, no review missing |
-| Browser tests in Chromium | Phone | 368 of 368 passed. After that only tests changed; those were run again: 19 of 19 |
-| Browser tests in Firefox 162 | Laptop | 291 of 305 passed, 14 left out, because Playwright cannot do them there. In the full run 8 failed, for reasons of the test and not of the app: 6 passed when run again, 2 are left out now |
-| Browser tests in WebKit 27.2 | Laptop | 292 of 305 passed, 12 left out, **1 fails sometimes** (below). In the full run 17 failed: 5 passed when run again with a corrected test, 11 are left out now |
-| `npm run verify:lean` | Laptop | 24 claims accepted |
+| `npm run check`, with Lean | Laptop | 10 of 10 passed: 706 tests, 793 answers, 24 claims, no review missing |
+| Browser tests in Chromium | Laptop | 387 of 388 passed. One Lab test measured before the picture was drawn again: corrected, then 30 of 30, and all 17 tests of the Lab passed |
+| Browser tests in WebKit 27.2 | Laptop | 303 of 315 passed, 12 left out, because Playwright cannot do them there. No page hung |
+| Browser tests in Firefox | Phone, then laptop | Phone: 275 of 315 passed, 14 left out, 26 failed. Those 26 on the laptop, in Firefox 162: 26 of 26 passed |
+
+**Firefox on the phone** has no WebGL, so tests that expect the live glass fail there, and with the painted picture Firefox warns about "scroll-linked positioning". Two failures had other reasons, which are not proven: the page
+Downloads was still "Checking this device…" after 5 seconds, and files failed to load while pages were reloaded quickly.
 
 **Words of Level 0 in levels 1 to 7:** 357 texts in 86 files. A script compared old and new: only texts changed, no answer, number, formula or id. 150 changed questions were solved again, and every answer matches the key. The
 reviews are 199 to 209, all by fresh AI reviewers.
@@ -126,15 +128,14 @@ The safety net for every other cause is in [DECISIONS.md](DECISIONS.md), "Releas
 **Private data:** the files, the whole history on GitHub and its tag were searched for keys, passwords, tokens and addresses. There are none. Only the folder name of the user on this laptop is in old commits, and it is not in the files any more.
 The search used patterns, not a special tool. **Licences:** all bundled packages are MIT, Apache-2.0 or BSD-3-Clause, the font Geologica is OFL 1.1 and the formula fonts are MIT. Their texts ship in `licenses/`.
 
-**The phone needs a network once** to install Firefox and WebKit. Until then run there: `npx playwright test --project=dev --project=built --project=built-small-phone`. On this laptop: `FIREFOX=/usr/bin/firefox` for Firefox, and
+**Firefox and WebKit are installed on the phone since 2026-12-28.** WebKit has not run there yet. On this laptop: `FIREFOX=/usr/bin/firefox` for Firefox, and
 `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` for WebKit, whose three missing libraries lie in its own folder in `~/.cache/ms-playwright`.
 
-### To publish, after the user says so
+### To publish, by the user
 
-1. Merge `release` into `main` and push `main`.
-2. On GitHub: Settings, Pages, Source: "GitHub Actions". Only the user can decide this.
-3. On GitHub: Actions, "Publish to GitHub Pages", "Run workflow", branch `main`. Nothing is published by a push.
-4. Open <https://ahmxad.github.io/Ai-Math/>, install it on an Android phone and an iPhone, and try flight mode. Then take "It is not online yet" out of the README.
+1. On GitHub: Settings, Pages, Source: "GitHub Actions". Only the user can decide this.
+2. On GitHub: Actions, "Publish to GitHub Pages", "Run workflow", branch `main`. Nothing is published by a push.
+3. Open <https://ahmxad.github.io/Ai-Math/>, install it on an Android phone and an iPhone, and try flight mode. Then take "It is not online yet" out of the README.
 
 ## Stage 5E: checks
 

@@ -34,8 +34,8 @@ A box is ticked only after the work was checked.
     A rewrite of levels 1 to 7 has not started and needs its own approval. Left out: sound, notes, short sessions.
   - [x] 5E Attack it with fresh reviewers until they run out of real complaints. Approved by the user on 2026-12-27, merge `00e9d9c`: the Lab, a colour for each level, level page, symbols, and the fixes of Level 0.
 - **6. Textbook.** Dropped. There will be no textbook: the user's decision of 2026-12-27.
-- [ ] **7. Release check**, on the branch `release`. The words of Level 0 in levels 1 to 7, the small open points, the build for GitHub Pages, Firefox and WebKit,
-  private data, licences and the README. Not deployed.
+- [x] **7. Release check.** Approved by the user on 2026-12-28. The words of Level 0 in levels 1 to 7, the small open points, the build for GitHub Pages, Firefox and WebKit,
+  private data, licences, a start that cannot hang, hints and the README. Not published yet: the user starts that.
 
 **The design and the features are final** (the user's decision of 2026-12-27). From now on only bugs, accessibility and speed are changed.
 
