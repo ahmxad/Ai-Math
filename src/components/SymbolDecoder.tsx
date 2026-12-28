@@ -90,16 +90,15 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
             <li>
               <button
                 type="button"
-                class="flex min-h-11 items-center gap-2 rounded-card bg-primary-soft px-3.5 text-base"
+                class="flex min-h-11 items-stretch overflow-hidden rounded-card border border-edge text-left text-base active:bg-primary-soft"
                 onClick={() => setOpen(symbol)}
               >
-                <span aria-hidden="true">
+                <span aria-hidden="true" class="grid min-w-11 place-items-center bg-primary-soft px-2.5">
                   <RichText text={`$${symbol.latex}$`} />
                 </span>
-                <span>
+                <span class="self-center px-3">
                   <span class="sr-only">Explain symbol: </span>
                   {symbol.name}
-                  <span aria-hidden="true"> ?</span>
                 </span>
               </button>
             </li>
