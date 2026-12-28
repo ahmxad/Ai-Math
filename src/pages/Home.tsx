@@ -1,4 +1,5 @@
-import { createEffect, createMemo, createSignal, Show, useContext } from 'solid-js';
+import { useNavigate } from '@solidjs/router';
+import { createEffect, createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { Creature } from '../components/Creature.tsx';
 import { Sheet } from '../components/Sheet.tsx';
@@ -10,6 +11,18 @@ import { links } from '../services/links.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 import { stage } from '../world/stage.ts';
+
+/** Where the shortcut of the installed app leads: straight to the next lesson. */
+export function Continue() {
+  const curriculum = useContext(CurriculumContext);
+  const { progress } = useContext(ProgressContext);
+  const navigate = useNavigate();
+  onSettled(() => {
+    const next = nextLesson(progress(), curriculum);
+    navigate(next ? links.lesson(next) : links.course, { replace: true });
+  });
+  return null;
+}
 
 /** Today: the formula as far as it is lit, one sentence, and one button. */
 export function Home() {

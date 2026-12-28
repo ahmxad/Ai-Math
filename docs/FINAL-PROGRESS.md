@@ -18,7 +18,7 @@ from these two files alone. It is updated in the same commit as the work. Branch
 | G | Faults seen in the app, then every page at five widths | done. Also fixed: in the placement test and the reviews, the line above the question pushed the picture under the bar on a laptop; a gap on Downloads; two forms of “Page not found”; “Check answer” in two lines at 320 px |
 | Model | Three model lessons, two versions each, the winner in `WRITING-STYLE.md` | open |
 | C, D, E | Levels 1 to 7: see the units below | open |
-| H | Report a mistake, version, share preview, install data | open |
+| H | Report a mistake, version, share preview, install data | done; the pictures are made again at the end |
 | I | iOS Simulator | open |
 | J | The last attack with fresh reviewers | open |
 | End | Gate, `FINAL-REVIEW.md`, pull request, report | open |

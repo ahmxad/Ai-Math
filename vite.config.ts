@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import solid from '@solidjs/vite-plugin';
@@ -67,9 +68,19 @@ const courseList = (): Plugin => ({
   },
 });
 
+/** The commit that is built and its day, such as "1a2b3c4 2026-12-28", so that nobody has to count versions and a report names the exact code. */
+const version = () => {
+  try {
+    return execFileSync('git', ['log', '-1', '--abbrev=7', '--format=%h %cs'], { encoding: 'utf8' }).trim();
+  } catch {
+    return undefined; // A copy without its history.
+  }
+};
+
 export default defineConfig({
   // A GitHub Pages build sets BASE_PATH=/Ai-Math/; everything else is served from the root.
   base: process.env.BASE_PATH ?? '/',
+  define: { 'import.meta.env.APP_VERSION': JSON.stringify(version()) ?? 'undefined' },
   // The browser tests use a cache of their own, so they can run beside `npm run dev`.
   cacheDir: process.env.VITE_CACHE_DIR ?? 'node_modules/.vite',
   server: { watch: { ignored: ['**/.claude/worktrees/**', '**/.venv/**', '**/formal/**'] } },
@@ -98,7 +109,7 @@ export default defineConfig({
       manifest: {
         name: 'AI Math Quest',
         short_name: 'Math Quest',
-        description: 'Learn the maths behind modern AI, starting from zero.',
+        description: 'Learn the mathematics of modern AI, from zero to research papers. Free, offline and without an account.',
         // Relative to the manifest, so the app installs correctly under any base path.
         start_url: './',
         scope: './',
@@ -110,6 +121,17 @@ export default defineConfig({
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
+        ],
+        screenshots: [
+          ...[['today', 'The formula lights up as you learn'], ['lesson', 'Short lessons with pictures that move'], ['lab', 'A lab to try things out']].flatMap(([name, label]) => [
+            { src: `screenshots/phone-${name}.jpg`, sizes: '824x1648', type: 'image/jpeg', form_factor: 'narrow' as const, label },
+            { src: `screenshots/laptop-${name}.jpg`, sizes: '1366x768', type: 'image/jpeg', form_factor: 'wide' as const, label },
+          ]),
+        ],
+        shortcuts: [
+          { name: 'Continue', url: './continue', icons: [{ src: 'icon-192.png', sizes: '192x192' }] },
+          { name: 'Practice', url: './practice', icons: [{ src: 'icon-192.png', sizes: '192x192' }] },
+          { name: 'Lab', url: './lab', icons: [{ src: 'icon-192.png', sizes: '192x192' }] },
         ],
       },
       injectManifest: {

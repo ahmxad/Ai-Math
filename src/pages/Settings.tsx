@@ -4,9 +4,10 @@ import { ResetProgress } from '../components/ResetProgress.tsx';
 import { Row } from '../components/Row.tsx';
 import { Title } from '../components/Title.tsx';
 import { chooseGraphics, savedGraphics, type Graphics as Choice } from '../services/graphics.ts';
-import { links } from '../services/links.ts';
+import { links, reportLink } from '../services/links.ts';
 import { startAt } from '../services/progress.ts';
 import { chooseTheme, savedTheme, type Theme } from '../services/theme.ts';
+import { VERSION } from '../services/version.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 
@@ -87,6 +88,13 @@ export function Settings() {
           <p class="mt-8 text-base text-muted">
             Your data stays on this device. This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
           </p>
+          <p class="mt-2">
+            <a href={reportLink()} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-base font-semibold text-primary underline">
+              Report a mistake
+              <span class="sr-only"> on GitHub</span>
+            </a>
+          </p>
+          <p class="text-base text-muted">Version {VERSION}</p>
         </div>
       </div>
     </>

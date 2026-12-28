@@ -127,3 +127,22 @@ test('when the device refuses, the reset says so and everything is still there',
   expect(text('dialog [role=alert]')).toContain('could not be deleted');
   expect(state.progress().nodes['node.adding']?.status).toBe('completed');
 });
+
+const reportHref = () => new URL([...document.querySelectorAll('a')].find(link => link.textContent.startsWith('Report a mistake'))!.href);
+
+test('a report names the lesson, the step and the version, and opens at GitHub', () => {
+  renderApp('/settings');
+  expect(page()).toContain('Version development');
+  expect(reportHref().searchParams.get('title')).toBe('Mistake in the app');
+  const lesson = fixtureLessons[0]!;
+  renderApp(`/lesson/${lesson.id.slice(7)}`);
+  expect(reportHref().origin + reportHref().pathname).toBe('https://github.com/ahmxad/Ai-Math/issues/new');
+  expect(reportHref().searchParams.get('title')).toBe(`Mistake in step 1 of ${lesson.metadata.title}`);
+  expect(reportHref().searchParams.get('body')).toContain(`Step: 1 (${lesson.steps[0]!.id})\nVersion: development`);
+});
+
+test('the shortcut of the installed app opens the next lesson', async () => {
+  renderApp('/continue', learned);
+  await settle();
+  expect(document.querySelector('#position')).not.toBeNull();
+});

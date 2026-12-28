@@ -21,7 +21,12 @@ test('the manifest and its icons are available', async ({ page, request }) => {
   const href = await page.locator('link[rel=manifest]').getAttribute('href');
   const manifest = await (await request.get(href ?? '')).json();
   expect(manifest).toMatchObject({ name: 'AI Math Quest', display: 'standalone', start_url: './', scope: './' });
-  for (const { src } of manifest.icons) expect((await request.get(src)).ok(), src).toBe(true);
+  for (const { src } of [...manifest.icons, ...manifest.screenshots]) expect((await request.get(src)).ok(), src).toBe(true);
+  for (const { url } of manifest.shortcuts) {
+    await page.goto(url);
+    await expect(page.locator('h1').first(), url).toBeVisible();
+    await expect(page.locator('h1').first(), url).not.toHaveText('Page not found');
+  }
 });
 
 test('an installed app opens and works without a network', async ({ page, context }) => {

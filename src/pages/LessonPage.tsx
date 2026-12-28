@@ -16,7 +16,7 @@ import type { Lesson } from '../contracts/curriculum.ts';
 import type { LessonInfo } from '../services/content.ts';
 import { doneIn, isDone, nextLesson } from '../services/journey.ts';
 import { formulaPart } from '../services/formula.ts';
-import { asked, lessonSlug, links } from '../services/links.ts';
+import { asked, lessonSlug, links, reportLink } from '../services/links.ts';
 import { finishLesson, recordAnswer, resumeIndex, type StepResult } from '../services/progress.ts';
 import { earnBadges, resultsOf, rewardsOf } from '../services/rewards.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -109,7 +109,15 @@ function Player(props: { readonly lesson: Lesson }) {
         </Show>
       </PlayerHeader>
       <Show when={props.lesson.steps[index()]} keyed fallback={<Finale lesson={props.lesson} onRestart={() => setMoved(0)} />}>
-        {step => <StepPlayer step={step} onDone={done} onRight={() => setRight(step.id)} onBack={index() > 0 ? () => setMoved(index() - 1) : undefined} />}
+        {step => (
+          <StepPlayer
+            step={step}
+            onDone={done}
+            onRight={() => setRight(step.id)}
+            onBack={index() > 0 ? () => setMoved(index() - 1) : undefined}
+            report={reportLink(props.lesson, step)}
+          />
+        )}
       </Show>
     </div>
   );

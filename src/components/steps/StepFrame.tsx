@@ -19,6 +19,8 @@ export interface StepProps<S extends LessonStep> {
   readonly onBack?: () => void;
   /** The question was answered right. */
   readonly onRight?: () => void;
+  /** Where a mistake in this step can be reported. */
+  readonly report?: string;
 }
 
 interface Question {
@@ -180,6 +182,16 @@ export function StepFrame(props: StepFrameProps) {
               </OnRequest>
             </Show>
           </div>
+        </Show>
+        <Show when={props.report}>
+          {href => (
+            <p class="mt-6">
+              <a href={href()} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-base text-muted underline">
+                Report a mistake
+                <span class="sr-only"> on GitHub</span>
+              </a>
+            </p>
+          )}
         </Show>
         <div ref={end} />
       </main>

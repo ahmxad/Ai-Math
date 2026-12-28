@@ -456,3 +456,6 @@ The order of the user, with what was decided on the way.
 - **The browser tests that go offline also stop the server.** Playwright's `setOffline` does not reach the service worker of Firefox.
 - **The rods of a sum of products appear only when they explain an answer.** Before the first answer, they were an empty number line below the keys.
 - **A button for a symbol shows it as it looks in the step**: a matrix is an $A$ here and a $W$ there. This holds for single letters.
+- **The version is the commit and its day**, such as "1a2b3c4, 28 December 2026". Nobody can forget to raise it, and a report names the exact code.
+- **"Report a mistake" opens GitHub in a new tab**, filled in with the lesson, the step and the version. It needs an account there. The app itself sends nothing.
+- **The pictures for a shared link and for installing are photographs of the app**, made by `scripts/make-pictures.ts`. They are not stored for offline use. Make them again when the look or these lessons change.

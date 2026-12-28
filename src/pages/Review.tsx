@@ -9,7 +9,7 @@ import type { LearnerProgress } from '../contracts/progress.ts';
 import type { LessonInfo } from '../services/content.ts';
 import { isQuestion } from '../services/grading.ts';
 import { isDone } from '../services/journey.ts';
-import { asked, lessonSlug, links, partSlug } from '../services/links.ts';
+import { asked, lessonSlug, links, reportLink, partSlug } from '../services/links.ts';
 import { mistakesOf, noteMistake, recordRepeat, type StepResult } from '../services/progress.ts';
 import { dueReviews, nextReviewAt, onDay, recordReview, reviewStep, ROUND } from '../services/reviews.ts';
 import { earnBadges } from '../services/rewards.ts';
@@ -177,7 +177,7 @@ function Round(props: {
               Question {answered().length + 1} of {total()}: {item.lesson.metadata.title}
             </p>
             <LessonLoader id={item.lesson.id}>
-              {loaded => <StepPlayer step={item.pick(loaded)} onDone={result => done(item, item.pick(loaded).id, result)} />}
+              {loaded => <StepPlayer step={item.pick(loaded)} onDone={result => done(item, item.pick(loaded).id, result)} report={reportLink(loaded, item.pick(loaded))} />}
             </LessonLoader>
           </>
         )}
