@@ -446,3 +446,9 @@ The order of the user, with what was decided on the way.
 - **The pictures behind the pages cannot stop the start.** With automatic colours only the pictures of one theme were stored, so the app did not open without a connection after the theme had changed. A test does this now.
 - **Tests wait until something is saved, not only until it is shown.** The app shows a change at once and writes it a moment later. Only a test closes a page in between.
 - **Firefox gets a virtual screen on GitHub** (`xvfb-run`), because it refuses WebGL without one.
+- **One wide sky for every screen**, 2250 pixels instead of 900. It is 24 KB larger at night and 11 KB by day. A second picture only for wide screens would have saved that, but then a tablet that is turned
+  without a connection has the wrong one.
+- **The app always tries to load**, and the result decides what it says. `navigator.onLine` is only a hint for what comes after a failure: wait, or try again at once. It also keeps the offer of the download away. The service worker answers with
+  504 when nobody answered, and the page then says "No connection".
+- **"Next lesson" goes on from the finished lesson.** With a goal it stays on the way to the goal, but only when the lesson belongs to it. At the end of the course it comes back to what was skipped. Today keeps its rule.
+- **A button for a symbol has two parts, the sign and its name.** The question mark is gone.
