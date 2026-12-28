@@ -138,7 +138,8 @@ course or website. State in the app that it was made with AI assistance.
 
 ## D. Offline first
 
-- After the first visit everything works without a network. No runtime request to any other host:
+- After the first visit the app opens without a network, and so does every lesson that was opened. The whole course works offline after
+  "Download for offline use", which only the learner starts. Never promise offline use before every file is checked. No runtime request to any other host:
   no CDN, remote font, API or analytics. The browser tests fail on one.
 - KaTeX, its CSS and its fonts are bundled. Only WOFF2 is stored for offline use.
 - IndexedDB (through Dexie) is the primary storage. Progress never leaves the device except as a

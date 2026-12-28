@@ -22,7 +22,7 @@ Each page has one main thing, set in bold.
 |---|---|---|
 | Today `/` | **The formula and one button** | New: *Start*, then from the beginning or the placement test. Returning: "Welcome back", *Continue*, with the name of the lesson for screen readers only. Everything finished |
 | The large formula `/formula` | **The formula** | My progress; finished. A tap on a part names it and leads to its level |
-| Course `/course` | **The formula and the eight levels** | Each level in its own colour: soft before the start, stronger in progress, bright when finished. Below: *Show finished formula*, Goal, Map of ideas, All lessons |
+| Course `/course` | **The formula and the eight levels** | Each level in its own colour: soft before the start, stronger in progress, bright when finished. Below: *Show finished formula*, Goal, Map of ideas, All lessons, and *Download for offline use* until the course is complete |
 | Level, unit, lesson `/course/…` | **What is inside, and what it is for** | A level: one button, *Start* or *Continue*, a card with a picture and progress for each unit, the current one marked, and a quiet link to the next level. Lessons: finished, started, optional, open, next. A lesson page shows what it is based on and what it leads to |
 | Goal `/course/goals` | **How many lessons are left**, *Continue* | No goal: a choice of six papers or the whole course. With a goal: its lessons behind one tap. Goal reached |
 | Map of ideas `/course/map/…` | **One idea**, *Open lesson* | Based on, leads to. A hint when an earlier lesson is not finished |
@@ -39,7 +39,7 @@ Each page has one main thing, set in bold.
 | Progress `/progress` | **Lessons finished, and "You can now"** | New: what will appear here. Badges: earned; next ones behind one tap. Days in a row only from 2 on |
 | Settings `/settings` | **Appearance and graphics** | Below: Backup, Downloads, Install app, Placement test, *Reset progress* |
 | Backup `/settings/backup` | *Download backup* | Storage: nothing said; kept by the browser; almost full. Restore: error, found, done, saving failed |
-| Downloads `/settings/downloads` | **"The whole course works offline"** | Checking; incomplete with *Download course*; this browser cannot store it. For each level: lessons and size |
+| Downloads `/settings/downloads` | *Download for offline use*, with its size | Checking; not complete; downloading with a bar, *Cancel download*; waiting for a connection; checking the files; stopped, with the reason and *Try again*; "Ready to use offline" with *Remove download*, which asks first; this browser cannot store it. For each level: how many lessons are stored |
 | Install app `/install` | **The guide** | iPhone and Android; already installed |
 | Search `/search` | **The field** | Suggestions; results; none |
 | Page not found | *Go to Today* | |
