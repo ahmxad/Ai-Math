@@ -2,12 +2,15 @@ import { lessons, openLesson, playStep } from './play.ts';
 import { expect, test } from './test.ts';
 
 const world = '[data-graphics]';
+/** Chromium says this about itself when it draws live glass without a graphics chip, as in these tests. */
+const isWithoutChip = (problem: string) => problem.startsWith('console warning: [.WebGL-') && problem.includes('GPU stall due to ReadPixels');
 
 for (const graphics of ['full', 'simple', 'still']) {
   test.describe(graphics, () => {
     test.use({ graphics });
-    test(`with the graphics “${graphics}” the glass is drawn, and a lesson works the same`, async ({ page }) => {
+    test(`with the graphics “${graphics}” the glass is drawn, and a lesson works the same`, async ({ page, allowed }) => {
       test.setTimeout(90_000);
+      if (graphics !== 'still') allowed.push(isWithoutChip);
       await page.goto('/course');
       await expect(page.locator(world)).toHaveAttribute('data-graphics', graphics);
       // Building the live glass without a graphics chip takes seconds on a busy computer.
@@ -32,7 +35,8 @@ test.describe('less motion', () => {
 
 test.describe('no WebGL', () => {
   test.use({ graphics: 'full' });
-  test('without WebGL, and after a crash of it, the painted picture stays', async ({ page }) => {
+  test('without WebGL, and after a crash of it, the painted picture stays', async ({ page, allowed }) => {
+    allowed.push(isWithoutChip);
     await page.goto('/course');
     // Building the live glass without a graphics chip takes seconds on a busy computer.
     await expect(page.locator(`${world} canvas`)).toHaveCount(2, { timeout: 15_000 });

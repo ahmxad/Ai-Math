@@ -1,51 +1,16 @@
-/** The build for GitHub Pages, at its real path and served the way GitHub does it: any other address gets 404.html with the status 404. */
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
-import type { AddressInfo } from 'node:net';
-import { extname } from 'node:path';
+/** Every page of the build for GitHub Pages, below its path. */
 import type { Page } from '@playwright/test';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
 import { saveProgress } from './open-step.ts';
 import { lessons } from './play.ts';
-import { expect, test as base } from './test.ts';
+import { BASE, test } from './site.ts';
+import { expect } from './test.ts';
 
-const FOLDER = 'dist-pages';
-const BASE = '/Ai-Math/';
-const TYPES: Readonly<Record<string, string>> = {
-  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
-};
 /** Every kind of page. */
 const PAGES = [
   '', 'formula', 'course', 'course/list', 'course/goals', 'course/map', 'course/numbers', 'practice', 'practice/mistakes', 'lab', 'lab/vectors', 'search', 'book', 'book/numbers', 'papers',
   'bookmarks', 'symbols', 'settings', 'settings/backup', 'settings/downloads', 'progress', 'install', 'placement', 'review', 'repeat', `lesson/${lessons[0]!.id.replace('lesson.', '')}`,
 ];
-
-interface Site {
-  readonly url: string;
-  /** From now on, a new version is online: another first page, and a service worker that knows it. */
-  readonly publish: () => void;
-}
-const test = base.extend<{ site: Site }>({
-  site: async ({}, use) => {
-    let isNew = false;
-    const server = createServer((request, response) => {
-      const { pathname } = new URL(request.url!, 'http://localhost');
-      if (pathname === BASE.slice(0, -1)) return void response.writeHead(301, { location: BASE }).end();
-      const wanted = pathname === BASE ? 'index.html' : pathname.slice(BASE.length);
-      const isFile = pathname.startsWith(BASE) && existsSync(`${FOLDER}/${wanted}`) && statSync(`${FOLDER}/${wanted}`).isFile();
-      const file = isFile ? wanted : '404.html';
-      let body: string | Buffer = readFileSync(`${FOLDER}/${file}`);
-      if (isNew && file.endsWith('.html')) body = String(body).replace('<html ', '<html data-version="2" ');
-      if (isNew && file === 'sw.js') body = String(body).replace(/(url:"index\.html",revision:")\w/, '$1new');
-      response.writeHead(isFile ? 200 : 404, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }).end(body);
-    });
-    await new Promise<void>(done => server.listen(0, 'localhost', done));
-    await use({ url: `http://localhost:${(server.address() as AddressInfo).port}${BASE}`, publish: () => (isNew = true) });
-    server.closeAllConnections();
-    server.close();
-  },
-});
 
 /** The app is there, it knows the address, and it did not leave its path. */
 async function isThere(page: Page, url: string) {
@@ -57,8 +22,10 @@ const isStored = (page: Page) => page.waitForFunction(() => navigator.serviceWor
 
 test.describe('without a service worker, as on the very first visit', () => {
   test.use({ serviceWorkers: 'block' });
-  test('every page opens from a direct link', async ({ page, site }) => {
+  test('every page opens from a direct link', async ({ page, site, allowed }) => {
     test.setTimeout(180_000);
+    // Playwright says so itself, because this test blocks the service worker.
+    allowed.push(problem => problem.startsWith('console warning: Service Worker registration blocked by Playwright'));
     for (const path of PAGES) {
       await page.goto(site.url + path);
       await isThere(page, site.url + path);
@@ -70,16 +37,19 @@ test.describe('without a service worker, as on the very first visit', () => {
   });
 });
 
+const isDownloaded = (page: Page) => expect(page.locator('main').getByText('Ready to use offline').last()).toBeVisible({ timeout: 60_000 });
 /** The page is there and at rest. WebKit reports an error when a page is left while it still counts the stored files. */
 async function isReady(page: Page, url: string) {
   await isThere(page, url);
-  if (url.endsWith('/downloads')) await expect(page.getByText('The whole course works offline.')).toBeVisible({ timeout: 30_000 });
+  if (url.endsWith('/downloads')) await isDownloaded(page);
 }
 
 test('every page can be reloaded, and opened and reloaded without a network', async ({ page, context, site }) => {
   test.setTimeout(600_000); // 104 pages. WebKit needs some seconds for each without a graphics chip.
-  await page.goto(site.url);
+  await page.goto(`${site.url}settings/downloads`);
   await isStored(page);
+  await page.getByRole('button', { name: /^Download for offline use/ }).click({ timeout: 30_000 });
+  await isDownloaded(page);
   for (const path of PAGES) {
     await page.goto(site.url + path);
     await isReady(page, site.url + path);
@@ -124,9 +94,9 @@ test('an update waits for a tap, brings the new version and keeps the progress',
   await isStored(page);
   await saveProgress(page, finishLesson(newProgress(new Date()), lesson!, new Date()));
   await page.goto(`${site.url}course/list`);
-  await expect(page.getByText(`1 of ${lessons.length} lessons finished`)).toBeVisible();
+  await expect(page.getByText(`1 of ${lessons.length} lessons finished`)).toBeVisible({ timeout: 30_000 });
 
-  site.publish();
+  site.version = 'next';
   await page.evaluate(async () => void (await (await navigator.serviceWorker.ready).update()));
   const button = page.getByRole('button', { name: 'Update now' });
   await expect(button).toBeVisible({ timeout: 30_000 });

@@ -1,7 +1,8 @@
 # Installing on a phone
 
-The first visit needs the internet: it downloads the app and its lessons. Wait until the page has
-fully loaded. After that it opens and works offline.
+The first visit needs the internet: it downloads the app, but not the lessons. A lesson that was opened
+works offline. For the whole course, tap "Download for offline use" in Settings, Downloads, and wait for
+"Ready to use offline". Do this in the installed app: on an iPhone it has a storage of its own.
 
 ## iPhone and iPad
 

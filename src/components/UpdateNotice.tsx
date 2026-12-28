@@ -2,7 +2,7 @@ import { createEffect, Show, useContext } from 'solid-js';
 import { ProgressContext } from '../state/progress.ts';
 import { update } from '../state/update.ts';
 
-/** Only the pages with the bar at the bottom show it, so a lesson, a review and the test are never interrupted. */
+/** Only the pages with the bar at the bottom show it, and a lesson that could not be loaded, so a lesson, a review and the test are never interrupted. */
 export function UpdateNotice() {
   const { unsaved } = useContext(ProgressContext);
   createEffect(

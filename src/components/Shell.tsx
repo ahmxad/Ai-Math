@@ -5,6 +5,7 @@ import { links } from '../services/links.ts';
 import { dueReviews } from '../services/reviews.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
+import { OfferAfterInstall } from './DownloadOffer.tsx';
 import { Icon, type IconName } from './Icon.tsx';
 import { SaveNotice } from './SaveNotice.tsx';
 import { UpdateNotice } from './UpdateNotice.tsx';
@@ -68,6 +69,7 @@ export function Shell(props: { readonly children?: JSX.Element }) {
       <Show when={!isWide()}>
         <Tabs />
       </Show>
+      <OfferAfterInstall />
     </div>
   );
 }

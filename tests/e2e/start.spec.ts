@@ -57,7 +57,7 @@ const test = base.extend<{ site: Site }>({
       const file = isFile ? pathname : '/index.html';
       let body = readFileSync(`dist${file}`);
       if (site.isNew && file === '/index.html') body = Buffer.from(String(body).replace('<html ', '<html data-version="2" '));
-      if (site.isNew && file === '/sw.js') body = Buffer.from(String(body).replace(/(url:"index\.html",revision:")\w/, '$1new'));
+      if (site.isNew && file === '/sw.js') body = Buffer.from(String(body).replace(/("revision":")\w(\w+","url":"index\.html")/, '$1new$2'));
       const { trouble } = site;
       const isMet = trouble !== null && trouble.times > 0 && trouble.files.test(pathname);
       if (isMet) {

@@ -14,6 +14,7 @@ Versions in `package.json` are exact, and `npm ls` reports no invalid or missing
 | `vite` | 8.4.5 | ^20.19 or >=22.12 | |
 | `vite-plugin-pwa` | 2.0.0 | >=20.19 | `vite` up to ^8, Workbox ^7.4.1 |
 | `workbox-build`, `workbox-window` | 7.4.1 | >=20 | installed by `vite-plugin-pwa` |
+| `workbox-core`, `workbox-precaching`, `workbox-routing` | 7.4.1 | | the same version as `workbox-build` |
 | `tailwindcss`, `@tailwindcss/vite` | 4.3.5 | | `vite` up to ^8 |
 | `typescript` | 7.1.2 | >=16.20 | |
 | `vitest` | 5.1.2 | ^22.12, ^24 or >=26 | `vite` up to ^8 |
@@ -50,6 +51,8 @@ for, not as a rule. Check the peer range on every update.
 
 ## Why each addition
 
+- **`workbox-core`, `workbox-precaching` and `workbox-routing`** (2026-12-28): the service worker is our own file now, `src/sw.ts`, because the course must not be stored by itself. It uses the same parts of Workbox as the
+  generated one before. They were installed already, through `vite-plugin-pwa`; now the version is named here. Update all Workbox packages together.
 - **Fonts are files, not packages** (2026-12-25): Geologica, the text font of Light, is one variable file in `src/assets/fonts`, 48 KB with all
   weights, only Latin. It replaced `@fontsource-variable/figtree`. Its licence, OFL-1.1, is `public/licenses/geologica.txt` and ships with the app.
 

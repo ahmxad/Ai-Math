@@ -5,7 +5,7 @@ test.skip(({ browserName }) => browserName !== 'chromium', 'Only Chrome can be s
 // The learner has set the letters of the browser to twice their size.
 test.use({ viewport: { width: 390, height: 844 }, launchOptions: { args: ['--blink-settings=defaultFontSize=32'] } });
 
-for (const path of ['', 'course', 'course/learning', 'practice', 'lab', 'symbols', 'book', 'papers', 'settings', 'lesson/steps-to-the-right'])
+for (const path of ['', 'course', 'course/learning', 'practice', 'lab', 'symbols', 'book', 'papers', 'settings', 'settings/downloads', 'lesson/steps-to-the-right'])
   test(`with letters twice as large, nothing sticks out of the phone on /${path}`, async ({ page }) => {
     await page.goto(`/${path}`);
     await page.getByRole('heading', { level: 1 }).waitFor();

@@ -20,7 +20,7 @@ export function PlayerHeader(props: {
   return (
     <header class={['sticky top-0 z-10 pt-[env(safe-area-inset-top)]', { 'player-head bg-ground': props.share < 1 }]}>
       <div class="flex h-16 items-center gap-3 px-3">
-        <a href={props.closeTo ?? links.home} class="icon-button" aria-label={props.closeLabel}>
+        <a href={props.closeTo ?? links.home} class={['icon-button', { 'bg-ground': props.share === 1 }]} aria-label={props.closeLabel}>
           <Icon name="close" />
         </a>
         <Show

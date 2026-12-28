@@ -78,8 +78,8 @@ test('the picture itself is the control, and the buttons do the same', async ({ 
   await expect(page.getByTestId('lab-status')).toContainText('On one step to the right, the line rises by 3');
 });
 
-test('the picture is below the finger in the next frame, and lets go on a step', async ({ page }) => {
-  for (const [name, along] of [['vectors', 'xy'], ['matrices', 'xy'], ['slopes', 'x'], ['gradient-descent', 'x'], ['distributions', 'x'], ['softmax', 'y']] as const) {
+for (const [name, along] of [['vectors', 'xy'], ['matrices', 'xy'], ['slopes', 'x'], ['gradient-descent', 'x'], ['distributions', 'x'], ['softmax', 'y']] as const) {
+  test(`${name}: the picture is below the finger in the next frame, and lets go on a step`, async ({ page }) => {
     await page.goto(`/lab/${name}`);
     const handle = page.getByTestId('drag-handle');
     const box = (await (name === 'softmax' ? handle.first() : handle.last()).boundingBox())!;
@@ -107,8 +107,8 @@ test('the picture is below the finger in the next frame, and lets go on a step',
       expect(off, `${name} after ${far} px`).toBeLessThan(1);
     }
     await page.mouse.up();
-  }
-});
+  });
+}
 
 test('a swipe goes to the next instrument, and one tap goes back to the Lab', async ({ page }) => {
   await page.goto('/lab');

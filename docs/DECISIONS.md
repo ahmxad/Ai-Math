@@ -402,3 +402,30 @@ The order of the user, with what was decided on the way.
 - **The build has no preload hints** (`modulePreload: false`). The script of the first load fetches the same files itself, and WebKit warned about the second request.
 - **Firefox and WebKit are part of `npm run test:e2e`.** Playwright cannot tap in the installed Firefox, so the tests use the mouse there. WebKit on Linux is the engine of Safari, but it is not a real iPhone.
 - **The licences of all bundled packages ship with the app**, in `licenses/`. Vite writes the list with every build. The one of Workbox is a file of its own, because Vite does not see that package.
+
+## Download for offline use, from 2026-12-28
+
+**An exception to "the design and the features are final", ordered by the user.** Before, the app stored the whole course by itself and promised offline use too early.
+
+- **The first visit stores the app and nothing else.** The course is 191 files with 0.98 MB, packed: 178 lessons, the fonts of the formulas and the pictures of the sky and the creature. `isCourseFile` in `src/services/course-files.ts` draws the line.
+- **The service worker is our own file**, `src/sw.ts`, with Workbox for the app itself. The generated one can only store everything or nothing.
+- **An opened lesson also stores all fonts of the formulas**, about 135 KB once, because a later step may need one of them.
+- **The page downloads, not the service worker.** Only so can the bar count bytes that have really arrived, and only so does it work the same in Safari. The price: a closed app does not download. It goes on at the next start.
+- **It continues with whole files, not in the middle of one.** The largest one has 70 KB.
+- **"Ready to use offline" needs three things:** every file is there, every file has the size that the build wrote down in `course.json`, and the app itself is stored. At every later start only the names are compared, which costs nothing.
+- **The size on the button is what is sent**, packed. The storage it takes is about three times as much, so Downloads names both.
+- **A full device gets its room back:** the files of this download are deleted again, because saved progress needs room too. Lessons that were stored before stay. It does not start again by itself.
+- **Cancel keeps what has arrived.** The button then shows the smaller rest.
+- **"Remove download" deletes all lessons, also the opened ones.** Nobody can tell afterwards why a lesson was stored. Fonts and pictures stay, they belong to the app too. Progress is in another storage and is not touched.
+- **An update is offered only when it is complete:** the new service worker first copies what the learner has and downloads only changed files. If one is missing, it is not installed, and the old version stays whole. Whoever has the
+  version from before this change has the whole course, and keeps it.
+- **The offer counts as made when it was shown.** Where that cannot be saved, nobody is asked. On an iPhone, Safari and the installed app have separate storage, so it can come once in each.
+- **WebKit showed the old page after an update**, for an address that was open before, for up to ten minutes: GitHub lets browsers keep a page that long. Offline that was a blank page. Now the service worker sends the page with `no-cache`.
+- **The offer names the storage too** (the user's wish of 2026-12-28): the size on the button is what is sent, and the course takes about three times as much on the device.
+- **The browser tests ignore no message in general** (the user's wish of 2026-12-28). `allowed` in `tests/e2e/test.ts` is empty, and a test puts in only what it causes itself, with the reason. What was ignored before had these causes:
+  - *Firefox, "scroll-linked positioning":* our own code moved the painted picture inside the scroll event. Now it does so in the frame that follows at once, which looks the same.
+  - *Firefox, "A ServiceWorker intercepted the request", and WebKit, "Context is stopped":* a test left a page that was still loading. Now Firefox and WebKit first wait until nothing loads any more, so a file that really cannot be loaded fails the test.
+  - *Failed requests in the tests that break something:* the test server remembers which files it harmed, and only messages about these files are allowed. An uncaught error never is.
+  - *"404" on the copy of GitHub Pages:* only for addresses of the app without a dot, never for a file. *"GPU stall":* Chromium about live glass without a graphics chip, only in the tests that ask for it.
+  - `start.spec.ts` still does not look at messages at all: it blocks, slows and removes the files of the start itself.
+- **GitHub:** the working branch is pushed after every finished step, as a backup. Merging into `main` needs one approval for each stage, publishing always needs its own, and nothing is ever force-pushed.

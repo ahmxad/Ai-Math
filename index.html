@@ -85,7 +85,7 @@
     <div id="first">
       <canvas aria-hidden="true"></canvas>
       <div>
-        <p role="status">Downloading the course. After this, it works offline.</p>
+        <p role="status">Downloading the app.</p>
         <button type="button" hidden>Try again</button>
       </div>
     </div>
@@ -106,7 +106,8 @@
         const pen = canvas.getContext('2d');
         const isDay = theme === 'light';
         const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const FILES = ALL.filter(([url]) => !url.includes(isDay ? '/night-' : '/day-'));
+        // The pictures of the other theme are not needed.
+        const FILES = ALL.filter(([url]) => !(isDay ? /\/(creature-)?night-/ : /\/(creature-)?day-/).test(url));
         const all = FILES.reduce((sum, [, size]) => sum + size, 0);
         let got = 0;
         let share = all ? 0 : 0.6;
@@ -219,7 +220,7 @@
         };
         let stop = new AbortController();
         const load = async () => {
-          say('Downloading the course. After this, it works offline.', false);
+          say('Downloading the app.', false);
           stop.abort();
           const { signal } = (stop = new AbortController());
           // A second try must not wait for a request of the service worker that hangs, which is what the browser's cache does. Never without a connection: Firefox would not look at the stored files then.
@@ -246,7 +247,7 @@
             await add('link', { rel: 'stylesheet', href: FILES.find(([url]) => url.endsWith('.css'))[0] });
             await add('script', { type: 'module', src: FILES[0][0] });
           } catch {
-            if (!signal.aborted) fail('The course could not be downloaded. Check your connection and your free storage.');
+            if (!signal.aborted) fail('The app could not be downloaded. Check your connection and your free storage.');
           }
         };
         /** Loads the page again, because it may be old: a new version has files with other names. Without a connection that would leave an empty page, so then only the files are loaded again. */
@@ -273,7 +274,7 @@
         const fail = words => {
           stop.abort();
           if (!isHere && navigator.onLine === false) {
-            say('You are offline. Connect to the internet to download the course.', true);
+            say('You are offline. Connect to the internet to download the app.', true);
             addEventListener('online', () => location.reload(), { once: true });
           } else if (mayTryAgain()) restart();
           else say(words, true);

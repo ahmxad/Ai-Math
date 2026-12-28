@@ -1,5 +1,8 @@
 import { lessons, openLesson, playStep } from './play.ts';
 import { expect, test } from './test.ts';
+import manifest from '../../src/content/manifest.json' with { type: 'json' };
+
+const LEVELS = manifest.unitIds.map(id => id.replace('unit.', ''));
 
 test('the home page fits a phone and its navigation can be tapped', async ({ page }) => {
   await page.goto('/');
@@ -34,21 +37,24 @@ test('on the first day, the formula and one button fill the screen without scrol
   }
 });
 
-test('every summary fits a phone, and its symbols can be opened', async ({ page }) => {
-  test.setTimeout(60_000); // Nine pages, two of them long.
-  await page.setViewportSize({ width: 320, height: 568 });
+test('there is a summary for every level, and its symbols can be opened', async ({ page }) => {
   await page.goto('/book');
   const links = page.getByRole('main').getByRole('link', { name: /summaries/ });
-  await expect(links).toHaveCount(8);
-  const levels = await links.evaluateAll(all => all.map(link => link.getAttribute('href')!));
-  for (const level of levels.toReversed()) {
-    await page.goto(level);
-    await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), level).toBe(0);
-  }
+  await expect(links).toHaveCount(LEVELS.length);
+  expect(await links.evaluateAll(all => all.map(link => link.getAttribute('href')!))).toEqual(LEVELS.map(level => `/book/${level}`));
+  await page.goto(`/book/${LEVELS[0]}`);
   await page.getByRole('button', { name: 'plus sign' }).first().tap();
   await expect(page.getByRole('dialog', { name: 'plus sign' })).toBeVisible();
 });
+
+for (const level of LEVELS)
+  test(`the summary of ${level} fits a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto(`/book/${level}`);
+    // The longest page has hundreds of formulas, which takes seconds on a busy computer.
+    await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible({ timeout: 20_000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  });
 
 test('text is drawn with the bundled font', async ({ page }) => {
   await page.goto('/');

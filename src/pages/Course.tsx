@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from '@solidjs/router';
-import { createMemo, createSignal, For, Show, useContext } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, Show, useContext } from 'solid-js';
 import { BookmarkButton } from '../components/BookmarkButton.tsx';
+import { Download } from '../components/Download.tsx';
 import { FinishedFormula } from '../components/FinishedFormula.tsx';
 import { Icon, levelIcon } from '../components/Icon.tsx';
 import { LessonLoader } from '../components/LessonLoader.tsx';
@@ -19,6 +20,7 @@ import { doneIn, goalOf, isDone, nextLesson } from '../services/journey.ts';
 import { lessonSlug, links, partSlug, unitSlug } from '../services/links.ts';
 import { resumeIndex } from '../services/progress.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
+import { offline } from '../state/offline.ts';
 import { ProgressContext } from '../state/progress.ts';
 import { NotFound } from './NotFound.tsx';
 
@@ -110,8 +112,27 @@ export function Course() {
         <Row href={links.allLessons} name="All lessons" icon="list">
           The whole course as a list
         </Row>
+        <DownloadRow />
       </ul>
     </>
+  );
+}
+
+/** Here until the whole course is on this device. When that happens while the page is open, the row still says so. */
+function DownloadRow() {
+  const [isOpen, setOpen] = createSignal(false);
+  createEffect(
+    () => !['looking', 'impossible', 'ready'].includes(offline.now().phase),
+    isMissing => {
+      if (isMissing) setOpen(true);
+    },
+  );
+  return (
+    <Show when={isOpen()}>
+      <li class="flex md:col-span-3">
+        <Download isRow />
+      </li>
+    </Show>
   );
 }
 
