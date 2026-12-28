@@ -4,6 +4,7 @@ import type { Lesson, LessonId } from '../contracts/curriculum.ts';
 import { links } from '../services/links.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { update } from '../state/update.ts';
+import { Title } from './Title.tsx';
 import { UpdateNotice } from './UpdateNotice.tsx';
 
 /** Reads a lesson and hands it on. Says so while that takes time, and when it is not on this device. */
@@ -52,6 +53,7 @@ function Unavailable(props: { readonly isInMain?: boolean; readonly onRetry: () 
     <div class="mx-auto max-w-xl px-5 pt-10">
       {/* The pages in the frame have it already. */}
       <Show when={!props.isInMain}>
+        <Title page={isOffline ? 'You are offline' : 'Lesson not available'} />
         <UpdateNotice />
       </Show>
       <Heading ref={(element: HTMLHeadingElement) => (heading = element)} tabindex="-1" class="text-title">
@@ -59,7 +61,7 @@ function Unavailable(props: { readonly isInMain?: boolean; readonly onRetry: () 
       </Heading>
       <Show when={isOffline} fallback={<p class="mt-2">The lesson could not be loaded. Check your connection, then try again.</p>}>
         <p class="mt-2">This lesson is not stored on this device. Connect to the internet, and it opens by itself.</p>
-        <p class="mt-2">Lessons that you have opened before work offline. To store all of them, use “Download for offline use” in Settings, under Downloads.</p>
+        <p class="mt-2">Lessons that you have opened before work offline. When you are online, you can download all lessons in Settings, under Downloads.</p>
       </Show>
       <div class="mt-8 grid gap-3">
         <button type="button" class="button" onClick={() => props.onRetry()}>

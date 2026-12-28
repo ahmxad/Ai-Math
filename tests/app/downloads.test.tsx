@@ -151,9 +151,12 @@ test('an interrupted download goes on when the app is opened again', async () =>
 test('a server that does not send the files is named, and "Try again" works', async () => {
   serve = () => new Response('', { status: 404 });
   await open('/settings/downloads');
+  document.querySelector<HTMLElement>('main button')!.focus();
   click('Download for offline use');
   await settle();
   expect(main()).toContain('The server did not send all files.');
+  // The reason comes before the button.
+  expect(document.activeElement?.textContent).toContain('The download has stopped');
   serve = () => new Response(BODY);
   click('Try again');
   await settle();
@@ -170,7 +173,7 @@ test('a full device gives back the room, keeps the opened lessons, and does not 
   };
   click('Download for offline use');
   await settle();
-  expect(main()).toContain('There is not enough free storage on this device.');
+  expect(main()).toContain('There is not enough free storage on this device. The download needs 1.2 MB.');
   expect([...kept.keys()]).toEqual([APP, files[0]]);
 });
 
@@ -179,7 +182,7 @@ test('a cancelled download keeps what has arrived and does not go on later', asy
   await open('/settings/downloads');
   click('Download for offline use');
   await settle();
-  click('Cancel');
+  click('Cancel download');
   flush();
   expect(text('main button')).toBe('Download for offline use 0.2 MB');
   expect(main()).toContain('3 of 3 lessons work offline.');
@@ -194,6 +197,8 @@ test('removing the download deletes the lessons and nothing else', async () => {
   document.querySelector<HTMLButtonElement>('dialog .button')!.click();
   await settle();
   expect([...kept.keys()]).toEqual([APP, files[3]]);
+  // The pressed button is gone, so the page says what is left.
+  expect(document.activeElement?.textContent).toContain('0 of 3 lessons work offline.');
   expect(text('main button')).toBe('Download for offline use 0.6 MB');
 });
 

@@ -254,7 +254,7 @@ test.describe('when something is broken on purpose', () => {
     await context.setOffline(true);
     site.trouble = file => (site.course().includes(file) ? 'breaks' : null);
     await expect(page.getByText('Waiting for a connection').last()).toBeVisible(LONG);
-    await expect(page.getByText('The download continues when you are online.')).toBeVisible();
+    await expect(page.getByText('The download continues by itself when you are online.')).toBeVisible();
     const there = await stored(page);
     expect(there.length).toBeGreaterThan(5);
     // The learner closes the app and opens it again, still without a connection.

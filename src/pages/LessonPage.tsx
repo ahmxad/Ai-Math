@@ -241,7 +241,9 @@ function Finale(props: { readonly lesson: Lesson; readonly onRestart: () => void
           )}
         </For>
 
-        <h2 class="mt-8 text-xl">What you learned</h2>
+        <h2 id="learned" tabindex="-1" class="mt-8 text-xl">
+          What you learned
+        </h2>
         <ul class="mt-2 grid gap-2">
           <For each={learned()}>
             {text => (

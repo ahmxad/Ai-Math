@@ -1,4 +1,4 @@
-import { createSignal, For, Show, useContext } from 'solid-js';
+import { createSignal, flush, For, Show, useContext } from 'solid-js';
 import { Download } from '../components/Download.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LevelSign } from '../components/LevelSign.tsx';
@@ -13,6 +13,13 @@ export function Downloads() {
   const { units, lessons, lessonFile } = useContext(CurriculumContext);
   const [isRemoving, setRemoving] = createSignal(false);
   const now = offline.now;
+  let intro!: HTMLParagraphElement;
+  /** The button that was pressed is gone afterwards. What is left is read out instead. */
+  const remove = async () => {
+    await offline.remove();
+    flush();
+    intro.focus();
+  };
   const isKnown = () => now().phase !== 'looking' && now().phase !== 'impossible';
   const storedOf = (own: typeof lessons) => own.filter(({ id }) => now().stored.has(lessonFile(id))).length;
   const used = () => [...now().list.app, ...now().list.course.filter(({ url }) => now().stored.has(url))].reduce((sum, { bytes }) => sum + bytes, 0);
@@ -30,8 +37,8 @@ export function Downloads() {
           </p>
         }
       >
-        <p class="mt-2 mb-4">
-          {now().phase === 'ready' ? `All ${lessons.length} lessons work offline.` : `${storedOf(lessons)} of ${lessons.length} lessons work offline. Every lesson that you open is stored.`}
+        <p ref={element => (intro = element)} tabindex="-1" class="mt-2 mb-4">
+          {now().phase === 'ready' ? `All ${lessons.length} lessons work offline.` : `${storedOf(lessons)} of ${lessons.length} lessons work offline. When you open a lesson, it is stored and works offline too.`}
         </p>
         <Download />
         <Show when={now().phase === 'ready'}>
@@ -39,7 +46,7 @@ export function Downloads() {
             Remove download
           </button>
         </Show>
-        <p class="mt-4 text-base text-muted">The app uses {inWords(used())} of storage on this device.</p>
+        <p class="mt-4 text-base text-muted">The app uses {inWords(used())} of storage on this device.{now().phase === 'idle' ? ` With the download, it uses ${inWords(used() + now().room)}.` : ''}</p>
         <ul class="mt-6 divide-y divide-line border-y border-line">
           <For each={units}>
             {({ unit, lessons: own }, index) => {
@@ -55,7 +62,7 @@ export function Downloads() {
                   </span>
                   <Show when={isFull()}>
                     <span class="flex items-center gap-1 text-base text-right-ink">
-                      <Icon name="check" /> Offline
+                      <Icon name="check" /> Stored
                     </span>
                   </Show>
                 </li>
@@ -65,13 +72,13 @@ export function Downloads() {
         </ul>
       </Show>
       <Show when={isRemoving()}>
-        <Remove onClose={() => setRemoving(false)} />
+        <Remove onRemove={() => void remove()} onClose={() => setRemoving(false)} />
       </Show>
     </>
   );
 }
 
-function Remove(props: { readonly onClose: () => void }) {
+function Remove(props: { readonly onRemove: () => void; readonly onClose: () => void }) {
   return (
     <Sheet title="Remove download" onClose={() => props.onClose()}>
       <p>The lessons will be deleted from this device, also those that you have opened. After that, you need a connection to open a lesson.</p>
@@ -81,8 +88,8 @@ function Remove(props: { readonly onClose: () => void }) {
           type="button"
           class="button"
           onClick={event => {
-            void offline.remove();
             event.currentTarget.closest('dialog')!.close();
+            props.onRemove();
           }}
         >
           Remove download

@@ -41,7 +41,7 @@ export function OfferAfterLesson() {
         <Offer
           onClose={() => {
             close();
-            document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
+            document.getElementById('learned')?.focus();
           }}
         />
       </section>
@@ -49,9 +49,9 @@ export function OfferAfterLesson() {
   );
 }
 
-/** When the installed app is opened for the first time. */
+/** When the installed app is opened for the first time. Whoever types already is not interrupted, but asked the next time. */
 export function OfferAfterInstall() {
-  const [isOpen, close] = createOffer(isInstalled);
+  const [isOpen, close] = createOffer(() => isInstalled() && !document.activeElement?.matches('input, textarea'));
   return (
     <Show when={isOpen()}>
       <Sheet title="Learn offline" onClose={close}>
