@@ -4,7 +4,7 @@
   "nodeId": "node.weight-and-bias",
   "metadata": {
     "title": "Weight and bias",
-    "summary": "Two numbers decide where a line runs.",
+    "summary": "An AI multiplies each input by a number, the weight, and adds another number, the bias.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.weight-and-bias-1",
-      "statement": "Say what the weight and the bias do"
+      "statement": "Explain how the weight and the bias change a line"
     },
     {
       "id": "objective.weight-and-bias-2",
-      "statement": "Work out $wx + b$"
+      "statement": "Calculate $wx + b$"
     },
     {
       "id": "objective.weight-and-bias-3",
-      "statement": "Work out a neuron with two inputs"
+      "statement": "Calculate the output of a neuron with two inputs"
     }
   ],
   "introducesSymbolId": "symbol.w",
@@ -37,8 +37,8 @@
   "aiApplications": [
     {
       "title": "One artificial neuron",
-      "explanation": "A neuron multiplies each input by its weight, adds the results and adds a bias. An AI model is built from a huge number of such small calculations.",
-      "example": "With the inputs $3$ and $1$, the weights $2$ and $4$ and the bias $1$, the neuron works out $6 + 4 + 1 = 11$."
+      "explanation": "A neuron multiplies each input by its weight, and adds the products and a bias. A large AI model contains a huge number of such small calculations.",
+      "example": "With the inputs $3$ and $1$, the weights $2$ and $4$ and the bias $1$, a neuron calculates $6 + 4 + 1 = 11$."
     }
   ],
   "bookSectionIds": [
@@ -48,10 +48,10 @@
     {
       "id": "step.names",
       "type": "story",
-      "prompt": "Two names from AI",
+      "prompt": "The equation of a line in AI",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a straight line. It goes through the point 0, 1 and climbs 2 steps with each step to the right.",
+        "altText": "Two axes and the straight line y = 2x + 1. It goes through (0, 1) and rises 2 steps with each step to the right.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -93,19 +93,19 @@
         ]
       },
       "body": [
-        "You know the slope and the start height of a line. In AI they have other names.",
-        "The slope is called the weight, $w$. The start height is called the bias, $b$. Here $w$ is $2$ and $b$ is $1$.",
-        "Read it aloud: y equals w x plus b."
+        "With variables for the slope and the intercept, the equation of a line is $y = wx + b$. In the picture, $w = 2$ and $b = 1$.",
+        "In AI, the slope $w$ is called the **weight**, because it says how strongly the input counts.",
+        "You say: y equals w x plus b."
       ],
       "latex": "y = wx + b"
     },
     {
       "id": "step.try",
       "type": "slider-lab",
-      "prompt": "Change both numbers. Which one turns the line? Which one moves it up and down?",
+      "prompt": "Change $w$ and $b$. Which one turns the line, and which one moves it up and down?",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a straight line through 0, 0. It climbs 1 step with each step to the right. Its weight and its bias can be changed.",
+        "altText": "Two axes and the straight line y = wx + b. At the start, w is 1 and b is 0, so the line goes through the origin and rises 1 step with each step to the right.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -199,20 +199,11 @@
     {
       "id": "step.through",
       "type": "slider-lab",
-      "prompt": "Make the line go through the points $(0, -1)$ and $(1, 2)$.",
+      "prompt": "Make the line go through both dots, $(0, -1)$ and $(1, 2)$.",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a straight line through 0, 0. It climbs 1 step with each step to the right. Its weight and its bias can be changed.",
+        "altText": "Two axes, two dots at (0, minus 1) and (1, 2), and the straight line y = wx + b. At the start, w is 1 and b is 0, so the line goes through the origin and misses both dots.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -5,
-          "max": 5
-        },
         "functions": [
           {
             "expression": {
@@ -238,6 +229,25 @@
               ]
             },
             "label": "$y = wx + b$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "points": [
+          {
+            "x": 0,
+            "y": -1
+          },
+          {
+            "x": 1,
+            "y": 2
           }
         ]
       },
@@ -393,9 +403,8 @@
               }
             },
             "feedback": {
-              "explanation": "At $1$ this line has the height $1$, not $2$.",
-              "misconception": "You may have used the height $2$ as the slope.",
-              "hint": "How far is it from the height $-1$ up to the height $2$?"
+              "explanation": "For $x = 1$, this line has the height $2 - 1 = 1$, not $2$.",
+              "hint": "How many steps is it from the height $-1$ up to the height $2$?"
             }
           },
           {
@@ -412,9 +421,8 @@
               }
             },
             "feedback": {
-              "explanation": "At $0$ this line has the height $1$, not $-1$.",
-              "misconception": "You may have overlooked the minus sign.",
-              "hint": "What is the height of the first point?"
+              "explanation": "For $x = 0$, this line has the height $1$, not $-1$.",
+              "hint": "Which of the two numbers is the height at $x = 0$?"
             }
           },
           {
@@ -431,27 +439,25 @@
               }
             },
             "feedback": {
-              "explanation": "At $1$ this line has the height $0$, not $2$.",
-              "misconception": "You may have set only the bias.",
-              "hint": "How far is it from the height $-1$ up to the height $2$?"
+              "explanation": "This line goes through $(0, -1)$, but for $x = 1$ it has the height $0$, not $2$.",
+              "hint": "How much must the line rise with one step to the right?"
             }
           }
         ],
         "fallbackFeedback": {
           "explanation": "This line misses at least one of the two points.",
-          "misconception": "Two numbers at once are hard to find by trying.",
-          "hint": "The first point has $0$ for $x$, so it shows the bias. Set $b$ first."
+          "hint": "Set $b$ first. It is the height of the line at $x = 0$."
         },
-        "whyCorrect": "The first point shows the bias, $-1$. From there the line must climb $3$ in one step, up to $2$. So the weight is $3$."
+        "whyCorrect": "The point $(0, -1)$ is on the y-axis, so $b = -1$. From there to $(1, 2)$, the line rises by $3$ in one step to the right, so $w = 3$."
       }
     },
     {
       "id": "step.weight",
       "type": "story",
-      "prompt": "What the weight says",
+      "prompt": "What the weight changes",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with three straight lines through 0, 0. One climbs 2 steps with each step to the right, one is flat, and one falls 1 step with each step.",
+        "altText": "Two axes and three straight lines through the origin. With each step to the right, the line w = 2 rises 2 steps, and the line w = minus 1 falls 1 step. The line w = 0 is horizontal.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -517,25 +523,14 @@
         ]
       },
       "body": [
-        "A weight far from zero lets the input count strongly. With the weight $0$ the input does not count at all.",
-        "With a weight below zero, a larger input makes the output smaller."
+        "The weight is the slope, so it turns the line. The further it is from zero, the more strongly the input counts.",
+        "With $w = 0$, the input does not count at all. With a negative weight, the output becomes smaller when the input grows."
       ]
     },
     {
       "id": "step.work-out",
       "type": "fill-number",
-      "prompt": "What is $wx + b$ when $x$ is $3$, $w$ is $-2$ and $b$ is $5$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "What is $wx + b$ for $x = 3$, $w = -2$ and $b = 5$?",
       "answer": {
         "op": "rat",
         "num": -1,
@@ -549,9 +544,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-16$ is $-2 \\cdot (3 + 5)$.",
-            "misconception": "You may have added first.",
-            "hint": "Which comes first here, times or plus?"
+            "explanation": "If you add before you multiply, you get $-2 \\cdot (3 + 5) = -16$.",
+            "hint": "Which two numbers are multiplied in $wx$?"
           }
         },
         {
@@ -561,8 +555,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$11$ is $2 \\cdot 3 + 5$.",
-            "misconception": "You may have lost the minus sign of the weight.",
+            "explanation": "If you overlook the minus sign of $-2$, you get $6 + 5 = 11$.",
             "hint": "What is $-2 \\cdot 3$?"
           }
         },
@@ -573,16 +566,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $3 - 2 + 5$.",
-            "misconception": "You may have added all three numbers.",
-            "hint": "$wx$ means $w$ times $x$."
+            "explanation": "If you add all three numbers, you get $-2 + 3 + 5 = 6$.",
+            "hint": "What does $wx$ mean?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not $wx + b$ for these numbers.",
-        "misconception": "Three letters at once are easy to mix up.",
-        "hint": "First multiply weight and input. Then add the bias."
+        "explanation": "This is not $wx + b$ for these numbers.",
+        "hint": "Multiply the weight by the input first. Then add $b$."
       },
       "check": {
         "kind": "substitution",
@@ -631,15 +622,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "Weight times input is $-2 \\cdot 3 = -6$. Then add the bias: $-6 + 5 = -1$."
+      "whyCorrect": "The weight times the input is $-2 \\cdot 3 = -6$. Then add $b$: $-6 + 5 = -1$."
     },
     {
       "id": "step.bias",
       "type": "story",
-      "prompt": "What the bias says",
+      "prompt": "What the intercept changes",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two straight lines side by side. Both climb 1 step with each step to the right. One goes through 0, 0 and the other through 0, 3.",
+        "altText": "Two axes and two straight lines. Both rise 1 step with each step to the right. The line b = 0 goes through the origin, and the line b = 3 goes through (0, 3).",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -678,25 +669,14 @@
         ]
       },
       "body": [
-        "The bias is added at the end, whatever the input is. So it moves the whole line up or down.",
+        "In AI, the intercept $b$ is called the **bias**. It is added at the end, whatever the input is, so it moves the whole line up or down.",
         "In everyday English, “bias” means an unfair view. Here it is only the name of a number."
       ]
     },
     {
       "id": "step.every-output",
       "type": "mcq",
-      "prompt": "You want every output to grow by the same amount, whatever the input is. What do you change?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Every output of $wx + b$ should grow by the same amount, whatever the input is. What do you change?",
       "choices": [
         {
           "id": "bias",
@@ -708,8 +688,7 @@
           "label": "Make the weight larger",
           "correct": false,
           "feedback": {
-            "explanation": "Then the outputs of large inputs grow more. For the input zero, nothing changes.",
-            "misconception": "You may have thought that a larger weight lifts the whole line.",
+            "explanation": "For the input $0$, the output stays the same, because $w \\cdot 0$ is $0$ for every weight.",
             "hint": "Which of the two numbers is not multiplied by the input?"
           }
         },
@@ -718,9 +697,8 @@
           "label": "Make both of them larger",
           "correct": false,
           "feedback": {
-            "explanation": "The larger weight changes each output by another amount.",
-            "misconception": "You may have thought that both numbers do the same.",
-            "hint": "Which of the two numbers is not multiplied by the input?"
+            "explanation": "The larger bias changes all outputs by the same amount, but the larger weight does not.",
+            "hint": "Which of the two changes turns the line, and which one only moves it?"
           }
         }
       ],
@@ -728,44 +706,66 @@
         "kind": "conceptual",
         "rationale": "Nothing to calculate: the learner decides which number acts on every output alike."
       },
-      "whyCorrect": "The bias is added at the end and is not multiplied by the input. So every output grows by the same amount."
+      "whyCorrect": "The bias is not multiplied by the input. So a larger bias adds the same amount to every output."
     },
     {
       "id": "step.neuron",
       "type": "story",
-      "prompt": "A neuron",
+      "prompt": "A calculation with two inputs",
       "visual": {
-        "kind": "arithmetic-groups",
-        "altText": "Three groups of dots with plus signs between them. They have 6 dots, 4 dots and 1 dot.",
+        "kind": "neural-network",
+        "altText": "Two circles on the left with the inputs 3 and 1. A line with the weight 2 goes from the 3 to a circle on the right, and a line with the weight 4 goes from the 1 to the same circle. It holds the output 11. The bias is not drawn.",
         "interactive": false,
-        "operation": "add",
-        "groups": [
-          6,
-          4,
-          1
+        "layers": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "11"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2,
+              4
+            ]
+          ]
         ]
       },
       "body": [
-        "An artificial neuron is named after the cells of the brain. It can have many inputs, each with its own weight. It multiplies, adds everything up, and adds one bias.",
-        "Say the inputs are $3$ and $1$, the weights are $2$ and $4$, and the bias is $1$. The result is $6 + 4 + 1$.",
-        "Usually one more step follows. You will meet it soon."
+        "Multiply each input by its own weight, and then add all products and one bias. This calculation is called a **neuron**, after the nerve cells of the brain.",
+        "In the picture, the inputs $3$ and $1$ have the weights $2$ and $4$. With the bias $1$, the output is $11$.",
+        "Usually one more calculation follows. You will meet it in a later lesson."
       ],
       "latex": "2 \\cdot 3 + 4 \\cdot 1 + 1 = 11"
     },
     {
       "id": "step.two-inputs",
       "type": "fill-number",
-      "prompt": "A neuron has the inputs $2$ and $5$. Their weights are $3$ and $-1$, and the bias is $8$. What is the result?",
+      "prompt": "A neuron has the inputs $2$ and $5$. Their weights are $3$ and $-1$, and the bias is $8$. What is the output?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "kind": "neural-network",
+        "altText": "Two circles on the left with the inputs 2 and 5. A line with the weight 3 goes from the 2 to a circle on the right, and a line with the weight minus 1 goes from the 5 to the same circle. The output is unknown. The bias is not drawn.",
         "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
+        "layers": [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "?"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              3,
+              -1
+            ]
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -781,7 +781,6 @@
           },
           "feedback": {
             "explanation": "$1$ is $6 - 5$, without the bias.",
-            "misconception": "You may have forgotten the bias.",
             "hint": "What is still added at the end?"
           }
         },
@@ -792,8 +791,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is $6 + 5 + 8$.",
-            "misconception": "You may have lost the minus sign of the second weight.",
+            "explanation": "If you overlook the minus sign of $-1$, you get $6 + 5 + 8 = 19$.",
             "hint": "What is $-1 \\cdot 5$?"
           }
         },
@@ -804,16 +802,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$21$ is $3 \\cdot 5 - 1 \\cdot 2 + 8$.",
-            "misconception": "You may have swapped the inputs.",
-            "hint": "The first weight belongs to the first input."
+            "explanation": "If you swap the two weights, you get $-1 \\cdot 2 + 3 \\cdot 5 + 8 = 21$.",
+            "hint": "Which weight belongs to the input $2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not what this neuron gives.",
-        "misconception": "Five numbers at once are easy to mix up.",
-        "hint": "Multiply each input by its own weight. Add both results, then the bias."
+        "explanation": "This is not the output of the neuron.",
+        "hint": "Multiply each input by its own weight. What are the two products?"
       },
       "check": {
         "kind": "numeric",
@@ -863,25 +859,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "$3 \\cdot 2 = 6$ and $-1 \\cdot 5 = -5$. Then $6 - 5 + 8 = 9$."
+      "whyCorrect": "The products are $3 \\cdot 2 = 6$ and $-1 \\cdot 5 = -5$. With the bias, the output is $6 - 5 + 8 = 9$."
     },
     {
       "id": "step.learning",
       "type": "story",
-      "prompt": "What learning changes",
+      "prompt": "What training changes",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two straight lines. The line called before climbs 1 step for every two steps to the right. The line called after climbs 2 steps with each step to the right.",
+        "altText": "Two axes, five dots and two straight lines. The dots are at (minus 2, minus 2.5), (minus 1, minus 2), (0, 1), (1, 4) and (2, 4.5). The line called before is far from most of them. The line called after runs close to all of them.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -5,
-          "max": 5
-        },
         "functions": [
           {
             "expression": {
@@ -927,11 +914,42 @@
             },
             "label": "after"
           }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "points": [
+          {
+            "x": -2,
+            "y": -2.5
+          },
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4.5
+          }
         ]
       },
       "body": [
-        "In “AI training”, a program changes the weights and the biases a little, again and again. It keeps going until the outputs fit the examples well.",
-        "So learning means finding good numbers. How it finds them is the subject of a later level."
+        "The dots are examples. In training, a program changes the weight and the bias a little, again and again, until the line runs close to the examples.",
+        "A real model has a very large number of weights and biases, but the goal is the same: outputs that fit the examples. Level 5 shows how this works."
       ]
     }
   ]
