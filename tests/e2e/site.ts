@@ -43,13 +43,18 @@ export interface Site {
   trouble: (file: string) => Trouble | null;
   /** Milliseconds before a file of the course is sent. */
   delay: number;
+  /** Whether a failed request was for a file that this server has harmed, or that is gone from the next version. For `allowed`, in tests that do so on purpose. */
+  readonly isHarmed: (problem: string) => boolean;
   /** Every file of the published version that is no part of the app itself. */
   readonly course: () => string[];
 }
 export const lessonsIn = (files: readonly string[]) => files.filter(isLesson);
 
 export const test = base.extend<{ site: Site }>({
-  site: async ({}, use) => {
+  site: async ({ allowed }, use) => {
+    // Every address of the app that is no file gets 404.html, which is the app, with the status 404. A name with a dot is a file and never allowed.
+    allowed.push(problem => /^(404|console error: Failed to load resource: .* 404 .*) http:\/\/localhost:\d+\/Ai-Math\/[^.]*$/.test(problem));
+    const harmed = new Set<string>();
     const folder = () => (site.version === 'online' && ONLINE) || NEW;
     const server = createServer((request, response) => {
       const { pathname } = new URL(request.url!, 'http://localhost');
@@ -61,7 +66,9 @@ export const test = base.extend<{ site: Site }>({
       const isOldName = isNext && swaps.some(([from]) => wanted.includes(from));
       const path = (isNext && names.find(name => toNext(name) === wanted)) || wanted;
       const isFile = pathname.startsWith(BASE) && !isOldName && existsSync(`${folder()}/${path}`) && statSync(`${folder()}/${path}`).isFile();
+      if (isOldName) harmed.add(wanted);
       const trouble = site.trouble(wanted);
+      if (trouble) harmed.add(wanted);
       if (trouble === 'hangs') return;
       if (trouble === 'breaks') return void response.destroy();
       const file = isFile && trouble !== 'gone' ? path : '404.html';
@@ -84,6 +91,7 @@ export const test = base.extend<{ site: Site }>({
       asked: [],
       trouble: () => null,
       delay: 0,
+      isHarmed: problem => !problem.startsWith('uncaught') && [...harmed].some(file => problem.endsWith(`/${file}`)),
       course: () => (site.version === 'next' ? names.map(toNext) : all(folder())).filter(isCourseFile),
     };
     await use(site);

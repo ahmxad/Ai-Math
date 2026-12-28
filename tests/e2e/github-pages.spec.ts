@@ -22,8 +22,10 @@ const isStored = (page: Page) => page.waitForFunction(() => navigator.serviceWor
 
 test.describe('without a service worker, as on the very first visit', () => {
   test.use({ serviceWorkers: 'block' });
-  test('every page opens from a direct link', async ({ page, site }) => {
+  test('every page opens from a direct link', async ({ page, site, allowed }) => {
     test.setTimeout(180_000);
+    // Playwright says so itself, because this test blocks the service worker.
+    allowed.push(problem => problem.startsWith('console warning: Service Worker registration blocked by Playwright'));
     for (const path of PAGES) {
       await page.goto(site.url + path);
       await isThere(page, site.url + path);

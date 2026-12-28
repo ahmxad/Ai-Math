@@ -1,10 +1,11 @@
 /** The download for offline use, on the build for GitHub Pages. */
 import type { Page } from '@playwright/test';
+import { isCourseFile } from '../../src/services/course-files.ts';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
 import { saveProgress } from './open-step.ts';
 import { lessons, playStep } from './play.ts';
 import { CHANGED, lessonsIn, test, type Site } from './site.ts';
-import { expect } from './test.ts';
+import { expect, isAtRest } from './test.ts';
 
 const [first, second] = lessons;
 const slug = (lesson = first) => lesson!.id.replace('lesson.', '');
@@ -13,9 +14,6 @@ const bar = (page: Page) => page.getByRole('progressbar', { name: 'Download for 
 const ready = (page: Page) => page.locator('main').getByText('Ready to use offline').last();
 const percent = async (page: Page) => Number(await bar(page).getAttribute('aria-valuenow'));
 const LONG = { timeout: 25_000 };
-
-/** Nothing loads any more, so the page can be left. The Firefox of the computer never says so while it is offline, and there three seconds are enough. */
-const isAtRest = (page: Page) => page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
 
 /** The app is there, and its service worker answers. */
 async function visit(page: Page, site: Site, path = '') {
@@ -246,10 +244,11 @@ test.describe('with a good connection', () => {
 });
 
 test.describe('when something is broken on purpose', () => {
-  test.use({ mayFail: true });
-
-  test('a broken connection is waited for, also after the app was closed, and nothing is loaded twice', async ({ page, context, site }) => {
+  test('a broken connection is waited for, also after the app was closed, and nothing is loaded twice', async ({ page, context, site, allowed }) => {
     test.setTimeout(150_000);
+    // The connection breaks while files of the course are on their way. Each browser reports these files, and no others may be missing.
+    allowed.push(problem => /^console error: Failed to load resource: (net::ERR_INTERNET_DISCONNECTED|WebKit encountered an internal error) /.test(problem) && isCourseFile(problem));
+    allowed.push(site.isHarmed);
     await visit(page, site, 'settings/downloads');
     site.delay = 200;
     await button(page).click();
@@ -272,7 +271,8 @@ test.describe('when something is broken on purpose', () => {
     expect(site.asked.filter(file => there.includes(file))).toEqual([]);
   });
 
-  test('a server that breaks off some files does not stop the download', async ({ page, site }) => {
+  test('a server that breaks off some files does not stop the download', async ({ page, site, allowed }) => {
+    allowed.push(site.isHarmed);
     await visit(page, site, 'settings/downloads');
     const broken = new Set<string>();
     // Every seventh file breaks off the first time, as on the real address.
@@ -282,7 +282,8 @@ test.describe('when something is broken on purpose', () => {
     expect(broken.size).toBeGreaterThan(20);
   });
 
-  test('a download that fails says why, and "Try again" finishes it', async ({ page, site }) => {
+  test('a download that fails says why, and "Try again" finishes it', async ({ page, site, allowed }) => {
+    allowed.push(site.isHarmed);
     await visit(page, site, 'settings/downloads');
     site.trouble = file => (file.startsWith(CHANGED) ? 'gone' : null);
     await button(page).click();
@@ -324,8 +325,9 @@ test.describe('when something is broken on purpose', () => {
     await download(page, site);
   });
 
-  test('during an update the old version stays whole until the new one is', async ({ page, context, site }) => {
+  test('during an update the old version stays whole until the new one is', async ({ page, context, site, allowed }) => {
     test.setTimeout(150_000);
+    allowed.push(site.isHarmed);
     await visit(page, site);
     await withProgress(page);
     await download(page, site);
@@ -352,7 +354,8 @@ test.describe('when something is broken on purpose', () => {
     await hasProgress(page, site);
   });
 
-  test('a lesson that a new version has replaced leads to the update', async ({ page, site }) => {
+  test('a lesson that a new version has replaced leads to the update', async ({ page, site, allowed }) => {
+    allowed.push(site.isHarmed);
     await visit(page, site);
     site.version = 'next';
     await page.goto(`${site.url}lesson/${slug()}`);
@@ -362,7 +365,8 @@ test.describe('when something is broken on purpose', () => {
     await expect(page.locator('html[data-version="2"]')).toHaveCount(1);
   });
 
-  test('a lesson that never arrives ends with a message and not with endless loading', async ({ page, site }) => {
+  test('a lesson that never arrives ends with a message and not with endless loading', async ({ page, site, allowed }) => {
+    allowed.push(site.isHarmed);
     await visit(page, site);
     site.trouble = file => (file.startsWith(CHANGED) ? 'hangs' : null);
     await page.goto(`${site.url}lesson/${slug()}`);
