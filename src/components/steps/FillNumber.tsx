@@ -82,7 +82,8 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
             onInput={event => setTyped(event.currentTarget.value)}
             onKeyDown={event => event.key === 'Enter' && check()}
           />
-          <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px]">
+          {/* With 13 keys, six in a row would leave one alone. */}
+          <div role="group" aria-label="Number keys" class={['mx-auto mt-2 grid max-w-md gap-[3px]', keys().length > 12 ? 'grid-cols-5' : 'grid-cols-6']}>
             <For each={keys()}>
               {key => (
                 <button type="button" class="token min-w-0 px-0" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
