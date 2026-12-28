@@ -230,7 +230,10 @@
           try {
             await Promise.all(
               FILES.map(async ([url]) => {
+                // The pictures of the other theme are not on the device yet, and the app starts without them too.
+                const isPicture = url.endsWith('.webp');
                 const answer = await fetch(url, { signal, cache });
+                if (!answer.ok && isPicture) return;
                 if (!answer.ok) throw new Error(answer.status);
                 const reader = answer.body.getReader();
                 for (let part = await reader.read(); !part.done; part = await reader.read()) {

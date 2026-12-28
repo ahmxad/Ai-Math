@@ -36,7 +36,8 @@ test.describe('less motion', () => {
 test.describe('no WebGL', () => {
   test.use({ graphics: 'full' });
   test('without WebGL, and after a crash of it, the painted picture stays', async ({ page, allowed }) => {
-    allowed.push(isWithoutChip);
+    // Firefox can say what the test does here on purpose.
+    allowed.push(isWithoutChip, problem => problem.includes('WebGL context was lost'));
     await page.goto('/course');
     // Building the live glass without a graphics chip takes seconds on a busy computer.
     await expect(page.locator(`${world} canvas`)).toHaveCount(2, { timeout: 15_000 });
