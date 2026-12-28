@@ -9,7 +9,7 @@ for (const [width, height] of [[768, 1024], [1024, 768], [1440, 900]] as const) 
     test.use({ viewport: { width, height } });
 
     test('no page is wider than the screen, and the tabs stand on the left', async ({ page }) => {
-      test.setTimeout(90_000);
+      test.setTimeout(300_000); // Twenty pages. WebKit needs some seconds for each without a graphics chip.
       for (const path of PAGES) {
         await page.goto(`/${path}`);
         await page.locator('h1').first().waitFor();

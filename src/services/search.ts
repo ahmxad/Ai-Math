@@ -39,7 +39,8 @@ const EMPTY = new Set('a the of is what to in does mean symbol with an and how d
 const SPOKEN: Readonly<Record<string, string>> = {
   '%': 'percent', '=': 'equals', '+': 'plus', '−': 'minus', '<': 'less', '≤': 'less', '≥': 'greater than', '√': 'root', '±': 'plus or minus', '∝': 'proportional', '∏': 'product', 'λ': 'lambda', 'π': 'pi', '∑': 'sum', '≈': 'about equal', '∇': 'gradient', '∂': 'partial',
   '∈': '\\in', '∞': 'infinity', '·': 'times', '×': 'times', '⊙': 'place by place', 'α': 'alpha', 'β': 'beta', 'δ': 'delta', 'ε': 'epsilon', 'η': 'eta', 'θ': 'theta',
-  'μ': 'mu', 'σ': 'sigma',
+  // The second one is the micro sign that some keyboards type.
+  'μ': 'mu', 'µ': 'mu', 'σ': 'sigma',
 };
 const plain = (text: string) =>
   text
@@ -66,19 +67,21 @@ function isNear(word: string, known: string): boolean {
   return rows.at(-1)!.at(-1)! <= allowed;
 }
 
-/** From 0 to 3. Every word must be found, and a hit in the name counts most. */
+/** From 0 to 3. Every word must be found, a hit in the name counts most. The start of a word counts less when it is very short: “mu” is not “multiply”. */
 function score(asked: readonly string[], name: string, more: string): number {
-  const [first, second] = [` ${plain(name)}`, ` ${plain(more)}`];
+  const [first, second] = [` ${plain(name)} `, ` ${plain(more)} `];
   const both = first + second;
   let sum = 0;
   for (const word of asked) {
-    const points = first.includes(` ${word}`)
+    const points = first.includes(` ${word} `) || (word.length > 2 && first.includes(` ${word}`))
       ? 3
-      : second.includes(` ${word}`)
-        ? 2
-        : both.includes(word) || both.split(' ').some(known => isNear(word, known))
-          ? 1
-          : 0;
+      : second.includes(` ${word} `)
+        ? 2.2
+        : both.includes(` ${word}`)
+          ? 2
+          : both.includes(word) || both.split(' ').some(known => isNear(word, known))
+            ? 1
+            : 0;
     if (points === 0) return 0;
     sum += points;
   }

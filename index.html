@@ -133,8 +133,10 @@
         }).sort((a, b) => a.z - b.z);
         const COLOURS = isDay ? ['#e39400', '#e8590a', '#d62a17'] : ['#ffe3a0', '#ff9a34', '#f0432a'];
         let isDrawing = false;
-        const draw = () => {
-          isDrawing = first.isConnected && !first.classList.contains('gone') && (again.hidden || from !== null || Math.abs(turn) > 0.001);
+        let before = 0;
+        const draw = now => {
+          // On a later visit nobody sees the glass, and drawing it could keep the app itself from starting.
+          isDrawing = first.isConnected && !/gone|quick/.test(first.className) && (again.hidden || from !== null || Math.abs(turn) > 0.001);
           if (!isDrawing) return;
           const [width, height, dense] = [innerWidth, innerHeight, Math.min(devicePixelRatio, 2)];
           if (canvas.width !== Math.round(width * dense)) canvas.width = Math.round(width * dense);
@@ -174,15 +176,19 @@
             pen.fill();
             pen.globalCompositeOperation = isDay ? 'multiply' : 'source-over';
           }
-          requestAnimationFrame(draw);
+          // A device that draws slowly gets a pause after each picture, so that the download and the app have their turn.
+          const isHard = now - before > 50;
+          before = now;
+          if (isHard) setTimeout(requestAnimationFrame, 200, draw);
+          else requestAnimationFrame(draw);
         };
-        const wake = () => isDrawing || draw();
-        draw();
+        const wake = () => isDrawing || draw(performance.now());
+        // Everything is on the device already: the ground alone is enough for a moment.
+        if (navigator.serviceWorker?.controller) first.classList.add('quick');
+        wake();
         first.addEventListener('pointerdown', event => ((from = event.clientX - aim * innerWidth), wake()));
         addEventListener('pointermove', event => from !== null && (aim = Math.max(-0.6, Math.min(0.6, (event.clientX - from) / innerWidth))));
         for (const name of ['pointerup', 'pointercancel']) addEventListener(name, () => ((from = null), (aim = 0)));
-        // Everything is on the device already: the ground alone is enough for a moment.
-        if (navigator.serviceWorker?.controller) first.classList.add('quick');
         if (!all) return; // During development the app loads itself.
 
         const say = (words, isStuck) => {
@@ -190,42 +196,103 @@
           again.hidden = !isStuck;
           wake();
         };
-        let last = 0;
+        /** Seconds without any progress. A page in the background or a sleeping phone does not count them. */
+        let idle = 0;
+        /** Seconds that the download took. The browser may have to load a file again to start it. */
+        let took = 0;
+        let isHere = false;
+        const ONCE = 'ai-math-quest-tried-again';
+        /** The page tries again by itself only once, until the app has started. Where this cannot be remembered, never. */
+        const hasTriedAgain = () => {
+          try {
+            return sessionStorage.getItem(ONCE) !== null;
+          } catch {
+            return true;
+          }
+        };
+        const mayTryAgain = () => {
+          if (hasTriedAgain()) return false;
+          try {
+            sessionStorage.setItem(ONCE, '1');
+          } catch {}
+          return hasTriedAgain();
+        };
+        let stop = new AbortController();
         const load = async () => {
           say('Downloading the course. After this, it works offline.', false);
-          got = 0;
-          last = Date.now();
+          stop.abort();
+          const { signal } = (stop = new AbortController());
+          // A second try must not wait for a request of the service worker that hangs, which is what the browser's cache does. Never without a connection: Firefox would not look at the stored files then.
+          const cache = navigator.serviceWorker?.controller && hasTriedAgain() && navigator.onLine ? 'reload' : 'default';
+          got = idle = took = 0;
+          isHere = false;
           try {
             await Promise.all(
               FILES.map(async ([url]) => {
-                const answer = await fetch(url);
+                const answer = await fetch(url, { signal, cache });
                 if (!answer.ok) throw new Error(answer.status);
                 const reader = answer.body.getReader();
                 for (let part = await reader.read(); !part.done; part = await reader.read()) {
                   got += part.value.length;
-                  last = Date.now();
+                  idle = 0;
                   share = Math.max(share, got / all);
                 }
               }),
             );
+            isHere = true;
+            idle = 0;
             const add = (tag, more) =>
               new Promise((done, fail) => document.head.append(Object.assign(document.createElement(tag), more, { onload: done, onerror: fail })));
             await add('link', { rel: 'stylesheet', href: FILES.find(([url]) => url.endsWith('.css'))[0] });
             await add('script', { type: 'module', src: FILES[0][0] });
           } catch {
-            if (navigator.onLine === false) {
-              say('You are offline. Connect to the internet to download the course.', true);
-              addEventListener('online', () => location.reload(), { once: true });
-            } else say('The course could not be downloaded. Check your connection and your free storage.', true);
+            if (!signal.aborted) fail('The course could not be downloaded. Check your connection and your free storage.');
           }
         };
-        // The page itself may be old: a new version has files with other names.
-        again.addEventListener('click', () => (navigator.onLine === false ? load() : location.reload()));
+        /** Loads the page again, because it may be old: a new version has files with other names. Without a connection that would leave an empty page, so then only the files are loaded again. */
+        const restart = async () => {
+          say('Trying again.', false);
+          stop.abort();
+          idle = 0;
+          const worker = navigator.serviceWorker;
+          const soon = (promise, time) => Promise.race([promise, new Promise(done => setTimeout(done, time))]).catch(() => {});
+          if (worker?.controller) {
+            // A new version that waits is the best chance when the old one does not start.
+            const waiting = (await soon(worker.getRegistration(), 1000))?.waiting;
+            if (waiting) {
+              const isNew = new Promise(done => worker.addEventListener('controllerchange', done, { once: true }));
+              waiting.postMessage({ type: 'SKIP_WAITING' });
+              await soon(isNew, 2000);
+            }
+            return location.reload();
+          }
+          const home = FILES[0][0].replace(/assets\/.*/, '');
+          if (await soon(fetch(home, { cache: 'no-store' }), 5000)) location.reload();
+          else load();
+        };
+        const fail = words => {
+          stop.abort();
+          if (!isHere && navigator.onLine === false) {
+            say('You are offline. Connect to the internet to download the course.', true);
+            addEventListener('online', () => location.reload(), { once: true });
+          } else if (mayTryAgain()) restart();
+          else say(words, true);
+        };
+        again.addEventListener('click', restart);
         load();
-        const isSlow = () => again.hidden && share < 1 && say('The download is taking longer than usual.', false);
-        setTimeout(isSlow, 6000);
-        const isStuck = () => again.hidden && share < 1 && Date.now() - last > 12000 && say('The download has stopped.', true);
-        const watch = setInterval(() => (first.isConnected ? isStuck() : clearInterval(watch)), 2000);
+        setTimeout(() => again.hidden && !isHere && say('The download is taking longer than usual.', false), 6000);
+        const watch = setInterval(() => {
+          if (!first.isConnected || first.classList.contains('gone')) {
+            clearInterval(watch);
+            try {
+              sessionStorage.removeItem(ONCE);
+            } catch {}
+          } else if (!document.hidden && again.hidden) {
+            idle++;
+            if (!isHere) took++;
+            if (idle > 10 + (isHere ? took : 0)) fail(isHere ? 'The app did not start.' : 'The download has stopped.');
+          }
+        }, 1000);
       })();
     </script>
     <div id="world"></div>

@@ -111,8 +111,7 @@ Also:
 - No new dependency without a reason recorded in `docs/dependency-compatibility.md`. Versions
   are exact. Never use `--force` or `--legacy-peer-deps`.
 - No React, SolidStart, state-management library, UI kit or backend.
-- The interface is being redesigned, in the stages 5A to 5E of [PLAN.md](PLAN.md). Until stage 5C the app in `src` keeps its look:
-  there, fix only what is broken, unreadable or inaccessible. Explorations live in `prototypes/`, which never ships and is exempt from
+- The design and the features are final (2026-12-27). Fix only bugs, accessibility and speed. Explorations live in `prototypes/`, which never ships and is exempt from
   sections A and B, but not from C, D and E.
 - Logic and lesson data know nothing about looks. Colours, fonts, spacing and sizes come from the tokens in
   `src/styles/index.css`, also inside pictures. List every exception in `docs/REDESIGN-NOTES.md`.

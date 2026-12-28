@@ -71,7 +71,7 @@ test('the picture itself is the control, and the buttons do the same', async ({ 
   await page.mouse.move(x + 60, y, { steps: 5 });
   await page.mouse.up();
   await expect(page.getByTestId('lab-words').getByText('Drag the point along the curve.')).toBeHidden();
-  expect((await handle.boundingBox())!.x).toBeGreaterThan(box.x + 40);
+  await expect.poll(async () => (await handle.boundingBox())!.x).toBeGreaterThan(box.x + 40);
   await page.getByRole('button', { name: 'Numbers' }).click();
   const more = page.getByRole('button', { name: 'x: more' });
   for (let press = 0; press < 30 && (await more.getAttribute('aria-disabled')) !== 'true'; press++) await more.press('Enter');
@@ -147,20 +147,20 @@ for (const graphics of ['simple', 'full'] as const) {
     });
     test('while an instrument shows that it can be moved, its words fit the picture', async ({ page }) => {
       test.setTimeout(60_000);
-      await page.goto('/lab/attention');
-      await page.getByTestId('lab-words').waitFor();
-      // Both are read at the same moment, again and again, while it shows itself.
-      const seen = await page.evaluate(async () => {
+      // Both are read at the same moment, again and again, from before the page is there until it has shown itself. So a slow start changes nothing.
+      await page.addInitScript(() => {
         const pairs = new Set<string>();
-        for (let look = 0; look < 45; look++) {
+        Object.assign(window, { pairs });
+        setInterval(() => {
           const chosen = document.querySelector('[data-testid="lab-scene"] [aria-pressed="true"]')?.textContent;
-          pairs.add(`${chosen}: ${document.querySelector('[data-testid="lab-words"] p')?.textContent}`);
-          await new Promise(done => setTimeout(done, 100));
-        }
-        return [...pairs];
+          const words = document.querySelector('[data-testid="lab-words"] p')?.textContent;
+          if (chosen && words) pairs.add(`${chosen}: ${words}`);
+        }, 50);
       });
-      expect(seen).toContain('they: “they” looks most at “Cats”');
-      expect(seen).toContain('they: “they” looks most at “sofas”');
+      await page.goto('/lab/attention');
+      const read = () => page.evaluate(() => [...(Reflect.get(window, 'pairs') as Set<string>)]);
+      await expect.poll(read, { timeout: 30_000 }).toEqual(expect.arrayContaining(['they: “they” looks most at “Cats”', 'they: “they” looks most at “sofas”']));
+      const seen = await read();
       expect(seen.length).toBeGreaterThan(1);
       for (const pair of seen) expect(pair).toMatch(/^(\w+): “\1” looks most at/);
       // Every other one also comes to rest without an error.
@@ -235,7 +235,8 @@ test('with the numbers open, a screen reader does not hear every step of a drag'
   expect(await heard()).toBeLessThanOrEqual(2);
 });
 
-test('in forced colours the glass is gone, because it cannot follow them', async ({ page }) => {
+test('in forced colours the glass is gone, because it cannot follow them', async ({ page, browserName }) => {
+  test.skip(browserName === 'firefox', 'Playwright cannot ask the installed Firefox for this.');
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('/course');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

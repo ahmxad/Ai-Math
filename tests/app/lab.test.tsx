@@ -247,7 +247,9 @@ test('the words stay true in the special cases', () => {
     return instrument.says({ ...firstValues(instrument), ...values })[1];
   };
   expect(says('vectors', { ux: 0, uy: 0 })).toContain('$u$ has length $0$');
-  expect(says('vectors', { ux: 1, uy: 0, vx: 0, vy: 2 })).toContain('right angle');
+  // The calculation is there at a dot product of 0 too.
+  expect(says('vectors', { ux: 1, uy: 0, vx: 0, vy: 2 })).toBe('$1 \\cdot 0 + 0 \\cdot 2$: right times right plus up times up. The arrows are at a right angle: no shadow.');
+  expect(says('vectors', { vx: 0, vy: 0 })).toContain('$1.5 \\cdot 0 + 3.5 \\cdot 0$');
   expect(says('vectors', { ux: -5, uy: -4.7, vx: -3.2, vy: 3.4 })).toContain('less than $0.01$ long');
   expect(says('vectors', {})).toBe('$1.5 \\cdot 4 + 3.5 \\cdot 1$: right times right plus up times up. They point partly the same way.');
   expect(says('vectors', { ux: 3, uy: 0, vx: -2, vy: 0 })).toBe('$3 \\cdot (−2) + 0 \\cdot 0$: right times right plus up times up. They are exactly opposite.');

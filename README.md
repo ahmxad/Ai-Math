@@ -1,10 +1,27 @@
-# Ai-Math
-An app to refine your maths skills related to Ai.
+# AI Math Quest
 
-**AI Math Quest** takes a complete beginner from zero mathematics to reading AI research papers. It is
-a free web app that installs on a phone and works offline, without an account or a server.
+A free web app that takes a complete beginner from zero mathematics to reading AI research papers. It teaches only the
+mathematics that AI needs: 178 short lessons in eight levels, from numbers to transformers and real papers.
 
-Status: in development. All eight levels are complete: Numbers, Functions, Vectors and matrices, Probability, Calculus, How models learn, Transformers, and Reading papers. See [docs/STATE.md](docs/STATE.md).
+It works on a phone, a tablet or a computer. After the first visit it also works without the internet. There is no account,
+no advertising and no tracking. Your progress stays on your device, so download a backup now and then: You, Settings, Backup.
+
+## Install it
+
+The address will be <https://ahmxad.github.io/Ai-Math/>. It is not online yet.
+
+**Android:** open the address in Chrome, tap the three dots, then "Add to Home screen" or "Install app", and confirm.
+
+**iPhone and iPad:** open the address in Safari, tap the Share button, then "Add to Home Screen" and "Add". Open the app once
+from its new icon while you are still online. The installed app and Safari keep separate progress.
+More: [docs/ios-install.md](docs/ios-install.md).
+
+The app has not been tested on a real iPhone or iPad yet.
+
+## Made with AI
+
+AI wrote the lessons, and AI also reviewed them. Software checks the calculated answers (SymPy) and 24 general rules (Lean 4).
+No mathematics teacher has reviewed the course, so mistakes are possible. Please report them as an issue.
 
 ## Development
 
@@ -18,7 +35,7 @@ You need Node.js 24.15 or newer (`.nvmrc` names the tested version) and Python 3
 
 ```sh
 npm run setup                     # installs into node_modules and .venv only
-npx playwright install chromium   # once per computer, for the browser tests
+npx playwright install chromium firefox webkit   # once per computer, for the browser tests
 npm run dev                       # http://localhost:5173
 ```
 
@@ -37,13 +54,12 @@ npm run dev                       # http://localhost:5173
 | `npm run check:reviews` | no question changed after its last review |
 | `npm run verify:answers` | proves the answer keys with SymPy |
 | `npm run verify:lean` | checks the formal proofs |
-| `npm run test:e2e` | builds, then tests in Chromium, including offline |
+| `npm run test:e2e` | builds, then tests in Chromium, Firefox and WebKit, including offline |
 
-`npm run build` writes to `dist/`. For a site below a path, set it: `BASE_PATH=/Ai-Math/ npm run build`.
-
-### Offline
-
-The first visit downloads the app and needs the internet. After that nothing does. See
-[docs/ios-install.md](docs/ios-install.md) for installing on a phone.
+`npm run build` writes to `dist/`. `npm run build:pages` writes the build for GitHub Pages, below the path `/Ai-Math/`, to `dist-pages/`.
 
 Rules for contributors and agents are in [CLAUDE.md](CLAUDE.md).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The licences of the font and the packages are in `public/licenses/`, and the build adds those of all bundled packages.

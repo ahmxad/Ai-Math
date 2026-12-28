@@ -227,14 +227,15 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     says: values => {
       const { score, length } = shadow(values);
       const result = `Dot product $u \\cdot v = ${formatNumber(score)}$`;
-      if (!values.vx && !values.vy) return [result, 'An arrow of length $0$ has no direction, so there is no shadow.'];
-      if (!values.ux && !values.uy) return [result, 'There is no shadow because $u$ has length $0$.'];
-      if (Math.abs(score) < 1e-9) return [result, 'There is no shadow because the arrows are at a right angle.'];
-      if (Math.abs(length) < 0.005) return [result, 'The shadow is less than $0.01$ long, because the arrows are nearly at a right angle.'];
       const factor = (value: number) => (value < 0 ? `(${formatNumber(value)})` : formatNumber(value));
+      const sum = `$${formatNumber(values.ux!)} \\cdot ${factor(values.vx!)} + ${factor(values.uy!)} \\cdot ${factor(values.vy!)}$: right times right plus up times up.`;
+      if (!values.vx && !values.vy) return [result, `${sum} $v$ has length $0$, so there is no shadow.`];
+      if (!values.ux && !values.uy) return [result, `${sum} $u$ has length $0$, so there is no shadow.`];
+      if (Math.abs(score) < 1e-9) return [result, `${sum} The arrows are at a right angle: no shadow.`];
+      if (Math.abs(length) < 0.005) return [result, `${sum} Nearly a right angle: the shadow is less than $0.01$ long.`];
       const alike = length / Math.hypot(values.ux!, values.uy!);
       const how = Math.abs(alike) > 1 - 1e-9 ? 'exactly' : Math.abs(alike) > 0.95 ? 'almost' : 'partly';
-      return [result, `$${formatNumber(values.ux!)} \\cdot ${factor(values.vx!)} + ${factor(values.uy!)} \\cdot ${factor(values.vy!)}$: right times right plus up times up. They ${Math.abs(alike) < 0.05 ? 'are almost at a right angle' : alike > 0 ? `point ${how} the same way` : `are ${how} opposite`}.`];
+      return [result, `${sum} They ${Math.abs(alike) < 0.05 ? 'are almost at a right angle' : alike > 0 ? `point ${how} the same way` : `are ${how} opposite`}.`];
     },
     demo: [{ ux: -2.5, uy: 3 }, { ux: 1.5, uy: 3.5 }],
   },

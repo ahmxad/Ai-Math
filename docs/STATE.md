@@ -12,32 +12,23 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 - **Stage 5D, part 1, is finished, merged into `main` (`10c5c4d`) and pushed** (2026-12-25): every screen, state and step kind, the Lab with eight instruments that fill the screen, goals, the map of ideas, the notebook of mistakes, practice by topic,
   bookmarks for lessons and symbols, downloads, a layout of its own for tablets and laptops, and "Update available". What each page shows: [SCREENS.md](SCREENS.md). The reasons: "Stage 5D, part 1" in
   [DECISIONS.md](DECISIONS.md). Checks and weak points: below.
-- **Level 0 is approved by the user after the fixes of stage 5E, part D.** Do not start Level 1.
-- **Stage 5E is finished on the branch `stage-5e` and waits for the user** (2026-12-25), from `level-0-style`. Not merged, not pushed, not deployed. After the approval: merge it into `main`, push `main`, delete `stage-5e` and
-  `level-0-style`, whose commits are all in it. Reasons: "Stage 5E" in [DECISIONS.md](DECISIONS.md). Checks, measurements and weak points: "Stage 5E: checks" below.
-- **Asked and not answered yet** (2026-12-25): "Do you approve stage 5E, so that I merge `stage-5e` into `main`, push `main`, and delete the branches `stage-5e` and `level-0-style`?" The user is trying the app on the phone first. Do none of it before a clear yes.
-- **Branches:** `main`, `level-0-style`, `stage-5e`, and `authoring-tools` with `authoring-tools-clean`. On GitHub only `main` and `authoring-tools`. `level-0-style` stays until the user says otherwise. There is also an old, clean worktree
-  in `~/.cache/ai-math-e2e`, at a commit that is in `main`. It was left alone.
+- **Stage 5E is approved** (2026-12-27), merged into `main` (`00e9d9c`) and pushed. Its branches are deleted. The design and the features are final, and there will be no textbook.
+- **Stage 7, the release check, is approved** (2026-12-28), merged into `main` and pushed. Its branch is deleted. **The app is not published yet:** the user starts that by hand, "To publish" below. Checks and weak points:
+  "Release: checks". Reasons: "Release" in [DECISIONS.md](DECISIONS.md).
+- **Branches:** only `main`, here and on GitHub. The old tools for writing lessons are the tag `archive/authoring-tools-clean`, on GitHub too. The tag `archive/authoring-tools` has the same files with 65 MB of
+  screenshots in its history. It stays only on this laptop: never push it. An old, clean worktree is in `~/.cache/ai-math-e2e`, at a commit that is in `main`.
 - **Code of the glass:** `src/world/` (`stage.ts` between pages and glass, `world.ts` moves it, `live.ts` and `shaders.ts` draw it, `still.ts` paints it, `space.ts` the calculation). Its data and pictures are
   made by `scripts/make-glass.ts`, `make-sky.ts` and `make-creature.ts`. **When a lesson gets or loses a step, run `make-glass.ts` again**: a test fails otherwise.
 - **The new structure (5A), in short:** five places, Today, Course, Practice, Lab and Library, with Search and You on top of every page. 8 levels, 36 named units, 178 lessons with 890 questions and 1847 steps. Six
   goals, and for each lesson what it really rests on: `src/content/course-map.json` and `search-words.json`. The app shows all of it since 5D. Rules, taps and
   what is open: [design/STRUCTURE.md](design/STRUCTURE.md). What confuses in the app today: [design/AUDIT.md](design/AUDIT.md).
-- **Lessons, answers and ids are finished and frozen**, except the texts of the three lessons above and those of Level 0.
+- **Lessons, answers and ids are finished and frozen.** In the texts, levels 1 to 7 have the words of Level 0 now, but still the old style.
 - **For the new design:** every screen and every state it can have is in [SCREENS.md](SCREENS.md).
-- **`authoring-tools`:** on GitHub at `c93ebb3`. `authoring-tools-clean` is the local name of what is there. The local branch `authoring-tools` has the
-  same files, with 65 MB of screenshots in its history: never push it.
-- **The textbook comes after the redesign** (Stage 6). Do not offer it before then.
 - **The last beginner reading covers the last wording.** `npm run check:reviews` fails when a solver, an examiner or a beginner has not
   read something in the form it has now. So the beginner comes last, after solver and examiner are done.
 - **Feedback comes first:** findings of the user go before everything else.
-- **Book:** no long sections yet. Each lesson gets its symbols and one short summary in the Book screen; topics that
-  need more depth go into [BOOK-NOTES.md](BOOK-NOTES.md).
-- **Work that is not in `main`:** the branch `authoring-tools`, with the scripts that write the lessons from a
-  short notation. They are optional, since the JSON in `src/content` is the source of truth, but they save much
-  work. To use them, `git merge authoring-tools` into a throwaway branch, or copy `tools/authoring` without
-  committing it. Read its README first. **The scripts of levels 0, 2 and 3 are older than 15 of their lessons:
-  running them undoes corrections. Change the JSON there, and look at `git status` after every run.**
+- **The tools that write lessons from a short notation** are in the tag `archive/authoring-tools-clean`, folder `tools/authoring`. The JSON in `src/content` is the source of truth. The scripts of levels 0, 2 and 3 are older than
+  their lessons, and all are older than the words of Level 0: running them undoes corrections.
 - **Progress is at version 6** (goal and notebook of mistakes in 5, bookmarks in 6). The migrations and their tests are in `backup.ts` and `backup.test.ts`.
 - **Waiting for the user, blocks nothing:** the phone test in [PHONE-TEST.md](PHONE-TEST.md).
 - **Not approved:** pushing, deploying and everything else that section G of CLAUDE.md lists. Ask each time.
@@ -49,7 +40,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 | App on the laptop | `npm run build`, then `npx vite preview --port 5190 --strictPort`, then `http://localhost:5190/` |
 | App on the phone, by USB | the same server, then `adb reverse tcp:5190 tcp:5190` and `http://localhost:5190/` in Chrome on the phone |
 | Full check | `npm run remote -- npm run check -- --skip=verify:lean` on the phone, `npm run verify:lean` on the laptop |
-| All browser tests, about 20 minutes | `npm run remote -- npm run test:e2e` |
+| All browser tests | Chromium on the phone, about 20 minutes, Firefox and WebKit on the laptop, about 25 to 35 minutes each: see "Release: checks" |
 | One lesson after a change of its text | `npm run validate:content`, `npm run verify:answers`, `npm run check:methods`, `npm run check:reviews` |
 
 - A preview server on port 5190 was running on 2026-12-25 and serves `dist/`, so a new build is enough. "Found another Vite preview process" means that it still runs. After a restart of the laptop, start it again.
@@ -96,6 +87,56 @@ Both machines gave the same results on the same code, 2026-12-23. There was no d
 
 That was one run with 4 workers: 3 GB of memory stayed free and the phone's skin stayed at 33 °C.
 
+## Release: checks
+
+On 2026-12-28, on the branch `release`, before the merge.
+
+| Check | Machine | Result |
+|---|---|---|
+| `npm run check`, with Lean | Laptop | 10 of 10 passed: 706 tests, 793 answers, 24 claims, no review missing |
+| Browser tests in Chromium | Laptop | 387 of 388 passed. One Lab test measured before the picture was drawn again: corrected, then 30 of 30, and all 17 tests of the Lab passed |
+| Browser tests in WebKit 27.2 | Laptop | 303 of 315 passed, 12 left out, because Playwright cannot do them there. No page hung |
+| Browser tests in Firefox | Phone, then laptop | Phone: 275 of 315 passed, 14 left out, 26 failed. Those 26 on the laptop, in Firefox 162: 26 of 26 passed |
+
+**Firefox on the phone** has no WebGL, so tests that expect the live glass fail there, and with the painted picture Firefox warns about "scroll-linked positioning". Two failures had other reasons, which are not proven: the page
+Downloads was still "Checking this device…" after 5 seconds, and files failed to load while pages were reloaded quickly.
+
+**Words of Level 0 in levels 1 to 7:** 357 texts in 86 files. A script compared old and new: only texts changed, no answer, number, formula or id. 150 changed questions were solved again, and every answer matches the key. The
+reviews are 199 to 209, all by fresh AI reviewers.
+
+**GitHub Pages:** `npm run build:pages` builds for `/Ai-Math/`. `tests/e2e/github-pages.spec.ts` serves it as GitHub does and tests the first visit, direct links to 26 pages, reload, offline use, installing (Chromium only) and an
+update that keeps the progress. It was never tried on the real address.
+
+**The hang on "Downloading the course" is explained and fixed.** On a later visit the first screen went on drawing its glass although it was hidden. Without a graphics chip, that took nearly all the time in WebKit, and the app's own
+timers and storage had to wait. Old and new build side by side in WebKit on the laptop: the slowest start took 22 and 47 seconds with the drawing, 1.2 and 0.3 seconds without. A real iPhone has a graphics chip, so there it may never have happened: not tested.
+The safety net for every other cause is in [DECISIONS.md](DECISIONS.md), "Release", and `tests/e2e/start.spec.ts` blocks, slows and removes files on purpose: first visit, later visit, offline and during an update.
+
+**Hints:** 76 hints led to another wrong answer or stopped one step early, `slope-between` 10 among them. Only hints changed: no number, answer or id. Reviews 210 to 217, all by fresh AI reviewers.
+
+**Found by the other browsers, and fixed:** in Firefox a slider made the page 32 px too wide on a phone of 320 px. WebKit warned about files that were requested twice on the first load.
+
+**Weak or not tested**
+
+- **WebKit on Linux is not a real iPhone.** Installing, the Home Screen, storage limits, VoiceOver and touch on iOS are untested. Real screen readers and a weak phone are untested too.
+- **Firefox was tested with a mouse and in a small window**, not on a phone. Playwright cannot ask the installed Firefox for less motion or forced colours: both were looked at once by hand with the real settings, and work.
+  Letters of twice the size were only tested in Chromium.
+- Open, from the last beginner reading: three older hints name no next step (Medium: `corner-to-corner` 3, `no-looking-ahead` 6, `long-chains` 7). Others are only a little vague (Low). None of them ends at another listed wrong answer.
+- Low, open: "Which part of the slope does this move use?" is hard to understand (seven hints, first in `size-of-the-move`), "You may have used the other length" (`review-papers` 7), "the small T is a power" in `small-letters`,
+  and "in each large language model" (`layer-norm`), which is too strong.
+- Levels 1 to 7 still have the old style. No mathematics teacher and no real beginner has read the course.
+
+**Private data:** the files, the whole history on GitHub and its tag were searched for keys, passwords, tokens and addresses. There are none. Only the folder name of the user on this laptop is in old commits, and it is not in the files any more.
+The search used patterns, not a special tool. **Licences:** all bundled packages are MIT, Apache-2.0 or BSD-3-Clause, the font Geologica is OFL 1.1 and the formula fonts are MIT. Their texts ship in `licenses/`.
+
+**Firefox and WebKit are installed on the phone since 2026-12-28.** WebKit has not run there yet. On this laptop: `FIREFOX=/usr/bin/firefox` for Firefox, and
+`PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` for WebKit, whose three missing libraries lie in its own folder in `~/.cache/ms-playwright`.
+
+### To publish, by the user
+
+1. On GitHub: Settings, Pages, Source: "GitHub Actions". Only the user can decide this.
+2. On GitHub: Actions, "Publish to GitHub Pages", "Run workflow", branch `main`. Nothing is published by a push.
+3. Open <https://ahmxad.github.io/Ai-Math/>, install it on an Android phone and an iPhone, and try flight mode. Then take "It is not online yet" out of the README.
+
 ## Stage 5E: checks
 
 On 2026-12-25, the code of `aa833a5`. Only documents changed after it.
@@ -132,10 +173,9 @@ To measure again: `npm run build`, `node tools/stage-5c/serve.mjs dist 5193`, un
 - **The laptop was not measured on its power cable with the final version.** On the cable, right after the lag fix (`c610e90`), it drew 54 to 60 frames a second and the ball was 0 px behind (before 36 to 65). On battery, the final version drew
   36 to 60, and the old build 30 to 58 in the three instruments that were compared. The ball stayed below the pointer.
 - No real screen reader, Safari, Firefox, iPhone or weak phone. Forced colours were only emulated.
-- `lab.spec.ts`, "its words fit the picture", failed once on the slow dev server of the phone. It looks for 4.5 seconds, and a slow start uses them up. It passed in four repeats and in the final run.
-- Low, open: a search for "μ" shows "times" first; at a dot product of 0 the calculation is not shown; "head" is only a name for a beginner; in Gradient descent nothing shows that the row of part names goes on; with letters of 200 % the names
+- Low, open: "head" is only a name for a beginner; in Gradient descent nothing shows that the row of part names goes on; with letters of 200 % the names
   inside a picture stay at 18 pixels.
-- Levels 1 to 7 still say "the number on top" and "take away", and have the old style.
+- Levels 1 to 7 still have the old style.
 
 **Added beyond the order:** the word *base*, the split Fractions screen, a better sharing picture, the reason in a feedback may be missing, "Continue with level N", "Current level", signs in the symbol search, and large letters.
 
@@ -484,14 +524,14 @@ After Stage 0 `npm run check` runs everything side by side: 132 tests, about 50 
 - `/tmp` has a quota and was full once ("Unknown system error -122"). Tests then fail for no reason of their
   own. Run them with `TMPDIR=$PWD/node_modules/.tmp-check`.
 
-- iPhone, Safari, Firefox and real screen readers are **untested**. On Android only speed and memory were measured, in Chrome on a Pixel 6 Pro. No person has tried the app there.
+- A real iPhone, its Safari and real screen readers are **untested**. Firefox and WebKit were only tested by Playwright. On Android only speed and memory were measured, in Chrome on a Pixel 6 Pro. No person has tried the app there.
 
 - Over plain Wi-Fi (`http://` and an address) lessons and saving work, but installing and offline use do not.
   Browsers allow them only over HTTPS or on `localhost`.
 
 ## Findings of the two reviews
 
-From `qa.md` (B) and `pedagogy.md` (A, L) in `/home/ahmad/Desktop/projects/ai-math-reviews/`, both
+From `qa.md` (B) and `pedagogy.md` (A, L) in a folder outside the repository, both
 about `d847472`. A box is ticked when the problem was fixed and checked: bugs of the
 app by a test, wording and pictures by reading the steps and looking at screenshots.
 
