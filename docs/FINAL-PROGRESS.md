@@ -59,12 +59,12 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 37 / 37 / 73 |
 | 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 27 / 27 / 68 |
 | 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 17 / 17 / 43 |
-| 6 | `attention-formula` | The attention formula | 5 | 2 of 5 | 2 of 5 | 2 of 5 | 12 / 12 / 37 |
-| 6 | `one-block` | The transformer block | 6 | open | open | open | 12 / 12 / 34 |
-| 6 | `whole-transformer` | The transformer | 5 | open | open | open | 0 / 0 / 5 |
-| 7 | `how-papers-speak` | Reading formulas | 5 | open | open | open | 5 / 5 / 15 |
-| 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | 0 / 0 / 5 |
-| 7 | `chance-in-papers` | Probability in papers | 4 | open | open | open | 0 / 0 / 4 |
+| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 21 / 21 / 57 |
+| 6 | `one-block` | The transformer block | 6 | done | done | done | 25 / 25 / 67 |
+| 6 | `whole-transformer` | The transformer | 5 | open | open | open | 4 / 4 / 14 |
+| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 25 / 25 / 55 |
+| 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | 10 / 10 / 28 |
+| 7 | `chance-in-papers` | Probability in papers | 4 | open | open | open | 15 / 15 / 34 |
 | 7 | `between-the-lines` | Reading derivations | 4 | open | open | open | 1 / 1 / 5 |
 | 7 | `first-papers` | Reading Attention and LoRA | 4 | open | open | open | 0 / 0 / 5 |
 | 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | open | open | open | 0 / 0 / 6 |
@@ -72,18 +72,14 @@ The texts of Level 0 are finished; only its pictures are looked at.
 
 ## Half done
 
-- **`attention-formula`**: why-the-root and shares-in-every-row are drafted and read by the editor, without looking at the pictures. **mix-the-values, whole-formula and no-looking-ahead still have the old text.** In no-looking-ahead, step 6
-  is a known weak point. The end of shares-in-every-row says that the last lesson of the unit makes some weights exactly 0.
-- **`one-block`** (several-heads, side-by-side, keep-and-correct, layer-norm, each-row-by-itself, one-block): the writer was stopped before the first change. Weak points: layer-norm says “in each large language model”, which is not true
-  for all; each-row-by-itself still says “the bend” for the activation function.
-- **`whole-transformer` and Level 7**: old text. Tables that need names for rows and columns: extra-surprise 2, missing-lines 2, read-the-results 6, small-letters 3 and 5. missing-lines still says “lowest place”.
+- **`whole-transformer` and Level 7 from `signs-of-papers` on**: old text, writers at work on the first three. Tables that need names for rows and columns: extra-surprise 2, missing-lines 2, read-the-results 6. missing-lines still says “lowest place”.
   Later lessons say “146 weights”, but this number has 2 biases in it: “parameters”.
 
 ## Next steps
 
 1. Done: what the beginner found in Level 4 (record 238). The changed steps wait for the last sweep.
-2. Finish `words-as-numbers`, `who-looks-at-whom` and `attention-formula`: read each draft as editor, look at every picture (390 px dark, 320 px light), do what is open above, check, commit, push.
-3. Write `one-block` and `whole-transformer`, then the six units of Level 7.
+2. Done: the first four units of Level 6 and the first unit of Level 7, read by the editor, every picture seen at 320 px light, some at 390 px dark.
+3. Finish `whole-transformer`, `signs-of-papers` and `chance-in-papers`: read each draft as editor, look at every picture, check, commit, push. Then write the last three units of Level 7.
 4. Reviews. Solver: being-wrong, first-network, scores-to-chances and the changed questions. Examiner: first-network, scores-to-chances. Then a beginner for Level 5. After that solver, examiner and beginner for Levels 6 and 7. A beginner for
    the 72 questions of Level 0 with a new picture. At the end a small sweep over everything that changed after its review.
 5. Done: the tables that touched the edge of the panel at 320 px.
@@ -92,10 +88,9 @@ The texts of Level 0 are finished; only its pictures are looked at.
 
 ## Tests
 
-- **Laptop, 2026-12-29:** `validate:content` 317 files, `verify:answers` 796 answers and `check:methods` 894 questions passed after the last change of content, and the app builds. Types and 735 unit tests passed on the state of this pause, `check:solid` just before
-  the last two small changes of content. Browser tests did not run here.
-- **`check:reviews` fails and must fail:** 1062 reviews are missing. It is the only reason why the jobs “Check” and “All tests” are red on GitHub for this branch. It turns green at the end of step 4.
-- **GitHub:** the last finished run is 52472823613 for `caa2e00`. Every job passed except “Check” and “All tests”. The push of this pause starts a new run. Look at it first: `gh run list --branch final-stage`.
+- **Laptop, 2026-12-29:** `validate:content` 317 files, `verify:answers` 798 answers and `check:methods` 897 questions passed after the last change of content, the types are right and the app builds. Browser tests did not run here.
+- **`check:reviews` fails and must fail:** the table counts the missing reviews. It is the only reason why the jobs “Check” and “All tests” are red on GitHub for this branch. It turns green at the end of step 4.
+- **GitHub:** the last finished run is 52486903972 for `308f81b`. Lean and all 15 browser jobs passed. “Check” failed only at `check:reviews`, and so “All tests” failed too.
 
 ## Tools of this stage
 
