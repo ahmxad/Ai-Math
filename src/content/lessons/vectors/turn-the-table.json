@@ -4,7 +4,7 @@
   "nodeId": "node.turn-the-table",
   "metadata": {
     "title": "The transpose",
-    "summary": "Rows become columns.",
+    "summary": "The transpose of a matrix has the same numbers, but its rows are written as columns.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.turn-the-table-1",
-      "statement": "Turn the rows of a matrix into columns"
+      "statement": "Write the transpose of a matrix"
     },
     {
       "id": "objective.turn-the-table-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.turn-the-table-3",
-      "statement": "Say what $QK^{\\top}$ contains"
+      "statement": "Explain what the entries of $QK^{\\top}$ are"
     }
   ],
   "introducesSymbolId": "symbol.transpose",
@@ -39,8 +39,8 @@
   "aiApplications": [
     {
       "title": "The scores of attention",
-      "explanation": "The famous formula for attention contains $QK^{\\top}$. It is a table with the score of every question with every key. All of them are worked out in one matrix product. Another calculation then turns the scores into the attention matrix.",
-      "example": "For a text of $100$ pieces, $QK^{\\top}$ has $100$ rows and $100$ columns: ten thousand scores."
+      "explanation": "The formula for attention in AI papers contains $QK^{\\top}$, a matrix with the score of every question and every offer. One matrix product calculates all of them. Further calculations turn these scores into the matrix that says how much each word takes in from the others.",
+      "example": "For a text with $100$ words, $QK^{\\top}$ has $100$ rows and $100$ columns. These are ten thousand scores."
     }
   ],
   "bookSectionIds": [
@@ -149,7 +149,7 @@
       "prompt": "Rows become columns",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two matrices. The first has the rows 1, 2, 3 and 4, 5, 6. The second has the columns 1, 2, 3 and 4, 5, 6.",
+        "altText": "Two matrices. The one before has the rows 1, 2, 3 and 4, 5, 6. The one after has the columns 1, 2, 3 and 4, 5, 6.",
         "interactive": false,
         "matrices": [
           {
@@ -187,14 +187,14 @@
         ]
       },
       "body": [
-        "Write the first row as the first column. Write the second row as the second column. That is all.",
-        "No number changes. Only the places do."
+        "Some calculations need the rows of a matrix as columns. So write row $1$ as column $1$ of a new matrix, and row $2$ as column $2$.",
+        "The numbers stay the same, but the shape changes from $2 \\times 3$ to $3 \\times 2$."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "A small T",
+      "prompt": "The transpose",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Two matrices. A has the rows 1, 2, 3 and 4, 5, 6. A transposed has the rows 1, 4 and 2, 5 and 3, 6.",
@@ -235,8 +235,8 @@
         ]
       },
       "body": [
-        "This is called the transpose of $A$. Read it aloud: A transposed. The small T stands where a power would stand, but it is no power.",
-        "The entry in row $i$, column $j$ moves to row $j$, column $i$. So an $m \\times n$ matrix becomes an $n \\times m$ matrix."
+        "The new matrix is called the **transpose** of $A$, written $A^{\\top}$. You say: A transposed. The raised T is not an exponent.",
+        "The entry in row $i$ and column $j$ moves to row $j$ and column $i$. So the transpose of an $m \\times n$ matrix has the shape $n \\times m$."
       ],
       "latex": "A^{\\top}"
     },
@@ -481,9 +481,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here each row was written backwards.",
-            "misconception": "You may have thought of a mirror.",
-            "hint": "The first row, $1$, $7$, $3$, becomes the first column."
+            "explanation": "Here each row is written backwards, but it is still a row.",
+            "hint": "Row $1$ of $A$ is $1, 7, 3$. Where are these numbers in the transpose?"
           }
         },
         {
@@ -700,9 +699,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the two rows changed places.",
-            "misconception": "You may have turned the table upside down.",
-            "hint": "The result must have $3$ rows."
+            "explanation": "Here the two rows are swapped, but they are still rows.",
+            "hint": "$A$ has the shape $2 \\times 3$. Which shape does its transpose have?"
           }
         },
         {
@@ -1133,9 +1131,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The shape fits, but the numbers stand at the wrong places.",
-            "misconception": "You may have filled in the numbers line by line.",
-            "hint": "Which numbers must stand in the first column?"
+            "explanation": "The shape is right, but column $1$ should hold the numbers of row $1$ of $A$.",
+            "hint": "Which three numbers are in row $1$ of $A$?"
           }
         }
       ],
@@ -1563,12 +1560,12 @@
           }
         }
       },
-      "whyCorrect": "Row $1$, with $1$, $7$, $3$, becomes column $1$. Row $2$, with $5$, $0$, $2$, becomes column $2$."
+      "whyCorrect": "Row $1$ of $A$ is $1, 7, 3$, and it becomes column $1$. Row $2$ is $5, 0, 2$, and it becomes column $2$."
     },
     {
       "id": "step.find-entry",
       "type": "fill-number",
-      "prompt": "What stands in row $3$, column $1$ of $A^{\\top}$?",
+      "prompt": "What is the entry in row $3$ and column $1$ of $A^{\\top}$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix A with three rows and three columns. Row 1: 4, minus 1, 8. Row 2: 6, 5, 2. Row 3: 9, 0, 7.",
@@ -1609,9 +1606,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ stands there in $A$, not in $A^{\\top}$.",
-            "misconception": "You may have forgotten to turn the table.",
-            "hint": "Row $3$, column $1$ comes from row $1$, column $3$."
+            "explanation": "$9$ is the entry in row $3$ and column $1$ of $A$, not of its transpose.",
+            "hint": "Which column of $A$ becomes row $3$ of $A^{\\top}$?"
           }
         },
         {
@@ -1621,9 +1617,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ stands in row $1$, column $2$ of $A^{\\top}$.",
-            "misconception": "You may have stopped one row too early in column $1$ of $A$.",
-            "hint": "Row $3$ of $A^{\\top}$ is column $3$ of $A$."
+            "explanation": "$6$ is the entry in row $1$ and column $2$ of $A^{\\top}$.",
+            "hint": "Row $3$ of $A^{\\top}$ is column $3$ of $A$. Which numbers does it hold?"
           }
         },
         {
@@ -1633,16 +1628,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ stands in row $3$, column $2$ of $A^{\\top}$.",
-            "misconception": "You may have gone one place too far.",
-            "hint": "Row $3$ of $A^{\\top}$ starts at the top of column $3$ of $A$."
+            "explanation": "$2$ is in row $3$ of $A^{\\top}$, but in column $2$.",
+            "hint": "Which row of $A$ becomes column $1$ of $A^{\\top}$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This entry stands at another place.",
-        "misconception": "You do not need to write the whole table.",
-        "hint": "Exchange row and column. Then look into $A$."
+        "explanation": "This is not the entry in row $3$ and column $1$ of $A^{\\top}$.",
+        "hint": "Swap the numbers of row and column, and then look at $A$."
       },
       "check": {
         "kind": "numeric",
@@ -1657,15 +1650,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "Row $3$, column $1$ of $A^{\\top}$ is row $1$, column $3$ of $A$. There stands $8$."
+      "whyCorrect": "The entry in row $3$ and column $1$ of $A^{\\top}$ comes from row $1$ and column $3$ of $A$, so it is $8$."
     },
     {
       "id": "step.column-row",
       "type": "story",
-      "prompt": "A column becomes a row",
+      "prompt": "The dot product as a matrix product",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A row u transposed with the numbers 2, 1, 3, times a column v with 4, 0, 5. The result is the single number 23.",
+        "altText": "A row u transposed with the entries 2, 1 and 3, times a column v with 4, 0 and 5. The result is the single number 23.",
         "interactive": false,
         "matrices": [
           {
@@ -1696,9 +1689,9 @@
         "product": true
       },
       "body": [
-        "In papers a vector $u$ is mostly a column. Then $u^{\\top}$ is the same vector, written as a row.",
-        "A row times a column is one dot product. Its shape is $1 \\times 1$: one number. So $u^{\\top} v$ is only another way to write $u \\cdot v$.",
-        "Read it aloud: u transposed v. You will see both ways in papers."
+        "In papers, a vector $u$ is mostly a column. Then $u^{\\top}$ is the same vector as a row.",
+        "A row times a column is one dot product, here $8 + 0 + 15 = 23$. Its shape is $1 \\times 1$, so we read it as a number.",
+        "So $u^{\\top} v$ is another way to write $u \\cdot v$. You say: u transposed v."
       ],
       "latex": "u^{\\top} v = u \\cdot v"
     },
@@ -1708,7 +1701,7 @@
       "prompt": "What is $u^{\\top} v$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two columns. u is 2, minus 3, 5. v is 7, 4, 3.",
+        "altText": "Two columns. u has the entries 2, minus 3 and 5. v has the entries 7, 4 and 3.",
         "interactive": false,
         "matrices": [
           {
@@ -1754,8 +1747,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$41$ is $14 + 12 + 15$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-3$, you get $14 + 12 + 15 = 41$.",
             "hint": "What is $-3 \\cdot 4$?"
           }
         },
@@ -1766,9 +1758,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$18$ is the sum of all six numbers.",
-            "misconception": "You may have added everything.",
-            "hint": "A row times a column is a dot product."
+            "explanation": "$18$ is the sum of all six entries.",
+            "hint": "The first entries are $2$ and $7$. What do you do with them before you add?"
           }
         },
         {
@@ -1778,16 +1769,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the sum of the entries of $u$.",
-            "misconception": "You may have used only one vector.",
-            "hint": "Each entry of $u$ meets an entry of $v$."
+            "explanation": "$4$ is the sum of the entries of $u$, without $v$.",
+            "hint": "Which entry of $v$ belongs to the $2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not $u^{\\top} v$.",
-        "misconception": "It looks new, but you know this calculation.",
-        "hint": "Multiply place by place. Then add."
+        "explanation": "This is not the dot product of $u$ and $v$.",
+        "hint": "Multiply the entries with the same index. What are the three products?"
       },
       "check": {
         "kind": "numeric",
@@ -1847,15 +1836,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$14 - 12 + 15$ is $17$. It is the dot product of $u$ and $v$."
+      "whyCorrect": "$u^{\\top} v$ is the dot product of $u$ and $v$: $2 \\cdot 7 + (-3) \\cdot 4 + 5 \\cdot 3 = 14 - 12 + 15 = 17$."
     },
     {
       "id": "step.query-key",
       "type": "story",
-      "prompt": "Questions and keys",
+      "prompt": "Questions and offers in two matrices",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two matrices. Q has the rows 1, 2 and 3, 0. K has the rows 2, 1 and 0, 4.",
+        "altText": "Two matrices. Q has a row for each question. Question 1: 1, 2. Question 2: 3, 0. K has a row for each offer. Offer 1: 2, 1. Offer 2: 0, 4.",
         "interactive": false,
         "matrices": [
           {
@@ -1869,6 +1858,10 @@
                 3,
                 0
               ]
+            ],
+            "rowNames": [
+              "question 1",
+              "question 2"
             ]
           },
           {
@@ -1882,19 +1875,24 @@
                 0,
                 4
               ]
+            ],
+            "rowNames": [
+              "offer 1",
+              "offer 2"
             ]
           }
         ]
       },
       "body": [
-        "In a chatbot, every word has several lists. Here we need two of them. One is its question, in papers called a query. The other says what the word offers. It is called a key.",
-        "The questions are the rows of a matrix $Q$. The keys are the rows of a matrix $K$. We want the dot product of each question with each key."
+        "In a chatbot, each word has a vector for what it looks for, like a question. A second vector says what the word offers.",
+        "In papers, the questions are the rows of a matrix $Q$, and the offers are the rows of a matrix $K$.",
+        "The dot product of a question and an offer is their score. We want the scores of all pairs."
       ]
     },
     {
       "id": "step.all-pairs",
       "type": "story",
-      "prompt": "All pairs at once",
+      "prompt": "All scores in one product",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix Q with the rows 1, 2 and 3, 0, times K transposed with the columns 2, 1 and 0, 4. The result has the rows 4, 8 and 6, 0. Row 1 and column 1 are marked.",
@@ -1934,19 +1932,19 @@
         }
       },
       "body": [
-        "In a matrix product, rows meet columns. But the keys are rows. So we turn $K$: its rows become columns.",
-        "Now one product works out all pairs. The entry in row $i$, column $j$ is the score of question $i$ with key $j$.",
-        "Read it aloud: Q times K transposed. The small T belongs only to $K$."
+        "A matrix product combines rows with columns. But the offers are rows of $K$, so we need the transpose, where they are columns.",
+        "Then the entry in row $i$ and column $j$ is the score of question $i$ and offer $j$. Choose any entry and follow its calculation.",
+        "You say: Q K transposed. Only $K$ is transposed."
       ],
       "latex": "QK^{\\top}"
     },
     {
       "id": "step.score",
       "type": "fill-number",
-      "prompt": "What is the score of question $1$ with key $2$?",
+      "prompt": "The rows of $Q$ are questions, and the rows of $K$ are offers. What is the score of question $1$ and offer $2$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two matrices. Q has the rows 3, 2 and 1, 6. K has the rows 2, 5 and 4, minus 7. K is not turned yet.",
+        "altText": "Two matrices. Q has the rows 3, 2 and 1, 6. K has the rows 2, 5 and 4, minus 7.",
         "interactive": false,
         "matrices": [
           {
@@ -1990,9 +1988,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ comes from row $1$ of $Q$ and column $2$ of $K$.",
-            "misconception": "You may have forgotten to turn $K$.",
-            "hint": "Each key is a row of $K$."
+            "explanation": "If you take column $2$ of $K$ and not row $2$, you get $15 - 14 = 1$.",
+            "hint": "Each offer is a row of $K$. Which numbers are in row $2$?"
           }
         },
         {
@@ -2002,8 +1999,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$26$ is $12 + 14$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-7$, you get $12 + 14 = 26$.",
             "hint": "What is $2 \\cdot (-7)$?"
           }
         },
@@ -2014,16 +2010,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is the score of question $1$ with key $1$.",
-            "misconception": "You may have taken the wrong key.",
-            "hint": "Key $2$ is the second row of $K$."
+            "explanation": "$16$ is the score of question $1$ and offer $1$.",
+            "hint": "Which row of $K$ is offer $2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is the score of another pair, or no score at all.",
-        "misconception": "Questions and keys are both rows here.",
-        "hint": "Question $1$ is $[3, 2]$, key $2$ is $[4, -7]$."
+        "explanation": "This is not the score of question $1$ and offer $2$.",
+        "hint": "Question $1$ is $[3, 2]$. Which row of $K$ do you need?"
       },
       "check": {
         "kind": "numeric",
@@ -2068,12 +2062,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "Question $1$ is $[3, 2]$ and key $2$ is $[4, -7]$. The dot product is $12 - 14$, so $-2$."
+      "whyCorrect": "Question $1$ is $[3, 2]$, and offer $2$ is $[4, -7]$. Their dot product is $3 \\cdot 4 + 2 \\cdot (-7) = 12 - 14 = -2$."
     },
     {
       "id": "step.shapes",
       "type": "story",
-      "prompt": "Do the shapes fit?",
+      "prompt": "The shape of $QK^{\\top}$",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Two matrices. Q has 2 rows and 3 columns. K has 4 rows and 3 columns.",
@@ -2122,47 +2116,14 @@
         ]
       },
       "body": [
-        "Here are $2$ questions and $4$ keys. All lists have $3$ entries. $QK$ does not exist: $2 \\times 3$ and $4 \\times 3$ do not fit.",
-        "But $K^{\\top}$ is $3 \\times 4$, and $2 \\times 3$ times $3 \\times 4$ fits. The result is $2 \\times 4$: one row for each question, one column for each key."
+        "Here are $2$ questions and $4$ offers with $3$ entries each. $QK$ does not exist, because the inner numbers of $2 \\times 3$ and $4 \\times 3$ are not equal.",
+        "But $K^{\\top}$ has the shape $3 \\times 4$. So $QK^{\\top}$ has the shape $2 \\times 4$: one row for each question, and one column for each offer."
       ]
     },
     {
       "id": "step.score-shape",
       "type": "mcq",
-      "prompt": "$Q$ has the shape $3 \\times 5$ and $K$ has the shape $4 \\times 5$. Which shape does $QK^{\\top}$ have?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "A smaller example. Q has 1 row and 2 columns. K has 3 rows and 2 columns.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "smaller $Q$",
-            "rows": [
-              [
-                1,
-                2
-              ]
-            ]
-          },
-          {
-            "label": "smaller $K$",
-            "rows": [
-              [
-                3,
-                0
-              ],
-              [
-                1,
-                4
-              ],
-              [
-                2,
-                2
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "$Q$ has the shape $3 \\times 5$, and $K$ has the shape $4 \\times 5$. Which shape does $QK^{\\top}$ have?",
       "choices": [
         {
           "id": "right",
@@ -2273,8 +2234,7 @@
           "correct": false,
           "feedback": {
             "explanation": "This is the shape of $KQ^{\\top}$.",
-            "misconception": "You may have turned the result around.",
-            "hint": "The rows come from the first matrix."
+            "hint": "Which matrix do the rows of $QK^{\\top}$ come from?"
           }
         },
         {
@@ -2331,9 +2291,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The inner numbers disappear.",
-            "misconception": "You may have kept the wrong numbers.",
-            "hint": "$K^{\\top}$ is $5 \\times 4$. Write both shapes next to each other."
+            "explanation": "$5$ is the inner number, so it is not in the shape of the product.",
+            "hint": "Write the shapes of $Q$ and $K^{\\top}$ next to each other. Which numbers are outside?"
           }
         },
         {
@@ -2390,8 +2349,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the shape of $Q$ itself.",
-            "misconception": "You may have forgotten that $K$ is turned.",
+            "explanation": "This is the shape of $Q$.",
             "hint": "Which shape does $K^{\\top}$ have?"
           }
         }
@@ -2500,7 +2458,7 @@
           }
         }
       },
-      "whyCorrect": "$K^{\\top}$ is $5 \\times 4$. $3 \\times 5$ times $5 \\times 4$ gives $3 \\times 4$: a score for each question and each key."
+      "whyCorrect": "$K^{\\top}$ has the shape $5 \\times 4$. So $3 \\times 5$ times $5 \\times 4$ gives $3 \\times 4$, with a score for each question and each offer."
     }
   ]
 }

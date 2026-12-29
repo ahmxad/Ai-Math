@@ -3,7 +3,7 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**Next:** the reviews of Level 1 (solver, examiner, beginner), and of the 72 questions of Level 0 whose picture changed. Then Level 2, unit by unit.
+**Next:** the texts of Levels 1 and 2 are finished. Open there: the examiners of Level 2, and the beginner for Levels 0 (72 questions with a new picture), 1 and 2. At the same time Level 3, unit by unit.
 
 ## Parts
 
@@ -43,7 +43,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 2 | `arrows` | Vectors | 5 | done | done | done | open |
 | 2 | `matching` | The dot product | 5 | done | done | done | open |
 | 2 | `tables` | Matrices | 6 | done | done | done | open |
-| 2 | `table-tricks` | Transpose and sets | 5 | open | open | open | open |
+| 2 | `table-tricks` | Transpose and sets | 5 | done | done | done | open |
 | 3 | `chances` | Probability | 6 | open | open | open | open |
 | 3 | `middle-and-spread` | Mean and variance | 6 | open | open | open | open |
 | 3 | `bell-and-surprise` | The normal distribution | 4 | open | open | open | open |

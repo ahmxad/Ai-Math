@@ -52,7 +52,7 @@ A level loses "(planned)" when all of its lessons are rewritten. Words of Level 
 | composition | using the output of one function as the input of the next | chain-of-machines | chain of machines | `chain of machines` |
 | layer * | many neurons that work on the same inputs | chain-of-machines | | |
 
-## Level 2 (planned)
+## Level 2
 
 | Word | In plain words | Lesson | Nickname | Not after it |
 |---|---|---|---|---|
