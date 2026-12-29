@@ -4,7 +4,7 @@
   "nodeId": "node.loss-at-every-place",
   "metadata": {
     "title": "The loss of a language model",
-    "summary": "Each token of a text is one exercise. The loss is the mean surprise.",
+    "summary": "A language model predicts the next token at every position of a text, and its loss is the mean of the losses at all positions.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,21 +13,23 @@
   "objectives": [
     {
       "id": "objective.loss-at-every-place-1",
-      "statement": "Say which token each row must predict"
+      "statement": "Say which token each row of $P$ should predict"
     },
     {
       "id": "objective.loss-at-every-place-2",
-      "statement": "Work out the loss of a text"
+      "statement": "Calculate the loss of a text"
     },
     {
       "id": "objective.loss-at-every-place-3",
-      "statement": "Say why the loss of a good model is not zero"
+      "statement": "Explain why even a good model has a loss above zero"
     }
   ],
   "introducesSymbolId": null,
   "usesSymbolIds": [
     "symbol.approx",
+    "symbol.chance",
     "symbol.decimal-point",
+    "symbol.distribution",
     "symbol.equals",
     "symbol.fraction-bar",
     "symbol.log",
@@ -37,9 +39,9 @@
   ],
   "aiApplications": [
     {
-      "title": "This is how language models are trained",
-      "explanation": "A large model reads billions of tokens from texts. At each place it predicts the next one, and the mean surprise goes back through all blocks.",
-      "example": "No person has to write the right answers. The next token of the text is the right answer."
+      "title": "How language models are trained",
+      "explanation": "A large language model is trained on billions of tokens from texts. At each position it predicts the next token, and the backward pass starts from the mean of all these losses.",
+      "example": "Nobody has to write the targets, because the next token of the text is the target."
     }
   ],
   "bookSectionIds": [
@@ -49,10 +51,10 @@
     {
       "id": "step.three",
       "type": "story",
-      "prompt": "Three predictions at once",
+      "prompt": "Three predictions at the same time",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. P, rounded. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84.",
+        "altText": "The text is “Mia calls Tom”. P, rounded, with the columns Mia, Tom, calls, helps and full stop. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84. Row Mia is marked.",
         "interactive": false,
         "texts": [
           [
@@ -70,38 +72,22 @@
         }
       },
       "body": [
-        "In training the whole sentence is known: “Mia calls Tom.” So each row can be checked.",
-        "The row “Mia” should predict “calls”. The row “calls” should predict “Tom”. The row “Tom” should predict the full stop."
+        "In training, the whole sentence is known: “Mia calls Tom.” So each row of $P$ can be compared with its target, the token that really comes next.",
+        "The target of the row “Mia” is “calls”, the target of “calls” is “Tom”, and the target of “Tom” is the full stop."
       ]
     },
     {
       "id": "step.targets",
       "type": "mcq",
-      "prompt": "The sentence is “Tom helps Mia.” Which tokens should the three rows predict, in this order?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Tom helps Mia”. The number of each token in the text. Tom: 2. helps: 4. Mia: 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Tom",
-            "helps",
-            "Mia"
-          ]
-        ],
-        "tables": [
-          "numbers"
-        ]
-      },
+      "prompt": "The sentence is “Tom helps Mia.” What are the targets of the rows “Tom”, “helps” and “Mia”, in this order?",
       "choices": [
         {
           "id": "same",
           "label": "Tom, helps, Mia",
           "correct": false,
           "feedback": {
-            "explanation": "These are the tokens that go in.",
-            "misconception": "You may have thought that a row predicts itself.",
-            "hint": "What comes after “Tom”?"
+            "explanation": "These are the tokens of the rows themselves, not the ones that come next.",
+            "hint": "Which token comes after “Tom”?"
           }
         },
         {
@@ -114,9 +100,8 @@
           "label": "Mia, Mia, Mia",
           "correct": false,
           "feedback": {
-            "explanation": "Only the row “helps” must predict “Mia”.",
-            "misconception": "You may have thought that all rows predict the same.",
-            "hint": "Each row predicts the token right after it."
+            "explanation": "“Mia” is the target only for the row “helps”.",
+            "hint": "Which token comes after “Tom”?"
           }
         },
         {
@@ -124,9 +109,8 @@
           "label": "full stop, full stop, full stop",
           "correct": false,
           "feedback": {
-            "explanation": "Only the last row must predict the full stop.",
-            "misconception": "You may have thought of the end of the sentence.",
-            "hint": "Each row predicts the token right after it."
+            "explanation": "The full stop is the target only for the last row.",
+            "hint": "Which token comes after “Tom”?"
           }
         }
       ],
@@ -134,15 +118,15 @@
         "kind": "conceptual",
         "rationale": "The tokens follow from the order of the sentence. Nothing is calculated."
       },
-      "whyCorrect": "The right answers are the same sentence, moved by one place."
+      "whyCorrect": "The target of each row is the token after its own. So the targets are the same sentence, shifted by one position."
     },
     {
       "id": "step.surprise",
       "type": "story",
-      "prompt": "The surprise of each row",
+      "prompt": "The loss of each row",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. P, rounded. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84. The loss, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18.",
+        "altText": "The text is “Mia calls Tom”. P, rounded, with the columns Mia, Tom, calls, helps and full stop. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84. The loss of each row, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18. Row calls is marked.",
         "interactive": false,
         "texts": [
           [
@@ -161,26 +145,15 @@
         }
       },
       "body": [
-        "You know the loss for one prediction: minus the log of the chance of the right token.",
-        "The row “calls” gave “Tom” the chance $0.85$. So its loss is about $0.16$. The row “Mia” gave “calls” only $0.45$, and its loss is about $0.8$."
+        "You know the loss of one prediction from the lesson “Cross-entropy”: minus the logarithm of the probability of the target.",
+        "The row “calls” gives its target “Tom” the probability $0.85$, so its loss is about $0.16$. The row “Mia” gives its target “calls” only $0.45$, so its loss is higher, about $0.8$."
       ],
       "latex": "-\\log 0.85 \\approx 0.16"
     },
     {
       "id": "step.one-loss",
       "type": "mcq",
-      "prompt": "A row gives its tokens the chances $0.1$, $0.6$, $0.2$, $0.05$ and $0.05$. The right token is the third one. What is the loss of this row?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Another row gives five tokens the probabilities $0.1$, $0.6$, $0.2$, $0.05$ and $0.05$. The target is the third token. What is the loss of this row?",
       "choices": [
         {
           "id": "largest",
@@ -198,9 +171,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$0.6$ is the largest chance, but not that of the right token.",
-            "misconception": "You may have used the guess of the model.",
-            "hint": "Which chance did the right token get?"
+            "explanation": "$0.6$ is the highest probability, but it belongs to the second token.",
+            "hint": "Which probability does the target have?"
           }
         },
         {
@@ -219,9 +191,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$0.8$ is the chance of all wrong tokens.",
-            "misconception": "You may have used what is left.",
-            "hint": "Which chance did the right token get?"
+            "explanation": "$0.8$ is the probability of all other tokens together.",
+            "hint": "Which probability does the target have?"
           }
         },
         {
@@ -234,9 +205,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$0.2$ is the chance itself.",
-            "misconception": "You may have stopped before the log.",
-            "hint": "How do you turn a chance into a surprise?"
+            "explanation": "$0.2$ is the probability of the target, not the loss.",
+            "hint": "How do you calculate the loss from a probability?"
           }
         },
         {
@@ -284,15 +254,15 @@
           }
         }
       },
-      "whyCorrect": "The third chance is $0.2$. Its surprise is $-\\log 0.2$, about $1.6$."
+      "whyCorrect": "The target has the probability $0.2$, so the loss is $-\\log 0.2$, about $1.6$."
     },
     {
       "id": "step.mean",
       "type": "story",
-      "prompt": "The mean of all places",
+      "prompt": "The loss of the whole text",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The loss, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18.",
+        "altText": "The text is “Mia calls Tom”. The loss of each row, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18.",
         "interactive": false,
         "texts": [
           [
@@ -307,26 +277,15 @@
         "numbered": true
       },
       "body": [
-        "The loss of the text is the mean of the losses at all places. For our sentence it is about $\\frac{0.8 + 0.16 + 0.18}{3}$, so about $0.38$.",
-        "This is the cross-entropy that you know, over all tokens of the text."
+        "The loss of a text is the mean of the losses at all positions. For our sentence, it is about $0.38$.",
+        "The mean makes texts comparable. With a sum, a long text would usually have a larger loss than a short one."
       ],
       "latex": "\\frac{0.8 + 0.16 + 0.18}{3} \\approx 0.38"
     },
     {
       "id": "step.text-loss",
       "type": "fill-number",
-      "prompt": "A text has four predictions. Their losses are $0.3$, $1.9$, $0.1$ and $0.5$. What is the loss of the text?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 3, with a number at every half step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 3
-        },
-        "tick": 0.5,
-        "marks": []
-      },
+      "prompt": "A text has four predictions with the losses $0.3$, $1.9$, $0.1$ and $0.5$. What is the loss of the text?",
       "answer": {
         "op": "rat",
         "num": 7,
@@ -341,9 +300,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$2.8$ is the sum.",
-            "misconception": "You may have forgotten to divide.",
-            "hint": "How many predictions are there?"
+            "explanation": "$2.8$ is the sum of the four losses.",
+            "hint": "How do you get the mean from the sum?"
           }
         },
         {
@@ -353,9 +311,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.4$ lies in the middle between $0.3$ and $0.5$.",
-            "misconception": "You may have left out the largest and the smallest loss.",
-            "hint": "Each place counts the same."
+            "explanation": "$0.4$ is the mean of only two losses, $0.3$ and $0.5$.",
+            "hint": "What is the sum of all four losses?"
           }
         },
         {
@@ -365,16 +322,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.9$ is the largest loss.",
-            "misconception": "You may have looked only at the worst place.",
-            "hint": "Each place counts the same."
+            "explanation": "$1.9$ is only the largest loss.",
+            "hint": "What is the sum of all four losses?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the loss of the text.",
-        "misconception": "It is the mean of all four.",
-        "hint": "Add up the losses. Then divide by the number of predictions."
+        "explanation": "This is not the mean of the four losses.",
+        "hint": "First add all four losses."
       },
       "check": {
         "kind": "numeric",
@@ -417,15 +372,15 @@
           "den": 10
         }
       },
-      "whyCorrect": "The sum is $2.8$, and $\\frac{2.8}{4}$ is $0.7$."
+      "whyCorrect": "The sum is $0.3 + 1.9 + 0.1 + 0.5 = 2.8$, and $\\frac{2.8}{4} = 0.7$."
     },
     {
       "id": "step.floor",
       "type": "story",
-      "prompt": "Not zero, even for a good model",
+      "prompt": "Why the loss does not reach zero",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
+        "altText": "The text is “Mia”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
         "interactive": false,
         "texts": [
           [
@@ -437,35 +392,40 @@
         ]
       },
       "body": [
-        "After “Mia” nobody can know which verb comes. If both are equally common, the best a model can do is $0.5$ for each. Then the loss at this place is $\\log 2$, about $0.69$.",
-        "So a loss above zero does not mean that the model is bad. Language has places where many tokens fit."
+        "After “Mia”, the text does not say which verb comes next. If both are equally common, the best prediction is $0.5$ for each. Then the loss at this position is $\\log 2$, about $0.69$.",
+        "So a loss above zero does not mean that a model is bad. In real texts, there are many positions where several tokens fit."
       ],
       "latex": "-\\log 0.5 = \\log 2 \\approx 0.69"
     },
     {
       "id": "step.sure-or-not",
       "type": "mcq",
-      "prompt": "Two verbs come equally often. Model A gives each of them $0.5$. Model B gives one $0.8$ and the other $0.2$. Which one has the lower loss, on average over many sentences?",
+      "prompt": "After “Mia”, both verbs come equally often. Model A gives each verb the probability $0.5$. Model B gives “calls” $0.8$ and “helps” $0.2$. Which model has the lower mean loss over many sentences?",
       "visual": {
-        "kind": "probability-chart",
-        "altText": "Two bars for each model. Model A: 0.5 and 0.5. Model B: 0.8 and 0.2.",
+        "kind": "matrix-grid",
+        "altText": "The probabilities of both models after “Mia”. Model A: calls 0.5, helps 0.5. Model B: calls 0.8, helps 0.2.",
         "interactive": false,
-        "outcomes": [
+        "matrices": [
           {
-            "label": "A",
-            "probability": 0.5
-          },
-          {
-            "label": "A",
-            "probability": 0.5
-          },
-          {
-            "label": "B",
-            "probability": 0.8
-          },
-          {
-            "label": "B",
-            "probability": 0.2
+            "label": "probability",
+            "rows": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.8,
+                0.2
+              ]
+            ],
+            "rowNames": [
+              "model A",
+              "model B"
+            ],
+            "columnNames": [
+              "calls",
+              "helps"
+            ]
           }
         ]
       },
@@ -538,9 +498,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Model B gains a little when it is right, and loses much when it is wrong.",
-            "misconception": "You may have looked only at the $0.8$.",
-            "hint": "The surprise of $0.8$ is about $0.22$, and that of $0.2$ is about $1.61$. What is their mean?"
+            "explanation": "If “calls” comes, model B has the lower loss, about $0.22$. But if “helps” comes, its loss is about $1.61$.",
+            "hint": "What is the mean of $0.22$ and $1.61$? Compare it with $0.69$, the loss of model A."
           }
         },
         {
@@ -559,9 +518,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The two chances of B have the mean $0.5$, but their surprises do not have the mean of A.",
-            "misconception": "You may have taken the mean of the chances.",
-            "hint": "The surprise of $0.8$ is about $0.22$, and that of $0.2$ is about $1.61$. What is their mean?"
+            "explanation": "The probabilities of model B have the mean $0.5$. But its losses are about $0.22$ and $1.61$, and their mean is not the loss of model A.",
+            "hint": "What is the mean of $0.22$ and $1.61$? Compare it with $0.69$, the loss of model A."
           }
         }
       ],
@@ -611,48 +569,70 @@
           }
         }
       },
-      "whyCorrect": "A has about $0.69$. B has about $0.22$ or $1.61$, and the mean is about $0.92$. The loss is lowest when the chances are true."
+      "whyCorrect": "The loss of model A is always about $0.69$. Model B has about $0.22$ or $1.61$, each in half of the sentences, so its mean is about $0.92$. The mean loss is lowest if the probabilities of a model are the true ones."
     },
     {
       "id": "step.training",
       "type": "story",
-      "prompt": "And then backwards",
+      "prompt": "The start of the backward pass",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The loss, rounded. Mia: 0.8. calls: 0.16. Tom: 0.18.",
+        "kind": "matrix-grid",
+        "altText": "The first row of the text “Mia calls Tom”, rounded. For each token of the vocabulary: its probability p, its entry y in the one-hot target, and the difference p minus y. Mia: 0.01, 0, 0.01. Tom: 0.01, 0, 0.01. calls: 0.45, 1, minus 0.55. helps: 0.53, 0, 0.53. Full stop: 0, 0, 0.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "loss"
-        ],
-        "numbered": true
+        "matrices": [
+          {
+            "label": "row “Mia”",
+            "rows": [
+              [
+                0.01,
+                0,
+                0.01
+              ],
+              [
+                0.01,
+                0,
+                0.01
+              ],
+              [
+                0.45,
+                1,
+                -0.55
+              ],
+              [
+                0.53,
+                0,
+                0.53
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "rowNames": [
+              "Mia",
+              "Tom",
+              "calls",
+              "helps",
+              "“.”"
+            ],
+            "columnNames": [
+              "$p$",
+              "$y$",
+              "$p - y$"
+            ]
+          }
+        ]
       },
       "body": [
-        "Training would now go back from this loss through all parts, and find a slope for each weight. You know the first slope in each row: chance minus right answer. The right token counts as $1$, all others as $0$.",
-        "Our weights were found in another way: a computer tried many small whole numbers, and kept those with a low loss. A model with billions of weights cannot be made like that."
+        "In training, the backward pass starts at this loss and finds a slope for each parameter. First come the slopes for the scores: in each row, the probabilities minus the one-hot target. The picture shows them for the row “Mia”.",
+        "Our own model was not trained. A program tried many small whole numbers as weights and kept those with a low loss. With billions of parameters, this is not possible."
       ]
     },
     {
       "id": "step.first-slope",
       "type": "fill-number",
-      "prompt": "A row gives the right token the chance $0.35$. What is the slope of the loss of this row for the score of this token?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A row gives its target the probability $0.35$. What is the slope of the loss of this row for the score of the target?",
       "answer": {
         "op": "rat",
         "num": -65,
@@ -667,9 +647,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.65$ is what is missing to $1$.",
-            "misconception": "You may have worked out truth minus prediction.",
-            "hint": "Which one comes first in the rule?"
+            "explanation": "If you subtract the probability from $1$, you get $0.65$.",
+            "hint": "Which of the two comes first in the rule, the probability or the target?"
           }
         },
         {
@@ -679,9 +658,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.35$ is the chance itself.",
-            "misconception": "You may have forgotten to subtract the right answer.",
-            "hint": "What is $y$ for the right token?"
+            "explanation": "$0.35$ is the probability of the target.",
+            "hint": "What is $y$ for the target, $0$ or $1$?"
           }
         },
         {
@@ -691,16 +669,14 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$1.35$ is $0.35 + 1$.",
-            "misconception": "You may have added.",
-            "hint": "The rule is chance minus right answer."
+            "explanation": "If you add $1$, you get $0.35 + 1 = 1.35$.",
+            "hint": "What does the rule do with the entry of the one-hot vector?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope.",
-        "misconception": "The rule is chance minus right answer.",
-        "hint": "For the right token, $y$ is $1$."
+        "explanation": "This is not the slope for the score of the target.",
+        "hint": "In the one-hot vector, the entry of the target is $1$."
       },
       "check": {
         "kind": "numeric",
@@ -723,7 +699,7 @@
           "den": 100
         }
       },
-      "whyCorrect": "$0.35 - 1$ is $-0.65$. The slope is below zero, so gradient descent makes this score larger."
+      "whyCorrect": "The slope is $0.35 - 1 = -0.65$. It is negative, so the loss falls when this score grows, and gradient descent makes the score larger."
     }
   ]
 }

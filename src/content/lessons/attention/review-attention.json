@@ -4,7 +4,7 @@
   "nodeId": "node.review-attention",
   "metadata": {
     "title": "Review of transformers",
-    "summary": "Tokens, attention and the whole model, all mixed.",
+    "summary": "Mixed questions about the whole transformer, from the scores of attention to the loss of a text.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.review-attention-1",
-      "statement": "Work through one attention by hand"
+      "statement": "Calculate scores, attention weights and a weighted sum of values"
     },
     {
       "id": "objective.review-attention-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.review-attention-3",
-      "statement": "Check the shapes and count the weights"
+      "statement": "Find the shapes of the matrices, and count the weights"
     }
   ],
   "introducesSymbolId": null,
@@ -37,6 +37,7 @@
     "symbol.key-size",
     "symbol.keys",
     "symbol.log",
+    "symbol.matrix",
     "symbol.minus",
     "symbol.output-weights",
     "symbol.plus",
@@ -53,8 +54,8 @@
   "aiApplications": [
     {
       "title": "What you can read now",
-      "explanation": "The words token, embedding, attention head, residual connection, layer norm, feed-forward layer and cross-entropy stand in many papers about language models.",
-      "example": "“We use $12$ layers with $12$ heads and $d = 768$” now means something to you: $12$ blocks, and in most models $d_k = 64$."
+      "explanation": "Many papers about language models use the words token, embedding, attention head, residual connection, layer norm, feed-forward network and cross-entropy.",
+      "example": "If a paper says that a model has “$12$ layers, $12$ heads, $d = 768$”, you know that it has $12$ blocks. Usually, $d_k$ is then $\\frac{768}{12} = 64$."
     }
   ],
   "bookSectionIds": [
@@ -64,10 +65,10 @@
     {
       "id": "step.start",
       "type": "story",
-      "prompt": "All in one line",
+      "prompt": "The attention formula",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "altText": "The text is “Mia calls Tom”. Three matrices, with one row for each token. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
         "interactive": false,
         "texts": [
           [
@@ -83,26 +84,15 @@
         ]
       },
       "body": [
-        "You have built a whole transformer. Now everything comes mixed. If a question is hard, look at the symbols below it.",
-        "Here is the line that you can now read: attention."
+        "This lesson has questions about all parts of a transformer. If you have forgotten a symbol, look it up below the question.",
+        "The first questions are about the attention formula: compare the queries with the keys, divide the scores by $\\sqrt{d_k}$, turn them into attention weights, and combine the values."
       ],
       "latex": "\\operatorname{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right) V"
     },
     {
       "id": "step.score",
       "type": "fill-number",
-      "prompt": "A query is $[2, -1, 3]$ and a key is $[5, 4, 1]$. What is the score, before dividing?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A query is $[2, -1, 3]$, and a key is $[5, 4, 1]$. What is their attention score, before the division by $\\sqrt{d_k}$?",
       "answer": {
         "op": "rat",
         "num": 9,
@@ -116,8 +106,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$17$ is $10 + 4 + 3$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-1$, you get $10 + 4 + 3 = 17$.",
             "hint": "What is $-1 \\cdot 4$?"
           }
         },
@@ -128,9 +117,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$14$ is the sum of all entries.",
-            "misconception": "You may have added all numbers.",
-            "hint": "First multiply place by place."
+            "explanation": "$14$ is the sum of all six entries.",
+            "hint": "What does a dot product do with two entries that have the same index?"
           }
         },
         {
@@ -140,16 +128,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is only the first product.",
-            "misconception": "You may have stopped too early.",
-            "hint": "What do the other two places give?"
+            "explanation": "$10$ is only the first product, $2 \\cdot 5$.",
+            "hint": "What are the other two products?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the score.",
-        "misconception": "The score is a dot product.",
-        "hint": "Multiply place by place, then add up."
+        "explanation": "This is not the dot product of the query and the key.",
+        "hint": "Multiply the entries with the same index, and add the products."
       },
       "check": {
         "kind": "numeric",
@@ -209,23 +195,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$10 - 4 + 3$ is $9$."
+      "whyCorrect": "The score is the dot product: $2 \\cdot 5 + (-1) \\cdot 4 + 3 \\cdot 1 = 10 - 4 + 3 = 9$."
     },
     {
       "id": "step.scaled",
       "type": "fill-number",
-      "prompt": "Queries and keys have $36$ entries. A score is $-12$. Which number goes into softmax?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "In a head, each query and each key has $36$ entries. One score is $-12$. Which number goes into softmax for it?",
       "answer": {
         "op": "rat",
         "num": -2,
@@ -239,8 +214,7 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "That is $-12$ divided by $36$.",
-            "misconception": "You may have forgotten the root.",
+            "explanation": "$-\\frac{1}{3}$ is $-12$ divided by $d_k$ itself.",
             "hint": "What is $\\sqrt{36}$?"
           }
         },
@@ -251,9 +225,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ has lost its sign.",
-            "misconception": "You may have thought that a score is never below zero.",
-            "hint": "What is $-12$ divided by $6$?"
+            "explanation": "If you overlook the minus sign of $-12$, you get $2$.",
+            "hint": "Which sign does the score have?"
           }
         },
         {
@@ -263,16 +236,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-18$ is $-12 - 6$.",
-            "misconception": "You may have taken the root away.",
-            "hint": "What does the fraction bar ask for?"
+            "explanation": "$-18$ is $-12 - 6$. But the score is divided, and nothing is subtracted.",
+            "hint": "What does the fraction bar in the attention formula mean?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number for softmax.",
-        "misconception": "Each score is divided first.",
-        "hint": "Take the root of the number of entries. Then divide the score by it."
+        "explanation": "This is not the score after the division by $\\sqrt{d_k}$.",
+        "hint": "What is $d_k$ here, and what is its square root?"
       },
       "check": {
         "kind": "numeric",
@@ -298,23 +269,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$\\sqrt{36}$ is $6$, and $\\frac{-12}{6}$ is $-2$."
+      "whyCorrect": "Here $d_k = 36$, so the score is divided by $\\sqrt{36} = 6$. This gives $\\frac{-12}{6} = -2$."
     },
     {
       "id": "step.mask",
       "type": "fill-number",
-      "prompt": "The second token of a text has the scores $\\log 3$, $0$ and $5$, already divided. The mask is used. Which share does the first token get?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
+      "prompt": "The scores of the second token of a text are $\\log 3$, $0$ and $5$, already divided by $\\sqrt{d_k}$. With the causal mask, what is its attention weight for the first token?",
       "answer": {
         "op": "rat",
         "num": 3,
@@ -329,8 +289,7 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$0.5$ would need two equal scores.",
-            "misconception": "You may have given each visible token the same.",
+            "explanation": "$0.5$ would be right if the first two scores were equal.",
             "hint": "What is $e^{\\log 3}$?"
           }
         },
@@ -341,9 +300,8 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "$0.25$ is the share of the second token.",
-            "misconception": "You may have taken the wrong token.",
-            "hint": "Which of the two has the larger score?"
+            "explanation": "$0.25$ is the attention weight of the second token for itself.",
+            "hint": "Which of the first two scores is higher?"
           }
         },
         {
@@ -353,16 +311,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the second token would get nothing from itself.",
-            "misconception": "You may have thought that the largest score gets everything.",
+            "explanation": "With the weight $1$ for the first token, nothing would be left for the second token itself.",
             "hint": "What is $e^0$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the share.",
-        "misconception": "The third token comes later, so it is hidden.",
-        "hint": "The powers of the two visible tokens are $3$ and $1$. Divide by their sum."
+        "explanation": "This is not the attention weight for the first token.",
+        "hint": "Which score does the mask hide from the second token? Use softmax for the other two."
       },
       "check": {
         "kind": "numeric",
@@ -410,15 +366,15 @@
           "den": 4
         }
       },
-      "whyCorrect": "The third token is hidden. The powers are $3$ and $1$, so the first share is $\\frac{3}{4}$, or $0.75$."
+      "whyCorrect": "The mask hides the third token. The powers of the other two scores are $e^{\\log 3} = 3$ and $e^0 = 1$, so the weight is $\\frac{3}{3 + 1} = 0.75$."
     },
     {
       "id": "step.mix",
       "type": "mcq",
-      "prompt": "The shares of a token are $0.2$ and $0.8$. The values are $[10, 5]$ and $[0, 5]$. What does the token collect?",
+      "prompt": "A token has the attention weights $0.2$ and $0.8$ for two tokens. Their values are $[10, 5]$ and $[0, 5]$. What is the result of attention for it?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two values as rows: 10, 5 and 0, 5.",
+        "altText": "The matrix V with one value in each row. First token: 10, 5. Second token: 0, 5.",
         "interactive": false,
         "matrices": [
           {
@@ -432,6 +388,10 @@
                 0,
                 5
               ]
+            ],
+            "rowNames": [
+              "first",
+              "second"
             ]
           }
         ]
@@ -545,9 +505,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the mean of both values.",
-            "misconception": "You may have given both tokens the same share.",
-            "hint": "How much is taken from the first token?"
+            "explanation": "$[5, 5]$ is the mean of the two values, as if both weights were $0.5$.",
+            "hint": "What is $0.2 \\cdot 10$?"
           }
         },
         {
@@ -604,9 +563,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the shares have changed places.",
-            "misconception": "You may have given $0.8$ to the first token.",
-            "hint": "Which share belongs to $[10, 5]$?"
+            "explanation": "Here the two attention weights are swapped.",
+            "hint": "Which weight belongs to $[10, 5]$?"
           }
         },
         {
@@ -663,9 +621,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the sum of both values.",
-            "misconception": "You may have left out the shares.",
-            "hint": "Multiply each value by its share first."
+            "explanation": "$[10, 10]$ is the sum of the two values, without the attention weights.",
+            "hint": "What is $0.2 \\cdot 10$?"
           }
         }
       ],
@@ -847,47 +804,32 @@
           }
         }
       },
-      "whyCorrect": "$0.2 \\cdot 10$ is $2$. For the second entry, $1 + 4$ is $5$: both tokens hand over the same there."
+      "whyCorrect": "The first entry is $0.2 \\cdot 10 + 0.8 \\cdot 0 = 2$, and the second one is $0.2 \\cdot 5 + 0.8 \\cdot 5 = 1 + 4 = 5$."
     },
     {
       "id": "step.jobs",
       "type": "match-pairs",
-      "prompt": "Match each part with its job.",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "Match each part of a transformer block with what it does.",
       "pairs": [
         {
           "id": "attention",
           "left": "attention",
-          "right": "brings something from other rows"
+          "right": "brings information from other rows"
         },
         {
           "id": "ffn",
-          "left": "feed-forward layer",
-          "right": "works on each row by itself"
+          "left": "feed-forward network",
+          "right": "calculates with a hidden layer"
         },
         {
           "id": "residual",
-          "left": "adding the input",
-          "right": "keeps the input"
+          "left": "residual connection",
+          "right": "adds the input to the output"
         },
         {
           "id": "norm",
           "left": "layer norm",
-          "right": "brings rows to one scale"
+          "right": "rescales each row"
         }
       ],
       "mistakes": [
@@ -895,60 +837,41 @@
           "leftPairId": "attention",
           "rightPairId": "ffn",
           "feedback": {
-            "explanation": "Only one of the two parts looks at other tokens.",
-            "misconception": "You may have mixed up the two main parts.",
-            "hint": "Which part uses shares?"
+            "explanation": "Attention works with queries, keys and values. It has no hidden layer.",
+            "hint": "Which part uses the values of other tokens?"
           }
         },
         {
           "leftPairId": "residual",
           "rightPairId": "norm",
           "feedback": {
-            "explanation": "Adding changes the scale. It does not repair it.",
-            "misconception": "You may have mixed up the two parts of “add and rescale”.",
-            "hint": "Which one divides by the standard deviation?"
+            "explanation": "A residual connection only adds two matrices.",
+            "hint": "Which part divides by a standard deviation?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "Two of these parts always come together.",
-        "hint": "Which part uses shares? Which one divides?"
+        "explanation": "At least one of the pairs does not fit.",
+        "hint": "Which part uses attention weights? Which one divides by a standard deviation?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks what the parts are for. Nothing is calculated."
       },
-      "whyCorrect": "Attention collects, and the feed-forward layer works on it. Adding keeps the input, and layer norm brings the rows back to one scale."
+      "whyCorrect": "Attention brings information from row to row, and the feed-forward network uses it in each row. After both, a residual connection keeps the information of the input, and layer norm brings each row back to the same scale."
     },
     {
       "id": "step.no-places",
       "type": "mcq",
-      "prompt": "Somebody removes the vectors for the places and the mask from a transformer. The last token asks with its own query. For which two texts does it get the same result?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The vectors of the places. Place 1: 0, 0, 0, minus 1. Place 2: 0, 0, 0, 0. Place 3: 0, 0, 0, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "P"
-        ]
-      },
+      "prompt": "Someone removes the positional encodings and the causal mask from a transformer. For which two texts does attention then give the last token the same result?",
       "choices": [
         {
           "id": "tokens",
           "label": "“Mia calls Tom” and “Mia helps Tom”",
           "correct": false,
           "feedback": {
-            "explanation": "These two have different tokens.",
-            "misconception": "You may have looked for texts that look alike.",
-            "hint": "What gets lost when no place is added?"
+            "explanation": "The last token is the same, but the verbs are different, and so are their keys and values.",
+            "hint": "Without positional encodings, what does a row of $X$ depend on?"
           }
         },
         {
@@ -956,9 +879,8 @@
           "label": "“Tom Mia calls” and “Mia calls Tom”",
           "correct": false,
           "feedback": {
-            "explanation": "The tokens are the same, but the last one is different. So another query asks.",
-            "misconception": "You may have looked only at the words.",
-            "hint": "Do both texts ask with the same last token?"
+            "explanation": "The tokens are the same, but the last one is different, so its query is different too.",
+            "hint": "Which token is the last one in each text?"
           }
         },
         {
@@ -966,9 +888,8 @@
           "label": "“Mia Tom calls” and “Tom Tom calls”",
           "correct": false,
           "feedback": {
-            "explanation": "The last token is the same, but the other tokens are not. So the mix is different.",
-            "misconception": "You may have looked only at the last token.",
-            "hint": "Which tokens does the last one collect from in each text?"
+            "explanation": "The last token is the same, but “Mia” is only in the first text.",
+            "hint": "Which values does the last token combine in each text?"
           }
         },
         {
@@ -981,31 +902,16 @@
         "kind": "conceptual",
         "rationale": "The question asks what the places are for. Nothing is calculated."
       },
-      "whyCorrect": "Both texts have the same tokens and the same last token. Without places, the queries, keys and values are the same, only in another order. So the mix is the same."
+      "whyCorrect": "Both texts have the same tokens and end with “calls”. Without positional encodings, their keys and values are the same, only in another order. The order does not change a weighted sum, so the result for “calls” is the same."
     },
     {
       "id": "step.shapes",
       "type": "spot-error",
-      "prompt": "A text has $6$ tokens. Each head has $d_k = 8$, and its values have $5$ entries. There are two heads. Which row is wrong?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "A text has $6$ tokens, and a model has $2$ heads. In each head, the queries and keys have $8$ entries, and the values have $5$. $A$ holds the attention weights of a head. Which row is wrong?",
       "lines": [
         {
           "id": "scores",
-          "latex": "(6 \\times 8) \\cdot (8 \\times 6) \\text{ gives } 6 \\times 6",
+          "latex": "QK^{\\top}\\text{: } 6 \\times 6",
           "check": {
             "kind": "symbolic",
             "expression": {
@@ -1109,14 +1015,13 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. The two $8$ meet and disappear.",
-            "misconception": "You may have expected an $8$ in the result.",
-            "hint": "Which numbers meet in the middle?"
+            "explanation": "$Q$ is $6 \\times 8$, and $K^{\\top}$ is $8 \\times 6$, so each pair of tokens gets a score.",
+            "hint": "Which matrices have one row for each token?"
           }
         },
         {
           "id": "mix",
-          "latex": "(6 \\times 6) \\cdot (6 \\times 5) \\text{ gives } 6 \\times 5",
+          "latex": "AV\\text{: } 6 \\times 5",
           "check": {
             "kind": "symbolic",
             "expression": {
@@ -1220,14 +1125,13 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. The shares meet the values.",
-            "misconception": "You may have thought that the result must be square.",
-            "hint": "Which numbers meet in the middle?"
+            "explanation": "The attention weights are $6 \\times 6$, and $V$ is $6 \\times 5$, so each token gets a result with $5$ entries.",
+            "hint": "How does a concatenation change these results?"
           }
         },
         {
           "id": "two",
-          "latex": "\\text{side by side: } 12 \\times 5",
+          "latex": "\\text{concatenation: } 12 \\times 5",
           "check": {
             "kind": "symbolic",
             "expression": {
@@ -1341,7 +1245,7 @@
           },
           "isError": true,
           "corrected": {
-            "latex": "\\text{side by side: } 6 \\times 10",
+            "latex": "\\text{concatenation: } 6 \\times 10",
             "check": {
               "kind": "symbolic",
               "expression": {
@@ -1457,7 +1361,7 @@
         },
         {
           "id": "count",
-          "latex": "\\text{shares of two heads: } 2 \\cdot 36 = 72",
+          "latex": "\\text{all scores: } 2 \\cdot 36 = 72",
           "check": {
             "kind": "numeric",
             "expression": {
@@ -1483,32 +1387,20 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. Each head has $6 \\cdot 6$ shares.",
-            "misconception": "You may have thought that the heads use the same shares.",
-            "hint": "How many shares does one head have?"
+            "explanation": "Each head has $6 \\cdot 6 = 36$ scores, so two heads have $72$.",
+            "hint": "Which matrices have one row for each token?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "Side by side, the rows get longer. There are still $6$ tokens, and each row has $5 + 5 = 10$ entries."
+      "whyCorrect": "A concatenation makes the rows longer. There is still one row for each of the $6$ tokens, now with $5 + 5 = 10$ entries, so the shape is $6 \\times 10$."
     },
     {
       "id": "step.heads",
       "type": "fill-number",
-      "prompt": "A model has $d = 12$ and $2$ heads. Each head has three tables with $12$ rows and $4$ columns. Then comes $W^O$ with $8$ rows and $12$ columns. How many weights does the whole attention have?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 500, with a number at every hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 500
-        },
-        "tick": 100,
-        "marks": []
-      },
+      "prompt": "A model has $2$ heads. Each head has three weight matrices with $12$ rows and $4$ columns, and $W^O$ has $8$ rows and $12$ columns. How many weights do they have together?",
       "answer": {
         "op": "rat",
         "num": 384,
@@ -1522,9 +1414,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$288$ counts only the heads.",
-            "misconception": "You may have forgotten $W^O$.",
-            "hint": "What comes after the heads are side by side?"
+            "explanation": "$288$ is the number of weights in the two heads, without $W^O$.",
+            "hint": "How many weights does $W^O$ have?"
           }
         },
         {
@@ -1534,8 +1425,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$240$ counts only one head.",
-            "misconception": "You may have forgotten the second head.",
+            "explanation": "If you count only one head, you get $144 + 96 = 240$.",
             "hint": "How many heads are there?"
           }
         },
@@ -1546,16 +1436,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$192$ uses one table for each head.",
-            "misconception": "You may have forgotten that a head has three tables.",
-            "hint": "Which three tables does a head have?"
+            "explanation": "If you count only one matrix for each head, you get $2 \\cdot 48 + 96 = 192$.",
+            "hint": "Which three weight matrices does a head have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of weights.",
-        "misconception": "There are two heads and one table after them.",
-        "hint": "Work out one table, one head, two heads. Then add $W^O$."
+        "explanation": "This is not the number of all these weights.",
+        "hint": "How many weights does one matrix with $12$ rows and $4$ columns have?"
       },
       "check": {
         "kind": "numeric",
@@ -1610,15 +1498,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "One table has $48$ weights, one head $144$, and two heads $288$. $W^O$ has $96$. Together that is $384$."
+      "whyCorrect": "One matrix has $12 \\cdot 4 = 48$ weights, so a head has $3 \\cdot 48 = 144$, and two heads have $288$. $W^O$ has $8 \\cdot 12 = 96$. Together, that is $288 + 96 = 384$."
     },
     {
       "id": "step.residual",
       "type": "mcq",
-      "prompt": "The result of a part $f$ is added to its input: $x + f(x)$. For $x = [3, -2]$ this gives $[5, -2]$. What is $f(x)$?",
+      "prompt": "A residual connection adds the input $x$ to the output of a part $f$. For $x = [3, -2]$, the result $x + f(x)$ is $[5, -2]$. What is $f(x)$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. x: 3, minus 2. Result: 5, minus 2.",
+        "altText": "Two vectors. x: 3, minus 2. The result x plus f of x: 5, minus 2.",
         "interactive": false,
         "matrices": [
           {
@@ -1631,7 +1519,7 @@
             ]
           },
           {
-            "label": "result",
+            "label": "$x + f(x)$",
             "rows": [
               [
                 5,
@@ -1696,9 +1584,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here $x$ was added once more.",
-            "misconception": "You may have added the two lists.",
-            "hint": "What must be added to $x$ to get the result?"
+            "explanation": "If you add $x$ to the result once more, you get $[8, -4]$.",
+            "hint": "What must be added to $3$ to get $5$?"
           }
         },
         {
@@ -1755,9 +1642,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the whole result.",
-            "misconception": "You may have forgotten that $x$ is a part of it.",
-            "hint": "What must be added to $x$ to get the result?"
+            "explanation": "$[5, -2]$ is the result after the addition.",
+            "hint": "What must be added to $3$ to get $5$?"
           }
         },
         {
@@ -1868,9 +1754,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The second entry does not fit.",
-            "misconception": "You may have lost a minus sign.",
-            "hint": "What must be added to $-2$ to get $-2$?"
+            "explanation": "The first entry is right. But $-2 + (-4)$ is $-6$, not $-2$.",
+            "hint": "What must be added to $-2$ to get $-2$ again?"
           }
         }
       ],
@@ -1994,23 +1879,12 @@
           }
         }
       },
-      "whyCorrect": "$3 + 2$ is $5$, and $-2 + 0$ is $-2$. So the part adds $2$ to the first entry and nothing to the second."
+      "whyCorrect": "$3 + 2 = 5$ and $-2 + 0 = -2$. So the part changes the first entry by $2$, and the second one not at all."
     },
     {
       "id": "step.loss",
       "type": "fill-number",
-      "prompt": "A model reads a sentence and gives the right tokens the rounded chances $1$, $0.5$ and $0.5$. Its loss is the mean of $0$, $\\log 2$ and $\\log 2$. Take $\\log 2 \\approx 0.69$. What is the loss, with two digits after the point?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
+      "prompt": "A model gives the three targets of a text the rounded probabilities $1$, $0.5$ and $0.5$. What is the loss of the text? Use $\\log 2 \\approx 0.69$.",
       "answer": {
         "op": "rat",
         "num": 46,
@@ -2025,9 +1899,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.69$ is the surprise of one token.",
-            "misconception": "You may have left out the place with the loss $0$.",
-            "hint": "By how many places do you divide?"
+            "explanation": "$0.69$ is the loss of a single prediction with the probability $0.5$.",
+            "hint": "How many predictions does the text have?"
           }
         },
         {
@@ -2037,9 +1910,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$1.38$ is the sum.",
-            "misconception": "You may have forgotten to divide.",
-            "hint": "How many places are there?"
+            "explanation": "$1.38$ is the sum of the three losses.",
+            "hint": "How do you get the mean from the sum?"
           }
         },
         {
@@ -2049,16 +1921,14 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "That is the mean of the chances.",
-            "misconception": "You may have mixed up chances and losses.",
-            "hint": "Add the three losses. Then divide."
+            "explanation": "$0.67$ is the mean of the three probabilities, rounded.",
+            "hint": "What is the loss of a prediction with the probability $0.5$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the loss.",
-        "misconception": "All three places count, also the one with $0$.",
-        "hint": "Add $0$, $0.69$ and $0.69$. Then divide by $3$."
+        "explanation": "This is not the mean of the three losses.",
+        "hint": "What is $-\\log 1$, and what is $-\\log 0.5$?"
       },
       "check": {
         "kind": "numeric",
@@ -2091,15 +1961,15 @@
           "den": 100
         }
       },
-      "whyCorrect": "$1.38$ divided by $3$ is $0.46$."
+      "whyCorrect": "The losses are $-\\log 1 = 0$ and two times $-\\log 0.5 = \\log 2 \\approx 0.69$. Their mean is $\\frac{0 + 0.69 + 0.69}{3} = 0.46$."
     },
     {
       "id": "step.claim",
       "type": "mcq",
-      "prompt": "A mask hides the later tokens. What would happen if a model were trained without it?",
+      "prompt": "A language model is trained without the causal mask, so each token can also look at later tokens. What happens?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The same scores, where later tokens are hidden. Mia: 0, minus infinity, minus infinity. calls: 3, 0, minus infinity. Tom: 0, 2, 0.",
+        "altText": "The scores of “Mia calls Tom” with the causal mask, after the division. Mia: 0, minus infinity, minus infinity. calls: 3, 0, minus infinity. Tom: 0, 2, 0.",
         "interactive": false,
         "texts": [
           [
@@ -2115,37 +1985,34 @@
       "choices": [
         {
           "id": "right",
-          "label": "Low loss in training, but bad writing.",
+          "label": "The loss in training is low, but the model writes badly.",
           "correct": true
         },
         {
           "id": "slow",
-          "label": "The model would be slower, but just as good.",
+          "label": "The training takes longer, but the model writes as well as before.",
           "correct": false,
           "feedback": {
-            "explanation": "The mask is not there to save time.",
-            "misconception": "You may have thought of the work.",
-            "hint": "What could each row read in training, and what is missing when it writes?"
+            "explanation": "The mask is not there to save time. It hides something from each row.",
+            "hint": "Which token should the row of “calls” predict, and could it see this token without the mask?"
           }
         },
         {
           "id": "softmax",
-          "label": "Softmax could not make shares any more.",
+          "label": "Softmax no longer gives weights that add up to $1$.",
           "correct": false,
           "feedback": {
-            "explanation": "Softmax works with all scores too.",
-            "misconception": "You may have linked softmax to the mask.",
-            "hint": "What could each row read in training, and what is missing when it writes?"
+            "explanation": "Softmax always gives weights that add up to $1$, also without the mask.",
+            "hint": "Which token should the row of “calls” predict, and could it see this token without the mask?"
           }
         },
         {
           "id": "same",
-          "label": "Nothing would change.",
+          "label": "Nothing changes, because the targets stay the same.",
           "correct": false,
           "feedback": {
-            "explanation": "In training the right answer stands in the text.",
-            "misconception": "You may have forgotten that the whole sentence is there.",
-            "hint": "What could each row read in training, and what is missing when it writes?"
+            "explanation": "The targets do stay the same. But without the mask, each row can take in information from its own target.",
+            "hint": "Is the next token already there when the model writes a text?"
           }
         }
       ],
@@ -2153,15 +2020,15 @@
         "kind": "conceptual",
         "rationale": "The question asks what the mask prevents. Nothing is calculated."
       },
-      "whyCorrect": "The model would learn to copy the next token from the text. When it writes, this token is not there, and it has not learned to predict."
+      "whyCorrect": "In training, each row could take in information from its target, so the loss would be low. When the model writes, the next token does not exist yet, and the model has not learned to predict it."
     },
     {
       "id": "step.done",
       "type": "story",
-      "prompt": "You can follow every number",
+      "prompt": "The same parts in large models",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
+        "altText": "The text is “Mia calls Tom”. The probabilities for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
         "interactive": false,
         "texts": [
           [
@@ -2175,8 +2042,8 @@
         ]
       },
       "body": [
-        "$146$ weights, one block, two heads. You know what each table is for, and how each number is made.",
-        "A large model is built from the same parts. In the next level you read about them in the words of the papers."
+        "Our model has one block, two heads and $146$ parameters, and you can follow every number in it.",
+        "A large language model has many more blocks and parameters, but it is built from the same parts. In the next level, you read about them in the words of the papers."
       ]
     }
   ]

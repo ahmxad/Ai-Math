@@ -356,7 +356,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "With $n$ tokens: $X$, $N$, $Y$ and all corrections are $n \\times d$. The scores and shares are $n \\times n$. The tables of weights do not depend on $n$. Our model has $146$ weights: $20$ for tokens, $12$ for places, $80$ in two heads, $16$ in $W^O$ and $18$ in the feed-forward layer."
+          "text": "For a text with $n$ tokens, $X$, $O$, $N$ and $Y$ are $n \\times d$ matrices, and the scores and attention weights of each head are $n \\times n$. The weight matrices do not depend on $n$. Our small model has $146$ parameters: $20$ in the embeddings, $12$ in the positional encodings, $80$ in the two heads, $16$ in $W^O$ and $18$ in the feed-forward network."
         }
       ]
     },
@@ -370,7 +370,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Tokens become vectors, and the places are added. A block with attention and a feed-forward layer turns $X$ into $Y$. $Y E^{\\top}$ compares each row with every token, and softmax turns the scores into chances: $P = \\operatorname{softmax}(Y E^{\\top})$. The last row says what comes next. Many models use $E$ again at the end, others have a second table for it."
+          "text": "The embeddings of the tokens plus the positional encodings give $X$. The transformer block, with attention and a feed-forward network, turns $X$ into $Y$. Then $Y E^{\\top}$ compares each row with the embedding of every token, and softmax turns these scores into probabilities: $P = \\operatorname{softmax}(Y E^{\\top})$. The last row of $P$ predicts the next token. Many models use $E$ again at the end, and others have a second weight matrix for this."
         }
       ]
     },
@@ -384,7 +384,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Each row predicts the token after it. Its loss is minus the log of the chance of the right token. The loss of the text is the mean over all places. It is not zero even for the best model, because often several tokens fit. The right answers are the same text, moved by one place."
+          "text": "Each row of $P$ predicts the token after its own, so the targets are the same text, shifted by one position. The loss of a row is minus the logarithm of the probability of its target, and the loss of the text is the mean over all positions. Even for a very good model it is above zero, because several tokens often fit."
         }
       ]
     },
@@ -398,7 +398,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "To write, the program runs the model, chooses a token, puts it at the end, and runs again. It stops at a special token. It can take the largest chance, or draw by the chances. The temperature changes the last scores. A high chance means that a token fits the weights and the text. It does not mean that the sentence is true."
+          "text": "A language model is autoregressive: it predicts a token, a program puts this token at the end of the text, and the model runs again with the longer text. The program stops at a special token. It can always take the token with the highest probability, or sample a token with the probabilities of the model. A temperature changes the scores before softmax. A high probability means that a token is likely to come next, but not that the sentence is true."
         }
       ]
     },
@@ -412,7 +412,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A transformer turns tokens into vectors and adds their places. In each block, attention collects from other rows, and a small network works on each row. After each part the input is added, and the rows are rescaled. At the end, scores for all tokens become chances. The loss is the mean surprise about the next token."
+          "text": "A transformer turns the tokens of a text into vectors and adds positional encodings. In each block, attention brings information from other tokens into each row, and a feed-forward network works on each row on its own. Both have a residual connection and layer norm. At the end, the scores for all tokens become probabilities. The loss is the mean cross-entropy for the next token at all positions."
         }
       ]
     }

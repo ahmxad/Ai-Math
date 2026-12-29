@@ -4,7 +4,7 @@
   "nodeId": "node.mini-transformer",
   "metadata": {
     "title": "A complete transformer",
-    "summary": "The whole model, from three words to five chances.",
+    "summary": "One text goes through the whole model, from its token numbers to a probability for each possible next token.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.mini-transformer-1",
-      "statement": "Turn the last table into scores for each token"
+      "statement": "Calculate the score of a token from a row of $Y$ and its embedding"
     },
     {
       "id": "objective.mini-transformer-2",
-      "statement": "Turn these scores into chances"
+      "statement": "Say what each row of $P$ predicts"
     },
     {
       "id": "objective.mini-transformer-3",
-      "statement": "Follow a text through the whole model"
+      "statement": "Put the parts of the whole model in the right order"
     }
   ],
   "introducesSymbolId": null,
@@ -34,6 +34,7 @@
     "symbol.embeddings",
     "symbol.equals",
     "symbol.minus",
+    "symbol.normed",
     "symbol.output-weights",
     "symbol.plus",
     "symbol.softmax",
@@ -42,9 +43,9 @@
   ],
   "aiApplications": [
     {
-      "title": "It is the same in a large model",
-      "explanation": "A large language model works in the same order: look up, many blocks, compare with all tokens, softmax. Many newer ones bring in the places inside the blocks. The tables are much larger.",
-      "example": "For the last comparison, a model with $50\\,000$ tokens works out $50\\,000$ scores for each new token."
+      "title": "The same order in a large model",
+      "explanation": "A large language model has the same order: embeddings, many blocks, a score for each token of the vocabulary, softmax. In many newer models, the positions come in inside the blocks and not at the start.",
+      "example": "With a vocabulary of $50\\,000$ tokens, the model calculates $50\\,000$ scores for each new token."
     }
   ],
   "bookSectionIds": [
@@ -54,10 +55,10 @@
     {
       "id": "step.in",
       "type": "story",
-      "prompt": "Words become a table",
+      "prompt": "From the text to $X$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The number of each token in the text. Mia: 1. calls: 3. Tom: 2. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "altText": "The text is “Mia calls Tom”. The number of each token. Mia: 1. calls: 3. Tom: 2. The embeddings. Mia: 2, 0, 1, 0. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 0. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
         "interactive": false,
         "texts": [
           [
@@ -68,21 +69,22 @@
         ],
         "tables": [
           "numbers",
+          "tokens",
           "x"
         ]
       },
       "body": [
-        "Now everything together, with “Mia calls Tom”. The three tokens get their vectors, and the places are added. Now it is only numbers.",
-        "From here on, each part is one that you know."
+        "Now one text goes through the whole model. You know each part from an earlier lesson.",
+        "The token numbers $1$, $3$ and $2$ say which rows of the embedding matrix the model takes. An embedding does not say where its token is in the text, so the positional encodings are added. This gives $X$."
       ]
     },
     {
       "id": "step.collect",
       "type": "story",
-      "prompt": "The tokens collect",
+      "prompt": "Attention with two heads",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. A 1, rounded. Mia: 1, 0, 0. calls: 0.95, 0.05, 0. Tom: 0.11, 0.79, 0.11. A 2, rounded. Mia: 1, 0, 0. calls: 0.88, 0.12, 0. Tom: 0.87, 0.12, 0.02.",
+        "altText": "The text is “Mia calls Tom”. The attention weights of both heads, with one column for each token of the text. A 1, rounded. Mia: 1, 0, 0. calls: 0.95, 0.05, 0. Tom: 0.11, 0.79, 0.11. A 2, rounded. Mia: 1, 0, 0. calls: 0.88, 0.12, 0. Tom: 0.87, 0.12, 0.02. Row Tom is marked in both.",
         "interactive": false,
         "texts": [
           [
@@ -101,17 +103,17 @@
         }
       },
       "body": [
-        "Two heads look back. “Tom” finds the verb in head $1$, and the first name in head $2$.",
-        "The values are mixed, put side by side, and multiplied by $W^O$. Then the result is added to $X$ and rescaled."
+        "A row of $X$ describes only one token, but a prediction needs the others too. So attention brings information from row to row: “Tom” takes in most from the verb in head $1$, and most from the first name in head $2$.",
+        "As in “Joining the heads”, $W^O$ combines both results. A residual connection adds $X$, and layer norm rescales each row. This gives $N$."
       ]
     },
     {
       "id": "step.work",
       "type": "story",
-      "prompt": "Each row works by itself",
+      "prompt": "The feed-forward network",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. Row Tom is marked in all three.",
         "interactive": false,
         "texts": [
           [
@@ -131,14 +133,14 @@
         }
       },
       "body": [
-        "The small network looks at each row. Its result is added and rescaled. This gives $Y$, the end of the block.",
-        "The row “Tom” has about $1.56$ as its last entry. This entry stands for the full stop."
+        "The feed-forward network uses the information in each row on its own. Again, its input is added, and layer norm follows. This gives $Y$, the output of the block.",
+        "In the row of “Tom”, the last entry is the highest one. It is for the full stop, which will get a high score."
       ]
     },
     {
       "id": "step.compare",
       "type": "story",
-      "prompt": "Which token fits best?",
+      "prompt": "A score for each token",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
@@ -157,8 +159,8 @@
         "numbered": true
       },
       "body": [
-        "Now the model compares each row of $Y$ with every row of $E$. It uses the same embeddings as at the start.",
-        "The dot product is the score of this token. A high score means: this token fits well as the next one.",
+        "The model must predict a token, but $Y$ holds only vectors. So each row of $Y$ is compared with every embedding in $E$, as in “Similarity of embeddings”.",
+        "Each dot product is the score of one token, its logit: the higher it is, the better this token fits as the next one.",
         "Read it aloud: Y times E transposed."
       ],
       "latex": "Y E^{\\top}"
@@ -166,18 +168,7 @@
     {
       "id": "step.score-stop",
       "type": "fill-number",
-      "prompt": "A row of $Y$ is $[-1, -1, 0.5, 1.5]$. The full stop has the embedding $[0, 0, 0, 2]$. What is the score of the full stop?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Suppose a row of $Y$ is $[-1, -1, 0.5, 1.5]$. The embedding of the full stop is $[0, 0, 0, 2]$. What is the score of the full stop?",
       "answer": {
         "op": "rat",
         "num": 3,
@@ -192,9 +183,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$1.5$ is the last entry of the row.",
-            "misconception": "You may have forgotten the $2$.",
-            "hint": "What is the last product?"
+            "explanation": "$1.5$ is only the last entry of the row.",
+            "hint": "By which entry of the embedding is it multiplied?"
           }
         },
         {
@@ -204,9 +194,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ takes the two $-1$ into account.",
-            "misconception": "You may have multiplied $-1$ by something other than $0$.",
-            "hint": "What is $-1 \\cdot 0$?"
+            "explanation": "$1$ also counts the two entries $-1$, but they are multiplied by $0$.",
+            "hint": "Which product is not $0$?"
           }
         },
         {
@@ -216,16 +205,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is the entry of the embedding.",
-            "misconception": "You may have copied it.",
-            "hint": "Multiply it by the entry at the same place."
+            "explanation": "$2$ is only the last entry of the embedding.",
+            "hint": "Which entry of the row is it multiplied by?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the score.",
-        "misconception": "The score is a dot product.",
-        "hint": "Only one place of the embedding is not zero. Which one?"
+        "explanation": "This is not the dot product of the row and the embedding.",
+        "hint": "Only one entry of the embedding is not $0$. Which one?"
       },
       "check": {
         "kind": "numeric",
@@ -250,15 +237,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "Only the last place counts: $1.5 \\cdot 2$ is $3$."
+      "whyCorrect": "The first three products are $0$, and the last one is $1.5 \\cdot 2 = 3$."
     },
     {
       "id": "step.explore",
       "type": "slider-lab",
-      "prompt": "Choose a row and a token. The sentence shows how the score is made.",
+      "prompt": "Choose a row and a column of $Y E^{\\top}$. Which token has the highest score in each row?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. Y times E transposed, rounded. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21. calls: 2.34, 4.22, minus 2.25, minus 0.38, minus 0.09. Tom: minus 0.46, 1.21, minus 2.66, minus 0.99, 3.12.",
+        "altText": "The text is “Mia calls Tom”. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. Y times E transposed, rounded, with the columns Mia, Tom, calls, helps and full stop. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21. calls: 2.34, 4.22, minus 2.25, minus 0.38, minus 0.09. Tom: minus 0.46, 1.21, minus 2.66, minus 0.99, 3.12.",
         "interactive": true,
         "texts": [
           [
@@ -332,10 +319,10 @@
     {
       "id": "step.best-token",
       "type": "mcq",
-      "prompt": "Take simple numbers instead of a row of $Y$: $[2, -4, 3, 1]$. Which token gets the highest score?",
+      "prompt": "Now suppose a row of $Y$ is $[2, -4, 3, 1]$. Which token gets the highest score?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -429,9 +416,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "“Tom” gets $4 - 3 = 1$.",
-            "misconception": "You may have looked only at the first place.",
-            "hint": "What does the third place say about the two names?"
+            "explanation": "“Tom” gets $2 \\cdot 2 + 3 \\cdot (-1) = 1$.",
+            "hint": "For which tokens is the $3$ multiplied by a positive number?"
           }
         },
         {
@@ -474,9 +460,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "“calls” gets $-8 + 3 = -5$.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "What does a minus at the second place do to the verbs?"
+            "explanation": "“calls” gets $-4 \\cdot 2 + 3 \\cdot 1 = -5$.",
+            "hint": "For which tokens is the $-4$ multiplied by $0$?"
           }
         },
         {
@@ -499,9 +484,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The full stop gets $2 \\cdot 1 = 2$.",
-            "misconception": "You may have looked only at the last place.",
-            "hint": "Work out the scores of the two names as well."
+            "explanation": "The full stop gets $1 \\cdot 2 = 2$.",
+            "hint": "Which scores do the two names get?"
           }
         }
       ],
@@ -551,15 +535,15 @@
           }
         }
       },
-      "whyCorrect": "“Mia” gets $4 + 3 = 7$. The full stop gets $2$, “Tom” gets $1$, and the verbs are below zero."
+      "whyCorrect": "“Mia” gets $2 \\cdot 2 + 3 \\cdot 1 = 7$. The full stop gets $2$, “Tom” gets $4 - 3 = 1$, and both verbs get negative scores."
     },
     {
       "id": "step.softmax",
       "type": "story",
-      "prompt": "Scores become chances",
+      "prompt": "From scores to probabilities",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Y times E transposed, rounded. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21. calls: 2.34, 4.22, minus 2.25, minus 0.38, minus 0.09. Tom: minus 0.46, 1.21, minus 2.66, minus 0.99, 3.12. P, rounded. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84.",
+        "altText": "The text is “Mia calls Tom”. Both matrices have the columns Mia, Tom, calls, helps and full stop. Y times E transposed, rounded. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21. calls: 2.34, 4.22, minus 2.25, minus 0.38, minus 0.09. Tom: minus 0.46, 1.21, minus 2.66, minus 0.99, 3.12. P, rounded. Mia: 0.01, 0.01, 0.45, 0.53, 0. calls: 0.13, 0.85, 0, 0.01, 0.01. Tom: 0.02, 0.12, 0, 0.01, 0.84. In both, row Tom and the column of the full stop are marked.",
         "interactive": false,
         "texts": [
           [
@@ -579,8 +563,8 @@
         }
       },
       "body": [
-        "The last tool is softmax, again for each row. Now every row is a distribution over the $5$ tokens. The table of these chances is called $P$.",
-        "The row “Tom” gives the full stop about $0.84$. So the model says: the sentence probably ends here. That is right.",
+        "Softmax turns each row of scores into probabilities. The result is the matrix $P$, with a column for each token of the vocabulary.",
+        "In the row of “Tom”, the full stop gets about $0.84$. This is right, because the sentence is complete.",
         "Read it aloud: P equals softmax of Y times E transposed."
       ],
       "latex": "P = \\operatorname{softmax}(Y E^{\\top})"
@@ -588,10 +572,10 @@
     {
       "id": "step.which-row",
       "type": "mcq",
-      "prompt": "The model has read “Tom helps”. Which row of $P$ says what comes next?",
+      "prompt": "The model has read “Tom helps”. Which row of $P$ predicts the next token?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Tom helps”. The number of each token in the text. Tom: 2. helps: 4.",
+        "altText": "The text is “Tom helps”. P, rounded, with the columns Mia, Tom, calls, helps and full stop. Tom: 0.01, 0.01, 0.54, 0.44, 0. helps: 0.73, 0.26, 0, 0, 0.01.",
         "interactive": false,
         "texts": [
           [
@@ -600,7 +584,7 @@
           ]
         ],
         "tables": [
-          "numbers"
+          "p"
         ]
       },
       "choices": [
@@ -609,9 +593,8 @@
           "label": "the first row, “Tom”",
           "correct": false,
           "feedback": {
-            "explanation": "It says what comes after “Tom” alone.",
-            "misconception": "You may have thought of the start of the text.",
-            "hint": "What had this row seen? Remember the mask."
+            "explanation": "This row holds the probabilities for the token after “Tom”. The causal mask hides “helps” from it.",
+            "hint": "Which row can contain information from both tokens?"
           }
         },
         {
@@ -619,9 +602,8 @@
           "label": "the mean of both rows",
           "correct": false,
           "feedback": {
-            "explanation": "Each row answers its own question.",
-            "misconception": "You may have thought that all rows must agree.",
-            "hint": "What does each row predict?"
+            "explanation": "The two rows predict tokens at different positions, so their mean mixes two predictions.",
+            "hint": "Which token comes after “Tom”, and which one is still missing?"
           }
         },
         {
@@ -629,9 +611,8 @@
           "label": "a new row for the next token",
           "correct": false,
           "feedback": {
-            "explanation": "There is a row only for tokens that were read.",
-            "misconception": "You may have thought that the answer needs its own row.",
-            "hint": "Which row has seen the whole text?"
+            "explanation": "$P$ has rows only for the tokens that the model has read.",
+            "hint": "Which row can contain information from both tokens?"
           }
         },
         {
@@ -644,38 +625,24 @@
         "kind": "conceptual",
         "rationale": "The question asks which row has seen the whole text. Nothing is calculated."
       },
-      "whyCorrect": "Each row predicts the token that follows it. Only the last row has seen the whole text."
+      "whyCorrect": "Each row predicts the token after its own. The next token comes after “helps”, and only this row can contain information from the whole text."
     },
     {
       "id": "step.path",
       "type": "tap-build",
-      "prompt": "Put the four parts of the way from text to chances in order.",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Tom helps”. The number of each token in the text. Tom: 2. helps: 4.",
-        "interactive": false,
-        "texts": [
-          [
-            "Tom",
-            "helps"
-          ]
-        ],
-        "tables": [
-          "numbers"
-        ]
-      },
+      "prompt": "Put the four parts of the model in the right order.",
       "tokens": [
         {
           "id": "compare",
-          "label": "compare each row with every token"
+          "label": "compare each row with $E$"
         },
         {
           "id": "block",
-          "label": "attention and feed-forward layer"
+          "label": "transformer block"
         },
         {
           "id": "look",
-          "label": "look up the tokens, add the places"
+          "label": "embeddings plus positional encodings"
         },
         {
           "id": "softmax",
@@ -699,9 +666,8 @@
             "softmax"
           ],
           "feedback": {
-            "explanation": "Then the rows would know nothing about each other yet.",
-            "misconception": "You may have compared too early.",
-            "hint": "Which part lets the tokens collect from each other?"
+            "explanation": "Here the rows are compared with $E$ before the block, so they contain no information from other tokens yet.",
+            "hint": "Which part brings information from row to row?"
           }
         },
         {
@@ -712,30 +678,28 @@
             "compare"
           ],
           "feedback": {
-            "explanation": "Softmax needs scores.",
-            "misconception": "You may have mixed up the last two parts.",
-            "hint": "Where do the scores for the tokens come from?"
+            "explanation": "Softmax needs one score for each token, and here these scores come only after it.",
+            "hint": "Which part gives the scores?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The order does not work yet.",
-        "misconception": "Each part needs what the one before it gives.",
-        "hint": "What does the model have at the very start, and what must come out at the end?"
+        "explanation": "This is not the order of our model.",
+        "hint": "Which part gives $X$, and which one gives $P$?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The order was shown in this lesson. Nothing is calculated."
       },
-      "whyCorrect": "Look up and add places, then the block, then compare with $E$, then softmax."
+      "whyCorrect": "The embeddings and positional encodings give $X$, and the block turns $X$ into $Y$. The comparison with $E$ gives the scores, and softmax turns them into $P$."
     },
     {
       "id": "step.texts",
       "type": "slider-lab",
-      "prompt": "Give the model other texts. It works out all tables again each time.",
+      "prompt": "Choose another text for the model. What changes between “Mia calls” and “Tom calls”?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "Text “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Tom”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.54. helps: 0.44. Full stop: 0. Text “Mia calls”. The chances for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Tom calls”. The chances for the next token, rounded. Mia: 0.89. Tom: 0.05. calls: 0.04. helps: 0. Full stop: 0.02. Text “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84. Text “Tom calls Mia”. The chances for the next token, rounded. Mia: 0.03. Tom: 0.03. calls: 0. helps: 0. Full stop: 0.93.",
+        "altText": "Text “Mia”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Tom”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.54. helps: 0.44. Full stop: 0. Text “Mia calls”. The probabilities for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Tom calls”. The probabilities for the next token, rounded. Mia: 0.89. Tom: 0.05. calls: 0.04. helps: 0. Full stop: 0.02. Text “Mia calls Tom”. The probabilities for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84. Text “Tom calls Mia”. The probabilities for the next token, rounded. Mia: 0.03. Tom: 0.03. calls: 0. helps: 0. Full stop: 0.93.",
         "interactive": true,
         "texts": [
           [

@@ -4,7 +4,7 @@
   "nodeId": "node.mini-transformer-writes",
   "metadata": {
     "title": "Generating text",
-    "summary": "Choose a token, put it at the end, and run again.",
+    "summary": "A language model writes a text token by token, and each new token becomes part of what it reads next.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.mini-transformer-writes-1",
-      "statement": "Follow the model while it writes a sentence"
+      "statement": "Follow how a model writes a sentence token by token"
     },
     {
       "id": "objective.mini-transformer-writes-2",
-      "statement": "Say how a token is chosen"
+      "statement": "Explain how a program chooses the next token"
     },
     {
       "id": "objective.mini-transformer-writes-3",
-      "statement": "Say what a high chance does not mean"
+      "statement": "Say what a high probability of a token does not mean"
     }
   ],
   "introducesSymbolId": null,
@@ -30,14 +30,15 @@
     "symbol.decimal-point",
     "symbol.dot",
     "symbol.equals",
+    "symbol.fraction-bar",
     "symbol.softmax",
     "symbol.temperature"
   ],
   "aiApplications": [
     {
       "title": "Why a chatbot can be wrong and sound sure",
-      "explanation": "A language model gives chances for the next token. It has no part that checks if a sentence is true. Some programs add a search or other checks around the model.",
-      "example": "That is why you should check important facts from a chatbot."
+      "explanation": "A language model gives probabilities for the next token. No part of it checks whether a sentence is true. Some programs add a search or other checks around the model.",
+      "example": "So it is a good idea to check important facts from a chatbot in another source."
     }
   ],
   "bookSectionIds": [
@@ -47,10 +48,10 @@
     {
       "id": "step.first",
       "type": "story",
-      "prompt": "Start with one name",
+      "prompt": "The first new token",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
+        "altText": "The text is “Mia”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
         "interactive": false,
         "texts": [
           [
@@ -62,17 +63,17 @@
         ]
       },
       "body": [
-        "The text is “Mia”. The model runs once and gives five chances. “calls” and “helps” have the most.",
-        "Say that “calls” is chosen, although “helps” has a little more. It is put at the end. Now the text is “Mia calls”."
+        "The model reads “Mia” and gives each token a probability. A program chooses one token, for example “calls”, and puts it at the end.",
+        "Then the model runs again and reads the longer text, “Mia calls”. A model that writes in this way is called **autoregressive**, because its own output becomes part of its next input."
       ]
     },
     {
       "id": "step.grow",
       "type": "slider-lab",
-      "prompt": "Let the text grow, token by token. Which token has the largest chance each time?",
+      "prompt": "Let the text grow, token by token. Which token has the highest probability each time?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "Text “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Mia calls”. The chances for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
+        "altText": "Text “Mia”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Mia calls”. The probabilities for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Mia calls Tom”. The probabilities for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
         "interactive": true,
         "texts": [
           [
@@ -123,10 +124,10 @@
     {
       "id": "step.stop",
       "type": "story",
-      "prompt": "When does it stop?",
+      "prompt": "The end of a text",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
+        "altText": "The text is “Mia calls Tom”. The probabilities for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
         "interactive": false,
         "texts": [
           [
@@ -140,25 +141,14 @@
         ]
       },
       "body": [
-        "After “Mia calls Tom” the full stop has the largest chance. When it is chosen, the program stops.",
-        "Large models have a special token for this. It means “the text ends here”. It is a token like the others, and the model learns when it fits."
+        "After “Mia calls Tom”, the full stop has the highest probability. When it is chosen, the program stops, because every sentence of our small language ends there.",
+        "Large models have a special token that means “the text ends here”. It gets a probability like every other token, and in training the model learns after which texts it comes."
       ]
     },
     {
       "id": "step.runs",
       "type": "fill-number",
-      "prompt": "In a larger model each word is one token, and so is the full stop. You give it “Ann reads”. It writes until the full stop is chosen: “Ann reads two old books.” How often does it run?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "In a larger model, each word is one token, and so is the full stop. It gets the text “Ann reads” and writes until it chooses the full stop: “Ann reads two old books.” How many times does the model run?",
       "answer": {
         "op": "rat",
         "num": 4,
@@ -172,8 +162,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is the number of tokens in the sentence.",
-            "misconception": "You may have counted “Ann” and “reads”, which were given.",
+            "explanation": "$6$ is the number of tokens in the whole sentence, but “Ann” and “reads” were given.",
             "hint": "Which tokens does the model add?"
           }
         },
@@ -184,9 +173,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ leaves out the full stop.",
-            "misconception": "You may have counted only the new words.",
-            "hint": "The full stop is a token too."
+            "explanation": "If you leave out the full stop, you get $3$.",
+            "hint": "Which token is chosen last?"
           }
         },
         {
@@ -196,15 +184,13 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "One run gives only one new token.",
-            "misconception": "You may have thought that the sentence comes out as a whole.",
+            "explanation": "One run gives the probabilities for only one new token.",
             "hint": "Which tokens does the model add?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of runs.",
-        "misconception": "Each run gives chances for one next token.",
+        "explanation": "This is not the number of runs.",
         "hint": "Count the tokens that are added after “Ann reads”."
       },
       "check": {
@@ -238,15 +224,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "“two”, “old”, “books” and the full stop are added. Each one needs its own run."
+      "whyCorrect": "The model adds “two”, “old”, “books” and the full stop. Each of these $4$ tokens needs its own run."
     },
     {
       "id": "step.choose",
       "type": "story",
-      "prompt": "Two ways to choose",
+      "prompt": "Two ways to choose a token",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
+        "altText": "The text is “Mia”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
         "interactive": false,
         "texts": [
           [
@@ -258,24 +244,32 @@
         ]
       },
       "body": [
-        "A program can always take the token with the largest chance. Then the same text always goes on in the same way.",
-        "Or it draws a token by its chances. Then “Mia” goes on with “calls” about $45$ times in $100$, and with “helps” about $53$ times."
+        "A program can always take the token with the highest probability. Then the same text always continues in the same way.",
+        "Or it samples a token: it chooses at random, with the probabilities of the model. Then “Mia” continues with “calls” in about $45$ of $100$ cases, and with “helps” in about $53$."
       ]
     },
     {
       "id": "step.drawn",
       "type": "fill-number",
-      "prompt": "A model gives the next token these chances: $0.7$, $0.25$ and $0.05$. A program draws the token by its chances, $200$ times. How often do you expect the token with the chance $0.25$?",
+      "prompt": "A model gives three tokens the probabilities $0.7$, $0.25$ and $0.05$. A program samples the next token $200$ times. How often do you expect the second token?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 200, with a number at every fiftieth step. There are no dots.",
+        "kind": "probability-chart",
+        "altText": "The probabilities of the three tokens. First: 0.7. Second: 0.25. Third: 0.05.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 200
-        },
-        "tick": 50,
-        "marks": []
+        "outcomes": [
+          {
+            "label": "first",
+            "probability": 0.7
+          },
+          {
+            "label": "second",
+            "probability": 0.25
+          },
+          {
+            "label": "third",
+            "probability": 0.05
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -290,9 +284,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ would be right for $100$ draws.",
-            "misconception": "You may have read the chance as a number of draws.",
-            "hint": "How many draws are there?"
+            "explanation": "$25$ would be right for $100$ samples.",
+            "hint": "How many samples are there?"
           }
         },
         {
@@ -302,9 +295,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$140$ belongs to the first token.",
-            "misconception": "You may have taken the largest chance.",
-            "hint": "Which chance does the question ask about?"
+            "explanation": "$140$ is the expected number for the first token, $0.7 \\cdot 200$.",
+            "hint": "Which probability does the second token have?"
           }
         },
         {
@@ -314,16 +306,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The second token is chosen sometimes too.",
-            "misconception": "You may have thought that the largest chance always wins.",
-            "hint": "What does it mean to draw by the chances?"
+            "explanation": "$0$ would be right if the program always took the token with the highest probability. But here it samples.",
+            "hint": "What does the probability $0.25$ mean for $100$ samples?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not what you expect.",
-        "misconception": "Each token comes up by its chance.",
-        "hint": "Take the share $0.25$ of $200$ draws."
+        "explanation": "This is not the expected number for the second token.",
+        "hint": "Multiply the probability of the second token by the number of samples."
       },
       "check": {
         "kind": "numeric",
@@ -348,15 +338,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$0.25 \\cdot 200$ is $50$. It will not be exactly $50$ each time, but about that."
+      "whyCorrect": "$0.25 \\cdot 200 = 50$. In a real try, the number is usually close to $50$, but not always exactly $50$."
     },
     {
       "id": "step.temperature",
       "type": "story",
-      "prompt": "The temperature comes in here",
+      "prompt": "The temperature",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia”. Y times E transposed, rounded. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21.",
+        "altText": "The text is “Mia”. Y times E transposed, rounded, with the columns Mia, Tom, calls, helps and full stop. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21. The column helps is marked.",
         "interactive": false,
         "texts": [
           [
@@ -372,18 +362,18 @@
         }
       },
       "body": [
-        "You know the temperature $T$. It divides the last scores before softmax. The model itself stays the same.",
-        "A low temperature makes the choice sharper, a high one flatter. For “Mia” the two verbs have almost the same score. So only a very low temperature lets one of them win."
+        "Before a program samples, it can divide the scores by a temperature $T$, as in the lesson “Temperature”. A low $T$ gives the highest score more probability, and a high $T$ makes the probabilities more equal.",
+        "After “Mia”, the scores of the two verbs are almost the same. So only a very low temperature makes one verb much more likely than the other."
       ],
       "latex": "\\operatorname{softmax}(s / T)"
     },
     {
       "id": "step.low-t",
       "type": "mcq",
-      "prompt": "After “Mia”, “calls” has the score $3.14$, and “helps” has $3.3$. All other scores are below zero. The temperature is very low, $T = 0.01$. What happens?",
+      "prompt": "After “Mia”, the scores are about $3.14$ for “calls” and $3.3$ for “helps”, and negative for all other tokens. A program samples with the temperature $T = 0.01$. What happens?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia”. Y times E transposed, rounded. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21.",
+        "altText": "The text is “Mia”. Y times E transposed, rounded, with the columns Mia, Tom, calls, helps and full stop. Mia: minus 0.93, minus 0.76, 3.14, 3.3, minus 2.21.",
         "interactive": false,
         "texts": [
           [
@@ -397,12 +387,11 @@
       "choices": [
         {
           "id": "equal",
-          "label": "Both verbs still come equally often.",
+          "label": "Both verbs are still chosen about equally often.",
           "correct": false,
           "feedback": {
-            "explanation": "The small difference is made $100$ times as large.",
-            "misconception": "You may have thought that almost equal scores stay almost equal.",
-            "hint": "What happens to the difference when you divide by $0.01$?"
+            "explanation": "The division by $0.01$ makes the small difference between the scores $100$ times as large.",
+            "hint": "What is $\\frac{0.16}{0.01}$?"
           }
         },
         {
@@ -415,9 +404,8 @@
           "label": "“calls” is chosen almost every time.",
           "correct": false,
           "feedback": {
-            "explanation": "“calls” has the lower score.",
-            "misconception": "You may have mixed up low temperature and low score.",
-            "hint": "Which score is larger, and what happens to the difference?"
+            "explanation": "“calls” has the lower score, and this order stays the same after the division.",
+            "hint": "Which verb has the higher score?"
           }
         },
         {
@@ -425,9 +413,8 @@
           "label": "No token can be chosen any more.",
           "correct": false,
           "feedback": {
-            "explanation": "Dividing by $0.01$ is possible. Only $T = 0$ is not.",
-            "misconception": "You may have thought of dividing by zero.",
-            "hint": "What happens to the difference when you divide by $0.01$?"
+            "explanation": "A division by $0.01$ is possible. Only $T = 0$ is not.",
+            "hint": "What is $\\frac{0.16}{0.01}$, the difference between the two scores after the division?"
           }
         }
       ],
@@ -435,15 +422,15 @@
         "kind": "conceptual",
         "rationale": "The question asks what a low temperature does to a small difference. The rule was shown before."
       },
-      "whyCorrect": "The difference of $0.16$ becomes $16$. Then the larger score gets almost the whole chance."
+      "whyCorrect": "After the division, the difference of $0.16$ is $\\frac{0.16}{0.01} = 16$. So “helps”, the token with the highest score, gets a probability of almost $1$."
     },
     {
       "id": "step.strange",
       "type": "story",
-      "prompt": "It always gives an answer",
+      "prompt": "Probabilities for every text",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia Tom”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.39. helps: 0.59. Full stop: 0.",
+        "altText": "The text is “Mia Tom”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.39. helps: 0.59. Full stop: 0.",
         "interactive": false,
         "texts": [
           [
@@ -456,38 +443,22 @@
         ]
       },
       "body": [
-        "Give the model “Mia Tom”. This text does not exist in its language. It still gives five chances, and they make $1$ together.",
-        "It must always give an answer, because softmax shares out one whole. A large model must do the same. It can write “this makes no sense” too. But the words of this sentence are tokens like all others, chosen by their chances."
+        "In our small language, no sentence begins with “Mia Tom”. But the model still gives five probabilities that add up to $1$, because softmax always does.",
+        "A large model also gives probabilities after a text without any meaning. It may write “This makes no sense”, but these tokens are chosen like all others, with their probabilities."
       ]
     },
     {
       "id": "step.meaning",
       "type": "mcq",
-      "prompt": "A chatbot gives the token “1990” the chance $0.9$. What does this tell you for sure?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "vocabulary"
-        ]
-      },
+      "prompt": "Asked for a year, a chatbot gives the token “1990” the probability $0.9$. What can you be sure of?",
       "choices": [
         {
           "id": "true",
-          "label": "The year 1990 is right with a chance of $0.9$.",
+          "label": "The year 1990 is correct with a probability of $0.9$.",
           "correct": false,
           "feedback": {
-            "explanation": "The chance is about the next token, not about the facts.",
-            "misconception": "You may have read it as a chance to be right.",
-            "hint": "What was the model trained to predict?"
+            "explanation": "The probability is for the next token. It does not say how likely the answer is to be correct.",
+            "hint": "What is a language model trained to predict?"
           }
         },
         {
@@ -495,19 +466,17 @@
           "label": "The model has looked it up.",
           "correct": false,
           "feedback": {
-            "explanation": "It only works out numbers from its weights and the text.",
-            "misconception": "You may have thought of a search.",
-            "hint": "What was the model trained to predict?"
+            "explanation": "The probability is calculated from the text and the weights. It does not show that anything was looked up.",
+            "hint": "What is a language model trained to predict?"
           }
         },
         {
           "id": "drawn",
-          "label": "“1990” will be chosen for sure.",
+          "label": "“1990” will be the next token.",
           "correct": false,
           "feedback": {
-            "explanation": "If the token is drawn, another one comes up in one of ten cases.",
-            "misconception": "You may have rounded $0.9$ up to $1$.",
-            "hint": "What does it mean to draw by the chances?"
+            "explanation": "If the program samples, it takes another token in about one of ten cases.",
+            "hint": "How much probability is left for the other tokens?"
           }
         },
         {
@@ -520,7 +489,7 @@
         "kind": "conceptual",
         "rationale": "The question asks what a chance of a language model means. Nothing is calculated."
       },
-      "whyCorrect": "All other tokens share only $0.1$. A larger chance comes from a larger score, so no other token has a higher score. This does not say that the year is right."
+      "whyCorrect": "All other tokens together have only $0.1$, so each of them has a lower probability than “1990”, and also a lower score. This does not say that the year is correct."
     }
   ]
 }
