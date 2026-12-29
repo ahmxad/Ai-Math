@@ -138,6 +138,7 @@ A level loses "(planned)" when all of its lessons are rewritten. Words of Level 
 | loss function | the function that turns all errors into one number | how-wrong | how wrong | |
 | mean squared error | the mean of all squared errors | how-wrong | | |
 | parameter | one of the numbers that training changes: every weight and every bias | all-the-weights | one name for all numbers | |
+| architecture | the way in which a model calculates, without the numbers in its parameters | model-with-its-weights | | |
 | gradient descent | move all parameters a little against the gradient, again and again | downhill | downhill, move | |
 | learning rate * | the number that sets the size of each update | size-of-the-move | size of the move | `size of the move` |
 | hyperparameter | a number that people choose before training, such as the learning rate | size-of-the-move | | |

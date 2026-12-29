@@ -4,7 +4,7 @@
   "nodeId": "node.model-with-its-weights",
   "metadata": {
     "title": "Models and their parameters",
-    "summary": "A small theta below the name says which weights are inside.",
+    "summary": "In papers, a small theta below the name of a model says that its output depends on its parameters.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.model-with-its-weights-1",
-      "statement": "Read $f_\\theta(x)$ and $p_\\theta(x)$"
+      "statement": "Read $f_\\theta(x)$ and $p_\\theta(x)$, and calculate an output of $f_\\theta$"
     },
     {
       "id": "objective.model-with-its-weights-2",
-      "statement": "Tell the input of a model from its weights"
+      "statement": "Tell the input of a model from its parameters"
     },
     {
       "id": "objective.model-with-its-weights-3",
-      "statement": "Say what $p_\\theta$ of the next word means"
+      "statement": "Explain what $p_\\theta$ says about the next word"
     }
   ],
   "introducesSymbolId": "symbol.model",
@@ -47,8 +47,8 @@
   "aiApplications": [
     {
       "title": "How papers name a model",
-      "explanation": "Papers write $p_\\theta$ for a language model: a function with the weights $\\theta$ that gives chances for the next word.",
-      "example": "At the start of training, $p_\\theta(\\text{milk} \\mid \\text{The cat drinks})$ may be $0.001$, and later $0.6$. The recipe is the same, only $\\theta$ has changed."
+      "explanation": "Many papers write $p_\\theta$ for a model such as a chatbot. This function gives a probability to each possible next word, and the subscript says that these probabilities depend on the parameters.",
+      "example": "Before training, $p_\\theta(\\text{milk} \\mid \\text{The cat drinks})$ may be $0.001$, and after it $0.6$. The function calculates in the same way, but the numbers in $\\theta$ have changed."
     }
   ],
   "bookSectionIds": [
@@ -58,20 +58,11 @@
     {
       "id": "step.recipe",
       "type": "story",
-      "prompt": "One recipe, many models",
+      "prompt": "The same calculation with other parameters",
       "visual": {
         "kind": "function-graph",
-        "altText": "Two straight lines. The first starts at 1 and climbs 2 for each step. The second starts at 3 and climbs one half for each step.",
+        "altText": "Two axes and two straight lines. The first crosses the y-axis at the height 1 and rises 2 steps with each step to the right. The second crosses it at the height 3 and rises half a step with each step to the right.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 5
-        },
-        "y": {
-          "min": 0,
-          "max": 10
-        },
         "functions": [
           {
             "expression": {
@@ -125,30 +116,30 @@
             },
             "label": "$\\theta = [\\frac{1}{2}, 3]$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        }
       },
       "body": [
-        "The recipe is always the same: times $w$, plus $b$. But with other numbers inside, you get another line.",
-        "So a model needs both: the recipe, and the numbers $\\theta$. Programmers call the recipe the architecture."
+        "Both lines come from the calculation $wx + b$. The first one uses $w = 2$ and $b = 1$, the second one $w = \\frac{1}{2}$ and $b = 3$. So the same input usually leads to different predictions.",
+        "A complete model needs both: the way of calculating, which is called the **architecture**, and the numbers in $\\theta$."
       ]
     },
     {
       "id": "step.name",
       "type": "story",
-      "prompt": "The numbers go below",
+      "prompt": "The parameters as a subscript",
       "visual": {
         "kind": "function-graph",
-        "altText": "Two straight lines. The first starts at 1 and climbs 2 for each step. The second starts at 3 and climbs one half for each step.",
+        "altText": "Two axes and two straight lines. The first belongs to theta with the entries 2 and 1, and it rises 2 steps with each step to the right. The second belongs to theta with the entries one half and 3, and it rises half a step with each step to the right.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 5
-        },
-        "y": {
-          "min": 0,
-          "max": 10
-        },
         "functions": [
           {
             "expression": {
@@ -202,11 +193,20 @@
             },
             "label": "$\\theta = [\\frac{1}{2}, 3]$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        }
       },
       "body": [
-        "A small $\\theta$ below the $f$ says: this function works with the numbers in $\\theta$. It is not a place in a list.",
-        "The input $x$ stands in the brackets, as always. Read it aloud: f theta of x."
+        "Papers write the parameters as a subscript: $f_\\theta$ is the function $f$ that calculates with the numbers in $\\theta$. This subscript is not an index, because $f$ is not a vector.",
+        "The input $x$ is in the brackets. Read it aloud: f theta of x equals w x plus b."
       ],
       "latex": "f_\\theta(x) = wx + b"
     },
@@ -214,17 +214,6 @@
       "id": "step.use",
       "type": "fill-number",
       "prompt": "Let $f_\\theta(x) = wx + b$ with $\\theta = [w, b] = [3, -2]$. What is $f_\\theta(4)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 10,
@@ -238,9 +227,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$14$ is $12 + 2$.",
-            "misconception": "You may have lost the minus of the bias.",
-            "hint": "What is the bias here?"
+            "explanation": "If you overlook the minus sign of $-2$, you get $12 + 2 = 14$.",
+            "hint": "What is the second entry of $\\theta$?"
           }
         },
         {
@@ -250,9 +238,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-5$ is $-2 \\cdot 4 + 3$.",
-            "misconception": "You may have swapped the two numbers in $\\theta$.",
-            "hint": "The first number in the list is $w$."
+            "explanation": "If you swap the two entries of $\\theta$, you get $-2 \\cdot 4 + 3 = -5$.",
+            "hint": "Which entry of $\\theta$ is the weight?"
           }
         },
         {
@@ -262,9 +249,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $3 \\cdot (4 - 2)$.",
-            "misconception": "You may have added the bias too early.",
-            "hint": "First times, then plus."
+            "explanation": "If you add the bias before you multiply, you get $3 \\cdot (4 - 2) = 6$.",
+            "hint": "There are no brackets in $wx + b$. Which calculation comes first?"
           }
         },
         {
@@ -274,16 +260,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is $3 + 4 - 2$.",
-            "misconception": "You may have added the weight.",
-            "hint": "The input is multiplied by the weight."
+            "explanation": "$5$ is $3 + 4 - 2$. But $wx$ means $w$ times $x$.",
+            "hint": "What is $wx$ for $w = 3$ and $x = 4$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the output for $4$.",
-        "misconception": "It is easy to mix up which number goes where.",
-        "hint": "The first number of $\\theta$ is $w$, the second one is $b$. The $4$ goes in the place of $x$."
+        "explanation": "This is not the output for the input $4$.",
+        "hint": "Which numbers do you substitute for $w$, $x$ and $b$?"
       },
       "check": {
         "kind": "numeric",
@@ -318,25 +302,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "$3 \\cdot 4$ is $12$, and $12 - 2$ is $10$."
+      "whyCorrect": "Substitute $3$ for $w$, $4$ for $x$ and $-2$ for $b$: $3 \\cdot 4 - 2 = 12 - 2 = 10$."
     },
     {
       "id": "step.two-kinds",
       "type": "story",
-      "prompt": "Who changes when?",
+      "prompt": "What changes, and when",
       "visual": {
         "kind": "function-graph",
-        "altText": "Two straight lines with other numbers inside: the first is steep, the second is less steep.",
+        "altText": "Two axes and two straight lines. The first belongs to theta with the entries 2 and 1, and it rises 2 steps with each step to the right. The second belongs to theta with the entries one half and 3, and it rises half a step with each step to the right.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 5
-        },
-        "y": {
-          "min": 0,
-          "max": 10
-        },
         "functions": [
           {
             "expression": {
@@ -390,55 +365,46 @@
             },
             "label": "$\\theta = [\\frac{1}{2}, 3]$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        }
       },
       "body": [
-        "When you use a model, $\\theta$ stays fixed. Each question brings another $x$.",
-        "In training it is the other way round. The examples stay fixed, and $\\theta$ changes a little after each look at them."
+        "When you use a model, $\\theta$ stays the same and the input $x$ changes. So you move along one of the lines.",
+        "In training, it is the other way round: the examples stay the same, and a program changes $\\theta$ again and again. With each new $\\theta$, the model is another line."
       ]
     },
     {
       "id": "step.who",
       "type": "match-pairs",
-      "prompt": "Match each sign with what it is.",
-      "visual": {
-        "kind": "neural-network",
-        "altText": "A small network. Two inputs, x 1 and x 2, on the left. Two neurons in the middle, and the prediction y hat on the right.",
-        "interactive": false,
-        "layers": [
-          [
-            "$x_1$",
-            "$x_2$"
-          ],
-          [
-            "",
-            ""
-          ],
-          [
-            "$\\hat{y}$"
-          ]
-        ]
-      },
+      "prompt": "Match each symbol with its meaning.",
       "pairs": [
         {
           "id": "x",
           "left": "$x$",
-          "right": "What you give to the model"
+          "right": "what you give to the model"
         },
         {
           "id": "theta",
           "left": "$\\theta$",
-          "right": "What training changes"
+          "right": "what training changes"
         },
         {
           "id": "hat",
           "left": "$\\hat{y}$",
-          "right": "What the model gives back"
+          "right": "what the model gives back"
         },
         {
           "id": "real",
           "left": "$y$",
-          "right": "What is really true"
+          "right": "what the model should give back"
         }
       ],
       "mistakes": [
@@ -446,48 +412,44 @@
           "leftPairId": "x",
           "rightPairId": "theta",
           "feedback": {
-            "explanation": "The input is no part of the model.",
-            "misconception": "You may have thought that training changes your question.",
-            "hint": "What comes from outside?"
+            "explanation": "Training does not change the input, which belongs to the example.",
+            "hint": "Which symbol holds the weights and the biases?"
           }
         },
         {
           "leftPairId": "hat",
           "rightPairId": "real",
           "feedback": {
-            "explanation": "With the hat it is only a prediction.",
-            "misconception": "You may have forgotten the hat.",
-            "hint": "Which of the two comes out of the model?"
+            "explanation": "$\\hat{y}$ is what the model really gives back, and this can be wrong.",
+            "hint": "What does the hat mean?"
           }
         },
         {
           "leftPairId": "real",
           "rightPairId": "hat",
           "feedback": {
-            "explanation": "Without the hat it is the real value.",
-            "misconception": "You may have mixed up the two.",
-            "hint": "Which of the two comes out of the model?"
+            "explanation": "$y$ has no hat, so it does not come from the model.",
+            "hint": "Which symbol is the target?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "The four signs are easy to mix up.",
-        "hint": "Follow the way of a number: into the model, through it, and out."
+        "explanation": "At least one of the pairs does not fit.",
+        "hint": "Which symbol is the input, and which one is the output?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The pairs are names and meanings. Nothing is calculated."
       },
-      "whyCorrect": "The input goes in, the parameters work on it, and the prediction comes out. The real value is only for comparing."
+      "whyCorrect": "The model calculates the prediction $\\hat{y}$ from the input $x$ and its parameters $\\theta$. Training compares $\\hat{y}$ with the target $y$ and changes $\\theta$."
     },
     {
       "id": "step.chances",
       "type": "story",
-      "prompt": "A model that gives chances",
+      "prompt": "A model that gives probabilities",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Three bars for the word after “The cat drinks”, as the model sees it. Milk: 0.6. Water: 0.3. Coffee: 0.1.",
+        "altText": "Three bars for the word after “The cat drinks”. Milk: 0.6. Water: 0.3. Coffee: 0.1.",
         "interactive": false,
         "outcomes": [
           {
@@ -505,61 +467,47 @@
         ]
       },
       "body": [
-        "A language model gives a chance for each word that may come next. Then its name is mostly $p$, with $\\theta$ below. These numbers are made up.",
-        "The small $\\theta$ is a warning: this is the chance that the model gives. Real people may write something else.",
-        "Read it aloud: p theta of milk, given “The cat drinks”."
+        "A chatbot gives a probability to each word that can come next. Such a model is usually called $p$, with $\\theta$ as its subscript. The numbers are made up.",
+        "The $\\theta$ says that the probability comes from the model. In real texts, “milk” can be more or less likely.",
+        "Read it aloud: p theta of milk, given the cat drinks."
       ],
       "latex": "p_\\theta(\\text{milk} \\mid \\text{The cat drinks}) = 0.6"
     },
     {
       "id": "step.meaning",
       "type": "mcq",
-      "prompt": "What does $p_\\theta(\\text{tea} \\mid \\text{I like})$ stand for?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "What is $p_\\theta(\\text{tea} \\mid \\text{I like})$?",
       "choices": [
         {
           "id": "real",
-          "label": "The chance that people write “tea” after “I like”",
+          "label": "The probability that people write “tea” after “I like”",
           "correct": false,
           "feedback": {
-            "explanation": "Nobody knows this exactly. The small $\\theta$ says that the number comes from a model.",
-            "misconception": "You may have overlooked the $\\theta$.",
-            "hint": "Who gives this number?"
+            "explanation": "This would be a probability for real texts, without a model.",
+            "hint": "What does the subscript $\\theta$ say?"
           }
         },
         {
           "id": "swapped",
-          "label": "The chance that a model gives to “I like” after “tea”",
+          "label": "The probability that a model gives to “I like” after “tea”",
           "correct": false,
           "feedback": {
-            "explanation": "The order is turned around.",
-            "misconception": "You may have mixed up the two sides of the line.",
-            "hint": "What stands behind the line: what is known, or what comes next?"
+            "explanation": "Here the two sides of the line are swapped.",
+            "hint": "On which side of the line is the text that is given?"
           }
         },
         {
           "id": "right",
-          "label": "The chance that a model gives to “tea” after “I like”",
+          "label": "The probability that a model gives to “tea” after “I like”",
           "correct": true
         },
         {
           "id": "theta",
-          "label": "The chance that a model has the right weights",
+          "label": "The probability that a model has the right parameters",
           "correct": false,
           "feedback": {
-            "explanation": "The weights are fixed here. The question is about a word.",
-            "misconception": "You may have read $\\theta$ as the thing that is uncertain.",
-            "hint": "What stands in front of the upright line?"
+            "explanation": "$\\theta$ only says which parameters the model uses. The probability belongs to a word.",
+            "hint": "What is written before the line?"
           }
         }
       ],
@@ -567,15 +515,15 @@
         "kind": "conceptual",
         "rationale": "The question asks what a sign means. Nothing is calculated."
       },
-      "whyCorrect": "Behind the line stands the text that is given, and in front the next word. The $\\theta$ says that this is the number of a model."
+      "whyCorrect": "The given text “I like” is after the line, and the next word “tea” is before it. The $\\theta$ says that this probability comes from a model."
     },
     {
       "id": "step.before-after",
       "type": "story",
-      "prompt": "Training changes the chances",
+      "prompt": "The probabilities during training",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Four bars for the chance of milk after “The cat drinks”, during training. At the start: 0.001. Later: 0.1, then 0.4. At the end: 0.6.",
+        "altText": "Four bars for the probability of “milk” after “The cat drinks”. At the start of training: 0.001. Later: 0.1. Still later: 0.4. At the end: 0.6.",
         "interactive": false,
         "outcomes": [
           {
@@ -597,25 +545,14 @@
         ]
       },
       "body": [
-        "At the start the numbers in $\\theta$ are random. The model has learned nothing yet, so every word gets about the same tiny chance. The numbers in the picture are made up.",
-        "With each change of $\\theta$, the model gives other chances. Training looks for a $\\theta$ that gives large chances to the words that really come next."
+        "Training starts with random numbers in $\\theta$, so every word gets about the same tiny probability. The bars show made-up numbers for “milk” after “The cat drinks”.",
+        "Each change of $\\theta$ changes the probabilities. Training looks for a $\\theta$ that gives large probabilities to the words that really come next."
       ]
     },
     {
       "id": "step.relu-model",
       "type": "fill-number",
       "prompt": "Let $f_\\theta(x) = \\max(0, wx + b)$ with $\\theta = [w, b] = [-3, 4]$. What is $f_\\theta(2)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 0,
@@ -629,9 +566,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is $-3 \\cdot 2 + 4$. That is not the end yet.",
-            "misconception": "You may have forgotten the $\\max$.",
-            "hint": "Which is larger: $0$ or $-2$?"
+            "explanation": "$-2$ is only the value of $wx + b$.",
+            "hint": "Which number is larger, $0$ or $-2$?"
           }
         },
         {
@@ -641,8 +577,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is $3 \\cdot 2 + 4$.",
-            "misconception": "You may have lost the minus of the weight.",
+            "explanation": "If you overlook the minus sign of $-3$, you get $6 + 4 = 10$.",
             "hint": "What is $-3 \\cdot 2$?"
           }
         },
@@ -653,9 +588,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is $4 \\cdot 2 - 3$.",
-            "misconception": "You may have swapped the two numbers in $\\theta$.",
-            "hint": "The first number is $w$."
+            "explanation": "If you swap the two entries of $\\theta$, you get $4 \\cdot 2 - 3 = 5$.",
+            "hint": "Which entry of $\\theta$ is the weight?"
           }
         },
         {
@@ -665,9 +599,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $-2$ without its sign.",
-            "misconception": "You may have thought that $\\max$ takes the minus away.",
-            "hint": "Which is larger: $0$ or $-2$?"
+            "explanation": "$2$ is $-2$ without its minus sign. But $\\max$ gives the larger of its two numbers.",
+            "hint": "Which number is further to the right on the number line, $0$ or $-2$?"
           }
         },
         {
@@ -677,16 +610,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is $-3 + 2 + 4$.",
-            "misconception": "You may have added the weight and the input.",
-            "hint": "What does $wx$ mean?"
+            "explanation": "$3$ is $-3 + 2 + 4$. But $wx$ means $w$ times $x$.",
+            "hint": "What is $wx$ for $w = -3$ and $x = 2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not what this model gives for $2$.",
-        "misconception": "The rule has two steps.",
-        "hint": "First $wx + b$. Then take the larger one of the result and $0$."
+        "explanation": "This is not the output for the input $2$.",
+        "hint": "First calculate $wx + b$."
       },
       "check": {
         "kind": "numeric",
@@ -731,25 +662,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "$-3 \\cdot 2 + 4$ is $-2$. $0$ is larger, so this model gives $0$."
+      "whyCorrect": "First, $wx + b = -3 \\cdot 2 + 4 = -2$. The maximum of $0$ and $-2$ is $0$, so the output is $0$."
     },
     {
       "id": "step.new-theta",
       "type": "mcq",
-      "prompt": "You give two models the same recipe and the same input $x$, but each has another $\\theta$. What can be different?",
+      "prompt": "Two models calculate $wx + b$ for the same input $x$, but each has its own $\\theta$. What can be different?",
       "visual": {
         "kind": "function-graph",
-        "altText": "Two straight lines. The first starts at 1 and climbs 2 for each step. The second starts at 3 and climbs one half for each step.",
+        "altText": "Two axes and two straight lines. The first belongs to theta with the entries 2 and 1, and it rises 2 steps with each step to the right. The second belongs to theta with the entries one half and 3, and it rises half a step with each step to the right.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 5
-        },
-        "y": {
-          "min": 0,
-          "max": 10
-        },
         "functions": [
           {
             "expression": {
@@ -803,7 +725,16 @@
             },
             "label": "$\\theta = [\\frac{1}{2}, 3]$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        }
       },
       "choices": [
         {
@@ -811,19 +742,17 @@
           "label": "The input $x$",
           "correct": false,
           "feedback": {
-            "explanation": "The question says that the input is the same.",
-            "misconception": "You may have mixed up $x$ and $\\theta$.",
-            "hint": "What goes in, and what is inside?"
+            "explanation": "Both models get the same input.",
+            "hint": "What do the models calculate with the numbers in $\\theta$?"
           }
         },
         {
           "id": "real",
-          "label": "The real value $y$",
+          "label": "The target $y$",
           "correct": false,
           "feedback": {
-            "explanation": "What really happens does not depend on a model.",
-            "misconception": "You may have mixed up $y$ and $\\hat{y}$.",
-            "hint": "Which value comes out of a model?"
+            "explanation": "The target belongs to the example, so it does not depend on a model.",
+            "hint": "Which value do the models calculate?"
           }
         },
         {
@@ -831,9 +760,8 @@
           "label": "The number of parameters",
           "correct": false,
           "feedback": {
-            "explanation": "The same recipe needs the same number of parameters. Only their values differ.",
-            "misconception": "You may have thought that another $\\theta$ is longer.",
-            "hint": "What does the recipe decide, and what does training decide?"
+            "explanation": "Both models have one weight and one bias, so each $\\theta$ has two entries.",
+            "hint": "What happens to $wx + b$ when $w$ has another value?"
           }
         },
         {
@@ -846,7 +774,7 @@
         "kind": "conceptual",
         "rationale": "The question asks what depends on what. Nothing is calculated."
       },
-      "whyCorrect": "The recipe and the input are the same. But other numbers inside give another prediction, as the two lines show."
+      "whyCorrect": "The calculation and the input are the same. But other values for $w$ and $b$ can lead to another prediction, as the two lines show."
     }
   ]
 }
