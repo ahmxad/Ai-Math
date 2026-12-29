@@ -4,7 +4,7 @@
   "nodeId": "node.review-chance",
   "metadata": {
     "title": "Review of probability",
-    "summary": "Chances, means and spreads, in mixed order.",
+    "summary": "Mixed questions about probabilities, means, variances, the normal distribution and surprise.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.review-chance-1",
-      "statement": "Work with chances, also when you know something"
+      "statement": "Calculate with probabilities, also when something is known"
     },
     {
       "id": "objective.review-chance-2",
-      "statement": "Work out means, expected values and variances"
+      "statement": "Calculate means, expected values and variances"
     },
     {
       "id": "objective.review-chance-3",
-      "statement": "Read the notation of chance in papers"
+      "statement": "Read formulas with probabilities in papers"
     }
   ],
   "introducesSymbolId": null,
@@ -49,9 +49,9 @@
   ],
   "aiApplications": [
     {
-      "title": "What you can read now",
-      "explanation": "You can read a goal of training from a real paper: draw texts, measure the surprise of the model, take the mean. The next level shows how the model finds out which way to change its weights.",
-      "example": "“$\\mathbb{E}_{x \\sim p}[-\\log q(x)]$” is the mean surprise of a model $q$ at texts from $p$."
+      "title": "The goal of training in one line",
+      "explanation": "Many papers describe the training of a model in this way: sample real texts, calculate the surprise of each one, and make the mean small. The next level shows how a program finds out in which direction to change each weight.",
+      "example": "“$\\mathbb{E}_{x \\sim p}[-\\log q(x)]$” is the mean surprise of a model $q$ for texts that are sampled from $p$."
     }
   ],
   "bookSectionIds": [
@@ -61,7 +61,7 @@
     {
       "id": "step.neither",
       "type": "fill-number",
-      "prompt": "A mail is “work”, “family” or “advertising”, and never two of them. What is the chance that it is not advertising?",
+      "prompt": "Each email is exactly one of these three: “work”, “family” or “advertising”. What is the probability that an email is not advertising?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Work: 0.45. Family: a question mark and no bar. Advertising: 0.35.",
@@ -95,9 +95,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.35$ is the chance of advertising.",
-            "misconception": "You may have overlooked the “not”.",
-            "hint": "What do all chances make together?"
+            "explanation": "$0.35$ is the probability of advertising.",
+            "hint": "What do all three probabilities add up to?"
           }
         },
         {
@@ -107,9 +106,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.2$ is the chance of “family” alone.",
-            "misconception": "You may have found the missing bar and stopped.",
-            "hint": "“Not advertising” is work or family."
+            "explanation": "$0.2$ is the probability of “family” alone.",
+            "hint": "“Not advertising” means “work” or “family”."
           }
         },
         {
@@ -119,16 +117,14 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.45$ is the chance of “work” alone.",
-            "misconception": "You may have forgotten the bar that is not shown.",
-            "hint": "What do all chances make together?"
+            "explanation": "$0.45$ is the probability of “work” alone.",
+            "hint": "Which other emails are not advertising?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance of “not advertising”.",
-        "misconception": "You do not need the missing bar.",
-        "hint": "All chances make $1$. Subtract the one that you do not want."
+        "explanation": "This is not the probability of “not advertising”.",
+        "hint": "All three probabilities add up to $1$. Which one do you leave out?"
       },
       "check": {
         "kind": "numeric",
@@ -151,19 +147,19 @@
           "den": 100
         }
       },
-      "whyCorrect": "All chances make $1$ together. Without advertising, $1 - 0.35 = 0.65$ is left."
+      "whyCorrect": "All three probabilities add up to $1$. Without advertising, $1 - 0.35 = 0.65$ is left."
     },
     {
       "id": "step.table",
       "type": "fill-number",
-      "prompt": "A program was tried on $100$ photos. Row $1$: there is a cat. Row $2$: there is no cat. Column $1$: the program says “cat”. Column $2$: it says “no cat”. What is $P(\\text{cat} \\mid \\text{says cat})$?",
+      "prompt": "A program was tried on $100$ photos. The table shows which photos have a cat, and what the program says. What is $P(\\text{cat} \\mid \\text{says cat})$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table. Row 1, there is a cat: 18 and 2. Row 2, there is no cat: 12 and 68.",
+        "altText": "A table that counts 100 photos. Photos with a cat: for 18 the program says cat, and for 2 it says no cat. Photos without a cat: for 12 it says cat, and for 68 it says no cat.",
         "interactive": false,
         "matrices": [
           {
-            "label": "says “cat”, says “no cat”",
+            "label": "photos",
             "rows": [
               [
                 18,
@@ -173,6 +169,14 @@
                 12,
                 68
               ]
+            ],
+            "rowNames": [
+              "cat",
+              "none"
+            ],
+            "columnNames": [
+              "says cat",
+              "says none"
             ]
           }
         ]
@@ -191,9 +195,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.9$ is $18$ out of the $20$ photos with a cat.",
-            "misconception": "You may have used the row. That is the chance of “says cat”, given a cat.",
-            "hint": "What stands behind the line?"
+            "explanation": "$0.9$ is $\\frac{18}{20}$. This is $P(\\text{says cat} \\mid \\text{cat})$.",
+            "hint": "What we know is written after the line. Is it a row or a column of the table?"
           }
         },
         {
@@ -203,9 +206,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.18$ is $18$ out of all photos.",
-            "misconception": "You may have counted all $100$ photos.",
-            "hint": "Behind the line stands: the program says “cat”. How many such photos are there?"
+            "explanation": "$0.18$ is $18$ out of all $100$ photos.",
+            "hint": "For how many photos does the program say “cat”?"
           }
         },
         {
@@ -215,16 +217,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.3$ is how often the program says “cat”.",
-            "misconception": "You may have divided the whole column by $100$.",
-            "hint": "In how many of these photos is there really a cat?"
+            "explanation": "$0.3$ is $\\frac{30}{100}$, the probability that the program says “cat”.",
+            "hint": "How many of these $30$ photos really have a cat?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the share of real cats among the “cat” answers.",
-        "misconception": "It is easy to take the row instead of the column.",
-        "hint": "Behind the line stands what we know: only column $1$ counts."
+        "explanation": "This is not the probability of a cat, given that the program says “cat”.",
+        "hint": "What we know is written after the line. Which column is this?"
       },
       "check": {
         "kind": "numeric",
@@ -257,23 +257,12 @@
           "den": 10
         }
       },
-      "whyCorrect": "The program says “cat” for $18 + 12 = 30$ photos. $18$ of them really show a cat, and $\\frac{18}{30}$ is $0.6$."
+      "whyCorrect": "The program says “cat” for $18 + 12 = 30$ photos, and $18$ of them really have a cat. So the probability is $\\frac{18}{30} = 0.6$."
     },
     {
       "id": "step.at-least",
       "type": "fill-number",
-      "prompt": "A download fails with the chance $0.4$. You try three times, and the tries are independent. What is the chance that at least one try works?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A download fails with a probability of $0.4$. You try three times, and the tries are independent. What is the probability that at least one try works?",
       "answer": {
         "op": "rat",
         "num": 936,
@@ -288,9 +277,8 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "$0.064$ is the chance that all three fail.",
-            "misconception": "You may have stopped too early.",
-            "hint": "“At least one works” is the opposite of “all fail”."
+            "explanation": "$0.064$ is $0.4^3$, the probability that all three fail.",
+            "hint": "What is the opposite of “all three fail”?"
           }
         },
         {
@@ -300,9 +288,8 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "$0.216$ is $0.6^3$: all three work.",
-            "misconception": "You may have read “at least one” as “all”.",
-            "hint": "First find the chance that all three fail. How much is missing from it to $1$?"
+            "explanation": "$0.216$ is $0.6^3$, the probability that all three work.",
+            "hint": "“At least one works” is the opposite of “all three fail”."
           }
         },
         {
@@ -312,16 +299,14 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "$0.784$ is $1 - 0.6^3$: at least one fails.",
-            "misconception": "You may have mixed up the two chances.",
-            "hint": "Which chance belongs to a try that fails?"
+            "explanation": "$0.784$ is $1 - 0.6^3$, the probability that at least one fails.",
+            "hint": "What is the probability that a single try fails?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance of at least one good try.",
-        "misconception": "“At least one” is easier through its opposite.",
-        "hint": "What is the chance that all three fail? Subtract it from $1$."
+        "explanation": "This is not the probability that at least one try works.",
+        "hint": "First calculate the probability that all three fail."
       },
       "check": {
         "kind": "numeric",
@@ -352,23 +337,12 @@
           "den": 1000
         }
       },
-      "whyCorrect": "All three fail with the chance $0.4^3 = 0.064$. In all other cases at least one works: $1 - 0.064 = 0.936$."
+      "whyCorrect": "All three fail with a probability of $0.4^3 = 0.064$. In all other cases at least one works: $1 - 0.064 = 0.936$."
     },
     {
       "id": "step.unknown",
       "type": "fill-number",
-      "prompt": "A distribution has three outcomes. $p(a)$ is $k$, $p(b)$ is $3k$, and $p(c)$ is $\\frac{1}{3}$. What is $k$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A distribution has three outcomes, with $p(a) = k$, $p(b) = 3k$ and $p(c) = \\frac{1}{3}$. What is $k$?",
       "answer": {
         "op": "rat",
         "num": 1,
@@ -382,9 +356,8 @@
             "den": 9
           },
           "feedback": {
-            "explanation": "$\\frac{2}{9}$ is $\\frac{2}{3}$ divided by $3$.",
-            "misconception": "You may have forgotten the first $k$.",
-            "hint": "How many $k$ are $k$ and $3k$ together?"
+            "explanation": "$\\frac{2}{9}$ is $\\frac{2}{3}$ divided by $3$. This leaves out the $k$ of $p(a)$.",
+            "hint": "How much are $k$ and $3k$ together?"
           }
         },
         {
@@ -394,9 +367,8 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "With $\\frac{1}{4}$, $a$ and $b$ already make $1$.",
-            "misconception": "You may have forgotten $p(c)$.",
-            "hint": "All three chances together make $1$."
+            "explanation": "With $k = \\frac{1}{4}$, $p(a)$ and $p(b)$ already add up to $1$.",
+            "hint": "How much is left for $p(a)$ and $p(b)$ together, if $p(c)$ is $\\frac{1}{3}$?"
           }
         },
         {
@@ -406,16 +378,14 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "$\\frac{2}{3}$ is $4k$.",
-            "misconception": "You may have stopped too early.",
-            "hint": "You need one $k$, not four."
+            "explanation": "$\\frac{2}{3}$ is $p(a)$ and $p(b)$ together, so it is $4k$.",
+            "hint": "How do you get from $4k$ to $k$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this number, the three chances do not make $1$.",
-        "misconception": "Write the rule for a distribution as an equation.",
-        "hint": "$k + 3k + \\frac{1}{3} = 1$. Join the parts with $k$."
+        "explanation": "With this number, the three probabilities do not add up to $1$.",
+        "hint": "Solve the equation $k + 3k + \\frac{1}{3} = 1$."
       },
       "check": {
         "kind": "equation",
@@ -461,27 +431,27 @@
           }
         ]
       },
-      "whyCorrect": "$k + 3k$ is $4k$, and $4k + \\frac{1}{3} = 1$. So $4k$ is $\\frac{2}{3}$, and $k$ is $\\frac{2}{12}$, or $\\frac{1}{6}$."
+      "whyCorrect": "The probabilities add up to $1$, so $k + 3k + \\frac{1}{3} = 1$. This gives $4k = \\frac{2}{3}$, and $k = \\frac{2}{12} = \\frac{1}{6}$."
     },
     {
       "id": "step.expected",
       "type": "fill-number",
-      "prompt": "What is $\\mathbb{E}[x]$?",
+      "prompt": "The bars show the distribution of $x$. What is $\\mathbb{E}[x]$?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Minus 5: 0.4. 2: 0.1. 3: 0.5.",
         "interactive": false,
         "outcomes": [
           {
-            "label": "-5",
+            "label": "$-5$",
             "probability": 0.4
           },
           {
-            "label": "2",
+            "label": "$2$",
             "probability": 0.1
           },
           {
-            "label": "3",
+            "label": "$3$",
             "probability": 0.5
           }
         ]
@@ -500,8 +470,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$3.7$ is $2 + 0.2 + 1.5$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-5$, you get $2 + 0.2 + 1.5 = 3.7$.",
             "hint": "What is $0.4 \\cdot (-5)$?"
           }
         },
@@ -512,9 +481,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$0$ is the mean of $-5$, $2$ and $3$.",
-            "misconception": "You may have ignored the chances.",
-            "hint": "Multiply each outcome by its chance."
+            "explanation": "$0$ is the mean of $-5$, $2$ and $3$, without their probabilities.",
+            "hint": "Multiply each outcome by its probability."
           }
         },
         {
@@ -525,15 +493,13 @@
           },
           "feedback": {
             "explanation": "$3$ is the most likely outcome.",
-            "misconception": "You may have taken the longest bar.",
-            "hint": "Every outcome counts, each with its chance."
+            "hint": "The other outcomes count too, each multiplied by its probability."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the expected value.",
-        "misconception": "One outcome is below zero.",
-        "hint": "Work out $0.4 \\cdot (-5)$, $0.1 \\cdot 2$ and $0.5 \\cdot 3$. Then add."
+        "explanation": "This is not the expected value.",
+        "hint": "The first product is $0.4 \\cdot (-5)$. What are the other two?"
       },
       "check": {
         "kind": "numeric",
@@ -593,7 +559,7 @@
           "den": 10
         }
       },
-      "whyCorrect": "$0.4 \\cdot (-5)$ is $-2$, $0.1 \\cdot 2$ is $0.2$ and $0.5 \\cdot 3$ is $1.5$. Together that is $-0.3$."
+      "whyCorrect": "Multiply each outcome by its probability, and add: $0.4 \\cdot (-5) + 0.1 \\cdot 2 + 0.5 \\cdot 3 = -2 + 0.2 + 1.5 = -0.3$."
     },
     {
       "id": "step.variance",
@@ -601,7 +567,7 @@
       "prompt": "What is the variance of $[-4, 0, 2, 6]$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. Dots sit on minus 4, 0, 2 and 6.",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. Dots are at minus 4, 0, 2 and 6.",
         "interactive": false,
         "range": {
           "min": -10,
@@ -636,9 +602,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$14$ is the mean of the squares of the four numbers.",
-            "misconception": "You may have forgotten to subtract the mean.",
-            "hint": "The mean of the list is $1$. How far is each number from $1$?"
+            "explanation": "If you do not subtract the mean, you get $\\frac{16 + 0 + 4 + 36}{4} = 14$.",
+            "hint": "What is the mean of the list?"
           }
         },
         {
@@ -648,9 +613,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$52$ is the sum of the squares.",
-            "misconception": "You may have stopped too early.",
-            "hint": "How many numbers are there?"
+            "explanation": "$52$ is the sum of the squared differences.",
+            "hint": "The variance is their mean. How many are there?"
           }
         },
         {
@@ -660,9 +624,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the mean of the distances without their signs.",
-            "misconception": "You may have forgotten to square.",
-            "hint": "A distance of $5$ counts as $25$."
+            "explanation": "$3$ is the mean of the distances, without squares.",
+            "hint": "The largest distance is $5$. What is its square?"
           }
         },
         {
@@ -672,16 +635,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The distances alone cancel.",
-            "misconception": "You may have forgotten to square.",
-            "hint": "Square each distance. Then take the mean."
+            "explanation": "$0$ is the mean of the differences, because they always cancel.",
+            "hint": "Square each difference first."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the variance.",
-        "misconception": "There are three things to do: mean, squares, mean of the squares.",
-        "hint": "The mean is $1$. The distances are $-5$, $-1$, $1$ and $5$."
+        "explanation": "This is not the variance.",
+        "hint": "The mean is $1$. What are the four differences from it?"
       },
       "check": {
         "kind": "numeric",
@@ -788,22 +749,120 @@
           "den": 1
         }
       },
-      "whyCorrect": "The mean is $1$. The distances are $-5$, $-1$, $1$ and $5$, and their squares are $25$, $1$, $1$ and $25$. $\\frac{52}{4}$ is $13$."
+      "whyCorrect": "The mean is $1$. The differences from it are $-5$, $-1$, $1$ and $5$, and their squares are $25$, $1$, $1$ and $25$. So the variance is $\\frac{52}{4} = 13$."
     },
     {
       "id": "step.normal",
       "type": "mcq",
-      "prompt": "A paper says: $w \\sim \\mathcal{N}(0, 0.09)$. Between which numbers do about $95$% of the weights $w$ lie?",
+      "prompt": "A paper says $w \\sim \\mathcal{N}(0, 0.09)$ for each weight $w$. Between which two numbers are about $95$% of the weights?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 1 to 1 without any dots.",
+        "kind": "function-graph",
+        "altText": "Two axes and a bell curve for w from minus 1 to 1. It is highest at 0, and it almost touches the horizontal axis at minus 1 and at 1.",
         "interactive": false,
-        "range": {
+        "functions": [
+          {
+            "expression": {
+              "op": "div",
+              "left": {
+                "op": "exp",
+                "arg": {
+                  "op": "div",
+                  "left": {
+                    "op": "neg",
+                    "arg": {
+                      "op": "pow",
+                      "base": {
+                        "op": "var",
+                        "name": "w"
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  },
+                  "right": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      },
+                      {
+                        "op": "pow",
+                        "base": {
+                          "op": "div",
+                          "left": {
+                            "op": "rat",
+                            "num": 3,
+                            "den": 1
+                          },
+                          "right": {
+                            "op": "rat",
+                            "num": 10,
+                            "den": 1
+                          }
+                        },
+                        "exponent": {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "right": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "div",
+                    "left": {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    "right": {
+                      "op": "rat",
+                      "num": 10,
+                      "den": 1
+                    }
+                  },
+                  {
+                    "op": "sqrt",
+                    "arg": {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "rat",
+                          "num": 2,
+                          "den": 1
+                        },
+                        {
+                          "op": "const",
+                          "name": "pi"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "label": "$\\mathcal{N}(0, 0.09)$"
+          }
+        ],
+        "variable": "w",
+        "x": {
           "min": -1,
           "max": 1
         },
-        "tick": 1,
-        "marks": []
+        "y": {
+          "min": 0,
+          "max": 1.5
+        }
       },
       "choices": [
         {
@@ -860,8 +919,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is one $\\sigma$ on each side.",
-            "misconception": "You may have thought of $68$%.",
+            "explanation": "This is one $\\sigma$ on each side, which belongs to $68$%.",
             "hint": "How many $\\sigma$ belong to $95$%?"
           }
         },
@@ -919,9 +977,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here $0.09$ was used as $\\sigma$.",
-            "misconception": "You may have forgotten the root.",
-            "hint": "Is the second number $\\sigma$ or $\\sigma^2$?"
+            "explanation": "$0.18$ is $2 \\cdot 0.09$. But $0.09$ is the variance, not $\\sigma$.",
+            "hint": "Which number times itself is $0.09$?"
           }
         },
         {
@@ -1032,9 +1089,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The bell goes to both sides of the mean.",
-            "misconception": "You may have thought that a spread only goes up.",
-            "hint": "Where is the middle of this bell?"
+            "explanation": "The curve goes to both sides of the mean, so about half of the weights are negative.",
+            "hint": "Where is the middle of the curve?"
           }
         }
       ],
@@ -1158,23 +1214,12 @@
           }
         }
       },
-      "whyCorrect": "The variance is $0.09$, so $\\sigma$ is $0.3$. About $95$% lie within two $\\sigma$ of the mean $0$: from $-0.6$ to $0.6$."
+      "whyCorrect": "The variance is $0.09$, so $\\sigma = 0.3$. About $95$% of the weights are at most two $\\sigma$ away from the mean $0$, between $-0.6$ and $0.6$."
     },
     {
       "id": "step.dot-spread",
       "type": "mcq",
-      "prompt": "Two random lists have $9$ places each. All entries are independent, with the mean $0$ and the variance $1$. By which number do you divide the dot product, so that its standard deviation is $1$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Two random vectors have $9$ entries each. All entries are independent, with the mean $0$ and the variance $1$. By which number do you divide the dot product, so that its standard deviation is $1$?",
       "choices": [
         {
           "id": "nine",
@@ -1187,8 +1232,7 @@
           "correct": false,
           "feedback": {
             "explanation": "$9$ is the variance of the dot product.",
-            "misconception": "You may have divided by the variance.",
-            "hint": "Which number brings a standard deviation down to $1$?"
+            "hint": "What is its standard deviation?"
           }
         },
         {
@@ -1201,9 +1245,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$18$ is the number of all entries.",
-            "misconception": "You may have counted both lists.",
-            "hint": "How many products are added? That is the variance of the sum. What is its root?"
+            "explanation": "$18$ is the number of entries in both vectors together.",
+            "hint": "How many products are added in the dot product?"
           }
         },
         {
@@ -1226,9 +1269,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Dividing by $1$ changes nothing.",
-            "misconception": "You may have thought that a sum spreads like one of its parts.",
-            "hint": "Nine products are added. What is the variance of the sum, and what is its root?"
+            "explanation": "Dividing by $1$ changes nothing, and the standard deviation of the dot product is larger than $1$.",
+            "hint": "What is the variance of a sum of nine products?"
           }
         }
       ],
@@ -1251,23 +1293,12 @@
           }
         }
       },
-      "whyCorrect": "The dot product adds $9$ products with the variance $1$ each. So its variance is $9$, and its standard deviation is $3$."
+      "whyCorrect": "The dot product adds $9$ independent products, each with the variance $1$. So its variance is $9$, and its standard deviation is $3$."
     },
     {
       "id": "step.rules",
       "type": "spot-error",
-      "prompt": "Three of these rows are true for all numbers above zero. Which row is false?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Three of these rows are true for all numbers $a$ and $b$ above zero. Which row is false?",
       "lines": [
         {
           "id": "product",
@@ -1316,9 +1347,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: times becomes plus.",
-            "misconception": "You may have thought of $\\log (a + b)$. For that there is no short rule.",
-            "hint": "What does the log do with a product?"
+            "explanation": "This row is true. The logarithm of a product is the sum of the logarithms.",
+            "hint": "Check the rows with a minus sign in front."
           }
         },
         {
@@ -1457,9 +1487,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: the exponent comes down in front.",
-            "misconception": "You may have expected that the minus disappears.",
-            "hint": "What is $\\log a^3$?"
+            "explanation": "This row is true. The exponent becomes a factor, and the minus sign stays.",
+            "hint": "Check the rows with a quotient."
           }
         },
         {
@@ -1498,66 +1527,51 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: two minus signs cancel.",
-            "misconception": "You may have overlooked that $\\log \\frac{1}{a}$ has a minus of its own.",
-            "hint": "What is $\\log \\frac{1}{a}$?"
+            "explanation": "This row is true. $\\log \\frac{1}{a}$ is $-\\log a$, and two minus signs cancel.",
+            "hint": "What does a minus sign in front of a difference change?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "$\\log \\frac{a}{b}$ is $\\log a - \\log b$. The minus in front turns both signs around: $\\log b - \\log a$."
+      "whyCorrect": "$\\log \\frac{a}{b} = \\log a - \\log b$. The minus sign in front changes both signs, so the right side must be $\\log b - \\log a$."
     },
     {
       "id": "step.paper",
       "type": "mcq",
-      "prompt": "A paper says: “We make $\\mathbb{E}_{x \\sim p}[-\\log q(x)]$ as small as possible.” Here $p$ is the distribution of the real texts. $q(x)$ is the chance that the model gives to a text $x$. What does the line ask for?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A paper says: “We make $\\mathbb{E}_{x \\sim p}[-\\log q(x)]$ as small as possible.” Here $p$ is the distribution of real texts, and $q(x)$ is the probability that the model gives to a text $x$. What is the goal?",
       "choices": [
         {
           "id": "largest",
-          "label": "Find the text $x$ with the smallest chance.",
+          "label": "Find the text $x$ with the smallest probability.",
           "correct": false,
           "feedback": {
-            "explanation": "This line does not search for one text. The $\\mathbb{E}$ asks for a mean over many texts.",
-            "misconception": "You may have thought that “as small as possible” is about $x$.",
-            "hint": "Which number is made small?"
+            "explanation": "This line does not search for one text. The $\\mathbb{E}$ is a mean over many texts.",
+            "hint": "What is in the brackets? Its mean is made small."
           }
         },
         {
           "id": "surprise",
-          "label": "Make the mean chance of real texts small.",
+          "label": "Make the mean probability of real texts small.",
           "correct": false,
           "feedback": {
-            "explanation": "$q(x)$ is the chance. But in the brackets stands $-\\log q(x)$.",
-            "misconception": "You may have overlooked the minus and the log.",
-            "hint": "When $-\\log q(x)$ gets smaller, what does $q(x)$ do?"
+            "explanation": "$q(x)$ is the probability. But the brackets hold $-\\log q(x)$.",
+            "hint": "If $-\\log q(x)$ gets smaller, what happens to $q(x)$?"
           }
         },
         {
           "id": "equal",
-          "label": "Give all texts the same chance.",
+          "label": "Give all texts the same probability.",
           "correct": false,
           "feedback": {
-            "explanation": "The real texts are not equally likely.",
-            "misconception": "You may have thought that a mean makes everything equal.",
-            "hint": "Which texts are drawn from $p$?"
+            "explanation": "The texts are sampled from $p$, and real texts are not all equally likely.",
+            "hint": "What does $-\\log q(x)$ measure for one text?"
           }
         },
         {
           "id": "right",
-          "label": "Make the mean surprise at real texts small.",
+          "label": "Make the mean surprise of real texts small.",
           "correct": true
         }
       ],
@@ -1565,7 +1579,7 @@
         "kind": "conceptual",
         "rationale": "A line of notation is put into words. Nothing is calculated."
       },
-      "whyCorrect": "$-\\log q(x)$ is the surprise of the model at the text $x$. The $\\mathbb{E}$ takes the mean over texts drawn from $p$."
+      "whyCorrect": "$-\\log q(x)$ is the surprise of the text $x$ for the model. The $\\mathbb{E}$ takes the mean over texts that are sampled from $p$, the distribution of real texts."
     }
   ]
 }
