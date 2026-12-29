@@ -111,10 +111,11 @@ The texts of Level 0 are finished; only its pictures are looked at.
 
 ## Tools of this stage
 
-In `tools/final-stage/`, only on this laptop, because Git ignores `tools/`. **Do not delete this folder before the stage ends**; the rest of `tools/` can go. A deletion there by Claude was refused, so it is left to the user.
+In `tools/final-stage/`, saved in Git with `git add -f`, because Git ignores the rest of `tools/`. Run them from the root of the project. Its folders `w/`, `m/` and `rev/` hold drafts, pictures and sheets, and stay on this laptop. When the stage
+ends, the folder is deleted from the tree and stays in the history.
 
 - `brief.md`: the complete instructions for a writer of a unit. `prompts.md`: the prompts for writer, solver, examiner and beginner, to copy and change. `units.txt`: units and lessons.
-- `show.py <folder> <lessons>` prints all texts of lessons, `find.py "text"` finds sentences, `sub.py <file>` replaces exact sentences, `pics.py <file>` writes pictures, `expand.py` and `npm run texts -- apply <file>` write texts,
+- `show.py <lessons>` prints all texts and pictures of lessons, `expand.py` turns its short names back, `find.py "text"` finds sentences, `sub.py <file>` replaces exact sentences, `pics.py <file>` writes pictures, `npm run texts -- apply <file>` writes texts,
   `len.py <lessons>` measures the length, `stage_book.py <book file> <lessons>` stages only these summaries, `miss.py <units>` lists missing reviews.
 - `shots.sh <name> <dark|light> <lessons>` after `npm run build`, then `sheets4.py <name>`: every step on a few sheets in `m/`. `npm run look -- <folder> --theme=light --size=320x640 --row=7 <lesson>:1,2`, then `strip.py <name> 640` for narrow pages.
 
