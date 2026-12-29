@@ -4,7 +4,7 @@
   "nodeId": "node.memory-of-squares",
   "metadata": {
     "title": "Adaptive step sizes",
-    "summary": "Each weight gets a move that fits it.",
+    "summary": "If each slope is divided by the usual size of the slopes for this weight, every weight gets an update of a fitting size.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.memory-of-squares-1",
-      "statement": "Multiply two lists place by place"
+      "statement": "Multiply two vectors entry by entry"
     },
     {
       "id": "objective.memory-of-squares-2",
-      "statement": "Say why slopes are divided by $\\sqrt{v}$"
+      "statement": "Calculate a moving average of squared slopes, and divide by its root"
     },
     {
       "id": "objective.memory-of-squares-3",
-      "statement": "Say which weights make small moves"
+      "statement": "Say which weights get small updates"
     }
   ],
   "introducesSymbolId": "symbol.place-by-place",
@@ -33,17 +33,19 @@
     "symbol.dot",
     "symbol.equals",
     "symbol.fraction-bar",
+    "symbol.index",
     "symbol.minus",
     "symbol.plus",
     "symbol.power",
     "symbol.root",
-    "symbol.vector"
+    "symbol.vector",
+    "symbol.w"
   ],
   "aiApplications": [
     {
-      "title": "Embeddings of rare words",
-      "explanation": "The vector of a rare word gets a slope other than zero only in a few batches. Its memory of squares stays small.",
-      "example": "Divided by a small number, its rare slopes lead to larger moves than they would without this memory."
+      "title": "Embeddings of rare tokens",
+      "explanation": "The embedding of a rare token has slopes other than zero only in a few batches. So its moving average of the squares stays small.",
+      "example": "Its few slopes are divided by the root of a small number, so the updates usually become larger than without this division."
     }
   ],
   "bookSectionIds": [
@@ -53,35 +55,47 @@
     {
       "id": "step.sizes",
       "type": "story",
-      "prompt": "One learning rate for all?",
+      "prompt": "One learning rate for all weights",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two slopes: 100 and 0.01.",
+        "altText": "A table with a row for each of two weights. w 1: slope 100, update 10. w 2: slope 0.2, update 0.02.",
         "interactive": false,
         "matrices": [
           {
-            "label": "slopes",
+            "label": "",
             "rows": [
               [
                 100,
-                0.01
+                10
+              ],
+              [
+                0.2,
+                0.02
               ]
+            ],
+            "rowNames": [
+              "$w_1$",
+              "$w_2$"
+            ],
+            "columnNames": [
+              "slope",
+              "update"
             ]
           }
         ]
       },
       "body": [
-        "Two weights of the same model have the slopes $100$ and $0.01$. With the learning rate $0.1$, one moves by $10$, the other one by $0.001$.",
-        "The first move is far too large, and the second one is hardly a move. One learning rate does not fit both. So the size of the usual slope should be known for each weight."
+        "Two weights of the same model have the slopes $100$ and $0.2$. With the learning rate $0.1$, the update subtracts $10$ from the first one and only $0.02$ from the second one.",
+        "The first change is probably far too large, and the second one is hardly a change. So it helps to know, for each weight, how large its slopes usually are."
       ]
     },
     {
       "id": "step.sign",
       "type": "story",
-      "prompt": "Place by place",
+      "prompt": "Multiplying entry by entry",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the vector 2, 3 times, place by place, the vector 4, negative 1 equals the vector 8, negative 3.",
+        "altText": "The formula: the vector 2, 3 times, entry by entry, the vector 4, negative 1 equals the vector 8, negative 3.",
         "interactive": false,
         "lines": [
           {
@@ -90,24 +104,15 @@
         ]
       },
       "body": [
-        "For this we work with each entry by itself. A circle with a dot says: multiply the entries at the same place.",
-        "Read it aloud: times, place by place. The result is a list. In a dot product, you would also add up: $8 - 3 = 5$."
+        "For this, we need the square of each slope. The sign $\\odot$ multiplies two vectors entry by entry: $2 \\cdot 4 = 8$ and $3 \\cdot (-1) = -3$.",
+        "The result is a vector again. A dot product would also add the entries, $8 - 3 = 5$.",
+        "Read it aloud: times, entry by entry. Papers also say “elementwise”."
       ]
     },
     {
       "id": "step.square",
       "type": "mcq",
-      "prompt": "$g = [3, -2]$. What is $g \\odot g$?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: g times, place by place, g.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "g \\odot g"
-          }
-        ]
-      },
+      "prompt": "Let $g = [3, -2]$. What is $g \\odot g$?",
       "choices": [
         {
           "id": "dot",
@@ -163,9 +168,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$13$ is the dot product of $g$ with itself.",
-            "misconception": "You may have added up both places.",
-            "hint": "Does this sign add anything?"
+            "explanation": "$13$ is $9 + 4$, the dot product of $g$ with itself.",
+            "hint": "Does the sign $\\odot$ add anything?"
           }
         },
         {
@@ -222,9 +226,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "A square is never below zero.",
-            "misconception": "You may have kept the minus sign.",
-            "hint": "What is $-2$ times $-2$?"
+            "explanation": "A square is never negative.",
+            "hint": "What is $-2 \\cdot (-2)$?"
           }
         },
         {
@@ -281,9 +284,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is $g + g$.",
-            "misconception": "You may have doubled the entries.",
-            "hint": "What is $3$ times $3$?"
+            "explanation": "This is $g + g$.",
+            "hint": "What do you multiply the $3$ by?"
           }
         },
         {
@@ -455,12 +457,12 @@
           }
         }
       },
-      "whyCorrect": "$3 \\cdot 3$ is $9$, and $-2 \\cdot (-2)$ is $4$. Some papers write $g^2$ for this."
+      "whyCorrect": "$3 \\cdot 3 = 9$ and $-2 \\cdot (-2) = 4$. Some papers write $g^2$ for this vector."
     },
     {
       "id": "step.second",
       "type": "story",
-      "prompt": "The second memory",
+      "prompt": "The moving average of the squares",
       "visual": {
         "kind": "equation",
         "altText": "The formula: v sub t becomes beta v sub open bracket t minus 1 close bracket plus, open bracket, 1 minus beta, close bracket g sub t squared.",
@@ -473,23 +475,23 @@
         "letters": [
           {
             "latex": "g_t^2",
-            "meaning": "each slope squared by itself"
+            "meaning": "each entry of $g_t$ squared"
           },
           {
             "latex": "v_t",
-            "meaning": "the memory of the squares"
+            "meaning": "the moving average of the squares"
           }
         ]
       },
       "body": [
-        "Now the same moving average again, but for the squares. Squares have no sign, so nothing cancels.",
-        "$v$ says how large the slopes of a weight usually are, squared. Its root is on the old scale again."
+        "The program keeps a second moving average, now of the squared slopes. A square is never negative, so nothing cancels.",
+        "If the slopes of a weight are $5$ or $-5$, all squares are $25$. So $v$ comes close to $25$, and its root is about $5$. This is the usual size of these slopes."
       ]
     },
     {
       "id": "step.memory",
       "type": "fill-number",
-      "prompt": "$\\beta = 0.9$. The memory of squares is $10$, and the new slope is $-5$. What is the new memory?",
+      "prompt": "Let $\\beta = 0.9$. The moving average of the squares is $10$, and the new slope is $-5$. What is the new moving average?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: v sub t becomes beta v sub open bracket t minus 1 close bracket plus, open bracket, 1 minus beta, close bracket g sub t squared.",
@@ -514,8 +516,7 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "Here the slope was not squared, and it kept its sign.",
-            "misconception": "You may have overlooked the small $2$.",
+            "explanation": "If you do not square the slope, you get $9 + 0.1 \\cdot (-5) = 8.5$.",
             "hint": "What is $(-5)^2$?"
           }
         },
@@ -526,9 +527,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "Here the square became negative.",
-            "misconception": "You may have made $-25$ out of $(-5)^2$.",
-            "hint": "What is $-5$ times $-5$?"
+            "explanation": "If you take $-25$ as the square, you get $9 - 2.5 = 6.5$.",
+            "hint": "What is $-5 \\cdot (-5)$?"
           }
         },
         {
@@ -538,16 +538,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the sum without shares.",
-            "misconception": "You may have left out $\\beta$.",
-            "hint": "How large is the share of the new square?"
+            "explanation": "$35$ is $10 + 25$, without the two factors.",
+            "hint": "What is $1 - \\beta$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new memory.",
-        "misconception": "The new part is a square, with a small share.",
-        "hint": "Take $0.9$ of the old value and $0.1$ of the square. Then add."
+        "explanation": "This is not the new moving average.",
+        "hint": "First calculate the square of $-5$."
       },
       "check": {
         "kind": "numeric",
@@ -600,42 +598,52 @@
           "den": 2
         }
       },
-      "whyCorrect": "$9 + 2.5$ is $11.5$."
+      "whyCorrect": "The square of $-5$ is $25$, so the result is $0.9 \\cdot 10 + 0.1 \\cdot 25 = 9 + 2.5 = 11.5$."
     },
     {
       "id": "step.divide",
       "type": "story",
-      "prompt": "Divide by the usual size",
+      "prompt": "Dividing by the usual size",
       "visual": {
-        "kind": "equation",
-        "altText": "The formula: m over the square root of v.",
+        "kind": "matrix-grid",
+        "altText": "A table with a row for each of two weights, after many updates. w 1: m 100, root of v 100, result 1. w 2: m 0.2, root of v 0.2, result 1.",
         "interactive": false,
-        "lines": [
+        "matrices": [
           {
-            "latex": "\\frac{m}{\\sqrt{v}}"
+            "label": "",
+            "rows": [
+              [
+                100,
+                100,
+                1
+              ],
+              [
+                0.2,
+                0.2,
+                1
+              ]
+            ],
+            "rowNames": [
+              "$w_1$",
+              "$w_2$"
+            ],
+            "columnNames": [
+              "$m$",
+              "$\\sqrt{v}$",
+              "result"
+            ]
           }
         ]
       },
       "body": [
-        "Now divide the memory of slopes by the root of the memory of squares: m over the root of v. In the move, the result takes the place of the slope. Do this for each weight by itself. It works as long as $v$ is not $0$.",
-        "Say the slope is always $100$. After many moves, $m$ and $\\sqrt{v}$ are both about $100$: the result is about $1$. If the slope is always $0.01$, the result is about $1$ too. So both weights make moves of the same size."
+        "You know $m$, the moving average of the slopes. The update now uses $\\frac{m}{\\sqrt{v}}$ in the place of the slope, for each weight separately. This needs a $v$ above $0$.",
+        "If the slope of $w_1$ is always $100$, $m$ and $\\sqrt{v}$ are both about $100$ after many updates, and the result is about $1$. For $w_2$, it is about $1$ too. So both get updates of about the same size."
       ]
     },
     {
       "id": "step.ratio",
       "type": "fill-number",
-      "prompt": "A weight has the memories $m = -6$ and $v = 9$. What is $\\frac{m}{\\sqrt{v}}$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "For one weight, $m = -6$ and $v = 9$. What is $\\frac{m}{\\sqrt{v}}$?",
       "answer": {
         "op": "rat",
         "num": -2,
@@ -649,8 +657,7 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "That is $-6$ divided by $9$.",
-            "misconception": "You may have forgotten the root.",
+            "explanation": "This is $-6$ divided by $9$. The root is missing.",
             "hint": "What is $\\sqrt{9}$?"
           }
         },
@@ -661,9 +668,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The direction got lost.",
-            "misconception": "You may have thought that everything is positive after squaring.",
-            "hint": "Which of the two memories still has a sign?"
+            "explanation": "If you overlook the minus sign of $-6$, you get $2$.",
+            "hint": "Is $m$ positive or negative?"
           }
         },
         {
@@ -673,16 +679,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ is $-6$ divided by $2$.",
-            "misconception": "You may have halved it.",
-            "hint": "What is $\\sqrt{9}$?"
+            "explanation": "$-3$ is $-6$ divided by $2$, but the root of $9$ is not $2$.",
+            "hint": "Which number times itself is $9$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the result.",
-        "misconception": "$v$ is a square, so its root is needed.",
-        "hint": "Take the root of $9$. Then divide $-6$ by it."
+        "explanation": "This is not the result.",
+        "hint": "First calculate $\\sqrt{9}$."
       },
       "check": {
         "kind": "numeric",
@@ -708,19 +712,19 @@
           "den": 1
         }
       },
-      "whyCorrect": "$\\sqrt{9}$ is $3$, and $-6$ divided by $3$ is $-2$. The sign comes from $m$."
+      "whyCorrect": "$\\sqrt{9} = 3$, and $-6$ divided by $3$ is $-2$. The sign comes from $m$, because the root is never negative."
     },
     {
       "id": "step.jumpy",
       "type": "story",
-      "prompt": "When the slopes jump",
+      "prompt": "Slopes with different signs",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists of slopes. First weight: 4, minus 4, 4, minus 4. Second weight: 1, 1, 1, 1.",
+        "altText": "The slopes of two weights in four updates. w 1: 4, minus 4, 4, minus 4. w 2: 1, 1, 1, 1.",
         "interactive": false,
         "matrices": [
           {
-            "label": "first",
+            "label": "$w_1$",
             "rows": [
               [
                 4,
@@ -731,7 +735,7 @@
             ]
           },
           {
-            "label": "second",
+            "label": "$w_2$",
             "rows": [
               [
                 1,
@@ -744,15 +748,15 @@
         ]
       },
       "body": [
-        "The slopes of the first weight change their sign each time. So $m$ stays near $0$. But $\\sqrt{v}$ is about $4$ after many moves. The result is near $0$.",
-        "The slopes of the second weight agree. Its $m$ and its $\\sqrt{v}$ are both about $1$ after many moves. The result is about $1$.",
-        "So a weight moves less when its slopes do not agree."
+        "For $w_1$, the sign changes each time. So after many updates, $m$ is near $0$, but $\\sqrt{v}$ is about $4$, and the result is near $0$.",
+        "For $w_2$, all slopes are $1$, so $m$, $\\sqrt{v}$ and the result are about $1$.",
+        "A weight gets a smaller update when its slopes do not agree. Papers call the size of an update the step size. Here it is adaptive, because it fits each weight."
       ]
     },
     {
       "id": "step.who-moves",
       "type": "mcq",
-      "prompt": "Three weights had many slopes. Which one now has the smallest $\\frac{m}{\\sqrt{v}}$, without its sign?",
+      "prompt": "Three weights have had many slopes like these. For which weight is $\\frac{m}{\\sqrt{v}}$ closest to $0$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Three lists of slopes. A: 0.02, 0.02, 0.02, 0.02. B: 50, minus 50, 50, minus 50. C: minus 3, minus 3, minus 3, minus 3.",
@@ -799,9 +803,8 @@
           "label": "Weight A: each slope was $0.02$",
           "correct": false,
           "feedback": {
-            "explanation": "For weight A, $m$ is as large as $\\sqrt{v}$. The result is about $1$.",
-            "misconception": "You may have taken the smallest slopes.",
-            "hint": "What is $\\frac{0.02}{0.02}$?"
+            "explanation": "For A, $m$ and $\\sqrt{v}$ are both about $0.02$, so the result is about $1$.",
+            "hint": "How large is $m$ for each of the three weights?"
           }
         },
         {
@@ -814,19 +817,17 @@
           "label": "Weight C: each slope was $-3$",
           "correct": false,
           "feedback": {
-            "explanation": "$m$ is about $-3$, and $\\sqrt{v}$ is about $3$. Without its sign, the result is about $1$.",
-            "misconception": "You may have taken the slope that is below zero.",
-            "hint": "What is $\\frac{-3}{3}$, without its sign?"
+            "explanation": "For C, $m$ is about $-3$ and $\\sqrt{v}$ about $3$, so the result is about $-1$.",
+            "hint": "How large is $m$ for each of the three weights?"
           }
         },
         {
           "id": "same",
-          "label": "None: the result is the same for all",
+          "label": "None: it is equally close for all three",
           "correct": false,
           "feedback": {
-            "explanation": "The result is about $1$ only when all slopes of a weight agree.",
-            "misconception": "You may have thought that dividing always gives $1$.",
-            "hint": "What is $m$ for each weight, about?"
+            "explanation": "This would be right if the slopes of every weight agreed.",
+            "hint": "How large is $m$ for each of the three weights?"
           }
         }
       ],
@@ -834,7 +835,7 @@
         "kind": "conceptual",
         "rationale": "The question asks which weight has slopes that cancel. The sizes only distract."
       },
-      "whyCorrect": "The slopes of weight B cancel in $m$, but not in $v$. So its result is near $0$. For the other two weights it is about $1$."
+      "whyCorrect": "The slopes of B cancel in $m$, but their squares do not cancel in $v$. So $m$ is near $0$, $\\sqrt{v}$ is about $50$, and the result is near $0$. For A and C, it is about $1$ and $-1$."
     }
   ]
 }

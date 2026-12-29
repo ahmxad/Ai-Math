@@ -383,7 +383,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A moving average keeps the share $\\beta$ of the old value and mixes in $1 - \\beta$ of the new one. Slopes that change their sign cancel, and older slopes fade away."
+          "text": "A moving average keeps $\\beta$ times the old value and adds $1 - \\beta$ times the new slope. Slopes with different signs nearly cancel, and older slopes count less and less. An update that uses this average has momentum."
         }
       ]
     },
@@ -399,7 +399,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\odot$ multiplies place by place. The moving average of the squares says how large the slopes of a weight usually are. Dividing by its root gives each weight a fitting move."
+          "text": "$\\odot$ multiplies two vectors entry by entry. The moving average $v$ of the squared slopes says how large the slopes of a weight usually are. If $m$ is divided by $\\sqrt{v}$, every weight gets an update of a fitting size."
         }
       ]
     },
@@ -413,12 +413,12 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A memory that starts at $0$ is too small at first, because the old value $0$ has a share too. After $t$ moves the slopes have the share $1 - \\beta^t$."
+          "text": "A moving average that starts at $0$ is too small at first. After $t$ updates, the start value has the factor $\\beta^t$, and the factors of all slopes add up to $1 - \\beta^t$. Bias correction divides by this number."
         },
         {
           "kind": "formula",
           "latex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta^t}",
-          "plainMeaning": "The corrected memory: divided by the share of the slopes."
+          "plainMeaning": "The corrected moving average after $t$ updates."
         }
       ]
     },
@@ -432,7 +432,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "“Adam”, algorithm 1: find the slopes, update a memory of slopes and one of squares, correct both, and move by $\\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\epsilon)$. All this happens for each weight by itself."
+          "text": "In algorithm 1 of the Adam paper, each update calculates the gradient, updates the moving averages $m$ and $v$, corrects both, and subtracts $\\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\epsilon)$ from the parameters. All this is done entry by entry."
         }
       ]
     },
@@ -448,7 +448,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "“Direct Preference Optimization”, equation (3): make the mean reward large, but subtract $\\beta$ times the divergence from the old model. $\\pi_\\theta$ is the chatbot that is trained."
+          "text": "In equation (3) of the DPO paper, the chatbot $\\pi_\\theta$ should get a high expected reward. $\\beta$ times the KL divergence from the old model is subtracted, so that the chatbot stays close to it."
         }
       ]
     },
@@ -462,7 +462,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "“Denoising Diffusion Probabilistic Models”, equation (14): draw a picture, noise and a level, mix them, let the model find the noise, and make the mean squared error small."
+          "text": "Equation (14) of the paper “Denoising Diffusion Probabilistic Models” is the loss of a model that creates pictures. A picture, noise and a noise level are sampled, and the picture and the noise are mixed. The model gets the mix and predicts the noise, and the loss is the mean squared norm of the difference."
         }
       ]
     }
