@@ -4,7 +4,7 @@
   "nodeId": "node.squash",
   "metadata": {
     "title": "The sigmoid",
-    "summary": "The sigmoid turns any score into a chance.",
+    "summary": "The sigmoid turns any score into a number between $0$ and $1$, which can be used as a probability.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.squash-1",
-      "statement": "Say what the sigmoid does with large and small scores"
+      "statement": "Explain what the sigmoid does to large and to negative scores"
     },
     {
       "id": "objective.squash-2",
-      "statement": "Work out $\\sigma(x)$ from $e^{-x}$"
+      "statement": "Calculate $\\sigma(x)$ from $e^{-x}$"
     },
     {
       "id": "objective.squash-3",
-      "statement": "Work out its slope from its height"
+      "statement": "Calculate the slope of the sigmoid from its height"
     }
   ],
   "introducesSymbolId": "symbol.sigmoid",
@@ -43,8 +43,8 @@
   "aiApplications": [
     {
       "title": "Yes or no",
-      "explanation": "Whenever an AI has to say yes or no, the last step is often a sigmoid: spam or not, ill or healthy, will you click or not. It turns the score into a chance.",
-      "example": "A score of $2$ becomes a chance of about $0.88$ for “spam”. Inside large networks the sigmoid is rare today, because it is so flat far out."
+      "explanation": "When a model has to answer yes or no, its last step is often a sigmoid. Is this email spam? Will this person click on the link? The sigmoid turns the score into a probability.",
+      "example": "The score $2$ becomes a probability of about $0.88$ for spam. Between the layers of large networks, the sigmoid is rare today, because its slope is almost $0$ far from the middle."
     }
   ],
   "bookSectionIds": [
@@ -227,20 +227,11 @@
     {
       "id": "step.any-score",
       "type": "story",
-      "prompt": "Any score, but a chance",
+      "prompt": "From a score to a probability",
       "visual": {
         "kind": "function-graph",
-        "altText": "A curve like a stretched letter S. Far left it is almost 0, at x = 0 it is one half, far right it is almost 1.",
+        "altText": "A curve in the shape of a stretched letter S. On the left, it is close to the height 0. It rises through one half at x = 0, and on the right, it is close to 1.",
         "interactive": true,
-        "variable": "x",
-        "x": {
-          "min": -6,
-          "max": 6
-        },
-        "y": {
-          "min": 0,
-          "max": 1
-        },
         "functions": [
           {
             "expression": {
@@ -271,32 +262,33 @@
                 ]
               }
             },
-            "label": "$\\sigma(x)$"
+            "label": "sigmoid"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        }
       },
       "body": [
-        "A program looks at an email and gives a score: is it spam? The score can be any number, such as $4$ or $-3$. But we want a chance, from $0$ to $1$.",
-        "This curve squashes all numbers into this small space. Move the ball. Large scores come close to $1$, scores far below zero come close to $0$."
+        "A program gives each email a score for spam. The score can be any number, such as $4$ or $-3$. But we want a probability, from $0$ to $1$.",
+        "The function in the picture turns the score into a probability. Move the ball: large scores give a height close to $1$, and scores far below zero give one close to $0$.",
+        "This function is called the **sigmoid**."
       ]
     },
     {
       "id": "step.formula",
       "type": "story",
-      "prompt": "How it is made",
+      "prompt": "The formula of the sigmoid",
       "visual": {
         "kind": "function-graph",
-        "altText": "The same curve: almost 0 on the left, one half at x = 0, almost 1 on the right.",
+        "altText": "The curve of the sigmoid. On the left, it is almost at the height 0. At x = 0, it is at one half, and on the right, it is almost at 1.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -6,
-          "max": 6
-        },
-        "y": {
-          "min": 0,
-          "max": 1
-        },
         "functions": [
           {
             "expression": {
@@ -329,11 +321,20 @@
             },
             "label": "$\\sigma(x)$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        }
       },
       "body": [
-        "$e^{-x}$ is always above zero. So the denominator is always larger than $1$, and the fraction lies between $0$ and $1$.",
-        "The function is called the sigmoid. Its letter is $\\sigma$, like the standard deviation. The brackets with a number show that the function is meant.",
+        "The sigmoid is written $\\sigma(x)$. Without brackets, the same letter usually means the standard deviation.",
+        "$e^{-x}$ is always above zero, so the denominator is always larger than $1$. That is why the result is always above $0$ and below $1$.",
         "Read it aloud: sigma of x equals one over one plus e to the power of negative x."
       ],
       "latex": "\\sigma(x) = \\frac{1}{1 + e^{-x}}"
@@ -341,22 +342,46 @@
     {
       "id": "step.two-places",
       "type": "story",
-      "prompt": "Two places",
+      "prompt": "Calculating the sigmoid",
       "visual": {
-        "kind": "function-graph",
-        "altText": "The curve again. At x = 0 its height is 0.5, at x = 2 it is about 0.88.",
-        "interactive": false,
+        "kind": "function-machine",
+        "altText": "Three functions, one below the other. The score 2 goes in. The first function is e to the power of negative x, which gives about 0.14. The second one adds 1, which gives 1.14. The third one divides 1 by this, which gives about 0.88.",
+        "interactive": true,
         "variable": "x",
-        "x": {
-          "min": -6,
-          "max": 6
-        },
-        "y": {
-          "min": 0,
-          "max": 1
-        },
-        "functions": [
+        "input": 2,
+        "machines": [
           {
+            "label": "$e^{-x}$",
+            "expression": {
+              "op": "exp",
+              "arg": {
+                "op": "neg",
+                "arg": {
+                  "op": "var",
+                  "name": "x"
+                }
+              }
+            }
+          },
+          {
+            "label": "$1 + x$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "label": "$\\frac{1}{x}$",
             "expression": {
               "op": "div",
               "left": {
@@ -365,33 +390,17 @@
                 "den": 1
               },
               "right": {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "rat",
-                    "num": 1,
-                    "den": 1
-                  },
-                  {
-                    "op": "exp",
-                    "arg": {
-                      "op": "neg",
-                      "arg": {
-                        "op": "var",
-                        "name": "x"
-                      }
-                    }
-                  }
-                ]
+                "op": "var",
+                "name": "x"
               }
-            },
-            "label": "$\\sigma(x)$"
+            }
           }
         ]
       },
       "body": [
-        "At $x = 0$: $e^0$ is $1$, so you get $\\frac{1}{1 + 1}$. That is $0.5$, as likely as not.",
-        "At $x = 2$: a calculator says that $e^{-2}$ is about $0.14$. So you get $\\frac{1}{1.14}$, about $0.88$."
+        "The picture shows the calculation for $x = 2$. A calculator gives about $0.14$ for $e^{-2}$. Then add $1$, and divide $1$ by the result. So $\\sigma(2)$ is about $0.88$.",
+        "For $x = 0$, you need no calculator, because $e^0$ is $1$. The result is $0.5$.",
+        "Try larger scores: $e^{-x}$ becomes smaller, so the result comes closer to $1$."
       ],
       "latex": "\\sigma(0) = \\frac{1}{1 + 1} = 0.5"
     },
@@ -399,17 +408,6 @@
       "id": "step.from-four",
       "type": "fill-number",
       "prompt": "For some score $x$, a calculator says that $e^{-x}$ is $4$. What is $\\sigma(x)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 2,
@@ -424,9 +422,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.25$ is $\\frac{1}{4}$.",
-            "misconception": "You may have forgotten the $1$ in the denominator.",
-            "hint": "What is added to $e^{-x}$?"
+            "explanation": "$0.25$ is $\\frac{1}{4}$. The $1$ in the denominator is missing.",
+            "hint": "What is added to $e^{-x}$ in the formula?"
           }
         },
         {
@@ -436,8 +433,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.8$ is $\\frac{4}{5}$.",
-            "misconception": "You may have put $e^{-x}$ in the numerator.",
+            "explanation": "$0.8$ is $\\frac{4}{5}$, with $e^{-x}$ in the numerator.",
             "hint": "What is the numerator in the formula?"
           }
         },
@@ -448,16 +444,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is the denominator.",
-            "misconception": "You may have stopped too early.",
-            "hint": "The result is a chance. Can it be above $1$?"
+            "explanation": "$5$ is only the denominator, $1 + 4$. The sigmoid is never above $1$.",
+            "hint": "Which fraction has this denominator?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the value of the sigmoid.",
-        "misconception": "It is easy to forget a part of the formula.",
-        "hint": "Put $4$ in the place of $e^{-x}$. First work out the denominator."
+        "explanation": "This is not the value of the sigmoid.",
+        "hint": "Substitute $4$ for $e^{-x}$, and calculate the denominator first."
       },
       "check": {
         "kind": "numeric",
@@ -490,7 +484,7 @@
           "den": 10
         }
       },
-      "whyCorrect": "The denominator is $1 + 4 = 5$, and $\\frac{1}{5}$ is $0.2$. The score itself is below zero, about $-1.4$."
+      "whyCorrect": "The denominator is $1 + 4 = 5$, so $\\sigma(x) = \\frac{1}{5} = 0.2$. This is less than one half, so the score is negative. It is about $-1.4$."
     },
     {
       "id": "step.far-left",
@@ -498,17 +492,8 @@
       "prompt": "What is $\\sigma(-50)$?",
       "visual": {
         "kind": "function-graph",
-        "altText": "The curve from x = minus 6 to 6: almost 0 on the left, one half at x = 0, almost 1 on the right.",
+        "altText": "The curve of the sigmoid from x = minus 6 to x = 6. On the left, it comes close to the height 0. It rises through one half at x = 0, and on the right, it comes close to 1.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -6,
-          "max": 6
-        },
-        "y": {
-          "min": 0,
-          "max": 1
-        },
         "functions": [
           {
             "expression": {
@@ -541,7 +526,16 @@
             },
             "label": "$\\sigma(x)$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        }
       },
       "choices": [
         {
@@ -549,14 +543,13 @@
           "label": "Exactly $0$",
           "correct": false,
           "feedback": {
-            "explanation": "It is extremely close to $0$, but never there.",
-            "misconception": "You may have thought that the curve reaches the height $0$.",
-            "hint": "Can one divided by a number ever be exactly $0$?"
+            "explanation": "A fraction is $0$ only if its numerator is $0$. Here the numerator is $1$.",
+            "hint": "What do you get when you divide $1$ by a very large number?"
           }
         },
         {
           "id": "right",
-          "label": "A tiny bit above $0$",
+          "label": "A little above $0$",
           "correct": true
         },
         {
@@ -564,19 +557,17 @@
           "label": "Below $0$",
           "correct": false,
           "feedback": {
-            "explanation": "The denominator is above zero, so the result is too.",
-            "misconception": "You may have thought that a score below zero gives a result below zero.",
-            "hint": "What are the smallest and the largest results of this function?"
+            "explanation": "The score is negative, but the numerator and the denominator are both positive. So the result is positive too.",
+            "hint": "Between which two numbers are all values of the sigmoid?"
           }
         },
         {
           "id": "half",
-          "label": "Very close to one half",
+          "label": "Close to one half",
           "correct": false,
           "feedback": {
-            "explanation": "Only scores near $0$ give about one half.",
-            "misconception": "You may have thought of the middle of the curve.",
-            "hint": "Where on the curve does $-50$ lie?"
+            "explanation": "Only scores near $0$ give about one half, and $-50$ is far from $0$.",
+            "hint": "How high is the curve at the left end of the picture?"
           }
         }
       ],
@@ -584,25 +575,16 @@
         "kind": "conceptual",
         "rationale": "The question asks how the curve behaves far to the left. Nobody works out a number."
       },
-      "whyCorrect": "$-(-50)$ is $50$, so the denominator is $1 + e^{50}$. That is gigantic. One divided by it is almost $0$, but still above it."
+      "whyCorrect": "Here $-x$ is $50$, so the denominator is $1 + e^{50}$, a number with $22$ digits. If you divide $1$ by it, the result is almost $0$, but still above it."
     },
     {
       "id": "step.mirror",
       "type": "story",
-      "prompt": "Yes and no together",
+      "prompt": "The probability of “no”",
       "visual": {
         "kind": "function-graph",
-        "altText": "The curve again. At x = 2 its height is about 0.88, at x = minus 2 it is about 0.12.",
+        "altText": "The curve of the sigmoid with two dots. At x = minus 2, the height is about 0.12, and at x = 2, it is about 0.88.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -6,
-          "max": 6
-        },
-        "y": {
-          "min": 0,
-          "max": 1
-        },
         "functions": [
           {
             "expression": {
@@ -635,29 +617,38 @@
             },
             "label": "$\\sigma(x)$"
           }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        },
+        "points": [
+          {
+            "x": -2,
+            "y": 0.119
+          },
+          {
+            "x": 2,
+            "y": 0.881
+          }
         ]
       },
       "body": [
-        "Give the picture half a turn, and the curve looks the same. At $2$ it is about $0.88$, and at $-2$ about $0.12$. Together they are $1$.",
-        "That fits: if $\\sigma(x)$ is the chance of “yes”, then $\\sigma(-x)$ is the chance of “no”."
+        "The two dots are at the scores $2$ and $-2$. Their heights are about $0.88$ and $0.12$, which add up to $1$. This is true for every pair of scores $x$ and $-x$.",
+        "So if $\\sigma(x)$ is the probability of “yes”, then $\\sigma(-x)$ is the probability of “no”.",
+        "Read it aloud: sigma of negative x equals one minus sigma of x."
       ],
       "latex": "\\sigma(-x) = 1 - \\sigma(x)"
     },
     {
       "id": "step.other-side",
       "type": "fill-number",
-      "prompt": "Use only this number: $\\sigma(3)$ is about $0.95$. What is $\\sigma(-3)$, about?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "$\\sigma(3)$ is about $0.95$. Use this number to find $\\sigma(-3)$. About how large is it?",
       "answer": {
         "op": "rat",
         "num": 5,
@@ -672,9 +663,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "A sigmoid never goes below zero.",
-            "misconception": "You may have taken the minus sign outside.",
-            "hint": "Both chances together make $1$."
+            "explanation": "The minus sign belongs to the score. The sigmoid itself is never negative.",
+            "hint": "What is the sum of $\\sigma(3)$ and $\\sigma(-3)$?"
           }
         },
         {
@@ -684,9 +674,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "Then the curve would have the same height on both sides.",
-            "misconception": "You may have ignored the minus sign.",
-            "hint": "Is the curve high or low at $-3$?"
+            "explanation": "$0.95$ is the height at $3$. At $-3$, the curve is much lower.",
+            "hint": "What is the sum of the two heights?"
           }
         },
         {
@@ -696,16 +685,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.5$ is the height in the middle, at $0$.",
-            "misconception": "You may have worked out $1 - 0.95$ and put the point in the wrong place.",
-            "hint": "What is still missing from $0.95$ to $1$?"
+            "explanation": "$0.5$ is the height at $0$. Also, $0.95 + 0.5$ is more than $1$.",
+            "hint": "How much is missing from $0.95$ to $1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the height at $-3$.",
-        "misconception": "It is easy to mix up the two sides of the curve.",
-        "hint": "At $3$ and at $-3$, the two heights together make $1$."
+        "explanation": "This is not the height at $-3$.",
+        "hint": "The heights at $3$ and at $-3$ add up to $1$."
       },
       "check": {
         "kind": "numeric",
@@ -728,15 +715,15 @@
           "den": 100
         }
       },
-      "whyCorrect": "$1 - 0.95$ is $0.05$."
+      "whyCorrect": "$\\sigma(-3)$ is $1 - \\sigma(3)$, so it is about $1 - 0.95 = 0.05$."
     },
     {
       "id": "step.slope",
       "type": "story",
-      "prompt": "Steep in the middle, flat far out",
+      "prompt": "The slope of the sigmoid",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "The curve with a ball at x = 0. The tangent there climbs one quarter for one step to the right.",
+        "altText": "The curve of the sigmoid with a ball at x = 0 and the tangent there. With one step to the right, the tangent rises by one quarter.",
         "interactive": true,
         "expression": {
           "op": "div",
@@ -778,27 +765,16 @@
         }
       },
       "body": [
-        "Move the ball. In the middle the slope is largest: $0.25$. Far out, the curve is almost flat.",
-        "You can get the slope from the height alone: multiply the height by what is missing to $1$. In the middle that is $0.5 \\cdot 0.5$. The chain rule gives this. You do not need to work it out here.",
-        "In a chain, slopes are multiplied. If this one is almost $0$, the slopes for the weights in earlier layers are almost $0$ too. Then these weights hardly move."
+        "Move the ball. The slope is largest in the middle, where it is $0.25$. Far from the middle, the curve is almost flat.",
+        "To calculate the slope, multiply the height by $1$ minus the height. In the middle, this is $0.5 \\cdot 0.5 = 0.25$. This follows from the chain rule.",
+        "In the backward pass, this slope is a factor. If it is almost $0$, training hardly changes the weights before the sigmoid."
       ],
       "latex": "\\sigma'(x) = \\sigma(x) \\cdot (1 - \\sigma(x))"
     },
     {
       "id": "step.slope-eight",
       "type": "fill-number",
-      "prompt": "At some place $x$ the height is $\\sigma(x) = 0.8$. What is the slope of the sigmoid there?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "At a certain $x$, the height of the sigmoid is $\\sigma(x) = 0.8$. What is its slope there?",
       "answer": {
         "op": "rat",
         "num": 16,
@@ -813,9 +789,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.64$ is $0.8 \\cdot 0.8$.",
-            "misconception": "You may have multiplied the height by itself.",
-            "hint": "The second factor is what is missing to $1$."
+            "explanation": "$0.64$ is $0.8 \\cdot 0.8$, the height times itself.",
+            "hint": "What is the second factor in the formula?"
           }
         },
         {
@@ -825,9 +800,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.2$ is what is missing to $1$.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Which two numbers are multiplied?"
+            "explanation": "$0.2$ is only the second factor, $1 - 0.8$.",
+            "hint": "What do you multiply it by?"
           }
         },
         {
@@ -837,9 +811,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "The curve climbs everywhere, so its slope is above zero.",
-            "misconception": "You may have worked out $0.8 - 1$.",
-            "hint": "What is missing from $0.8$ to $1$? Multiply it by $0.8$."
+            "explanation": "If you use $0.8 - 1$ as the second factor, you get $-0.16$. But the curve rises everywhere, so its slope is positive.",
+            "hint": "What is $1 - 0.8$?"
           }
         },
         {
@@ -849,16 +822,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is $0.8 + 0.2$.",
-            "misconception": "You may have added.",
-            "hint": "The two numbers are multiplied."
+            "explanation": "$1$ is the sum of the two factors, $0.8 + 0.2$.",
+            "hint": "Which calculation does the formula use, a sum or a product?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at this place.",
-        "misconception": "It is easy to mix up the height and the slope.",
-        "hint": "What is missing from $0.8$ to $1$? Multiply it by $0.8$."
+        "explanation": "This is not the slope at this point.",
+        "hint": "Calculate $1 - 0.8$ first."
       },
       "check": {
         "kind": "numeric",
@@ -891,25 +862,16 @@
           "den": 100
         }
       },
-      "whyCorrect": "From $0.8$ to $1$, $0.2$ is missing. $0.8 \\cdot 0.2$ is $0.16$."
+      "whyCorrect": "The slope is $0.8 \\cdot (1 - 0.8) = 0.8 \\cdot 0.2 = 0.16$."
     },
     {
       "id": "step.threshold",
       "type": "mcq",
-      "prompt": "A program says “spam” when $\\sigma(x)$ is at least $0.5$. For which scores $x$ does it say “spam”?",
+      "prompt": "A program marks an email as spam if $\\sigma(x)$ is at least $0.5$. For which scores $x$ does this happen?",
       "visual": {
         "kind": "function-graph",
-        "altText": "The curve: almost 0 on the left, one half at x = 0, almost 1 on the right.",
+        "altText": "The curve of the sigmoid. On the left, it is almost at the height 0. At x = 0, it is at one half, and on the right, it is almost at 1.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -6,
-          "max": 6
-        },
-        "y": {
-          "min": 0,
-          "max": 1
-        },
         "functions": [
           {
             "expression": {
@@ -942,7 +904,16 @@
             },
             "label": "$\\sigma(x)$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -6,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 1
+        }
       },
       "choices": [
         {
@@ -950,9 +921,8 @@
           "label": "$x \\ge 0.5$",
           "correct": false,
           "feedback": {
-            "explanation": "$0.5$ is the height of the curve, not the score.",
-            "misconception": "You may have mixed up the score and the chance.",
-            "hint": "At which score does the curve have the height $0.5$?"
+            "explanation": "$0.5$ is the height, not the score. At the score $0.5$, the curve is already higher.",
+            "hint": "At which score is the height exactly $0.5$?"
           }
         },
         {
@@ -960,9 +930,8 @@
           "label": "$x \\ge 1$",
           "correct": false,
           "feedback": {
-            "explanation": "At $1$ the curve is already higher than $0.5$.",
-            "misconception": "You may have thought that $1$ means “surely”.",
-            "hint": "At which score does the curve have the height $0.5$?"
+            "explanation": "At the score $1$, the height is about $0.73$. So some smaller scores are enough too.",
+            "hint": "At which score is the height exactly $0.5$?"
           }
         },
         {
@@ -975,9 +944,8 @@
           "label": "$x \\le 0$",
           "correct": false,
           "feedback": {
-            "explanation": "There the curve is at $0.5$ or lower.",
-            "misconception": "You may have turned the sign around.",
-            "hint": "On which side is the curve high?"
+            "explanation": "To the left of $0$, the curve is lower than $0.5$.",
+            "hint": "On which side of $0$ is the curve higher?"
           }
         }
       ],
@@ -985,7 +953,7 @@
         "kind": "conceptual",
         "rationale": "The answer is read from the curve. Nothing is calculated."
       },
-      "whyCorrect": "At the score $0$ the height is exactly $0.5$, and to the right it only climbs. So all scores from $0$ on count as spam."
+      "whyCorrect": "At $x = 0$, the height is exactly $0.5$, and to the right the curve rises. So $0$ and every positive score give at least $0.5$."
     }
   ]
 }

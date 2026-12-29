@@ -143,7 +143,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\sigma(x) = \\frac{1}{1 + e^{-x}}$ turns any number into one between $0$ and $1$. At $0$ it is one half. $\\sigma(-x) = 1 - \\sigma(x)$. Its slope is $\\sigma'(x) = \\sigma(x) \\cdot (1 - \\sigma(x))$: at most $0.25$, and almost $0$ far out. The score before a sigmoid is also called a logit."
+          "text": "$\\sigma(x) = \\frac{1}{1 + e^{-x}}$ turns any number into one between $0$ and $1$. At $x = 0$, it is one half. The values at $x$ and at $-x$ add up to $1$, so $\\sigma(-x) = 1 - \\sigma(x)$. The slope is $\\sigma'(x) = \\sigma(x) \\cdot (1 - \\sigma(x))$. It is at most $0.25$, and almost $0$ far from the middle."
         }
       ]
     },
@@ -157,7 +157,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Layers that only multiply and add melt into one: $3(2x + 1) - 2 = 6x + 1$. An activation function between them, such as ReLU or the sigmoid, prevents that. With bends, a network can follow curves. Without them it can only draw straight lines, however many layers it has."
+          "text": "Layers that only multiply by weights and add biases are linear, and one layer can replace two of them: $3(2x + 1) - 2 = 6x + 1$. An activation function between the layers, such as ReLU, the sigmoid or tanh, is not linear. With it, the graph of a network can follow curves. Without it, the graph is a straight line, however many layers there are."
         }
       ]
     },
@@ -173,7 +173,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A small network: $h = \\max(0, Wx + b)$, and then the output from $h$ with its own weights and bias. $W$ has one row for each hidden neuron and one column for each input. ReLU works on each entry alone. The way from the input to the output is called the forward pass."
+          "text": "The forward pass goes from the input to the output. In a small network, the hidden layer gives $h = \\max(0, Wx + b)$, and the output neuron uses $h$ with its own weights and bias. $W$ has one row for each neuron of the hidden layer and one column for each input. ReLU works on each entry alone."
         }
       ]
     },
@@ -187,7 +187,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Start with the signal $2(\\hat{y} - y)$ for the squared error, and walk back. Multiply by each weight on the way, and by the slope of ReLU: $1$ above zero, $0$ below. The slope for a weight is the signal that arrives at its neuron, times the number that goes through the weight. A neuron that is cut off gets no signal. If that happens for all examples, it is called dead."
+          "text": "The backward pass starts with the slope for the prediction, which is $2(\\hat{y} - y)$ for the squared error. On the way back, multiply by each weight on the path and by the slope of ReLU. This slope is $1$ for a positive input and $0$ for a negative one. At the end of the path, multiply by the number that the weight is multiplied by. If the input of ReLU is negative for all examples, the slopes for the weights of this neuron are $0$, and the neuron is called dead."
         }
       ]
     },
