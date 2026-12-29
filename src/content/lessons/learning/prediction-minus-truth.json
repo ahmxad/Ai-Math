@@ -334,7 +334,7 @@
       },
       "body": [
         "The chain through softmax and the logarithm looks long, but almost everything cancels. The slope for each logit is its probability minus its target.",
-        "You know these numbers from the lesson “One-hot vectors”: they say how much each word got too much or too little. The last four stories of this lesson show where the formula comes from.",
+        "You know these numbers from the lesson “One-hot vectors”: they say how much each word got too much or too little. Near the end of this lesson, you will see where the formula comes from.",
         "Read it aloud: partial L, partial s i, equals p i minus y i."
       ],
       "latex": "\\frac{\\partial L}{\\partial s_i} = p_i - y_i"
@@ -502,7 +502,7 @@
         ]
       },
       "body": [
-        "An update goes against the slope, so it changes the logits in the direction $y - p$. The logit of the right word becomes larger, and all others become smaller. Of the wrong words, the most likely one changes the most.",
+        "Suppose again that an update changes the logits directly. It goes against the slope, so in the direction $y - p$. The logit of the right word becomes larger, and all others become smaller. Of the wrong words, the most likely one changes the most.",
         "All changes together make $0$: the right word goes up by as much as the others go down together.",
         "In a network, the logits are calculated from weights. So the backward pass goes on to these weights."
       ]
@@ -757,7 +757,7 @@
         ]
       },
       "body": [
-        "Suppose the right word gets only the probability $p = 0.02$. When its own logit grows, $p$ has the slope $0.02 \\cdot 0.98 = 0.0196$, as for the sigmoid. So $p$ changes very slowly.",
+        "Suppose the right word gets only the probability $p = 0.02$. If only its own logit grows, softmax works like the sigmoid: the slope of $p$ is $p \\cdot (1 - p)$. Here, this is $0.02 \\cdot 0.98 = 0.0196$, so $p$ changes very slowly.",
         "The squared error $(p - 1)^2$ has the slope $2 \\cdot (0.02 - 1) = -1.96$. With the chain rule, the slope for the logit is $-1.96 \\cdot 0.0196$, only about $-0.04$.",
         "But $-\\log p$ has the slope $-\\frac{1}{0.02} = -50$, and $-50 \\cdot 0.0196 = -0.98$. So the model learns much faster. The bars show the size of both slopes."
       ]

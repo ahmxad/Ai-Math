@@ -45,9 +45,17 @@ export function gradePair(step: MatchPairsStep, leftPairId: string, rightPairId:
   return wrong(known?.feedback ?? step.fallbackFeedback);
 }
 
+/** Whether a number is a target such as 1/3, typed with only two or more of its decimals: 0.33 or 0.333. */
+function isShortened(value: number, target: number): boolean {
+  const places = String(value).split('.')[1]?.length ?? 0;
+  return places >= 2 && Math.abs(value - target) < 10 ** -places - 1e-9;
+}
+
 export function gradeNumber(step: FillNumberStep, value: number): Grade {
   if (isClose(value, evaluate(step.answer), step.tolerance)) return RIGHT;
-  const known = step.mistakes.find(mistake => isClose(value, evaluate(mistake.value)));
+  const known =
+    step.mistakes.find(mistake => isClose(value, evaluate(mistake.value))) ??
+    (step.notation === 'decimal' ? step.mistakes.find(mistake => isShortened(value, evaluate(mistake.value))) : undefined);
   return wrong(known?.feedback ?? step.fallbackFeedback);
 }
 
