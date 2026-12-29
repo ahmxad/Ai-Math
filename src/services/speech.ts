@@ -32,7 +32,7 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\notin': 'is not in',
   '\\top': 'transposed',
   '\\mid': 'given',
-  '\\sim': 'is drawn from',
+  '\\sim': 'is sampled from',
   '\\infty': 'infinity',
   '\\leftarrow': 'becomes',
   '\\coloneqq': 'is defined as',
@@ -239,7 +239,7 @@ export function speak(latex: string): string {
           if (tokens[at] === '_') {
             at++;
             const drawn = argument().replaceAll('the point', 'the pair');
-            words.push(drawn.includes('is drawn from') ? `, where ${drawn},` : `over ${drawn},`);
+            words.push(drawn.includes('is sampled from') ? `, where ${drawn},` : `over ${drawn},`);
           }
           words.push('of');
           at++;

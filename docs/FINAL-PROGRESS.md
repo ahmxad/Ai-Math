@@ -45,7 +45,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 2 | `tables` | Matrices | 6 | done | done | done | open |
 | 2 | `table-tricks` | Transpose and sets | 5 | done | done | done | open |
 | 3 | `chances` | Probability | 6 | done | done | done | open |
-| 3 | `middle-and-spread` | Mean and variance | 6 | open | open | open | open |
+| 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | open |
 | 3 | `bell-and-surprise` | The normal distribution | 4 | open | open | open | open |
 | 4 | `slope-of-a-curve` | Derivatives | 4 | open | open | open | open |
 | 4 | `slope-rules` | Rules for derivatives | 5 | open | open | open | open |

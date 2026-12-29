@@ -4,7 +4,7 @@
   "nodeId": "node.balance-point",
   "metadata": {
     "title": "The mean",
-    "summary": "The mean is where the numbers are in balance.",
+    "summary": "The mean is the sum of all numbers divided by how many there are, and the numbers are in balance around it.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,11 +13,11 @@
   "objectives": [
     {
       "id": "objective.balance-point-1",
-      "statement": "Work out the mean $\\mu$ of a list"
+      "statement": "Calculate the mean $\\mu$ of a list"
     },
     {
       "id": "objective.balance-point-2",
-      "statement": "Say why the distances to the mean cancel"
+      "statement": "Explain why the differences from the mean add up to zero"
     },
     {
       "id": "objective.balance-point-3",
@@ -41,7 +41,7 @@
   "aiApplications": [
     {
       "title": "Data around zero",
-      "explanation": "Before training, programs often subtract the mean from the input data. Then the numbers lie around zero, and training mostly works better.",
+      "explanation": "Before training, programs often subtract the mean from the input data. Then the numbers lie around zero, and training usually works better.",
       "example": "A photo has a brightness from $0$ to $255$ for each point. The program subtracts the mean brightness of all training photos."
     }
   ],
@@ -166,10 +166,10 @@
     {
       "id": "step.board",
       "type": "story",
-      "prompt": "A board in balance",
+      "prompt": "Numbers in balance",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots sit on 2, 3 and 7. A fourth dot, labelled balance, sits on 4.",
+        "altText": "A number line from 0 to 10. Three weights are dots at 2, 3 and 7. A fourth dot, labelled balance, is at 4.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -193,8 +193,8 @@
         ]
       },
       "body": [
-        "Think of the line as a light board. Put one equal weight on $2$, on $3$ and on $7$. Where must you hold the board so that it stays level?",
-        "At $4$. The weights on the left are $2$ steps and $1$ step away. The weight on the right is $3$ steps away. Both sides are equal: $2 + 1 = 3$."
+        "Think of the line as a thin board, with one equal weight on $2$, one on $3$ and one on $7$. Where must you hold the board so that it stays level?",
+        "At $4$. On the left, the weights are $2$ steps and $1$ step away from it. On the right, one weight is $3$ steps away. Both sides are equal: $2 + 1 = 3$."
       ]
     },
     {
@@ -203,7 +203,7 @@
       "prompt": "The mean",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots sit on 2, 3 and 7. A fourth dot, labelled mu, sits on 4.",
+        "altText": "A number line from 0 to 10. Dots are at 2, 3 and 7. A fourth dot, labelled mu, is at 4.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -227,9 +227,9 @@
         ]
       },
       "body": [
-        "You know this number: it is the average. Add everything up, and divide by how many numbers there are. Here it is $\\frac{12}{3}$, so $4$.",
-        "Papers call it the mean, and write it with the Greek letter mu, spoken “mew”.",
-        "$n$ is how many numbers there are. The fraction in front means: divide the sum by $n$."
+        "You know this number as the average. Add all numbers, and divide by how many there are: $\\frac{12}{3} = 4$.",
+        "Papers call the average the **mean**, and write it with the Greek letter $\\mu$, spoken “mew”.",
+        "In the formula, $n$ is how many numbers there are, and $\\frac{1}{n}$ divides the sum by $n$. Read it aloud: mu equals one over n, times the sum of all x i."
       ],
       "latex": "\\mu = \\frac{1}{n} \\sum_{i=1}^{n} x_i"
     },
@@ -239,7 +239,7 @@
       "prompt": "What is the mean $\\mu$ of the list $[-5, 1, 6, 10]$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. Dots sit on minus 5, 1, 6 and 10.",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. Dots are at minus 5, 1, 6 and 10.",
         "interactive": false,
         "range": {
           "min": -10,
@@ -275,8 +275,7 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$5.5$ is $22$ divided by $4$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-5$, you get $\\frac{22}{4} = 5.5$.",
             "hint": "What is $-5 + 1 + 6 + 10$?"
           }
         },
@@ -287,9 +286,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is the sum.",
-            "misconception": "You may have stopped too early.",
-            "hint": "How many numbers are there?"
+            "explanation": "$12$ is the sum of the four numbers.",
+            "hint": "By which number do you divide the sum?"
           }
         },
         {
@@ -299,16 +297,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$3.5$ is the middle between $1$ and $6$.",
-            "misconception": "You may have looked for the middle of the row.",
-            "hint": "Add up all numbers. Then divide by how many there are."
+            "explanation": "$3.5$ is halfway between $1$ and $6$. The other two numbers count too.",
+            "hint": "What is the sum of all four numbers?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "Here the board is not in balance.",
-        "misconception": "One number is below zero.",
-        "hint": "Add up the four numbers. Then divide by $4$."
+        "explanation": "The list is not in balance around this number.",
+        "hint": "Add the four numbers, and then divide by $4$."
       },
       "check": {
         "kind": "numeric",
@@ -351,15 +347,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The sum is $-5 + 1 + 6 + 10 = 12$. There are four numbers, and $\\frac{12}{4}$ is $3$."
+      "whyCorrect": "The sum is $-5 + 1 + 6 + 10 = 12$, and there are four numbers. So the mean is $\\frac{12}{4} = 3$."
     },
     {
       "id": "step.cancel",
       "type": "story",
-      "prompt": "The distances cancel",
+      "prompt": "Differences from the mean",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5. Dots sit on minus 2, minus 1 and 3.",
+        "altText": "A number line from minus 5 to 5. Dots are at minus 2, minus 1 and 3.",
         "interactive": false,
         "range": {
           "min": -5,
@@ -379,18 +375,18 @@
         ]
       },
       "body": [
-        "Subtract the mean $4$ from each of the numbers $2$, $3$ and $7$. You get $-2$, $-1$ and $3$. A minus means: left of the mean.",
-        "Added up, they give $0$. This is true for every list. The mean is exactly the place where left and right cancel."
+        "Subtract the mean $4$ from each of the numbers $2$, $3$ and $7$. The differences are $-2$, $-1$ and $3$. A minus sign means that the number is below the mean.",
+        "Their sum is $0$, because the numbers below and above the mean are in balance. This is true for every list."
       ],
       "latex": "\\sum_{i=1}^{n} (x_i - \\mu) = 0"
     },
     {
       "id": "step.last-distance",
       "type": "fill-number",
-      "prompt": "A list has four numbers. The first is $8$ below the mean. The next two are $1$ and $2$ above it. How far is the last one from the mean? Use a minus if it is below. On the line, the mean is at $0$.",
+      "prompt": "In a list of four numbers, the first is $8$ below the mean, and the next two are $1$ and $2$ above it. On the line, the mean is at $0$. What is the difference between the last number and the mean? Use a minus sign if the number is below it.",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. Dots labelled 1st, 2nd and 3rd sit on minus 8, on 1 and on 2.",
+        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. The first number is at minus 8, the second at 1, and the third at 2.",
         "interactive": false,
         "range": {
           "min": -10,
@@ -425,9 +421,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-8 + 1 + 2 - 5$ is $-10$, not $0$.",
-            "misconception": "You may have the right distance on the wrong side.",
-            "hint": "On which side of the mean must the last number lie?"
+            "explanation": "$-5$ is the sum of the first three differences, $-8 + 1 + 2$.",
+            "hint": "What must the sum of all four differences be?"
           }
         },
         {
@@ -437,9 +432,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-8 + 1 + 2 + 11$ is $6$, not $0$.",
-            "misconception": "You may have added $8$, $1$ and $2$.",
-            "hint": "The first is below the mean, the next two are above it."
+            "explanation": "If you overlook that the first number is below the mean, you get $8 + 1 + 2 = 11$.",
+            "hint": "What are the first three differences, with their signs?"
           }
         },
         {
@@ -449,16 +443,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-8 + 1 + 2 + 8$ is $3$, not $0$.",
-            "misconception": "You may have balanced only the first number.",
-            "hint": "The second and the third number already do a part of this."
+            "explanation": "$8$ cancels only the first difference. The sum of all four is then $3$, not $0$.",
+            "hint": "How much do the second and the third number already cancel?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this number, the four distances do not cancel.",
-        "misconception": "The signs are easy to lose here.",
-        "hint": "What must you add to $-8 + 1 + 2$ to get $0$?"
+        "explanation": "With this number, the four differences do not add up to $0$.",
+        "hint": "What is $-8 + 1 + 2$?"
       },
       "check": {
         "kind": "numeric",
@@ -496,15 +488,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The four distances make $0$ together. $-8 + 1 + 2$ is $-5$, so the last one must be $5$."
+      "whyCorrect": "The first three differences add up to $-8 + 1 + 2 = -5$. All four must add up to $0$, so the last one is $5$."
     },
     {
       "id": "step.far",
       "type": "story",
-      "prompt": "One number far away",
+      "prompt": "A number far from the others",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 40, with a mark at every fourth step and a number at every twentieth. Dots sit on 1, 2, 3 and 34. A fifth dot, labelled mu, sits on 10.",
+        "altText": "A number line from 0 to 40, with a mark at every fourth step and a number at every twentieth. Dots are at 1, 2, 3 and 34. A fifth dot, labelled mu, is at 10.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -531,17 +523,17 @@
         ]
       },
       "body": [
-        "The numbers are $1$, $2$, $3$ and $34$. Their mean is $\\frac{40}{4}$, so $10$. But no number is close to $10$.",
-        "One number far away pulls the mean towards itself. So the mean does not have to be a typical number."
+        "The numbers $1$, $2$, $3$ and $34$ have the mean $\\frac{40}{4} = 10$, but none of them is close to $10$.",
+        "One number far away pulls the mean towards itself. So the mean does not have to be a typical number of the list."
       ]
     },
     {
       "id": "step.sixth",
       "type": "fill-number",
-      "prompt": "The mean of five numbers is $6$. Then a sixth number comes: $18$. What is the new mean?",
+      "prompt": "The mean of five numbers is $6$. Then the list gets a sixth number, $18$. What is the new mean?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. A dot labelled old sits on 6 and a dot labelled new number sits on 18.",
+        "altText": "A number line from 0 to 20, with a number at every second step. The old mean is at 6, and the new number is at 18.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -551,7 +543,7 @@
         "marks": [
           {
             "value": 6,
-            "label": "old"
+            "label": "old mean"
           },
           {
             "value": 18,
@@ -573,8 +565,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is the middle between $6$ and $18$.",
-            "misconception": "You may have given the new number as much weight as all five others together.",
+            "explanation": "$12$ is halfway between $6$ and $18$. But $6$ is the mean of five numbers, and $18$ is only one.",
             "hint": "What is the sum of the first five numbers?"
           }
         },
@@ -585,8 +576,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The new number is larger than the mean, so it pulls the mean up.",
-            "misconception": "You may have thought that one number changes nothing.",
+            "explanation": "$6$ is the old mean. The new number is above it, so the mean becomes larger.",
             "hint": "What is the sum of all six numbers?"
           }
         },
@@ -597,16 +587,14 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$9.6$ is $48$ divided by $5$.",
-            "misconception": "You may have forgotten to count the new number.",
+            "explanation": "If you divide the new sum, $48$, by $5$, you get $9.6$.",
             "hint": "How many numbers are there now?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the mean of all six numbers.",
-        "misconception": "You do not know the five numbers, but you know their sum.",
-        "hint": "Five numbers with the mean $6$ have the sum $30$."
+        "explanation": "This is not the mean of all six numbers.",
+        "hint": "Five numbers have the mean $6$. What is their sum?"
       },
       "check": {
         "kind": "numeric",
@@ -649,15 +637,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The first five numbers make $5 \\cdot 6 = 30$ together. With $18$ it is $48$, and $\\frac{48}{6}$ is $8$."
+      "whyCorrect": "The first five numbers have the sum $5 \\cdot 6 = 30$. With $18$, the sum is $48$, and there are six numbers. So the new mean is $\\frac{48}{6} = 8$."
     },
     {
       "id": "step.move-all",
       "type": "story",
-      "prompt": "Move or stretch all numbers",
+      "prompt": "Changing all numbers",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. Dots sit on 4, 6 and 14. A fourth dot, labelled new mean, sits on 8.",
+        "altText": "A number line from 0 to 20, with a number at every second step. Dots are at 4, 6 and 14. A fourth dot, labelled new mean, is at 8.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -681,25 +669,14 @@
         ]
       },
       "body": [
-        "Add $3$ to every number of a list. Then the mean also moves by $3$. $[2, 3, 7]$ has the mean $4$, and $[5, 6, 10]$ has the mean $7$.",
-        "Double every number. Then the mean doubles too. $[4, 6, 14]$ has the mean $8$."
+        "The list $[2, 3, 7]$ has the mean $4$. Add $3$ to every number, and the mean also grows by $3$: $[5, 6, 10]$ has the mean $7$.",
+        "Double every number instead, and the mean doubles too: $[4, 6, 14]$ has the mean $8$. The picture shows this list."
       ]
     },
     {
       "id": "step.double-plus",
       "type": "fill-number",
       "prompt": "A list has the mean $4$. Every number is doubled, and then $1$ is added to it. What is the mean of the new list?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 9,
@@ -713,9 +690,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is the mean after doubling.",
-            "misconception": "You may have forgotten the $1$.",
-            "hint": "What happens to the mean when every number grows by $1$?"
+            "explanation": "$8$ is the mean after doubling. The $1$ is still missing.",
+            "hint": "What happens to the mean when $1$ is added to every number?"
           }
         },
         {
@@ -725,8 +701,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is $4 + 1$.",
-            "misconception": "You may have forgotten to double.",
+            "explanation": "$5$ is $4 + 1$, without the doubling.",
             "hint": "What happens to the mean when every number is doubled?"
           }
         },
@@ -737,16 +712,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is $2 \\cdot (4 + 1)$.",
-            "misconception": "You may have added $1$ first.",
-            "hint": "First every number is doubled. Only then comes the $1$."
+            "explanation": "If you add $1$ first and then double, you get $2 \\cdot (4 + 1) = 10$.",
+            "hint": "Which of the two happens to every number first?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new mean.",
-        "misconception": "Two things happen, one after the other.",
-        "hint": "Do to the mean what happens to every number."
+        "explanation": "This is not the new mean.",
+        "hint": "Do the same with the mean as with every number, in the same order."
       },
       "check": {
         "kind": "numeric",
@@ -781,15 +754,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The mean goes the same way as the numbers: $2 \\cdot 4 = 8$, and $8 + 1 = 9$."
+      "whyCorrect": "Doubling every number doubles the mean: $2 \\cdot 4 = 8$. Adding $1$ to every number adds $1$ to the mean: $8 + 1 = 9$."
     },
     {
       "id": "step.centre",
       "type": "story",
-      "prompt": "Mean zero",
+      "prompt": "A list with the mean zero",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5. Dots sit on minus 2, minus 1 and 3. A fourth dot, labelled new mean, sits on 0.",
+        "altText": "A number line from minus 5 to 5. Dots are at minus 2, minus 1 and 3. A fourth dot, labelled new mean, is at 0.",
         "interactive": false,
         "range": {
           "min": -5,
@@ -813,8 +786,8 @@
         ]
       },
       "body": [
-        "Subtract the mean from every number. Then the new mean is $0$. The list is now centred: it lies around zero.",
-        "$[2, 3, 7]$ becomes $[-2, -1, 3]$. The distances between the numbers stay the same."
+        "Subtract the mean from every number, and the new mean is $0$. The list then lies around zero, and it is called centred.",
+        "So $[2, 3, 7]$ with the mean $4$ becomes $[-2, -1, 3]$. The distances between the numbers stay the same."
       ],
       "latex": "[2, 3, 7] - [4, 4, 4] = [-2, -1, 3]"
     },
@@ -824,7 +797,7 @@
       "prompt": "Which list do you get when you centre $[1, 5, 12]$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. Dots sit on 1, 5 and 12.",
+        "altText": "A number line from 0 to 20, with a number at every second step. Dots are at 1, 5 and 12.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -920,9 +893,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here $12$ was subtracted. The new mean is $-6$.",
-            "misconception": "You may have moved the largest number to zero.",
-            "hint": "Which number do you subtract from each one?"
+            "explanation": "Here $12$ was subtracted, the largest number. The new mean is $-6$, not $0$.",
+            "hint": "What is the mean of $1$, $5$ and $12$?"
           }
         },
         {
@@ -1001,8 +973,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here $5$ was subtracted. The new mean is $1$.",
-            "misconception": "You may have taken the number in the middle as the mean.",
+            "explanation": "Here $5$ was subtracted, the number in the middle. The new mean is $1$, not $0$.",
             "hint": "What is $1 + 5 + 12$, divided by $3$?"
           }
         },
@@ -1082,8 +1053,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "These are distances without direction. Their mean is $4$.",
-            "misconception": "You may have lost the minus signs.",
+            "explanation": "These are the distances from the mean, without signs. Their mean is $4$, not $0$.",
             "hint": "Which numbers are below the mean?"
           }
         },
@@ -1336,7 +1306,7 @@
           }
         }
       },
-      "whyCorrect": "The mean is $\\frac{18}{3}$, so $6$. Subtract $6$ from each number: $-5$, $-1$ and $6$. Their sum is $0$."
+      "whyCorrect": "The mean is $\\frac{18}{3} = 6$. Subtract $6$ from each number to get $-5$, $-1$ and $6$. Their sum is $0$, so the new mean is $0$."
     }
   ]
 }
