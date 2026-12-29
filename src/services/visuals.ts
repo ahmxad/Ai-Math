@@ -255,7 +255,7 @@ export function describe(visual: VisualSpec, values: Values): string {
       if (visual.texts.length > 1) {
         const chances = rows.map(([value]) => value!);
         const best = chances.indexOf(Math.max(...chances));
-        return `The largest chance: “${rowNames[best]}”, about $${formatNumber(chances[best]!)}$`;
+        return `The highest probability: “${rowNames[best]}”, about $${formatNumber(chances[best]!)}$`;
       }
       const row = (values.row ?? visual.selected?.row ?? 1) - 1;
       const column = (values.column ?? visual.selected?.column ?? 1) - 1;

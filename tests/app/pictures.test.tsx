@@ -154,11 +154,11 @@ test('the row that asks is marked in the queries, and the token that is asked in
 test('the learner can give the mini transformer another text', () => {
   const visual = { ...base, kind: 'mini-transformer', texts: [['Mia', 'calls'], ['Mia', 'calls', 'Tom']], tables: ['next'] } as const;
   dispose = render(() => <Picture visual={visual} />, document.body);
-  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The largest chance: “Tom”, about 0.85');
+  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The highest probability: “Tom”, about 0.85');
   document.querySelector<HTMLElement>('[aria-label="Text: more"]')!.click();
   flush();
   expect(document.querySelector('[data-testid=mini-text]')!.textContent).toBe('“Mia calls Tom”');
-  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The largest chance: “.”, about 0.84');
+  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The highest probability: “.”, about 0.84');
 });
 
 test('a network shows its neurons and each weight, and a graph shows the examples', () => {
