@@ -35,6 +35,8 @@ test('variables are found at any depth, once', () => {
 test('the slope of x squared is 2x', () => {
   expect(slopeAt(square, 'x', 1)).toBeCloseTo(2, 6);
   expect(slopeAt(square, 'x', -3)).toBeCloseTo(-6, 6);
+  // -1.125 is not -1.1249999, which would be shown as -1.12.
+  expect(formatNumber(slopeAt(square, 'x', -0.5625))).toBe('−1.13');
 });
 
 test('numbers are shown short, with a real minus and never as minus zero', () => {

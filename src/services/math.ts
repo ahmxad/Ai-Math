@@ -46,7 +46,8 @@ export function variablesIn(expr: Expr): string[] {
 export function slopeAt(expr: Expr, variable: string, x: number, values: Values = {}): number {
   const h = 1e-4;
   const f = (value: number) => evaluate(expr, { ...values, [variable]: value });
-  return (f(x + h) - f(x - h)) / (2 * h);
+  // Without its last digits, which are only the error of this method: −1.125 must not become −1.1249999, or it is rounded the wrong way.
+  return Number(((f(x + h) - f(x - h)) / (2 * h)).toFixed(6));
 }
 
 /** At most two decimals unless asked for more, with a real minus sign. */
