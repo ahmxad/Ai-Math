@@ -450,7 +450,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     line: 'A tiny language model that predicts the next word',
     what: 'A tiny language model. It reads the words at the top, calculates downwards, and predicts the next word at the bottom.',
     task: 'Tap “Mia” at the top to change it to “Tom”. Which word does the model predict now?',
-    use: 'Chatbots are built in the same way, but with billions of trained numbers. The $146$ numbers here were found with a search, not by training.',
+    use: 'Chatbots are built in the same way, but with billions of trained numbers. The $146$ numbers here were found with a search.',
     hint: 'Tap a word at the bottom to add it, or a word at the top to change it.',
     names: [
       { id: 'plus', name: 'Filled square', text: 'A number above zero. The larger the square, the larger the number.', look: ['area', 'series-2'] },
