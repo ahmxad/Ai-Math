@@ -48,8 +48,8 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | open |
 | 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | open |
 | 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | open |
-| 4 | `slope-rules` | Rules for derivatives | 5 | open | open | open | open |
-| 4 | `chains-of-slopes` | The chain rule | 4 | open | open | open | open |
+| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | open |
+| 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | open |
 | 4 | `back-through-a-network` | Backpropagation | 4 | open | open | open | open |
 | 4 | `the-way-down` | The gradient | 5 | open | open | open | open |
 | 5 | `being-wrong` | Predictions and loss | 4 | open | open | open | open |

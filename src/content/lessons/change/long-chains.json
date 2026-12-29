@@ -4,7 +4,7 @@
   "nodeId": "node.long-chains",
   "metadata": {
     "title": "Longer chains",
-    "summary": "The chain rule with three and more steps.",
+    "summary": "The chain rule also works for three and more functions: the slopes of all of them are multiplied.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.long-chains-1",
-      "statement": "Work out the slope of a chain with three steps"
+      "statement": "Calculate the slope of a composition of three functions"
     },
     {
       "id": "objective.long-chains-2",
-      "statement": "Read $\\frac{dy}{db} \\cdot \\frac{db}{da} \\cdot \\frac{da}{dx}$"
+      "statement": "Read $\\frac{dy}{db} \\cdot \\frac{db}{da} \\cdot \\frac{da}{dx}$ and explain what it means"
     },
     {
       "id": "objective.long-chains-3",
-      "statement": "Say what happens to slopes in a deep network"
+      "statement": "Explain what happens to the slopes in a deep network"
     }
   ],
   "introducesSymbolId": null,
@@ -45,8 +45,8 @@
   "aiApplications": [
     {
       "title": "Why deep networks were hard to train",
-      "explanation": "In a deep network, the slope for an early weight is a product of many slopes. If most of them are small, almost nothing is left. Papers call this vanishing gradients. Gradient is their word for all these slopes, and a later lesson explains it.",
-      "example": "Ten layers with the slope $0.5$ leave about $0.001$."
+      "explanation": "In a deep network, the slope for a weight in an early layer is a product of many slopes. If most of them are small, almost nothing is left of it, and training hardly changes this weight.",
+      "example": "If each of $10$ layers has the slope $0.5$, their product is about $0.001$."
     }
   ],
   "bookSectionIds": [
@@ -112,10 +112,10 @@
     {
       "id": "step.three",
       "type": "story",
-      "prompt": "Three machines",
+      "prompt": "Three functions",
       "visual": {
         "kind": "function-machine",
-        "altText": "Three rules. 1 goes in. The first rule makes 2x and gives 2. The second rule makes x + 1 and gives 3. The third rule makes x squared and gives 9.",
+        "altText": "Three functions, one below the other. The first is 2x: the input 1 gives 2. The second is x + 1 and gives 3. The third is x squared and gives 9.",
         "interactive": true,
         "variable": "x",
         "input": 1,
@@ -172,27 +172,32 @@
         ]
       },
       "body": [
-        "Now three machines follow each other. Change the input and watch all the numbers.",
-        "A small change must go through all three. So we need three slopes."
+        "Here the output of the second function is the input of a third one. Change the first input, and watch all the numbers.",
+        "A small change goes through all three functions, so the slope of the composition is a product of three slopes."
       ]
     },
     {
       "id": "step.two-passes",
       "type": "story",
-      "prompt": "First the numbers, then the slopes",
+      "prompt": "First the values, then the slopes",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two rows for the three machines, for the input 1. The upper row has the outputs 2, 3 and 9. The lower row has the slopes 2, 1 and 6.",
+        "altText": "Two rows for the functions 2x, x + 1 and x squared. The outputs are 2, 3 and 9, and the slopes are 2, 1 and 6.",
         "interactive": false,
         "matrices": [
           {
-            "label": "comes out",
+            "label": "output",
             "rows": [
               [
                 2,
                 3,
                 9
               ]
+            ],
+            "columnNames": [
+              "$2x$",
+              "$x + 1$",
+              "$x^2$"
             ]
           },
           {
@@ -203,54 +208,95 @@
                 1,
                 6
               ]
+            ],
+            "columnNames": [
+              "$2x$",
+              "$x + 1$",
+              "$x^2$"
             ]
           }
         ]
       },
       "body": [
-        "Do it in two rounds. In the first round, find all the numbers. $1$ goes in, then $2$, $3$ and $9$ come out.",
-        "In the second round, find each slope at its own input. $2x$ has the slope $2$, and $x + 1$ has the slope $1$. The square gets $3$, so its slope is $6$.",
-        "Multiply all three."
+        "First calculate all values. For the input $1$, the three outputs are $2$, $3$ and $9$.",
+        "Then find the slope of each function at its own input. $2x$ has the slope $2$, and $x + 1$ has the slope $1$. The input of $x^2$ is $3$, so its slope is $2 \\cdot 3 = 6$.",
+        "Multiply all three slopes."
       ],
       "latex": "6 \\cdot 1 \\cdot 2 = 12"
     },
     {
       "id": "step.names",
       "type": "story",
-      "prompt": "Names for the numbers in between",
+      "prompt": "Names for the values in between",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "function-machine",
+        "altText": "Three functions, one below the other. The first is a = 2x: the input 1 gives 2. The second is b = a + 1 and gives 3. The third is y = b squared and gives 9.",
         "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "variable": "x",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$a = 2x$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 2,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "label": "$b = a + 1$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$y = b^2$",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "x"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
       },
       "body": [
-        "Give each number in between a name: here $a$ and $b$. So $x$ leads to $a$, $a$ leads to $b$, and $b$ leads to $y$.",
-        "Now each slope can be named too. $\\frac{db}{da}$ says: how does $b$ react when $a$ changes?",
-        "A help to remember: each letter in a denominator comes again in the numerator of the next factor. Only $dy$ and $dx$ are left at the ends."
+        "Give each value in between a name, here $a$ and $b$. Then $a$ depends on $x$, $b$ depends on $a$, and $y$ depends on $b$.",
+        "Now each slope has a name too. For example, $\\frac{db}{da}$ says how $b$ reacts when $a$ changes.",
+        "To remember the formula, look at the letters: each denominator returns as the next numerator, until only $dx$ is left."
       ],
       "latex": "\\frac{dy}{dx} = \\frac{dy}{db} \\cdot \\frac{db}{da} \\cdot \\frac{da}{dx}"
     },
     {
       "id": "step.three-steps",
       "type": "fill-number",
-      "prompt": "A chain has three steps: $a = x^2$, then $b = 1 - a$, then $y = b^3$. What is $\\frac{dy}{dx}$ at $x = 2$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 200 to 200, with a number at every hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -200,
-          "max": 200
-        },
-        "tick": 100,
-        "marks": []
-      },
+      "prompt": "Let $a = x^2$, $b = 1 - a$ and $y = b^3$. What is $\\frac{dy}{dx}$ at $x = 2$?",
       "answer": {
         "op": "rat",
         "num": -108,
@@ -264,9 +310,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The step from $a$ to $b$ turns the direction around.",
-            "misconception": "You may have lost a minus sign.",
-            "hint": "How does $1 - a$ change when $a$ grows?"
+            "explanation": "If you overlook the minus sign in $1 - a$, you get $27 \\cdot 4 = 108$.",
+            "hint": "How does $1 - a$ change when $a$ grows by $1$?"
           }
         },
         {
@@ -276,9 +321,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$27$ is $3 \\cdot (-3)^2$, the last slope.",
-            "misconception": "You may have used only the last step.",
-            "hint": "Two more slopes belong to the chain."
+            "explanation": "$27$ is $3 \\cdot (-3)^2$, the slope of the last function alone.",
+            "hint": "What are the slopes of the other two functions?"
           }
         },
         {
@@ -288,9 +332,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the last slope was taken at the wrong number.",
-            "misconception": "You may have put $x = 2$ into $3b^2$.",
-            "hint": "Which number goes into the last step?"
+            "explanation": "If you use $2$ as the input of the last function, you get $12 \\cdot (-1) \\cdot 4 = -48$.",
+            "hint": "The input of the last function is $b$. What is its value?"
           }
         },
         {
@@ -300,16 +343,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-27$ is the output $y$.",
-            "misconception": "You may have worked out only the numbers, or forgotten the first slope.",
-            "hint": "The chain has three steps. Find three slopes."
+            "explanation": "$-27$ is the value of $y$, and also the product of only the last two slopes.",
+            "hint": "You need three slopes. What is the slope of $x^2$ at $x = 2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope of this chain.",
-        "misconception": "Go in two rounds: first all numbers, then all slopes.",
-        "hint": "The numbers are $a = 4$ and $b = -3$. The slopes are $2x$, $-1$ and $3b^2$."
+        "explanation": "This is not the slope of the composition.",
+        "hint": "The values are $a = 4$ and $b = -3$. The slopes are $2x$, $-1$ and $3b^2$."
       },
       "check": {
         "kind": "derivative",
@@ -353,23 +394,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "First the numbers: $a = 4$, $b = -3$. Then the slopes: $2 \\cdot 2 = 4$, then $-1$, then $3 \\cdot 9 = 27$. Together: $27 \\cdot (-1) \\cdot 4 = -108$."
+      "whyCorrect": "First the values: $a = 4$ and $b = -3$. Then the slopes: $2 \\cdot 2 = 4$, then $-1$, then $3 \\cdot (-3)^2 = 27$. The product is $27 \\cdot (-1) \\cdot 4 = -108$."
     },
     {
       "id": "step.build",
       "type": "tap-build",
-      "prompt": "A weight $w$ leads to $u$, $u$ leads to $v$, and $v$ leads to $f$. Which three slopes do you multiply to get $\\frac{df}{dw}$? Any order is fine.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "$u$ depends on $w$, $v$ depends on $u$, and $f$ depends on $v$. Which three slopes do you multiply to get $\\frac{df}{dw}$? Any order is right.",
       "tokens": [
         {
           "id": "yb",
@@ -432,9 +462,8 @@
             "ax"
           ],
           "feedback": {
-            "explanation": "The step from $u$ to $v$ would count twice.",
-            "misconception": "You may have thought that every factor may skip a letter.",
-            "hint": "Start at $w$. Which letter comes next, and which one after that?"
+            "explanation": "$\\frac{df}{du}$ already contains the step from $u$ to $v$. So this step counts twice.",
+            "hint": "Begin with $w$. Which variable depends directly on it, and which one depends on that?"
           }
         },
         {
@@ -444,30 +473,28 @@
             "bx"
           ],
           "feedback": {
-            "explanation": "The step from $u$ to $v$ would count twice.",
-            "misconception": "You may have looked only at the first and the last letter.",
-            "hint": "Start at $w$. Which letter comes next, and which one after that?"
+            "explanation": "$\\frac{dv}{dw}$ already contains the step from $u$ to $v$. So this step counts twice.",
+            "hint": "Begin with $w$. Which variable depends directly on it, and which one depends on that?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "These slopes do not lead from $w$ to $f$ in single steps.",
-        "misconception": "Each step of the chain needs exactly one slope.",
-        "hint": "From $w$ to $u$, from $u$ to $v$, from $v$ to $f$."
+        "explanation": "These three slopes do not lead from $w$ to $f$, one step at a time.",
+        "hint": "Find one slope for each step: from $w$ to $u$, from $u$ to $v$, and from $v$ to $f$."
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks which slopes belong to the single steps of a chain. Nothing is calculated."
       },
-      "whyCorrect": "Each step has one slope: from $w$ to $u$, from $u$ to $v$, and from $v$ to $f$."
+      "whyCorrect": "There is one slope for each step: $\\frac{du}{dw}$ from $w$ to $u$, $\\frac{dv}{du}$ from $u$ to $v$, and $\\frac{df}{dv}$ from $v$ to $f$."
     },
     {
       "id": "step.share",
       "type": "story",
-      "prompt": "A chain that AI uses",
+      "prompt": "The derivative of $\\log(1 + e^x)$",
       "visual": {
         "kind": "function-graph",
-        "altText": "A curve that lies close to 0 on the left, climbs through 0.5 at 0 and comes close to 1 on the right.",
+        "altText": "Two axes and the curve of the derivative. On the left it is close to 0, it rises through the height 0.5 at x = 0, and on the right it comes close to 1.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -507,32 +534,21 @@
                 ]
               }
             },
-            "label": "the slope"
+            "label": "derivative"
           }
         ]
       },
       "body": [
-        "Take $y = \\log(1 + e^x)$. The steps are: $e$ to the power of $x$, plus $1$, then the log. Their slopes are $e^x$, then $1$, then one divided by $1 + e^x$.",
-        "The result is a share. The parts are $1$ and $e^x$, and $e^x$ is divided by both together. So it always lies between $0$ and $1$.",
-        "A chatbot makes chances from its scores in this way. You will see that in the next level."
+        "Let $a = e^x$, $b = 1 + a$ and $y = \\log b$. The three slopes are $e^x$, $1$ and $\\frac{1}{b}$.",
+        "The result is $e^x$ divided by the sum of $1$ and $e^x$. Both are above zero, so the result is the share of $e^x$ in this sum, and it is always between $0$ and $1$.",
+        "A chatbot turns its scores into probabilities in the same way. Level 5 explains this."
       ],
       "latex": "\\frac{dy}{dx} = \\frac{1}{1 + e^x} \\cdot 1 \\cdot e^x = \\frac{e^x}{1 + e^x}"
     },
     {
       "id": "step.share-of-eight",
       "type": "fill-number",
-      "prompt": "Let $y = \\log(5 + e^x)$. At one place, $e^x$ is $3$. What is the slope of $y$ there?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Let $y = \\log(5 + e^x)$. For a certain $x$, $e^x$ is $3$. What is the slope there?",
       "answer": {
         "op": "rat",
         "num": 3,
@@ -546,9 +562,8 @@
             "den": 8
           },
           "feedback": {
-            "explanation": "$\\frac{1}{8}$ is the slope of the log only.",
-            "misconception": "You may have forgotten the inside.",
-            "hint": "What is the slope of $e^x$ at a place where $e^x$ is $3$?"
+            "explanation": "$\\frac{1}{8}$ is the slope of the logarithm alone.",
+            "hint": "What is the slope of $e^x$ where $e^x$ is $3$?"
           }
         },
         {
@@ -558,9 +573,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "The whole bracket goes into the log, not only the $5$.",
-            "misconception": "You may have divided by $5$.",
-            "hint": "What is $5 + e^x$ here? This number is the denominator."
+            "explanation": "If you divide by $5$, you get $\\frac{3}{5}$. But the input of the logarithm is the whole sum.",
+            "hint": "What is $5 + e^x$ here?"
           }
         },
         {
@@ -570,9 +584,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the slope of $e^x$.",
-            "misconception": "You may have used only the first step.",
-            "hint": "What does the log make of it?"
+            "explanation": "$3$ is the slope of $e^x$ alone.",
+            "hint": "What is the slope of the logarithm at its input $5 + 3$?"
           }
         },
         {
@@ -582,16 +595,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is what goes into the log.",
-            "misconception": "You may have worked out a number, but no slope.",
-            "hint": "What is the slope of the log at $8$? Multiply it by the slope of $e^x$."
+            "explanation": "$8$ is the input of the logarithm, not a slope.",
+            "hint": "What is the slope of the logarithm at $8$? Multiply it by the slope of $e^x$."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at this place.",
-        "misconception": "First the numbers: what goes into the log?",
-        "hint": "$5 + 3 = 8$ goes into the log. So its slope is $\\frac{1}{8}$. What is the slope of $e^x$?"
+        "explanation": "This is not the slope at this $x$.",
+        "hint": "The input of the logarithm is $5 + 3 = 8$, so its slope is $\\frac{1}{8}$. What is the slope of $e^x$?"
       },
       "check": {
         "kind": "derivative",
@@ -630,23 +641,12 @@
           "den": 8
         }
       },
-      "whyCorrect": "The log gets $8$, so its slope is $\\frac{1}{8}$. The slope of $e^x$ is $e^x$, so $3$. Together: $\\frac{3}{8}$."
+      "whyCorrect": "The input of the logarithm is $8$, so its slope is $\\frac{1}{8}$. The slope of $e^x$ is $e^x$ itself, which is $3$. The product is $\\frac{3}{8}$."
     },
     {
       "id": "step.log-sum",
       "type": "mcq",
-      "prompt": "Which one is the derivative of $\\log(e^x + 5)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "What is the derivative of $\\log(e^x + 5)$?",
       "choices": [
         {
           "id": "no-inside",
@@ -678,9 +678,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The slope of the inside is missing.",
-            "misconception": "You may have stopped after the log.",
-            "hint": "What is the slope of $e^x + 5$?"
+            "explanation": "This is only the slope of the logarithm.",
+            "hint": "What is the derivative of $e^x + 5$?"
           }
         },
         {
@@ -745,9 +744,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "A log of a sum may not be split.",
-            "misconception": "You may have taken the log of each part.",
-            "hint": "The whole sum goes into the log. What is the slope of the log there?"
+            "explanation": "The logarithm of a sum is not the sum of two logarithms.",
+            "hint": "The input of the logarithm is the whole sum. What is the slope of the logarithm there?"
           }
         },
         {
@@ -792,9 +790,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The $5$ is a fixed number. Its slope is $0$.",
-            "misconception": "You may have kept the $5$ in the numerator.",
-            "hint": "What is the slope of $e^x + 5$?"
+            "explanation": "The numerator is $e^x + 5$ itself, not its derivative.",
+            "hint": "What is the derivative of the constant $5$?"
           }
         }
       ],
@@ -852,19 +849,19 @@
           }
         }
       },
-      "whyCorrect": "The log gives one divided by $e^x + 5$. The inside $e^x + 5$ has the slope $e^x$. Multiply both."
+      "whyCorrect": "The logarithm has the slope $\\frac{1}{e^x + 5}$, and the derivative of $e^x + 5$ is $e^x$. The product is $\\frac{e^x}{e^x + 5}$."
     },
     {
       "id": "step.deep",
       "type": "story",
-      "prompt": "Many layers, many factors",
+      "prompt": "Slopes in a deep network",
       "visual": {
         "kind": "function-graph",
-        "altText": "A curve that starts at the height 1. With each step to the right the height is half as large: 0.5, 0.25, 0.125 and so on, down to almost 0.",
+        "altText": "Two axes and a curve that starts at the height 1. With each step to the right, the height is half as large: 0.5, 0.25, 0.125 and so on, down to almost 0 at x = 10.",
         "interactive": false,
         "variable": "x",
         "x": {
-          "min": -1,
+          "min": 0,
           "max": 10
         },
         "y": {
@@ -885,32 +882,21 @@
                 "name": "x"
               }
             },
-            "label": "what is left after $x$ layers"
+            "label": "product for $x$ layers"
           }
         ]
       },
       "body": [
-        "A deep network is a long chain. Say each of $10$ layers has the slope $0.5$. Then the product is $0.5^{10}$, about $0.001$. Almost nothing arrives at the first layer.",
-        "With slopes such as $3$, the product becomes huge instead. Both make training difficult.",
-        "That is one reason why deep networks need tricks, such as layer norm."
+        "If each of $10$ layers has the slope $0.5$, their product is $0.5^{10}$, about $0.001$. So a change in the first layer has almost no effect on the loss.",
+        "This problem of deep networks is called the **vanishing gradient**. A later lesson explains the word gradient.",
+        "With a slope such as $3$ in each layer, the product becomes huge instead. Both make training difficult."
       ],
       "latex": "0.5^{10} \\approx 0.001"
     },
     {
       "id": "step.three-layers",
       "type": "fill-number",
-      "prompt": "A network has $3$ layers, each with the slope $0.2$. After them comes the loss, with the slope $10$. What is the slope of the whole chain?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A network has $3$ layers, each with the slope $0.2$. After them comes the loss, with the slope $10$. What is the slope of the whole composition?",
       "answer": {
         "op": "rat",
         "num": 8,
@@ -925,9 +911,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$10.6$ is $0.2 + 0.2 + 0.2 + 10$.",
-            "misconception": "You may have added the slopes.",
-            "hint": "In a chain, slopes are multiplied."
+            "explanation": "If you add the slopes, you get $0.2 + 0.2 + 0.2 + 10 = 10.6$.",
+            "hint": "What do you do with the slopes in a composition?"
           }
         },
         {
@@ -937,9 +922,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $3 \\cdot 0.2 \\cdot 10$.",
-            "misconception": "You may have multiplied by the number of layers.",
-            "hint": "Each layer multiplies again: $0.2 \\cdot 0.2 \\cdot 0.2$."
+            "explanation": "$6$ is $3 \\cdot 0.2 \\cdot 10$. But each layer multiplies the change again.",
+            "hint": "What is $0.2 \\cdot 0.2 \\cdot 0.2$?"
           }
         },
         {
@@ -949,9 +933,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $0.2 \\cdot 10$.",
-            "misconception": "You may have counted only one layer.",
-            "hint": "How many layers does the change go through?"
+            "explanation": "$2$ is $0.2 \\cdot 10$, with only one layer.",
+            "hint": "Through how many layers does a change go?"
           }
         },
         {
@@ -961,16 +944,14 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "$0.008$ is the product of the three layers.",
-            "misconception": "You may have forgotten the loss.",
-            "hint": "What comes after the three layers?"
+            "explanation": "$0.008$ is the product of the three layers, without the loss.",
+            "hint": "What is the slope of the loss?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope of the whole chain.",
-        "misconception": "There are four factors.",
-        "hint": "$0.2 \\cdot 0.2$ is $0.04$. Go on from there."
+        "explanation": "This is not the product of all four slopes.",
+        "hint": "$0.2 \\cdot 0.2$ is $0.04$. Which two factors are left?"
       },
       "check": {
         "kind": "numeric",
@@ -1003,7 +984,7 @@
           "den": 25
         }
       },
-      "whyCorrect": "$0.2 \\cdot 0.2 \\cdot 0.2$ is $0.008$. Times $10$ it is $0.08$. Each layer made the slope smaller."
+      "whyCorrect": "The three layers give $0.2 \\cdot 0.2 \\cdot 0.2 = 0.008$. With the loss, this is $0.008 \\cdot 10 = 0.08$. Each layer makes the slope smaller."
     }
   ]
 }

@@ -4,7 +4,7 @@
   "nodeId": "node.slopes-multiply",
   "metadata": {
     "title": "Slopes of composed functions",
-    "summary": "In a composition of functions, small changes are passed on.",
+    "summary": "The slope of a composition is the product of the slopes of its functions.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.slopes-multiply-1",
-      "statement": "Find the slope of a chain of two machines"
+      "statement": "Calculate the slope of a composition of two functions"
     },
     {
       "id": "objective.slopes-multiply-2",
-      "statement": "Say at which number each slope is taken"
+      "statement": "Say at which input each slope is taken"
     },
     {
       "id": "objective.slopes-multiply-3",
-      "statement": "Say what a slope of zero in a chain does"
+      "statement": "Explain what a slope of zero does in a composition"
     }
   ],
   "introducesSymbolId": null,
@@ -42,8 +42,8 @@
   "aiApplications": [
     {
       "title": "How a weight reaches the loss",
-      "explanation": "Between a weight and the loss lie many layers. Each one passes a change on, stronger or weaker. The slopes along the way are multiplied.",
-      "example": "The slopes $3$ and $-2$ give $-6$. A weight that grows by $0.01$ changes the loss by about $-0.06$."
+      "explanation": "Between a weight and the loss there are often many layers. Each one passes a change on, larger or smaller, so the slopes on the way are multiplied.",
+      "example": "The slopes $3$ and $-2$ give $-6$. So if the weight grows by $0.01$, the loss changes by about $-0.06$."
     }
   ],
   "bookSectionIds": [
@@ -53,10 +53,10 @@
     {
       "id": "step.machines",
       "type": "story",
-      "prompt": "A change goes through",
+      "prompt": "A change in two functions",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two rules. 1 goes in. The first rule makes 3x and gives 3. The second rule makes 2x + 5 and gives 11.",
+        "altText": "Two functions, one below the other. The first is 3x: the input 1 gives the output 3. The second is 2x + 5: its input is 3, and it gives 11.",
         "interactive": true,
         "variable": "x",
         "input": 1,
@@ -108,17 +108,17 @@
         ]
       },
       "body": [
-        "The output of the first machine goes into the second one. Make the input larger by $1$, and watch both outputs.",
-        "The first output grows by $3$. The second machine doubles this change. So the last output grows by $6$."
+        "The output of the first function is the input of the second one. Make the first input larger by $1$, and see how both outputs change.",
+        "The first output grows by $3$. The second function doubles this change, so the last output grows by $6$."
       ]
     },
     {
       "id": "step.multiply",
       "type": "story",
-      "prompt": "Multiply the slopes",
+      "prompt": "Multiplying the slopes",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two rules. 2 goes in. The first rule makes 3x and gives 6. The second rule makes 2x + 5 and gives 17.",
+        "altText": "Two functions, one below the other. The first is 3x: the input 2 gives the output 6. The second is 2x + 5: its input is 6, and it gives 17.",
         "interactive": false,
         "variable": "x",
         "input": 2,
@@ -170,26 +170,76 @@
         ]
       },
       "body": [
-        "The first machine has the slope $3$. The second one has the slope $2$. The chain has the slope $2 \\cdot 3 = 6$.",
-        "You can check it with one formula: $2 \\cdot 3x + 5$ is $6x + 5$. Its slope is $6$.",
-        "It is like money. One hour of work gives $3$ coins, and each coin buys $2$ apples. So one hour gives $6$ apples."
+        "The first function has the slope $3$, and the second one has the slope $2$. The composition has the slope $2 \\cdot 3 = 6$.",
+        "You can check this with a single formula: $2 \\cdot 3x + 5$ is $6x + 5$, and its slope is $6$.",
+        "It is like money. If you earn $3$ coins in an hour, and each coin buys $2$ apples, one hour is worth $6$ apples."
       ],
       "latex": "2 \\cdot 3 = 6"
     },
     {
       "id": "step.minus-chain",
       "type": "fill-number",
-      "prompt": "The first machine makes $-4x + 9$. Its output goes into the second machine, which makes $5x - 2$. By how much does the last output change when the input grows by $1$? Write a minus if it gets smaller.",
+      "prompt": "The first function is $-4x + 9$. Its output is the input of the second function, $5x - 2$. By how much does the last output change when the first input grows by $1$? Write a minus if it becomes smaller.",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "kind": "function-machine",
+        "altText": "Two functions, one below the other. The first is minus 4x + 9: the input 1 gives the output 5. The second is 5x minus 2: its input is 5, and it gives 23.",
         "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
+        "variable": "x",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$-4x + 9$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": -4,
+                      "den": 1
+                    },
+                    {
+                      "op": "var",
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 9,
+                  "den": 1
+                }
+              ]
+            }
+          },
+          {
+            "label": "$5x - 2$",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 5,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "name": "x"
+                  }
+                ]
+              },
+              "right": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -204,9 +254,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The first machine turns the direction around: a larger input gives a smaller output.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "Does the first output grow or shrink?"
+            "explanation": "If you overlook the minus sign of $-4$, you get $5 \\cdot 4 = 20$. But the first output becomes smaller.",
+            "hint": "What does the second function do when its input becomes smaller?"
           }
         },
         {
@@ -216,9 +265,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is $-4 + 5$.",
-            "misconception": "You may have added the slopes.",
-            "hint": "The second machine makes every change $5$ times as large."
+            "explanation": "If you add the slopes, you get $-4 + 5 = 1$.",
+            "hint": "The second function makes every change $5$ times as large. How much does its input change?"
           }
         },
         {
@@ -228,16 +276,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-9$ is $-4 - 5$.",
-            "misconception": "You may have put both changes together.",
-            "hint": "The second machine makes every change $5$ times as large."
+            "explanation": "$-9$ is $-4 - 5$. But the second function does not subtract $5$.",
+            "hint": "The second function makes every change $5$ times as large. How much does its input change?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the change at the end.",
-        "misconception": "Follow a change of $1$ through both machines.",
-        "hint": "The first output changes by $-4$. What does the second machine make of that?"
+        "explanation": "This is not the change in the last output.",
+        "hint": "The first output changes by $-4$. What does the second function do with this change?"
       },
       "check": {
         "kind": "numeric",
@@ -262,15 +308,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The first output changes by $-4$. The second machine makes $5$ times as much of it: $-20$. The $9$ and the $-2$ do not matter."
+      "whyCorrect": "The first output changes by $-4$, and the second function makes this change $5$ times as large: $5 \\cdot (-4) = -20$. The $9$ and the $-2$ have no effect on the slope."
     },
     {
       "id": "step.curves",
       "type": "story",
-      "prompt": "With curves, the place matters",
+      "prompt": "The input of each slope",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two rules. 3 goes in. The first rule makes x squared and gives 9. The second rule makes x squared again and gives 81.",
+        "altText": "Two functions, one below the other. Both are x squared. The input 3 gives the output 9. This is the input of the second function, which gives 81.",
         "interactive": false,
         "variable": "x",
         "input": 3,
@@ -308,27 +354,17 @@
         ]
       },
       "body": [
-        "A curve has another slope at each place. So ask for each machine: which number goes in? Take $x = 3$. $3$ goes into the first machine: the slope there is $2 \\cdot 3 = 6$. Its output $9$ goes into the second machine: the slope there is $2 \\cdot 9 = 18$.",
-        "With the names $g$ for the first machine and $f$ for the second one: $g(3) = 9$, $g'(3) = 6$ and $f'(9) = 18$.",
-        "Multiply: $108$. Check it: the chain is $x^4$, and $4 \\cdot 3^3$ is $108$ too."
+        "A curve has a different slope at each point. So for each function, you need to know its input.",
+        "The first $x^2$ has the input $3$, so its slope is $2 \\cdot 3 = 6$. The second one has the input $9$, so its slope is $2 \\cdot 9 = 18$.",
+        "With the names $g$ for the first function and $f$ for the second one, $g'(3) = 6$ and $f'(9) = 18$.",
+        "Check: the composition is $x^4$, and its slope is $4 \\cdot 3^3 = 108$."
       ],
       "latex": "18 \\cdot 6 = 108"
     },
     {
       "id": "step.cube-square",
       "type": "fill-number",
-      "prompt": "The first machine makes $x^3$. Its output goes into the second machine, which makes $x^2$. What is the slope of this chain at $x = 2$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 400
-        },
-        "tick": 100,
-        "marks": []
-      },
+      "prompt": "Let $g(x) = x^3$ and $f(x) = x^2$. What is the slope of $f(g(x))$ at $x = 2$?",
       "answer": {
         "op": "rat",
         "num": 192,
@@ -342,9 +378,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the slope of the second machine was taken at $2$.",
-            "misconception": "You may have put $x = 2$ into both slopes.",
-            "hint": "Which number goes into the second machine?"
+            "explanation": "If you use $2$ as the input of both functions, you get $4 \\cdot 12 = 48$.",
+            "hint": "What is the input of $f$ here?"
           }
         },
         {
@@ -354,9 +389,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$28$ is $12 + 16$.",
-            "misconception": "You may have added the slopes.",
-            "hint": "The second machine makes every change larger by a factor."
+            "explanation": "If you add the slopes, you get $12 + 16 = 28$.",
+            "hint": "What do you do with the slopes in a composition?"
           }
         },
         {
@@ -366,16 +400,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$64$ is the output of the chain.",
-            "misconception": "You may have worked out the numbers, but not the slopes.",
-            "hint": "How steep is $x^3$ at $2$? And how steep is $x^2$ at the number that comes out?"
+            "explanation": "$64$ is the output of the composition, $f(g(2))$.",
+            "hint": "What is the slope of $g$ at $2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope of the chain.",
-        "misconception": "Each slope belongs to the number that goes into that machine.",
-        "hint": "$2$ goes into the first machine, and $8$ goes into the second."
+        "explanation": "This is not the slope of the composition.",
+        "hint": "The input of $g$ is $2$, and the input of $f$ is $g(2) = 8$. Find the slope of each function there."
       },
       "check": {
         "kind": "derivative",
@@ -411,23 +443,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$x^3$ has the slope $3 \\cdot 4 = 12$ at $2$, and it gives $8$. $x^2$ has the slope $2 \\cdot 8 = 16$ at $8$. Together: $16 \\cdot 12 = 192$."
+      "whyCorrect": "At $2$, the slope of $x^3$ is $3 \\cdot 2^2 = 12$, and its output is $8$. At $8$, the slope of $x^2$ is $2 \\cdot 8 = 16$. The product is $16 \\cdot 12 = 192$."
     },
     {
       "id": "step.from-a-table",
       "type": "fill-number",
-      "prompt": "You know this about two functions: $g(5) = 2$, $g'(5) = 4$, $f'(2) = 3$ and $f'(5) = 7$. What is the slope of $f(g(x))$ at $x = 5$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 40, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "You know four values: $g(5) = 2$, $g'(5) = 4$, $f'(2) = 3$ and $f'(5) = 7$. What is the slope of $f(g(x))$ at $x = 5$?",
       "answer": {
         "op": "rat",
         "num": 12,
@@ -441,9 +462,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$28$ is $7 \\cdot 4$. But $5$ does not go into $f$.",
-            "misconception": "You may have used the same place for both functions.",
-            "hint": "Which number goes into $f$?"
+            "explanation": "$28$ is $7 \\cdot 4$, with the slope of $f$ at $5$. But the input of $f$ is not $5$.",
+            "hint": "What is the output of $g$ for the input $5$?"
           }
         },
         {
@@ -453,9 +473,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is $3 + 4$, or the slope of $f$ at $5$.",
-            "misconception": "You may have added, or used only one slope.",
-            "hint": "Both slopes count, and they are multiplied."
+            "explanation": "$7$ is the slope of $f$ at $5$, and also the sum $3 + 4$.",
+            "hint": "Two slopes are multiplied. At which input is the slope of $f$ taken?"
           }
         },
         {
@@ -465,16 +484,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $3 \\cdot 2$.",
-            "misconception": "You may have used the output of $g$ instead of its slope.",
-            "hint": "How steep is $g$ at $5$?"
+            "explanation": "$6$ is $3 \\cdot 2$, with the output of $g$ instead of its slope.",
+            "hint": "Which of the four values is the slope of $g$ at $5$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope of the chain.",
-        "misconception": "One of the four numbers is not needed.",
-        "hint": "$5$ goes into $g$, and $2$ comes out. So $f$ gets the number $2$."
+        "explanation": "This is not the slope of the composition.",
+        "hint": "One of the four values is not needed. What is the input of $f$?"
       },
       "check": {
         "kind": "numeric",
@@ -499,15 +516,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$g$ gets $5$: its slope there is $4$. $g(5) = 2$ goes into $f$: its slope there is $3$. So the chain has the slope $3 \\cdot 4 = 12$."
+      "whyCorrect": "The input of $g$ is $5$, so its slope is $g'(5) = 4$. Its output $2$ is the input of $f$, so the slope of $f$ is $f'(2) = 3$. The product is $3 \\cdot 4 = 12$."
     },
     {
       "id": "step.zero",
       "type": "story",
-      "prompt": "A zero stops everything",
+      "prompt": "A slope of zero",
       "visual": {
         "kind": "function-graph",
-        "altText": "The graph of ReLU. It lies on the axis up to 0 and then climbs 1 for each step.",
+        "altText": "Two axes and the graph of ReLU. It is on the x-axis up to the origin, and then it rises 1 step with each step to the right.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -539,17 +556,17 @@
         ]
       },
       "body": [
-        "What if one machine has the slope $0$? Then almost nothing of a small change gets through. The slope of the whole chain is $0$.",
-        "This happens with ReLU. For inputs below zero it always gives $0$, so its slope is $0$ there. For inputs above zero its slope is $1$, and every change passes unchanged."
+        "If one of the functions has the slope $0$, the product is $0$ too. So a small change in the input has almost no effect on the last output.",
+        "This happens with ReLU. For every input below zero, its output is $0$, so its slope is $0$ there. For every input above zero, its slope is $1$, so it passes each change on as it is."
       ]
     },
     {
       "id": "step.relu-chain",
       "type": "mcq",
-      "prompt": "First comes ReLU, $\\max(0, x)$. Then a machine makes $5x + 1$. The input is $-2$. What is the slope of the chain there?",
+      "prompt": "The first function is ReLU, $\\max(0, x)$, and the second one is $5x + 1$. What is the slope of the composition at $x = -2$?",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two rules. minus 2 goes in. ReLU gives 0. The rule 5x + 1 gives 1.",
+        "altText": "Two functions, one below the other. The first is ReLU: the input minus 2 gives the output 0. The second is 5x + 1: its input is 0, and it gives 1.",
         "interactive": false,
         "variable": "x",
         "input": -2,
@@ -603,7 +620,7 @@
       "choices": [
         {
           "id": "one",
-          "label": "$1$, because $1$ comes out",
+          "label": "$1$, because the output is $1$",
           "value": {
             "op": "rat",
             "num": 1,
@@ -611,14 +628,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$1$ is the output. The slope says how the output changes.",
-            "misconception": "You may have mixed up the output and the slope.",
-            "hint": "What comes out for the input $-1.9$?"
+            "explanation": "$1$ is the output. The slope says how much the output changes.",
+            "hint": "What is the last output for the input $-1.9$?"
           }
         },
         {
           "id": "five",
-          "label": "$5$, because of the second machine",
+          "label": "$5$, because the second function has the slope $5$",
           "value": {
             "op": "rat",
             "num": 5,
@@ -626,14 +642,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The second machine never gets to see a change.",
-            "misconception": "You may have looked only at the last machine.",
-            "hint": "What does ReLU give for $-2$, and what for $-1.9$?"
+            "explanation": "This slope is only one of the two factors.",
+            "hint": "What is the output of ReLU for $-2$, and what is it for $-1.9$?"
           }
         },
         {
           "id": "right",
-          "label": "$0$, because ReLU lets no change through",
+          "label": "$0$, because ReLU has the slope $0$ there",
           "value": {
             "op": "rat",
             "num": 0,
@@ -651,9 +666,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The input itself is no slope.",
-            "misconception": "You may have multiplied $5$ by $-2$.",
-            "hint": "How steep is ReLU at $-2$?"
+            "explanation": "$-10$ is $5 \\cdot (-2)$, but $-2$ is an input and not a slope.",
+            "hint": "What is the slope of ReLU at $-2$?"
           }
         }
       ],
@@ -683,15 +697,15 @@
           }
         }
       },
-      "whyCorrect": "At $-2$ ReLU is level, so its slope is $0$. $5 \\cdot 0$ is $0$. A slightly larger input still gives $1$ at the end."
+      "whyCorrect": "At $-2$, the graph of ReLU is horizontal, so its slope is $0$. The product is $5 \\cdot 0 = 0$. For a slightly larger input, the last output is still $1$."
     },
     {
       "id": "step.layers",
       "type": "story",
-      "prompt": "A chain of layers",
+      "prompt": "A composition of layers",
       "visual": {
         "kind": "function-machine",
-        "altText": "Three rules. 1 goes in. Layer 1 makes 2x and gives 2. Layer 2 makes 3x and gives 6. The loss makes x squared and gives 36.",
+        "altText": "Three functions, one below the other. Layer 1 is 2x: the input 1 gives 2. Layer 2 is 3x and gives 6. The loss is x squared and gives 36.",
         "interactive": false,
         "variable": "x",
         "input": 1,
@@ -748,25 +762,14 @@
         ]
       },
       "body": [
-        "A neural network is a chain of layers. At the end stands the loss.",
-        "A weight in the first layer does not touch the loss directly. Its change goes through all the layers in between. Multiply their slopes, and you know how the loss reacts."
+        "A neural network is a composition of layers, and its last output is used to calculate the loss.",
+        "A weight in the first layer does not change the loss directly. Its change goes through all the layers in between. If you multiply the slopes on this way, you know how the loss reacts to this weight."
       ]
     },
     {
       "id": "step.through-layers",
       "type": "fill-number",
-      "prompt": "A weight grows by $0.01$. The output of its neuron changes $3$ times as much. The loss has the slope $-2$ for this output. By about how much does the loss change? Write a minus if it gets smaller.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A weight grows by $0.01$. The output of its neuron changes $3$ times as much, and the slope of the loss for this output is $-2$. By about how much does the loss change? Write a minus if it becomes smaller.",
       "answer": {
         "op": "rat",
         "num": -6,
@@ -781,9 +784,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "The loss gets smaller when this output grows.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "What does a slope of $-2$ mean?"
+            "explanation": "The slope of the loss is negative, so the loss becomes smaller when this output grows.",
+            "hint": "Which sign does the change have then?"
           }
         },
         {
@@ -793,9 +795,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is the slope of the chain.",
-            "misconception": "You may have forgotten how small the step is.",
-            "hint": "How much is one hundredth of $-6$?"
+            "explanation": "$-6$ is the slope of the composition, $-2 \\cdot 3$.",
+            "hint": "The weight grows by only $0.01$, not by $1$. What is the change then?"
           }
         },
         {
@@ -805,9 +806,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.01$ is $0.01 \\cdot (3 - 2)$.",
-            "misconception": "You may have added the slopes.",
-            "hint": "Slopes in a chain are multiplied."
+            "explanation": "If you add the slopes, you get $3 - 2 = 1$, and the change $0.01$.",
+            "hint": "What do you do with the slopes in a composition?"
           }
         },
         {
@@ -817,16 +817,14 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "The point is in the wrong place.",
-            "misconception": "You may have lost a digit after the point.",
-            "hint": "The output changes by $0.03$. What does the loss do then?"
+            "explanation": "$-0.006$ would be right if the weight grew by only $0.001$.",
+            "hint": "By how much does the output of the neuron change?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the change of the loss.",
-        "misconception": "Follow the small change through both parts.",
-        "hint": "The output changes by $0.03$. The loss changes by $-2$ times that."
+        "explanation": "This is not the change in the loss.",
+        "hint": "The output changes by $0.03$. How does the loss react to this change?"
       },
       "check": {
         "kind": "numeric",
@@ -856,7 +854,7 @@
           "den": 50
         }
       },
-      "whyCorrect": "The output changes by $0.03$. The loss changes by $-2 \\cdot 0.03 = -0.06$. So this weight should grow: that lowers the loss."
+      "whyCorrect": "The output changes by $3 \\cdot 0.01 = 0.03$, so the loss changes by about $-2 \\cdot 0.03 = -0.06$. A larger weight makes the loss smaller here."
     }
   ]
 }

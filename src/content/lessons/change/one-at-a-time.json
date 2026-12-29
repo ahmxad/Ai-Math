@@ -4,7 +4,7 @@
   "nodeId": "node.one-at-a-time",
   "metadata": {
     "title": "Partial derivatives",
-    "summary": "With several inputs, change only one and keep the others.",
+    "summary": "A partial derivative says how a function reacts when only one of its inputs changes.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.one-at-a-time-1",
-      "statement": "Read $\\frac{\\partial f}{\\partial x}$"
+      "statement": "Read $\\frac{\\partial f}{\\partial x}$ and explain what it means"
     },
     {
       "id": "objective.one-at-a-time-2",
-      "statement": "Find both slopes of $x^2 + 3y$"
+      "statement": "Calculate both partial derivatives of $x^2 + 3y$"
     },
     {
       "id": "objective.one-at-a-time-3",
-      "statement": "Find the slope of a neuron for one of its weights"
+      "statement": "Calculate the partial derivative of a neuron for one of its weights"
     }
   ],
   "introducesSymbolId": "symbol.partial",
@@ -42,9 +42,9 @@
   ],
   "aiApplications": [
     {
-      "title": "One slope for each weight",
-      "explanation": "Training needs to know for each weight: how does the loss react if only this weight changes? These are partial derivatives. A model with a billion weights has a billion of them.",
-      "example": "For the sum that a neuron works out, the slope for a weight is its input. For the loss, more factors follow."
+      "title": "One partial derivative for each weight",
+      "explanation": "For each weight, training needs to know how the loss reacts when only this weight changes. This is a partial derivative, so a model with a billion weights has a billion of them.",
+      "example": "For the sum that a neuron calculates, the partial derivative for a weight is its input. For the loss, the chain rule adds more factors."
     }
   ],
   "bookSectionIds": [
@@ -148,33 +148,40 @@
     {
       "id": "step.two-inputs",
       "type": "story",
-      "prompt": "Two inputs",
+      "prompt": "A function with two inputs",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with three rows and four columns. The columns are for x = 0, 1, 2 and 3. The rows are for y = 0, 1 and 2. Row 1: 0, 1, 4, 9. Row 2: 3, 4, 7, 12. Row 3: 6, 7, 10, 15.",
+        "altText": "A table of the outputs, with the values 0, 1 and 2 of x as columns and the values 0, 1 and 2 of y as rows. For y = 0, the outputs are 0, 1 and 4. For y = 1, they are 3, 4 and 7. For y = 2, they are 6, 7 and 10.",
         "interactive": true,
         "matrices": [
           {
-            "label": "$f(x, y)$",
+            "label": "",
             "rows": [
               [
                 0,
                 1,
-                4,
-                9
+                4
               ],
               [
                 3,
                 4,
-                7,
-                12
+                7
               ],
               [
                 6,
                 7,
-                10,
-                15
+                10
               ]
+            ],
+            "rowNames": [
+              "$y{=}0$",
+              "$y{=}1$",
+              "$y{=}2$"
+            ],
+            "columnNames": [
+              "$x{=}0$",
+              "$x{=}1$",
+              "$x{=}2$"
             ]
           }
         ],
@@ -184,40 +191,47 @@
         }
       },
       "body": [
-        "The function $f(x, y) = x^2 + 3y$ has two inputs. The table shows its results. Go right, and $x$ grows from $0$ to $3$. Go down, and $y$ grows from $0$ to $2$.",
-        "How does the result react to a change? That depends on which input you change."
+        "The function $f(x, y) = x^2 + 3y$ has two inputs. The table shows some of its outputs. For $x = 2$ and $y = 1$, for example, the output is $4 + 3 = 7$.",
+        "How does the output react to a change? This depends on which input you change."
       ]
     },
     {
       "id": "step.keep",
       "type": "story",
-      "prompt": "Keep one, change the other",
+      "prompt": "Changing only one input",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with three rows and four columns. The columns are for x = 0, 1, 2 and 3. The rows are for y = 0, 1 and 2. Row 1: 0, 1, 4, 9. Row 2: 3, 4, 7, 12. Row 3: 6, 7, 10, 15. Row 2 is marked.",
+        "altText": "The same table, with the row for y = 1 marked. Its outputs are 3, 4 and 7.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$f(x, y)$",
+            "label": "",
             "rows": [
               [
                 0,
                 1,
-                4,
-                9
+                4
               ],
               [
                 3,
                 4,
-                7,
-                12
+                7
               ],
               [
                 6,
                 7,
-                10,
-                15
+                10
               ]
+            ],
+            "rowNames": [
+              "$y{=}0$",
+              "$y{=}1$",
+              "$y{=}2$"
+            ],
+            "columnNames": [
+              "$x{=}0$",
+              "$x{=}1$",
+              "$x{=}2$"
             ]
           }
         ],
@@ -226,41 +240,48 @@
         }
       },
       "body": [
-        "Stay in one row: then $y$ is fixed, and only $x$ changes. In row $2$, $y$ is $1$, and the results are $x^2 + 3$. That is a function with one input, and you know its slope: $2x$.",
-        "Stay in one column: then $x$ is fixed. With each row the result grows by $3$.",
-        "So a function with two inputs has two slopes at each place."
+        "In one row, only $x$ changes. In the marked row, $y$ is always $1$, so the output is $x^2 + 3$. This is a function with one input, and you know its derivative: $2x$.",
+        "In one column, only $y$ changes. With each row, the output grows by $3$, so the slope is $3$.",
+        "So a function with two inputs has two slopes at each point."
       ]
     },
     {
       "id": "step.sign",
       "type": "story",
-      "prompt": "A curly d",
+      "prompt": "The partial derivative",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with three rows and four columns. The columns are for x = 0, 1, 2 and 3. The rows are for y = 0, 1 and 2. Row 1: 0, 1, 4, 9. Row 2: 3, 4, 7, 12. Row 3: 6, 7, 10, 15. Row 2 is marked.",
+        "altText": "The same table, with the row for y = 1 marked. Its outputs are 3, 4 and 7.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$f(x, y)$",
+            "label": "",
             "rows": [
               [
                 0,
                 1,
-                4,
-                9
+                4
               ],
               [
                 3,
                 4,
-                7,
-                12
+                7
               ],
               [
                 6,
                 7,
-                10,
-                15
+                10
               ]
+            ],
+            "rowNames": [
+              "$y{=}0$",
+              "$y{=}1$",
+              "$y{=}2$"
+            ],
+            "columnNames": [
+              "$x{=}0$",
+              "$x{=}1$",
+              "$x{=}2$"
             ]
           }
         ],
@@ -269,22 +290,22 @@
         }
       },
       "body": [
-        "Papers write these slopes with a curly d. Below stands the input that changes. All others stay fixed. This is called a partial derivative.",
-        "Read it aloud: partial f, partial x, equals two x."
+        "The derivative for one variable, while all others stay the same, is called a **partial derivative**. Papers write it with a curly d. The denominator says which variable changes.",
+        "Read the first formula aloud: partial f, partial x, equals two x."
       ],
       "latex": "\\frac{\\partial f}{\\partial x} = 2x, \\quad \\frac{\\partial f}{\\partial y} = 3"
     },
     {
       "id": "step.in-the-table",
       "type": "fill-number",
-      "prompt": "The table shows a function $f(x, y)$. From left to right $x$ is $1$, $2$, $3$. From top to bottom $y$ is $1$, $2$, $3$. Start at $x = 2$ and $y = 1$. Now only $y$ grows by $1$. By how much does the result change? Write a minus if it gets smaller.",
+      "prompt": "The table shows a function $f(x, y)$. Start at $x = 2$ and $y = 1$, and make only $y$ larger by $1$. By how much does the output change? Write a minus if it becomes smaller.",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with three rows and three columns. Row 1: 8, 3, 9. Row 2: 4, 1, 6. Row 3: 7, 5, 2.",
+        "altText": "A table of the outputs, with the values 1, 2 and 3 of x as columns and the values 1, 2 and 3 of y as rows. For y = 1, the outputs are 8, 3 and 9. For y = 2, they are 4, 1 and 6. For y = 3, they are 7, 5 and 2.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$f(x, y)$",
+            "label": "",
             "rows": [
               [
                 8,
@@ -301,6 +322,16 @@
                 5,
                 2
               ]
+            ],
+            "rowNames": [
+              "$y{=}1$",
+              "$y{=}2$",
+              "$y{=}3$"
+            ],
+            "columnNames": [
+              "$x{=}1$",
+              "$x{=}2$",
+              "$x{=}3$"
             ]
           }
         ]
@@ -318,9 +349,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "This happens when $x$ grows.",
-            "misconception": "You may have gone right instead of down.",
-            "hint": "In which direction does $y$ grow in this table?"
+            "explanation": "$6$ is the change when $x$ grows by $1$, from $3$ to $9$.",
+            "hint": "Do the rows or the columns belong to $y$?"
           }
         },
         {
@@ -330,9 +360,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the new result.",
-            "misconception": "You may have read the entry instead of the change.",
-            "hint": "What was the result before?"
+            "explanation": "$1$ is the new output, not the change.",
+            "hint": "What was the output before?"
           }
         },
         {
@@ -342,9 +371,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The result gets smaller.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "New result minus old result: what is that?"
+            "explanation": "The output becomes smaller, so the change is negative.",
+            "hint": "What is the new output minus the old one?"
           }
         },
         {
@@ -354,16 +382,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "This is the change in the first column.",
-            "misconception": "You may have started at $x = 1$.",
+            "explanation": "$-4$ is the change in the column for $x = 1$.",
             "hint": "Which column belongs to $x = 2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the change.",
-        "misconception": "Find the start first: column $2$, row $1$.",
-        "hint": "From there go one row down. What was the result, and what is it now?"
+        "explanation": "This is not the change in the output.",
+        "hint": "Find the output for $x = 2$ and $y = 1$. Then go one row down."
       },
       "check": {
         "kind": "numeric",
@@ -386,26 +412,53 @@
           "den": 1
         }
       },
-      "whyCorrect": "Column $2$, row $1$ holds $3$. One row further down stands $1$. The change is $1 - 3 = -2$."
+      "whyCorrect": "In the column for $x = 2$, the output is $3$ for $y = 1$ and $1$ for $y = 2$. So it changes by $1 - 3 = -2$."
     },
     {
       "id": "step.rules",
       "type": "story",
-      "prompt": "The other letters are numbers",
+      "prompt": "The other variables as constants",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "matrix-grid",
+        "altText": "A table of the outputs of x squared times y, with the values 0, 1 and 2 of x as columns and the values 1, 2 and 3 of y as rows. For y = 1, the outputs are 0, 1 and 4. For y = 2, they are 0, 2 and 8. For y = 3, they are 0, 3 and 12.",
         "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "matrices": [
+          {
+            "label": "",
+            "rows": [
+              [
+                0,
+                1,
+                4
+              ],
+              [
+                0,
+                2,
+                8
+              ],
+              [
+                0,
+                3,
+                12
+              ]
+            ],
+            "rowNames": [
+              "$y{=}1$",
+              "$y{=}2$",
+              "$y{=}3$"
+            ],
+            "columnNames": [
+              "$x{=}0$",
+              "$x{=}1$",
+              "$x{=}2$"
+            ]
+          }
+        ]
       },
       "body": [
-        "You need no new rules. Treat every other letter like a fixed number.",
-        "Take $f(x, y) = x^2 y$. For the slope in $x$, think of $y$ as a number in front: $2x \\cdot y$. For the slope in $y$, think of $x^2$ as a number in front: $x^2$."
+        "You need no new rules, because every other variable is treated as a constant.",
+        "Let $f(x, y) = x^2 y$. When only $x$ changes, $y$ is a constant factor, and the partial derivative is $2x \\cdot y$. When only $y$ changes, $x^2$ is a constant factor, and the partial derivative is $x^2$.",
+        "In the picture, the column for $x = 2$ grows by $2^2 = 4$ with each row."
       ],
       "latex": "\\frac{\\partial f}{\\partial x} = 2xy, \\quad \\frac{\\partial f}{\\partial y} = x^2"
     },
@@ -413,17 +466,6 @@
       "id": "step.x-cubed-y",
       "type": "fill-number",
       "prompt": "Let $f(x, y) = x^3 y$. What is $\\frac{\\partial f}{\\partial x}$ at $x = 5$ and $y = 2$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 400
-        },
-        "tick": 100,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 150,
@@ -437,9 +479,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$250$ is the result of $f$ at this place.",
-            "misconception": "You may have worked out $f$ instead of its slope.",
-            "hint": "Find the slope first. Treat $y$ like a fixed number."
+            "explanation": "$250$ is the output of $f$ at this point, $5^3 \\cdot 2$.",
+            "hint": "What is the derivative of $x^3$? The constant factor $y$ stays."
           }
         },
         {
@@ -449,9 +490,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$125$ is the slope in the other direction.",
-            "misconception": "You may have changed $y$ instead of $x$.",
-            "hint": "Which letter stands in the denominator?"
+            "explanation": "$125$ is the partial derivative for $y$.",
+            "hint": "Which variable is in the denominator?"
           }
         },
         {
@@ -461,9 +501,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$75$ is $3 \\cdot 5^2$.",
-            "misconception": "You may have lost the $y$.",
-            "hint": "A factor stays in front. How large is $y$ here?"
+            "explanation": "If you leave out the factor $y$, you get $3 \\cdot 5^2 = 75$.",
+            "hint": "What happens to a constant factor when you differentiate?"
           }
         },
         {
@@ -473,8 +512,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$50$ is $5^2 \\cdot 2$.",
-            "misconception": "You may have forgotten the $3$ that comes down.",
+            "explanation": "If you leave out the factor $3$ of the power rule, you get $5^2 \\cdot 2 = 50$.",
             "hint": "What is the derivative of $x^3$?"
           }
         },
@@ -485,16 +523,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$60$ is $3 \\cdot 10 \\cdot 2$, and also $3 \\cdot 2^2 \\cdot 5$.",
-            "misconception": "You may have worked out $2 \\cdot 5$ for $5^2$, or swapped $x$ and $y$.",
-            "hint": "Which number is $x$? Multiply it by itself."
+            "explanation": "With $2 \\cdot 5$ instead of $5^2$, you get $3 \\cdot 10 \\cdot 2 = 60$. If you swap $x$ and $y$, you also get $60$.",
+            "hint": "Which number is $x$, and what is its square?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not this slope.",
-        "misconception": "Only $x$ changes. $y$ is a factor.",
-        "hint": "The slope is $3x^2 y$. Put in both numbers."
+        "explanation": "This is not the partial derivative for $x$.",
+        "hint": "The partial derivative is $3x^2 y$. Substitute both numbers."
       },
       "check": {
         "kind": "derivative",
@@ -532,23 +568,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$y$ is a fixed factor, so the slope is $3x^2 \\cdot y$. At this place it is $3 \\cdot 25 \\cdot 2 = 150$."
+      "whyCorrect": "$y$ is a constant factor, so the partial derivative is $3x^2 y$. At this point, it is $3 \\cdot 25 \\cdot 2 = 150$."
     },
     {
       "id": "step.for-y",
       "type": "mcq",
-      "prompt": "Let $f(x, y) = 4xy + x^2$. Which one is $\\frac{\\partial f}{\\partial y}$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Let $f(x, y) = 4xy + x^2$. What is $\\frac{\\partial f}{\\partial y}$?",
       "choices": [
         {
           "id": "x-slope",
@@ -588,9 +613,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the slope when $x$ changes.",
-            "misconception": "You may have used the other letter.",
-            "hint": "Which letter stands in the denominator?"
+            "explanation": "This is the partial derivative for $x$.",
+            "hint": "Which variable is in the denominator?"
           }
         },
         {
@@ -629,9 +653,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$x^2$ has no $y$ in it. For this slope it is a fixed number.",
-            "misconception": "You may have kept the second part.",
-            "hint": "How much does $x^2$ change when only $y$ changes?"
+            "explanation": "$x^2$ does not contain $y$, so it is a constant here.",
+            "hint": "What is the derivative of a constant?"
           }
         },
         {
@@ -663,9 +686,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$x$ is a factor here, and factors stay.",
-            "misconception": "You may have lost the $x$.",
-            "hint": "Think of $x$ as a number, such as $7$. What is the slope of $28y$?"
+            "explanation": "In $4xy$, $x$ is a constant factor too, so it stays.",
+            "hint": "If $x$ is $7$, for example, the first term is $28y$. What is its slope?"
           }
         }
       ],
@@ -725,59 +747,45 @@
           }
         }
       },
-      "whyCorrect": "Only $y$ changes. In $4xy$, the factor $4x$ stays. $x^2$ does not change at all, so its slope is $0$."
+      "whyCorrect": "In $4xy$, the constant factor $4x$ stays. The term $x^2$ is a constant here, so its derivative is $0$."
     },
     {
       "id": "step.neuron",
       "type": "story",
-      "prompt": "One weight among many",
+      "prompt": "One weight of a neuron",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "A list with the inputs 2 and minus 7, and a list with the weights w1 and w2 as 4 and 0.5.",
+        "kind": "neural-network",
+        "altText": "Circles in two columns, joined by lines. On the left are the inputs x1 and x2, and on the right is the output y. The weight of the line from x1 is 4, and the weight of the line from x2 is 0.5.",
         "interactive": false,
-        "matrices": [
-          {
-            "label": "inputs",
-            "rows": [
-              [
-                2,
-                -7
-              ]
+        "layers": [
+          [
+            "$x_1$",
+            "$x_2$"
+          ],
+          [
+            "$y$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              4,
+              0.5
             ]
-          },
-          {
-            "label": "weights",
-            "rows": [
-              [
-                4,
-                0.5
-              ]
-            ]
-          }
+          ]
         ]
       },
       "body": [
-        "A neuron with two inputs works out $y = w_1 x_1 + w_2 x_2 + b$. Here $y$ is the output. In training, the inputs are given, and the weights change.",
-        "Change only $w_1$. Then all the other parts are fixed numbers, and the slope is $x_1$. So the slope for a weight is the input that it is multiplied by.",
-        "A real model has billions of weights. It is always the same question: what if only this one changes?"
+        "The output of this neuron is $y = w_1 x_1 + w_2 x_2 + b$. In training, the inputs are given, and the weights change.",
+        "If only $w_1$ changes, all other terms are constants, and the partial derivative is $x_1$. So the partial derivative for a weight is the input that it is multiplied by.",
+        "A large model has billions of weights, and training asks for each one: what happens if only this weight changes?"
       ],
       "latex": "\\frac{\\partial y}{\\partial w_1} = x_1"
     },
     {
       "id": "step.second-weight",
       "type": "fill-number",
-      "prompt": "A neuron has the inputs $x_1 = 2$ and $x_2 = -7$, the weights $w_1 = 4$ and $w_2 = 0.5$, and the bias $b = 1$. Its result is multiplied by $3$: $y = 3(w_1 x_1 + w_2 x_2 + b)$. What is $\\frac{\\partial y}{\\partial w_2}$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "A neuron has the inputs $x_1 = 2$ and $x_2 = -7$, the weights $w_1 = 4$ and $w_2 = 0.5$, and the bias $b = 1$. Its sum is multiplied by $3$, so $y = 3(w_1 x_1 + w_2 x_2 + b)$. What is $\\frac{\\partial y}{\\partial w_2}$?",
       "answer": {
         "op": "rat",
         "num": -21,
@@ -792,9 +800,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-7$ is the input of this weight.",
-            "misconception": "You may have lost the factor $3$.",
-            "hint": "What happens to a factor in front of a bracket?"
+            "explanation": "$-7$ is the input of this weight, without the factor $3$.",
+            "hint": "What happens to a constant factor when you differentiate?"
           }
         },
         {
@@ -804,9 +811,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The input is below zero.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "If $w_2$ grows, does the result grow?"
+            "explanation": "The input $x_2$ is negative, so $y$ becomes smaller when $w_2$ grows.",
+            "hint": "Which sign does the partial derivative have then?"
           }
         },
         {
@@ -816,8 +822,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is the slope for the first weight.",
-            "misconception": "You may have used the wrong input.",
+            "explanation": "$6$ is the partial derivative for the first weight, $w_1$.",
             "hint": "Which input is multiplied by $w_2$?"
           }
         },
@@ -828,16 +833,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$1.5$ is $3 \\cdot 0.5$.",
-            "misconception": "You may have used the weight itself.",
-            "hint": "The weight changes. What is it multiplied by?"
+            "explanation": "$1.5$ is $3 \\cdot 0.5$, with the weight itself instead of its input.",
+            "hint": "What is $w_2$ multiplied by in the formula?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for the second weight.",
-        "misconception": "Only $w_2$ changes. Everything without it is a fixed number.",
-        "hint": "$w_2$ is multiplied by its input, and by the $3$ in front."
+        "explanation": "This is not the partial derivative for $w_2$.",
+        "hint": "Every term without $w_2$ is a constant. What is $w_2$ multiplied by?"
       },
       "check": {
         "kind": "derivative",
@@ -902,7 +905,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Only $w_2$ changes. It is multiplied by its input $-7$ and by $3$. So the slope is $3 \\cdot (-7) = -21$."
+      "whyCorrect": "Only $w_2$ changes. It is multiplied by its input $-7$ and by $3$, so the partial derivative is $3 \\cdot (-7) = -21$."
     }
   ]
 }
