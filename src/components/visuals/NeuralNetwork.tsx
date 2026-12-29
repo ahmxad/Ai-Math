@@ -10,6 +10,8 @@ const RADIUS = 27;
 const GAP = 92;
 /** Where a weight sits on its line. In the middle, crossing lines would put two weights in one place. */
 const WEIGHT_AT = 0.32;
+/** A long weight such as 1.88 needs more room next to its neuron. */
+const LONG_WEIGHT_AT = 0.4;
 
 /** Layers from left to right, with a line for each weight. A weight below zero has a dashed line. */
 export function NeuralNetwork(props: { readonly visual: VisualOf<'neural-network'> }) {
@@ -28,6 +30,7 @@ export function NeuralNetwork(props: { readonly visual: VisualOf<'neural-network
       ),
     );
   const neurons = () => props.visual.layers.flatMap((layer, index) => layer.map((label, neuron) => ({ ...place(index, neuron), label })));
+  const at = (weight: number) => (formatNumber(weight).length > 3 ? LONG_WEIGHT_AT : WEIGHT_AT);
   const position = (x: number, y: number) => ({ left: `${(x / WIDTH) * 100}%`, top: `${(y / height()) * 100}%` });
   return (
     <div class="relative mx-auto select-none" style={fitScreen(WIDTH, height())}>
@@ -64,7 +67,7 @@ export function NeuralNetwork(props: { readonly visual: VisualOf<'neural-network
             aria-hidden="true"
             data-testid="weight"
             class="absolute -translate-1/2 rounded bg-surface/85 px-1 text-base leading-tight tabular-nums"
-            style={position(start.x + (end.x - start.x) * WEIGHT_AT, start.y + (end.y - start.y) * WEIGHT_AT)}
+            style={position(start.x + (end.x - start.x) * at(weight!), start.y + (end.y - start.y) * at(weight!))}
           >
             {formatNumber(weight!)}
           </span>
