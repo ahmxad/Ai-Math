@@ -3,8 +3,8 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**Paused on 2026-12-29 after `e793606`, at the wish of the user.** Nothing runs. Levels 1 to 5 are finished in words, titles, texts and pictures. Level 6 is half done, Level 7 is open. **Next: the numbered list
-under “Next steps”, from number 1.**
+**Paused on 2026-12-29 at the wish of the user (weekly limit).** Nothing runs. All lessons of Levels 1 to 7 are written, read by the editor and committed; no draft is unread.
+Open: reviews, part J, the end. **Next: number 1 under “Next steps”.**
 
 ## Parts
 
@@ -14,11 +14,11 @@ under “Next steps”, from number 1.**
 | A2 | `STATE.md` on one page, `HISTORY.md`, `archive/`, `CLAUDE.md`, `PLAN.md` | done |
 | A3 | README: offline use needs the download | done |
 | A4 | Useful scripts from `tools/` to `scripts/` | done. The unused rest of `tools/` is still on the laptop: the user can delete it |
-| B | `WORDS.md`, and the validator checks it | done. A level is checked as soon as its heading loses "(planned)" |
+| B | `WORDS.md`, and the validator checks it | done. Since `3449e80` all seven levels are checked; “(planned)” and `isPlanned` are gone |
 | F | Lessons on a laptop | done. Every third to sixth step was measured at 1366 × 768 and 1024 × 768: nothing is hidden |
 | G | Faults seen in the app, then every page at five widths | done. Also fixed: in the placement test and the reviews, the line above the question pushed the picture under the bar on a laptop; a gap on Downloads; two forms of “Page not found”; “Check answer” in two lines at 320 px |
 | Model | Three model lessons, two versions each, the winner in `WRITING-STYLE.md` | done; they are reviewed together with their units |
-| C, D, E | Levels 1 to 7: see the units below | half done: Levels 1 to 5 finished except reviews, Level 6 half done, Level 7 open |
+| C, D, E | Levels 1 to 7: see the units below | words, titles, texts and pictures done for all levels; reviews open, see the units |
 | H | Report a mistake, version, share preview, install data | done; the pictures are made again at the end |
 | I | iOS Simulator | done. Safari on a simulated iPhone 17 opened every main page in dark and light, the Lab, the download, and a lesson with the server switched off; nothing was broken. A simulator is not an iPhone. `scripts/iphone.mjs` can be started by hand on GitHub |
 | J | The last attack with fresh reviewers | open |
@@ -53,44 +53,53 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 1 / 0 / 4 |
 | 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 1 |
 | 4 | `the-way-down` | The gradient | 5 | done | done | done | 2 / 2 / 8 |
-| 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 19 / 0 / 44 |
-| 5 | `downhill` | Gradient descent | 4 | done | done | done | 2 / 2 / 47 |
-| 5 | `first-network` | Neural networks | 4 | done | done | done | 20 / 20 / 45 |
-| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 37 / 37 / 73 |
-| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 27 / 27 / 68 |
-| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 17 / 17 / 43 |
-| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 21 / 21 / 57 |
-| 6 | `one-block` | The transformer block | 6 | done | done | done | 25 / 25 / 67 |
-| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 28 / 28 / 58 |
+| 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 0 / 0 / 2 |
+| 5 | `downhill` | Gradient descent | 4 | done | done | done | 1 / 1 / 3 |
+| 5 | `first-network` | Neural networks | 4 | done | done | done | 1 / 1 / 4 |
+| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 2 / 2 / 10 |
+| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 0 / 27 / 0 |
+| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 0 / 17 / 0 |
+| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 0 / 21 / 2 |
+| 6 | `one-block` | The transformer block | 6 | done | done | done | 0 / 25 / 0 |
+| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 0 / 28 / 0 |
 | 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 25 / 25 / 55 |
-| 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | 36 / 36 / 80 |
+| 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 36 / 36 / 80 |
 | 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 20 / 20 / 43 |
 | 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 20 / 20 / 44 |
-| 7 | `first-papers` | Reading Attention and LoRA | 4 | open | open | open | 21 / 21 / 47 |
-| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | open | open | open | 36 / 36 / 71 |
+| 7 | `first-papers` | Reading Attention and LoRA | 4 | done | done | done | 21 / 21 / 47 |
+| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 36 / 36 / 71 |
 
 
 ## Half done
 
-- **`whole-transformer` and Level 7 from `signs-of-papers` on**: old text, writers at work on the first three. Tables that need names for rows and columns: extra-surprise 2, missing-lines 2, read-the-results 6. missing-lines still says “lowest place”.
-  Later lessons say “146 weights”, but this number has 2 biases in it: “parameters”.
+No lesson file is half written. What is open:
+
+- **Level 6, findings of the beginner that are not fixed** (4 Medium, 13 Low; words and proposals in `tools/final-stage/rev/beginner-level-6.md`; recorded as 243). Medium: waves 6 (from the way of the seat to the angle),
+  where-in-the-text 9 (entries counted from 0, pair i = entries 2i and 2i + 1), why-the-root 3 (say that the entries are random before training), the help for the symbol P (mini-transformer, loss-at-every-place: there P is a matrix).
+  Low: pieces-of-text 10, next-word 1, close-in-meaning last page, waves 2, where-in-the-text 6, three-views 3, side-by-side 1, keep-and-correct 2, layer-norm 1, each-row-by-itself 3, shapes-all-the-way 5, review-attention 7 and last page.
+  The proposals are not checked: read them as editor. The Lab, several-heads 11, side-by-side 10 and loss-at-every-place 9 must say the same about who chose the 146 numbers: we gave each one a purpose, a program searched.
+- **Reviews that were stopped before they had a result, so nothing is recorded:** examiner of Level 6 (both halves), beginner of Level 7.
+- **Low findings of Level 5 left as they are:** squash 8 has no line “Read it aloud” for its formula. All others are fixed in `a166992`.
+- **Pictures not looked at after their last change:** small-network-back 4 (new numbers 3 and 7). Levels 6 and 7 were seen completely at 320 px light, but only some steps at 390 px dark.
 
 ## Next steps
 
-1. Done: what the beginner found in Level 4 (record 238). The changed steps wait for the last sweep.
-2. Done: the first four units of Level 6 and the first unit of Level 7, read by the editor, every picture seen at 320 px light, some at 390 px dark.
-3. Finish `whole-transformer`, `signs-of-papers` and `chance-in-papers`: read each draft as editor, look at every picture, check, commit, push. Then write the last three units of Level 7.
-4. Reviews. Solver: being-wrong, first-network, scores-to-chances and the changed questions. Examiner: first-network, scores-to-chances. Then a beginner for Level 5. After that solver, examiner and beginner for Levels 6 and 7. A beginner for
-   the 72 questions of Level 0 with a new picture. At the end a small sweep over everything that changed after its review.
-5. Done: the tables that touched the edge of the panel at 320 px.
-6. Part J. Then “The end”: remove every “(planned)” from `WORDS.md` and the then useless `isPlanned` in `scripts/words.ts`, make the pictures for sharing again (`scripts/make-pictures.ts`), measure again, `FINAL-REVIEW.md`,
-   the pull request, the report. Do not merge and do not publish.
+1. Look at the GitHub run of the last push. Only `check:reviews` may fail. New since the last finished run: two repairs for the browser tests `offline.spec.ts:81` and `github-pages.spec.ts:90`
+   (`LessonLoader.tsx`, `src/state/update.ts`), which only GitHub can confirm. Anything else that is red is fixed first.
+2. Fix the findings of Level 6 above.
+3. Reviews with fresh agents, at most three at a time, prompts in `tools/final-stage/prompts.md` (change levels, lessons and folders). Examiner for Level 6 in two halves (up to no-looking-ahead, from several-heads on). Solver, examiner and beginner for Level 7.
+   Make the sheets again first: `npm run gate -- sheets <folder> <lessons>`; a solver gets only `*.questions.md`, a beginner only `*.learner.md`. Fix, then record on the commit that they read.
+4. A beginner for the 72 questions of Level 0 with a new picture. Then a sweep over everything that changed after its review, until `npm run check:reviews` says 0.
+5. Part J.
+6. “The end”: the pictures for sharing again (`scripts/make-pictures.ts`), measure again (`npm run texts -- measure`), test the update from the online version, `FINAL-REVIEW.md`, delete `tools/final-stage` from the tree, a green run,
+   the pull request, the report of one page. Do not merge and do not publish.
 
 ## Tests
 
-- **Laptop, 2026-12-29:** `validate:content` 317 files, `verify:answers` 798 answers and `check:methods` 897 questions passed after the last change of content, the types are right and the app builds. Browser tests did not run here.
-- **`check:reviews` fails and must fail:** the table counts the missing reviews. It is the only reason why the jobs “Check” and “All tests” are red on GitHub for this branch. It turns green at the end of step 4.
-- **GitHub:** the last finished run is 52486903972 for `308f81b`. Lean and all 15 browser jobs passed. “Check” failed only at `check:reviews`, and so “All tests” failed too.
+- **Laptop, 2026-12-29:** `validate:content` (317 files), `verify:answers` (798 answers), `check:methods` (897 questions) and the types passed at `0977a65` or just before it. All unit tests ran once: 717 of 718 passed; the failing one (a Lab text was too long) is
+  repaired and its file passed. Browser tests did not run here.
+- **`check:reviews` fails and must fail:** the table counts the missing reviews. It keeps the jobs “Check” and “All tests” red on GitHub until step 4 is done.
+- **GitHub:** the last finished run is 52537707168 for `1b81c63`. Besides `check:reviews`, Chromium 5/5 and WebKit 4/5 failed at the two tests of step 1. The repairs have a unit test each.
 
 ## Tools of this stage
 
@@ -105,9 +114,11 @@ ends, the folder is deleted from the tree and stays in the history.
 ## Learned in this stage
 
 - Subagents: at most three at a time, and only with the approval of this stage. They never commit. The editor reads every word of a draft.
-- `validate:content` writes its errors to stderr: use `2>&1`. To test a level that is still “(planned)” in `WORDS.md`, remove the word for the moment.
+- `validate:content` writes its errors to stderr: use `2>&1`.
 - A review is recorded for the commit that the reviewer read, so that everything changed later stays “missing” for the last sweep.
 - After each edit, read whether the reason is still there. New steps move the numbers of later steps. A new question needs `gate/wrong-methods/<lesson>.json` and `npx tsx scripts/make-glass.ts`.
+- A quoted formula that is wider than its box at 320 px is divided into more `lines` of the picture, never changed. `npm run look` prints “wider than its box”. It takes steps as `5,6`, not `5-6`, and only one may run at a time.
+- In a text, a bare `$T$` shows the help for the temperature and a bare `$N$` the one for “normed”: use another letter or no formula.
 - A story must not end with the number that answers the next question. Words such as “add up to 1” directly before a question with the answer 1 are found by `check:methods`.
 - A lesson lists every symbol that its texts or pictures show in `usesSymbolIds`.
 - Three columns with names fit at 320 px, four often do not. Names of columns up to about 6 letters, texts in circles up to 4 or 5, names of machines up to 8. A negative number in a circle is `$-6$`.
