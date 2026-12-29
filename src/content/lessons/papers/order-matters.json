@@ -4,7 +4,7 @@
   "nodeId": "node.order-matters",
   "metadata": {
     "title": "The order in KL divergence",
-    "summary": "Why the KL divergence is no distance.",
+    "summary": "If you swap the two distributions, the KL divergence usually changes, so it is not a distance.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.order-matters-1",
-      "statement": "Say which of the two distributions draws the outcomes"
+      "statement": "Say from which of the two distributions the outcomes are sampled"
     },
     {
       "id": "objective.order-matters-2",
-      "statement": "Say when the divergence has no limit"
+      "statement": "Explain when the KL divergence is infinite"
     },
     {
       "id": "objective.order-matters-3",
-      "statement": "Read the order in a paper"
+      "statement": "Read the order of the two distributions in a paper"
     }
   ],
   "introducesSymbolId": null,
@@ -30,6 +30,7 @@
     "symbol.decimal-point",
     "symbol.distribution",
     "symbol.divergence",
+    "symbol.dot",
     "symbol.drawn",
     "symbol.e",
     "symbol.equals",
@@ -37,15 +38,16 @@
     "symbol.fraction-bar",
     "symbol.log",
     "symbol.minus",
+    "symbol.plus",
     "symbol.sum",
     "symbol.vector",
     "symbol.x"
   ],
   "aiApplications": [
     {
-      "title": "Holding a chatbot near its old self",
-      "explanation": "When a chatbot learns from the choices of people, it could forget how to write normal texts.",
-      "example": "So a divergence from the old model becomes a part of the goal. In the last readings of this level you see this formula in a paper."
+      "title": "Keeping a new chatbot close to the old one",
+      "explanation": "When a chatbot is trained on the choices of people, it can become worse at writing normal texts.",
+      "example": "So some papers make a KL divergence between the new and the old model a part of the goal. At the end of this level, you will read such a formula."
     }
   ],
   "bookSectionIds": [
@@ -55,35 +57,47 @@
     {
       "id": "step.two",
       "type": "story",
-      "prompt": "Swap them",
+      "prompt": "Swapping the two distributions",
       "visual": {
-        "kind": "probability-chart",
-        "altText": "Chances of q: heads 0.9, tails 0.1.",
+        "kind": "matrix-grid",
+        "altText": "A table with a column for each of the outcomes heads and tails. p: 0.5, 0.5. q: 0.9, 0.1.",
         "interactive": false,
-        "outcomes": [
+        "matrices": [
           {
-            "label": "heads",
-            "probability": 0.9
-          },
-          {
-            "label": "tails",
-            "probability": 0.1
+            "label": "",
+            "rows": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.9,
+                0.1
+              ]
+            ],
+            "rowNames": [
+              "$p$",
+              "$q$"
+            ],
+            "columnNames": [
+              "heads",
+              "tails"
+            ]
           }
         ]
       },
       "body": [
-        "$p$ is a fair coin: $[0.5, 0.5]$. $q$ is a coin that mostly shows heads: $[0.9, 0.1]$.",
-        "With base $e$, $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ is about $0.51$. If you swap them, $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ is about $0.37$.",
-        "A distance is the same in both directions. So this is no distance, although some texts call it one."
+        "Let $p$ be the distribution of a fair coin, and $q$ that of a coin that usually shows heads. With the natural logarithm, $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ is about $0.51$, but $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ is about $0.37$.",
+        "A distance is the same in both directions, but the KL divergence usually is not. So it is not a distance, although some texts call it one."
       ]
     },
     {
       "id": "step.who",
       "type": "story",
-      "prompt": "The first one draws",
+      "prompt": "Sampling from the first distribution",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the K L divergence of p and q equals the expected value, where x is drawn from p, of log of p of x over q x.",
+        "altText": "The formula: the K L divergence of p and q equals the expected value, where x is sampled from p, of log of p of x over q x.",
         "interactive": false,
         "lines": [
           {
@@ -95,33 +109,22 @@
         ]
       },
       "body": [
-        "Why are they different? The sum with $p(x)$ in front is an expected value. The outcomes come from $p$, the first letter.",
-        "So the first letter says what really happens. The second letter says what was expected."
+        "In the sum, each logarithm is multiplied by $p(x)$. So the KL divergence is an expected value, and the outcomes are sampled from $p$, the first distribution.",
+        "The first distribution says what really happens, and the second one what was expected. If you swap them, other outcomes count more."
       ]
     },
     {
       "id": "step.draws",
       "type": "mcq",
-      "prompt": "Now look at $D_{\\mathrm{KL}}(q \\,\\|\\, p)$. Where do the outcomes come from?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: the K L divergence of q and p.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "D_{\\mathrm{KL}}(q \\,\\|\\, p)"
-          }
-        ]
-      },
+      "prompt": "From which distribution are the outcomes sampled in $D_{\\mathrm{KL}}(q \\,\\|\\, p)$?",
       "choices": [
         {
           "id": "p",
-          "label": "From $p$, because $p$ is always the truth",
+          "label": "From $p$, because $p$ is always the true distribution",
           "correct": false,
           "feedback": {
-            "explanation": "The letter alone says nothing. The place counts.",
-            "misconception": "You may have learned “$p$ is the truth”.",
-            "hint": "Which letter stands first here?"
+            "explanation": "The letter does not decide this. Only the order counts.",
+            "hint": "Which distribution is the first one here?"
           }
         },
         {
@@ -129,24 +132,22 @@
           "label": "Half from $p$ and half from $q$",
           "correct": false,
           "feedback": {
-            "explanation": "Only one of them draws.",
-            "misconception": "You may have thought that both count the same.",
-            "hint": "What stands below the E in the formula?"
+            "explanation": "Only one of the two distributions is below the $\\mathbb{E}$.",
+            "hint": "For $D_{\\mathrm{KL}}(p \\,\\|\\, q)$, it is $p$. What happens if you swap the two letters?"
           }
         },
         {
           "id": "right",
-          "label": "From $q$, because it stands first",
+          "label": "From $q$, because $q$ is the first one",
           "correct": true
         },
         {
           "id": "data",
-          "label": "From the data, whatever the letters say",
+          "label": "From the data, whatever the letters are",
           "correct": false,
           "feedback": {
-            "explanation": "Only if the first letter stands for the data.",
-            "misconception": "You may have thought of training.",
-            "hint": "Which letter stands first here?"
+            "explanation": "This is true only if the first letter is the distribution of the data.",
+            "hint": "Which distribution is the first one here?"
           }
         }
       ],
@@ -154,24 +155,42 @@
         "kind": "conceptual",
         "rationale": "The question asks how a formula is read. Nothing is calculated."
       },
-      "whyCorrect": "The first letter draws. Here it is $q$."
+      "whyCorrect": "The outcomes are sampled from the first distribution. In $D_{\\mathrm{KL}}(q \\,\\|\\, p)$, this is $q$."
     },
     {
       "id": "step.work",
       "type": "fill-number",
-      "prompt": "Another coin: $p = [0.5, 0.5]$ and $q = [0.8, 0.2]$. The logarithm of $\\frac{p(x)}{q(x)}$ is about $-0.47$ for heads and $0.92$ for tails. With these numbers, what is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "prompt": "Here is another coin. The last row is the natural logarithm of $\\frac{p(x)}{q(x)}$, rounded. With these numbers, what is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
       "visual": {
-        "kind": "probability-chart",
-        "altText": "Chances of q: heads 0.8, tails 0.2.",
+        "kind": "matrix-grid",
+        "altText": "A table with a column for each of the outcomes heads and tails. p: 0.5, 0.5. q: 0.8, 0.2. The logarithm of p over q: minus 0.47, 0.92.",
         "interactive": false,
-        "outcomes": [
+        "matrices": [
           {
-            "label": "heads",
-            "probability": 0.8
-          },
-          {
-            "label": "tails",
-            "probability": 0.2
+            "label": "",
+            "rows": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.8,
+                0.2
+              ],
+              [
+                -0.47,
+                0.92
+              ]
+            ],
+            "rowNames": [
+              "$p$",
+              "$q$",
+              "log"
+            ],
+            "columnNames": [
+              "heads",
+              "tails"
+            ]
           }
         ]
       },
@@ -189,9 +208,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "That is the sum of the two logarithms.",
-            "misconception": "You may have forgotten the chances in front.",
-            "hint": "How often does each side of the coin $p$ come?"
+            "explanation": "$0.45$ is the sum of the two logarithms alone.",
+            "hint": "By what is each logarithm multiplied?"
           }
         },
         {
@@ -201,9 +219,8 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "Here the minus sign got lost.",
-            "misconception": "You may have added $0.47$.",
-            "hint": "What is $0.92 - 0.47$?"
+            "explanation": "If you overlook the minus sign, you get $0.5 \\cdot 0.47 + 0.5 \\cdot 0.92 = 0.695$.",
+            "hint": "What is $0.5 \\cdot (-0.47)$?"
           }
         },
         {
@@ -213,16 +230,14 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "Here the logarithms were multiplied by the chances of $q$.",
-            "misconception": "You may have taken the second letter for the draws.",
-            "hint": "Which coin is really thrown?"
+            "explanation": "If you multiply by $q(x)$ instead of $p(x)$, you get $-0.376 + 0.184 = -0.192$. But a KL divergence is never negative.",
+            "hint": "From which distribution are the outcomes sampled?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the divergence.",
-        "misconception": "The coin $p$ is thrown, and $q$ was expected.",
-        "hint": "Multiply each logarithm by the chance in $p$. Then add."
+        "explanation": "This is not the KL divergence of $p$ and $q$.",
+        "hint": "Multiply each logarithm by its probability in $p$ first."
       },
       "check": {
         "kind": "numeric",
@@ -267,63 +282,79 @@
           "den": 1000
         }
       },
-      "whyCorrect": "The two logarithms add up to $0.45$, and half of it is $0.225$."
+      "whyCorrect": "The outcomes are sampled from $p$, so both logarithms are multiplied by $0.5$. This gives $-0.235 + 0.46 = 0.225$."
     },
     {
       "id": "step.never",
       "type": "story",
-      "prompt": "When somebody says “never”",
-      "visual": {
-        "kind": "probability-chart",
-        "altText": "Chances of q: sun 0.5, rain 0.5, snow 0.",
-        "interactive": false,
-        "outcomes": [
-          {
-            "label": "sun",
-            "probability": 0.5
-          },
-          {
-            "label": "rain",
-            "probability": 0.5
-          },
-          {
-            "label": "snow",
-            "probability": 0
-          }
-        ]
-      },
-      "body": [
-        "$q$ says that snow never comes. But with $p$ it comes sometimes. The smaller the chance in $q$, the larger the surprise, without end. So for the chance $0$, papers say: $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ is infinite.",
-        "The other way around: if $q$ draws, snow never comes, so it adds $0$. Then $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ is a usual number, because $p$ gives sun and rain some chance."
-      ]
-    },
-    {
-      "id": "step.infinite",
-      "type": "mcq",
-      "prompt": "$p = [0.5, 0.5, 0]$ and $q = [0.25, 0.25, 0.5]$. Which divergence is infinite?",
+      "prompt": "An outcome that is impossible in $q$",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. p: 0.5, 0.5, 0. q: 0.25, 0.25, 0.5.",
+        "altText": "A table with a column for each of the outcomes sun, rain and snow. p: 0.4, 0.4, 0.2. q: 0.5, 0.5, 0.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$p$",
+            "label": "",
             "rows": [
+              [
+                0.4,
+                0.4,
+                0.2
+              ],
               [
                 0.5,
                 0.5,
                 0
               ]
+            ],
+            "rowNames": [
+              "$p$",
+              "$q$"
+            ],
+            "columnNames": [
+              "sun",
+              "rain",
+              "snow"
             ]
-          },
+          }
+        ]
+      },
+      "body": [
+        "Snow has the probability $0.2$ in $p$, but $0$ in $q$. The smaller a probability in $q$ is, the larger the surprise, without end. So for the probability $0$, papers say that $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ is infinite.",
+        "In the other order, the outcomes are sampled from $q$. Snow never comes and adds $0$, so $D_{\\mathrm{KL}}(q \\,\\|\\, p)$ is an ordinary number here."
+      ]
+    },
+    {
+      "id": "step.infinite",
+      "type": "mcq",
+      "prompt": "The rows show two distributions over the outcomes A, B and C. Which KL divergence is infinite?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A table with a column for each of the outcomes A, B and C. p: 0.5, 0.5, 0. q: 0.25, 0.25, 0.5.",
+        "interactive": false,
+        "matrices": [
           {
-            "label": "$q$",
+            "label": "",
             "rows": [
+              [
+                0.5,
+                0.5,
+                0
+              ],
               [
                 0.25,
                 0.25,
                 0.5
               ]
+            ],
+            "rowNames": [
+              "$p$",
+              "$q$"
+            ],
+            "columnNames": [
+              "A",
+              "B",
+              "C"
             ]
           }
         ]
@@ -339,9 +370,8 @@
           "label": "$D_{\\mathrm{KL}}(p \\,\\|\\, q)$",
           "correct": false,
           "feedback": {
-            "explanation": "Here $p$ draws, and $q$ expects everything that can come.",
-            "misconception": "You may have looked for a zero in the first list.",
-            "hint": "Who says “never”, and who draws this outcome all the same?"
+            "explanation": "Here the outcomes are sampled from $p$, so only A and B come. Both are possible in $q$.",
+            "hint": "Which outcome has the probability $0$, and in which row?"
           }
         },
         {
@@ -349,19 +379,17 @@
           "label": "Both of them",
           "correct": false,
           "feedback": {
-            "explanation": "One zero is no trouble: an outcome that is never drawn costs nothing.",
-            "misconception": "You may have thought that a zero is always bad.",
-            "hint": "Who says “never”, and who draws this outcome all the same?"
+            "explanation": "An outcome that is never sampled adds $0$, so one of the two is an ordinary number.",
+            "hint": "In which distribution does C never come?"
           }
         },
         {
           "id": "none",
-          "label": "None of them",
+          "label": "Neither of them",
           "correct": false,
           "feedback": {
-            "explanation": "One of the lists says “never” about something that happens.",
-            "misconception": "You may have overlooked the $0$.",
-            "hint": "Who says “never”, and who draws this outcome all the same?"
+            "explanation": "One distribution gives the probability $0$ to an outcome that is possible in the other one.",
+            "hint": "In which order is this outcome sampled?"
           }
         }
       ],
@@ -369,12 +397,12 @@
         "kind": "conceptual",
         "rationale": "The question asks where “never” meets an outcome that is drawn. Nothing is calculated."
       },
-      "whyCorrect": "$q$ draws the third outcome in half of all cases. But $p$ says that it never comes."
+      "whyCorrect": "In $D_{\\mathrm{KL}}(q \\,\\|\\, p)$, the outcomes are sampled from $q$, so C comes in half of all cases. But C has the probability $0$ in $p$, so its surprise is infinite."
     },
     {
       "id": "step.finite",
       "type": "fill-number",
-      "prompt": "Now $p = [0.5, 0.5, 0]$ and $q = \\left[\\frac{1}{32}, \\frac{1}{8}, \\frac{27}{32}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "prompt": "Let $p = [0.5, 0.5, 0]$ and $q = \\left[\\frac{1}{32}, \\frac{1}{8}, \\frac{27}{32}\\right]$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ with base $2$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum over x of p of x log base 2 of p of x over q x.",
@@ -398,9 +426,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the sum of two logarithms.",
-            "misconception": "You may have forgotten the chances in front.",
-            "hint": "How often does each outcome come with $p$?"
+            "explanation": "$6$ is $4 + 2$, the sum of the two logarithms alone.",
+            "hint": "By what is each logarithm multiplied?"
           }
         },
         {
@@ -410,8 +437,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the part of the first outcome.",
-            "misconception": "You may have stopped too early.",
+            "explanation": "$2$ is only the part of the first outcome.",
             "hint": "What does the second outcome add?"
           }
         },
@@ -422,16 +448,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the fraction was turned around.",
-            "misconception": "You may have put $q$ in the numerator.",
-            "hint": "Which letter stands first?"
+            "explanation": "If you swap $p(x)$ and $q(x)$ in the fraction, you get $-3$. But a KL divergence is never negative.",
+            "hint": "Which of the two is the numerator?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the divergence.",
-        "misconception": "The third outcome never comes with $p$, so it adds $0$.",
-        "hint": "For the first two outcomes, work out $\\frac{p(x)}{q(x)}$ and its logarithm with base $2$."
+        "explanation": "This is not the KL divergence of $p$ and $q$.",
+        "hint": "The third outcome adds $0$. What is $\\frac{p(x)}{q(x)}$ for the first two?"
       },
       "check": {
         "kind": "numeric",
@@ -508,12 +532,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The fractions are $16$ and $4$, so the logarithms are $4$ and $2$. Half of $4$ plus half of $2$ is $3$."
+      "whyCorrect": "The third outcome is never sampled, so it adds $0$. The other two fractions are $16$ and $4$, with the logarithms $4$ and $2$. So the result is $0.5 \\cdot 4 + 0.5 \\cdot 2 = 3$."
     },
     {
       "id": "step.papers",
       "type": "story",
-      "prompt": "Which order do papers use?",
+      "prompt": "The order in papers",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the K L divergence of data and model, the K L divergence of new and old.",
@@ -528,44 +552,32 @@
         ]
       },
       "body": [
-        "Data first: the model must expect everything that the data shows. This is what training with cross-entropy does.",
-        "The new model first: a new model is held near an old one. It costs much when the new one often writes what the old one finds almost impossible.",
-        "So always look which one stands first."
+        "In the first formula, the model must give a probability above $0$ to everything in the data. Training with the cross-entropy makes this KL divergence small.",
+        "The second formula keeps a new model close to an old one. It is large if the new model often writes texts that are almost impossible for the old one.",
+        "So check which distribution is first."
       ]
     },
     {
       "id": "step.silent",
       "type": "mcq",
-      "prompt": "A new model is held near an old one with $D_{\\mathrm{KL}}(\\text{new} \\,\\|\\, \\text{old})$. A text has a good chance in the old model. The new model never writes it. What does this text add to the sum?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: the K L divergence of new and old.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "D_{\\mathrm{KL}}(\\text{new} \\,\\|\\, \\text{old})"
-          }
-        ]
-      },
+      "prompt": "$D_{\\mathrm{KL}}(\\text{new} \\,\\|\\, \\text{old})$ keeps a new model close to an old one. A text is quite likely in the old model, but the new one never writes it. What does this text add to the sum?",
       "choices": [
         {
           "id": "reward",
-          "label": "It adds a number below zero.",
+          "label": "It adds a negative number.",
           "correct": false,
           "feedback": {
-            "explanation": "The formula does not know which model is better.",
-            "misconception": "You may have thought of a reward.",
-            "hint": "How often does the first model write this text?"
+            "explanation": "This would be right if the new model wrote the text sometimes, but less often than the old one.",
+            "hint": "By which probability is the logarithm multiplied?"
           }
         },
         {
           "id": "infinite",
-          "label": "It adds infinitely much.",
+          "label": "It adds an infinite number.",
           "correct": false,
           "feedback": {
-            "explanation": "Trouble comes when the second one says “never”.",
-            "misconception": "You may have thought that every zero is trouble.",
-            "hint": "How often does the first model write this text?"
+            "explanation": "For this, the text must be impossible in the old model and possible in the new one.",
+            "hint": "By which probability is the logarithm multiplied?"
           }
         },
         {
@@ -578,9 +590,8 @@
           "label": "It adds a very large number.",
           "correct": false,
           "feedback": {
-            "explanation": "The new model stands first, and it never draws this text.",
-            "misconception": "You may have thought of the other order.",
-            "hint": "How often does the first model write this text?"
+            "explanation": "For this, the new model must write the text often.",
+            "hint": "From which of the two models are the texts sampled?"
           }
         }
       ],
@@ -588,7 +599,7 @@
         "kind": "conceptual",
         "rationale": "The question asks which part of a sum counts. Nothing is calculated."
       },
-      "whyCorrect": "What the first model never writes is never drawn. It counts nothing, so in this order a model may become silent about things."
+      "whyCorrect": "The texts are sampled from the new model, which never writes this one, so it adds $0$. In this order, a new model can stop writing some texts, and this alone does not make the KL divergence infinite."
     }
   ]
 }
