@@ -4,7 +4,7 @@
   "nodeId": "node.same-way-or-not",
   "metadata": {
     "title": "The sign of the dot product",
-    "summary": "The sign of the score tells how two arrows point.",
+    "summary": "The sign of the dot product shows whether two arrows point in similar directions, in opposite ones, or form a right angle.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.same-way-or-not-1",
-      "statement": "Tell from two arrows whether their dot product is above, at or below zero"
+      "statement": "Tell from two arrows whether their dot product is positive, zero or negative"
     },
     {
       "id": "objective.same-way-or-not-2",
-      "statement": "Find arrows that meet in a square corner"
+      "statement": "Find a missing entry, so that two vectors are orthogonal"
     },
     {
       "id": "objective.same-way-or-not-3",
-      "statement": "Say why a long arrow can get a high score"
+      "statement": "Explain why a long vector can have a high dot product"
     }
   ],
   "introducesSymbolId": null,
@@ -38,9 +38,9 @@
   ],
   "aiApplications": [
     {
-      "title": "The highest score counts most",
-      "explanation": "In attention, a model compares all scores for one word with each other. The word takes in most from the one with the highest score. It does not matter whether the scores are above or below zero. What counts is how far apart they are.",
-      "example": "Two words get the scores $-1$ and $-5$. Both are below zero. Still the word with $-1$ counts more."
+      "title": "Only the comparison counts",
+      "explanation": "In attention, a word gets one dot product with each word before it. It takes in most from the word with the highest one, even if all of them are negative. What counts is how far apart they are.",
+      "example": "If two words have the dot products $-1$ and $-5$, the word with $-1$ counts more."
     }
   ],
   "bookSectionIds": [
@@ -50,10 +50,10 @@
     {
       "id": "step.turn",
       "type": "story",
-      "prompt": "Turn the arrow",
+      "prompt": "The dot product of two arrows",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero. v goes 3 right and 1 up. u goes 2 right and 2 up. Their dot product is 8. You can move the tip of v.",
+        "altText": "Two arrows from the origin. The arrow v goes 3 steps right and 1 up. The arrow u goes 2 steps right and 2 up. Their dot product is 8. You can move the tip of v.",
         "interactive": true,
         "score": true,
         "x": {
@@ -78,17 +78,17 @@
         ]
       },
       "body": [
-        "The score below the picture is the dot product $u \\cdot v$. Move the arrow $v$ around.",
-        "Where is the score above zero? Where is it below? And where is it exactly zero?"
+        "Vectors with two entries are arrows, so we can see what their dot product means. Below the picture, you can read $u \\cdot v$ as a score.",
+        "Move the tip of $v$, and find places where the dot product is positive, negative and exactly zero."
       ]
     },
     {
       "id": "step.three-cases",
       "type": "story",
-      "prompt": "Above, zero, below",
+      "prompt": "Positive, zero and negative",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Four arrows from zero. u goes 3 right. The arrow labelled above zero goes 2 right and 3 up. The one labelled zero goes 4 up, in a square corner to u. The one labelled below zero goes 2 left and 3 down.",
+        "altText": "Four arrows from the origin. The arrow u goes 3 steps right. The arrow “positive” goes 2 steps right and 3 up. The arrow “zero” goes 4 steps up and forms a right angle with u. The arrow “negative” goes 2 steps left and 3 down.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -107,7 +107,7 @@
           {
             "x": 2,
             "y": 3,
-            "label": "above zero"
+            "label": "positive"
           },
           {
             "x": 0,
@@ -117,23 +117,22 @@
           {
             "x": -2,
             "y": -3,
-            "label": "below zero"
+            "label": "negative"
           }
         ]
       },
       "body": [
-        "Three arrows show the cases for a score with $u$.",
-        "Exactly zero: they meet in a square corner, like two edges of a sheet of paper.",
-        "Above zero: the smaller space between them is less than a square corner. So they point more the same way than opposite ways. Below zero: it is more, and they point more opposite ways."
+        "Two arrows from the origin form an angle. If they meet like the edges of a sheet of paper, it is a **right angle**, and the dot product is $0$.",
+        "If the angle is smaller, the dot product is positive, and the arrow goes partly in the direction of $u$. If the angle is larger, the dot product is negative, and the arrow goes partly against $u$."
       ]
     },
     {
       "id": "step.sign",
       "type": "mcq",
-      "prompt": "Which arrow has a score below zero with $u$?",
+      "prompt": "Which arrow has a negative dot product with $u$?",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Four arrows from zero. u goes 2 right and 3 up. a goes 5 left and 5 up. b goes 3 left and 2 up. c goes 4 left and 1 up.",
+        "altText": "Four arrows from the origin. The arrow u goes 2 steps right and 3 up. The arrow a goes 5 steps left and 5 up. The arrow b goes 3 steps left and 2 up. The arrow c goes 4 steps left and 1 up.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -207,9 +206,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $-10 + 15$, so $5$.",
-            "misconception": "You may have taken the arrow that goes furthest to the left.",
-            "hint": "Is the space between $u$ and $a$ less or more than a square corner?"
+            "explanation": "$u$ is $[2, 3]$ and $a$ is $[-5, 5]$, so their dot product is $-10 + 15 = 5$.",
+            "hint": "For a negative result, must the angle be smaller or larger than a right angle?"
           }
         },
         {
@@ -252,9 +250,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $-6 + 6$, so $0$. It meets $u$ in a square corner.",
-            "misconception": "You may have judged by eye.",
-            "hint": "Read both lists from the picture and work it out."
+            "explanation": "$u$ is $[2, 3]$ and $b$ is $[-3, 2]$, so their dot product is $-6 + 6 = 0$. They form a right angle.",
+            "hint": "For a negative result, must the angle be smaller or larger than this one?"
           }
         },
         {
@@ -419,15 +416,15 @@
           }
         }
       },
-      "whyCorrect": "$u$ is $[2, 3]$ and $c$ is $[-4, 1]$. The score is $-8 + 3$, so $-5$. The space between the two arrows is more than a square corner."
+      "whyCorrect": "$u$ is $[2, 3]$ and $c$ is $[-4, 1]$, so their dot product is $-8 + 3 = -5$. The angle between them is larger than a right angle."
     },
     {
       "id": "step.corner",
       "type": "story",
-      "prompt": "A square corner",
+      "prompt": "Orthogonal vectors",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero that meet in a square corner. One goes 3 right and 1 up. The other goes 1 left and 3 up.",
+        "altText": "Two arrows from the origin that form a right angle. One goes 3 steps right and 1 up. The other goes 1 step left and 3 up.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -451,18 +448,19 @@
         ]
       },
       "body": [
-        "Two arrows meet in a square corner exactly when their dot product is $0$. The arrow $[0, 0]$ is left out here. This rule has a proof. Here we only use it.",
-        "Here one product is $-3$, and the other one is $3$. They cancel each other."
+        "These two arrows form a right angle. Such vectors are called **orthogonal**.",
+        "Here the products are $-3$ and $3$, so the dot product is $0$. This is true for all orthogonal vectors, and also the other way round: if the dot product is $0$, the vectors are orthogonal.",
+        "We leave out the vector $[0, 0]$, because it has no direction."
       ],
       "latex": "[3, 1] \\cdot [-1, 3] = -3 + 3 = 0"
     },
     {
       "id": "step.make-corner",
       "type": "fill-number",
-      "prompt": "The vectors $[4, 3]$ and $[6, y]$ meet in a square corner. What is $y$?",
+      "prompt": "The vectors $[4, 3]$ and $[6, y]$ are orthogonal. What is $y$?",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero, 4 steps right and 3 steps up.",
+        "altText": "An arrow from the origin, 4 steps right and 3 steps up.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -493,9 +491,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "With $8$ the score is $24 + 24$. That is not zero.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "The two products must cancel each other."
+            "explanation": "With $y = 8$, the dot product is $24 + 24 = 48$, not $0$.",
+            "hint": "Which sign must $3y$ have, so that the sum with $24$ is zero?"
           }
         },
         {
@@ -505,8 +502,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-24$ is the product that you need, not the entry $y$.",
-            "misconception": "You may have stopped too early.",
+            "explanation": "$-24$ is the value of $3y$, not of $y$.",
             "hint": "$3$ times which number is $-24$?"
           }
         },
@@ -517,16 +513,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "Then the score is $24 - 13.5$.",
-            "misconception": "You may have multiplied across.",
-            "hint": "Work out $4 \\cdot 6$ first."
+            "explanation": "If you multiply crosswise, you get $4y + 18 = 0$, so $y = -4.5$.",
+            "hint": "Which entry has the same index as the $4$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this number the score is not zero.",
-        "misconception": "The score of a square corner is zero.",
-        "hint": "$4 \\cdot 6 + 3 \\cdot y$ must be $0$."
+        "explanation": "With this number, the dot product is not $0$.",
+        "hint": "The first product is $4 \\cdot 6$. What must the second product be?"
       },
       "check": {
         "kind": "equation",
@@ -578,72 +572,53 @@
           }
         ]
       },
-      "whyCorrect": "$4 \\cdot 6$ is $24$. So $3y$ must be $-24$, and $y$ is $-8$."
+      "whyCorrect": "The dot product $4 \\cdot 6 + 3y$ must be $0$. So $3y = -24$, and $y = -8$."
     },
     {
       "id": "step.nothing-shared",
       "type": "story",
-      "prompt": "What zero means for lists",
+      "prompt": "What zero means for a match",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists for action and jokes. The person is 5, 0. The film is 0, 4.",
+        "kind": "vector-plane",
+        "altText": "Two arrows from the origin. To the right is action, and up is jokes. The arrow “person” goes 5 steps right. The arrow “film” goes 4 steps up. They form a right angle.",
         "interactive": false,
-        "matrices": [
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 5
+        },
+        "vectors": [
           {
-            "label": "person",
-            "rows": [
-              [
-                5,
-                0
-              ]
-            ]
+            "x": 5,
+            "y": 0,
+            "label": "person"
           },
           {
-            "label": "film",
-            "rows": [
-              [
-                0,
-                4
-              ]
-            ]
+            "x": 0,
+            "y": 4,
+            "label": "film"
           }
         ]
       },
       "body": [
-        "A person cares only about action. A film has only jokes. The score is $0$: it says nothing for the film, and nothing against it.",
-        "Lists with more entries have no picture, but the meaning stays. Above zero: they fit. Zero: the score speaks neither for nor against a fit. Below zero: they pull in opposite ways."
+        "Here action goes to the right, and jokes go up. This person likes only action, and the film has only jokes.",
+        "The dot product is $0$, so it says nothing for this film and nothing against it.",
+        "Vectors with more entries are hard to draw, but the sign means the same: positive for a match, and negative for the opposite."
       ],
       "latex": "[5, 0] \\cdot [0, 4] = 0"
     },
     {
       "id": "step.cases",
       "type": "match-pairs",
-      "prompt": "How much space is between the two arrows? Match each score.",
-      "visual": {
-        "kind": "vector-plane",
-        "altText": "Graph paper with one arrow from zero, 1 step right and 2 steps up. It is the first arrow in each score.",
-        "interactive": false,
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -5,
-          "max": 5
-        },
-        "vectors": [
-          {
-            "x": 1,
-            "y": 2,
-            "label": "$[1, 2]$"
-          }
-        ]
-      },
+      "prompt": "Match each dot product with the angle between the two arrows.",
       "pairs": [
         {
           "id": "corner",
           "left": "$[1, 2] \\cdot [8, -4]$",
-          "right": "Exactly a square corner",
+          "right": "A right angle",
           "leftValue": {
             "op": "add",
             "args": [
@@ -688,7 +663,7 @@
         {
           "id": "same",
           "left": "$[1, 2] \\cdot [4, -1]$",
-          "right": "Less than a square corner",
+          "right": "Smaller than a right angle",
           "leftValue": {
             "op": "div",
             "left": {
@@ -774,7 +749,7 @@
         {
           "id": "opposite",
           "left": "$[1, 2] \\cdot [5, -3]$",
-          "right": "More than a square corner",
+          "right": "Larger than a right angle",
           "leftValue": {
             "op": "div",
             "left": {
@@ -863,47 +838,43 @@
           "leftPairId": "same",
           "rightPairId": "opposite",
           "feedback": {
-            "explanation": "$4 - 2$ is $2$. That is above zero.",
-            "misconception": "You may have seen a minus sign and thought: below zero.",
-            "hint": "What does a score above zero say about the space?"
+            "explanation": "$[1, 2] \\cdot [4, -1]$ is $4 - 2 = 2$. One entry is negative, but the dot product is positive.",
+            "hint": "What does a positive dot product say about the angle?"
           }
         },
         {
           "leftPairId": "corner",
           "rightPairId": "opposite",
           "feedback": {
-            "explanation": "$8 - 8$ is $0$.",
-            "misconception": "You may have looked only at the minus sign.",
-            "hint": "What does a score of exactly zero say?"
+            "explanation": "$[1, 2] \\cdot [8, -4]$ is $8 - 8 = 0$.",
+            "hint": "What does a dot product of zero say about the angle?"
           }
         },
         {
           "leftPairId": "opposite",
           "rightPairId": "same",
           "feedback": {
-            "explanation": "$5 - 6$ is $-1$. That is below zero.",
-            "misconception": "You may have looked only at the first entries.",
-            "hint": "What does a score below zero say about the space?"
+            "explanation": "$[1, 2] \\cdot [5, -3]$ is $5 - 6 = -1$, which is negative.",
+            "hint": "What does a negative dot product say about the angle?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This score does not say that.",
-        "misconception": "The minus sign in a list does not decide it alone.",
-        "hint": "Work out both products and add them. Is the result above zero, zero or below zero?"
+        "explanation": "At least one dot product belongs to another angle.",
+        "hint": "Calculate each dot product. Is it positive, zero or negative?"
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "From top to bottom, the scores are $0$, $2$ and $-1$. Zero means exactly a square corner. Above zero means less, and below zero means more."
+      "whyCorrect": "The dot product with $[8, -4]$ is $8 - 8 = 0$, so the angle is a right angle. With $[4, -1]$ it is $2$, so the angle is smaller. With $[5, -3]$ it is $-1$, so the angle is larger."
     },
     {
       "id": "step.long",
       "type": "story",
-      "prompt": "Long arrows score higher",
+      "prompt": "The effect of the length",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows from zero. u goes 1 right and 1 up. a goes 2 right and 2 up, in the same direction as u. b goes 5 right and stays at height 0.",
+        "altText": "Three arrows from the origin. The arrow u goes 1 step right and 1 up. The arrow a goes 2 steps right and 2 up, in the same direction as u. The arrow b goes 5 steps right.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -932,35 +903,15 @@
         ]
       },
       "body": [
-        "The arrow $a$ points exactly the same way as $u$. Its score is $u \\cdot a = 2 + 2 = 4$.",
-        "The arrow $b$ fits less well, but it is longer. Its score is $u \\cdot b = 5 + 0 = 5$. So $b$ wins.",
-        "The sign tells about the direction. But the size of the score also depends on how long the arrows are."
+        "The arrow $a$ has the same direction as $u$, and $u \\cdot a$ is $2 + 2 = 4$.",
+        "The arrow $b$ has another direction, but it is longer, and $u \\cdot b$ is $5 + 0 = 5$.",
+        "So the sign of a dot product depends only on the angle, but its size also depends on the lengths of the arrows."
       ]
     },
     {
       "id": "step.largest",
       "type": "mcq",
-      "prompt": "Let $u = [1, 2]$. Which vector has the largest score with $u$?",
-      "visual": {
-        "kind": "vector-plane",
-        "altText": "An arrow from zero, 1 step right and 2 steps up.",
-        "interactive": false,
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -5,
-          "max": 5
-        },
-        "vectors": [
-          {
-            "x": 1,
-            "y": 2,
-            "label": "$u$"
-          }
-        ]
-      },
+      "prompt": "Let $u = [1, 2]$. Which vector has the highest dot product with $u$?",
       "choices": [
         {
           "id": "same",
@@ -1002,9 +953,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $15$. Another one gets more.",
-            "misconception": "You may have picked the one with the same direction.",
-            "hint": "A longer arrow can score higher. Work out all four."
+            "explanation": "This vector has the same direction as $u$, but the dot product is only $3 + 12 = 15$.",
+            "hint": "The length counts too. Calculate the other dot products."
           }
         },
         {
@@ -1087,9 +1037,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $-20$. That is far below zero.",
-            "misconception": "You may have looked at the size and overlooked the minus sign.",
-            "hint": "Which is larger, $-20$ or $15$?"
+            "explanation": "The dot product is $-4 - 16 = -20$, the lowest of the four.",
+            "hint": "Does this vector go in the direction of $u$, or against it?"
           }
         },
         {
@@ -1132,9 +1081,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $12 + 2$, so $14$.",
-            "misconception": "You may have picked the largest number, or the longest arrow.",
-            "hint": "The second entry of $u$ is larger. Which entry counts twice?"
+            "explanation": "The dot product is $12 + 2 = 14$, because the large $12$ is multiplied only by $1$.",
+            "hint": "Which entry counts more in this dot product, the first or the second?"
           }
         }
       ],
@@ -1294,15 +1242,15 @@
           }
         }
       },
-      "whyCorrect": "$7 + 10$ is $17$. $[3, 6]$ has the direction of $u$, but it is shorter and gets only $15$."
+      "whyCorrect": "The dot product is $1 \\cdot 7 + 2 \\cdot 5 = 17$. The vector $[3, 6]$ has the direction of $u$, but it is shorter and gets only $15$."
     },
     {
       "id": "step.ai",
       "type": "story",
-      "prompt": "Which word fits the question?",
+      "prompt": "What a word looks for",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists. The question is 2, minus 1, 1. The first word is 1, 3, 0. The second word is 2, 1, 1.",
+        "altText": "Three vectors, one below the other. The question is 2, minus 1, 1. Word 1 is 1, 3, 0. Word 2 is 2, 1, 1.",
         "interactive": false,
         "matrices": [
           {
@@ -1338,18 +1286,18 @@
         ]
       },
       "body": [
-        "In a chatbot each word has a list that says what it looks for, like a question. Another list of each word says what it offers. The dot product scores each pair.",
-        "Here word $1$ gets $2 - 3 + 0 = -1$, and word $2$ gets $4 - 1 + 1 = 4$. What counts is which score is higher. So word $2$ fits this question better.",
-        "Training changes the numbers until useful pairs get high scores."
+        "In a chatbot, each word has a vector for what it looks for, like a question. A second vector says what the word offers.",
+        "The dot product compares the two. Here word $1$ gets $2 - 3 + 0 = -1$, and word $2$ gets $4 - 1 + 1 = 4$. So word $2$ fits this question better.",
+        "The numbers are made up. In a real chatbot, training finds them."
       ]
     },
     {
       "id": "step.answer",
       "type": "mcq",
-      "prompt": "The question of a word is $[2, -1, 1]$. Which list gets the highest score?",
+      "prompt": "Which vector has the highest dot product with this question?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "One list with three entries: 2, minus 1, 1.",
+        "altText": "The question is a vector with the entries 2, minus 1 and 1.",
         "interactive": false,
         "matrices": [
           {
@@ -1423,9 +1371,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $10 - 6 + 1$, so $5$.",
-            "misconception": "You may have picked the largest entries, or overlooked a minus sign.",
-            "hint": "The second entry counts against this list."
+            "explanation": "The dot product is $10 - 6 + 1 = 5$, because the $6$ is multiplied by $-1$.",
+            "hint": "Which sign should the second entry have to raise the result?"
           }
         },
         {
@@ -1544,9 +1491,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $2 + 1 + 1$, so $4$.",
-            "misconception": "You may have picked the list that looks most like the question.",
-            "hint": "Larger entries at the right places count more. Work out all four."
+            "explanation": "This vector looks most like the question, but the dot product is only $2 + 1 + 1 = 4$.",
+            "hint": "How does the result change if an entry with the right sign is larger?"
           }
         },
         {
@@ -1607,9 +1553,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $-8 - 2 - 1$, so $-11$.",
-            "misconception": "You may have looked at the size and overlooked the signs.",
-            "hint": "What is $2 \\cdot (-4)$?"
+            "explanation": "Every entry has the opposite sign of the question, so the dot product is $-8 - 2 - 1 = -11$.",
+            "hint": "Which signs make all three products positive?"
           }
         }
       ],
@@ -1841,7 +1786,7 @@
           }
         }
       },
-      "whyCorrect": "$2 \\cdot 3$ is $6$, $-1 \\cdot (-3)$ is $3$, and $1 \\cdot 1$ is $1$. Together they are $10$."
+      "whyCorrect": "The dot product is $2 \\cdot 3 + (-1) \\cdot (-3) + 1 \\cdot 1 = 6 + 3 + 1 = 10$. The others are $5$, $4$ and $-11$."
     }
   ]
 }

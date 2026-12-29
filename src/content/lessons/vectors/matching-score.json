@@ -4,7 +4,7 @@
   "nodeId": "node.matching-score",
   "metadata": {
     "title": "The dot product",
-    "summary": "The dot product turns two lists into one number that shows how well they match.",
+    "summary": "The dot product multiplies two lists of numbers in pairs and adds the results, which shows how well the lists match.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.matching-score-1",
-      "statement": "Work out a dot product"
+      "statement": "Calculate the dot product of two vectors"
     },
     {
       "id": "objective.matching-score-2",
-      "statement": "Write a neuron with a dot product"
+      "statement": "Write the weighted sum of a neuron as a dot product"
     },
     {
       "id": "objective.matching-score-3",
-      "statement": "Explain why a high score means a good match"
+      "statement": "Explain why a high dot product means a good match"
     }
   ],
   "introducesSymbolId": "symbol.dot-product",
@@ -40,8 +40,8 @@
   "aiApplications": [
     {
       "title": "Attention in a chatbot",
-      "explanation": "For each piece of text, a chatbot calculates dot products with the pieces that came before it. The higher the score, the more information the piece takes from there.",
-      "example": "In “The dog did not chase the ball, because it was tired”, a high score between “it” and “dog” passes information from “dog” to “it”."
+      "explanation": "For each word, a chatbot calculates dot products with the words before it. The higher the dot product, the more information the word takes in from there.",
+      "example": "For a text of $1000$ words, one such calculation already needs about half a million dot products."
     }
   ],
   "bookSectionIds": [
@@ -147,10 +147,10 @@
     {
       "id": "step.shopping",
       "type": "story",
-      "prompt": "A total from two lists",
+      "prompt": "One total from two vectors",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The amounts are 2 and 3. The prices are 4 and 1.",
+        "altText": "Two vectors, one below the other, with an entry for bread and one for apples. The amounts are 2 and 3. The prices are 4 and 1.",
         "interactive": false,
         "matrices": [
           {
@@ -160,6 +160,10 @@
                 2,
                 3
               ]
+            ],
+            "columnNames": [
+              "bread",
+              "apples"
             ]
           },
           {
@@ -174,9 +178,9 @@
         ]
       },
       "body": [
-        "You buy $2$ loaves of bread for $4$ each and $3$ apples for $1$ each. We want to find the total cost.",
-        "Each amount belongs to one price, so we multiply them in pairs. The bread costs $2 \\cdot 4 = 8$ and the apples cost $3 \\cdot 1 = 3$. Together this is $11$.",
-        "This calculation turned two lists, the amounts and the prices, into one number."
+        "You buy $2$ loaves of bread for $4$ euros each and $3$ apples for $1$ euro each. The picture shows the amounts and the prices as two vectors, both with the bread first.",
+        "Each amount belongs to the price below it. The bread costs $2 \\cdot 4 = 8$ euros, and the apples cost $3 \\cdot 1 = 3$ euros.",
+        "Together you pay $8 + 3 = 11$ euros. So two vectors have given one number."
       ]
     },
     {
@@ -185,7 +189,7 @@
       "prompt": "The dot product",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. u is 2, 3. v is 4, 1.",
+        "altText": "Two vectors, one below the other. u has the entries 2 and 3, and v has the entries 4 and 1.",
         "interactive": false,
         "matrices": [
           {
@@ -209,9 +213,9 @@
         ]
       },
       "body": [
-        "This calculation is called the dot product, and it is written as a dot between the two lists. Read $u \\cdot v$ as “u dot v”.",
-        "To calculate it, multiply the entries at the same place and then add all the products. Between two single numbers, the dot still means times.",
-        "Both lists must have the same number of entries. The result is always one number."
+        "The total came from two steps: multiply the entries with the same index, and then add all the products. The result is called the **dot product** of $u$ and $v$. You say: u dot v.",
+        "Both vectors must have the same dimension, because every entry needs a partner. The dot product itself is one number, a scalar.",
+        "Between two numbers, the dot still means “times”."
       ],
       "latex": "[2, 3] \\cdot [4, 1] = 2 \\cdot 4 + 3 \\cdot 1 = 11"
     },
@@ -221,7 +225,7 @@
       "prompt": "What is $[3, 2] \\cdot [1, 5]$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The first is 3, 2. The second is 1, 5.",
+        "altText": "Two vectors, one below the other. The first has the entries 3 and 2, and the second has the entries 1 and 5.",
         "interactive": false,
         "matrices": [
           {
@@ -257,8 +261,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$11$ is the sum of all four numbers.",
-            "misconception": "The two entries at each place have not been multiplied yet.",
+            "explanation": "$11$ is the sum of all four entries, $3 + 2 + 1 + 5$.",
             "hint": "The first entries are $3$ and $1$. What do you do with them before you add?"
           }
         },
@@ -269,9 +272,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ is $5 \\cdot 6$, which is the sum of the first list times the sum of the second list.",
-            "misconception": "You may have added before multiplying, or multiplied all four numbers.",
-            "hint": "Multiply the two entries at each place first, and add at the end."
+            "explanation": "You get $30$ if you multiply all four entries, or if you add the entries of each vector first: $5 \\cdot 6 = 30$.",
+            "hint": "Multiply only the two first entries. What do you get?"
           }
         },
         {
@@ -281,16 +283,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$17$ is $3 \\cdot 5 + 2 \\cdot 1$, so the entries were paired crosswise.",
-            "misconception": "In a dot product, only entries at the same place are multiplied.",
-            "hint": "The first entry of one list belongs to the first entry of the other list."
+            "explanation": "If you multiply crosswise, you get $3 \\cdot 5 + 2 \\cdot 1 = 17$.",
+            "hint": "Which entry of the second vector has the same index as the $3$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This is not the dot product of the two lists.",
-        "misconception": "You may have used other pairs, or made a mistake in one of the products.",
-        "hint": "Multiply the two first entries, then the two second entries, and add both products."
+        "explanation": "This is not the dot product of the two vectors.",
+        "hint": "Multiply the first entries, and then the second entries. What are the two products?"
       },
       "check": {
         "kind": "numeric",
@@ -335,7 +335,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The products are $3 \\cdot 1 = 3$ and $2 \\cdot 5 = 10$, and their sum is $13$."
+      "whyCorrect": "The first entries give $3 \\cdot 1 = 3$, and the second entries give $2 \\cdot 5 = 10$. The sum is $3 + 10 = 13$."
     },
     {
       "id": "step.three-places",
@@ -343,7 +343,7 @@
       "prompt": "What is $[2, -1, 4] \\cdot [3, 5, -2]$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The first is 2, minus 1, 4. The second is 3, 5, minus 2.",
+        "altText": "Two vectors, one below the other. The first has the entries 2, minus 1 and 4. The second has the entries 3, 5 and minus 2.",
         "interactive": false,
         "matrices": [
           {
@@ -381,9 +381,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is $6 + 5 + 8$, but two of the products should be below zero.",
-            "misconception": "You may have overlooked the minus signs.",
-            "hint": "The second entries are $-1$ and $5$. What is $-1 \\cdot 5$?"
+            "explanation": "If you overlook both minus signs, you get $6 + 5 + 8 = 19$.",
+            "hint": "What is $-1 \\cdot 5$?"
           }
         },
         {
@@ -393,9 +392,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is $6 - 5 + 8$, but the last product should be below zero.",
-            "misconception": "The minus sign of $-2$ is easy to overlook.",
-            "hint": "The third entries are $4$ and $-2$. What is $4 \\cdot (-2)$?"
+            "explanation": "If you overlook the minus sign of $-2$, you get $6 - 5 + 8 = 9$.",
+            "hint": "What is $4 \\cdot (-2)$?"
           }
         },
         {
@@ -405,16 +403,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is $6 - 5$, which covers only the first two places.",
-            "misconception": "You may have stopped too early.",
-            "hint": "These lists have three entries, so there is a third product to add."
+            "explanation": "$1$ is the sum of only the first two products, $6 - 5$.",
+            "hint": "Each vector has three entries. Which product is missing?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This is not the dot product of the two lists.",
-        "misconception": "You may have made a mistake with one of the minus signs, because two of the three products are below zero.",
-        "hint": "Write down all three products with their signs, and then add them."
+        "explanation": "This is not the dot product of the two vectors.",
+        "hint": "Calculate the three products first. Two of them are negative."
       },
       "check": {
         "kind": "numeric",
@@ -474,7 +470,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The products are $6$, $-5$ and $-8$. Adding them gives $6 - 5 = 1$ and then $1 - 8 = -7$."
+      "whyCorrect": "The products are $2 \\cdot 3 = 6$, $-1 \\cdot 5 = -5$ and $4 \\cdot (-2) = -8$. Their sum is $6 - 5 - 8 = -7$."
     },
     {
       "id": "step.neuron",
@@ -482,7 +478,7 @@
       "prompt": "A neuron as a dot product",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The weights w are 2, 1 and 3. The inputs x are 4, 5 and 0.",
+        "altText": "Two vectors, one below the other. The weights w are 2, 1 and 3. The inputs x are 4, 5 and 0.",
         "interactive": false,
         "matrices": [
           {
@@ -508,19 +504,19 @@
         ]
       },
       "body": [
-        "You know the weighted sum of a neuron, $\\sum_i w_i x_i$. Each input is multiplied by its own weight, and then the products are added. This is exactly the dot product of the weights and the inputs.",
-        "With the numbers in the picture, it is $8 + 5 + 0 = 13$. Papers write the weighted sum with its bias as $w \\cdot x + b$.",
-        "The order does not matter, because $w \\cdot x$ and $x \\cdot w$ have the same products."
+        "A neuron multiplies each input by its weight and adds the products. So its weighted sum is the dot product of the vectors $w$ and $x$, here $8 + 5 + 0 = 13$.",
+        "The bias $b$ is added at the end, so papers write $w \\cdot x + b$.",
+        "You can swap the two vectors: $w \\cdot x = x \\cdot w$, because every single product stays the same."
       ],
       "latex": "w \\cdot x = \\sum_i w_i x_i"
     },
     {
       "id": "step.neuron-result",
       "type": "fill-number",
-      "prompt": "A neuron has the weights $w = [2, -3]$ and the bias $b = 7$. The inputs are $x = [5, 2]$. What is $w \\cdot x + b$?",
+      "prompt": "A neuron has the weights $w = [2, -3]$, the inputs $x = [5, 2]$ and the bias $b = 7$. What is $w \\cdot x + b$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The weights w are 2, minus 3. The inputs x are 5, 2.",
+        "altText": "Two vectors, one below the other. The weights w are 2 and minus 3. The inputs x are 5 and 2.",
         "interactive": false,
         "matrices": [
           {
@@ -556,9 +552,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is only the dot product $w \\cdot x$.",
-            "misconception": "You may have stopped after adding the products.",
-            "hint": "The expression goes on after the dot product. What is added there?"
+            "explanation": "$4$ is the dot product $w \\cdot x$, without the bias.",
+            "hint": "What is still added at the end?"
           }
         },
         {
@@ -568,8 +563,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$23$ is $10 + 6 + 7$, but the second product should be below zero.",
-            "misconception": "You may have overlooked the minus sign of $-3$.",
+            "explanation": "If you overlook the minus sign of $-3$, you get $10 + 6 + 7 = 23$.",
             "hint": "What is $-3 \\cdot 2$?"
           }
         },
@@ -580,16 +574,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ is $4 - 7$, so the bias was subtracted.",
-            "misconception": "The minus sign belongs to the weight $-3$. The bias is above zero.",
-            "hint": "Look at the sign in front of $b$."
+            "explanation": "If you subtract the bias, you get $4 - 7 = -3$.",
+            "hint": "Which sign is in front of $b$ in the formula?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This is not the result of the neuron.",
-        "misconception": "You may have made a mistake in one product, or in the last step with the bias.",
-        "hint": "Calculate $2 \\cdot 5$ and $-3 \\cdot 2$ and add them. Then add the bias $b$."
+        "explanation": "This is not $w \\cdot x + b$ for these numbers.",
+        "hint": "Begin with the dot product. What are its two products?"
       },
       "check": {
         "kind": "numeric",
@@ -639,15 +631,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The dot product is $10 - 6 = 4$. Adding the bias gives $4 + 7 = 11$."
+      "whyCorrect": "The dot product is $2 \\cdot 5 + (-3) \\cdot 2 = 10 - 6 = 4$. With the bias, the result is $4 + 7 = 11$."
     },
     {
       "id": "step.match",
       "type": "story",
-      "prompt": "A person and two films",
+      "prompt": "Vectors for a person and two films",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists for action and jokes. The person is 2, minus 1. Film A is 3, 1. Film B is 1, 3.",
+        "altText": "Three vectors, one below the other. The first entry is for action, and the second for jokes. The person is 2, minus 1. Film A is 3, 1. Film B is 1, 3.",
         "interactive": false,
         "matrices": [
           {
@@ -657,6 +649,10 @@
                 2,
                 -1
               ]
+            ],
+            "columnNames": [
+              "action",
+              "jokes"
             ]
           },
           {
@@ -680,9 +676,9 @@
         ]
       },
       "body": [
-        "We want to know which film fits a person better. Each list has one entry for action and one for jokes.",
-        "This person likes action, so the first entry is $2$. The second entry is $-1$, because the person does not like jokes.",
-        "Film A has a lot of action, and film B has a lot of jokes."
+        "A film app can describe people and films with vectors: the first entry is about action, and the second about jokes. The numbers are made up.",
+        "This person likes action, so their first entry is $2$. The $-1$ means that they do not like jokes.",
+        "Film A has a lot of action, and film B has a lot of jokes. Which film fits this person better?"
       ]
     },
     {
@@ -691,7 +687,7 @@
       "prompt": "The dot product as a score",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists for action and jokes. The person is 2, minus 1. Film A is 3, 1. Film B is 1, 3.",
+        "altText": "Three vectors, one below the other. The first entry is for action, and the second for jokes. The person is 2, minus 1. Film A is 3, 1. Film B is 1, 3.",
         "interactive": false,
         "matrices": [
           {
@@ -701,6 +697,10 @@
                 2,
                 -1
               ]
+            ],
+            "columnNames": [
+              "action",
+              "jokes"
             ]
           },
           {
@@ -724,18 +724,18 @@
         ]
       },
       "body": [
-        "The score of a film is the dot product of the person’s list and the film’s list.",
-        "When a film has what the person likes, the product at that place is above zero and raises the score. When it has what the person does not like, the product is below zero and lowers it.",
-        "Film A gets $2 \\cdot 3 - 1 \\cdot 1 = 5$, and film B gets $2 \\cdot 1 - 1 \\cdot 3 = -1$, so film A fits this person better."
+        "The dot product of the person and a film is the score of this film. Film A gets $2 \\cdot 3 - 1 \\cdot 1 = 5$, and film B gets $2 \\cdot 1 - 1 \\cdot 3 = -1$. So film A fits better.",
+        "Action raises the score, because $2$ and $3$ have the same sign and their product is positive. Jokes lower it, because $-1$ and $1$ have different signs.",
+        "So a high dot product means that two vectors match well."
       ]
     },
     {
       "id": "step.best-film",
       "type": "mcq",
-      "prompt": "A person has the list $[-2, 3]$ for action and jokes. Which film gets the highest score?",
+      "prompt": "This vector describes how much a person likes action and jokes. Which film gets the highest score?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "The list of the person: minus 2 for action, 3 for jokes.",
+        "altText": "The vector of the person has the entries minus 2 for action and 3 for jokes.",
         "interactive": false,
         "matrices": [
           {
@@ -745,6 +745,10 @@
                 -2,
                 3
               ]
+            ],
+            "columnNames": [
+              "action",
+              "jokes"
             ]
           }
         ]
@@ -790,9 +794,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The score of this film is $0 + 12 = 12$, and another film gets more.",
-            "misconception": "You may have looked only for the film without action.",
-            "hint": "The number of jokes counts as well. Calculate the score of each film and compare."
+            "explanation": "This film gets $0 + 12 = 12$. It has no action, but another film gets more.",
+            "hint": "Other films have more jokes. Calculate their scores too."
           }
         },
         {
@@ -835,9 +838,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The score of this film is $-18 + 27 = 9$, and other films get more.",
-            "misconception": "If you overlook the minus sign of $-2$, you get $18 + 27 = 45$, which looks like the highest score.",
-            "hint": "This person does not like action, so a lot of action lowers the score."
+            "explanation": "If you overlook the minus sign of $-2$, you get $18 + 27 = 45$. But the score of this film is $-18 + 27 = 9$.",
+            "hint": "Does a lot of action raise or lower the score for this person?"
           }
         },
         {
@@ -920,9 +922,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The score of this film is $-14 + 24 = 10$, and other films get more.",
-            "misconception": "The many jokes raise the score, but the action lowers it again.",
-            "hint": "Calculate the scores of the other films in the same way."
+            "explanation": "This film gets $-14 + 24 = 10$. The $24$ comes from the jokes, and the $-14$ from the action.",
+            "hint": "Which entry of a film should be small for this person?"
           }
         }
       ],
@@ -1082,7 +1083,7 @@
           }
         }
       },
-      "whyCorrect": "The products are $-2 \\cdot 5 = -10$ and $3 \\cdot 8 = 24$, so the score is $14$. The other films get $12$, $10$ and $9$."
+      "whyCorrect": "The film $[5, 8]$ gets $-2 \\cdot 5 + 3 \\cdot 8 = -10 + 24 = 14$. The other films get $12$, $10$ and $9$."
     },
     {
       "id": "step.attention",
@@ -1090,7 +1091,7 @@
       "prompt": "Dot products between words",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists. The word it is 2, 1. The word dog is 3, 1. The word ball is 0, 2.",
+        "altText": "Three vectors, one below the other. The word “it” is 2, 1. The word “dog” is 3, 1. The word “ball” is 0, 2.",
         "interactive": false,
         "matrices": [
           {
@@ -1123,8 +1124,8 @@
         ]
       },
       "body": [
-        "In the sentence “The dog did not chase the ball, because it was tired”, the word “it” means the dog. We want to see how a chatbot can connect these two words.",
-        "The chatbot has a list of numbers for each word. The lists in the picture are made up. It calculates the dot product of the list for “it” with the list of each word that comes before “it”."
+        "In “The dog did not chase the ball, because it was tired”, the word “it” means the dog. A chatbot has to connect these two words, and it uses dot products for this.",
+        "In the picture, each word has a vector with made-up numbers. The chatbot compares the vector of “it” with the vectors of the words before it, such as “dog” and “ball”."
       ]
     },
     {
@@ -1133,7 +1134,7 @@
       "prompt": "Attention",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists. The word it is 2, 1. The word dog is 3, 1. The word ball is 0, 2.",
+        "altText": "Three vectors, one below the other. The word “it” is 2, 1. The word “dog” is 3, 1. The word “ball” is 0, 2.",
         "interactive": false,
         "matrices": [
           {
@@ -1166,39 +1167,14 @@
         ]
       },
       "body": [
-        "With the lists in the picture, “dog” gets $2 \\cdot 3 + 1 \\cdot 1 = 7$ and “ball” gets $2 \\cdot 0 + 1 \\cdot 2 = 2$.",
-        "A word with a higher score passes on more of its information. So “it” receives more information from “dog” than from “ball”. This method is called attention."
+        "For “dog”, the dot product with “it” is $2 \\cdot 3 + 1 \\cdot 1 = 7$. For “ball”, it is $2 \\cdot 0 + 1 \\cdot 2 = 2$. So “dog” matches “it” better.",
+        "A word with a higher dot product passes on more of its information. So “it” takes in more from “dog” than from “ball”. This part of a chatbot is called attention."
       ]
     },
     {
       "id": "step.false-row",
       "type": "spot-error",
-      "prompt": "One row is false. Which one?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists that belong to no row. The first is 2, 3. The second is 4, 1.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "an example",
-            "rows": [
-              [
-                2,
-                3
-              ]
-            ]
-          },
-          {
-            "label": "another one",
-            "rows": [
-              [
-                4,
-                1
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "Someone calculated four dot products. Which row contains the mistake?",
       "lines": [
         {
           "id": "simple",
@@ -1248,9 +1224,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true, because $-1 \\cdot 3 + 2 \\cdot 4$ is $-3 + 8 = 5$.",
-            "misconception": "The first product is below zero, which is easy to overlook.",
-            "hint": "Add the products of each row. Then compare the sum with the number after the equals sign."
+            "explanation": "This row is right: $-1 \\cdot 3 + 2 \\cdot 4 = -3 + 8 = 5$.",
+            "hint": "In the other rows, which products are negative?"
           }
         },
         {
@@ -1301,9 +1276,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true. The products are $0 \\cdot 5$ and $5 \\cdot 0$, and both are $0$.",
-            "misconception": "You may have multiplied the two fives, although they are at different places.",
-            "hint": "Which entries are at the same place?"
+            "explanation": "This row is right. The products are $0 \\cdot 5 = 0$ and $5 \\cdot 0 = 0$.",
+            "hint": "In the other rows, which products are negative?"
           }
         },
         {
@@ -1463,16 +1437,15 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true, because $4 - 5 + 12$ is $11$.",
-            "misconception": "The minus sign of $-5$ is easy to overlook.",
-            "hint": "Check the other rows in the same way, and watch the signs."
+            "explanation": "This row is right: $1 \\cdot 4 + 1 \\cdot (-5) + 2 \\cdot 6 = 4 - 5 + 12 = 11$.",
+            "hint": "In the other rows, which products are negative?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "The products are $2 \\cdot 3 = 6$ and $-1 \\cdot 3 = -3$, and their sum is $3$. The row says $9$, which ignores the minus sign."
+      "whyCorrect": "The products are $2 \\cdot 3 = 6$ and $-1 \\cdot 3 = -3$, so the dot product is $3$. If you overlook the minus sign of $-1$, you get $6 + 3 = 9$."
     }
   ]
 }
