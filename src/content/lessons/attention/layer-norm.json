@@ -4,7 +4,7 @@
   "nodeId": "node.layer-norm",
   "metadata": {
     "title": "Layer norm",
-    "summary": "After each addition, every row is brought to the same scale.",
+    "summary": "Layer norm brings the row of each token to the mean $0$ and the standard deviation $1$, which makes training more stable.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.layer-norm-1",
-      "statement": "Rescale the row of a token"
+      "statement": "Rescale an entry with the mean and the variance of its row"
     },
     {
       "id": "objective.layer-norm-2",
-      "statement": "Say why each row is rescaled by itself"
+      "statement": "Name the numbers from which layer norm calculates the mean"
     },
     {
       "id": "objective.layer-norm-3",
-      "statement": "Say what $\\epsilon$ is for"
+      "statement": "Explain what $\\epsilon$ is for"
     }
   ],
   "introducesSymbolId": "symbol.epsilon",
@@ -46,9 +46,9 @@
   ],
   "aiApplications": [
     {
-      "title": "In every block of a chatbot",
-      "explanation": "A form of this rescaling comes many times in each large language model. Many newer models use a shorter form: they only divide, and do not subtract the mean.",
-      "example": "Without any rescaling, training a deep transformer often becomes unstable: the loss suddenly jumps up."
+      "title": "Layer norm in large models",
+      "explanation": "Most large language models use layer norm or a similar calculation in every layer. Many newer ones use a shorter form, called RMS norm, which divides each row by one number but does not subtract the mean.",
+      "example": "Without any such rescaling, training a deep transformer often becomes unstable, and the loss can suddenly jump up."
     }
   ],
   "bookSectionIds": [
@@ -58,7 +58,7 @@
     {
       "id": "step.growing",
       "type": "story",
-      "prompt": "The numbers grow",
+      "prompt": "Entries that become larger",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
@@ -77,17 +77,17 @@
         "numbered": true
       },
       "body": [
-        "Each part adds something. So the numbers can get larger and larger, and the rows get very different sizes.",
-        "For the next part that is bad. Its weights work well only for numbers of about the same size. So after the addition each row is rescaled. This is called layer norm."
+        "Each residual connection adds something, so the entries can become larger and larger. In the picture, the last entry of “Tom” grows from $1$ to about $4.15$.",
+        "Training is more stable if all rows stay on the same scale. So the model rescales each row, as you know from the z-score. This is called **layer norm**."
       ]
     },
     {
       "id": "step.mean-and-spread",
       "type": "story",
-      "prompt": "The row “Mia” by hand",
+      "prompt": "The mean and the standard deviation of a row",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists for the token Mia. The entries: 4, 0, minus 1, minus 1. The distances from the mean 0.5: 3.5, minus 0.5, minus 1.5, minus 1.5. The squares: 12.25, 0.25, 2.25, 2.25.",
+        "altText": "Three lists for the token Mia. The entries: 4, 0, minus 1, minus 1. The differences from the mean 0.5: 3.5, minus 0.5, minus 1.5, minus 1.5. The squares of the differences: 12.25, 0.25, 2.25, 2.25.",
         "interactive": false,
         "matrices": [
           {
@@ -102,7 +102,7 @@
             ]
           },
           {
-            "label": "distances",
+            "label": "differences",
             "rows": [
               [
                 3.5,
@@ -126,18 +126,18 @@
         ]
       },
       "body": [
-        "The row “Mia” is $[4, 0, -1, -1]$. Its mean is $\\frac{2}{4} = 0.5$.",
-        "The squares of the distances make $17$ together. So the variance is $\\frac{17}{4} = 4.25$, and the root is about $2.06$."
+        "After the addition, the row of “Mia” is $[4, 0, -1, -1]$. Its mean is $\\mu = \\frac{2}{4} = 0.5$.",
+        "The squares of the differences from the mean add up to $17$. So the variance is $\\sigma^2 = \\frac{17}{4} = 4.25$, and the standard deviation is its square root."
       ],
       "latex": "\\sigma = \\sqrt{4.25} \\approx 2.06"
     },
     {
       "id": "step.rescaled",
       "type": "story",
-      "prompt": "The new row",
+      "prompt": "Rescaling the row",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. The first entry of Mia is marked in N.",
         "interactive": false,
         "texts": [
           [
@@ -157,25 +157,34 @@
         }
       },
       "body": [
-        "Now subtract the mean, and divide by the standard deviation. The first entry becomes $3.5$ divided by about $2.06$, so about $1.7$.",
-        "The table of the new rows is called $N$ here. Each row has the mean $0$ and the variance $1$."
+        "Now subtract the mean from each entry, and divide by the standard deviation. The first entry of “Mia” becomes $3.5$ divided by about $2.06$, which is about $1.7$.",
+        "The new rows form the matrix $N$. Each of them has the mean $0$ and the standard deviation $1$."
       ],
       "latex": "\\frac{4 - 0.5}{2.06} \\approx 1.7"
     },
     {
       "id": "step.rescale",
       "type": "fill-number",
-      "prompt": "A row has five entries: $[9, 3, 7, 5, 6]$. Its mean is $6$, and its variance is $4$. What is its first entry after rescaling?",
+      "prompt": "In another model, a row is $[9, 3, 7, 5, 6]$. Its mean is $6$, and its variance is $4$. What is the first entry after rescaling?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "altText": "A number line from 1 to 10 with two dots: the first entry at 9 and the mean at 6.",
         "interactive": false,
         "range": {
-          "min": -5,
-          "max": 5
+          "min": 1,
+          "max": 10
         },
         "tick": 1,
-        "marks": []
+        "marks": [
+          {
+            "value": 9,
+            "label": "entry"
+          },
+          {
+            "value": 6,
+            "label": "mean"
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -191,9 +200,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the distance from the mean.",
-            "misconception": "You may have stopped before dividing.",
-            "hint": "What is the standard deviation of the row?"
+            "explanation": "$3$ is only the difference from the mean, $9 - 6$.",
+            "hint": "What is the standard deviation, if the variance is $4$?"
           }
         },
         {
@@ -203,9 +211,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$4.5$ is $9$ divided by $2$.",
-            "misconception": "You may have forgotten to subtract the mean.",
-            "hint": "What is $9 - 6$?"
+            "explanation": "If you do not subtract the mean, you get $\\frac{9}{2} = 4.5$.",
+            "hint": "How far is $9$ from the mean?"
           }
         },
         {
@@ -215,9 +222,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$-1.5$ would lie below the mean.",
-            "misconception": "You may have worked out mean minus entry.",
-            "hint": "Does $9$ lie above or below the mean?"
+            "explanation": "If you subtract in the wrong order, you get $\\frac{6 - 9}{2} = -1.5$.",
+            "hint": "Is $9$ above or below the mean?"
           }
         },
         {
@@ -227,16 +233,14 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "$0.75$ is $3$ divided by $4$.",
-            "misconception": "You may have divided by the variance.",
-            "hint": "How do you get from the variance to the standard deviation?"
+            "explanation": "If you divide by the variance, you get $\\frac{3}{4} = 0.75$.",
+            "hint": "How do you get the standard deviation from the variance?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new entry.",
-        "misconception": "There are two moves: subtract the mean, then divide.",
-        "hint": "How far is $9$ from the mean? What is the root of the variance?"
+        "explanation": "This is not the z-score of the first entry.",
+        "hint": "First subtract the mean from $9$."
       },
       "check": {
         "kind": "numeric",
@@ -270,15 +274,15 @@
           "den": 2
         }
       },
-      "whyCorrect": "$9 - 6$ is $3$, and $\\sqrt{4}$ is $2$. $\\frac{3}{2}$ is $1.5$."
+      "whyCorrect": "The standard deviation is $\\sqrt{4} = 2$. So the first entry becomes $\\frac{9 - 6}{2} = \\frac{3}{2} = 1.5$."
     },
     {
       "id": "step.alone",
       "type": "story",
-      "prompt": "Each row by itself",
+      "prompt": "Each row on its own",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. Row calls is marked.",
         "interactive": false,
         "texts": [
           [
@@ -296,30 +300,14 @@
         }
       },
       "body": [
-        "Mean and variance are taken from the entries of one token only. The other tokens do not matter.",
-        "So the same row always gives the same result, in a short text and in a long one. And nothing from later tokens gets in."
+        "The mean and the standard deviation come from the entries of one row only. So the result does not depend on the length of the text.",
+        "This also fits the causal mask, because a row gets no information from later tokens."
       ]
     },
     {
       "id": "step.which-numbers",
       "type": "mcq",
-      "prompt": "A text has $6$ tokens, each with $d = 8$ entries. The model has $2$ heads. How many numbers go into the mean for one token?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "added"
-        ],
-        "numbered": true
-      },
+      "prompt": "A text has $6$ tokens, $d$ is $8$, and the model has $2$ heads. How many numbers go into the mean for one token?",
       "choices": [
         {
           "id": "tokens",
@@ -331,9 +319,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then the mean would run down a column, over all tokens.",
-            "misconception": "You may have mixed up rows and columns.",
-            "hint": "The mean is taken from the entries of one token."
+            "explanation": "$6$ is the number of tokens. This would be the mean of a column, with one entry from each token.",
+            "hint": "Does the row of a token change if the text gets longer?"
           }
         },
         {
@@ -346,9 +333,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then all tokens would share one mean.",
-            "misconception": "You may have used the whole table.",
-            "hint": "The mean is taken from the entries of one token."
+            "explanation": "$48$ is $6 \\cdot 8$, the number of entries in all rows. But each row gets its own mean.",
+            "hint": "How many of these entries belong to one token?"
           }
         },
         {
@@ -371,9 +357,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "One number is always its own mean. Then every entry would become $0$.",
-            "misconception": "You may have thought of a single entry.",
-            "hint": "How many entries does a token have?"
+            "explanation": "The mean of a single number is the number itself. Then every entry would become $0$.",
+            "hint": "How many entries does the row of a token have?"
           }
         }
       ],
@@ -393,15 +378,15 @@
           }
         }
       },
-      "whyCorrect": "One token is one row, and this row has $d = 8$ entries."
+      "whyCorrect": "The mean comes from one row, and each row has $d = 8$ entries. The number of tokens or heads makes no difference."
     },
     {
       "id": "step.epsilon",
       "type": "story",
-      "prompt": "What if all entries are the same?",
+      "prompt": "A row with equal entries",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A row with four equal entries: 3, 3, 3, 3. The variance is 0.",
+        "altText": "A row with four equal entries: 3, 3, 3, 3.",
         "interactive": false,
         "matrices": [
           {
@@ -418,8 +403,8 @@
         ]
       },
       "body": [
-        "In a row such as $[3, 3, 3, 3]$ the variance is $0$. Then you would divide by zero.",
-        "So a tiny number is added to the variance before the root. It is written with the Greek letter epsilon. In our model it is $0.00001$. It changes the other rows only a tiny bit.",
+        "If all entries of a row are equal, the variance is $0$, and layer norm would divide by $0$.",
+        "So a tiny number is added to the variance before the square root. It is written with the Greek letter epsilon. In our model, it is $0.00001$ and hardly changes the other rows.",
         "Read it aloud: x minus mu, over the root of sigma squared plus epsilon."
       ],
       "latex": "\\frac{x - \\mu}{\\sqrt{\\sigma^2 + \\epsilon}}"
@@ -427,7 +412,7 @@
     {
       "id": "step.all-same",
       "type": "mcq",
-      "prompt": "All entries of a row are $7$. What does the $\\epsilon$ change here?",
+      "prompt": "All entries of a row are $7$. What does $\\epsilon$ do here?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A row with four equal entries: 7, 7, 7, 7.",
@@ -449,22 +434,20 @@
       "choices": [
         {
           "id": "mean",
-          "label": "It moves the mean to $0$.",
+          "label": "It changes the mean to $0$.",
           "correct": false,
           "feedback": {
-            "explanation": "Subtracting $\\mu$ does that.",
-            "misconception": "You may have mixed up the two moves.",
-            "hint": "In which part of the fraction does $\\epsilon$ stand?"
+            "explanation": "The new mean is $0$ because $\\mu$ is subtracted from each entry. This needs no $\\epsilon$.",
+            "hint": "Is $\\epsilon$ in the numerator or in the denominator of the formula?"
           }
         },
         {
           "id": "larger",
-          "label": "It makes each entry a tiny bit larger.",
+          "label": "It makes each entry a little larger.",
           "correct": false,
           "feedback": {
-            "explanation": "It is not added to the entries.",
-            "misconception": "You may have thought that it belongs to the row.",
-            "hint": "In which part of the fraction does $\\epsilon$ stand?"
+            "explanation": "$\\epsilon$ is added to the variance and not to the entries.",
+            "hint": "What is the variance of this row?"
           }
         },
         {
@@ -474,12 +457,11 @@
         },
         {
           "id": "variance",
-          "label": "It makes the variance exactly $1$.",
+          "label": "It makes the new variance exactly $1$.",
           "correct": false,
           "feedback": {
-            "explanation": "The variance of such a row stays $0$, also after rescaling.",
-            "misconception": "You may have thought of all other rows.",
-            "hint": "What does the row look like after subtracting the mean?"
+            "explanation": "All entries become equal again, so the new variance is $0$.",
+            "hint": "What is the numerator of the formula for each entry of this row?"
           }
         }
       ],
@@ -487,19 +469,19 @@
         "kind": "conceptual",
         "rationale": "The question asks what the sign is for. Nothing is calculated."
       },
-      "whyCorrect": "Without it, you would divide by the root of $0$. With it, each entry becomes $\\frac{0}{\\sqrt{\\epsilon}}$, and that is $0$."
+      "whyCorrect": "The variance is $0$, so without $\\epsilon$ the model would divide by $0$. With it, each entry becomes $\\frac{7 - 7}{\\sqrt{0 + \\epsilon}} = 0$."
     },
     {
       "id": "step.stretch",
       "type": "story",
-      "prompt": "Stretch and shift again",
+      "prompt": "A new scale for each entry",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists of weights, one number for each entry. Stretch: 1, 1, 1, 1. Shift: 0, 0, 0, 0.",
+        "altText": "Two lists with one number for each entry of a row. Weights: 1, 1, 1, 1. Biases: 0, 0, 0, 0.",
         "interactive": false,
         "matrices": [
           {
-            "label": "stretch",
+            "label": "weights",
             "rows": [
               [
                 1,
@@ -510,7 +492,7 @@
             ]
           },
           {
-            "label": "shift",
+            "label": "biases",
             "rows": [
               [
                 0,
@@ -523,25 +505,14 @@
         ]
       },
       "body": [
-        "After rescaling, many models multiply each entry by a weight of its own, and add another weight. These weights are the same for every text.",
-        "In our small model the stretch is $1$ and the shift is $0$. This changes nothing, so we leave both out."
+        "After rescaling, layer norm usually multiplies each entry by a weight and adds a bias. Each column has its own pair, and training finds these numbers. So the model can choose a new scale for each column.",
+        "In our small model, the weights would be $1$ and the biases $0$, so we leave them out."
       ]
     },
     {
       "id": "step.stretch-shift",
       "type": "fill-number",
-      "prompt": "After rescaling, an entry is $-0.5$. The stretch for this entry is $8$, and the shift is $3$. What comes out?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "After rescaling, an entry is $-0.5$. Its weight is $8$, and its bias is $3$. What does layer norm give for this entry?",
       "answer": {
         "op": "rat",
         "num": -1,
@@ -555,8 +526,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is $4 + 3$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-0.5$, you get $4 + 3 = 7$.",
             "hint": "What is $8 \\cdot (-0.5)$?"
           }
         },
@@ -567,9 +537,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is $8 \\cdot 2.5$.",
-            "misconception": "You may have added the shift first.",
-            "hint": "First stretch, then shift."
+            "explanation": "If you add the bias first, you get $8 \\cdot 2.5 = 20$.",
+            "hint": "Which calculation comes first, the multiplication or the addition?"
           }
         },
         {
@@ -579,16 +548,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-4$ is only the stretched entry.",
-            "misconception": "You may have forgotten the shift.",
-            "hint": "What is still added at the end?"
+            "explanation": "$-4$ is only the product $8 \\cdot (-0.5)$.",
+            "hint": "What does the bias change?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not what comes out.",
-        "misconception": "There are two moves, and their order counts.",
-        "hint": "First multiply by the stretch. Then add the shift."
+        "explanation": "This is not the result of both calculations.",
+        "hint": "First multiply the entry by the weight."
       },
       "check": {
         "kind": "numeric",
@@ -623,7 +590,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$8 \\cdot (-0.5)$ is $-4$, and $-4 + 3$ is $-1$."
+      "whyCorrect": "$8 \\cdot (-0.5) + 3 = -4 + 3 = -1$."
     }
   ]
 }

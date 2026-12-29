@@ -4,7 +4,7 @@
   "nodeId": "node.side-by-side",
   "metadata": {
     "title": "Joining the heads",
-    "summary": "The results of the heads become one table again.",
+    "summary": "The results of all attention heads are joined into one matrix, and one more weight matrix combines them.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.side-by-side-1",
-      "statement": "Put the results of two heads side by side"
+      "statement": "Concatenate the results of two heads"
     },
     {
       "id": "objective.side-by-side-2",
-      "statement": "Work out an entry after $W^O$"
+      "statement": "Calculate an entry of $O$ with the weight matrix $W^O$"
     },
     {
       "id": "objective.side-by-side-3",
-      "statement": "Say which shape $W^O$ must have"
+      "statement": "Find the shape of $W^O$ from the number of heads"
     }
   ],
   "introducesSymbolId": "symbol.concat",
@@ -35,6 +35,7 @@
     "symbol.decimal-point",
     "symbol.dot",
     "symbol.equals",
+    "symbol.fraction-bar",
     "symbol.minus",
     "symbol.plus",
     "symbol.shape",
@@ -43,9 +44,9 @@
   ],
   "aiApplications": [
     {
-      "title": "MultiHead in the paper",
-      "explanation": "In the paper of the first transformer this part is called multi-head attention: all heads side by side, times $W^O$.",
-      "example": "There, $8$ heads with $64$ entries each make rows with $512$ entries, and $W^O$ is $512 \\times 512$."
+      "title": "Multi-head attention in the first transformer",
+      "explanation": "The paper about the first transformer calls the whole calculation multi-head attention: several heads, the concatenation of their results, and the projection with $W^O$.",
+      "example": "There, $8$ heads with $64$ entries each give rows with $8 \\cdot 64 = 512$ entries, and $W^O$ has the shape $512 \\times 512$."
     }
   ],
   "bookSectionIds": [
@@ -74,17 +75,17 @@
         "numbered": true
       },
       "body": [
-        "Each head gives every token a row with two numbers. But the next part of the model needs one row for each token, with $d = 4$ entries.",
-        "So the two results must become one table."
+        "Each head gives every token a row with $2$ entries. For “Mia”, this is $[0, 1]$ in head $1$ and $[2, 1]$ in head $2$.",
+        "The next part of the model needs a single row for each token, with $d = 4$ entries as in $X$. So the two results must become one matrix."
       ]
     },
     {
       "id": "step.concat",
       "type": "story",
-      "prompt": "Put them side by side",
+      "prompt": "Joining the two results",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97.",
+        "altText": "The text is “Mia calls Tom”. Concat of Z 1 and Z 2, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97.",
         "interactive": false,
         "texts": [
           [
@@ -99,8 +100,8 @@
         "numbered": true
       },
       "body": [
-        "Write the row of head $2$ behind the row of head $1$. Nothing is added. Two entries and two entries make four.",
-        "Papers call this Concat, short for “concatenate”.",
+        "Write the row of head $2$ after the row of head $1$. For “Mia”, $[0, 1]$ and $[2, 1]$ become $[0, 1, 2, 1]$. The two rows are now side by side, and nothing is added or multiplied.",
+        "Joining vectors or matrices in this way is called **concatenation**, and papers write Concat.",
         "Read it aloud: concat of Z one and Z two."
       ],
       "latex": "\\operatorname{Concat}(Z_1, Z_2)"
@@ -108,20 +109,30 @@
     {
       "id": "step.join",
       "type": "mcq",
-      "prompt": "For one token, head $2$ gives $[1, 0]$ and head $1$ gives $[2, 5]$. What is $\\operatorname{Concat}(Z_1, Z_2)$ for this token?",
+      "prompt": "For one token, head $2$ gives $[1, 0]$, and head $1$ gives $[2, 5]$. What is its row in $\\operatorname{Concat}(Z_1, Z_2)$?",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "kind": "matrix-grid",
+        "altText": "Two rows for one token. Head 2: 1, 0. Head 1: 2, 5.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
+        "matrices": [
+          {
+            "label": "head 2",
+            "rows": [
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "head 1",
+            "rows": [
+              [
+                2,
+                5
+              ]
+            ]
+          }
         ]
       },
       "choices": [
@@ -179,9 +190,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the entries were added.",
-            "misconception": "You may have thought of adding two vectors.",
-            "hint": "What does “side by side” mean?"
+            "explanation": "$[3, 5]$ is the sum of the two rows. A concatenation adds nothing.",
+            "hint": "How many entries do the two rows have together?"
           }
         },
         {
@@ -380,9 +390,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here head $2$ comes first.",
-            "misconception": "You may have copied the lists as they stand in the question.",
-            "hint": "Which head stands first in $\\operatorname{Concat}(Z_1, Z_2)$?"
+            "explanation": "Here the row of head $2$ comes first.",
+            "hint": "Which result is written first in $\\operatorname{Concat}(Z_1, Z_2)$?"
           }
         },
         {
@@ -439,9 +448,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the entries were multiplied.",
-            "misconception": "You may have thought of a product.",
-            "hint": "What does “side by side” mean?"
+            "explanation": "$[2, 0]$ holds the products $2 \\cdot 1$ and $5 \\cdot 0$. A concatenation multiplies nothing.",
+            "hint": "How many entries do the two rows have together?"
           }
         }
       ],
@@ -659,12 +667,12 @@
           }
         }
       },
-      "whyCorrect": "First come the entries of head $1$, then those of head $2$. The zero stays too."
+      "whyCorrect": "$Z_1$ is written first, so the entries of head $1$ come before those of head $2$. Every entry stays, also the $0$."
     },
     {
       "id": "step.mix",
       "type": "story",
-      "prompt": "One more table of weights",
+      "prompt": "The weight matrix $W^O$",
       "visual": {
         "kind": "mini-transformer",
         "altText": "W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0.",
@@ -681,32 +689,16 @@
         ]
       },
       "body": [
-        "Now one more table of weights is used: $W^O$. The raised O stands for “output”.",
-        "It does two things. It mixes the results of the heads. And it gives each token a row with $d$ entries, which fits the rest of the model.",
-        "Call the result $O$."
+        "Up to now, each entry comes from one head only. So one more projection follows, with the weight matrix $W^O$. The raised letter is a label, short for “output”.",
+        "This projection combines the results of the heads, and it gives each token a row with $d$ entries, even if the joined rows have another length.",
+        "The result is the matrix $O$, the output of attention."
       ],
       "latex": "O = \\operatorname{Concat}(Z_1, Z_2) W^O"
     },
     {
       "id": "step.shape-o",
       "type": "mcq",
-      "prompt": "A model has $3$ heads, and each one gives rows with $4$ entries. The rest of the model works with $d = 10$. Which shape does $W^O$ have?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "concat"
-        ],
-        "numbered": true
-      },
+      "prompt": "A model has $3$ heads, and each one gives rows with $4$ entries. The rest of the model uses $d = 10$. What is the shape of $W^O$?",
       "choices": [
         {
           "id": "one-head",
@@ -762,9 +754,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That would fit a single head.",
-            "misconception": "You may have forgotten the other heads.",
-            "hint": "How long is a row when all heads stand side by side?"
+            "explanation": "$4 \\times 10$ would fit the result of a single head.",
+            "hint": "How many entries does a row have after the concatenation?"
           }
         },
         {
@@ -821,9 +812,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Rows and columns are turned around.",
-            "misconception": "You may have written the result first.",
-            "hint": "The rows of $W^O$ must fit the entries that come in."
+            "explanation": "Here the rows and the columns are swapped.",
+            "hint": "In a matrix product, the inner numbers must be equal. How long are the rows that are multiplied by $W^O$?"
           }
         },
         {
@@ -934,9 +924,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then only rows with $10$ entries could come in.",
-            "misconception": "You may have thought that all tables are square.",
-            "hint": "How long is a row when all heads stand side by side?"
+            "explanation": "$10 \\times 10$ would only fit if the joined rows had $10$ entries.",
+            "hint": "How many entries do $3$ heads give together?"
           }
         }
       ],
@@ -1049,23 +1038,12 @@
           }
         }
       },
-      "whyCorrect": "Side by side, a row has $3 \\cdot 4 = 12$ entries. It must become a row with $10$ entries. So $W^O$ is $12 \\times 10$."
+      "whyCorrect": "After the concatenation, a row has $3 \\cdot 4 = 12$ entries, and the result must have $10$. So $W^O$ has $12$ rows and $10$ columns."
     },
     {
       "id": "step.width",
       "type": "fill-number",
-      "prompt": "A model has $16$ heads. Each one gives rows with $64$ entries. How long is a row when all heads stand side by side?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 2000, with a number at every five hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 2000
-        },
-        "tick": 500,
-        "marks": []
-      },
+      "prompt": "Another model has $16$ heads, and each one gives rows with $64$ entries. How many entries does a row have after the concatenation?",
       "answer": {
         "op": "rat",
         "num": 1024,
@@ -1079,9 +1057,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$80$ is $16 + 64$.",
-            "misconception": "You may have added.",
-            "hint": "Each head brings $64$ entries."
+            "explanation": "$80$ is the sum $16 + 64$.",
+            "hint": "How many entries do two heads give together?"
           }
         },
         {
@@ -1091,9 +1068,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$64$ is the row of one head.",
-            "misconception": "You may have added the heads instead of putting them side by side.",
-            "hint": "Each head brings $64$ entries of its own."
+            "explanation": "$64$ is the number of entries from a single head.",
+            "hint": "How many rows with $64$ entries are joined?"
           }
         },
         {
@@ -1103,16 +1079,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is $64$ divided by $16$.",
-            "misconception": "You may have divided the entries among the heads. That was done before.",
-            "hint": "Each head brings $64$ entries."
+            "explanation": "$4$ is $\\frac{64}{16}$. But a concatenation makes the rows longer, not shorter.",
+            "hint": "How many entries do two heads give together?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the length of the row.",
-        "misconception": "Each head brings its own entries.",
-        "hint": "How many heads are there, and how many entries does each one bring?"
+        "explanation": "This is not the number of entries in a joined row.",
+        "hint": "Each head adds $64$ entries to the row."
       },
       "check": {
         "kind": "numeric",
@@ -1137,15 +1111,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$16 \\cdot 64$ is $1024$."
+      "whyCorrect": "Each of the $16$ heads gives $64$ entries, so a row has $16 \\cdot 64 = 1024$ entries."
     },
     {
       "id": "step.follow",
       "type": "story",
-      "prompt": "The row “Mia” by hand",
+      "prompt": "Calculating an entry of $O$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "altText": "The text is “Mia calls Tom”. Concat of Z 1 and Z 2, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. The product of both, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. The third entry of Mia is marked.",
         "interactive": false,
         "texts": [
           [
@@ -1166,25 +1140,50 @@
         }
       },
       "body": [
-        "Side by side, “Mia” has $[0, 1, 2, 1]$. Take the third column of $W^O$: $0$, $-1$, $0$, $-1$.",
-        "The dot product is $-1 - 1 = -2$. This is the third entry of the new row “Mia”. The other three columns give the other entries. What these numbers say comes in step $10$."
+        "After the concatenation, the row of “Mia” is $[0, 1, 2, 1]$. The third column of $W^O$ is $[0, -1, 0, -1]$, from top to bottom.",
+        "Their dot product is the third entry of “Mia” in $O$. Two of the products are zero, and the others give $-1 - 1 = -2$.",
+        "So this entry uses both heads. The other columns give the other entries in the same way."
       ],
       "latex": "1 \\cdot (-1) + 1 \\cdot (-1) = -2"
     },
     {
       "id": "step.entry",
       "type": "fill-number",
-      "prompt": "Side by side, a token has $[4, -3, 2, -1]$. A column of $W^O$ is $[0, -2, -5, 3]$. What is this entry of the result?",
+      "prompt": "In another model, a joined row is $[4, -3, 2, -1]$. A column of $W^O$ is $[0, -2, -5, 3]$, from top to bottom. Which entry of $O$ do they give?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "A joined row with the entries 4, minus 3, 2 and minus 1. A column of W O with the entries 0, minus 2, minus 5 and 3, from top to bottom.",
         "interactive": false,
-        "range": {
-          "min": -20,
-          "max": 20
-        },
-        "tick": 10,
-        "marks": []
+        "matrices": [
+          {
+            "label": "joined row",
+            "rows": [
+              [
+                4,
+                -3,
+                2,
+                -1
+              ]
+            ]
+          },
+          {
+            "label": "column of $W^O$",
+            "rows": [
+              [
+                0
+              ],
+              [
+                -2
+              ],
+              [
+                -5
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -1199,9 +1198,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-19$ is $-6 - 10 - 3$.",
-            "misconception": "You may have made the second product a number below zero.",
-            "hint": "What is $-3 \\cdot (-2)$?"
+            "explanation": "If you calculate $-3 \\cdot (-2)$ as $-6$, you get $-6 - 10 - 3 = -19$.",
+            "hint": "What is the sign of a product of two negative numbers?"
           }
         },
         {
@@ -1211,9 +1209,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is $6 + 10 + 3$.",
-            "misconception": "You may have lost all minus signs.",
-            "hint": "Which of the products have one minus sign, and which have two?"
+            "explanation": "If you overlook the minus signs of the products, you get $6 + 10 + 3 = 19$.",
+            "hint": "Which of the products have exactly one negative factor?"
           }
         },
         {
@@ -1223,16 +1220,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ counts the $4$ as well.",
-            "misconception": "You may have treated $4 \\cdot 0$ as $4$.",
-            "hint": "What is $4 \\cdot 0$?"
+            "explanation": "If you calculate $4 \\cdot 0$ as $4$, you get $4 + 6 - 10 - 3 = -3$.",
+            "hint": "What is any number multiplied by $0$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the entry.",
-        "misconception": "Watch the signs of the products.",
-        "hint": "Multiply place by place, then add up."
+        "explanation": "This is not the dot product of the row and the column.",
+        "hint": "Multiply the entries with the same index, and add the products."
       },
       "check": {
         "kind": "numeric",
@@ -1292,15 +1287,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The products are $0$, $6$, $-10$ and $-3$. Together they make $-7$."
+      "whyCorrect": "The products are $0$, $6$, $-10$ and $-3$, and their sum is $-7$."
     },
     {
       "id": "step.explore",
       "type": "slider-lab",
-      "prompt": "Choose an entry of the result. Which entries of the heads does it use?",
+      "prompt": "Choose a row and a column of $O$, the last matrix. Which entries of the two heads does this entry use?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z 1 and Z 2 side by side, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "altText": "The text is “Mia calls Tom”. Concat of Z 1 and Z 2, rounded. Mia: 0, 1, 2, 1. calls: 0.09, 1, 1.76, 1. Tom: 1.57, 0.79, 1.77, 0.97. W O. Row 1: minus 2, 0, 0, 2. Row 2: 0, 0, minus 1, 0. Row 3: 1, 0, 0, 0. Row 4: 0, 0, minus 1, 0. The product of both, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
         "interactive": true,
         "texts": [
           [
@@ -1375,10 +1370,10 @@
     {
       "id": "step.jobs",
       "type": "story",
-      "prompt": "What our $W^O$ prepares",
+      "prompt": "The last two columns of $O$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "altText": "The text is “Mia calls Tom”. The matrix O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
         "interactive": false,
         "texts": [
           [
@@ -1393,18 +1388,18 @@
         "numbered": true
       },
       "body": [
-        "In $X$, the columns say what a token is and where it stands. Here they say what may come next. The third column says which name: above zero for “Mia”, below zero for “Tom”.",
-        "In our language the second name is always the other one. So the rows “Mia” and “calls” prepare “Tom”. The row “Tom” has $-1.76$ too. But no name comes after it, as the next step shows.",
-        "As in the embeddings, the last column stands for the full stop. “Tom” has about $3.15$ there. A verb was there already, so the sentence can end now."
+        "In $X$, a row describes the token itself. We chose the weights so that a row of $O$ describes what may come next.",
+        "The third entry says which name: positive for “Mia”, negative for “Tom”. After “Mia calls”, the other name must follow, so “calls” has $-2$ there.",
+        "The last entry is for the full stop. “Tom” has about $3.15$ there, because the sentence is complete."
       ]
     },
     {
       "id": "step.first-column",
       "type": "story",
-      "prompt": "The first column: is a name next?",
+      "prompt": "The first two columns of $O$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "altText": "The text is “Mia calls Tom”. The matrix O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
         "interactive": false,
         "texts": [
           [
@@ -1419,9 +1414,9 @@
         "numbered": true
       },
       "body": [
-        "As in the embeddings, the first column stands for “a name”. After “calls” a name comes next: this row has about $1.57$. After “Tom” no name comes next: this row is below zero.",
-        "Only the $2$ in the row “Mia” does not fit. After “Mia” a verb comes next, not a name. A later part of the model corrects this.",
-        "The second column stands for “a verb”. The heads leave it at $0$."
+        "The first entry is for a name. After “calls”, a name comes next, so the entry is about $1.57$. After “Tom”, no name follows, so it is about $-1.38$, and the third entry of this row has no meaning.",
+        "For “Mia”, the $2$ does not fit, because a verb comes next. A later part corrects this.",
+        "The second entry is for a verb. The heads leave it at $0$."
       ]
     }
   ]

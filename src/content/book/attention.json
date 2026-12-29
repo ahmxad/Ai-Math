@@ -261,7 +261,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A head is one complete attention with its own tables $W^Q$, $W^K$ and $W^V$. Several heads work on the same text at the same time. Each one has its own shares, so a token can collect different things from different places. Mostly the $d$ entries are divided among the heads."
+          "text": "An attention head is one complete attention with its own weight matrices for the queries, keys and values. Several heads work on the same text at the same time. Each one has its own attention weights, so a token can take in different information from different tokens. Usually, $d_k$ is $d$ divided by the number of heads."
         }
       ]
     },
@@ -277,7 +277,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\operatorname{Concat}$ writes the results of all heads side by side. Then a table of weights, $W^O$, mixes them and gives rows with $d$ entries again. The result is $\\operatorname{Concat}(Z_1, Z_2) W^O$."
+          "text": "The results of all heads are concatenated: for each token, the rows of the heads are written one after the other as a longer row. Then the weight matrix $W^O$ combines them and gives each token a row with $d$ entries again. The result is $O = \\operatorname{Concat}(Z_1, Z_2) W^O$, the output of attention."
         }
       ]
     },
@@ -291,7 +291,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "The result of a part is added to its input: $X + O$. So the part only has to learn a correction, and nothing is lost if it gives $0$. The slope of $x + f(x)$ is $1 + f'(x)$. The $1$ helps to keep the slopes from vanishing in a deep model. Input and result must have the same shape. Another name is skip connection."
+          "text": "A residual connection adds the input of a part to its output, as in $X + O$. So the information of the input is kept, and the part only has to calculate the change. The slope of $x + f(x)$ is $1 + f'(x)$, and the $1$ helps against the vanishing gradient in a deep model. The input and the output must have the same shape. Another name is skip connection."
         }
       ]
     },
@@ -307,7 +307,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Each row is rescaled by itself: subtract its mean $\\mu$, and divide by $\\sqrt{\\sigma^2 + \\epsilon}$. The tiny $\\epsilon$ avoids dividing by zero. Then the row has the mean $0$ and the variance almost exactly $1$, if its entries are not all the same. After that, most models stretch and shift each place with two more weights. In our model these are $1$ and $0$."
+          "text": "Layer norm rescales each row on its own: subtract its mean $\\mu$, and divide by $\\sqrt{\\sigma^2 + \\epsilon}$. The tiny number $\\epsilon$ prevents a division by $0$. If the entries are not all the same, the row then has the mean $0$ and almost exactly the standard deviation $1$. After that, layer norm usually multiplies each entry by a weight and adds a bias. In our small model, these are $1$ and $0$."
         }
       ]
     },
@@ -324,11 +324,11 @@
         {
           "kind": "formula",
           "latex": "\\max(0, x W_1 + b_1) W_2 + b_2",
-          "plainMeaning": "Two layers with a bend between them, for one row."
+          "plainMeaning": "Two layers with ReLU between them, for the row $x$ of one token."
         },
         {
           "kind": "text",
-          "text": "After attention, each row goes through a small network by itself. $W_1$ and $b_1$ make the hidden layer, ReLU cuts off what is below zero, and $W_2$ brings the row back to $d$ entries. All tokens use the same weights. Only attention mixes different rows."
+          "text": "After attention, the row of each token goes through a small network on its own. $W_1$ and $b_1$ give the hidden layer, ReLU replaces negative numbers by $0$, and $W_2$ and $b_2$ give a row with $d$ entries again. The weights are the same for all tokens. Attention brings information from row to row, and the feed-forward network works inside each row."
         }
       ]
     },
@@ -342,7 +342,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "One block is attention, add and rescale, feed-forward layer, add and rescale. It gives back the shape that it got, so blocks can be stacked. Each block has its own weights. The first transformer works out $\\text{norm}(x + f(x))$, most newer models $x + f(\\text{norm}(x))$. Newer models then rescale once more after the last block."
+          "text": "A transformer block has two parts, attention and a feed-forward network, each with a residual connection and layer norm. The output has the same shape as the input, so several blocks can follow each other, each with its own weights. With $f$ for one of the two parts, the first transformer calculates $\\text{norm}(x + f(x))$, and many newer models calculate $x + f(\\text{norm}(x))$. These usually have one more layer norm after the last block."
         }
       ]
     },
