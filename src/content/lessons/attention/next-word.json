@@ -4,7 +4,7 @@
   "nodeId": "node.next-word",
   "metadata": {
     "title": "Predicting the next token",
-    "summary": "The model gives each token a chance to be the next one.",
+    "summary": "A chatbot writes a text token by token. For each one, it calculates which token is likely to come next.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.next-word-1",
-      "statement": "Say what a language model gives as its result"
+      "statement": "Explain what a language model calculates, and how a text is written token by token"
     },
     {
       "id": "objective.next-word-2",
-      "statement": "Say why the text before matters"
+      "statement": "Explain why the last token alone is not enough"
     },
     {
       "id": "objective.next-word-3",
-      "statement": "Work out the chance of a whole text"
+      "statement": "Calculate the probability of several tokens, one after the other"
     }
   ],
   "introducesSymbolId": null,
@@ -32,7 +32,7 @@
   "aiApplications": [
     {
       "title": "How a chatbot writes",
-      "explanation": "A chatbot works out chances for the next token, one token is chosen, and then everything starts again with a longer text.",
+      "explanation": "A chatbot calculates a probability for each token of its vocabulary. A program chooses one token and adds it to the text. Then the model calculates again, now with the longer text.",
       "example": "An answer of $200$ tokens needs about $200$ such rounds."
     }
   ],
@@ -43,34 +43,46 @@
     {
       "id": "step.chances",
       "type": "story",
-      "prompt": "One chance for each token",
+      "prompt": "The probability of the next token",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls”. The chances for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01.",
+        "kind": "probability-chart",
+        "altText": "Five bars, one for each token of the vocabulary. They show the rounded probabilities for the next token after “Mia calls”. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls"
-          ]
-        ],
-        "tables": [
-          "next"
+        "outcomes": [
+          {
+            "label": "Mia",
+            "probability": 0.13
+          },
+          {
+            "label": "Tom",
+            "probability": 0.85
+          },
+          {
+            "label": "calls",
+            "probability": 0
+          },
+          {
+            "label": "helps",
+            "probability": 0.01
+          },
+          {
+            "label": "full stop",
+            "probability": 0.01
+          }
         ]
       },
       "body": [
-        "The model has read “Mia calls”. Now it gives every token of its vocabulary a chance to come next.",
-        "“Tom” gets about $0.85$. That fits, because in this language the other name must follow.",
-        "How the model finds these numbers is what this whole level is about."
+        "Our model has read “Mia calls”. Now it gives every token of its vocabulary a probability to be the next one. A model that does this is called a **language model**.",
+        "“Tom” gets the highest probability, about $0.85$, because in our small language the other name must follow here. All numbers in the picture are rounded."
       ]
     },
     {
       "id": "step.try",
       "type": "slider-lab",
-      "prompt": "Give the model another text. After which text are two tokens almost equally likely?",
+      "prompt": "Choose another text for the model. After which text do two tokens have almost the same probability?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "Text “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Mia calls”. The chances for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
+        "altText": "Text “Mia”. The probabilities for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0. Text “Mia calls”. The probabilities for the next token, rounded. Mia: 0.13. Tom: 0.85. calls: 0. helps: 0.01. Full stop: 0.01. Text “Mia calls Tom”. The probabilities for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
         "interactive": true,
         "texts": [
           [
@@ -121,42 +133,68 @@
     {
       "id": "step.two-fit",
       "type": "story",
-      "prompt": "Sometimes nobody can know",
+      "prompt": "Two tokens that both fit",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia”. The chances for the next token, rounded. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
+        "kind": "probability-chart",
+        "altText": "Five bars with the rounded probabilities for the next token after “Mia”. Mia: 0.01. Tom: 0.01. calls: 0.45. helps: 0.53. Full stop: 0.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia"
-          ]
-        ],
-        "tables": [
-          "next"
+        "outcomes": [
+          {
+            "label": "Mia",
+            "probability": 0.01
+          },
+          {
+            "label": "Tom",
+            "probability": 0.01
+          },
+          {
+            "label": "calls",
+            "probability": 0.45
+          },
+          {
+            "label": "helps",
+            "probability": 0.53
+          },
+          {
+            "label": "full stop",
+            "probability": 0
+          }
         ]
       },
       "body": [
-        "After “Mia” two tokens get about half each: “calls” and “helps”. Both fit, and the text does not say which one will come.",
-        "So the model is not wrong when it is not sure. It cannot be sure here."
+        "After “Mia”, both “calls” and “helps” fit, and the text does not say which one will come. So each gets about one half.",
+        "This is not a mistake. If both verbs are used equally often, no prediction can be better."
       ]
     },
     {
       "id": "step.after-tom",
       "type": "mcq",
-      "prompt": "The text is “Tom”. Which tokens should share nearly all of the chance?",
+      "prompt": "The text is “Tom”. Which tokens should share almost all of the probability?",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
+        "kind": "probability-chart",
+        "altText": "Five empty bars with question marks, one for each token of the vocabulary: Mia, Tom, calls, helps and the full stop.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "vocabulary"
+        "outcomes": [
+          {
+            "label": "Mia",
+            "probability": null
+          },
+          {
+            "label": "Tom",
+            "probability": null
+          },
+          {
+            "label": "calls",
+            "probability": null
+          },
+          {
+            "label": "helps",
+            "probability": null
+          },
+          {
+            "label": "full stop",
+            "probability": null
+          }
         ]
       },
       "choices": [
@@ -165,9 +203,8 @@
           "label": "“Mia” alone",
           "correct": false,
           "feedback": {
-            "explanation": "In this language a verb comes after the first name.",
-            "misconception": "You may have looked for the other name at once.",
-            "hint": "What stands between the two names in each sentence?"
+            "explanation": "“Mia” cannot come yet, because a verb follows the first name in every sentence.",
+            "hint": "Which tokens of the vocabulary are verbs?"
           }
         },
         {
@@ -175,9 +212,8 @@
           "label": "all five tokens, equally",
           "correct": false,
           "feedback": {
-            "explanation": "Then the model would use nothing of what it has read.",
-            "misconception": "You may have thought that not being sure means equal chances for all.",
-            "hint": "Which tokens can come after a first name?"
+            "explanation": "With equal probabilities, the model would ignore the text that it has read.",
+            "hint": "What comes between the two names in each sentence?"
           }
         },
         {
@@ -190,9 +226,8 @@
           "label": "“calls” and the full stop",
           "correct": false,
           "feedback": {
-            "explanation": "The sentence is not complete yet.",
-            "misconception": "You may have thought that a name ends the sentence.",
-            "hint": "What comes after a first name?"
+            "explanation": "“Tom” and a full stop are not a complete sentence.",
+            "hint": "Which other token can be used in the same place as “calls”?"
           }
         }
       ],
@@ -200,47 +235,50 @@
         "kind": "conceptual",
         "rationale": "The question asks which tokens fit the language. Nothing is calculated."
       },
-      "whyCorrect": "After the first name comes a verb. Both verbs fit, so they share the chance."
+      "whyCorrect": "After the first name comes a verb. Both verbs fit, so they share almost all of the probability."
     },
     {
       "id": "step.look-back",
       "type": "story",
-      "prompt": "The last token is not enough",
+      "prompt": "The context",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Tom calls”. The chances for the next token, rounded. Mia: 0.89. Tom: 0.05. calls: 0.04. helps: 0. Full stop: 0.02.",
+        "kind": "matrix-grid",
+        "altText": "Rounded probabilities for the next token, with one row for each text. After “Mia calls”: Mia 0.13, Tom 0.85. After “Tom calls”: Mia 0.89, Tom 0.05.",
         "interactive": false,
-        "texts": [
-          [
-            "Tom",
-            "calls"
-          ]
-        ],
-        "tables": [
-          "next"
+        "matrices": [
+          {
+            "label": "next token",
+            "rows": [
+              [
+                0.13,
+                0.85
+              ],
+              [
+                0.89,
+                0.05
+              ]
+            ],
+            "rowNames": [
+              "Mia calls",
+              "Tom calls"
+            ],
+            "columnNames": [
+              "Mia",
+              "Tom"
+            ]
+          }
         ]
       },
       "body": [
-        "Compare “Mia calls” with “Tom calls”. The last token is the same, but the next one is not: once “Tom”, and once “Mia”.",
-        "So a model that looks only at the last token must guess. It has to look back at the first name.",
-        "This looking back is the main idea of a transformer. It is called attention."
+        "“Mia calls” and “Tom calls” end with the same token. But “Tom” is likely after the first text, and “Mia” after the second.",
+        "So a model needs more than the last token. All tokens that it reads before it predicts the next one are its **context**.",
+        "A transformer uses this context with attention, the main idea of this level."
       ]
     },
     {
       "id": "step.last-only",
       "type": "fill-number",
-      "prompt": "A model sees only the last token, “calls”. In its training $7$ sentences began with “Mia calls”, and $3$ with “Tom calls”. Which chance fits best for “Tom” as the next token?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
+      "prompt": "A model sees only the last token, “calls”. In its training, $7$ sentences began with “Mia calls” and $3$ with “Tom calls”. Which probability for “Tom” as the next token fits these sentences best?",
       "answer": {
         "op": "rat",
         "num": 7,
@@ -255,9 +293,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.3$ is how often Tom comes first.",
-            "misconception": "You may have taken the number beside the name “Tom”.",
-            "hint": "Who is called when Mia comes first?"
+            "explanation": "$0.3$ is the share of the sentences that begin with “Tom”. In these, “Mia” comes next.",
+            "hint": "Which name comes after “calls” if “Mia” is first?"
           }
         },
         {
@@ -267,9 +304,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then it would always be wrong when Tom comes first.",
-            "misconception": "You may have thought of “Mia calls” only.",
-            "hint": "The model cannot see the first name. How often is “Tom” right?"
+            "explanation": "With the probability $1$ for “Tom”, nothing is left for “Mia”. But “Mia” comes next in $3$ sentences.",
+            "hint": "In how many of the $10$ sentences does “Tom” come next?"
           }
         },
         {
@@ -279,16 +315,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.5$ would fit if both came first equally often.",
-            "misconception": "You may have thought that not knowing means one half.",
-            "hint": "How often is “Tom” the right next token?"
+            "explanation": "$0.5$ would fit if both names came first equally often.",
+            "hint": "Which name comes first more often?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the best chance.",
-        "misconception": "The model cannot see who comes first.",
-        "hint": "In how many of these sentences does “Tom” come after “calls”?"
+        "explanation": "This is not the share of the sentences in which “Tom” comes next.",
+        "hint": "In which sentences does “Tom” come after “calls”?"
       },
       "check": {
         "kind": "numeric",
@@ -321,51 +355,49 @@
           "den": 10
         }
       },
-      "whyCorrect": "When Mia comes first, “Tom” comes next. That is so in $7$ of $10$ sentences. Without looking back, $0.7$ is the best guess."
+      "whyCorrect": "“Tom” comes next when “Mia” is first, and this is so in $7$ of $10$ sentences. So $0.7$ fits best, as long as the model sees only “calls”."
     },
     {
       "id": "step.again",
       "type": "story",
-      "prompt": "Choose one, and start again",
+      "prompt": "Writing a text",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The chances for the next token, rounded. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
+        "kind": "probability-chart",
+        "altText": "Five bars with the rounded probabilities for the next token after “Mia calls Tom”. Mia: 0.02. Tom: 0.12. calls: 0. helps: 0.01. Full stop: 0.84.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "next"
+        "outcomes": [
+          {
+            "label": "Mia",
+            "probability": 0.02
+          },
+          {
+            "label": "Tom",
+            "probability": 0.12
+          },
+          {
+            "label": "calls",
+            "probability": 0
+          },
+          {
+            "label": "helps",
+            "probability": 0.01
+          },
+          {
+            "label": "full stop",
+            "probability": 0.84
+          }
         ]
       },
       "body": [
-        "To write a text, the program chooses one token and puts it at the end. Then the model reads the longer text, and gives new chances.",
-        "So a long answer is made token by token. The picture shows the chances after “Mia calls Tom”."
+        "The model only gives probabilities. A program uses them to choose one token, and puts it at the end of the text.",
+        "Then the model reads the longer text and gives new probabilities. After “Mia calls Tom”, the full stop is most likely.",
+        "So even a long answer is written token by token."
       ]
     },
     {
       "id": "step.loop",
       "type": "tap-build",
-      "prompt": "Put the four parts of writing one token in order.",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "vocabulary"
-        ]
-      },
+      "prompt": "Put the four actions that write one token in the right order.",
       "tokens": [
         {
           "id": "read",
@@ -373,7 +405,7 @@
         },
         {
           "id": "chance",
-          "label": "give each token a chance"
+          "label": "give each token a probability"
         },
         {
           "id": "choose",
@@ -401,9 +433,8 @@
             "append"
           ],
           "feedback": {
-            "explanation": "The chances depend on the text.",
-            "misconception": "You may have thought that the chances are fixed.",
-            "hint": "What must the model have before it can give chances?"
+            "explanation": "Here the probabilities come first, but they depend on the text.",
+            "hint": "What does the model need before it can calculate probabilities?"
           }
         },
         {
@@ -414,37 +445,46 @@
             "append"
           ],
           "feedback": {
-            "explanation": "A token is chosen by its chance.",
-            "misconception": "You may have mixed up the choice and the reason for it.",
-            "hint": "What does the program need before it can choose?"
+            "explanation": "Here a token is chosen too early, because the choice uses the probabilities.",
+            "hint": "What does the model do directly after it has read the text?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The order does not work yet.",
-        "misconception": "Each part needs the one before it.",
+        "explanation": "In this order, one action needs something that comes only later.",
         "hint": "What must happen before a token can be put at the end?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The order follows from what each part needs. Nothing is calculated."
       },
-      "whyCorrect": "The model reads and gives chances. Then the program chooses, and the text gets longer. After that it starts again."
+      "whyCorrect": "The model reads the text and gives each token a probability. Then the program chooses one token and puts it at the end. For the next token, everything starts again."
     },
     {
       "id": "step.whole-text",
       "type": "fill-number",
-      "prompt": "A model gives these chances, one after the other: “calls” $0.5$, then “Tom” $0.8$, then the full stop $0.9$. What is the chance of all three together?",
+      "prompt": "After “Mia”, another model gives “calls” the probability $0.5$, then “Tom” $0.8$, and then the full stop $0.9$. What is the probability that all three follow?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "Three tokens with their probabilities. calls: 0.5. Tom: 0.8. Full stop: 0.9.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
+        "matrices": [
+          {
+            "label": "",
+            "rows": [
+              [
+                0.5,
+                0.8,
+                0.9
+              ]
+            ],
+            "columnNames": [
+              "calls",
+              "Tom",
+              "“.”"
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -460,9 +500,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$2.2$ is the sum. A chance is never above $1$.",
-            "misconception": "You may have added the chances.",
-            "hint": "How do you work out the chance that one thing happens, and then the next?"
+            "explanation": "$2.2$ is the sum, but a probability is never above $1$.",
+            "hint": "How do you calculate the probability that two things both happen?"
           }
         },
         {
@@ -472,9 +511,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.5$ is only the first chance.",
-            "misconception": "You may have stopped after “calls”.",
-            "hint": "What do you do with the other two chances?"
+            "explanation": "$0.5$ is only the probability of “calls”.",
+            "hint": "How likely is it that “calls” and then “Tom” follow?"
           }
         },
         {
@@ -484,16 +522,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.4$ is $0.5 \\cdot 0.8$.",
-            "misconception": "You may have forgotten the full stop.",
-            "hint": "One more chance has to come in."
+            "explanation": "$0.4$ is $0.5 \\cdot 0.8$, the probability of “calls” and “Tom” without the full stop.",
+            "hint": "Which probability is not used yet?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance of all three.",
-        "misconception": "There are three chances, one after the other.",
-        "hint": "Take a share of a share, and again a share of it."
+        "explanation": "This is not the probability of all three tokens.",
+        "hint": "Begin with “calls” and “Tom”. Do you add or multiply their probabilities?"
       },
       "check": {
         "kind": "numeric",
@@ -544,7 +580,7 @@
           "den": 100
         }
       },
-      "whyCorrect": "$0.5 \\cdot 0.8$ is $0.4$, and $0.4 \\cdot 0.9$ is $0.36$. Each chance already depends on the text before it, so you may multiply."
+      "whyCorrect": "Each probability already takes the text before it into account, so you can multiply: $0.5 \\cdot 0.8$ is $0.4$, and $0.4 \\cdot 0.9$ is $0.36$."
     }
   ]
 }

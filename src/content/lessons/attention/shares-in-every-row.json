@@ -4,7 +4,7 @@
   "nodeId": "node.shares-in-every-row",
   "metadata": {
     "title": "Softmax for each row",
-    "summary": "Softmax turns each row of scores into shares, one row at a time.",
+    "summary": "Softmax turns each row of scores into attention weights, which add up to $1$.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.shares-in-every-row-1",
-      "statement": "Work out the shares of one row"
+      "statement": "Calculate the attention weights of one row"
     },
     {
       "id": "objective.shares-in-every-row-2",
-      "statement": "Say why rows and not columns make one whole"
+      "statement": "Explain why the rows add up to $1$, but usually not the columns"
     },
     {
       "id": "objective.shares-in-every-row-3",
-      "statement": "Say which changes of the scores leave the shares as they are"
+      "statement": "Find other scores that give the same attention weights"
     }
   ],
   "introducesSymbolId": null,
@@ -40,9 +40,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Thousands of small distributions",
-      "explanation": "In a chatbot, each token has its own row of shares, in each part of the model that does attention. So one answer uses a very large number of small distributions.",
-      "example": "A text with $1000$ tokens gives $1000$ rows, and each row makes one whole."
+      "title": "One distribution for each token",
+      "explanation": "In a chatbot, each token has its own row of attention weights. They are calculated again in every part of the model that uses attention, so a single answer needs a very large number of these distributions.",
+      "example": "A text with $1000$ tokens gives a matrix with $1000$ rows, and each row adds up to $1$."
     }
   ],
   "bookSectionIds": [
@@ -52,10 +52,10 @@
     {
       "id": "step.row-by-row",
       "type": "story",
-      "prompt": "One row, one softmax",
+      "prompt": "One softmax for each row",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "altText": "The text is “Mia calls Tom”. Two matrices with a row and a column for each token. The scores divided by the root of d k. Row Mia: 0, 2, 0. Row calls: 3, 0, 1. Row Tom: 0, 2, 0. The attention weights A, rounded. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11. Row Tom is marked.",
         "interactive": false,
         "texts": [
           [
@@ -74,17 +74,17 @@
         }
       },
       "body": [
-        "The scores are divided by the root. Now they become shares. You know the tool: softmax.",
-        "It works on each row by itself, because each row belongs to one token that collects. The table of shares is called $A$ here."
+        "After the division, softmax turns the scores into attention weights. A row of scores belongs to one token, the one that looks, so each row gets its own softmax.",
+        "The result is the matrix $A$ from the lesson “Attention weights”. Now you can calculate its entries."
       ]
     },
     {
       "id": "step.by-hand",
       "type": "story",
-      "prompt": "The row “Tom” by hand",
+      "prompt": "The attention weights of “Tom”",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists. The scores: 0, 2, 0. The powers of e, rounded: 1, 7.39, 1. The shares, rounded: 0.11, 0.79, 0.11.",
+        "altText": "Three lists, one below the other, with a column for each token. The scores are 0 for “Mia”, 2 for “calls” and 0 for “Tom”. The powers of e are 1, about 7.39 and 1. The attention weights are about 0.11, 0.79 and 0.11.",
         "interactive": false,
         "matrices": [
           {
@@ -95,10 +95,15 @@
                 2,
                 0
               ]
+            ],
+            "columnNames": [
+              "Mia",
+              "calls",
+              "Tom"
             ]
           },
           {
-            "label": "powers of e",
+            "label": "powers",
             "rows": [
               [
                 1,
@@ -108,7 +113,7 @@
             ]
           },
           {
-            "label": "shares",
+            "label": "weights",
             "rows": [
               [
                 0.11,
@@ -120,18 +125,18 @@
         ]
       },
       "body": [
-        "The row “Tom” has the scores $0$, $2$ and $0$. Take $e$ to the power of each one: $1$, about $7.39$, and $1$.",
-        "Together that is about $9.39$. Divide each by this sum: about $0.11$, $0.79$ and $0.11$."
+        "“Tom” has the scores $0$, $2$ and $0$. First take $e$ to the power of each score: $e^0 = 1$ and $e^2 \\approx 7.39$.",
+        "Then divide each power by their sum, about $9.39$. So “Tom” takes in most from “calls”."
       ],
       "latex": "\\frac{7.39}{9.39} \\approx 0.79"
     },
     {
       "id": "step.explore",
       "type": "slider-lab",
-      "prompt": "Choose a row and a column. The sentence shows where the share comes from.",
+      "prompt": "Choose a row and a column, and follow how the weight is calculated.",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "altText": "The text is “Mia calls Tom”. Two matrices with a row and a column for each token. The scores divided by the root of d k. Row Mia: 0, 2, 0. Row calls: 3, 0, 1. Row Tom: 0, 2, 0. The attention weights A, rounded. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11.",
         "interactive": true,
         "texts": [
           [
@@ -205,18 +210,7 @@
     {
       "id": "step.log-three",
       "type": "fill-number",
-      "prompt": "A row has two scores, already divided: $0$ and $\\log 4$. Which share does the second token get?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
+      "prompt": "In another model, a row has two scores after the division: $0$ and $\\log 4$. What is the second attention weight?",
       "answer": {
         "op": "rat",
         "num": 4,
@@ -231,8 +225,7 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$0.5$ would need two equal scores.",
-            "misconception": "You may have given each token the same.",
+            "explanation": "$0.5$ would be right if both scores were equal.",
             "hint": "What is $e^{\\log 4}$?"
           }
         },
@@ -243,9 +236,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$0.2$ is the share of the first token.",
-            "misconception": "You may have taken the wrong token.",
-            "hint": "Which token has the larger score?"
+            "explanation": "$0.2$ is the first attention weight.",
+            "hint": "Which token has the higher score?"
           }
         },
         {
@@ -255,16 +247,14 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "$0.25$ is $1$ divided by $4$.",
-            "misconception": "You may have compared the powers instead of dividing by the sum.",
+            "explanation": "$0.25$ is the first power divided by the second one, $\\frac{1}{4}$.",
             "hint": "What is the sum of both powers?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the share of the second token.",
-        "misconception": "Softmax uses the powers of $e$.",
-        "hint": "The powers are $e^0 = 1$ and $e^{\\log 4} = 4$. Divide the second one by the sum."
+        "explanation": "This is not the second attention weight.",
+        "hint": "First calculate $e^0$ and $e^{\\log 4}$."
       },
       "check": {
         "kind": "numeric",
@@ -312,53 +302,61 @@
           "den": 5
         }
       },
-      "whyCorrect": "The powers are $1$ and $4$, and their sum is $5$. $\\frac{4}{5}$ is $0.8$."
+      "whyCorrect": "The powers are $e^0 = 1$ and $e^{\\log 4} = 4$, and their sum is $5$. So the second attention weight is $\\frac{4}{5} = 0.8$."
     },
     {
       "id": "step.columns",
       "type": "story",
-      "prompt": "Columns make no whole",
+      "prompt": "Columns do not have to add up to 1",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "kind": "matrix-grid",
+        "altText": "The attention weights A, rounded, with a row and a column for each token. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11. The column calls is marked.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
+        "matrices": [
+          {
+            "label": "$A$, rounded",
+            "rows": [
+              [
+                0.11,
+                0.79,
+                0.11
+              ],
+              [
+                0.84,
+                0.04,
+                0.11
+              ],
+              [
+                0.11,
+                0.79,
+                0.11
+              ]
+            ],
+            "rowNames": [
+              "Mia",
+              "calls",
+              "Tom"
+            ],
+            "columnNames": [
+              "Mia",
+              "calls",
+              "Tom"
+            ]
+          }
         ],
-        "tables": [
-          "a1"
-        ],
-        "unmasked": true
+        "selected": {
+          "column": 2
+        }
       },
       "body": [
-        "Look down the column “calls”: about $0.79$, $0.04$ and $0.79$. Together that is far more than $1$.",
-        "This is fine. A column says how much is taken from one token. Many tokens may take a lot from the same one, and from another one almost nothing is taken."
+        "The column of “calls” adds up to about $0.79 + 0.04 + 0.79 = 1.62$, much more than $1$.",
+        "A column says how much the tokens take in from one token. This can be a lot or almost nothing, so only the rows must have the sum $1$."
       ]
     },
     {
       "id": "step.valid",
       "type": "mcq",
-      "prompt": "Which of these can be a table of shares, with one row for each token that collects?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "d1"
-        ],
-        "unmasked": true
-      },
+      "prompt": "Which matrix can hold attention weights, with one row for each token that looks?",
       "choices": [
         {
           "id": "columns",
@@ -380,9 +378,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the columns make $1$, but not the rows. The first row has only $0.8$.",
-            "misconception": "You may have added downwards.",
-            "hint": "Each row belongs to one token that collects."
+            "explanation": "Here the columns add up to $1$. But the first row adds up to only $0.8$.",
+            "hint": "Are the weights of one token in a row or in a column?"
           }
         },
         {
@@ -405,9 +402,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here all four numbers together make $1$. The first row has only $0.3$.",
-            "misconception": "You may have used softmax on the whole table.",
-            "hint": "Each row belongs to one token that collects."
+            "explanation": "Here all four numbers together add up to $1$. But the first row adds up to only $0.3$.",
+            "hint": "Which numbers come from the same softmax?"
           }
         },
         {
@@ -450,9 +446,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The first row makes $2$.",
-            "misconception": "You may have thought that a share only has to lie between $0$ and $1$.",
-            "hint": "Each row belongs to one token that collects."
+            "explanation": "The second row is possible, but the first one adds up to $2$.",
+            "hint": "What must the weights of one token add up to?"
           }
         }
       ],
@@ -482,15 +477,15 @@
           }
         }
       },
-      "whyCorrect": "$0.3 + 0.7$ is $1$, and $0.5 + 0.5$ is $1$. In each row, one whole is given away."
+      "whyCorrect": "Each row comes from its own softmax, so it must add up to $1$. Here, $0.3 + 0.7 = 1$ and $0.5 + 0.5 = 1$."
     },
     {
       "id": "step.one-score",
       "type": "mcq",
-      "prompt": "The score in row $1$ and column $2$ grows. Which shares change?",
+      "prompt": "The score in row $1$, column $2$ becomes larger. Which attention weights change?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
+        "altText": "The text is “Mia calls Tom”. The scores divided by the root of d k, with a row and a column for each token. Row Mia: 0, 2, 0. Row calls: 3, 0, 1. Row Tom: 0, 2, 0.",
         "interactive": false,
         "texts": [
           [
@@ -507,37 +502,34 @@
       "choices": [
         {
           "id": "one",
-          "label": "only the share at this place",
+          "label": "Only the weight in row $1$, column $2$",
           "correct": false,
           "feedback": {
-            "explanation": "The row must still make one whole.",
-            "misconception": "You may have thought that each share stands alone.",
-            "hint": "If one token gets more, where does it come from?"
+            "explanation": "If only this weight became larger, its row would add up to more than $1$.",
+            "hint": "Which other weights are calculated with this score?"
           }
         },
         {
           "id": "column",
-          "label": "all shares in column $2$",
+          "label": "All weights in column $2$",
           "correct": false,
           "feedback": {
-            "explanation": "The other rows have their own softmax.",
-            "misconception": "You may have looked at the token that is asked.",
-            "hint": "Which numbers go into the same softmax?"
+            "explanation": "The other weights in column $2$ belong to other rows, and each row has its own softmax.",
+            "hint": "Which scores go into the same softmax as this one?"
           }
         },
         {
           "id": "all",
-          "label": "all shares in the table",
+          "label": "All weights of the matrix",
           "correct": false,
           "feedback": {
-            "explanation": "The rows do not know about each other.",
-            "misconception": "You may have used softmax on the whole table.",
-            "hint": "Which numbers go into the same softmax?"
+            "explanation": "The rows $2$ and $3$ have their own softmax, and none of their scores changes.",
+            "hint": "Which weights are calculated with this score?"
           }
         },
         {
           "id": "right",
-          "label": "all shares in row $1$",
+          "label": "All weights in row $1$",
           "correct": true
         }
       ],
@@ -545,15 +537,15 @@
         "kind": "conceptual",
         "rationale": "The question asks which numbers belong together. Nothing is calculated."
       },
-      "whyCorrect": "This share grows, so the others in row $1$ must shrink. All other rows stay as they are."
+      "whyCorrect": "The score is part of the sum for row $1$, by which every power of this row is divided. So one weight becomes larger, and the two others become smaller. The other rows stay the same."
     },
     {
       "id": "step.differences",
       "type": "story",
-      "prompt": "Only differences count",
+      "prompt": "Only the differences in a row count",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two rows of scores: 0, 2, 0 and 10, 12, 10. The shares are the same for both, rounded: 0.11, 0.79, 0.11.",
+        "altText": "Three lists, one below the other. The scores are 0, 2 and 0. With 10 added, they are 10, 12 and 10. The attention weights for both are about 0.11, 0.79 and 0.11.",
         "interactive": false,
         "matrices": [
           {
@@ -567,7 +559,7 @@
             ]
           },
           {
-            "label": "scores",
+            "label": "plus 10",
             "rows": [
               [
                 10,
@@ -577,7 +569,7 @@
             ]
           },
           {
-            "label": "shares",
+            "label": "weights",
             "rows": [
               [
                 0.11,
@@ -589,25 +581,14 @@
         ]
       },
       "body": [
-        "Add the same number to all scores of a row. Then all powers are multiplied by the same number, and the shares stay the same.",
-        "The other rows do not matter either. So a score has no meaning alone. It counts only beside the other scores of its row."
+        "As you know from the lesson “Softmax”, the weights stay the same if you add the same number to all scores of a row.",
+        "So a score has no meaning on its own. A $2$ is high next to $0$, but low next to $10$. Only the differences count."
       ]
     },
     {
       "id": "step.same-shares",
       "type": "fill-number",
-      "prompt": "The row $[1, 4]$ and the row $[6, s]$ give the same shares. What is $s$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "The scores $[1, 4]$ and $[6, s]$ give the same attention weights. What is $s$?",
       "answer": {
         "op": "rat",
         "num": 9,
@@ -621,9 +602,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the difference would be $-2$, and not $3$.",
-            "misconception": "You may have copied the second score.",
-            "hint": "By how much is the second score larger in the first row?"
+            "explanation": "With $6$ and $4$, the second score would be lower than the first one. In $[1, 4]$, it is higher.",
+            "hint": "How much higher is the second score in $[1, 4]$?"
           }
         },
         {
@@ -633,9 +613,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$24$ is four times $6$.",
-            "misconception": "You may have multiplied: $4$ is four times $1$.",
-            "hint": "Softmax looks at the differences, not at “times as large”."
+            "explanation": "$24$ is four times $6$, as $4$ is four times $1$. But softmax does not depend on this factor.",
+            "hint": "What is the difference between the scores $1$ and $4$?"
           }
         },
         {
@@ -645,16 +624,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the difference between the two scores.",
-            "misconception": "You may have stopped too early.",
-            "hint": "The second score is by $3$ larger than the first one."
+            "explanation": "$3$ is the difference between $1$ and $4$, not yet the score $s$.",
+            "hint": "The second row needs the same difference. What is its first score?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this $s$ the shares are different.",
-        "misconception": "Only the difference between the scores counts.",
-        "hint": "How much larger is the second score in $[1, 4]$? Do the same with $6$."
+        "explanation": "With this $s$, the two scores have another difference than in $[1, 4]$.",
+        "hint": "How much higher is the second score in $[1, 4]$?"
       },
       "check": {
         "kind": "numeric",
@@ -687,15 +664,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "In both rows the second score is larger by $3$. $6 + 3$ is $9$."
+      "whyCorrect": "In $[1, 4]$, the second score is $3$ higher than the first one. So $s = 6 + 3 = 9$."
     },
     {
       "id": "step.never-zero",
       "type": "story",
-      "prompt": "Never exactly zero",
+      "prompt": "No weight is exactly zero",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "altText": "The text is “Mia calls Tom”. The attention weights A, rounded, with a row and a column for each token. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11.",
         "interactive": false,
         "texts": [
           [
@@ -710,8 +687,8 @@
         "unmasked": true
       },
       "body": [
-        "$e$ to the power of any number is above zero. So softmax gives each token a share above zero, even if it is tiny.",
-        "Soon you will need a share of exactly $0$. The model has a trick for it."
+        "$e$ to the power of any number is above $0$. So every attention weight is above $0$, even if it is tiny.",
+        "But some weights should be exactly $0$. The last lesson of this unit shows why, and how the model does it."
       ]
     }
   ]

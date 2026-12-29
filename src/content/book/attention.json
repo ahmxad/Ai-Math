@@ -13,7 +13,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A text is cut into tokens: words, parts of words, or signs. The fixed list of all tokens is the vocabulary. Each token has a number that only says at which place of the list it stands. Our model knows five tokens: Mia, Tom, calls, helps and the full stop."
+          "text": "A text is cut into tokens: words, parts of words, or signs such as the full stop. The vocabulary is the fixed list of all tokens of a model. The number of a token is its place in this list, so it only says which token it is. Our small model has a vocabulary of five tokens: “Mia”, “Tom”, “calls”, “helps” and the full stop."
         }
       ]
     },
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A language model reads a text and gives each token of its vocabulary a chance to come next. The chances depend on the whole text before, not only on the last token. To write, a program chooses a token, puts it at the end, and asks again."
+          "text": "A language model reads a text and gives each token of its vocabulary a probability to come next. These probabilities depend on the context, which is all the tokens that the model reads, and not only the last one. To write a text, a program chooses a token with these probabilities and puts it at the end. Then the model reads the longer text."
         }
       ]
     },
@@ -43,7 +43,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Each token has a vector, its embedding. All embeddings are the rows of one table of weights. $d$ is the length of each vector. For a text, the model takes the rows of its tokens, in the order of the text. This gives a table with one row for each token and $d$ columns."
+          "text": "The embedding of a token is its vector. All embeddings are the rows of the embedding matrix, whose numbers are parameters of the model. $d$ is the dimension, the number of entries in each vector. For a text, the model takes the rows of its tokens, in the order of the text. This gives a matrix with one row for each token and $d$ columns."
         }
       ]
     },
@@ -59,7 +59,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$E$ is the table of all embeddings. The dot product of two rows says how much two tokens have in common, and $E E^{\\top}$ holds this score for every pair. The cosine also divides by both lengths, so only the direction counts. A high similarity mostly means that two tokens are used in similar texts. It does not mean that they are the same."
+          "text": "$E$ is the embedding matrix. The dot product of two of its rows shows how well two tokens match, and $E E^{\\top}$ holds this number for every pair of tokens. The cosine similarity also divides by both norms, so only the direction counts. In a trained model, a high similarity usually means that two tokens are used in similar texts. They can still have different meanings, such as “hot” and “cold”."
         }
       ]
     },
@@ -75,16 +75,16 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "The sine is a wave between $-1$ and $1$. It starts at $0$ and begins again after about $6.28$. The cosine is the same wave, but it starts at $1$."
+          "text": "The sine and the cosine are functions whose output is always between $-1$ and $1$. Their graphs are waves of the same shape. When the input grows by about $6.28$, the same outputs come again."
         },
         {
           "kind": "formula",
           "latex": "\\sin(0) = 0, \\quad \\cos(0) = 1",
-          "plainMeaning": "The sine starts in the middle, the cosine at its top."
+          "plainMeaning": "For the input $0$, the sine is $0$, and the cosine is at its maximum."
         },
         {
           "kind": "text",
-          "text": "Dividing the input by $10$ makes the wave ten times as long."
+          "text": "If the input is divided by $10$, the wave becomes ten times as long, so it goes up and down more slowly."
         }
       ]
     },
@@ -100,7 +100,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "The row of a token does not say where it stands. So each place has a vector too, and it is added: $X$ is tokens plus places. $X$ has one row for each token and $d$ columns. A model with a table of places can only read texts that are as long as this table. Other models work out the places with a formula."
+          "text": "The embedding of a token does not say where the token is in the text. So each position has its own vector, the positional encoding, which is added to the embedding: $X$ is tokens plus positions. $X$ has one row for each token and $d$ columns. A model that stores these vectors in a matrix can only read texts up to a certain length. The first transformer calculated them with sine and cosine waves instead."
         }
       ]
     },
@@ -116,7 +116,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Each token collects numbers from the tokens of the text. $\\alpha_{ij}$ is the share that token $i$ takes from token $j$. The shares in a row are not below zero, and they make $1$ together. The result is a weighted sum of vectors: $z_i = \\sum_j \\alpha_{ij} v_j$. The next lessons show how the model finds the shares."
+          "text": "In attention, each token takes in information from the tokens of the text. The attention weight $\\alpha_{ij}$ says how much token $i$ takes in from token $j$. In a matrix of these weights, a row belongs to the token that looks, and a column to the token that is looked at. All weights are between $0$ and $1$, and each row adds up to $1$. The result for token $i$ is the weighted sum $z_i = \\sum_j \\alpha_{ij} v_j$, where $v_j$ is the vector that token $j$ passes on."
         }
       ]
     },
@@ -132,7 +132,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Each token has a query, what it looks for, and a key, what it offers. The dot product of a query and a key is a score. The queries of all tokens are the rows of $Q$. The score of token $i$ asking token $j$ is mostly not the same as that of $j$ asking $i$."
+          "text": "The query of a token is a vector that says what it looks for, and its key says what it offers. The dot product of a query and a key is a score, which says how well the two match. For a text, the queries of all tokens are the rows of a matrix $Q$, and the keys are the rows of a matrix $K$. The direction matters: token $i$ looks at token $j$ with one score, and token $j$ usually looks at token $i$ with another one."
         }
       ]
     },
@@ -164,7 +164,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$QK^{\\top}$ holds the dot product of every query with every key. Row $i$, column $j$ is query $i$ with key $j$. $K$ is turned, because the keys must stand as columns. With $n$ tokens there are $n \\cdot n$ scores."
+          "text": "The matrix product $QK^{\\top}$ holds all attention scores of a text. The entry in row $i$ and column $j$ is the dot product of query $i$ and key $j$: token $i$ looks, and token $j$ is looked at. $K$ is transposed, because a matrix product combines rows with columns, and the keys are rows of $K$. With $n$ tokens, there are $n \\cdot n$ scores."
         }
       ]
     },
@@ -180,7 +180,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$d_k$ is the number of entries of each query and key. If the entries are independent, with the mean $0$ and the variance $1$, a score has the standard deviation $\\sqrt{d_k}$. Large scores make softmax so sharp that its slopes are almost zero. So each score is divided by $\\sqrt{d_k}$ before softmax."
+          "text": "$d_k$ is the number of entries in each query and each key. If all entries are independent, with the mean $0$ and the variance $1$, a score has the standard deviation $\\sqrt{d_k}$. So a large $d_k$ gives large scores. They make softmax very sharp, so its slopes are almost $0$, and training becomes slow. For this reason, every score is divided by $\\sqrt{d_k}$ before softmax."
         }
       ]
     },
@@ -194,7 +194,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Softmax acts on each row of the scaled scores by itself. So the shares in each row make $1$, but the columns do not. Only the differences inside a row count. No share is exactly zero."
+          "text": "After the division, softmax is calculated for each row of scores on its own. The result is the matrix $A$ of all attention weights. Each row adds up to $1$, but the columns usually do not. Only the differences between the scores of a row count: if you add the same number to all of them, the weights stay the same. No weight is exactly $0$."
         }
       ]
     },

@@ -4,7 +4,7 @@
   "nodeId": "node.why-the-root",
   "metadata": {
     "title": "Scaling the scores",
-    "summary": "Queries with many entries give large scores, which slow down training. Dividing by the root of $d_k$ prevents this.",
+    "summary": "Long queries and keys give large scores, which slow down training. So the model divides every score by the same number.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,11 +13,11 @@
   "objectives": [
     {
       "id": "objective.why-the-root-1",
-      "statement": "Explain how the spread of a score grows with $d_k$"
+      "statement": "Calculate the standard deviation of a score from $d_k$"
     },
     {
       "id": "objective.why-the-root-2",
-      "statement": "Explain why large scores are bad for training"
+      "statement": "Explain why large scores slow down training"
     },
     {
       "id": "objective.why-the-root-3",
@@ -40,8 +40,8 @@
   ],
   "aiApplications": [
     {
-      "title": "Scaling in the attention formula",
-      "explanation": "The authors of the first transformer suspect that, for large $d_k$, the dot products become large and softmax then has very small slopes. To prevent this, they divide by $\\sqrt{d_k}$.",
+      "title": "Scaling in the first transformer",
+      "explanation": "The authors of the first transformer suspected that large scores leave almost no slope in softmax. So they divided every score by $\\sqrt{d_k}$, and most transformers still do this.",
       "example": "With $d_k = 64$, the root is $8$, so a score of $16$ becomes $2$."
     }
   ],
@@ -52,10 +52,10 @@
     {
       "id": "step.sum-of-products",
       "type": "story",
-      "prompt": "How many products are in a score",
+      "prompt": "The number of products in a score",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0.",
+        "altText": "The text is “Mia calls Tom”. Three matrices. Q, one row for each token. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K, one row for each token. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. The scores, Q times K transposed. Row Mia: 0, 4, 0. Row calls: 6, 0, 2. Row Tom: 0, 4, 0. The 6 in row calls, column Mia is marked.",
         "interactive": false,
         "texts": [
           [
@@ -70,22 +70,24 @@
           "s1"
         ],
         "selected": {
-          "row": 2
+          "row": 2,
+          "column": 1
         }
       },
       "body": [
-        "The score of a query and a key is a dot product. It is a sum with one product for each entry of the query. The number of these entries is called $d_k$, and in our model it is $4$.",
-        "Read the formula below aloud as “d k equals four”."
+        "In our model, “calls” and “Mia” have the score $6$. This is the dot product of a query and a key, so it is the sum of four products: $2 \\cdot 2$, $0 \\cdot 0$, $0 \\cdot 0$ and $(-2) \\cdot (-1)$.",
+        "There is one product for each entry of the query. The number of entries in a query, and also in a key, is called $d_k$.",
+        "Read it aloud: d k equals four."
       ],
       "latex": "d_k = 4"
     },
     {
       "id": "step.larger-models",
       "type": "story",
-      "prompt": "Queries in larger models",
+      "prompt": "Longer queries and keys",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 100. Two dots for the number of entries of a query: at 4 for our model, at 64 for the first transformer.",
+        "altText": "A number line from 0 to 100 for the number of entries in a query. Our model is at 4, and the first transformer is at 64.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -95,17 +97,17 @@
         "marks": [
           {
             "value": 4,
-            "label": "4"
+            "label": "our model"
           },
           {
             "value": 64,
-            "label": "64"
+            "label": "first transformer"
           }
         ]
       },
       "body": [
-        "In a large model, a query has many more entries. In our model, $d_k$ is $4$. In the first transformer it is $64$, so each score is a sum of $64$ products.",
-        "In this lesson we find out what this does to the scores, and why the attention formula divides them by $\\sqrt{d_k}$."
+        "In larger models, queries and keys are longer. In the first transformer, $d_k$ was $64$, so each score was a sum of $64$ products.",
+        "Next, you will see what a large $d_k$ does to the scores, why this slows down training, and how one division solves the problem."
       ]
     },
     {
@@ -114,11 +116,11 @@
       "prompt": "The variance of a score",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The number of products is 1, 4, 16, 64. The variance of their sum is also 1, 4, 16, 64.",
+        "altText": "Two lists, one below the other. The number of products d k is 1, 4, 16 and 64. The variance of the score is also 1, 4, 16 and 64.",
         "interactive": false,
         "matrices": [
           {
-            "label": "number of products",
+            "label": "$d_k$",
             "rows": [
               [
                 1,
@@ -142,17 +144,17 @@
         ]
       },
       "body": [
-        "We want to know how far a score usually is from $0$. Suppose that all entries of the query and the key are independent, with the mean $0$ and the variance $1$.",
-        "In the lesson “Spreads add up”, you saw what follows from this: each product has the mean $0$ and the variance $1$, and the variances of the products add up. So a score with $d_k$ products has the mean $0$ and the variance $d_k$."
+        "How far is a score typically from $0$? Suppose that all entries of the query and the key are independent, with the mean $0$ and the variance $1$.",
+        "Then, as in the lesson “The variance of a sum”, each product also has the mean $0$ and the variance $1$, and the variances of the products add up. So a score has the mean $0$ and the variance $d_k$."
       ]
     },
     {
       "id": "step.spread",
       "type": "story",
-      "prompt": "Longer queries give larger scores",
+      "prompt": "The standard deviation of a score",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10. Three dots for the usual distance of a score from 0: at 2 for 4 entries, at 4 for 16 entries, at 8 for 64 entries.",
+        "altText": "A number line from 0 to 10 for the standard deviation of a score. With 4 entries it is 2, with 16 entries it is 4, and with 64 entries it is 8.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -175,26 +177,15 @@
         ]
       },
       "body": [
-        "The standard deviation is the root of the variance, so for a score it is $\\sqrt{d_k}$. The mean is $0$, so this number says how far a score usually is from $0$.",
-        "With $64$ entries, a score is usually about $8$ away from $0$. With $4$ entries, it is only about $2$ away."
+        "The standard deviation is the square root of the variance, so for a score it is $\\sqrt{d_k}$. It says how far a score typically is from its mean, which is $0$ here.",
+        "With $4$ entries, a score is typically about $2$ above or below $0$. With $64$ entries, it is about $8$. So longer queries and keys usually give larger scores."
       ],
       "latex": "\\sqrt{64} = 8"
     },
     {
       "id": "step.usual",
       "type": "fill-number",
-      "prompt": "The entries are independent, with the mean $0$ and the variance $1$. Each query has $d_k = 100$ entries. What is the standard deviation of a score?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 100
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "All entries are independent, with the mean $0$ and the variance $1$. Each query and each key has $d_k = 100$ entries. What is the standard deviation of a score?",
       "answer": {
         "op": "rat",
         "num": 10,
@@ -208,9 +199,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$100$ is the variance of the score.",
-            "misconception": "The variance and the standard deviation are easy to confuse.",
-            "hint": "How do you get from the variance to the standard deviation?"
+            "explanation": "$100$ is the variance of a score.",
+            "hint": "How do you get the standard deviation from the variance?"
           }
         },
         {
@@ -220,9 +210,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the standard deviation of a single product, but a score is a sum of many products.",
-            "misconception": "You may have assumed that the number of entries changes nothing.",
-            "hint": "How many products are added, and what is the variance of their sum? Take its root."
+            "explanation": "$1$ is the standard deviation of a single product. A score is a sum of many products.",
+            "hint": "What is the variance of a sum of $100$ such products?"
           }
         },
         {
@@ -232,16 +221,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$50$ is half of $100$.",
-            "misconception": "Half of a number and its square root are two different things.",
-            "hint": "Which number times itself gives $100$?"
+            "explanation": "$50$ is half of $100$, not its square root.",
+            "hint": "Which positive number has the square $100$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This is not the standard deviation of the score.",
-        "misconception": "You may have forgotten that the variances of the products add up.",
-        "hint": "What is the variance of a sum of $100$ such products? Take the root of it."
+        "explanation": "This is not the standard deviation of a score.",
+        "hint": "First find the variance of a score, which is a sum of $100$ products."
       },
       "check": {
         "kind": "numeric",
@@ -259,7 +246,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Each of the $100$ products has the variance $1$, so the score has the variance $100$. The root of $100$ is $10$."
+      "whyCorrect": "Each of the $100$ products has the variance $1$, so a score has the variance $100$. Its standard deviation is $\\sqrt{100} = 10$."
     },
     {
       "id": "step.too-sharp",
@@ -267,7 +254,7 @@
       "prompt": "What large scores do to softmax",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists of scores and their shares, rounded. Scores 1, 0, minus 1 give the shares 0.67, 0.24, 0.09. Scores 8, 0, minus 8 give 1, 0, 0.",
+        "altText": "Two examples with rounded weights. The scores 1, 0 and minus 1 give the attention weights 0.67, 0.24 and 0.09. The scores 8, 0 and minus 8 give 1, 0 and 0.",
         "interactive": false,
         "matrices": [
           {
@@ -281,7 +268,7 @@
             ]
           },
           {
-            "label": "shares",
+            "label": "weights",
             "rows": [
               [
                 0.67,
@@ -301,7 +288,7 @@
             ]
           },
           {
-            "label": "shares",
+            "label": "weights",
             "rows": [
               [
                 1,
@@ -313,27 +300,19 @@
         ]
       },
       "body": [
-        "The scores go into softmax, which turns them into shares. When the scores are large, the differences between them are usually large too, and then softmax gives almost everything to one token.",
-        "With the scores $1$, $0$ and $-1$, every token gets a noticeable share. With the scores $8$, $0$ and $-8$, the first token gets more than $0.999$, which is rounded to $1$ in the picture."
+        "Softmax turns the scores of a token into its attention weights. With the scores $1$, $0$ and $-1$, all three weights are clearly above $0$.",
+        "Now each score is $8$ times as large. The first weight is above $0.999$, which the picture rounds to $1$. Almost nothing is left for the others.",
+        "You know this from the lesson “Temperature”: larger differences between the scores make softmax sharper."
       ]
     },
     {
       "id": "step.no-slope",
       "type": "story",
-      "prompt": "How a share reacts to its score",
+      "prompt": "How an attention weight reacts to its score",
       "visual": {
         "kind": "function-graph",
-        "altText": "The curve p times 1 minus p, for a share p from 0 to 1. It is 0 at both ends and highest in the middle, with 0.25 at 0.5.",
+        "altText": "The curve p times 1 minus p, for p from 0 to 1. It is 0 at both ends. A dot marks its maximum at p = 0.5, with the height 0.25.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 1
-        },
-        "y": {
-          "min": 0,
-          "max": 1
-        },
         "functions": [
           {
             "expression": {
@@ -341,7 +320,7 @@
               "args": [
                 {
                   "op": "var",
-                  "name": "x"
+                  "name": "p"
                 },
                 {
                   "op": "sub",
@@ -352,19 +331,34 @@
                   },
                   "right": {
                     "op": "var",
-                    "name": "x"
+                    "name": "p"
                   }
                 }
               ]
             },
-            "label": "slope"
+            "label": "$p(1 - p)$"
+          }
+        ],
+        "variable": "p",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 0.6
+        },
+        "points": [
+          {
+            "x": 0.5,
+            "y": 0.25
           }
         ]
       },
       "body": [
-        "During training, gradient descent changes the weights a little. This changes the scores, and the shares should react. In softmax, the slope $p(1 - p)$ tells us how strongly a share $p$ reacts to its own score. The sigmoid has a slope of the same form.",
-        "The curve shows that this slope is $0.25$ in the middle and almost $0$ near $p = 0$ and $p = 1$.",
-        "Read the formula aloud as “p times one minus p”."
+        "In training, an update changes the scores a little, and the attention weights should react. If only its own score grows, an attention weight $p$ changes with the slope $p(1 - p)$. You know this form from the sigmoid.",
+        "The curve shows the slope for each $p$. It is $0.25$ in the middle, and almost $0$ near $p = 0$ and $p = 1$.",
+        "Read it aloud: p times one minus p."
       ],
       "latex": "p(1 - p)"
     },
@@ -374,11 +368,11 @@
       "prompt": "Why this slows down training",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists of shares and their slopes, rounded. Shares 0.5, 0.5 have the slopes 0.25, 0.25. Shares 0.99, 0.01 have the slopes 0.01, 0.01.",
+        "altText": "Two examples with rounded slopes. The attention weights 0.5 and 0.5 have the slopes 0.25 and 0.25. The attention weights 0.99 and 0.01 have the slopes 0.01 and 0.01.",
         "interactive": false,
         "matrices": [
           {
-            "label": "shares",
+            "label": "weights",
             "rows": [
               [
                 0.5,
@@ -396,7 +390,7 @@
             ]
           },
           {
-            "label": "shares",
+            "label": "weights",
             "rows": [
               [
                 0.99,
@@ -416,25 +410,14 @@
         ]
       },
       "body": [
-        "If softmax gives one token almost everything, all shares are close to $0$ or $1$. Then their slopes are close to $0$, and a small change of the scores has almost no effect.",
-        "The slope for a weight is a product of all slopes in the chain. If one factor is near $0$ and the others are not very large, the product is small, and the weights behind the queries and keys hardly change."
+        "If one token gets almost everything, all attention weights are close to $0$ or $1$. Then their slopes are almost $0$, as in the second example.",
+        "In the backward pass, these slopes are factors. So the slopes that arrive at the weight matrices for the queries and keys are usually tiny too, and training hardly changes these matrices."
       ]
     },
     {
       "id": "step.slope",
       "type": "fill-number",
-      "prompt": "A share is $p = 0.9$. How strongly does it react to its own score? Give the slope.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
+      "prompt": "An attention weight is $p = 0.9$. How strongly does it react to its own score? Calculate the slope.",
       "answer": {
         "op": "rat",
         "num": 9,
@@ -449,8 +432,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.9$ is the share $p$ itself.",
-            "misconception": "The second factor is missing.",
+            "explanation": "$0.9$ is the attention weight $p$ itself.",
             "hint": "The slope is $p(1 - p)$. What is $1 - p$ here?"
           }
         },
@@ -462,8 +444,7 @@
           },
           "feedback": {
             "explanation": "$0.1$ is only the factor $1 - p$.",
-            "misconception": "You may have stopped before multiplying.",
-            "hint": "The slope has two factors. Which one is missing?"
+            "hint": "By which other factor is it multiplied?"
           }
         },
         {
@@ -473,16 +454,14 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.81$ is $0.9 \\cdot 0.9$, so the share was multiplied by itself.",
-            "misconception": "Here, the two factors are different numbers.",
-            "hint": "The second factor is $1 - p$."
+            "explanation": "$0.81$ is $0.9 \\cdot 0.9$, so $p$ is multiplied by itself.",
+            "hint": "The second factor is $1 - p$. What is it here?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "This is not the slope at $p = 0.9$.",
-        "misconception": "You may have made a mistake in $1 - p$, or with the decimal point.",
-        "hint": "Calculate $1 - p$ first, and then multiply the result by $p$."
+        "hint": "First calculate $1 - p$."
       },
       "check": {
         "kind": "numeric",
@@ -515,15 +494,15 @@
           "den": 100
         }
       },
-      "whyCorrect": "The slope is $0.9 \\cdot 0.1 = 0.09$. This is much less than $0.25$, the slope in the middle at $p = 0.5$."
+      "whyCorrect": "The slope is $p(1 - p) = 0.9 \\cdot 0.1 = 0.09$. This is much less than $0.25$, the slope in the middle."
     },
     {
       "id": "step.divide",
       "type": "story",
-      "prompt": "The solution: divide by the root",
+      "prompt": "Dividing by the square root of $d_k$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
+        "altText": "The text is “Mia calls Tom”. Two matrices with a row and a column for each token. The scores, Q times K transposed. Row Mia: 0, 4, 0. Row calls: 6, 0, 2. Row Tom: 0, 4, 0. The scores divided by the root of d k. Row Mia: 0, 2, 0. Row calls: 3, 0, 1. Row Tom: 0, 2, 0. The 3 in row calls, column Mia is marked.",
         "interactive": false,
         "texts": [
           [
@@ -535,30 +514,23 @@
         "tables": [
           "s1",
           "d1"
-        ]
+        ],
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
       },
       "body": [
-        "We want the scores to have the same spread for every $d_k$. Their standard deviation is $\\sqrt{d_k}$, so we divide every score by $\\sqrt{d_k}$ before softmax. Under the same assumptions, the standard deviation is then $1$.",
-        "In our model, $\\sqrt{4}$ is $2$, so every score is halved, as the second table shows.",
-        "Read the formula aloud as “Q times K transposed, divided by the root of d k”."
+        "The standard deviation of a score is $\\sqrt{d_k}$. So the model divides every score by $\\sqrt{d_k}$ before softmax. Under the same assumptions, the standard deviation is then $1$, for every $d_k$.",
+        "In our model, $\\sqrt{d_k} = \\sqrt{4} = 2$, so every score is halved. For example, the $6$ of “calls” and “Mia” becomes $3$.",
+        "Read it aloud: Q times K transposed, divided by the root of d k."
       ],
       "latex": "\\frac{QK^{\\top}}{\\sqrt{d_k}}"
     },
     {
       "id": "step.scaled",
       "type": "fill-number",
-      "prompt": "A model has $d_k = 25$. A query and a key have the score $30$ before dividing. Which number goes into softmax?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "In another model, $d_k = 25$, and a query and a key have the score $30$. The model divides it as in the formula. Which number goes into softmax?",
       "answer": {
         "op": "rat",
         "num": 6,
@@ -573,8 +545,7 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$1.2$ is $30$ divided by $25$, so the score was divided by $d_k$ itself.",
-            "misconception": "It is easy to overlook the root sign.",
+            "explanation": "If you divide by $d_k$ itself, you get $\\frac{30}{25} = 1.2$.",
             "hint": "What is $\\sqrt{25}$?"
           }
         },
@@ -585,9 +556,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ is the value of $d_k$, and it is also $30 - 5$.",
-            "misconception": "You may have written $d_k$ itself, or subtracted the root instead of dividing by it.",
-            "hint": "In the formula, $\\sqrt{d_k}$ is the denominator. What does the fraction bar mean?"
+            "explanation": "$25$ is $d_k$, not the score after the division.",
+            "hint": "Which number is in the numerator of the formula, and which one in the denominator?"
           }
         },
         {
@@ -597,9 +567,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$150$ is $30 \\cdot 5$, which makes the score even larger.",
-            "misconception": "You may have multiplied by the root instead of dividing.",
-            "hint": "In the formula, $\\sqrt{d_k}$ is the denominator. What does the fraction bar mean?"
+            "explanation": "If you multiply by the root, you get $30 \\cdot 5 = 150$.",
+            "hint": "Should the score become larger or smaller?"
           }
         },
         {
@@ -609,16 +578,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ is the score before dividing.",
-            "misconception": "The division is still missing.",
+            "explanation": "$30$ is the score before the division.",
             "hint": "By which number does the formula divide each score?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "This is not the number that goes into softmax.",
-        "misconception": "You may have stopped at the root, or divided by another number.",
-        "hint": "Take the root of $d_k = 25$, and then divide the score by it."
+        "hint": "First take the square root of $d_k$."
       },
       "check": {
         "kind": "numeric",
@@ -644,27 +611,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "The root of $25$ is $5$, and $\\frac{30}{5}$ is $6$. This number goes into softmax."
+      "whyCorrect": "The square root of $25$ is $5$, and $\\frac{30}{5} = 6$. This number goes into softmax."
     },
     {
       "id": "step.four-times",
       "type": "mcq",
-      "prompt": "$d_k$ grows from $16$ to $64$. The entries stay as they were: independent, with the mean $0$ and the variance $1$. What happens to the standard deviation of the scores, before dividing?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 100
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "$d_k$ grows from $16$ to $64$. All entries are still independent, with the mean $0$ and the variance $1$. What happens to the standard deviation of a score, before the division?",
       "choices": [
         {
           "id": "four",
-          "label": "It is four times as large.",
+          "label": "It becomes four times as large.",
           "value": {
             "op": "rat",
             "num": 4,
@@ -672,14 +628,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The variance becomes four times as large, but the question asks for the standard deviation.",
-            "misconception": "You may have forgotten the root.",
-            "hint": "Compare $\\sqrt{16}$ and $\\sqrt{64}$."
+            "explanation": "This is true for the variance, which grows from $16$ to $64$.",
+            "hint": "How do you get the standard deviation from the variance?"
           }
         },
         {
           "id": "right",
-          "label": "It is twice as large.",
+          "label": "It becomes twice as large.",
           "value": {
             "op": "rat",
             "num": 2,
@@ -697,14 +652,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The standard deviation stays the same only after the scores have been divided by $\\sqrt{d_k}$.",
-            "misconception": "You may have thought of the scores after dividing.",
-            "hint": "Compare $\\sqrt{16}$ and $\\sqrt{64}$."
+            "explanation": "This is only true after the division by $\\sqrt{d_k}$.",
+            "hint": "What is the standard deviation for $d_k = 16$?"
           }
         },
         {
           "id": "added",
-          "label": "It is larger by $48$.",
+          "label": "It becomes larger by $48$.",
           "value": {
             "op": "div",
             "left": {
@@ -730,9 +684,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$48$ is the difference between $64$ and $16$, the two values of $d_k$.",
-            "misconception": "You may have compared the numbers of entries instead of the standard deviations.",
-            "hint": "Compare $\\sqrt{16}$ and $\\sqrt{64}$."
+            "explanation": "$48$ is $64 - 16$, so it says how much $d_k$ grows.",
+            "hint": "What is the standard deviation for $d_k = 16$?"
           }
         }
       ],
@@ -766,7 +719,7 @@
           }
         }
       },
-      "whyCorrect": "The standard deviation is the root of $d_k$. It grows from $\\sqrt{16} = 4$ to $\\sqrt{64} = 8$, so it is twice as large."
+      "whyCorrect": "The standard deviation is $\\sqrt{d_k}$. It grows from $\\sqrt{16} = 4$ to $\\sqrt{64} = 8$, so it becomes twice as large."
     },
     {
       "id": "step.condition",
@@ -774,7 +727,7 @@
       "prompt": "When the assumptions hold",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0.",
+        "altText": "The text is “Mia calls Tom”. The scores divided by the root of d k, with a row and a column for each token. Row Mia: 0, 2, 0. Row calls: 3, 0, 1. Row Tom: 0, 2, 0. The 3 in row calls, column Mia is marked.",
         "interactive": false,
         "texts": [
           [
@@ -785,11 +738,15 @@
         ],
         "tables": [
           "d1"
-        ]
+        ],
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
       },
       "body": [
-        "The calculation assumed independent entries with the mean $0$ and the variance $1$. At the start of training this is approximately true, because the first weights are random numbers with a suitable variance.",
-        "During training, the entries stop being independent, and this is intended: a query and a key that match should get a high score. The division still helps, because the model starts with shares that react to small changes."
+        "The calculation assumed independent entries with the mean $0$ and the variance $1$. This is approximately true before training, because the first weights are random numbers of a suitable size.",
+        "Training changes this, and it should: a query and a key that match must get a high score, as “calls” and “Mia” do. The division still helps, because training starts with attention weights that react to small changes."
       ]
     }
   ]
