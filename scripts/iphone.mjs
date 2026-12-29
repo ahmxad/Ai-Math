@@ -66,6 +66,9 @@ try {
       await wait(3000);
     }
   }
+  // Safari shows a tip of its own over the page. The first tap closes it.
+  await open('/');
+  await tap('h1');
   for (const theme of ['dark', 'light']) {
     simctl('ui', phone.udid, 'appearance', theme);
     await open('/');

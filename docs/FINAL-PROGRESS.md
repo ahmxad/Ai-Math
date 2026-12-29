@@ -19,7 +19,7 @@ from these two files alone. It is updated in the same commit as the work. Branch
 | Model | Three model lessons, two versions each, the winner in `WRITING-STYLE.md` | done; they are reviewed together with their units |
 | C, D, E | Levels 1 to 7: see the units below | open |
 | H | Report a mistake, version, share preview, install data | done; the pictures are made again at the end |
-| I | iOS Simulator | `scripts/iphone.mjs` and `.github/workflows/iphone.yml` are there; the first pictures are not looked at yet |
+| I | iOS Simulator | done. Safari on a simulated iPhone 17 opened every main page in dark and light, the Lab, the download, and a lesson with the server switched off; nothing was broken. A simulator is not an iPhone. `scripts/iphone.mjs` can be started by hand on GitHub |
 | J | The last attack with fresh reviewers | open |
 | End | Gate, `FINAL-REVIEW.md`, pull request, report | open |
 

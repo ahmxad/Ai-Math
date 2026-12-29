@@ -19,7 +19,8 @@ The app is online at <https://ahmxad.github.io/Ai-Math/>.
 from its new icon while you are still online. The installed app and Safari keep separate progress.
 More: [docs/ios-install.md](docs/ios-install.md).
 
-The app has not been tested on a real iPhone or iPad yet.
+It was opened in Safari on a simulated iPhone: the pages, the Lab, the download and a lesson without a network worked.
+A simulator is not an iPhone, and the app has not been tested on a real one yet.
 
 ## Made with AI
 
