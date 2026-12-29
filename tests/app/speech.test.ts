@@ -33,6 +33,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['e^{-1}', 'e to the power of negative 1'],
     ['\\sum_{i=1}^{3} x_i', 'the sum from i equals 1 to 3 of x sub i'],
     ['\\sum_i w_i x_i', 'the sum over i of w sub i x sub i'],
+    ['\\sum_{i \\notin S} x_i', 'the sum over i not in S of x sub i'],
     ['u \\cdot v = -2', 'u dot v equals negative 2'],
     ['u_1 \\cdot v_1', 'u sub 1 times v sub 1'],
     ['2 \\cdot v', '2 times v'],

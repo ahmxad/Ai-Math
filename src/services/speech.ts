@@ -260,7 +260,7 @@ export function speak(latex: string): string {
           at++;
           const limit = argument().replaceAll('the point', 'the pair');
           // A single letter or a set below names what is counted, without a start.
-          words.push(sign === '_' && /^([a-z]|the pair \w, \w)( is in .*)?$/.test(limit) ? `over ${limit.replace(' is in ', ' in ')}` : `${word} ${limit}`);
+          words.push(sign === '_' && /^([a-z]|the pair \w, \w)( is (not )?in .*)?$/.test(limit) ? `over ${limit.replace(/ is (not )?in /, ' $1in ')}` : `${word} ${limit}`);
         }
         words.push('of');
         isAfterValue = false;
