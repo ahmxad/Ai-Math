@@ -198,3 +198,10 @@ test('a new word is marked as the word that is defined here', () => {
   expect(document.querySelector('dfn')!.textContent).toBe('variable');
   expect(document.body.textContent).not.toContain('*');
 });
+
+test('words with a hyphen keep their text', () => {
+  dispose = render(() => <RichText text="The **z-score** of a number on the x-axis is not a one-way street." />, document.body);
+  flush();
+  expect(document.querySelector('dfn')!.textContent).toBe('z-score');
+  expect(document.body.textContent).toBe('The z-score of a number on the x-axis is not a one-way street.');
+});

@@ -6,13 +6,15 @@ import { parseText, renderLatex } from '../services/text.ts';
 const OPENING = /[(“‘]+$/;
 const CLOSING = /^[.,;:!?)”’%°]+/;
 
-/** A new word is written `**word**` where a lesson explains it, and looks as in a textbook. */
+/** A new word is written `**word**` where a lesson explains it, and looks as in a textbook. A line never ends after the hyphen of "x-axis" or "z-score". */
 function Words(props: { readonly text: string }) {
   return (
-    <For each={props.text.split('**')} keyed={false}>
+    <For each={props.text.split(/(\*\*[^*]+\*\*|\b[xyz]-[a-z]+)/)} keyed={false}>
       {(piece, index) => (
         <Show when={index % 2 === 1} fallback={piece()}>
-          <dfn>{piece()}</dfn>
+          <Show when={piece().startsWith('**')} fallback={<span class="whitespace-nowrap">{piece()}</span>}>
+            <dfn class={{ 'whitespace-nowrap': !piece().includes(' ') }}>{piece().slice(2, -2)}</dfn>
+          </Show>
         </Show>
       )}
     </For>
