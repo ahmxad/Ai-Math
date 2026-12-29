@@ -49,12 +49,13 @@ export function NumberLine(props: BasicProps<'number-line'>) {
   };
   const lift = () => (isRaised().includes(true) ? 22 : 0);
   const height = () => (hasFractions() ? 100 : 84) + lift();
+  const share = (index: number) => (x(value(index)) / LINE.width) * 100;
   const drag = (event: PointerEvent) => {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
     props.onMove?.({ value: props.visual.range.min + (at.x - LINE.pad) / unit() });
   };
   return (
-    <div class="relative select-none">
+    <div class="@container relative select-none">
       <svg ref={svg} viewBox={`0 ${-lift()} ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
         <line x1={LINE.pad - 12} x2={LINE.width - LINE.pad + 12} y1={LINE.y} y2={LINE.y} stroke="var(--color-edge)" stroke-width="var(--stroke-main)" stroke-linecap="round" />
         <g class="tick">
@@ -89,8 +90,13 @@ export function NumberLine(props: BasicProps<'number-line'>) {
               <span
                 aria-hidden="true"
                 data-testid="mark-label"
-                class="pointer-events-none absolute -translate-1/2 text-base whitespace-nowrap"
-                style={{ left: `${(x(value(index())) / LINE.width) * 100}%`, top: `${((15 + (isRaised()[index()] ? 0 : lift())) / height()) * 100}%` }}
+                class="pointer-events-none absolute text-base whitespace-nowrap"
+                style={{
+                  left: `${share(index())}%`,
+                  top: `${((15 + (isRaised()[index()] ? 0 : lift())) / height()) * 100}%`,
+                  // In the middle above its mark, but never over the edge of the picture.
+                  translate: `clamp(6px - ${share(index())}cqw, -50%, ${100 - share(index())}cqw - 100% - 6px) -50%`,
+                }}
               >
                 <RichText text={label()} />
               </span>
@@ -305,6 +311,9 @@ export function MatrixGrid(props: BasicProps<'matrix-grid'>) {
           <MatrixTable
             label={matrix.label}
             rows={matrix.rows}
+            rowNames={matrix.rowNames}
+            columnNames={isStack() ? props.visual.matrices[0].columnNames : matrix.columnNames}
+            isBelow={isStack() && index() > 0}
             row={index() === 0 ? row() : undefined}
             column={index() === (second() ? 1 : 0) ? column() : undefined}
             isBeside={isStack() && !second()}
@@ -328,10 +337,14 @@ export function MatrixGrid(props: BasicProps<'matrix-grid'>) {
 function MatrixTable(props: {
   readonly label: string;
   readonly rows: readonly (readonly number[])[];
+  readonly rowNames?: readonly string[];
+  readonly columnNames?: readonly string[];
   readonly row?: number;
   readonly column?: number;
   /** The name stands to the left of the table instead of above it. */
   readonly isBeside?: boolean;
+  /** The names of the columns are already above the first list. */
+  readonly isBelow?: boolean;
   /** Only the entry where row and column meet is marked. */
   readonly isResult?: boolean;
   /** Long rows get smaller, closer signs, so that they fit a phone. */
@@ -339,34 +352,70 @@ function MatrixTable(props: {
 }) {
   const isEntry = (row: number, column: number) => row + 1 === props.row && column + 1 === props.column;
   const isTinted = (row: number, column: number) => !props.isResult && (row + 1 === props.row || column + 1 === props.column);
-  return (
-    <div class={[props.isDense ? 'text-base' : 'text-lg', props.isBeside ? 'contents' : 'grid justify-items-center gap-1']}>
-      <span class="min-h-6 text-end leading-6">
-        <RichText text={props.label} />
-      </span>
-      <div class={['matrix-brackets grid gap-y-1 py-1', props.isDense ? 'px-0.5' : 'px-1.5']}>
-        <For each={props.rows}>
-          {(entries, row) => (
-            <div class="flex">
-              <For each={entries}>
-                {(entry, column) => (
-                  <span
-                    class={[
-                      'grid h-8 place-items-center font-(family-name:--font-tick) tabular-nums',
-                      props.isDense ? 'min-w-10 border-2' : 'border-3',
-                      props.isDense ? '' : props.isBeside ? 'min-w-10 px-0.5' : 'min-w-8 px-0.5',
-                      isEntry(row(), column()) ? 'rounded-full border-ball font-semibold' : 'border-transparent',
-                      { 'bg-primary-soft': isTinted(row(), column()) },
-                    ]}
-                  >
-                    {formatNumber(entry)}
-                  </span>
-                )}
-              </For>
-            </div>
+  /** All columns are as wide as the longest name above them. */
+  const width = () => props.columnNames && `${Math.max(2, ...props.columnNames.map(name => name.replaceAll('$', '').length * 0.5 + 0.6))}em`;
+  const numbers = () => (
+    <div class={['matrix-brackets grid gap-y-1 py-1', props.isDense ? 'px-0.5' : 'px-1.5']}>
+      <For each={props.rows}>
+        {(entries, row) => (
+          <div class="flex">
+            <For each={entries}>
+              {(entry, column) => (
+                <span
+                  class={[
+                    'grid h-8 place-items-center font-(family-name:--font-tick) tabular-nums',
+                    props.isDense ? 'min-w-10 border-2' : 'border-3',
+                    props.isDense ? '' : props.isBeside ? 'min-w-10 px-0.5' : 'min-w-8 px-0.5',
+                    isEntry(row(), column()) ? 'rounded-full border-ball font-semibold' : 'border-transparent',
+                    { 'bg-primary-soft': isTinted(row(), column()) },
+                  ]}
+                  style={{ width: width() }}
+                >
+                  {formatNumber(entry)}
+                </span>
+              )}
+            </For>
+          </div>
+        )}
+      </For>
+    </div>
+  );
+  const header = () => (
+    <Show when={!props.isBelow && props.columnNames}>
+      <div class="col-start-2 flex justify-center">
+        <For each={props.columnNames}>
+          {name => (
+            <span class="text-center whitespace-nowrap text-muted" style={{ width: width() }}>
+              <RichText text={name} />
+            </span>
           )}
         </For>
       </div>
+    </Show>
+  );
+  return (
+    <div class={[props.isDense ? 'text-base' : 'text-lg', props.isBeside ? 'contents' : 'grid justify-items-center gap-1']}>
+      <Show when={props.isBeside}>{header()}</Show>
+      <Show when={props.label || !(props.rowNames ?? props.columnNames)}>
+        <span class="min-h-6 text-end leading-6">
+          <RichText text={props.label} />
+        </span>
+      </Show>
+      <Show when={!props.isBeside && (props.rowNames ?? props.columnNames)} fallback={numbers()}>
+        <div class="grid grid-cols-[auto_auto] items-center gap-x-2">
+          {header()}
+          <div class="col-start-1 grid gap-y-1 text-end text-muted">
+            <For each={props.rowNames}>
+              {name => (
+                <span class="grid h-8 items-center">
+                  <RichText text={name} />
+                </span>
+              )}
+            </For>
+          </div>
+          {numbers()}
+        </div>
+      </Show>
     </div>
   );
 }

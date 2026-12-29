@@ -555,6 +555,9 @@ function matrixProblems({ matrices, product, selected }: Extract<VisualSpec, { k
   if (matrices.some(({ rows }) => rows.some(row => row.length === 0 || row.length !== rows[0].length))) {
     problems.push('all rows of a table must be equally long');
   }
+  if (matrices.some(({ rows, rowNames = rows, columnNames = rows[0] }) => rowNames.length !== rows.length || columnNames.length !== rows[0].length)) {
+    problems.push('a table needs one name for each row, or one for each column');
+  }
   if (product && (matrices.length !== 2 || width !== second?.rows.length)) {
     problems.push('a product needs two tables, and as many columns in the first as rows in the second');
   }

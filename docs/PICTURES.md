@@ -31,7 +31,8 @@ lesson and fails when a lesson uses something the app cannot show.
 `matrix-grid` draws one or more tables of numbers between square brackets. A vector is a table with one row or one
 column. A chosen row or column is tinted, and the entry where both meet has a ring. With `product: true` there are
 exactly two tables: the app multiplies them, draws the result behind them, and the sentence shows the calculation of
-the chosen entry. For a question, give `matrices` without `product`: then no result is drawn. Up to eight
+the chosen entry. `rowNames` and `columnNames` write a short name at each row and column, such as words or days: use them whenever a row or
+column stands for something, and never put such names into `label`. Lists below each other show the `columnNames` of the first one. For a question, give `matrices` without `product`: then no result is drawn. Up to eight
 columns fit next to each other at 320 px.
 
 `arithmetic-groups` draws dots in rows of five. `add` shows the groups with a plus between them.

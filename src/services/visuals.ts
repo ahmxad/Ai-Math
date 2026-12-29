@@ -238,7 +238,9 @@ export function describe(visual: VisualSpec, values: Values): string {
       const entries = first.rows[row - 1]!;
       if (!visual.product || !second) {
         const isList = first.rows.length === 1 || entries.length === 1;
-        return `${isList ? `Place ${row * column}` : `Row ${row}, column ${column}`}: $${formatNumber(entries[column - 1]!)}$`;
+        const [rowName, columnName] = [first.rowNames?.[row - 1], first.columnNames?.[column - 1]];
+        const place = isList ? (rowName ?? columnName ?? `Place ${row * column}`) : `${rowName ?? `Row ${row}`}, ${columnName ?? `column ${column}`}`;
+        return `${place}: $${formatNumber(entries[column - 1]!)}$`;
       }
       const written = (value: number) => (value < 0 ? `(${formatNumber(value)})` : formatNumber(value));
       const parts = entries.map((entry, index) => `${written(entry)} \\cdot ${written(second.rows[index]![column - 1]!)}`);

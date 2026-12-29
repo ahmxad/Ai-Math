@@ -35,6 +35,8 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }, { label: '$f$', expression: square }] }, 'Input: less', 'Input 1, then 3, output 9'],
   [{ ...base, kind: 'matrix-grid', matrices: [{ label: '$W$', rows: [[1, 2], [3, -4]] }], selected: { row: 2 } }, 'Column: more', 'Row 2, column 2: negative 4'],
   [{ ...base, kind: 'matrix-grid', matrices: [{ label: '$v$', rows: [[5, 6, 7]] }] }, 'Place: more', 'Place 2: 6'],
+  [{ ...base, kind: 'matrix-grid', matrices: [{ label: '', rows: [[1, 2], [3, 4]], rowNames: ['shop 1', 'shop 2'], columnNames: ['day 1', 'day 2'] }] }, 'Column: more', 'shop 1, day 2: 2'],
+  [{ ...base, kind: 'matrix-grid', matrices: [{ label: '', rows: [[3, 70]], columnNames: ['rooms', 'floor'] }] }, 'Place: more', 'floor: 70'],
   [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$W$', rows: [[1, 2], [3, -4]] }, { label: '$x$', rows: [[5], [6]] }] }, 'Row: more', '3 times 5 plus negative 4 times 6 equals negative 9'],
   [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$A$', rows: [[1, 2]] }, { label: '$B$', rows: [[5, 0], [6, 1]] }] }, 'Column: more', '1 times 0 plus 2 times 1 equals 2'],
   [{ ...base, kind: 'probability-chart', outcomes: [{ label: 'rain', probability: 0.3 }, { label: 'sun', probability: 0.625 }] }, 'Outcome: more', 'sun: 0.625'],

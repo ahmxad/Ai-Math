@@ -142,6 +142,9 @@ export interface ChanceBar {
 export interface Matrix {
   readonly label: string;
   readonly rows: readonly [readonly number[], ...(readonly number[])[]];
+  /** Short names, one for each row or column, such as words or days. Lists below each other take the names of the columns from the first one. */
+  readonly rowNames?: readonly string[];
+  readonly columnNames?: readonly string[];
 }
 
 /** A published paper. The app only links to it: nothing is loaded from there. */
