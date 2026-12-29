@@ -271,6 +271,21 @@ test('a lesson that nobody answers for names the connection, whatever the browse
   await expect.poll(() => text('h1')).toBe('No connection');
 });
 
+test('when the connection is back, the lesson opens by itself, even if the browser says so too early', async () => {
+  let answers = -Infinity;
+  const loadLesson = async () => {
+    answers += 1;
+    if (answers < 3) throw new NoAnswer();
+    return lesson;
+  };
+  renderApp('/lesson/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
+  await expect.poll(() => text('h1')).toBe('No connection');
+  // The first try after this event gets no answer yet, and no second event comes.
+  answers = 1;
+  window.dispatchEvent(new Event('online'));
+  await expect.poll(() => document.querySelector('#position'), { timeout: 4000 }).not.toBeNull();
+});
+
 test('help and hint of a review wait until the learner asks', () => {
   renderApp('/lesson/extra', newProgress(now));
   const closed = () => [...document.querySelectorAll('main details:not([open]) summary')].map(({ textContent }) => textContent);

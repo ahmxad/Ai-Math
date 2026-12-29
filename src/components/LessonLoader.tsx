@@ -18,8 +18,8 @@ export function LessonLoader(props: {
   return (
     <Errored
       fallback={(error, retry) => (
-        <Show when={props.isInMain} fallback={<main><Unavailable error={error()} onRetry={retry} /></main>}>
-          <Unavailable isInMain error={error()} onRetry={retry} />
+        <Show when={props.isInMain} fallback={<main><Unavailable id={props.id} error={error()} onRetry={retry} /></main>}>
+          <Unavailable isInMain id={props.id} error={error()} onRetry={retry} />
         </Show>
       )}
     >
@@ -36,7 +36,8 @@ function Loaded(props: { readonly id: LessonId; readonly children: (lesson: Less
   return <>{props.children(lesson())}</>;
 }
 
-function Unavailable(props: { readonly isInMain?: boolean; readonly error: unknown; readonly onRetry: () => void }) {
+function Unavailable(props: { readonly id: LessonId; readonly isInMain?: boolean; readonly error: unknown; readonly onRetry: () => void }) {
+  const { loadLesson } = useContext(CurriculumContext);
   // Inside the frame, the page has its own title.
   const Heading = dynamic(() => (props.isInMain ? 'h2' : 'h1'));
   /** Decided by what happened, not by what the browser says about the connection. */
@@ -47,9 +48,26 @@ function Unavailable(props: { readonly isInMain?: boolean; readonly error: unkno
     title.focus();
     // After a new version was published, the files of this one can be gone.
     if (!isOffline()) void update.look().catch(() => {});
-    const again = () => props.onRetry();
+    let isGone = false;
+    let isTrying = false;
+    /** Browsers often say “online” before anything arrives. So it tries quietly until there is an answer, and only then changes the page. */
+    const again = async () => {
+      if (isTrying) return;
+      isTrying = true;
+      let hasAnswer = false;
+      for (let pause = 500; !isGone && navigator.onLine; pause = Math.min(2 * pause, 30_000)) {
+        hasAnswer = await Promise.resolve(loadLesson(props.id)).then(() => true, error => !(error instanceof NoAnswer));
+        if (hasAnswer) break;
+        await new Promise(done => setTimeout(done, pause));
+      }
+      isTrying = false;
+      if (hasAnswer && !isGone) props.onRetry();
+    };
     window.addEventListener('online', again);
-    return () => window.removeEventListener('online', again);
+    return () => {
+      isGone = true;
+      window.removeEventListener('online', again);
+    };
   });
   return (
     <div class="mx-auto max-w-xl px-5 pt-10">
