@@ -4,7 +4,7 @@
   "nodeId": "node.steepest-way",
   "metadata": {
     "title": "The direction of the gradient",
-    "summary": "The gradient points up. Training goes the other way.",
+    "summary": "The gradient points in the direction in which a function rises most steeply, so training goes the opposite way.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.steepest-way-1",
-      "statement": "Say where the gradient points"
+      "statement": "Say in which direction the gradient points"
     },
     {
       "id": "objective.steepest-way-2",
-      "statement": "Choose the move that goes down most steeply"
+      "statement": "Choose the move with which a function falls most steeply"
     },
     {
       "id": "objective.steepest-way-3",
-      "statement": "Say what a move across the gradient does"
+      "statement": "Explain what a move at a right angle to the gradient does"
     }
   ],
   "introducesSymbolId": null,
@@ -42,8 +42,8 @@
   "aiApplications": [
     {
       "title": "Against the gradient",
-      "explanation": "Training moves all weights a little against the gradient of the loss. For a small move, no other direction lowers the loss as fast.",
-      "example": "Weights $[1, 4]$, gradient $[5, -20]$, factor $0.1$: the new weights are $[0.5, 6]$."
+      "explanation": "Training changes all weights a little, in the direction opposite to the gradient of the loss. Of all small moves with the same length, this one makes the loss fall the most.",
+      "example": "The weights are $[1, 4]$, and the gradient is $[5, -20]$. If a program adds $-0.1$ times the gradient, the new weights are $[0.5, 6]$."
     }
   ],
   "bookSectionIds": [
@@ -53,10 +53,10 @@
     {
       "id": "step.try",
       "type": "story",
-      "prompt": "Try different directions",
+      "prompt": "Moves in different directions",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Graph paper with two arrows from 0, 0. The first one, the move, goes 5 to the right. The second one, the gradient, goes 3 to the right and 4 up. The score is 15.",
+        "altText": "Two axes and two arrows from the origin. The first one, the move, goes 5 steps to the right. The second one, the gradient, goes 3 steps to the right and 4 steps up. The score of the two is 15.",
         "interactive": true,
         "score": true,
         "x": {
@@ -81,57 +81,62 @@
         ]
       },
       "body": [
-        "You stand on a hill. The gradient at your place is $[3, 4]$. You may walk in any direction. How much do you climb that way?",
-        "The dot product tells you: it is the score below the picture, as if the hill went on just as steeply. Try the moves $[5, 0]$, $[4, 3]$, $[3, 4]$ and $[0, 5]$. They all have the length $5$.",
-        "For which one is the score the largest?"
+        "The picture is a map of a hill, and you stand in the middle. There, the gradient of the height is $[3, 4]$.",
+        "The score below the picture is the dot product of your move and the gradient. It says how much higher you get, if the hill stays equally steep.",
+        "The moves $[5, 0]$, $[4, 3]$, $[3, 4]$ and $[0, 5]$ all have the length $5$. Try them. Which one has the highest score?"
       ]
     },
     {
       "id": "step.compare",
       "type": "story",
-      "prompt": "The same length, four directions",
+      "prompt": "Four moves of the same length",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two rows for the four moves. First move, 5 right: 15. Second move, 4 right and 3 up: 24. Third move, 3 right and 4 up: 25. Fourth move, 5 up: 20.",
+        "altText": "A table with four columns, one for each move. The rows say how far the move goes to the right, how far it goes up, and its score. The move 5, 0 has the score 15. The move 4, 3 has the score 24. The move 3, 4 has the score 25. The move 0, 5 has the score 20.",
         "interactive": false,
         "matrices": [
           {
-            "label": "move",
+            "label": "",
             "rows": [
               [
-                1,
-                2,
+                5,
+                4,
                 3,
-                4
-              ]
-            ]
-          },
-          {
-            "label": "score",
-            "rows": [
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                5
+              ],
               [
                 15,
                 24,
                 25,
                 20
               ]
+            ],
+            "rowNames": [
+              "right",
+              "up",
+              "score"
             ]
           }
         ]
       },
       "body": [
-        "Here are the scores with $[3, 4]$: $15$, $24$, $25$ and $20$. The third move wins. It goes exactly the way of the gradient.",
-        "You have seen this before: of all arrows with the same length, the one with the same direction matches best.",
-        "All four moves have the length $5$. So $25$ means: $5$ up for each step."
+        "Each column of the table is one move with its score. The move $[3, 4]$ has the highest score, $25$, and it points in the same direction as the gradient.",
+        "The reason is the cosine. All four moves have the same length, so only the angle between the move and the gradient makes a difference. The score is highest for exactly the same direction, where the cosine is $1$."
       ]
     },
     {
       "id": "step.rule",
       "type": "story",
-      "prompt": "Up and down",
+      "prompt": "The steepest way up and down",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Graph paper with two arrows from 0, 0. The gradient goes 3 to the right and 4 up. The opposite arrow goes 3 to the left and 4 down.",
+        "altText": "Two axes and two arrows from the origin with the same length. The gradient goes 3 steps to the right and 4 steps up. The opposite arrow goes 3 steps to the left and 4 steps down.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -155,17 +160,18 @@
         ]
       },
       "body": [
-        "The gradient points the way in which the function climbs most steeply. The opposite arrow points the way down that is steepest. It has the same entries with the other signs.",
-        "This holds for small moves of the same length, and if the gradient is not zero. Of all arrows with the same length, the one that points like the gradient has the largest dot product. That is proved: a computer program checked the proof for this course."
+        "The gradient points in the direction in which the function rises most steeply. The opposite vector, $-\\nabla f$, has the same entries with opposite signs. It points in the direction in which the function falls most steeply.",
+        "This holds for small moves of the same length, if the gradient is not zero.",
+        "It follows from a rule about dot products, and a computer program has checked the proof."
       ]
     },
     {
       "id": "step.steepest-down",
       "type": "mcq",
-      "prompt": "At your place, the gradient of the loss is $[2, -1]$. All four small moves are equally long. Which one makes the loss smaller the fastest?",
+      "prompt": "The gradient of a loss is $[2, -1]$. These four small moves have the same length. With which one does the loss fall the most?",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Graph paper with one arrow from 0, 0. The gradient goes 2 to the right and 1 down.",
+        "altText": "Two axes and the gradient as an arrow from the origin. It goes 2 steps to the right and 1 step down.",
         "interactive": false,
         "x": {
           "min": -3,
@@ -194,9 +200,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the steepest way up.",
-            "misconception": "You may have followed the gradient itself.",
-            "hint": "Do you want to go up or down?"
+            "explanation": "This is the direction of the gradient, in which the loss rises most steeply.",
+            "hint": "Should the loss rise or fall?"
           }
         },
         {
@@ -209,9 +214,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This way goes down too, but not as steeply.",
-            "misconception": "You may have turned around only one of the two signs.",
-            "hint": "Work out the dot product with the gradient for each move."
+            "explanation": "The dot product is $-4 + 1 = -3$. So the loss falls, but with another move it falls more.",
+            "hint": "Calculate the dot product with the gradient for the other moves too."
           }
         },
         {
@@ -224,9 +228,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the dot product is $0$: the loss does not change at first.",
-            "misconception": "You may have swapped the two entries and lost the minus sign.",
-            "hint": "Work out the dot product with the gradient."
+            "explanation": "The dot product is $2 - 2 = 0$, so this move hardly changes the loss.",
+            "hint": "Which sign must the dot product have, so that the loss falls?"
           }
         },
         {
@@ -366,15 +369,15 @@
           }
         }
       },
-      "whyCorrect": "The steepest way down is the opposite of the gradient. Turn both signs around: $[-2, 1]$. Its dot product with the gradient is $-4 - 1 = -5$, the smallest of the four."
+      "whyCorrect": "The loss falls most steeply in the direction of $-\\nabla f$, which is $[-2, 1]$. The dot product with the gradient is $-4 - 1 = -5$, the lowest of the four."
     },
     {
       "id": "step.across",
       "type": "story",
-      "prompt": "Straight across",
+      "prompt": "A move at a right angle",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Graph paper with two arrows from 0, 0. The gradient goes 3 to the right and 4 up. The move goes 4 to the right and 3 down. They form a right angle.",
+        "altText": "Two axes and two arrows from the origin. The gradient goes 3 steps to the right and 4 steps up. The move goes 4 steps to the right and 3 steps down. The two arrows form a right angle.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -398,25 +401,34 @@
         ]
       },
       "body": [
-        "What if the move forms a right angle with the gradient? Then the score is $0$: $3 \\cdot 4 + 4 \\cdot (-3) = 0$.",
-        "So the height stays almost the same for a small move. That is how a level path runs around a hill: across the steepest way."
+        "Here the move forms a right angle with the gradient, so the dot product is $0$. This means that a small move in this direction hardly changes the height.",
+        "Think of a path around a hill that neither rises nor falls. At each point, it is at a right angle to the steepest way up."
       ],
       "latex": "[3, 4] \\cdot [4, -3] = 12 - 12 = 0"
     },
     {
       "id": "step.level-move",
       "type": "fill-number",
-      "prompt": "The gradient is $[6, 2]$. A small move is $1$ to the right and some steps up or down. The height should not change. What is the second entry of the move?",
+      "prompt": "The picture shows the gradient $[6, 2]$ of a function at one point. In the direction $[1, y]$, the function neither rises nor falls there. What is $y$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "kind": "vector-plane",
+        "altText": "Two axes and the gradient as an arrow from the origin. It goes 6 steps to the right and 2 steps up.",
         "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
+        "x": {
+          "min": -2,
+          "max": 8
         },
-        "tick": 2,
-        "marks": []
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": 6,
+            "y": 2,
+            "label": "$\\nabla f$"
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -431,9 +443,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then both parts are above zero, and you climb.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "$6 \\cdot 1$ brings you up. What must the second part do?"
+            "explanation": "With $y = 3$, the dot product is $6 + 6 = 12$, so the output grows.",
+            "hint": "The first product is $6 \\cdot 1$. Which sign must the second product have?"
           }
         },
         {
@@ -443,8 +454,7 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "Then the second part is less than $1$ in size.",
-            "misconception": "You may have divided the wrong way round.",
+            "explanation": "With this $y$, the second product is less than $1$ in size. This is too little to cancel $6 \\cdot 1$.",
             "hint": "Which number times $2$ gives $-6$?"
           }
         },
@@ -455,16 +465,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2 \\cdot (-6)$ is $-12$. That is too much.",
-            "misconception": "You may have forgotten the slope $2$.",
+            "explanation": "With $y = -6$, the dot product is $6 - 12 = -6$, so the output becomes smaller.",
             "hint": "Which number times $2$ gives $-6$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this move the height changes.",
-        "misconception": "The dot product of the gradient and the move must be $0$.",
-        "hint": "Solve $6 \\cdot 1 + 2y = 0$."
+        "explanation": "With this $y$, the dot product is not $0$, so the output changes.",
+        "hint": "Write the dot product of $[6, 2]$ and $[1, y]$. Which value must it have?"
       },
       "check": {
         "kind": "equation",
@@ -516,15 +524,15 @@
           }
         ]
       },
-      "whyCorrect": "$6 \\cdot 1 + 2 \\cdot (-3) = 0$. The way right brings you up, the way down brings you back to the same height."
+      "whyCorrect": "The dot product must be $0$, so $6 \\cdot 1 + 2y = 0$. This gives $2y = -6$, and $y = -3$. The move $[1, -3]$ is at a right angle to the gradient."
     },
     {
       "id": "step.length",
       "type": "story",
-      "prompt": "The length says how steep",
+      "prompt": "The length of the gradient",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Graph paper with two arrows from 0, 0. One gradient goes 3 to the right and 4 up. Another one, much shorter, goes 1 to the right.",
+        "altText": "Two axes and two arrows from the origin, which are two gradients. The one called steep goes 3 steps to the right and 4 steps up. The one called gentle is much shorter and goes 1 step to the right.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -548,27 +556,16 @@
         ]
       },
       "body": [
-        "The direction of the gradient says which way is the steepest way up. Its length says how steep it is that way.",
-        "The gradient $[3, 4]$ has the length $\\sqrt{9 + 16} = 5$. So in the steepest direction, you climb about $5$ for each step. You saw this before: $25$ for a move of length $5$.",
-        "Near the lowest place of a valley, the gradient gets short."
+        "The direction of the gradient shows the steepest way up. Its length shows how steep this way is.",
+        "The gradient $[3, 4]$ has the length $5$, so in its direction, the slope is $5$. This fits the score of the move $[3, 4]$, which also has the length $5$: $5 \\cdot 5 = 25$.",
+        "Where a smooth hill or valley is almost flat, the gradient is short."
       ],
       "latex": "\\lVert [3, 4] \\rVert = 5"
     },
     {
       "id": "step.how-steep",
       "type": "fill-number",
-      "prompt": "The gradient of a loss is $[6, -8]$. How steep is the steepest way up?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "The gradient of a loss is $[6, -8]$. What is the slope of the loss in the direction in which it rises most steeply?",
       "answer": {
         "op": "rat",
         "num": 10,
@@ -582,9 +579,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$14$ is $6 + 8$.",
-            "misconception": "You may have added the sizes of the entries.",
-            "hint": "How do you find the length of an arrow?"
+            "explanation": "If you add the sizes of the two entries, you get $6 + 8 = 14$. This is not the length of the vector.",
+            "hint": "How do you calculate the norm of a vector?"
           }
         },
         {
@@ -594,9 +590,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$100$ is the sum of the squares.",
-            "misconception": "You may have forgotten the root.",
-            "hint": "Which number times itself is $100$?"
+            "explanation": "$100$ is the sum of the squares, $36 + 64$.",
+            "hint": "What is the last step when you calculate a norm?"
           }
         },
         {
@@ -606,9 +601,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is only the size of the largest entry.",
-            "misconception": "You may have walked in the direction of one input only.",
-            "hint": "Both inputs may change at the same time."
+            "explanation": "$8$ is only the size of the second entry. If both weights change together, the loss can rise more steeply.",
+            "hint": "How do you calculate the norm of a vector?"
           }
         },
         {
@@ -618,16 +612,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is $6 - 8$.",
-            "misconception": "You may have added the entries.",
-            "hint": "How do you find the length of an arrow?"
+            "explanation": "$-2$ is the sum of the two entries. But the slope of the steepest way up cannot be negative.",
+            "hint": "How do you calculate the norm of a vector?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the length of the gradient.",
-        "misconception": "Square both entries, add them, and take the root.",
-        "hint": "$36 + 64$ is $100$. Take the root of it."
+        "explanation": "This is not the length of the gradient.",
+        "hint": "First square both entries, and add the squares."
       },
       "check": {
         "kind": "numeric",
@@ -671,15 +663,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The length is $\\sqrt{36 + 64} = \\sqrt{100} = 10$. So in the steepest direction, the loss climbs about $10$ for each step."
+      "whyCorrect": "The slope in this direction is the length of the gradient: $\\sqrt{36 + 64} = \\sqrt{100} = 10$."
     },
     {
       "id": "step.training",
       "type": "story",
-      "prompt": "How training uses it",
+      "prompt": "The gradient in training",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Graph paper with two arrows from 0, 0. The gradient goes 4 to the right and 2 up. The move, much shorter, goes 2 to the left and 1 down.",
+        "altText": "Two axes and two arrows from the origin. The gradient goes 4 steps to the right and 2 steps up. The move is half as long and goes in the opposite direction, 2 steps to the left and 1 step down.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -703,26 +695,15 @@
         ]
       },
       "body": [
-        "Training wants a small loss. So it takes the gradient, turns it around, and moves all weights a little in this direction. Then it works out the new gradient.",
-        "It must look again after each move. The gradient is good only close to the place where you stand.",
-        "That is the main idea of training. The next level is about it."
+        "The goal of training is a small loss. So a program calculates the gradient of the loss, and changes all weights a little in the opposite direction.",
+        "At the new weights, the gradient is usually different. So the program calculates it again before the next move, and it repeats this many times.",
+        "This is the main idea of training, and the next level is about it."
       ]
     },
     {
       "id": "step.new-weight",
       "type": "fill-number",
-      "prompt": "A model has the weights $[2, 5]$. The gradient of the loss is $[-30, 10]$. The program adds $-0.1$ times the gradient to the weights. What is the new second weight?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A model has the weights $[2, 5]$, and the gradient of its loss is $[-30, 10]$. A program adds $-0.1$ times the gradient to the weights. What is the new second weight?",
       "answer": {
         "op": "rat",
         "num": 4,
@@ -737,9 +718,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-0.1 \\cdot 10$ is below zero.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "The slope is above zero: should this weight grow or shrink?"
+            "explanation": "If you overlook the minus sign of $-0.1$, you get $5 + 1 = 6$.",
+            "hint": "What is $-0.1 \\cdot 10$?"
           }
         },
         {
@@ -749,9 +729,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "This is the old second weight. It is also the new first weight.",
-            "misconception": "You may have taken the first entry of the gradient.",
-            "hint": "The second weight belongs to the second slope."
+            "explanation": "$5$ is the old second weight. The new first weight, $2 + 3$, is also $5$.",
+            "hint": "Which entry of the gradient belongs to the second weight?"
           }
         },
         {
@@ -761,8 +740,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-5$ is $5 - 10$.",
-            "misconception": "You may have forgotten the $0.1$.",
+            "explanation": "If you leave out the factor $0.1$, you get $5 - 10 = -5$.",
             "hint": "How much is one tenth of $10$?"
           }
         },
@@ -773,16 +751,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-1$ is only the change.",
-            "misconception": "You may have forgotten to add it to the old weight.",
-            "hint": "What was the weight before?"
+            "explanation": "$-1$ is only the change of this weight.",
+            "hint": "What was the weight before the change?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new second weight.",
-        "misconception": "You need only the second entry of both lists.",
-        "hint": "Work out $-0.1 \\cdot 10$, then add it to $5$."
+        "explanation": "This is not the new second weight.",
+        "hint": "Multiply the second entry of the gradient by $-0.1$. This is the change of the second weight."
       },
       "check": {
         "kind": "numeric",
@@ -817,7 +793,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$-0.1 \\cdot 10$ is $-1$. So the second weight goes from $5$ to $4$. Its slope is above zero, so a smaller weight lowers the loss."
+      "whyCorrect": "The second weight changes by $-0.1 \\cdot 10 = -1$, from $5$ to $4$. Its slope is positive, so a smaller weight makes the loss smaller."
     }
   ]
 }

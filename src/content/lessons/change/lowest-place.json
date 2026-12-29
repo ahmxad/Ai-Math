@@ -4,7 +4,7 @@
   "nodeId": "node.lowest-place",
   "metadata": {
     "title": "Minimum and maximum",
-    "summary": "Where the slope is zero: a valley, a hill or a flat step.",
+    "summary": "At the lowest point of a smooth curve, the slope is zero, so you can calculate where this point is.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.lowest-place-1",
-      "statement": "Find the lowest place of a valley"
+      "statement": "Calculate the minimum of a parabola"
     },
     {
       "id": "objective.lowest-place-2",
-      "statement": "Tell a valley from a hill by the slopes on both sides"
+      "statement": "Tell a minimum from a maximum by the slopes on both sides"
     },
     {
       "id": "objective.lowest-place-3",
-      "statement": "Say what a slope of zero does not tell you"
+      "statement": "Explain what a slope of zero does not tell you"
     }
   ],
   "introducesSymbolId": null,
@@ -43,9 +43,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Where training ends",
-      "explanation": "Training looks for weights with a small loss. When the slope is close to $0$, the weights hardly change any more. This may be a good valley, or only a flat place on the way.",
-      "example": "The loss $3w^2 - 12w + 20$ is smallest at $w = 2$, where its slope is $0$."
+      "title": "Small slopes in training",
+      "explanation": "Training looks for weights with a small loss. Where the slope is close to $0$, the weights hardly change any more. This can be a deep valley, or a flat part of the curve where the loss is still high.",
+      "example": "The loss $3w^2 - 12w + 20$ has its minimum at $w = 2$, where its slope is $0$."
     }
   ],
   "bookSectionIds": [
@@ -55,10 +55,10 @@
     {
       "id": "step.level",
       "type": "story",
-      "prompt": "Level at the bottom",
+      "prompt": "The lowest point of a curve",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "A parabola with its lowest place at 3, 1. A ball sits at 1, 5. The tangent there falls 4 for one step to the right.",
+        "altText": "Two axes and a parabola with its lowest point at (3, 1). A ball is on it at (1, 5). From the ball, a dotted path goes 1 step to the right and 4 steps down, to the tangent.",
         "interactive": true,
         "expression": {
           "op": "add",
@@ -111,17 +111,17 @@
         }
       },
       "body": [
-        "Move the ball to the lowest place. What does the line do there?",
-        "At the bottom the line is level: the slope is $0$. If it was not level, one direction would still lead down. Then this would not be the lowest place."
+        "Move the ball to the lowest point of the curve. This point is called the **minimum**.",
+        "The tangent there is horizontal, so the slope is $0$. If it were not $0$, the curve would still fall in one of the two directions. Then this would not be the lowest point."
       ]
     },
     {
       "id": "step.solve",
       "type": "story",
-      "prompt": "Find it without a picture",
+      "prompt": "Calculating the minimum",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "A parabola. A ball sits at its lowest place, 3 and 1. The tangent there is level.",
+        "altText": "Two axes and a parabola with a ball at its lowest point, (3, 1). The tangent there is horizontal.",
         "interactive": false,
         "expression": {
           "op": "add",
@@ -174,27 +174,16 @@
         }
       },
       "body": [
-        "So ask: where is the derivative zero? That is an equation, and you can solve it.",
-        "For $f(x) = x^2 - 6x + 10$ the derivative is $2x - 6$. It is $0$ when $x$ is $3$. There lies the lowest place.",
-        "This works for curves without corners. The lowest place of $\\lvert x \\rvert$ is a corner, and there is no slope there."
+        "Without a picture, ask where the derivative is $0$. This is an equation, and you can solve it.",
+        "For $f(x) = x^2 - 6x + 10$, the derivative is $2x - 6$. It is $0$ at $x = 3$, and there the parabola has its minimum.",
+        "This works only where a curve has a slope. The minimum of $\\lvert x \\rvert$ is a corner, where there is no slope."
       ],
       "latex": "f'(x) = 2x - 6 = 0, \\quad x = 3"
     },
     {
       "id": "step.find-lowest",
       "type": "fill-number",
-      "prompt": "At which $x$ is the lowest place of the valley $f(x) = x^2 + 8x + 5$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "At which $x$ does the parabola $f(x) = x^2 + 8x + 5$ have its minimum?",
       "answer": {
         "op": "rat",
         "num": -4,
@@ -208,9 +197,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $4$ the slope is $16$, not $0$.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "Solve $2x + 8 = 0$."
+            "explanation": "At $x = 4$, the slope is $8 + 8 = 16$, not $0$.",
+            "hint": "Which sign must $x$ have, so that $2x + 8$ is $0$?"
           }
         },
         {
@@ -220,9 +208,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $-8$ the slope is $-8$.",
-            "misconception": "You may have forgotten the $2$ in front of $x$.",
-            "hint": "The derivative of $x^2$ is $2x$."
+            "explanation": "If you leave out the factor $2$ of the power rule, you solve $x + 8 = 0$ and get $-8$.",
+            "hint": "What is the derivative of $x^2$?"
           }
         },
         {
@@ -232,9 +219,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-11$ is the height of the lowest place.",
-            "misconception": "You may have worked out how low it is.",
-            "hint": "The question asks for $x$."
+            "explanation": "$-11$ is the height of the minimum, not its $x$.",
+            "hint": "For which $x$ is the derivative $0$?"
           }
         },
         {
@@ -244,16 +230,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $0$ the slope is $8$.",
-            "misconception": "You may have thought of the plain curve $x^2$.",
-            "hint": "What does $8x$ add to the slope?"
+            "explanation": "At $x = 0$, the slope is $8$. The parabola $x^2$ has its minimum there, but this one does not.",
+            "hint": "What is the derivative of $x^2 + 8x + 5$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The slope is not $0$ there.",
-        "misconception": "Find the derivative first. Then ask where it is $0$.",
-        "hint": "The derivative is $2x + 8$. The $5$ does not matter."
+        "explanation": "The slope is not $0$ at this $x$.",
+        "hint": "First differentiate $f$. Then ask where the derivative is $0$."
       },
       "check": {
         "kind": "equation",
@@ -295,15 +279,15 @@
           }
         ]
       },
-      "whyCorrect": "The derivative is $2x + 8$. It is $0$ when $2x$ is $-8$, so at $x = -4$."
+      "whyCorrect": "The derivative is $2x + 8$. It is $0$ if $2x = -8$, so at $x = -4$."
     },
     {
       "id": "step.three-kinds",
       "type": "story",
-      "prompt": "Three kinds of level places",
+      "prompt": "Other points with the slope zero",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two curves. One has a hill at minus 2 and a valley at 2. The other one, dashed, climbs, is level at 0 and climbs on.",
+        "altText": "Two axes and two curves. The solid curve rises to the top of a hill at (minus 2, 2), falls to the bottom of a valley at (2, minus 2) and rises again. The dashed curve rises, is horizontal at the origin, and then rises again.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -381,18 +365,18 @@
         ]
       },
       "body": [
-        "At the lowest place of a valley the slope is $0$. But on top of a hill it is $0$ too.",
-        "There is a third kind: a flat step. The curve of $x^3$ climbs, is level at $0$ for a moment, and climbs on.",
-        "So a slope of $0$ finds places worth looking at. It does not say which kind they are."
+        "At the top of a hill, the slope is $0$ too. Such a point is called a maximum.",
+        "The dashed curve shows a third case, a flat step: the curve rises, is horizontal at $x = 0$, and then rises again.",
+        "So where the slope is $0$, you still have to find out which kind of point it is."
       ]
     },
     {
       "id": "step.both-sides",
       "type": "story",
-      "prompt": "Look at both sides",
+      "prompt": "The slopes on both sides",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "A curve with a hill at minus 2 and a valley at 2. A ball sits at 1. The tangent there falls.",
+        "altText": "Two axes and a curve with the top of a hill at (minus 2, 2) and the bottom of a valley at (2, minus 2). A ball is on it at x = 1, where the tangent falls.",
         "interactive": true,
         "expression": {
           "op": "div",
@@ -443,46 +427,35 @@
         }
       },
       "body": [
-        "Look at the slope a little to the left and a little to the right of the level place.",
-        "First below zero, then above zero: it goes down, then up. That is a valley. The other way round it is a hill.",
-        "The same sign on both sides: a flat step."
+        "To find out, compare the slopes a little to the left and a little to the right of the point.",
+        "Move the ball past $x = 2$. The slope changes from negative to positive: the curve falls and then rises, so this is a minimum. At a maximum, such as $x = -2$, it changes from positive to negative.",
+        "If the sign is the same on both sides, the point is a flat step."
       ]
     },
     {
       "id": "step.kinds",
       "type": "match-pairs",
-      "prompt": "Each row shows three slopes: a little to the left of a place, at the place, and a little to the right. What kind of place is it?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Each row shows three slopes of a curve: a little to the left of a point, at the point, and a little to the right. What kind of point is it?",
       "pairs": [
         {
           "id": "valley",
           "left": "$-2, \\; 0, \\; 3$",
-          "right": "a valley"
+          "right": "a minimum"
         },
         {
           "id": "hill",
           "left": "$1, \\; 0, \\; -4$",
-          "right": "a hill"
+          "right": "a maximum"
         },
         {
           "id": "step",
           "left": "$2, \\; 0, \\; 1$",
-          "right": "a flat step on the way up"
+          "right": "a flat step in a rising curve"
         },
         {
           "id": "down",
           "left": "$-3, \\; 0, \\; -1$",
-          "right": "a flat step on the way down"
+          "right": "a flat step in a falling curve"
         }
       ],
       "mistakes": [
@@ -490,65 +463,49 @@
           "leftPairId": "valley",
           "rightPairId": "hill",
           "feedback": {
-            "explanation": "First the slope is below zero: the curve falls. Then it climbs.",
-            "misconception": "You may have read the signs the other way round.",
-            "hint": "Draw it: down, level, up."
+            "explanation": "Here the curve falls before the point and rises after it.",
+            "hint": "Draw a curve that falls, is horizontal and then rises."
           }
         },
         {
           "leftPairId": "hill",
           "rightPairId": "valley",
           "feedback": {
-            "explanation": "First the curve climbs. Then it falls.",
-            "misconception": "You may have read the signs the other way round.",
-            "hint": "Draw it: up, level, down."
+            "explanation": "Here the curve rises before the point and falls after it.",
+            "hint": "Draw a curve that rises, is horizontal and then falls."
           }
         },
         {
           "leftPairId": "step",
           "rightPairId": "valley",
           "feedback": {
-            "explanation": "The curve climbs on both sides.",
-            "misconception": "You may have looked only at the last slope.",
-            "hint": "What does the curve do before the level place?"
+            "explanation": "Here the curve also rises before the point.",
+            "hint": "Which sign does the slope have on the left of a minimum?"
           }
         },
         {
           "leftPairId": "down",
           "rightPairId": "hill",
           "feedback": {
-            "explanation": "The curve falls on both sides.",
-            "misconception": "You may have looked only at the last slope.",
-            "hint": "What does the curve do before the level place?"
+            "explanation": "Here the curve also falls before the point.",
+            "hint": "Which sign does the slope have on the left of a maximum?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That does not fit.",
-        "misconception": "Read each row from left to right.",
-        "hint": "A slope below zero means down. A slope above zero means up."
+        "explanation": "At least one row has the wrong kind of point.",
+        "hint": "Where the slope is negative, the curve falls. Where it is positive, the curve rises."
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The signs of the slopes are translated into words. Nothing is calculated."
       },
-      "whyCorrect": "Down, then up: a valley. Up, then down: a hill. The same sign on both sides: a flat step."
+      "whyCorrect": "If the slope changes from negative to positive, the point is a minimum. If it changes from positive to negative, it is a maximum. With the same sign on both sides, it is a flat step."
     },
     {
       "id": "step.log-minus",
       "type": "mcq",
-      "prompt": "The curve $y = e^x - 4x$ has one valley. At which $x$ is its lowest place?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The curve $y = e^x - 4x$ has one minimum. At which $x$ is it?",
       "choices": [
         {
           "id": "four",
@@ -560,8 +517,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "At $4$ the slope is $e^4 - 4$, far above zero.",
-            "misconception": "You may have forgotten the $e$.",
+            "explanation": "At $x = 4$, the slope is $e^4 - 4$, which is about $51$.",
             "hint": "For which $x$ is $e^x$ equal to $4$?"
           }
         },
@@ -588,8 +544,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "At $0$ the slope is $1 - 4 = -3$. The curve still falls.",
-            "misconception": "You may have thought of the lowest place of $x^2$.",
+            "explanation": "At $x = 0$, the slope is $1 - 4 = -3$, so the curve still falls.",
             "hint": "For which $x$ is $e^x$ equal to $4$?"
           }
         },
@@ -606,9 +561,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then $x$ would be more than $50$.",
-            "misconception": "You may have used $e$ instead of undoing it.",
-            "hint": "What undoes $e$ to the power of $x$?"
+            "explanation": "$e^4$ is about $55$, and the curve is extremely steep there.",
+            "hint": "Solve $e^x = 4$. Which function undoes $e^x$?"
           }
         }
       ],
@@ -649,25 +603,16 @@
           ]
         }
       },
-      "whyCorrect": "The derivative is $e^x - 4$. It is $0$ when $e^x$ is $4$. The log undoes $e^x$, so $x = \\log 4$, about $1.39$."
+      "whyCorrect": "The derivative is $e^x - 4$. It is $0$ if $e^x = 4$. The natural logarithm undoes $e^x$, so $x = \\log 4$, which is about $1.39$."
     },
     {
       "id": "step.more-valleys",
       "type": "story",
-      "prompt": "More than one valley",
+      "prompt": "More than one minimum",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve that has two valleys. The left one is lower than the right one. Between them is a hill.",
+        "altText": "Two axes and a curve with two valleys and a hill between them. The bottom of the left valley is at about (minus 2, minus 3), and the bottom of the right one at about (2, minus 1).",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -3,
-          "max": 3
-        },
-        "y": {
-          "min": -3,
-          "max": 5
-        },
         "functions": [
           {
             "expression": {
@@ -739,53 +684,49 @@
             },
             "label": "curve"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        }
       },
       "body": [
-        "A curve can have many valleys. In each of them the slope is $0$ at the bottom. Here the left valley is lower than the right one.",
-        "A place that is lower than everything close to it is called a local minimum. The lowest place of all is the global minimum.",
-        "The slope alone does not tell you which one you have found."
+        "This curve has two valleys. The bottom of each one is lower than all points near it. Such a point is called a **local minimum**.",
+        "The lowest point of the whole curve is the global minimum. Here it is at the bottom of the left valley.",
+        "At both minima, the slope is $0$. So it does not tell you which one is lower."
       ]
     },
     {
       "id": "step.sure",
       "type": "mcq",
-      "prompt": "You found a place with the slope $0$. When you walk a little to the left or to the right, you go up. What do you know?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "At one point of a curve, the slope is $0$. A little to the left and a little to the right, the curve is higher. What do you know about this point?",
       "choices": [
         {
           "id": "global",
-          "label": "It is the lowest place of the whole curve.",
+          "label": "It is the lowest point of the whole curve.",
           "correct": false,
           "feedback": {
-            "explanation": "Further away there may be a deeper valley.",
-            "misconception": "You may have thought that there is only one valley.",
-            "hint": "What do you know about places far away?"
+            "explanation": "Further away, there can be a deeper valley.",
+            "hint": "Which part of the curve does the question describe?"
           }
         },
         {
           "id": "right",
-          "label": "It is the lowest place close by.",
+          "label": "It is lower than all points near it.",
           "correct": true
         },
         {
           "id": "height",
-          "label": "The height there is $0$.",
+          "label": "Its height is $0$.",
           "correct": false,
           "feedback": {
-            "explanation": "The slope is $0$. The height can be anything.",
-            "misconception": "You may have mixed up how high and how steep.",
-            "hint": "Can a valley lie high up in the mountains?"
+            "explanation": "The slope is $0$, but the height can be any number.",
+            "hint": "The parabola $x^2 + 1$ has the slope $0$ at $x = 0$. How high is it there?"
           }
         },
         {
@@ -793,9 +734,8 @@
           "label": "It is the top of a hill.",
           "correct": false,
           "feedback": {
-            "explanation": "Walking away from a top leads down, not up.",
-            "misconception": "You may have thought only of the level line.",
-            "hint": "You walk away and go up. Where did you stand?"
+            "explanation": "From the top of a hill, the curve falls on both sides.",
+            "hint": "Is the curve higher or lower on the two sides of this point?"
           }
         }
       ],
@@ -803,15 +743,15 @@
         "kind": "conceptual",
         "rationale": "The question asks what a level place and its near neighbours say about the whole curve."
       },
-      "whyCorrect": "You go up in both directions, so it is a valley. But the slope speaks only about places close by."
+      "whyCorrect": "The curve is higher on both sides, so this is a local minimum. Further away, the curve can still be lower."
     },
     {
       "id": "step.slow",
       "type": "story",
-      "prompt": "Where training slows down",
+      "prompt": "Where training becomes slow",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "A curve that climbs, is almost flat between minus 1 and 1, and then climbs on. A ball sits at 0. The tangent is level.",
+        "altText": "Two axes and a curve. It rises from the left, is almost flat between x = minus 1 and x = 1, and then rises again. A ball is on it at the origin, where the tangent is horizontal.",
         "interactive": false,
         "expression": {
           "op": "div",
@@ -845,25 +785,14 @@
         }
       },
       "body": [
-        "Training moves the weights by a small part of the slope. Where the slope is almost $0$, the moves are tiny. So training gets slow.",
-        "That is good at the bottom of a deep valley. But it also happens on flat steps, where a lower loss is still possible."
+        "Training changes each weight by a small part of its slope. Where the slope is almost $0$, these changes are tiny, and training is slow.",
+        "At the bottom of a deep valley, this is what we want. But it also happens on a flat step, although the loss could still become much smaller."
       ]
     },
     {
       "id": "step.loss-weight",
       "type": "fill-number",
-      "prompt": "The loss of a small model is $f(w) = 3w^2 - 12w + 20$. It has one valley. Which weight $w$ gives the smallest loss?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "The loss of a small model is $f(w) = 3w^2 - 12w + 20$, and it has one minimum. For which weight $w$ is the loss smallest?",
       "answer": {
         "op": "rat",
         "num": 2,
@@ -877,9 +806,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $4$ the slope is $24 - 12 = 12$.",
-            "misconception": "You may have lost the $2$ that comes down.",
-            "hint": "The derivative of $3w^2$ is $6w$."
+            "explanation": "If you leave out the factor $2$ of the power rule, you solve $3w - 12 = 0$ and get $4$.",
+            "hint": "What is the derivative of $3w^2$?"
           }
         },
         {
@@ -889,9 +817,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is the smallest loss.",
-            "misconception": "You may have worked out how low it is.",
-            "hint": "The question asks for the weight."
+            "explanation": "$8$ is the smallest loss, not the weight.",
+            "hint": "For which $w$ is the derivative $0$?"
           }
         },
         {
@@ -901,9 +828,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $-2$ the slope is $-24$.",
-            "misconception": "You may have lost a sign.",
-            "hint": "Solve $6w - 12 = 0$."
+            "explanation": "At $w = -2$, the slope is $-12 - 12 = -24$, not $0$.",
+            "hint": "Which sign must $w$ have, so that $6w - 12$ is $0$?"
           }
         },
         {
@@ -913,16 +839,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $6$ the slope is $24$.",
-            "misconception": "You may have taken the $6$ from $6w$.",
+            "explanation": "$6$ is the coefficient in the derivative $6w - 12$. At $w = 6$, the slope is $36 - 12 = 24$.",
             "hint": "Solve $6w - 12 = 0$."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The slope of the loss is not $0$ there.",
-        "misconception": "Find the derivative. Then ask where it is $0$.",
-        "hint": "The derivative is $6w - 12$."
+        "explanation": "For this weight, the slope of the loss is not $0$.",
+        "hint": "First differentiate the loss. Then ask where the derivative is $0$."
       },
       "check": {
         "kind": "equation",
@@ -962,7 +886,7 @@
           }
         ]
       },
-      "whyCorrect": "The derivative is $6w - 12$. It is $0$ when $w$ is $2$. There the loss is $12 - 24 + 20 = 8$."
+      "whyCorrect": "The derivative is $6w - 12$, and it is $0$ at $w = 2$. The loss there is $12 - 24 + 20 = 8$."
     }
   ]
 }

@@ -51,7 +51,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | open |
 | 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | open |
 | 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | open |
-| 4 | `the-way-down` | The gradient | 5 | open | open | open | open |
+| 4 | `the-way-down` | The gradient | 5 | done | done | done | open |
 | 5 | `being-wrong` | Predictions and loss | 4 | open | open | open | open |
 | 5 | `downhill` | Gradient descent | 4 | open | open | open | open |
 | 5 | `first-network` | Neural networks | 4 | open | open | open | open |
