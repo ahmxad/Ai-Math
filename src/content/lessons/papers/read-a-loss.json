@@ -4,7 +4,7 @@
   "nodeId": "node.read-a-loss",
   "metadata": {
     "title": "Reading a training objective",
-    "summary": "What a language model is trained for, in one line.",
+    "summary": "One line of a paper says what a language model is trained for: high probabilities for the tokens that really come next.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.read-a-loss-1",
-      "statement": "Read equation (1) of the LoRA paper"
+      "statement": "Read equation (1) of the LoRA paper, from the inside to the outside"
     },
     {
       "id": "objective.read-a-loss-2",
-      "statement": "Say which tokens are added up"
+      "statement": "Find which tokens are given, and count the terms of the two sums"
     },
     {
       "id": "objective.read-a-loss-3",
-      "statement": "Say how this goal belongs to the cross-entropy loss"
+      "statement": "Calculate the two sums for small numbers, and find their largest possible value"
     }
   ],
   "introducesSymbolId": "symbol.other-weights",
@@ -30,6 +30,7 @@
     "symbol.before",
     "symbol.brackets",
     "symbol.chance",
+    "symbol.distribution",
     "symbol.dot",
     "symbol.equals",
     "symbol.fraction-bar",
@@ -40,6 +41,7 @@
     "symbol.log",
     "symbol.max",
     "symbol.minus",
+    "symbol.model",
     "symbol.plus",
     "symbol.size",
     "symbol.sum",
@@ -50,8 +52,8 @@
   "aiApplications": [
     {
       "title": "Pairs of questions and answers",
-      "explanation": "People write good answers to thousands of questions. A model is then trained with exactly this goal.",
-      "example": "The question $x$ is only read. The loss counts the tokens of the answer $y$."
+      "explanation": "People write good answers to thousands of questions. Then a model is trained with this objective, so that it gives such answers.",
+      "example": "The model reads the question $x$, but it is not trained to predict it. Only the tokens of the answer $y$ have a loss."
     }
   ],
   "bookSectionIds": [
@@ -61,7 +63,7 @@
     {
       "id": "step.paper",
       "type": "story",
-      "prompt": "The goal of training",
+      "prompt": "The objective of the training",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the largest value, over Phi, of the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
@@ -82,14 +84,14 @@
         }
       },
       "body": [
-        "This is the first equation of the same paper. It says what usual training does, before the new idea comes.",
-        "It has nearly everything that you have learned in this level: a maximum, a set of pairs, two sums, a size, a logarithm, and “everything before”. Only the letter $\\Phi$ is new."
+        "This is the first equation in the LoRA paper. It says what the usual training does, before the authors explain their own method.",
+        "You know almost all of its signs from this level: the maximum, the set of pairs, the two sums, the size of a text, and $y_{<t}$. Only the letter $\\Phi$ is new."
       ]
     },
     {
       "id": "step.letters",
       "type": "story",
-      "prompt": "What do the letters mean?",
+      "prompt": "The letters and the shapes",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the largest value, over Phi, of the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
@@ -113,19 +115,19 @@
           },
           {
             "latex": "\\Phi",
-            "meaning": "all weights of the model"
+            "meaning": "all parameters of the model"
           }
         ]
       },
       "body": [
-        "This paper calls the weights $\\Phi$, and not $\\theta$. The letter is a capital phi. Nothing else changes.",
-        "The data has a curly Z here. You know such a set from the lesson about sums: there it was a curly D."
+        "$\\Phi$ is the capital Greek letter phi. This paper uses it for the parameters, so $P_{\\Phi}$ is the same as our $p_\\theta$. The curly Z is the set of all pairs, often called $\\mathcal{D}$.",
+        "$x$ and $y$ are texts with many tokens, here a question and its answer. Each probability is one number, so the two sums also give one number."
       ]
     },
     {
       "id": "step.parts",
       "type": "match-pairs",
-      "prompt": "Match each part with what it stands for.",
+      "prompt": "Match each part with its meaning.",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the largest value, over Phi, of the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
@@ -153,12 +155,12 @@
         {
           "id": "before",
           "left": "$y_{<t}$",
-          "right": "the answer up to now"
+          "right": "the answer before token $t$"
         },
         {
           "id": "weights",
           "left": "$\\Phi$",
-          "right": "what may be changed"
+          "right": "what training changes"
         }
       ],
       "mistakes": [
@@ -166,36 +168,33 @@
           "leftPairId": "count",
           "rightPairId": "before",
           "feedback": {
-            "explanation": "The lines count tokens. They do not hold them.",
-            "misconception": "You may have mixed up two signs with $y$.",
-            "hint": "Which sign has a condition below the letter?"
+            "explanation": "The lines around $y$ give a number, but $y_{<t}$ is a part of the text.",
+            "hint": "Which of the two signs has a condition for the index?"
           }
         },
         {
           "leftPairId": "data",
           "rightPairId": "weights",
           "feedback": {
-            "explanation": "The data is fixed.",
-            "misconception": "You may have mixed up the two capital letters.",
-            "hint": "Which letter stands below the $\\max$?"
+            "explanation": "Training does not change the data.",
+            "hint": "Which letter is below $\\max$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "Two of the signs have a $y$ in them.",
-        "hint": "What do upright lines do around a text?"
+        "explanation": "At least one of the pairs does not fit.",
+        "hint": "What do the lines around a text mean?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks what the parts stand for. Nothing is calculated."
       },
-      "whyCorrect": "Below the $\\max$ stands what may be changed. The lines count, and $<t$ means everything before."
+      "whyCorrect": "The letter below $\\max$ says what training changes, the parameters $\\Phi$. $\\lvert y \\rvert$ is the number of tokens in the answer, and $y_{<t}$ are the tokens before position $t$."
     },
     {
       "id": "step.inside",
       "type": "story",
-      "prompt": "Start inside",
+      "prompt": "The words: the innermost part",
       "visual": {
         "kind": "equation",
         "altText": "The formula: P sub Phi of y sub t given x and y before t.",
@@ -207,14 +206,14 @@
         ]
       },
       "body": [
-        "Read the innermost part aloud: P phi of y t, given x and y before t. That is the chance that the model gives to the right next token.",
-        "The model gets the question and all tokens of the right answer before this place. The logarithm of this chance is $0$ at best. For a bad guess it is far below zero."
+        "The model gets the question $x$ and the part of the answer before position $t$. The formula is the probability that it gives to the next token, $y_t$. Read it aloud: P phi of y t, given x and y before t.",
+        "The logarithm of a probability is at most $0$. If the token is very unlikely, it is far below $0$."
       ]
     },
     {
       "id": "step.known",
       "type": "mcq",
-      "prompt": "$x$ is “Where is Leo?”, and $y$ is “Leo is at home”. Each word is one token. For $t = 3$, which chance is meant?",
+      "prompt": "$x$ is “Where is Leo?”, and $y$ is “Leo is at home”. Each word is one token. Which probability is this for $t = 3$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: P sub Phi of y sub t given x and y before t.",
@@ -228,37 +227,34 @@
       "choices": [
         {
           "id": "home",
-          "label": "The chance of “home”, when all the rest is known",
+          "label": "The probability of “home”, given the question and “Leo is at”",
           "correct": false,
           "feedback": {
-            "explanation": "“home” is token $4$.",
-            "misconception": "You may have counted from zero.",
+            "explanation": "“home” is token $4$, so this is the probability for $t = 4$.",
             "hint": "Which token is $y_3$?"
           }
         },
         {
           "id": "right",
-          "label": "The chance of “at”, when the question and “Leo is” are known",
+          "label": "The probability of “at”, given the question and “Leo is”",
           "correct": true
         },
         {
           "id": "alone",
-          "label": "The chance of “at”, when only the question is known",
+          "label": "The probability of “at”, given only the question",
           "correct": false,
           "feedback": {
-            "explanation": "Behind the line stands a second thing.",
-            "misconception": "You may have overlooked $y_{<t}$.",
-            "hint": "What is $y_{<3}$?"
+            "explanation": "After the comma, there is a second thing that is given: $y_{<3}$.",
+            "hint": "Which tokens are $y_{<3}$?"
           }
         },
         {
           "id": "past",
-          "label": "The chance of “at”, when “Leo is at” is known",
+          "label": "The probability of “at”, given the question and “Leo is at”",
           "correct": false,
           "feedback": {
-            "explanation": "Then the model would already see the token that it should guess.",
-            "misconception": "You may have read the sign as “up to $t$”.",
-            "hint": "Is $3$ smaller than $3$?"
+            "explanation": "Here the model has already read the token that it should predict.",
+            "hint": "Is position $3$ included in $y_{<3}$?"
           }
         }
       ],
@@ -266,12 +262,12 @@
         "kind": "conceptual",
         "rationale": "The question asks how a formula is read. Nothing is calculated."
       },
-      "whyCorrect": "$y_3$ is “at”, and $y_{<3}$ is “Leo is”."
+      "whyCorrect": "$y_3$ is “at”, and $y_{<3}$ is “Leo is”. The question $x$ is always given."
     },
     {
       "id": "step.outside",
       "type": "story",
-      "prompt": "Then the two sums",
+      "prompt": "The words: the two sums",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the largest value, over Phi, of the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
@@ -286,8 +282,8 @@
         ]
       },
       "body": [
-        "The right sum goes through all tokens of one answer. It gives the logarithm of the chance of the whole answer.",
-        "The left sum goes through all pairs of the data. So everything together is a log-likelihood. And $\\max$ says: choose the weights that make it as large as possible."
+        "The second sum adds the logarithms for all tokens of one answer. A logarithm turns a product into a sum, so this is the logarithm of the probability of the whole answer.",
+        "The first sum adds these results for all pairs. So the two sums give a log-likelihood, and $\\max_{\\Phi}$ says: change the parameters to make it as large as possible."
       ]
     },
     {
@@ -320,9 +316,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the number of pairs.",
-            "misconception": "You may have read only the left sum.",
-            "hint": "How often does the right sum run for the first answer?"
+            "explanation": "$3$ is the number of pairs, which only the first sum counts.",
+            "hint": "How many logarithms does the second sum add for the first answer?"
           }
         },
         {
@@ -332,9 +327,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$40$ is $4 \\cdot 2 \\cdot 5$.",
-            "misconception": "You may have multiplied the lengths.",
-            "hint": "The three rounds come one after the other. What do you do with their numbers?"
+            "explanation": "$40$ is $4 \\cdot 2 \\cdot 5$. But the second sum starts again for each answer, one after the other.",
+            "hint": "How many logarithms do the first two answers have together?"
           }
         },
         {
@@ -344,16 +338,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here every answer was as long as the longest one.",
-            "misconception": "You may have used the same length three times.",
-            "hint": "What does $\\lvert y \\rvert$ say about each answer?"
+            "explanation": "If every answer had $5$ tokens, there would be $3 \\cdot 5 = 15$ logarithms.",
+            "hint": "What is $\\lvert y \\rvert$ for the second answer?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of logarithms.",
-        "misconception": "The upper end of the right sum depends on the pair.",
-        "hint": "Count the tokens of each answer. Then add."
+        "explanation": "This is not the number of logarithms.",
+        "hint": "How many tokens does each answer have?"
       },
       "check": {
         "kind": "numeric",
@@ -383,22 +375,24 @@
           "den": 1
         }
       },
-      "whyCorrect": "There is one logarithm for each token: $4 + 2 + 5 = 11$."
+      "whyCorrect": "There is one logarithm for each token of each answer: $4 + 2 + 5 = 11$."
     },
     {
       "id": "step.small",
       "type": "fill-number",
-      "prompt": "Try small numbers. The two tokens of the first answer have the chances $\\frac{1}{4}$ and $\\frac{1}{8}$. The second answer has one token with $\\frac{1}{16}$. Take base $2$. What is the double sum?",
+      "prompt": "The two tokens of the first answer have the probabilities $\\frac{1}{4}$ and $\\frac{1}{8}$. The second answer has one token, and its probability is $\\frac{1}{16}$. What do the two sums give with base $2$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "kind": "equation",
+        "altText": "The formula: the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log to the base 2 of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
         "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
+        "lines": [
+          {
+            "latex": "\\sum_{(x, y) \\in \\mathcal{Z}} \\sum_{t=1}^{\\lvert y \\rvert}"
+          },
+          {
+            "latex": "\\log_2 \\left( P_{\\Phi}(y_t \\mid x, y_{<t}) \\right)"
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -413,8 +407,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The logarithm of a number below $1$ is negative.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus signs, you get $2 + 3 + 4 = 9$.",
             "hint": "$2$ to which power is $\\frac{1}{4}$?"
           }
         },
@@ -425,9 +418,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the first answer alone.",
-            "misconception": "You may have stopped after the first pair.",
-            "hint": "What does the other answer add?"
+            "explanation": "$-5$ is the result for the first answer only.",
+            "hint": "Which logarithm does the second answer add?"
           }
         },
         {
@@ -437,16 +429,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the mean over the tokens.",
-            "misconception": "You may have divided by $3$.",
-            "hint": "Is there a fraction in front of the sums?"
+            "explanation": "$-3$ is the mean of the three logarithms.",
+            "hint": "Is there a division in this equation?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the double sum.",
-        "misconception": "Each token adds one logarithm.",
-        "hint": "Work out three logarithms with base $2$. Then add them."
+        "explanation": "This is not the sum of the three logarithms.",
+        "hint": "What is $\\log_2 \\frac{1}{4}$?"
       },
       "check": {
         "kind": "numeric",
@@ -500,12 +490,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The first answer gives $-2 - 3 = -5$, the second one gives $-4$."
+      "whyCorrect": "The first answer gives $\\log_2 \\frac{1}{4} + \\log_2 \\frac{1}{8} = -2 - 3 = -5$, and the second one $\\log_2 \\frac{1}{16} = -4$. Together that is $-9$."
     },
     {
       "id": "step.largest",
       "type": "fill-number",
-      "prompt": "The answers in the data have $3$ tokens in all. Suppose a model gives each right token the chance $1$. What is the double sum?",
+      "prompt": "The answers in the data have $3$ tokens together. Suppose a model gives each of them the probability $1$. What do the two sums give?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the largest value, over Phi, of the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
@@ -532,8 +522,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the sum of the chances.",
-            "misconception": "You may have overlooked the $\\log$.",
+            "explanation": "$3$ is the sum of the probabilities, but their logarithms are added here.",
             "hint": "What is the logarithm of $1$?"
           }
         },
@@ -544,16 +533,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the product of the chances.",
-            "misconception": "You may have forgotten the logarithm.",
-            "hint": "What is the logarithm of $1$?"
+            "explanation": "$1$ is the product of the probabilities.",
+            "hint": "What does the equation do with each probability before it adds?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the double sum.",
-        "misconception": "You may have thought that a sure model gives a large sum.",
-        "hint": "Which power of the base gives $1$? Add that number once for each token."
+        "explanation": "This is not the sum of the three logarithms.",
+        "hint": "What is $\\log 1$?"
       },
       "check": {
         "kind": "numeric",
@@ -592,12 +579,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The logarithm of $1$ is $0$. No chance is above $1$, so this double sum is never above $0$."
+      "whyCorrect": "$\\log 1 = 0$, so the sum is $0 + 0 + 0 = 0$. No probability is above $1$, so the two sums are never above $0$."
     },
     {
       "id": "step.purpose",
       "type": "story",
-      "prompt": "What is it for?",
+      "prompt": "The purpose",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the smallest value, over Phi, of negative the sum over the pair x, y in curly Z of the sum from t equals 1 to the size of y of log of, open bracket, P sub Phi of y sub t given x and y before t, close bracket.",
@@ -612,8 +599,8 @@
         ]
       },
       "body": [
-        "This is how a chatbot learns from examples of good answers. With a minus sign, the maximum becomes a minimum. That is the loss that a language model is trained with: the cross-entropy.",
-        "The program divides by the number of tokens as well. That changes the size of the loss, but not where the best weights are."
+        "This training makes the answers in the data more likely. With a minus sign, the maximum becomes a minimum. The result is the cross-entropy loss, added over all tokens.",
+        "Some papers add another term to a loss, which grows if the model changes too much, or if its weights become large. This is called **regularization**. Here, there is no such term."
       ]
     }
   ]
