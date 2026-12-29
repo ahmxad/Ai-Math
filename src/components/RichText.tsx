@@ -63,7 +63,7 @@ export function RichText(props: { readonly text: string }) {
 /** A formula on its own line. Long ones scroll sideways instead of widening the page. */
 export function Formula(props: { readonly latex: string }) {
   return (
-    <div class="relative overflow-x-auto overflow-y-hidden py-1 text-xl" data-testid="formula-block">
+    <div class="relative overflow-x-auto overflow-y-hidden py-1 text-formula" data-testid="formula-block">
       <span class="sr-only">{speak(props.latex)}</span>
       <div aria-hidden="true" innerHTML={renderLatex(props.latex, true)} />
     </div>
