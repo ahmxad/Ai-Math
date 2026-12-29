@@ -4,7 +4,7 @@
   "nodeId": "node.longer-and-shorter",
   "metadata": {
     "title": "Scaling vectors",
-    "summary": "A number times a vector stretches the arrow, or turns it around.",
+    "summary": "A number times a vector makes its arrow longer or shorter, and a negative number also turns it around.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.longer-and-shorter-1",
-      "statement": "Multiply a vector by a number"
+      "statement": "Multiply a vector by a scalar"
     },
     {
       "id": "objective.longer-and-shorter-2",
-      "statement": "Say what a number above one, between zero and one, and below zero does to an arrow"
+      "statement": "Explain what a scalar above one, between zero and one, or below zero does to an arrow"
     },
     {
       "id": "objective.longer-and-shorter-3",
-      "statement": "Work out how training changes a list of weights"
+      "statement": "Calculate how training changes a vector of weights"
     }
   ],
   "introducesSymbolId": null,
@@ -36,9 +36,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Small moves in training",
-      "explanation": "Again and again in training, a model adds a small number times a list to its weights. The small number sets how large each change is. It is called the learning rate.",
-      "example": "With $0.1$ a weight moves by a tenth of the listed change. With $0.001$ it moves by a thousandth."
+      "title": "Small changes in training",
+      "explanation": "Training adds a small scalar times a vector to the weights, again and again. The vector says how to change the weights, and the scalar sets the size of each change.",
+      "example": "If the vector has the entry $-20$ for a weight, the scalar $0.1$ changes this weight by $-2$, and the scalar $0.001$ by only $-0.02$."
     }
   ],
   "bookSectionIds": [
@@ -48,10 +48,10 @@
     {
       "id": "step.twice",
       "type": "story",
-      "prompt": "The same trip twice",
+      "prompt": "The same vector twice",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows. The first goes from zero 2 right and 1 up. The second starts at its tip and is the same: 2 right and 1 up. Together they end 4 right and 2 up.",
+        "altText": "Two arrows, one after the other. The first goes from the origin 2 steps right and 1 up. The second starts at its tip and also goes 2 steps right and 1 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -79,17 +79,17 @@
         ]
       },
       "body": [
-        "Take the same trip twice: $2$ right and $1$ up, and then again $2$ right and $1$ up.",
-        "Together this is $4$ right and $2$ up. Both entries have doubled. The direction is still the same."
+        "Here the vector $[2, 1]$ is added to itself, so both arrows are the same.",
+        "Together they go $4$ steps right and $2$ steps up. Both entries have doubled, but the direction has not changed."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "A number times a list",
+      "prompt": "A number times a vector",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero in the same direction. The short one goes 2 right and 1 up. The long one goes 4 right and 2 up.",
+        "altText": "Two arrows from the origin in the same direction. The arrow v goes 2 steps right and 1 up. The arrow 2v goes 4 steps right and 2 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -113,8 +113,8 @@
         ]
       },
       "body": [
-        "Write $2$ in front of the list. The number multiplies every entry.",
-        "With a letter we leave out the dot, as before: $2v$ is two times the vector $v$."
+        "Instead of adding $[2, 1]$ to itself, we multiply it by $2$. The number multiplies every entry. If the vector is called $v$, we write $2v$, without a dot.",
+        "A single number, such as this $2$, is called a **scalar**, because it scales the vector: it makes the arrow longer or shorter."
       ],
       "latex": "2 \\cdot [2, 1] = [4, 2]"
     },
@@ -124,7 +124,7 @@
       "prompt": "What is $3 \\cdot [-2, 4]$?",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero, 2 steps left and 4 steps up.",
+        "altText": "An arrow from the origin, 2 steps left and 4 steps up.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -251,9 +251,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here only the first entry was multiplied.",
-            "misconception": "You may have stopped after the first entry.",
-            "hint": "The whole trip is taken three times. What happens to the way up?"
+            "explanation": "Here only the first entry was multiplied by $3$.",
+            "hint": "The arrow goes $4$ steps up. How far up do three of them go?"
           }
         },
         {
@@ -310,9 +309,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$1$ is $-2 + 3$, and $7$ is $4 + 3$.",
-            "misconception": "You may have added $3$ to each entry.",
-            "hint": "Three times the same trip: how far left do you go?"
+            "explanation": "If you add $3$ to each entry, you get $-2 + 3 = 1$ and $4 + 3 = 7$.",
+            "hint": "Which calculation does the dot mean?"
           }
         },
         {
@@ -369,9 +367,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This arrow goes to the right.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "Three times $2$ steps to the left: on which side are you?"
+            "explanation": "If you overlook the minus sign of $-2$, you get $3 \\cdot 2 = 6$. But then the arrow goes to the right.",
+            "hint": "In which direction do you go if you follow this arrow three times?"
           }
         }
       ],
@@ -489,15 +486,15 @@
           }
         }
       },
-      "whyCorrect": "Multiply both entries by $3$: $3 \\cdot (-2)$ is $-6$, and $3 \\cdot 4$ is $12$."
+      "whyCorrect": "The scalar $3$ multiplies both entries: $3 \\cdot (-2) = -6$ and $3 \\cdot 4 = 12$."
     },
     {
       "id": "step.shorter",
       "type": "story",
-      "prompt": "Shorter, down to nothing",
+      "prompt": "Scalars between zero and one",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero in the same direction. The long one goes 4 right and 2 up. The short one goes 2 right and 1 up.",
+        "altText": "Two arrows from the origin in the same direction. The arrow v goes 4 steps right and 2 up. The arrow 0.5v goes 2 steps right and 1 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -521,18 +518,18 @@
         ]
       },
       "body": [
-        "A number between $0$ and $1$ makes the arrow shorter. Half of $[4, 2]$ is $[2, 1]$.",
-        "Zero times a vector has only zeros as entries. No trip is left."
+        "A scalar between $0$ and $1$ makes the arrow shorter, as $0.5$ does here. The direction stays the same.",
+        "With the scalar $0$, every entry becomes zero, so no arrow is left."
       ],
       "latex": "0.5 \\cdot [4, 2] = [2, 1]"
     },
     {
       "id": "step.turn",
       "type": "story",
-      "prompt": "A number below zero turns the arrow",
+      "prompt": "Negative scalars",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero in opposite directions. v goes 3 right and 1 up. Minus v goes 3 left and 1 down.",
+        "altText": "Two arrows from the origin in opposite directions. The arrow v goes 3 steps right and 1 up. The arrow minus v goes 3 steps left and 1 down.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -556,18 +553,18 @@
         ]
       },
       "body": [
-        "Multiply by $-1$, and every entry changes its sign. The arrow is as long as before, but it points the opposite way.",
-        "Multiply by $-2$, and it turns around and gets twice as long: $[-6, -2]$."
+        "If you multiply a vector by $-1$, every entry changes its sign. The arrow keeps its length, but it points in the opposite direction. This vector is written $-v$.",
+        "The scalar $-2$ turns the arrow around and also doubles its length: $-2 \\cdot [3, 1] = [-6, -2]$."
       ],
       "latex": "-1 \\cdot [3, 1] = [-3, -1]"
     },
     {
       "id": "step.results",
       "type": "match-pairs",
-      "prompt": "Let $v = [2, -4]$. Match each product with its list.",
+      "prompt": "Let $v = [2, -4]$. Match each product with its vector.",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero, 2 steps right and 4 steps down.",
+        "altText": "The arrow v goes from the origin 2 steps right and 4 steps down.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -1050,56 +1047,51 @@
           "leftPairId": "minus",
           "rightPairId": "minus-half",
           "feedback": {
-            "explanation": "$[-1, 2]$ is turned around, but it is also shorter.",
-            "misconception": "You may have looked only at the signs.",
-            "hint": "Does $-v$ change how long the arrow is?"
+            "explanation": "$[-1, 2]$ points in the opposite direction, as it should, but it is only half as long as $v$.",
+            "hint": "Does the scalar $-1$ change the length of the arrow?"
           }
         },
         {
           "leftPairId": "half",
           "rightPairId": "minus-half",
           "feedback": {
-            "explanation": "$[-1, 2]$ points the opposite way.",
-            "misconception": "You may have looked only at the size.",
-            "hint": "Is $0.5$ above or below zero?"
+            "explanation": "$[-1, 2]$ points in the opposite direction, but $0.5$ is not negative.",
+            "hint": "Which sign does $0.5 \\cdot 2$ have?"
           }
         },
         {
           "leftPairId": "minus-half",
           "rightPairId": "half",
           "feedback": {
-            "explanation": "$[1, -2]$ points the same way as $v$.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "What does a number below zero do to the arrow?"
+            "explanation": "If you overlook the minus sign of $-0.5$, you get $[1, -2]$.",
+            "hint": "What does a negative scalar do to the direction?"
           }
         },
         {
           "leftPairId": "double",
           "rightPairId": "minus",
           "feedback": {
-            "explanation": "$[-2, 4]$ is as long as $v$.",
-            "misconception": "You may have mixed up twice and minus.",
-            "hint": "Two times $2$ is the first entry."
+            "explanation": "$[-2, 4]$ is as long as $v$, but $2v$ is twice as long.",
+            "hint": "What is $2$ times the first entry of $v$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This is not the same list.",
-        "misconception": "Two things can change: the size and the direction.",
-        "hint": "Multiply the first entry, $2$, by the number in front."
+        "explanation": "At least one of the products is another vector.",
+        "hint": "Multiply the first entry of $v$, which is $2$, by each scalar."
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "Every entry is multiplied by the number in front. $2$ doubles, $0.5$ halves, and a minus turns both signs around."
+      "whyCorrect": "The scalar multiplies both entries. So $2$ doubles them, $0.5$ halves them, and a negative scalar also changes both signs."
     },
     {
       "id": "step.find-number",
       "type": "fill-number",
-      "prompt": "A number times $[3, -2]$ is $[-12, 8]$. What is the number?",
+      "prompt": "A scalar times $[3, -2]$ is $[-12, 8]$. What is the scalar?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. Before: 3, minus 2. After: minus 12, 8.",
+        "altText": "Two vectors, one below the other. Before: 3, minus 2. After: minus 12, 8.",
         "interactive": false,
         "matrices": [
           {
@@ -1136,8 +1128,7 @@
           },
           "feedback": {
             "explanation": "$4 \\cdot 3$ is $12$, not $-12$.",
-            "misconception": "You may have looked only at the size.",
-            "hint": "Does the arrow point the same way as before?"
+            "hint": "Does the new arrow point in the same direction as the old one?"
           }
         },
         {
@@ -1147,9 +1138,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3 - 15$ is $-12$. But this does not work for the second entry.",
-            "misconception": "You may have looked for a number to add.",
-            "hint": "The same number multiplies both entries."
+            "explanation": "If you subtract $15$ from $3$, you get $-12$. But a scalar multiplies, and $-15 \\cdot 3$ is $-45$.",
+            "hint": "By which number do you multiply $3$ to get $-12$?"
           }
         },
         {
@@ -1159,16 +1149,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2 + 10$ is $8$. But this does not work for the first entry.",
-            "misconception": "You may have looked for a number to add.",
-            "hint": "The same number multiplies both entries."
+            "explanation": "If you add $10$ to $-2$, you get $8$. But a scalar multiplies, and $10 \\cdot (-2)$ is $-20$.",
+            "hint": "By which number do you multiply $-2$ to get $8$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This number does not give $[-12, 8]$.",
-        "misconception": "It has to work for both entries.",
-        "hint": "Three times which number is $-12$?"
+        "explanation": "This scalar does not give $[-12, 8]$.",
+        "hint": "Compare the first entries: $3$ becomes $-12$."
       },
       "check": {
         "kind": "equation",
@@ -1200,15 +1188,15 @@
           }
         ]
       },
-      "whyCorrect": "$-4 \\cdot 3$ is $-12$, and $-4 \\cdot (-2)$ is $8$. The same number works for both."
+      "whyCorrect": "The first entries give $-4 \\cdot 3 = -12$. The same scalar also fits the second ones: $-4 \\cdot (-2) = 8$."
     },
     {
       "id": "step.direction",
       "type": "story",
-      "prompt": "All arrows on one line",
+      "prompt": "Vectors on one line",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows from zero on one straight line. v goes 1 right and 2 up. 2v goes 2 right and 4 up. Minus v goes 1 left and 2 down.",
+        "altText": "Three arrows from the origin on one straight line. The arrow v goes 1 step right and 2 up. The arrow 2v goes 2 steps right and 4 up. The arrow minus v goes 1 step left and 2 down.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -1237,8 +1225,8 @@
         ]
       },
       "body": [
-        "Take one vector and multiply it by all kinds of numbers. All these arrows lie on one straight line through zero.",
-        "With a number above zero, the direction stays exactly the same. Only the length changes. With a number below zero, the arrow points the opposite way."
+        "If you multiply one vector by many scalars, and all the arrows start at the origin, they are on one straight line.",
+        "A scalar above zero keeps the direction and changes only the length. With a scalar below zero, the arrow points in the opposite direction."
       ]
     },
     {
@@ -1247,7 +1235,7 @@
       "prompt": "Which vector points in exactly the same direction as $[2, 3]$?",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero, 2 steps right and 3 steps up.",
+        "altText": "An arrow from the origin, 2 steps right and 3 steps up.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -1420,9 +1408,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "No number times $[2, 3]$ gives $[5, 6]$. For $5$ it must be $2.5$, but $2.5 \\cdot 3$ is $7.5$.",
-            "misconception": "You may have added the same number to both entries.",
-            "hint": "Which number do you multiply by?"
+            "explanation": "If you add $3$ to each entry, you get $[5, 6]$. But no scalar gives both entries: $2.5 \\cdot 2$ is $5$, and $2.5 \\cdot 3$ is $7.5$.",
+            "hint": "For each of the other vectors, look for one scalar that fits both entries."
           }
         },
         {
@@ -1502,9 +1489,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This arrow lies on the same line, but it points the opposite way.",
-            "misconception": "You may have looked only at the size of the numbers.",
-            "hint": "What does a minus sign do to a direction?"
+            "explanation": "This vector is $-2 \\cdot [2, 3]$, so it points in the opposite direction.",
+            "hint": "Which sign must the scalar have if the direction stays the same?"
           }
         },
         {
@@ -1584,9 +1570,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This arrow goes further right than up.",
-            "misconception": "You may have thought that the order does not matter.",
-            "hint": "Does $[2, 3]$ go further right or further up?"
+            "explanation": "This arrow goes further to the right than up. For $[2, 3]$, it is the other way round.",
+            "hint": "By which number do you multiply $2$ to get $15$? Does it also fit the second entry?"
           }
         }
       ],
@@ -1676,15 +1661,15 @@
           }
         }
       },
-      "whyCorrect": "$4 \\cdot [2, 3]$ is $[8, 12]$. The number $4$ is above zero, so the direction stays the same."
+      "whyCorrect": "$4 \\cdot [2, 3]$ is $[8, 12]$. The scalar $4$ is above zero, so the direction stays the same."
     },
     {
       "id": "step.update",
       "type": "story",
-      "prompt": "How training changes weights",
+      "prompt": "How training changes the weights",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The weights are 2 and 1. The change is 10 and minus 20.",
+        "altText": "Two vectors, one below the other. The weights are 2 and 1. The change is 10 and minus 20.",
         "interactive": false,
         "matrices": [
           {
@@ -1708,19 +1693,19 @@
         ]
       },
       "body": [
-        "The weights of a model form a list. In training, a program works out a second list: how each weight should change.",
-        "It does not follow that list fully. It takes only a small part, such as $0.1$ of it, and adds this to the weights. Then it starts again.",
-        "Here $0.1 \\cdot [10, -20]$ is $[1, -2]$. This is added to the weights $[2, 1]$."
+        "The weights of a model form a vector. In training, a program calculates a second vector, which says how each weight should change.",
+        "The whole change would often go too far. So the program adds only a small part of it, such as $0.1$, and then calculates a new change.",
+        "Here the weights change by $0.1 \\cdot [10, -20] = [1, -2]$."
       ],
       "latex": "[2, 1] + 0.1 \\cdot [10, -20] = [3, -1]"
     },
     {
       "id": "step.new-weight",
       "type": "fill-number",
-      "prompt": "The weights are $[5, 1]$ and the change is $[20, -30]$. Add $0.1$ times the change to the weights. What is the new second weight?",
+      "prompt": "The weights are $[5, 1]$, and the change is $[20, -30]$. Add $0.1$ times the change to the weights. What is the new second weight?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The weights are 5 and 1. The change is 20 and minus 30.",
+        "altText": "Two vectors, one below the other. The weights are 5 and 1. The change is 20 and minus 30.",
         "interactive": false,
         "matrices": [
           {
@@ -1756,9 +1741,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is $1 + 3$.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "What is $0.1 \\cdot (-30)$?"
+            "explanation": "If you overlook the minus sign of $-30$, you get $1 + 3 = 4$.",
+            "hint": "Should the second weight become larger or smaller?"
           }
         },
         {
@@ -1768,9 +1752,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-29$ is $1 - 30$.",
-            "misconception": "You may have added the whole change.",
-            "hint": "Take only $0.1$ of the change first."
+            "explanation": "If you add the whole change, you get $1 - 30 = -29$.",
+            "hint": "What is $0.1$ times $-30$?"
           }
         },
         {
@@ -1780,9 +1763,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is the new first weight.",
-            "misconception": "You may have looked at the first place.",
-            "hint": "Which numbers stand at the second place?"
+            "explanation": "$7$ is the new first weight, $5 + 2$.",
+            "hint": "What is the second entry of each vector?"
           }
         },
         {
@@ -1792,16 +1774,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ is only the change.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Add this to the old weight."
+            "explanation": "$-3$ is only the change of this weight, $0.1 \\cdot (-30)$.",
+            "hint": "What was the second weight before?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new second weight.",
-        "misconception": "There are two things to do: first multiply, then add.",
-        "hint": "What is $0.1 \\cdot (-30)$? Add it to $1$."
+        "explanation": "This is not the new second weight.",
+        "hint": "Multiply before you add. What is $0.1 \\cdot (-30)$?"
       },
       "check": {
         "kind": "numeric",
@@ -1836,7 +1816,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$0.1 \\cdot (-30)$ is $-3$. And $1 + (-3)$ is $-2$."
+      "whyCorrect": "The second weight changes by $0.1 \\cdot (-30) = -3$. So the new weight is $1 + (-3) = -2$."
     }
   ]
 }

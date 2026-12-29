@@ -4,7 +4,7 @@
   "nodeId": "node.trip-after-trip",
   "metadata": {
     "title": "Adding vectors",
-    "summary": "Add two lists place by place.",
+    "summary": "To add two vectors, add their first entries, then their second entries, and so on.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.trip-after-trip-1",
-      "statement": "Add two vectors, entry by entry"
+      "statement": "Add two vectors entry by entry, and show the sum with arrows"
     },
     {
       "id": "objective.trip-after-trip-2",
-      "statement": "Subtract one vector from another one"
+      "statement": "Subtract one vector from another"
     },
     {
       "id": "objective.trip-after-trip-3",
-      "statement": "Say when two vectors cannot be added"
+      "statement": "Explain when two vectors cannot be added"
     }
   ],
   "introducesSymbolId": null,
@@ -34,9 +34,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Word plus place",
-      "explanation": "The first transformer added two lists: one for the word and one for its place in the text. After that, the same word at two places has two different lists.",
-      "example": "In “the dog saw the cat”, both words “the” begin with the same list. After adding their places, the two lists differ."
+      "title": "A word and its position",
+      "explanation": "The first transformer added two vectors for each word: one for the word itself, and one for its position in the text. So the same word gets different vectors at different positions.",
+      "example": "In “the dog saw the cat”, both words “the” begin with the same vector. After the vectors for their positions are added, the two sums differ."
     }
   ],
   "bookSectionIds": [
@@ -80,10 +80,10 @@
     {
       "id": "step.two-trips",
       "type": "story",
-      "prompt": "One trip, then another",
+      "prompt": "One arrow after the other",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows, one after the other. The first goes from zero 2 right and 1 up. The second starts at its tip and goes 1 right and 3 up. It ends 3 right and 4 up.",
+        "altText": "Two arrows, one after the other. The first goes from the origin 2 steps right and 1 up. The second starts at its tip and goes 1 step right and 3 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -111,17 +111,17 @@
         ]
       },
       "body": [
-        "First go $2$ steps right and $1$ up. From there, go $1$ step right and $3$ up. Where are you now?",
-        "Count from zero: $3$ steps right and $4$ up. The steps to the right add up, and so do the steps up."
+        "First you go $2$ steps right and $1$ step up. From there, you go $1$ step right and $3$ steps up.",
+        "Counted from the origin, you are then $2 + 1 = 3$ steps to the right and $1 + 3 = 4$ steps up. The steps to the right are added, and so are the steps up."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "Add place by place",
+      "prompt": "The sum of two vectors",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows. One goes from zero 2 right and 1 up. The next starts at its tip and goes 1 right and 3 up. The third goes directly from zero to the end, 3 right and 4 up.",
+        "altText": "Three arrows. The arrow 2, 1 starts at the origin. The arrow 1, 3 starts at its tip. The arrow 3, 4 goes directly from the origin to the end of the second one.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -154,9 +154,9 @@
         ]
       },
       "body": [
-        "To add two vectors, add the first entries. Then add the second entries. The two places never mix.",
-        "The third arrow goes straight from the start to the end. It is the sum of the two trips.",
-        "An arrow may start anywhere. Its list says only how far it goes from its own start."
+        "To add two vectors, add the first entries, and then add the second entries.",
+        "In the picture, the second arrow starts at the tip of the first one. The sum is the arrow that goes directly from the start to the end.",
+        "An arrow may start at any point. The vector $[1, 3]$ stays the same, because its entries only say how far it goes from there."
       ],
       "latex": "[2, 1] + [1, 3] = [3, 4]"
     },
@@ -165,27 +165,27 @@
       "type": "mcq",
       "prompt": "What is $[1, 4] + [2, -3]$?",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists. The first is 1, 4. The second is 2, minus 3.",
+        "kind": "vector-plane",
+        "altText": "Two arrows from the origin. One goes 1 step right and 4 up. The other goes 2 steps right and 3 down.",
         "interactive": false,
-        "matrices": [
+        "x": {
+          "min": -4,
+          "max": 5
+        },
+        "y": {
+          "min": -4,
+          "max": 5
+        },
+        "vectors": [
           {
-            "label": "first",
-            "rows": [
-              [
-                1,
-                4
-              ]
-            ]
+            "x": 1,
+            "y": 4,
+            "label": "$[1, 4]$"
           },
           {
-            "label": "second",
-            "rows": [
-              [
-                2,
-                -3
-              ]
-            ]
+            "x": 2,
+            "y": -3,
+            "label": "$[2, -3]$"
           }
         ]
       },
@@ -298,9 +298,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The second trip goes down, not up.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "Start at $4$ and go $3$ steps down."
+            "explanation": "If you overlook the minus sign of $-3$, you get $4 + 3 = 7$ for the second entry.",
+            "hint": "Go $4$ steps up and then $3$ steps down. How high are you?"
           }
         },
         {
@@ -357,9 +356,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$5$ is $1 + 4$, and $-1$ is $2 - 3$.",
-            "misconception": "You may have added the numbers inside each list.",
-            "hint": "Which entries stand at the same place?"
+            "explanation": "If you add the two entries of each vector, you get $1 + 4 = 5$ and $2 - 3 = -1$.",
+            "hint": "Which two entries say how far to the right the arrows go?"
           }
         },
         {
@@ -460,9 +458,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is one longer list, not a sum.",
-            "misconception": "You may have put the two lists behind each other.",
-            "hint": "Two trips on paper together are again one trip on paper. How many entries does it have?"
+            "explanation": "This is one vector with all four entries. But the sum of two arrows on paper is again an arrow on paper.",
+            "hint": "How many entries does an arrow on paper have?"
           }
         }
       ],
@@ -614,15 +611,15 @@
           }
         }
       },
-      "whyCorrect": "First entries: $1 + 2$ is $3$. Second entries: $4 + (-3)$ is $1$."
+      "whyCorrect": "The first entries give $1 + 2 = 3$, and the second ones give $4 + (-3) = 1$."
     },
     {
       "id": "step.longer",
       "type": "story",
-      "prompt": "More than two places",
+      "prompt": "Vectors of the same dimension",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists with three entries. The first is 1, 0, 2. The second is 3, 1, 1.",
+        "altText": "Two vectors with three entries. The first is 1, 0, 2. The second is 3, 1, 1.",
         "interactive": false,
         "matrices": [
           {
@@ -648,52 +645,24 @@
         ]
       },
       "body": [
-        "With more entries nothing changes: add place by place, as often as needed.",
-        "But both lists must have the same number of entries. $[1, 2] + [3, 1, 1]$ has no meaning, because the last $1$ has no partner.",
-        "The order of two lists $u$ and $v$ does not matter: $u + v = v + u$."
+        "Vectors with more entries are added in the same way, entry by entry.",
+        "Both vectors must have the same dimension. The sum $[1, 2] + [3, 1, 1]$ has no meaning, because the last $1$ has no partner.",
+        "The order does not matter: for two vectors $u$ and $v$ of the same dimension, $u + v = v + u$."
       ],
       "latex": "[1, 0, 2] + [3, 1, 1] = [4, 1, 3]"
     },
     {
       "id": "step.no-sum",
       "type": "mcq",
-      "prompt": "Three of these sums exist. Which one has no meaning?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists with three entries. The first is 1, 0, 2. The second is 3, 1, 1. They belong to no answer.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "an example",
-            "rows": [
-              [
-                1,
-                0,
-                2
-              ]
-            ]
-          },
-          {
-            "label": "another one",
-            "rows": [
-              [
-                3,
-                1,
-                1
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "Which of these sums has no meaning?",
       "choices": [
         {
           "id": "zeros",
           "label": "$[0, 0] + [-3, 1]$",
           "correct": false,
           "feedback": {
-            "explanation": "Both lists have two entries. So this sum exists.",
-            "misconception": "You may have thought that zeros cannot be added.",
-            "hint": "Count the entries of both lists."
+            "explanation": "Both vectors have two entries. The sum is $[-3, 1]$, because adding zero changes nothing.",
+            "hint": "Compare the number of entries in each of the other sums."
           }
         },
         {
@@ -706,9 +675,8 @@
           "label": "$[-1, -1] + [1, 1]$",
           "correct": false,
           "feedback": {
-            "explanation": "Both lists have two entries. The sum is $[0, 0]$, and that is a vector too.",
-            "misconception": "You may have thought that nothing is left.",
-            "hint": "Count the entries of both lists."
+            "explanation": "Both vectors have two entries. The sum is $[0, 0]$, which is a vector too.",
+            "hint": "In which sum does an entry have no partner?"
           }
         },
         {
@@ -716,9 +684,8 @@
           "label": "$[5, 0, 0] + [0, 0, 7]$",
           "correct": false,
           "feedback": {
-            "explanation": "Both lists have three entries. So this sum exists.",
-            "misconception": "You may have thought that no numbers meet here.",
-            "hint": "A zero is an entry too. Count the entries of both lists."
+            "explanation": "Both vectors have three entries, because a zero is an entry too. The sum is $[5, 0, 7]$.",
+            "hint": "Count the entries of each vector in the other sums."
           }
         }
       ],
@@ -726,37 +693,12 @@
         "kind": "conceptual",
         "rationale": "Counting the entries decides it. No sum is worked out."
       },
-      "whyCorrect": "$[4, 0, 6]$ has three entries and $[2, 5]$ has only two. The $6$ has no partner."
+      "whyCorrect": "$[4, 0, 6]$ has three entries, but $[2, 5]$ has only two. So the $6$ has no partner."
     },
     {
       "id": "step.false-sum",
       "type": "spot-error",
-      "prompt": "One row is false. Which one?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists that belong to no row. The first is 2, 2. The second is 1, 5.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "",
-            "rows": [
-              [
-                2,
-                2
-              ]
-            ]
-          },
-          {
-            "label": "",
-            "rows": [
-              [
-                1,
-                5
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "Someone calculated four sums. Which row contains the mistake?",
       "lines": [
         {
           "id": "zero",
@@ -864,9 +806,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $4$ up and $4$ down brings you back.",
-            "misconception": "You may have thought that a sum cannot be zero.",
-            "hint": "Add the second entries again."
+            "explanation": "This row is right. $4$ steps up and $4$ steps down lead back to the start.",
+            "hint": "Check both entries of the sum in the other rows."
           }
         },
         {
@@ -1019,9 +960,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true: $2 + (-5)$ is $-3$, and $2 + 1$ is $3$.",
-            "misconception": "You may have expected a number above zero at the first place.",
-            "hint": "Start at $2$ and go $5$ steps to the left."
+            "explanation": "This row is right: $2 + (-5) = -3$ and $2 + 1 = 3$.",
+            "hint": "In the other rows, also calculate the last entry of the sum."
           }
         },
         {
@@ -1538,24 +1478,23 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is true at all three places.",
-            "misconception": "You may have thought that a zero changes something.",
-            "hint": "Add place by place: first, second, third."
+            "explanation": "This row is right: $1 + 3 = 4$, $2 + 0 = 2$ and $3 + 1 = 4$.",
+            "hint": "Check the rows that contain a minus sign."
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "At the second place, $1 + (-1)$ is $0$, not $2$."
+      "whyCorrect": "The second entries are $1$ and $-1$, and $1 + (-1)$ is $0$, not $2$."
     },
     {
       "id": "step.difference",
       "type": "story",
-      "prompt": "From one tip to the other",
+      "prompt": "The difference of two vectors",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows. u goes from zero 4 right and 1 up. v goes from zero 1 right and 3 up. The third starts at the tip of v and ends at the tip of u: 3 right and 2 down.",
+        "altText": "Three arrows. u goes from the origin 4 steps right and 1 up. v goes from the origin 1 step right and 3 up. The arrow u minus v starts at the tip of v and ends at the tip of u. It goes 3 steps right and 2 down.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -1588,9 +1527,9 @@
         ]
       },
       "body": [
-        "Subtracting also works place by place. Let $u = [4, 1]$ and $v = [1, 3]$. Then $u - v$ is $[3, -2]$.",
-        "In the picture, $u - v$ is the way from the tip of $v$ to the tip of $u$. Go along $v$ first and then along this way: you arrive at $u$.",
-        "Here the order matters. $v - u$ is the way back: $[-3, 2]$."
+        "Vectors are also subtracted entry by entry. For $u = [4, 1]$ and $v = [1, 3]$, the difference $u - v$ is $[3, -2]$.",
+        "In the picture, $u - v$ goes from the tip of $v$ to the tip of $u$. If you follow $v$ first and then $u - v$, you arrive at the tip of $u$.",
+        "Here the order matters: $v - u = [-3, 2]$ goes the opposite way."
       ],
       "latex": "[4, 1] - [1, 3] = [3, -2]"
     },
@@ -1599,27 +1538,27 @@
       "type": "mcq",
       "prompt": "What is $[2, 1] - [5, -3]$?",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists. The first is 2, 1. The second is 5, minus 3.",
+        "kind": "vector-plane",
+        "altText": "Two arrows from the origin. One goes 2 steps right and 1 up. The other goes 5 steps right and 3 down.",
         "interactive": false,
-        "matrices": [
+        "x": {
+          "min": -2,
+          "max": 6
+        },
+        "y": {
+          "min": -4,
+          "max": 4
+        },
+        "vectors": [
           {
-            "label": "first",
-            "rows": [
-              [
-                2,
-                1
-              ]
-            ]
+            "x": 2,
+            "y": 1,
+            "label": "$[2, 1]$"
           },
           {
-            "label": "second",
-            "rows": [
-              [
-                5,
-                -3
-              ]
-            ]
+            "x": 5,
+            "y": -3,
+            "label": "$[5, -3]$"
           }
         ]
       },
@@ -1732,9 +1671,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-2$ is $1 - 3$. But here $-3$ is subtracted.",
-            "misconception": "You may have overlooked one of the two minus signs.",
-            "hint": "What happens when you subtract a number below zero?"
+            "explanation": "If you overlook the minus sign of $-3$, you get $1 - 3 = -2$ for the second entry.",
+            "hint": "What is $1 - (-3)$?"
           }
         },
         {
@@ -1791,9 +1729,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the second list minus the first one.",
-            "misconception": "You may have turned the order around.",
-            "hint": "Start with the entries of the first list."
+            "explanation": "This is $[5, -3] - [2, 1]$, the difference in the other order.",
+            "hint": "Begin with the entries of $[2, 1]$."
           }
         },
         {
@@ -1850,9 +1787,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the sum of the two lists.",
-            "misconception": "You may have added instead of subtracting.",
-            "hint": "Look at the sign between the lists."
+            "explanation": "If you add the entries, you get $2 + 5 = 7$ and $1 - 3 = -2$.",
+            "hint": "Which sign is between the two vectors?"
           }
         }
       ],
@@ -2012,15 +1948,15 @@
           }
         }
       },
-      "whyCorrect": "First entries: $2 - 5$ is $-3$. Second entries: $1 - (-3)$ is $1 + 3$, and that is $4$."
+      "whyCorrect": "The first entries give $2 - 5 = -3$, and the second ones give $1 - (-3) = 1 + 3 = 4$."
     },
     {
       "id": "step.position",
       "type": "story",
-      "prompt": "Which word, and where",
+      "prompt": "A word and its position",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The list for the word dog is 2, minus 1, 3. The list for place 1 in the sentence is 1, 1, 0.",
+        "altText": "Two vectors. The one for the word “dog” is 2, minus 1, 3. The one for position 1 is 1, 1, 0.",
         "interactive": false,
         "matrices": [
           {
@@ -2034,7 +1970,7 @@
             ]
           },
           {
-            "label": "place 1",
+            "label": "position 1",
             "rows": [
               [
                 1,
@@ -2046,19 +1982,19 @@
         ]
       },
       "body": [
-        "“Dog bites man” and “man bites dog” have the same words. Only the order tells who is bitten.",
-        "So a language model needs to know where each word stands. The first transformer, a well-known kind of model, had one list for each place in the text. It added that list to the list of the word.",
-        "Many newer models bring in the place in another way."
+        "“Dog bites man” and “man bites dog” have the same words, but the order changes the meaning.",
+        "Most chatbots are transformers, a kind of AI model. The first transformer, from 2017, had one vector for each word and one for each position in the text. It added the two, as here with made-up numbers.",
+        "Many newer models use the position in another way."
       ],
       "latex": "[2, -1, 3] + [1, 1, 0] = [3, 0, 3]"
     },
     {
       "id": "step.position-sum",
       "type": "fill-number",
-      "prompt": "A model adds the list of a word, $[4, 2, 3]$, and the list of its place, $[0, 6, -5]$. What is the last entry of the result?",
+      "prompt": "A model adds the vector of a word, $[4, 2, 3]$, and the vector of its position, $[0, 6, -5]$. What is the last entry of the sum?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. The list for the word is 4, 2, 3. The list for the place is 0, 6, minus 5.",
+        "altText": "Two vectors. The one for the word is 4, 2, 3. The one for the position is 0, 6, minus 5.",
         "interactive": false,
         "matrices": [
           {
@@ -2072,7 +2008,7 @@
             ]
           },
           {
-            "label": "place",
+            "label": "position",
             "rows": [
               [
                 0,
@@ -2096,9 +2032,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $3 + 5$, and it is also $2 + 6$.",
-            "misconception": "You may have overlooked the minus sign, or taken the middle place.",
-            "hint": "Which two numbers stand at the last place?"
+            "explanation": "$8$ is $3 + 5$, without the minus sign. It is also $2 + 6$, the second entry of the sum.",
+            "hint": "What is the last entry of each vector, with its sign?"
           }
         },
         {
@@ -2108,9 +2043,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $5 - 3$.",
-            "misconception": "You may have dropped the minus sign of the result.",
-            "hint": "Start at $3$ and go $5$ steps to the left."
+            "explanation": "$2$ is $5 - 3$. But the sum of the last entries is $3 + (-5)$.",
+            "hint": "Begin at $3$ and go $5$ steps to the left. Do you pass zero?"
           }
         },
         {
@@ -2120,16 +2054,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the first entry of the result.",
-            "misconception": "You may have looked at the wrong end.",
-            "hint": "The last entry stands on the right."
+            "explanation": "$4$ is the first entry of the sum, $4 + 0$.",
+            "hint": "Which entry of each vector is on the right?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the last entry of the sum.",
-        "misconception": "Only the numbers at the last place count here.",
-        "hint": "Which two numbers stand at the last place?"
+        "explanation": "This is not the last entry of the sum.",
+        "hint": "Which numbers are at the end of the two vectors?"
       },
       "check": {
         "kind": "numeric",
@@ -2154,7 +2086,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "At the last place stand $3$ and $-5$. Their sum is $-2$."
+      "whyCorrect": "The last entries are $3$ and $-5$, and $3 + (-5) = -2$."
     }
   ]
 }

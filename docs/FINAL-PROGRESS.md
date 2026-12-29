@@ -40,7 +40,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 1 | `machines-and-lines` | Functions and lines | 5 | done | done | done | open |
 | 1 | `curves-and-bends` | Curves | 5 | done | done | done | open |
 | 1 | `logs` | Logarithms | 6 | done | done | done | open |
-| 2 | `arrows` | Vectors | 5 | open | open | open | open |
+| 2 | `arrows` | Vectors | 5 | done | done | done | open |
 | 2 | `matching` | The dot product | 5 | open | open | open | open |
 | 2 | `tables` | Matrices | 6 | open | open | open | open |
 | 2 | `table-tricks` | Transpose and sets | 5 | open | open | open | open |
