@@ -61,13 +61,13 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 17 / 17 / 43 |
 | 6 | `attention-formula` | The attention formula | 5 | done | done | done | 21 / 21 / 57 |
 | 6 | `one-block` | The transformer block | 6 | done | done | done | 25 / 25 / 67 |
-| 6 | `whole-transformer` | The transformer | 5 | open | open | open | 4 / 4 / 14 |
+| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 28 / 28 / 58 |
 | 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 25 / 25 / 55 |
-| 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | 10 / 10 / 28 |
-| 7 | `chance-in-papers` | Probability in papers | 4 | open | open | open | 15 / 15 / 34 |
-| 7 | `between-the-lines` | Reading derivations | 4 | open | open | open | 1 / 1 / 5 |
-| 7 | `first-papers` | Reading Attention and LoRA | 4 | open | open | open | 0 / 0 / 5 |
-| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | open | open | open | 0 / 0 / 6 |
+| 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | 36 / 36 / 80 |
+| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 20 / 20 / 43 |
+| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 20 / 20 / 44 |
+| 7 | `first-papers` | Reading Attention and LoRA | 4 | open | open | open | 21 / 21 / 47 |
+| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | open | open | open | 36 / 36 / 71 |
 
 
 ## Half done
