@@ -6,8 +6,9 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 ## Now
 
 - **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-28 from `d350ea1`.
-- **In progress:** the final stage, on the branch `final-stage`. The order is [FINAL-STAGE.md](FINAL-STAGE.md). **What is done and what comes next: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).** The whole stage is approved: work through it without
-  waiting. At the end open a pull request, do not merge it and do not publish.
+- **In progress, paused on 2026-12-29:** the final stage, on the branch `final-stage`. The order is [FINAL-STAGE.md](FINAL-STAGE.md). **What is done, what is half done and the exact next step: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).** Levels 1 to 5
+  are finished except reviews, Level 6 is half done, Level 7 is open. The whole stage is approved: work through it without waiting. At the end open a pull request, do not merge it and do not publish.
+- **"All tests" is red on this branch**, only because reviews are still missing (`npm run check:reviews`). That is expected until the end of the stage.
 - Feedback of the user comes before everything else.
 
 ## Open

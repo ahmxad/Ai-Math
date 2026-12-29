@@ -459,3 +459,10 @@ The order of the user, with what was decided on the way.
 - **The version is the commit and its day**, such as "1a2b3c4, 28 December 2026". Nobody can forget to raise it, and a report names the exact code.
 - **"Report a mistake" opens GitHub in a new tab**, filled in with the lesson, the step and the version. It needs an account there. The app itself sends nothing.
 - **The pictures for a shared link and for installing are photographs of the app**, made by `scripts/make-pictures.ts`. They are not stored for offline use. Make them again when the look or these lessons change.
+- **Ids, numbers and answers of old questions stay**, with two exceptions: a question where a wrong method gives the right answer, and a goal that no question practises. These get other numbers or a new question with a new id.
+- **Words of Level 5 come in steps.** A change of the weights is a "move" until `now-and-next` teaches **update**. A training step is the gradient and the update together. The right answer is the **target** from `prediction` on. "Token" and
+  "language model" come only in Level 6.
+- **In the backward pass, a slope arrives.** The course never calls it a signal, and never calls ReLU a gate, because a learner would take these for new words.
+- **"You say:" in Levels 1 and 2, "Read it aloud:" elsewhere.** Both stay. A minus before a sum is read "minus the sum".
+- **A review counts for the commit that the reviewer read.** What changed later stays missing until the last sweep, also after a small change.
+- **A slope of −1.125 is shown as −1.13.** `slopeAt` rounds away the error of the computer before the number is shortened.
