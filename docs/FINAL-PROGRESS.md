@@ -47,7 +47,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 3 | `chances` | Probability | 6 | done | done | done | open |
 | 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | open |
 | 3 | `bell-and-surprise` | The normal distribution | 4 | open | open | open | open |
-| 4 | `slope-of-a-curve` | Derivatives | 4 | open | open | open | open |
+| 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | open |
 | 4 | `slope-rules` | Rules for derivatives | 5 | open | open | open | open |
 | 4 | `chains-of-slopes` | The chain rule | 4 | open | open | open | open |
 | 4 | `back-through-a-network` | Backpropagation | 4 | open | open | open | open |
