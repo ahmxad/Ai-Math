@@ -1,20 +1,25 @@
+import type { Page } from '@playwright/test';
 import { lessons, openLesson, playStep } from './play.ts';
 import { expect, test } from './test.ts';
 
 const world = '[data-graphics]';
 /** Chromium says this about itself when it draws live glass without a graphics chip, as in these tests. */
 const isWithoutChip = (problem: string) => problem.startsWith('console warning: [.WebGL-') && problem.includes('GPU stall due to ReadPixels');
+/** On a busy computer, Firefox sometimes starts without WebGL and says so. Then the painted picture stays, as it should. */
+const isRefused = (problem: string) => problem.includes('Failed to create WebGL context');
+const hasWebGL = (page: Page) => page.evaluate(() => document.createElement('canvas').getContext('webgl2') !== null);
 
 for (const graphics of ['full', 'simple', 'still']) {
   test.describe(graphics, () => {
     test.use({ graphics });
     test(`with the graphics “${graphics}” the glass is drawn, and a lesson works the same`, async ({ page, allowed }) => {
       test.setTimeout(90_000);
-      if (graphics !== 'still') allowed.push(isWithoutChip);
+      if (graphics !== 'still') allowed.push(isWithoutChip, isRefused);
       await page.goto('/course');
-      await expect(page.locator(world)).toHaveAttribute('data-graphics', graphics);
+      const isLive = graphics !== 'still' && (await hasWebGL(page));
+      await expect(page.locator(world)).toHaveAttribute('data-graphics', isLive ? graphics : 'still');
       // Building the live glass without a graphics chip takes seconds on a busy computer.
-      await expect(page.locator(`${world} canvas`)).toHaveCount(graphics === 'still' ? 1 : 2, { timeout: 15_000 });
+      await expect(page.locator(`${world} canvas`)).toHaveCount(isLive ? 2 : 1, { timeout: 15_000 });
       await page.getByRole('link', { name: 'All lessons' }).tap();
       const [lesson] = lessons;
       await openLesson(page, lesson!);
@@ -37,11 +42,13 @@ test.describe('no WebGL', () => {
   test.use({ graphics: 'full' });
   test('without WebGL, and after a crash of it, the painted picture stays', async ({ page, allowed }) => {
     // Firefox can say what the test does here on purpose.
-    allowed.push(isWithoutChip, problem => problem.includes('WebGL context was lost'));
+    allowed.push(isWithoutChip, isRefused, problem => problem.includes('WebGL context was lost'));
     await page.goto('/course');
-    // Building the live glass without a graphics chip takes seconds on a busy computer.
-    await expect(page.locator(`${world} canvas`)).toHaveCount(2, { timeout: 15_000 });
-    await page.evaluate(() => document.querySelector<HTMLCanvasElement>('[data-graphics] canvas:last-child')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+    if (await hasWebGL(page)) {
+      // Building the live glass without a graphics chip takes seconds on a busy computer.
+      await expect(page.locator(`${world} canvas`)).toHaveCount(2, { timeout: 15_000 });
+      await page.evaluate(() => document.querySelector<HTMLCanvasElement>('[data-graphics] canvas:last-child')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+    }
     await expect(page.locator(world)).toHaveAttribute('data-graphics', 'still');
     await expect(page.locator(`${world} canvas`)).toHaveCount(1);
 
