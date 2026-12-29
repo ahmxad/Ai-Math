@@ -4,7 +4,7 @@
   "nodeId": "node.size-of-the-move",
   "metadata": {
     "title": "The learning rate",
-    "summary": "The learning rate sets how far the parameters move. If it is too small or too large, training fails.",
+    "summary": "The learning rate sets how far the parameters move. If it is too small, training takes too long, and if it is too large, the loss can rise.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -41,8 +41,8 @@
   ],
   "aiApplications": [
     {
-      "title": "Short tests before a long training",
-      "explanation": "Before a long training, people often test a few learning rates in short runs. If the loss rises or jumps wildly, the learning rate is probably too large. If the loss hardly falls, it may be too small.",
+      "title": "Short tests before a long training run",
+      "explanation": "Before a long training run, people often test a few learning rates in short ones. If the loss rises or jumps wildly, the learning rate is probably too large. If the loss hardly falls, it may be too small.",
       "example": "A learning rate of $3 \\times 10^{-4}$ is a common first try for many networks."
     }
   ],
@@ -53,10 +53,10 @@
     {
       "id": "step.try",
       "type": "slider-lab",
-      "prompt": "The ball makes five moves from $w = 4$. Change the factor in front of the slope. When does the ball come close to the minimum, and when does it move away from it?",
+      "prompt": "The ball makes five moves from $w = 2$. Change the factor in front of the slope. When does the ball come close to the minimum, and when does it move away from it?",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola with its minimum at w = 0. Five moves start at w = 4. With the factor 0.1, they come closer to the minimum, but do not reach it.",
+        "altText": "A parabola with its minimum at w = 0. Five moves start at w = 2. With the factor 0.1, they come closer to the minimum, but do not reach it.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -71,7 +71,7 @@
           }
         },
         "variable": "w",
-        "start": 4,
+        "start": 2,
         "learningRate": 0.1,
         "steps": 5,
         "x": {
@@ -113,7 +113,7 @@
       "prompt": "The learning rate",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola with its minimum at w = 0. Five moves with the learning rate 0.1 come closer to the minimum, but do not reach it.",
+        "altText": "A parabola with its minimum at w = 0. Five moves with the learning rate 1.1 start at w = 2. Each one jumps over the minimum and ends further away from it.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -128,8 +128,8 @@
           }
         },
         "variable": "w",
-        "start": 4,
-        "learningRate": 0.1,
+        "start": 2,
+        "learningRate": 1.1,
         "steps": 5,
         "x": {
           "min": -5,
@@ -137,8 +137,8 @@
         }
       },
       "body": [
-        "The factor in front of the slope decides how far each move goes. It is called the **learning rate**, and its sign is the Greek letter eta.",
-        "If the learning rate is twice as large, the next move is twice as long.",
+        "With the factor $0.5$, the ball reached the minimum in one move. With $1.1$, as in the picture, it moved further away each time.",
+        "The factor decides how far each move goes. It is called the **learning rate**, and its sign is the Greek letter eta. If it is twice as large, the next move is twice as long.",
         "Read it aloud: w becomes w minus eta times L prime of w."
       ],
       "latex": "w \\leftarrow w - \\eta \\cdot L'(w)"
@@ -687,7 +687,7 @@
           "explanation": "This move does not end at the minimum.",
           "hint": "How long must the move be, and how large is the slope?"
         },
-        "whyCorrect": "The slope is $2 \\cdot 4 = 8$, and half of it is $4$. So the learning rate $0.5$ leads to $4 - 4 = 0$. For a real loss, nobody knows this value before, because nobody knows where the minimum is."
+        "whyCorrect": "The slope is $2 \\cdot 4 = 8$, and half of it is $4$. So the learning rate $0.5$ leads to $4 - 4 = 0$. For a real loss, nobody knows this value in advance, because nobody knows where the minimum is."
       }
     },
     {
@@ -711,9 +711,9 @@
         ]
       },
       "body": [
-        "The learning rate is not a parameter, because training does not change it. People choose it before training. Such a number is called a **hyperparameter**.",
+        "The learning rate is not a parameter, because gradient descent does not calculate it. People choose it before training. Such a number is called a **hyperparameter**.",
         "For large networks, it is usually tiny, for example $0.0003$. People find a good one by trying.",
-        "Often it follows a plan: it starts small, grows for a while, and then slowly becomes smaller, so that the last moves do not jump over the minimum."
+        "Often they choose a plan instead of one number: the learning rate starts small, grows for a while, and then slowly becomes smaller, so that the last moves do not jump over the minimum."
       ],
       "latex": "\\eta = 3 \\times 10^{-4}"
     },
