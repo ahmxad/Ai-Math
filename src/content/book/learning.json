@@ -79,7 +79,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "One move is $w \\leftarrow w - 0.1 \\cdot L'(w)$: subtract a part of the slope. For many parameters it is $\\theta \\leftarrow \\theta - 0.1 \\cdot \\nabla L(\\theta)$. The minus sign leads downhill. Near a lowest place the slope is small, so the moves get shorter. Where the slope is $0$, the rule stops, also when there is a lower valley elsewhere."
+          "text": "Gradient descent makes the loss smaller, one move after the other. For a single weight, one move is $w \\leftarrow w - 0.1 \\cdot L'(w)$: it subtracts a part of the slope. For all parameters, it is $\\theta \\leftarrow \\theta - 0.1 \\cdot \\nabla L(\\theta)$. The minus sign leads downhill. Near a minimum, the slope is small, so the moves become shorter. Where the slope is $0$, the parameters stay the same, even if there is a lower minimum somewhere else."
         }
       ]
     },
@@ -95,7 +95,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "The learning rate $\\eta$ says which part of the slope is used in one move: $w \\leftarrow w - \\eta \\cdot L'(w)$. If it is too small, training is slow. If it is too big, the moves jump over the valley and the loss can grow. People choose it, often by trying, and often change it during training. Settings like this are called hyperparameters."
+          "text": "The learning rate $\\eta$ sets how far the parameters move: $w \\leftarrow w - \\eta \\cdot L'(w)$. If it is too small, training takes too long. If it is too large, the moves jump over the minimum, and the loss can rise. The learning rate is a hyperparameter: people choose it before training, usually by trying. Often it follows a plan and becomes smaller towards the end."
         }
       ]
     },
@@ -111,7 +111,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\theta_t$ is the whole $\\theta$ after $t$ moves, and $\\theta_0$ is the start. Gradient descent is written $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$. The gradient is taken where you stand now, so each move needs a new one. The small $t$ counts moves. It is not a place in a list."
+          "text": "$\\theta_t$ are the parameters after $t$ updates, and $\\theta_0$ is the start. The update rule of gradient descent is $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$. The gradient is calculated at the current parameters, so each update needs a new one. The gradient and the update together are one training step. The subscript $t$ counts updates. It is not the index of an entry."
         }
       ]
     },
@@ -127,7 +127,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A batch $\\mathcal{B}$ is the set of examples for one move. Its mean loss is $\\frac{1}{n} \\sum_{i \\in \\mathcal{B}} L_i$, with $n$ examples in the batch. The gradient of a random batch is rough, but on average it is the exact one. The usual mistake shrinks with the square root of $n$, for independent examples. An epoch is one pass through all examples. Training with batches is called stochastic gradient descent."
+          "text": "A batch $\\mathcal{B}$ is the set of examples for one update. Its loss is the mean $\\frac{1}{n} \\sum_{i \\in \\mathcal{B}} L_i$, where $n$ is the number of examples in the batch. The gradient of a random batch is not exact, but its expected value is. For independent examples, its standard deviation is divided by $\\sqrt{n}$. An epoch is over when each example was used once. Training with random batches is called stochastic gradient descent, or SGD."
         }
       ]
     },

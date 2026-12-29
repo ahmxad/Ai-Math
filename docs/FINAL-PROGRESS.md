@@ -53,7 +53,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | open |
 | 4 | `the-way-down` | The gradient | 5 | done | done | done | open |
 | 5 | `being-wrong` | Predictions and loss | 4 | open | open | open | open |
-| 5 | `downhill` | Gradient descent | 4 | open | open | open | open |
+| 5 | `downhill` | Gradient descent | 4 | done | done | done | open |
 | 5 | `first-network` | Neural networks | 4 | open | open | open | open |
 | 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | open | open | open | open |
 | 6 | `words-as-numbers` | Tokens and embeddings | 6 | open | open | open | open |

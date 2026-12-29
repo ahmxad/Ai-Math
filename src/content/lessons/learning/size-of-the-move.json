@@ -4,7 +4,7 @@
   "nodeId": "node.size-of-the-move",
   "metadata": {
     "title": "The learning rate",
-    "summary": "The learning rate: too small, good, or too big.",
+    "summary": "The learning rate sets how far the parameters move. If it is too small or too large, training fails.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.size-of-the-move-1",
-      "statement": "Say what the learning rate does"
+      "statement": "Explain what the learning rate does"
     },
     {
       "id": "objective.size-of-the-move-2",
-      "statement": "Say what happens when it is too small or too big"
+      "statement": "Recognise a learning rate that is too small or too large"
     },
     {
       "id": "objective.size-of-the-move-3",
-      "statement": "Make a move with a given learning rate"
+      "statement": "Calculate a move with a given learning rate"
     }
   ],
   "introducesSymbolId": "symbol.learning-rate",
@@ -41,8 +41,8 @@
   ],
   "aiApplications": [
     {
-      "title": "The first setting to try",
-      "explanation": "Before a long training, people often test a few learning rates on short runs. If the loss climbs or jumps wildly, the rate is too big. If it hardly moves, the rate may be too small.",
+      "title": "Short tests before a long training",
+      "explanation": "Before a long training, people often test a few learning rates in short runs. If the loss rises or jumps wildly, the learning rate is probably too large. If the loss hardly falls, it may be too small.",
       "example": "A learning rate of $3 \\times 10^{-4}$ is a common first try for many networks."
     }
   ],
@@ -53,10 +53,10 @@
     {
       "id": "step.try",
       "type": "slider-lab",
-      "prompt": "Five moves from $w = 4$. Change the number in front of the slope. When does the ball get close to the bottom? When does it get away?",
+      "prompt": "The ball makes five moves from $w = 4$. Change the factor in front of the slope. When does the ball come close to the minimum, and when does it move away from it?",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola with its lowest place at w = 0. Five moves start at w = 4. With the number 0.1 they come closer to the bottom, but do not reach it.",
+        "altText": "A parabola with its minimum at w = 0. Five moves start at w = 4. With the factor 0.1, they come closer to the minimum, but do not reach it.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -82,7 +82,7 @@
       "parameters": [
         {
           "id": "learning-rate",
-          "label": "the number in front",
+          "label": "the factor",
           "min": {
             "op": "rat",
             "num": 1,
@@ -113,7 +113,7 @@
       "prompt": "The learning rate",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola with its lowest place at w = 0. Five moves with the learning rate 0.1 come closer to it, but do not reach it.",
+        "altText": "A parabola with its minimum at w = 0. Five moves with the learning rate 0.1 come closer to the minimum, but do not reach it.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -137,8 +137,8 @@
         }
       },
       "body": [
-        "The number in front of the slope decides how far each move goes. It is called the learning rate. Its sign is the Greek letter eta.",
-        "Eta belongs to the settings of training, not to the model. People choose it.",
+        "The factor in front of the slope decides how far each move goes. It is called the **learning rate**, and its sign is the Greek letter eta.",
+        "If the learning rate is twice as large, the next move is twice as long.",
         "Read it aloud: w becomes w minus eta times L prime of w."
       ],
       "latex": "w \\leftarrow w - \\eta \\cdot L'(w)"
@@ -147,17 +147,6 @@
       "id": "step.first-rate",
       "type": "fill-number",
       "prompt": "A weight is $6$, and the slope there is $8$. The learning rate is $\\eta = 0.25$. What is the new weight?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 4,
@@ -172,9 +161,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $6 + 2$.",
-            "misconception": "You may have moved uphill.",
-            "hint": "Which way does the minus sign lead?"
+            "explanation": "If you add instead of subtracting, you get $6 + 2 = 8$.",
+            "hint": "The slope is positive. Must the weight become larger or smaller?"
           }
         },
         {
@@ -184,9 +172,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is $6 - 8$.",
-            "misconception": "You may have left out the learning rate.",
-            "hint": "Which part of the slope does this move use?"
+            "explanation": "$-2$ is $6 - 8$. The learning rate is missing.",
+            "hint": "What is $0.25 \\cdot 8$?"
           }
         },
         {
@@ -196,9 +183,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$5.75$ is $6 - 0.25$.",
-            "misconception": "You may have subtracted the learning rate itself.",
-            "hint": "The learning rate is multiplied by something first."
+            "explanation": "$5.75$ is $6 - 0.25$. The slope is missing.",
+            "hint": "What do you multiply the learning rate by?"
           }
         },
         {
@@ -208,16 +194,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is the length of the move.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Subtract it from the old weight."
+            "explanation": "$2$ is only $0.25 \\cdot 8$.",
+            "hint": "From which number do you subtract it?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new weight.",
-        "misconception": "The rule has two steps.",
-        "hint": "First multiply the learning rate by the slope. Then subtract the result from $6$."
+        "explanation": "This is not the new weight.",
+        "hint": "First multiply the learning rate by the slope."
       },
       "check": {
         "kind": "numeric",
@@ -250,15 +234,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$0.25 \\cdot 8$ is $2$, and $6 - 2$ is $4$."
+      "whyCorrect": "The learning rate times the slope is $0.25 \\cdot 8 = 2$. So the new weight is $6 - 2 = 4$."
     },
     {
       "id": "step.small",
       "type": "story",
-      "prompt": "Too small",
+      "prompt": "A learning rate that is too small",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola. Five moves with the learning rate 0.01 start at w = 4 and hardly come down.",
+        "altText": "A parabola with its minimum at w = 0. Five moves with the learning rate 0.01 start at w = 4, and after them the weight is still close to 4.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -282,54 +266,50 @@
         }
       },
       "body": [
-        "With a tiny learning rate each move goes the right way. But it is so short that training takes far too long.",
-        "For a large model that costs a lot of money and energy."
+        "With the learning rate $0.01$, each move goes in the right direction, but it is very short. After five moves, the weight is still far from the minimum.",
+        "Training then takes far too many moves. For a large model, this costs a lot of time, money and energy."
       ]
     },
     {
       "id": "step.big",
       "type": "story",
-      "prompt": "Too big",
+      "prompt": "A learning rate that is too large",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "A list of the weight after each move, with the learning rate 1.5: 1, minus 2, 4, minus 8.",
+        "kind": "gradient-descent",
+        "altText": "A parabola with its minimum at w = 0. The weight jumps from 1 to minus 2, then to 4 and then to minus 8. Each time it is higher than before.",
         "interactive": false,
-        "matrices": [
-          {
-            "label": "$w$",
-            "rows": [
-              [
-                1,
-                -2,
-                4,
-                -8
-              ]
-            ]
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "var",
+            "name": "w"
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
           }
-        ]
+        },
+        "variable": "w",
+        "start": 1,
+        "learningRate": 1.5,
+        "steps": 3,
+        "x": {
+          "min": -9,
+          "max": 9
+        }
       },
       "body": [
-        "The slope only tells you about the curve close to where you stand. Whoever jumps too far lands on the other side of the valley, and perhaps higher up.",
-        "For $L(w) = w^2$ the slope is $2w$. Take $\\eta = 1.5$ and start at $1$. The move is $1.5 \\cdot 2 = 3$, so you land at $-2$. There the slope is $-4$, so the next move leads to $-2 + 6 = 4$, and then to $-8$.",
-        "Each time the ball lies further from the bottom. The loss grows without end."
+        "The slope describes the curve only near the current weight. A move that is too long can jump over the minimum.",
+        "Let $L(w) = w^2$ and $\\eta = 1.5$. At $w = 1$, the slope is $2$, so the weight jumps to $-2$. The next moves lead to $4$ and to $-8$.",
+        "Each time, the weight is further away from the minimum, and the loss becomes larger and larger."
       ],
       "latex": "1 - 1.5 \\cdot 2 = -2"
     },
     {
       "id": "step.jump",
       "type": "fill-number",
-      "prompt": "The loss is $L(w) = w^2$, so the slope is $2w$. You are at $w = 6$, and the learning rate is $\\eta = 0.75$. Where do you land?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "The loss is $L(w) = w^2$, so its slope is $2w$. The weight is $w = 6$, and the learning rate is $\\eta = 0.75$. What is the new weight?",
       "answer": {
         "op": "rat",
         "num": -3,
@@ -344,9 +324,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.5$ is $6 - 4.5$.",
-            "misconception": "You may have used $w$ as the slope.",
-            "hint": "The slope is $2w$."
+            "explanation": "If you use $w$ itself as the slope, you get $6 - 4.5 = 1.5$.",
+            "hint": "What is $2w$ for $w = 6$?"
           }
         },
         {
@@ -356,9 +335,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is $6 - 12$.",
-            "misconception": "You may have left out the learning rate.",
-            "hint": "Which part of the slope does this move use?"
+            "explanation": "$-6$ is $6 - 12$. The learning rate is missing.",
+            "hint": "What is $0.75 \\cdot 12$?"
           }
         },
         {
@@ -368,9 +346,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ has lost its minus sign.",
-            "misconception": "You may have thought that you cannot pass the bottom.",
-            "hint": "What is $6 - 9$?"
+            "explanation": "$3$ is the distance from the minimum. But the move jumps over the minimum.",
+            "hint": "Which sign has a number on the left of $0$?"
           }
         },
         {
@@ -380,9 +357,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is $6 + 9$.",
-            "misconception": "You may have moved uphill.",
-            "hint": "The rule subtracts the learning rate times the slope."
+            "explanation": "If you add instead of subtracting, you get $6 + 9 = 15$.",
+            "hint": "The slope is positive. Must the weight become larger or smaller?"
           }
         },
         {
@@ -392,16 +368,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-21$ is $6 - 0.75 \\cdot 36$.",
-            "misconception": "You may have used the height instead of the slope.",
+            "explanation": "If you use the loss $36$ instead of the slope, you get $6 - 27 = -21$.",
             "hint": "Which formula gives the slope?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not where you land.",
-        "misconception": "It is easy to skip one of the steps.",
-        "hint": "Find the slope at $6$ and multiply it by $0.75$. Then subtract the result from $6$."
+        "explanation": "This is not the new weight.",
+        "hint": "First calculate the slope $2w$ for $w = 6$."
       },
       "check": {
         "kind": "numeric",
@@ -444,15 +418,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The slope at $6$ is $12$, so the move is $9$ long. $6 - 9$ is $-3$. That is the other side of the valley. The ball jumps from side to side, but here it still comes down."
+      "whyCorrect": "The slope is $2 \\cdot 6 = 12$, and $0.75 \\cdot 12 = 9$. So the new weight is $6 - 9 = -3$. It is on the other side of the minimum, but closer to it than before."
     },
     {
       "id": "step.climbs",
       "type": "mcq",
-      "prompt": "In training, the loss climbs with almost every move, and faster and faster. What do you try first?",
+      "prompt": "In a training run, the loss rises with almost every move, faster and faster. What do you try first?",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola. The moves jump from side to side and get higher and higher.",
+        "altText": "A parabola with its minimum at w = 0. The moves jump from one side to the other, and each one ends higher than the one before.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -478,12 +452,11 @@
       "choices": [
         {
           "id": "more",
-          "label": "Make more moves of the same size.",
+          "label": "Make more moves with the same learning rate.",
           "correct": false,
           "feedback": {
-            "explanation": "Then the loss would climb even further.",
-            "misconception": "You may have thought that patience always helps.",
-            "hint": "Do the moves go too far, or not far enough?"
+            "explanation": "With more moves of this kind, the loss would rise even further.",
+            "hint": "Are the moves too long or too short?"
           }
         },
         {
@@ -496,9 +469,8 @@
           "label": "Make the learning rate larger.",
           "correct": false,
           "feedback": {
-            "explanation": "Then the moves jump even further over the valley.",
-            "misconception": "You may have thought that a larger move brings you down faster.",
-            "hint": "Do the moves go too far, or not far enough?"
+            "explanation": "Then the moves would jump even further over the minimum.",
+            "hint": "Are the moves too long or too short?"
           }
         },
         {
@@ -506,9 +478,8 @@
           "label": "Start with larger weights.",
           "correct": false,
           "feedback": {
-            "explanation": "Then you start even higher on the hill.",
-            "misconception": "You may have thought that the start is the problem.",
-            "hint": "Do the moves go too far, or not far enough?"
+            "explanation": "The learning rate would be the same, so the moves would still jump over the minimum.",
+            "hint": "Are the moves too long or too short?"
           }
         }
       ],
@@ -516,15 +487,15 @@
         "kind": "conceptual",
         "rationale": "The question asks which choice fits a description. Nothing is calculated."
       },
-      "whyCorrect": "A loss that climbs faster and faster is the typical picture of moves that jump over the valley. Shorter moves can stay on the way down."
+      "whyCorrect": "If the loss rises faster and faster, the moves probably jump over the minimum. A smaller learning rate makes them shorter."
     },
     {
       "id": "step.crawls",
       "type": "mcq",
-      "prompt": "In another training, the loss is still very high. It falls with every move, but hardly at all. What do you try first?",
+      "prompt": "In another training run, the loss is still very high. It falls with every move, but only a tiny bit. What do you try first?",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola. The dots of six moves lie close together, high up on one side.",
+        "altText": "A parabola with its minimum at w = 0. Dots show six moves. They are close together, high up on the right side.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -558,29 +529,26 @@
           "label": "Make the learning rate smaller.",
           "correct": false,
           "feedback": {
-            "explanation": "Then the moves become even shorter.",
-            "misconception": "You may have thought that smaller is always safer.",
-            "hint": "Do the moves go too far, or not far enough?"
+            "explanation": "Then the moves would be even shorter.",
+            "hint": "Are the moves too long or too short?"
           }
         },
         {
           "id": "stop",
-          "label": "Stop, because the lowest place is reached.",
+          "label": "Stop, because the minimum is reached.",
           "correct": false,
           "feedback": {
-            "explanation": "At the lowest place the slope is $0$, so the loss would not fall any more. Here it still falls.",
-            "misconception": "You may have thought that short moves always mean the bottom.",
-            "hint": "Do the moves go too far, or not far enough?"
+            "explanation": "At a minimum, the slope is $0$, and the loss falls no further. Here it still falls.",
+            "hint": "Are the moves too long or too short?"
           }
         },
         {
           "id": "plus",
-          "label": "Turn the minus sign in the rule into a plus.",
+          "label": "Change the minus sign in the rule to a plus.",
           "correct": false,
           "feedback": {
-            "explanation": "Then each move would go uphill, and the loss would climb.",
-            "misconception": "You may have thought that the direction is wrong. But the loss falls.",
-            "hint": "Do the moves go too far, or not far enough?"
+            "explanation": "Then each move would go uphill. The direction is right, because the loss falls.",
+            "hint": "Are the moves too long or too short?"
           }
         }
       ],
@@ -588,15 +556,15 @@
         "kind": "conceptual",
         "rationale": "The question asks which choice fits a description. Nothing is calculated."
       },
-      "whyCorrect": "The direction is right, but the moves are too short. A larger learning rate makes each of them longer. If the loss then begins to climb, it was too much."
+      "whyCorrect": "The direction is right, but the moves are too short. A larger learning rate makes them longer. If the loss then rises, the learning rate is too large."
     },
     {
       "id": "step.exact",
       "type": "slider-lab",
-      "prompt": "The loss is $L(w) = w^2$, its slope is $2w$, and you are at $w = 4$. Choose the learning rate so that one move lands exactly at the bottom.",
+      "prompt": "The loss is $L(w) = w^2$, its slope is $2w$, and the weight is $w = 4$. Choose the learning rate so that a single move ends exactly at the minimum.",
       "visual": {
         "kind": "gradient-descent",
-        "altText": "A parabola with its lowest place at w = 0. One move starts at w = 4.",
+        "altText": "A parabola with its minimum at w = 0. One move starts at w = 4.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -697,9 +665,8 @@
               }
             },
             "feedback": {
-              "explanation": "With $1$ you jump over the valley to $-4$.",
-              "misconception": "You may have thought that the whole slope is needed.",
-              "hint": "How long must the move be? How large is the slope?"
+              "explanation": "With $1$, the move jumps over the minimum and ends at $4 - 8 = -4$.",
+              "hint": "How long must the move be, and how large is the slope?"
             }
           },
           {
@@ -711,27 +678,25 @@
               }
             },
             "feedback": {
-              "explanation": "With $0.2$ you only get to $2.4$.",
-              "misconception": "You may have stopped too early.",
-              "hint": "How long must the move be? How large is the slope?"
+              "explanation": "With $0.2$, the move ends at $4 - 1.6 = 2.4$.",
+              "hint": "How long must the move be, and how large is the slope?"
             }
           }
         ],
         "fallbackFeedback": {
-          "explanation": "This move does not end at the bottom.",
-          "misconception": "It is easy to guess here. You can also work it out.",
+          "explanation": "This move does not end at the minimum.",
           "hint": "How long must the move be, and how large is the slope?"
         },
-        "whyCorrect": "The slope at $4$ is $8$. Half of it is $4$, and $4 - 4$ is $0$. On a real loss nobody can hit the bottom with one move: its shape is unknown."
+        "whyCorrect": "The slope is $2 \\cdot 4 = 8$, and half of it is $4$. So the learning rate $0.5$ leads to $4 - 4 = 0$. For a real loss, nobody knows this value before, because nobody knows where the minimum is."
       }
     },
     {
       "id": "step.typical",
       "type": "story",
-      "prompt": "What people choose",
+      "prompt": "Choosing the learning rate",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 0 to 1 with a dot very close to 0: a typical learning rate.",
+        "altText": "A number line from 0 to 1. The dot for a typical learning rate is very close to 0.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -746,26 +711,16 @@
         ]
       },
       "body": [
-        "For large networks the learning rate is mostly tiny, for example $0.0003$. The best one is found by trying.",
-        "Many trainings do not keep it fixed. It starts small, grows for a while, and then slowly gets smaller. So the last moves do not jump over the lowest place so easily."
+        "The learning rate is not a parameter, because training does not change it. People choose it before training. Such a number is called a **hyperparameter**.",
+        "For large networks, it is usually tiny, for example $0.0003$. People find a good one by trying.",
+        "Often it follows a plan: it starts small, grows for a while, and then slowly becomes smaller, so that the last moves do not jump over the minimum."
       ],
       "latex": "\\eta = 3 \\times 10^{-4}"
     },
     {
       "id": "step.tiny",
       "type": "fill-number",
-      "prompt": "A weight is $0.5$, and its slope is $2$. The learning rate is $\\eta = 0.01$. What is the new weight?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A weight is $0.5$, and the slope there is $2$. The learning rate is $\\eta = 0.01$. What is the new weight?",
       "answer": {
         "op": "rat",
         "num": 48,
@@ -780,9 +735,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.52$ is $0.5 + 0.02$.",
-            "misconception": "You may have added.",
-            "hint": "Which way does the minus sign lead?"
+            "explanation": "If you add instead of subtracting, you get $0.5 + 0.02 = 0.52$.",
+            "hint": "The slope is positive. Must the weight become larger or smaller?"
           }
         },
         {
@@ -792,9 +746,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.3$ is $0.5 - 0.2$.",
-            "misconception": "You may have moved the point too little.",
-            "hint": "What is one hundredth of $2$?"
+            "explanation": "$0.3$ is $0.5 - 0.2$, but one hundredth of $2$ is not $0.2$.",
+            "hint": "How much is $2$ divided by $100$?"
           }
         },
         {
@@ -804,9 +757,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$-1.5$ is $0.5 - 2$.",
-            "misconception": "You may have left out the learning rate.",
-            "hint": "Which part of the slope does this move use?"
+            "explanation": "$-1.5$ is $0.5 - 2$. The learning rate is missing.",
+            "hint": "What is $0.01 \\cdot 2$?"
           }
         },
         {
@@ -816,16 +768,14 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.49$ is $0.5 - 0.01$.",
-            "misconception": "You may have subtracted the learning rate itself.",
-            "hint": "The learning rate is multiplied by the slope first."
+            "explanation": "$0.49$ is $0.5 - 0.01$. The slope is missing.",
+            "hint": "What do you multiply the learning rate by?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new weight.",
-        "misconception": "The places after the point are easy to mix up.",
-        "hint": "First work out $0.01 \\cdot 2$. Then subtract it from $0.5$."
+        "explanation": "This is not the new weight.",
+        "hint": "First calculate $0.01 \\cdot 2$."
       },
       "check": {
         "kind": "numeric",
@@ -858,7 +808,7 @@
           "den": 100
         }
       },
-      "whyCorrect": "$0.01 \\cdot 2$ is $0.02$, and $0.5 - 0.02$ is $0.48$."
+      "whyCorrect": "The learning rate times the slope is $0.01 \\cdot 2 = 0.02$. So the new weight is $0.5 - 0.02 = 0.48$."
     }
   ]
 }
