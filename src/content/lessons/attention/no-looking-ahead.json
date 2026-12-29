@@ -4,7 +4,7 @@
   "nodeId": "node.no-looking-ahead",
   "metadata": {
     "title": "The causal mask",
-    "summary": "The mask hides the tokens that come later.",
+    "summary": "The causal mask hides later tokens, so that a model cannot read the token that it should predict.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.no-looking-ahead-1",
-      "statement": "Say why a token must not see later tokens"
+      "statement": "Say from which tokens a token may take in information"
     },
     {
       "id": "objective.no-looking-ahead-2",
-      "statement": "Work out the shares of a masked row"
+      "statement": "Calculate the attention weights of a row with the causal mask"
     },
     {
       "id": "objective.no-looking-ahead-3",
-      "statement": "Say why the mask comes before softmax"
+      "statement": "Explain why the mask comes before softmax"
     }
   ],
   "introducesSymbolId": "symbol.minus-infinity",
@@ -38,9 +38,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Many exercises from one text",
-      "explanation": "Thanks to the mask, each token of a training text is an exercise of its own: predict the next one. The model works on all of them at the same time.",
-      "example": "A text with $1000$ tokens gives about $1000$ exercises in one go."
+      "title": "Many predictions from one text",
+      "explanation": "With the causal mask, a model can predict the next token at every position of a training text in one forward pass, because no position sees its target.",
+      "example": "A text with $1000$ tokens gives about $1000$ predictions at the same time."
     }
   ],
   "bookSectionIds": [
@@ -50,10 +50,10 @@
     {
       "id": "step.cheating",
       "type": "story",
-      "prompt": "The answer is already there",
+      "prompt": "The target is already in the text",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "altText": "The text is “Mia calls Tom”. The attention weights A, rounded, with a row and a column for each token. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11. The 0.11 in row calls, column Tom is marked.",
         "interactive": false,
         "texts": [
           [
@@ -67,21 +67,22 @@
         ],
         "unmasked": true,
         "selected": {
-          "row": 2
+          "row": 2,
+          "column": 3
         }
       },
       "body": [
-        "In training the model gets whole sentences. At “calls” it must predict the next token, “Tom”.",
-        "But so far “calls” takes about $0.11$ from “Tom”. So it could read the answer, instead of finding it. When the model writes, this token does not exist yet."
+        "In training, the model reads whole sentences and predicts the next token at each position. At “calls”, the target is “Tom”.",
+        "But “calls” takes in information from “Tom”, with the weight $0.11$. So the model could read the target instead of predicting it. This does not help it later: when it writes a text, the next token does not exist yet."
       ]
     },
     {
       "id": "step.rule",
       "type": "story",
-      "prompt": "Only itself and what came before",
+      "prompt": "Hiding the later tokens",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The same scores, where later tokens are hidden. Mia: 0, minus infinity, minus infinity. calls: 3, 0, minus infinity. Tom: 0, 2, 0.",
+        "altText": "The text is “Mia calls Tom”. The scores divided by the root of d k, with a row and a column for each token. The scores of later tokens are replaced by minus infinity. Row Mia: 0, minus infinity, minus infinity. Row calls: 3, 0, minus infinity. Row Tom: 0, 2, 0.",
         "interactive": false,
         "texts": [
           [
@@ -95,17 +96,17 @@
         ]
       },
       "body": [
-        "The rule is: a token may collect from itself and from earlier tokens. Later tokens are hidden. This is called the mask.",
-        "In the picture, the sign $-\\infty$ stands in the place of each hidden score. It is explained soon. The numbers that are left form a triangle."
+        "To prevent this, each token may take in information only from itself and from earlier tokens. The scores of all later tokens are hidden, and this is called the **causal mask**. “Causal” means that only the past has an effect.",
+        "In the picture, $-\\infty$ replaces each hidden score. You will soon see what this sign means."
       ]
     },
     {
       "id": "step.allowed",
       "type": "mcq",
-      "prompt": "The text is “Tom helps Mia”. From which tokens may “helps” collect?",
+      "prompt": "The text is “Tom helps Mia”. From which tokens may “helps” take in information with the causal mask?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Tom helps Mia”. The number of each token in the text. Tom: 2. helps: 4. Mia: 1.",
+        "altText": "The text is “Tom helps Mia”. The scores divided by the root of d k, before the mask, with a row and a column for each token. Row Tom: 0, 2, 0. Row helps: 3, 0, 1. Row Mia: 0, 2, 0. Row helps is marked.",
         "interactive": false,
         "texts": [
           [
@@ -115,43 +116,43 @@
           ]
         ],
         "tables": [
-          "numbers"
-        ]
+          "d1"
+        ],
+        "selected": {
+          "row": 2
+        }
       },
       "choices": [
         {
           "id": "all",
-          "label": "from “Tom”, “helps” and “Mia”",
+          "label": "From “Tom”, “helps” and “Mia”",
           "correct": false,
           "feedback": {
-            "explanation": "“Mia” comes later. It is the token that must be predicted.",
-            "misconception": "You may have forgotten the mask.",
-            "hint": "Which tokens stand after “helps”?"
+            "explanation": "“Mia” comes after “helps”, so its score is hidden.",
+            "hint": "Which tokens has the model read when it is at “helps”?"
           }
         },
         {
           "id": "before",
-          "label": "only from “Tom”",
+          "label": "Only from “Tom”",
           "correct": false,
           "feedback": {
-            "explanation": "A token may also collect from itself.",
-            "misconception": "You may have allowed only the earlier tokens.",
-            "hint": "Does a token hide itself?"
+            "explanation": "The mask hides only later tokens, so “Tom” is not the only token that is left.",
+            "hint": "Does a token come later than itself?"
           }
         },
         {
           "id": "right",
-          "label": "from “Tom” and “helps”",
+          "label": "From “Tom” and “helps”",
           "correct": true
         },
         {
           "id": "after",
-          "label": "from “helps” and “Mia”",
+          "label": "From “helps” and “Mia”",
           "correct": false,
           "feedback": {
-            "explanation": "This is turned around: later tokens are hidden, not earlier ones.",
-            "misconception": "You may have thought that a token looks forward.",
-            "hint": "Which tokens has the model read when it is at “helps”?"
+            "explanation": "“Mia” comes later, and the earlier token “Tom” is missing here.",
+            "hint": "Does the mask hide earlier tokens or later ones?"
           }
         }
       ],
@@ -159,15 +160,15 @@
         "kind": "conceptual",
         "rationale": "The question asks which tokens stand before. Nothing is calculated."
       },
-      "whyCorrect": "“Tom” comes earlier, and “helps” is the token itself. “Mia” comes later and is hidden."
+      "whyCorrect": "“Tom” comes earlier, and “helps” is the token itself. “Mia” comes later, so it is hidden."
     },
     {
       "id": "step.infinity",
       "type": "story",
-      "prompt": "Below every number",
+      "prompt": "The sign for minus infinity",
       "visual": {
         "kind": "function-graph",
-        "altText": "The curve of e to the power of x. On the left it comes closer and closer to 0. At 0 it is 1.",
+        "altText": "The curve of e to the power of x, for x from minus 5 to 2. On the left it comes closer and closer to 0. At x = 0 its height is 1.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -192,19 +193,19 @@
         ]
       },
       "body": [
-        "The sign $\\infty$ means infinity: larger than every number. $-\\infty$ is below every number. It is a sign, and no number.",
-        "The further left you go, the closer $e^x$ comes to $0$. So programs treat $e^{-\\infty}$ as $0$.",
-        "Read it aloud: e to the power of minus infinity is zero."
+        "The sign $\\infty$, “infinity”, means “larger than every number”, so $-\\infty$ means “below every number”. Neither of them is a number.",
+        "The further left you go on the curve, the closer $e^x$ comes to $0$. So programs calculate $e^{-\\infty}$ as $0$.",
+        "Read it aloud: e to the power of minus infinity equals zero."
       ],
       "latex": "e^{-\\infty} = 0"
     },
     {
       "id": "step.masked-shares",
       "type": "story",
-      "prompt": "A share of exactly zero",
+      "prompt": "An attention weight of exactly zero",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The same scores, where later tokens are hidden. Mia: 0, minus infinity, minus infinity. calls: 3, 0, minus infinity. Tom: 0, 2, 0. A, rounded. Mia: 1, 0, 0. calls: 0.95, 0.05, 0. Tom: 0.11, 0.79, 0.11.",
+        "altText": "The text is “Mia calls Tom”. Two matrices with a row and a column for each token. The scores divided by the root of d k, where minus infinity replaces the scores of later tokens. Row Mia: 0, minus infinity, minus infinity. Row calls: 3, 0, minus infinity. Row Tom: 0, 2, 0. The attention weights A, rounded. Row Mia: 1, 0, 0. Row calls: 0.95, 0.05, 0. Row Tom: 0.11, 0.79, 0.11. Row calls is marked.",
         "interactive": false,
         "texts": [
           [
@@ -222,25 +223,39 @@
         }
       },
       "body": [
-        "Now softmax does the rest. The hidden token has the power $0$, so its share is $0$. The others share the whole.",
-        "“calls” now takes about $0.95$ from “Mia” and $0.05$ from itself. “Mia” sees only itself, so its own share is $1$.",
-        "The last row has nothing to hide. It stays as it was."
+        "A hidden score has the power $e^{-\\infty} = 0$, so its attention weight is exactly $0$. The other tokens share the whole weight of $1$.",
+        "“calls” now has the weights $0.95$ for “Mia” and $0.05$ for itself, rounded. “Mia” can only look at itself, with the weight $1$.",
+        "No token comes after “Tom”, so the last row stays the same."
       ]
     },
     {
       "id": "step.hidden-row",
       "type": "fill-number",
-      "prompt": "A row has the scores $0$, $0$ and $5$, already divided by the root. The mask hides the third token. Which share does the first token get?",
+      "prompt": "In another model, “calls” has the scores $0$, $0$ and $5$ after the division, and the causal mask hides the last one. What is the attention weight for “Mia”?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "One row of scores after the division, the row of “calls”: 0 for “Mia”, 0 for “calls” and 5 for “Tom”.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
+        "matrices": [
+          {
+            "label": "scores",
+            "rows": [
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "rowNames": [
+              "calls"
+            ],
+            "columnNames": [
+              "Mia",
+              "calls",
+              "Tom"
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -256,9 +271,8 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "$\\frac{1}{3}$ would give the hidden token a share too.",
-            "misconception": "You may have counted all three tokens.",
-            "hint": "How many tokens are left?"
+            "explanation": "$\\frac{1}{3}$ would be right if all three scores were equal and none of them were hidden.",
+            "hint": "“Tom” gets the weight $0$. What must the two other weights add up to?"
           }
         },
         {
@@ -268,9 +282,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A score of $0$ is not a share of $0$.",
-            "misconception": "You may have read the score as the share.",
-            "hint": "What is $e^0$? Both tokens that are left have this power. Divide it by the sum of the two."
+            "explanation": "$0$ is the score for “Mia”, not the attention weight.",
+            "hint": "Softmax first takes $e$ to the power of each score. What is $e^0$?"
           }
         },
         {
@@ -280,16 +293,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then nothing would be left for the second token.",
-            "misconception": "You may have forgotten that two tokens are left.",
-            "hint": "What is the score of the second token?"
+            "explanation": "With the weight $1$ for “Mia”, nothing would be left for “calls”, which is not hidden.",
+            "hint": "Which score is higher, the one for “Mia” or the one for “calls”?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the share.",
-        "misconception": "The large score $5$ does not count any more.",
-        "hint": "Two tokens are left, and their scores are equal."
+        "explanation": "This is not the attention weight for “Mia”.",
+        "hint": "The hidden score has the power $0$. What are the powers of the two other scores?"
       },
       "check": {
         "kind": "numeric",
@@ -331,29 +342,34 @@
           "den": 2
         }
       },
-      "whyCorrect": "The powers are $1$, $1$ and $0$. $\\frac{1}{2}$ is $0.5$, however large the hidden score was."
+      "whyCorrect": "The powers are $1$, $1$ and $0$ for the hidden score. Their sum is $2$, so the weight is $\\frac{1}{2} = 0.5$. The $5$ has no effect, because it is hidden."
     },
     {
       "id": "step.before",
       "type": "story",
-      "prompt": "Why before softmax?",
+      "prompt": "Why the mask comes before softmax",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A row of shares: 0.2, 0.3, 0.5. The same row with the last share set to 0: 0.2, 0.3, 0.",
+        "altText": "Two lists, one below the other, with a column for each token. The attention weights are 0.2 for “Mia”, 0.3 for “calls” and 0.5 for “Tom”. If the last one is set to 0, they are 0.2, 0.3 and 0.",
         "interactive": false,
         "matrices": [
           {
-            "label": "shares",
+            "label": "weights",
             "rows": [
               [
                 0.2,
                 0.3,
                 0.5
               ]
+            ],
+            "columnNames": [
+              "Mia",
+              "calls",
+              "Tom"
             ]
           },
           {
-            "label": "last one deleted",
+            "label": "set to 0",
             "rows": [
               [
                 0.2,
@@ -365,29 +381,96 @@
         ]
       },
       "body": [
-        "You could also work out all shares, and then set the hidden ones to $0$. But then the row does not make a whole any more: here only $0.5$ is left.",
-        "With $-\\infty$ before softmax, the shares always make $1$ by themselves."
+        "If you set weights to $0$ after softmax, the row no longer adds up to $1$. In the made-up row of the picture, only $0.2 + 0.3 = 0.5$ is left.",
+        "With $-\\infty$ before softmax, a hidden token has the power $0$. So the sum in the denominator contains only the other tokens, and their weights add up to $1$."
       ]
+    },
+    {
+      "id": "step.hidden-power",
+      "type": "fill-number",
+      "prompt": "In the row of the second token, the powers of $e$ are $1$, $3$ and $6$ without the mask. Now the causal mask hides the third token. What is the first attention weight?",
+      "answer": {
+        "op": "rat",
+        "num": 1,
+        "den": 4
+      },
+      "notation": "decimal",
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 10
+          },
+          "feedback": {
+            "explanation": "$0.1$ is $\\frac{1}{10}$. The $10$ still contains the power of the hidden token.",
+            "hint": "Which powers are left in the sum after the mask?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 3,
+            "den": 4
+          },
+          "feedback": {
+            "explanation": "$0.75$ is the weight of the second token.",
+            "hint": "Which power belongs to the first token?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 1,
+            "den": 3
+          },
+          "feedback": {
+            "explanation": "$\\frac{1}{3}$ compares the first power only with the second one.",
+            "hint": "Softmax divides by the sum of the powers. What is this sum here?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This is not the first attention weight.",
+        "hint": "The mask makes the third power $0$. What is the sum of the powers then?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "rat",
+            "num": 1,
+            "den": 1
+          },
+          "right": {
+            "op": "add",
+            "args": [
+              {
+                "op": "rat",
+                "num": 1,
+                "den": 1
+              },
+              {
+                "op": "rat",
+                "num": 3,
+                "den": 1
+              }
+            ]
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 1,
+          "den": 4
+        }
+      },
+      "whyCorrect": "The mask makes the third power $0$, so the sum is $1 + 3 = 4$, and the weight is $\\frac{1}{4} = 0.25$. If the third weight were set to $0$ only after softmax, the first one would be $\\frac{1}{10}$, and the row would not add up to $1$."
     },
     {
       "id": "step.second-row",
       "type": "mcq",
-      "prompt": "A text has $4$ tokens. Which shares can the second token have, with the mask?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "A text has $4$ tokens. Which attention weights can the second token have with the causal mask?",
       "choices": [
         {
           "id": "equal",
@@ -487,9 +570,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Two of these tokens come later.",
-            "misconception": "You may have forgotten the mask.",
-            "hint": "Which tokens may the second one see?"
+            "explanation": "Two of these weights belong to later tokens, so they cannot be above $0$.",
+            "hint": "Which tokens come after the second one?"
           }
         },
         {
@@ -688,9 +770,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "These make only $0.6$ together.",
-            "misconception": "You may have deleted the later shares after softmax.",
-            "hint": "What do the shares of a row make together?"
+            "explanation": "These weights add up to only $0.6$.",
+            "hint": "What do the weights of a row add up to after softmax?"
           }
         },
         {
@@ -791,9 +872,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the token looks only at later ones.",
-            "misconception": "You may have turned the direction around.",
-            "hint": "Which tokens may the second one see?"
+            "explanation": "Here the second token looks only at later tokens, which are hidden.",
+            "hint": "Which tokens may it look at?"
           }
         }
       ],
@@ -997,15 +1077,15 @@
           }
         }
       },
-      "whyCorrect": "The second token sees the first one and itself. The other two shares are $0$, and the row still makes $1$."
+      "whyCorrect": "The second token looks only at the first one and at itself, so the last two weights are $0$. The first two add up to $0.6 + 0.4 = 1$."
     },
     {
       "id": "step.explore",
       "type": "slider-lab",
-      "prompt": "Choose a row and a column. Look for the shares that the mask made zero.",
+      "prompt": "Choose a row and a column, and find the attention weights that are $0$ because of the mask.",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The same scores, where later tokens are hidden. Mia: 0, minus infinity, minus infinity. calls: 3, 0, minus infinity. Tom: 0, 2, 0. A, rounded. Mia: 1, 0, 0. calls: 0.95, 0.05, 0. Tom: 0.11, 0.79, 0.11.",
+        "altText": "The text is “Mia calls Tom”. Two matrices with a row and a column for each token. The scores divided by the root of d k, where minus infinity replaces the scores of later tokens. Row Mia: 0, minus infinity, minus infinity. Row calls: 3, 0, minus infinity. Row Tom: 0, 2, 0. The attention weights A, rounded. Row Mia: 1, 0, 0. Row calls: 0.95, 0.05, 0. Row Tom: 0.11, 0.79, 0.11.",
         "interactive": true,
         "texts": [
           [
@@ -1078,18 +1158,7 @@
     {
       "id": "step.pairs",
       "type": "fill-number",
-      "prompt": "A text has $5$ tokens. How many scores are left when the mask has hidden all later tokens?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A text has $5$ tokens. How many scores are left after the causal mask?",
       "answer": {
         "op": "rat",
         "num": 15,
@@ -1103,9 +1172,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ counts all pairs.",
-            "misconception": "You may have forgotten the mask.",
-            "hint": "Count row by row: how many scores are left in the first row?"
+            "explanation": "$25$ is the number of all scores, with the hidden ones.",
+            "hint": "How many scores are left in the first row?"
           }
         },
         {
@@ -1115,9 +1183,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ leaves out each token itself.",
-            "misconception": "You may have counted only earlier tokens.",
-            "hint": "How many scores are left in the first row?"
+            "explanation": "If you also hide the score of each token with itself, only $10$ are left.",
+            "hint": "May the first token look at itself?"
           }
         },
         {
@@ -1127,16 +1194,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ hides only one score in each row.",
-            "misconception": "You may have hidden each token from itself.",
-            "hint": "Count row by row: how many scores are left in the first row?"
+            "explanation": "If you hide only one score in each row, $25 - 5 = 20$ are left.",
+            "hint": "How many tokens come after the first one?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of scores.",
-        "misconception": "Each row has one more score than the row above.",
-        "hint": "The first row keeps $1$, the second keeps $2$. Go on, and add up."
+        "explanation": "This is not the number of scores that are left.",
+        "hint": "Count row by row. How many scores are left in the first two rows?"
       },
       "check": {
         "kind": "numeric",
@@ -1176,7 +1241,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$1 + 2 + 3 + 4 + 5$ is $15$. The other $10$ of the $25$ scores are hidden."
+      "whyCorrect": "Each token keeps the scores for itself and for earlier tokens: $1 + 2 + 3 + 4 + 5 = 15$. The other $10$ of the $25$ scores are hidden."
     }
   ]
 }

@@ -210,7 +210,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$V$ holds the value of each token: what it hands over. $Z = AV$ mixes the values by the shares. Row $i$ of $Z$ is what token $i$ has collected. $Z$ has one row for each token, and as many columns as $V$. The key decides if a token is found, the value decides what is taken from it."
+          "text": "$V$ holds the value of each token, the vector that it passes on. $Z = AV$ multiplies each value by its attention weight and adds the results, for all tokens at once. Row $i$ of $Z$ is what token $i$ has taken in. $Z$ has one row for each token, and as many columns as $V$. The queries and keys decide how much a token takes in from each token, and the values decide what it takes in."
         }
       ]
     },
@@ -227,11 +227,11 @@
         {
           "kind": "formula",
           "latex": "\\operatorname{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right) V",
-          "plainMeaning": "Each token gets a mix of the values. Its shares come from how well its query fits the keys."
+          "plainMeaning": "Each token gets a weighted sum of the values. The weights depend on how well its query matches the keys."
         },
         {
           "kind": "text",
-          "text": "The queries are compared with the keys. The scores are divided by $\\sqrt{d_k}$. Softmax makes shares in every row, and the shares mix the values. The result has one row for each query, and as many columns as $V$. If all three tables come from the same text, it is called self-attention."
+          "text": "Read the formula from the inside to the outside. $QK^{\\top}$ compares every query with every key. The scores are divided by $\\sqrt{d_k}$, and softmax turns each row into attention weights. These are multiplied by the values. The result has one row for each query, and as many columns as $V$. If $Q$, $K$ and $V$ are calculated from the same text, this is called self-attention."
         }
       ]
     },
@@ -247,7 +247,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A token may collect only from itself and from earlier tokens. The scores of later tokens are replaced by $-\\infty$ before softmax. $e^{-\\infty}$ counts as $0$, so their share is exactly $0$, and the rest still makes $1$. So the model cannot read the answer that it must predict. Models that do not write from left to right may work without a mask."
+          "text": "With the causal mask, each token takes in information only from itself and from earlier tokens. The scores of later tokens are replaced by $-\\infty$ before softmax. Programs calculate $e^{-\\infty}$ as $0$, so these attention weights are exactly $0$, and the others still add up to $1$. So in training, the model cannot read the token that it should predict. Models that do not have to predict the next token can work without this mask."
         }
       ]
     },
