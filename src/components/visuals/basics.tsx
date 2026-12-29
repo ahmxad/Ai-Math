@@ -352,8 +352,8 @@ function MatrixTable(props: {
 }) {
   const isEntry = (row: number, column: number) => row + 1 === props.row && column + 1 === props.column;
   const isTinted = (row: number, column: number) => !props.isResult && (row + 1 === props.row || column + 1 === props.column);
-  /** All columns are as wide as the longest name above them. */
-  const width = () => props.columnNames && `${Math.max(2, ...props.columnNames.map(name => name.replaceAll('$', '').length * 0.5 + 0.6))}em`;
+  /** All columns are as wide as the longest name above them. Many columns are narrower, so that they fit a phone. */
+  const width = () => props.columnNames && `${Math.max(props.columnNames.length > 6 ? 1.6 : props.isBeside ? 2.25 : 2, ...props.columnNames.map(name => name.replace(/\\[a-z]+/gi, 'm').replace(/[$_^]/g, '').length * 0.5 + 0.6))}em`;
   const numbers = () => (
     <div class={['matrix-brackets grid gap-y-1 py-1', props.isDense ? 'px-0.5' : 'px-1.5']}>
       <For each={props.rows}>
@@ -365,7 +365,7 @@ function MatrixTable(props: {
                   class={[
                     'grid h-8 place-items-center font-(family-name:--font-tick) tabular-nums',
                     props.isDense ? 'min-w-10 border-2' : 'border-3',
-                    props.isDense ? '' : props.isBeside ? 'min-w-10 px-0.5' : 'min-w-8 px-0.5',
+                    props.isDense ? '' : props.columnNames ? 'px-0.5' : props.isBeside ? 'min-w-10 px-0.5' : 'min-w-8 px-0.5',
                     isEntry(row(), column()) ? 'rounded-full border-ball font-semibold' : 'border-transparent',
                     { 'bg-primary-soft': isTinted(row(), column()) },
                   ]}
@@ -407,7 +407,7 @@ function MatrixTable(props: {
           <div class="col-start-1 grid gap-y-1 text-end text-muted">
             <For each={props.rowNames}>
               {name => (
-                <span class="grid h-8 items-center">
+                <span class="grid h-8 items-center [&_.katex]:whitespace-nowrap">
                   <RichText text={name} />
                 </span>
               )}
