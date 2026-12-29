@@ -4,7 +4,7 @@
   "nodeId": "node.missing-lines",
   "metadata": {
     "title": "Missing steps in derivations",
-    "summary": "What to write between two lines of a paper.",
+    "summary": "Papers often leave out steps of a derivation, and with a few rules you can write them yourself.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.missing-lines-1",
-      "statement": "Find the rule that leads from one line to the next"
+      "statement": "Name the rule that leads from one line to the next"
     },
     {
       "id": "objective.missing-lines-2",
-      "statement": "Say which parts may be left out when the best $\\theta$ is searched"
+      "statement": "Find the parts that do not change the best $\\theta$"
     },
     {
       "id": "objective.missing-lines-3",
-      "statement": "Test a line with small numbers"
+      "statement": "Test a line with numbers"
     }
   ],
   "introducesSymbolId": null,
@@ -30,6 +30,7 @@
     "symbol.attention-result",
     "symbol.brackets",
     "symbol.distribution",
+    "symbol.dot",
     "symbol.e",
     "symbol.equals",
     "symbol.fraction-bar",
@@ -42,9 +43,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Following a paper",
-      "explanation": "Papers about new losses often have five lines in the text and fifty at the end, in the appendix.",
-      "example": "When a jump is too large, look there: the missing lines often stand in the appendix."
+      "title": "Derivations in the appendix",
+      "explanation": "The main text of a paper often shows only a few lines of a derivation. The complete one is then at the end of the paper, in the appendix.",
+      "example": "If you cannot follow a step in the main text, search for the same equation in the appendix."
     }
   ],
   "bookSectionIds": [
@@ -54,10 +55,10 @@
     {
       "id": "step.jump",
       "type": "story",
-      "prompt": "A jump",
+      "prompt": "Lines that are left out",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: negative log of a over b equals log of b minus log of a.",
+        "altText": "Two lines. The first one: negative log of a over b. The second one: equals log of b minus log of a.",
         "interactive": false,
         "lines": [
           {
@@ -69,21 +70,21 @@
         ]
       },
       "body": [
-        "Papers skip lines. The author thinks: “everybody sees this”. Then you sit there and do not see it.",
-        "A jump like this mostly hides one or two rules that you know. Your work is to write the missing line. Nobody is too good for that: authors do it on paper too."
+        "The steps that lead from one equation to another are called a **derivation**. Papers often leave out lines that the authors find clear. Here, too, a line is missing between the two.",
+        "Such a gap usually hides one or two rules that you know. So take a pen, and write the missing line yourself."
       ]
     },
     {
       "id": "step.rules",
       "type": "story",
-      "prompt": "The four usual rules",
+      "prompt": "Rules for logarithms",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with four rows of numbers for a = 2 and b = 3. log of 6 and log 2 plus log 3: 1.79, 1.79. log of two thirds and log 2 minus log 3: minus 0.41, minus 0.41.",
+        "altText": "A table for a = 2 and b = 3 with the left and the right side of two rules, rounded. Product: 1.79 and 1.79. Fraction: minus 0.41 and minus 0.41.",
         "interactive": false,
         "matrices": [
           {
-            "label": "left, right",
+            "label": "",
             "rows": [
               [
                 1.79,
@@ -93,20 +94,28 @@
                 -0.41,
                 -0.41
               ]
+            ],
+            "rowNames": [
+              "product",
+              "fraction"
+            ],
+            "columnNames": [
+              "left",
+              "right"
             ]
           }
         ]
       },
       "body": [
-        "First ask: what has changed? Then look for the rule. These come most often, for $a$ and $b$ above zero: $\\log(ab) = \\log a + \\log b$ and $\\log \\frac{a}{b} = \\log a - \\log b$. The table shows both sides for $a = 2$ and $b = 3$, rounded.",
-        "Two more: $\\log a^k = k \\log a$, and a fixed factor may move out of a sum.",
-        "So the missing line above is $-(\\log a - \\log b)$. The minus in front turns both signs."
+        "Ask what has changed from one line to the next, and look for the rule. For $a$ and $b$ above $0$, these three are common:",
+        "$\\log(ab) = \\log a + \\log b$, $\\log \\frac{a}{b} = \\log a - \\log b$ and $\\log a^k = k \\log a$. The table shows both sides of the first two for $a = 2$ and $b = 3$.",
+        "So the missing line is $-(\\log a - \\log b)$, and the minus in front changes both signs."
       ]
     },
     {
       "id": "step.derive",
       "type": "tap-build",
-      "prompt": "Softmax gives the chance $p = \\frac{e^s}{Z}$, where $Z$ is the sum of all powers. Build the way from the surprise to the short form.",
+      "prompt": "Softmax gives the probability $p = \\frac{e^s}{Z}$, where $Z$ is the sum of all powers. Build the derivation from the surprise to its short form. One line is wrong.",
       "visual": {
         "kind": "equation",
         "altText": "The formula: p equals e to the power of s over Z.",
@@ -150,8 +159,7 @@
             "wrong"
           ],
           "feedback": {
-            "explanation": "The minus in front turns the sign of $\\log Z$ too.",
-            "misconception": "You may have used the minus only once.",
+            "explanation": "The minus in front of the brackets changes both signs, also the one of $\\log Z$.",
             "hint": "What is $-(5 - 2)$?"
           }
         },
@@ -162,9 +170,8 @@
             "split"
           ],
           "feedback": {
-            "explanation": "The brackets must be there before they are opened.",
-            "misconception": "You may have changed the last two lines around.",
-            "hint": "Which line still has a bracket?"
+            "explanation": "The line with the brackets comes before the line in which they are gone.",
+            "hint": "Which line do you get from the rule for a fraction?"
           }
         },
         {
@@ -174,49 +181,33 @@
             "start"
           ],
           "feedback": {
-            "explanation": "This is the way back.",
-            "misconception": "You may have started with the shortest line.",
-            "hint": "Which line is the surprise of the chance?"
+            "explanation": "Here the derivation goes from the short form back to the surprise.",
+            "hint": "Which line is the surprise of $p$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the way.",
-        "misconception": "One of the pieces is wrong and stays over.",
-        "hint": "Start with the surprise. Then split the fraction. Then expand the product."
+        "explanation": "In this order, the lines do not follow from each other.",
+        "hint": "Start with the surprise, $-\\log p$. Which line is this?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks for the order of the lines. Nothing is calculated."
       },
-      "whyCorrect": "The logarithm of a fraction is a difference, and $\\log e^s$ is $s$. The minus turns both signs."
+      "whyCorrect": "The logarithm of a fraction is a difference, and $\\log e^s = s$. The minus in front changes both signs: $-(s - \\log Z) = -s + \\log Z$."
     },
     {
       "id": "step.which-rule",
       "type": "mcq",
-      "prompt": "A paper goes from $\\log(p q^2)$ to $\\log p + 2 \\log q$ in one jump. Which rules are hidden there?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: log of, open bracket, p q squared, close bracket equals log of p plus 2 log of q.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "\\log(p q^2)"
-          },
-          {
-            "latex": "= \\log p + 2 \\log q"
-          }
-        ]
-      },
+      "prompt": "A paper goes directly from $\\log(p q^2)$ to $\\log p + 2 \\log q$. Which rules does it leave out?",
       "choices": [
         {
           "id": "sum",
-          "label": "The logarithm of a sum",
+          "label": "The logarithm of a sum, then of a power",
           "correct": false,
           "feedback": {
             "explanation": "There is no sum inside the logarithm.",
-            "misconception": "You may have looked at the plus sign on the right.",
-            "hint": "What stands between $p$ and $q^2$?"
+            "hint": "What do you calculate with $p$ and $q^2$?"
           }
         },
         {
@@ -224,9 +215,8 @@
           "label": "Only the logarithm of a product",
           "correct": false,
           "feedback": {
-            "explanation": "That gives $\\log p + \\log q^2$. The $2$ still has to come down.",
-            "misconception": "You may have stopped after the first rule.",
-            "hint": "How does the $2$ get in front?"
+            "explanation": "This rule alone gives $\\log p + \\log q^2$.",
+            "hint": "How does the $2$ get in front of the logarithm?"
           }
         },
         {
@@ -236,12 +226,11 @@
         },
         {
           "id": "exp",
-          "label": "The logarithm takes a power of $e$ away, then a product",
+          "label": "Only the logarithm of a power",
           "correct": false,
           "feedback": {
-            "explanation": "There is no $e$ in this line.",
-            "misconception": "You may have thought of the example before.",
-            "hint": "What stands between $p$ and $q^2$?"
+            "explanation": "The exponent $2$ belongs only to $q$, so $p$ and $q^2$ must be separated first.",
+            "hint": "What do you calculate with $p$ and $q^2$?"
           }
         }
       ],
@@ -249,53 +238,121 @@
         "kind": "conceptual",
         "rationale": "The question asks for the names of rules. Nothing is calculated."
       },
-      "whyCorrect": "The missing line is $\\log p + \\log q^2$."
+      "whyCorrect": "The rule for a product gives $\\log p + \\log q^2$. Then the rule for a power turns $\\log q^2$ into $2 \\log q$."
     },
     {
       "id": "step.constant",
       "type": "story",
-      "prompt": "What may be left out",
+      "prompt": "Parts that do not change the best $\\theta$",
       "visual": {
-        "kind": "equation",
-        "altText": "The formula: the arg min, over theta, of, open bracket, 3 L of theta plus 5, close bracket equals the arg min, over theta, of L of theta.",
+        "kind": "function-graph",
+        "altText": "Two curves for theta from minus 1 to 3. L of theta has its minimum at theta = 1, with the height 0. 3 L of theta plus 5 has its minimum at theta = 1 too, with the height 5.",
         "interactive": false,
-        "lines": [
+        "functions": [
           {
-            "latex": "\\argmin_\\theta \\left( 3 L(\\theta) + 5 \\right)"
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "t"
+                },
+                "right": {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 1
+                }
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            },
+            "label": "$L(\\theta)$"
           },
           {
-            "latex": "= \\argmin_\\theta L(\\theta)"
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    },
+                    {
+                      "op": "pow",
+                      "base": {
+                        "op": "sub",
+                        "left": {
+                          "op": "var",
+                          "name": "t"
+                        },
+                        "right": {
+                          "op": "rat",
+                          "num": 1,
+                          "den": 1
+                        }
+                      },
+                      "exponent": {
+                        "op": "rat",
+                        "num": 2,
+                        "den": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            },
+            "label": "$3L(\\theta) + 5$"
+          }
+        ],
+        "variable": "t",
+        "x": {
+          "min": -1,
+          "max": 3
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 5
           }
         ]
       },
       "body": [
-        "Papers also leave out parts that do not matter. A number that is added moves the whole valley up. The best $\\theta$ stays the same. The lowest place stays where it is.",
-        "The same is true for a fixed factor above zero. In papers you read “plus a constant”: a part without $\\theta$."
+        "Papers also leave out parts that do not change the result. Adding $5$ moves the graph of a loss up, but its minimum stays at the same $\\theta$. A constant factor above $0$, such as $3$, does not change this $\\theta$ either. So both functions have the same $\\argmin_\\theta$.",
+        "If a paper only searches for the best $\\theta$, it can leave out both numbers. For a part without $\\theta$, papers often write “const.”, which means a constant."
       ]
     },
     {
       "id": "step.drop",
       "type": "mcq",
-      "prompt": "A paper looks for the best $\\theta$ in $2(\\theta - 1)^2 + a^2 + 7$. Which part may it leave out?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: 2, open bracket, theta minus 1, close bracket squared plus a squared plus 7.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "2(\\theta - 1)^2 + a^2 + 7"
-          }
-        ]
-      },
+      "prompt": "A paper searches for the $\\theta$ that makes $2(\\theta - 1)^2 + a^2 + 7$ as small as possible. Which parts can it leave out?",
       "choices": [
         {
           "id": "seven",
           "label": "Only $7$",
           "correct": false,
           "feedback": {
-            "explanation": "$a^2$ has no $\\theta$ in it either.",
-            "misconception": "You may have thought that only numbers are constant.",
-            "hint": "Which parts change when $\\theta$ changes?"
+            "explanation": "There is one more part without $\\theta$.",
+            "hint": "Does $a^2$ change if $\\theta$ changes?"
           }
         },
         {
@@ -303,19 +360,17 @@
           "label": "$(\\theta - 1)^2$, because it can be $0$",
           "correct": false,
           "feedback": {
-            "explanation": "This is the only part that says where the best place is.",
-            "misconception": "You may have thought that zero means unimportant.",
-            "hint": "Which parts change when $\\theta$ changes?"
+            "explanation": "This is the only part with $\\theta$, so it decides which $\\theta$ is the best.",
+            "hint": "Which parts stay the same for every $\\theta$?"
           }
         },
         {
           "id": "none",
-          "label": "Nothing, or the result is wrong",
+          "label": "None, because the result would change",
           "correct": false,
           "feedback": {
-            "explanation": "The smallest value changes, but the best $\\theta$ does not.",
-            "misconception": "You may have thought of $\\min$ and not of $\\argmin$.",
-            "hint": "Which parts change when $\\theta$ changes?"
+            "explanation": "Some parts change the smallest value, but not the $\\theta$ where it is.",
+            "hint": "At which $\\theta$ is $(\\theta - 1)^2$ as small as possible?"
           }
         },
         {
@@ -328,19 +383,19 @@
         "kind": "conceptual",
         "rationale": "The question asks which part does not depend on theta. Nothing is calculated."
       },
-      "whyCorrect": "Neither $a^2$ nor $7$ changes with $\\theta$. The factor $2$ could go as well."
+      "whyCorrect": "$a^2$ and $7$ do not contain $\\theta$, so they only move the graph up. The best $\\theta$ is $1$ with or without them. The factor $2$ could be left out too."
     },
     {
       "id": "step.test",
       "type": "story",
-      "prompt": "Test a line with numbers",
+      "prompt": "Testing a line with numbers",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists for a = 2 and b = 3. Left side: 25. Right side: 13.",
+        "altText": "Two results for a = 2 and b = 3. Open bracket a plus b close bracket squared: 25. a squared plus b squared: 13.",
         "interactive": false,
         "matrices": [
           {
-            "label": "left",
+            "label": "$(a + b)^2$",
             "rows": [
               [
                 25
@@ -348,7 +403,7 @@
             ]
           },
           {
-            "label": "right",
+            "label": "$a^2 + b^2$",
             "rows": [
               [
                 13
@@ -358,24 +413,14 @@
         ]
       },
       "body": [
-        "Sometimes you do not find the rule. Then put in small numbers on both sides. Is $(a + b)^2$ the same as $a^2 + b^2$? Take $a = 2$ and $b = 3$: left $25$, right $13$. So it is not.",
-        "One case that does not fit is enough: the line is wrong. A case that fits is no proof, but it is a good sign. Take different numbers, such as $2$ and $3$. With $0$, with $1$ or with equal numbers, too much fits by chance."
+        "If you do not find the rule, substitute small numbers. Is $(a + b)^2$ the same as $a^2 + b^2$? For $a = 2$ and $b = 3$, the results are $25$ and $13$, so it is not.",
+        "One test can show that a line is wrong. If both sides are equal, the line may be right, but this is no proof. Avoid $0$, $1$ and equal numbers, because with these, even a wrong line often fits."
       ]
     },
     {
       "id": "step.square",
       "type": "mcq",
-      "prompt": "A paper replaces $(a + b)^2$ by something else. Which one is right? Test it with numbers.",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: open bracket, a plus b, close bracket squared.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "(a + b)^2"
-          }
-        ]
-      },
+      "prompt": "Which expression is equal to $(a + b)^2$ for all $a$ and $b$? Test with numbers.",
       "choices": [
         {
           "id": "two",
@@ -405,9 +450,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "For $a = 2$ and $b = 3$ this is $10$, and the left side is $25$.",
-            "misconception": "You may have read the square as “times $2$”.",
-            "hint": "What is $5^2$?"
+            "explanation": "For $a = 2$ and $b = 3$, this is $10$, but $(2 + 3)^2$ is $25$.",
+            "hint": "Which other expression gives $25$ for these numbers?"
           }
         },
         {
@@ -509,9 +553,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "For $a = 2$ and $b = 3$ this is $19$, and the left side is $25$.",
-            "misconception": "You may have left out one of the products.",
-            "hint": "Write $(a + b)(a + b)$. Which products do you get?"
+            "explanation": "For $a = 2$ and $b = 3$, this is $4 + 6 + 9 = 19$, but $(2 + 3)^2$ is $25$.",
+            "hint": "Expand $(a + b)(a + b)$. How often do you get $ab$?"
           }
         },
         {
@@ -548,9 +591,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "For $a = 2$ and $b = 3$ this is $36$, and the left side is $25$.",
-            "misconception": "You may have used the rule for a product.",
-            "hint": "Write $(a + b)(a + b)$. Which products do you get?"
+            "explanation": "For $a = 2$ and $b = 3$, this is $4 \\cdot 9 = 36$, but $(2 + 3)^2$ is $25$.",
+            "hint": "Expand $(a + b)(a + b)$. Which products do you get?"
           }
         }
       ],
@@ -628,12 +670,12 @@
           }
         }
       },
-      "whyCorrect": "For $a = 2$ and $b = 3$: $4 + 12 + 9 = 25$. $(a + b)(a + b)$ gives $a^2$, $ab$, $ba$ and $b^2$."
+      "whyCorrect": "If you expand $(a + b)(a + b)$, you get $a^2 + ab + ba + b^2$, and $ab + ba$ is $2ab$. For $a = 2$ and $b = 3$, this is $4 + 12 + 9 = 25$."
     },
     {
       "id": "step.error",
       "type": "spot-error",
-      "prompt": "Somebody filled in the missing lines. $p$ and $q$ are chances above zero. Which row is wrong?",
+      "prompt": "Someone wrote the missing lines of a derivation. $p$ and $q$ are probabilities above $0$. Which row contains the mistake?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: L equals negative log of, open bracket, p q, close bracket.",
@@ -698,9 +740,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. A product becomes a sum.",
-            "misconception": "You may have expected a product of logarithms.",
-            "hint": "What does the logarithm do with a product?"
+            "explanation": "This row is correct. The logarithm of a product is a sum.",
+            "hint": "Check the signs in the other two rows."
           }
         },
         {
@@ -848,16 +889,15 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. $\\log 1$ is $0$, so only $-\\log p$ is left.",
-            "misconception": "You may have thought that a minus cannot become a fraction.",
-            "hint": "What is $\\log 1 - \\log p$?"
+            "explanation": "This row is correct. $\\log \\frac{1}{p}$ is $\\log 1 - \\log p$, and $\\log 1 = 0$.",
+            "hint": "Check the signs in the other two rows."
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "The minus in front of the bracket turns both signs, also the one of $\\log q$."
+      "whyCorrect": "The minus in front of the brackets changes both signs, so $\\log q$ gets a minus too."
     }
   ]
 }

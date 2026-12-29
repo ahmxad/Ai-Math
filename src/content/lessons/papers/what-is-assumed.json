@@ -4,7 +4,7 @@
   "nodeId": "node.what-is-assumed",
   "metadata": {
     "title": "Assumptions",
-    "summary": "A formula is only as true as its conditions.",
+    "summary": "A result in a paper is only true under certain conditions, and a few phrases show you where they are.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.what-is-assumed-1",
-      "statement": "Find the sentence that says what is assumed"
+      "statement": "Understand the phrases that state an assumption"
     },
     {
       "id": "objective.what-is-assumed-2",
-      "statement": "Say what “independent” allows"
+      "statement": "Calculate with and without independence"
     },
     {
       "id": "objective.what-is-assumed-3",
-      "statement": "Ask if the assumption fits the case"
+      "statement": "Decide whether an assumption fits the data"
     }
   ],
   "introducesSymbolId": null,
@@ -35,6 +35,7 @@
     "symbol.example-number",
     "symbol.index",
     "symbol.key-size",
+    "symbol.plus",
     "symbol.power",
     "symbol.product",
     "symbol.root",
@@ -43,9 +44,9 @@
   ],
   "aiApplications": [
     {
-      "title": "When a model meets new data",
-      "explanation": "Most promises about a model hold for data like the data in training.",
-      "example": "A program that finds illnesses in pictures from one hospital can be much worse in another one, with another machine."
+      "title": "Models and new data",
+      "explanation": "Most results about a model are only true for data that is similar to its training data.",
+      "example": "A model that finds illnesses in X-ray images from one hospital can be much worse in another hospital, where the images come from a different machine."
     }
   ],
   "bookSectionIds": [
@@ -55,92 +56,76 @@
     {
       "id": "step.condition",
       "type": "story",
-      "prompt": "A rule with a condition",
+      "prompt": "A result that needs a condition",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two independent things, each with the chance 0.5. Both together: 0.25.",
+        "kind": "equation",
+        "altText": "The formula: 0.5 times 0.5 equals 0.25. 0.5 is the probability of heads for one coin, and 0.25 is the probability that both coins show heads.",
         "interactive": false,
-        "matrices": [
+        "lines": [
           {
-            "label": "chances",
-            "rows": [
-              [
-                0.5,
-                0.5
-              ]
-            ]
+            "latex": "0.5 \\cdot 0.5 = 0.25"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "0.5",
+            "meaning": "the probability of heads for one coin"
           },
           {
-            "label": "both",
-            "rows": [
-              [
-                0.25
-              ]
-            ]
+            "latex": "0.25",
+            "meaning": "the probability that both coins show heads"
           }
         ]
       },
       "body": [
-        "You know a rule with a condition: the chances of two things may be multiplied if they are independent. Without the condition, the result can be wrong.",
-        "Papers write such conditions down. They start with “we assume that” or “suppose that”. To assume means: to take as true, without showing it."
+        "If two events are independent, you can multiply their probabilities. So two coins both show heads with the probability $0.5 \\cdot 0.5 = 0.25$.",
+        "Without independence, this product can be wrong. Something that must hold so that a result is true is called an **assumption**.",
+        "Papers introduce their assumptions with phrases such as “we assume that” or “suppose that”."
       ]
     },
     {
       "id": "step.words",
       "type": "story",
-      "prompt": "Words to look for",
+      "prompt": "Common assumptions",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
+        "kind": "equation",
+        "altText": "The formula: x number 1, and so on, x number n are sampled from p, i.i.d.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
+        "lines": [
+          {
+            "latex": "x^{(1)}, \\dots, x^{(n)} \\sim p \\quad \\text{i.i.d.}"
+          }
+        ]
       },
       "body": [
-        "“Independent”: knowing one number says nothing about the others.",
-        "“From the same distribution”: all numbers were drawn in the same way. Both together are written i.i.d.: independent and identically distributed.",
-        "“For large $n$”: the statement gets better the larger $n$ is. For a small $n$ it can be far off."
+        "“Independent” means that one number says nothing about the others. “Identically distributed” means that all of them are sampled from the same distribution. For both together, papers write i.i.d., as in the picture.",
+        "Another common phrase is “for large $n$”. Such a result becomes more exact as $n$ grows, and for a small $n$, it can be far off."
       ]
     },
     {
       "id": "step.match",
       "type": "match-pairs",
-      "prompt": "Match each phrase with what it says.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Match each phrase with its meaning.",
       "pairs": [
         {
           "id": "independent",
           "left": "“the entries are independent”",
-          "right": "one entry tells nothing about another"
+          "right": "one entry says nothing about another"
         },
         {
           "id": "same",
           "left": "“identically distributed”",
-          "right": "all are drawn in the same way"
+          "right": "all come from the same distribution"
         },
         {
           "id": "large",
           "left": "“for large $n$”",
-          "right": "for a small $n$ it may be wrong"
+          "right": "for a small $n$, it may be wrong"
         },
         {
           "id": "assume",
           "left": "“we assume that …”",
-          "right": "taken as true, not shown"
+          "right": "the result needs this condition"
         }
       ],
       "mistakes": [
@@ -148,36 +133,33 @@
           "leftPairId": "independent",
           "rightPairId": "same",
           "feedback": {
-            "explanation": "Two dice can be the same kind and still be glued together.",
-            "misconception": "You may have thought that both words mean the same.",
-            "hint": "Which phrase is about knowing one number and guessing another?"
+            "explanation": "The results of two events can have the same distribution and still depend on each other.",
+            "hint": "Which phrase is about one entry and another one?"
           }
         },
         {
           "leftPairId": "large",
           "rightPairId": "assume",
           "feedback": {
-            "explanation": "“For large $n$” says when a statement is good.",
-            "misconception": "You may have looked for any condition.",
-            "hint": "Which phrase has the word “assume” in it?"
+            "explanation": "“For large $n$” says for which $n$ a result is close to the truth.",
+            "hint": "Which phrase introduces a condition?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "Two of the phrases often come together, but say different things.",
-        "hint": "What does i.i.d. stand for? Take its two halves apart."
+        "explanation": "At least one of the pairs does not fit.",
+        "hint": "What do the two halves of “independent and identically distributed” mean?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks what phrases mean. Nothing is calculated."
       },
-      "whyCorrect": "“Independent” is about what one number tells about another one. “Identically distributed” is about how each one is drawn."
+      "whyCorrect": "“Independent” is about what one entry says about another. “Identically distributed” is about the distribution that each entry comes from."
     },
     {
       "id": "step.attention",
       "type": "story",
-      "prompt": "An assumption that you know",
+      "prompt": "The assumption behind $\\sqrt{d_k}$",
       "visual": {
         "kind": "equation",
         "altText": "The formula: q dot k equals the sum from i equals 1 to d sub k of q sub i k sub i.",
@@ -189,24 +171,14 @@
         ]
       },
       "body": [
-        "Why does attention divide by $\\sqrt{d_k}$? The paper gives the reason in a footnote, with an assumption: the entries of $q$ and $k$ are independent, with mean $0$ and variance $1$.",
-        "Then one can show that each product $q_i k_i$ has the variance $1$ too. Variances of independent numbers add up, so the sum of $d_k$ products has the variance $d_k$. So the usual distance from the mean is $\\sqrt{d_k}$."
+        "Attention divides each score by $\\sqrt{d_k}$. The paper gives the reason in a footnote, with an assumption: the entries of $q$ and $k$ are independent, with the mean $0$ and the variance $1$.",
+        "Then each product $q_i k_i$ also has the variance $1$. The variances of independent numbers add up, so a score has the variance $d_k$ and the standard deviation $\\sqrt{d_k}$."
       ]
     },
     {
       "id": "step.spread",
       "type": "fill-number",
-      "prompt": "Take the same assumption with $d_k = 16$. What is the standard deviation of the score $q \\cdot k$?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: q dot k equals the sum from i equals 1 to d sub k of q sub i k sub i.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "q \\cdot k = \\sum_{i=1}^{d_k} q_i k_i"
-          }
-        ]
-      },
+      "prompt": "The entries of $q$ and $k$ are independent, with the mean $0$ and the variance $1$. What is the standard deviation of the score $q \\cdot k$ for $d_k = 16$?",
       "answer": {
         "op": "rat",
         "num": 4,
@@ -221,8 +193,7 @@
           },
           "feedback": {
             "explanation": "$16$ is the variance.",
-            "misconception": "You may have forgotten the last step.",
-            "hint": "How do you get from the variance to the standard deviation?"
+            "hint": "How do you get the standard deviation from the variance?"
           }
         },
         {
@@ -232,9 +203,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $16^2$.",
-            "misconception": "You may have squared and not taken the root.",
-            "hint": "The variance is $16$. How do you get from it to the standard deviation?"
+            "explanation": "$256$ is $16^2$, the square of the variance.",
+            "hint": "The standard deviation is the root of the variance. What is $\\sqrt{16}$?"
           }
         },
         {
@@ -244,16 +214,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ belongs to one single product.",
-            "misconception": "You may have forgotten that many products are added.",
-            "hint": "How many products are added? Their variances add up. Take the root at the end."
+            "explanation": "$1$ is the standard deviation of a single product.",
+            "hint": "How many products are added in a score?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the standard deviation.",
-        "misconception": "You may have mixed up variance and standard deviation.",
-        "hint": "Variances of independent numbers add up. Then take the root."
+        "explanation": "This is not the standard deviation of the score.",
+        "hint": "Each of the $16$ products has the variance $1$. What is the variance of their sum?"
       },
       "check": {
         "kind": "numeric",
@@ -281,22 +249,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$16$ products with the variance $1$ have the variance $16$, and its root is $4$."
+      "whyCorrect": "The variances of the $16$ products add up to $16$. The standard deviation is $\\sqrt{16} = 4$."
     },
     {
       "id": "step.trained",
       "type": "mcq",
-      "prompt": "After training, the entries of $q$ and $k$ are no longer independent. What does this mean for the statement “the variance is $d_k$”?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: q dot k equals the sum from i equals 1 to d sub k of q sub i k sub i.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "q \\cdot k = \\sum_{i=1}^{d_k} q_i k_i"
-          }
-        ]
-      },
+      "prompt": "After training, the entries of $q$ and $k$ are no longer independent. What does this mean for the statement “the variance of a score is $d_k$”?",
       "choices": [
         {
           "id": "right",
@@ -308,29 +266,26 @@
           "label": "It stays true, because the paper has shown it.",
           "correct": false,
           "feedback": {
-            "explanation": "It was shown for independent entries.",
-            "misconception": "You may have forgotten the condition.",
-            "hint": "What was assumed, and does it still hold?"
+            "explanation": "The paper has shown it only for independent entries.",
+            "hint": "Which condition does the result need?"
           }
         },
         {
           "id": "useless",
-          "label": "The root must be left out from now on.",
+          "label": "The division by $\\sqrt{d_k}$ is wrong from now on.",
           "correct": false,
           "feedback": {
-            "explanation": "Attention only needs scores that are not too large, and the root still helps.",
-            "misconception": "You may have mixed up a reason and a rule.",
-            "hint": "Is the formula wrong, or the reason less exact?"
+            "explanation": "The division keeps the scores from becoming too large, and this can also help without the assumption.",
+            "hint": "What do you know about a result if its condition does not hold?"
           }
         },
         {
           "id": "zero",
-          "label": "The variance is smaller than $d_k$ now.",
+          "label": "The variance is now smaller than $d_k$.",
           "correct": false,
           "feedback": {
-            "explanation": "It could also be larger.",
-            "misconception": "You may have thought that a missing condition always makes things smaller.",
-            "hint": "What do you know when a condition is missing?"
+            "explanation": "It can be smaller, but it can also be larger.",
+            "hint": "What do you know about a result if its condition does not hold?"
           }
         }
       ],
@@ -338,7 +293,7 @@
         "kind": "conceptual",
         "rationale": "The question asks what follows when a condition is missing. Nothing is calculated."
       },
-      "whyCorrect": "The paper used the condition to show the statement. Without it, the variance can be smaller or larger than $d_k$. Dividing by the root still helps in practice."
+      "whyCorrect": "The result needs independent entries. Without this assumption, the variance can be $d_k$, but also smaller or larger. In practice, the division still helps."
     },
     {
       "id": "step.where",
@@ -359,25 +314,14 @@
       },
       "body": [
         "What is assumed? Which line needs it? Does it hold in my case?",
-        "The line above says: the chance of all $n$ examples together is the product of the single chances. It needs independent examples, all drawn from the same $p$.",
-        "For photos of different cats that is fine. For the pictures of one film it is not: each one looks almost like the one before."
+        "Here, the probability of all $n$ examples is the product of their probabilities. This line needs examples that are independent and sampled from the same $p$.",
+        "For photos of different cats, this can be true. For the images of one film, it is not, because each image is almost the same as the one before."
       ]
     },
     {
       "id": "step.rain",
       "type": "fill-number",
-      "prompt": "Rain today has the chance $0.5$. After a rainy day, rain has the chance $0.8$. What is the chance of rain today and tomorrow?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
+      "prompt": "The probability of rain today is $0.5$. If it rains today, the probability of rain tomorrow is $0.8$. What is the probability that it rains on both days?",
       "answer": {
         "op": "rat",
         "num": 2,
@@ -392,9 +336,8 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "That would be right for independent days.",
-            "misconception": "You may have multiplied $0.5$ by itself.",
-            "hint": "What is the chance of rain tomorrow, when it rains today? Multiply it by the chance for today."
+            "explanation": "$0.25$ is $0.5 \\cdot 0.5$. This would only be right if rain today did not change the probability for tomorrow.",
+            "hint": "How likely is rain tomorrow if it rains today?"
           }
         },
         {
@@ -404,9 +347,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "That is the chance for tomorrow when today is known to be rainy.",
-            "misconception": "You may have forgotten today.",
-            "hint": "How likely is rain today?"
+            "explanation": "$0.8$ is the probability for tomorrow if it rains today.",
+            "hint": "How likely is it that it rains today?"
           }
         },
         {
@@ -416,16 +358,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "A chance is never above $1$.",
-            "misconception": "You may have added.",
-            "hint": "What does “and” ask for?"
+            "explanation": "$1.3$ is $0.5 + 0.8$, but a probability is never above $1$.",
+            "hint": "Which calculation do you need if both events must happen?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance of both.",
-        "misconception": "The two days are not independent.",
-        "hint": "Take the chance of today. Multiply it by the chance of tomorrow, given today."
+        "explanation": "This is not the probability of rain on both days.",
+        "hint": "Start with the probability for today. What do you multiply it by?"
       },
       "check": {
         "kind": "numeric",
@@ -458,15 +398,15 @@
           "den": 5
         }
       },
-      "whyCorrect": "$0.5 \\cdot 0.8$ is $0.4$. With the wrong assumption you would get $0.25$."
+      "whyCorrect": "$0.5 \\cdot 0.8 = 0.4$. The two days are not independent, because rain today makes rain tomorrow more likely."
     },
     {
       "id": "step.silent",
       "type": "story",
-      "prompt": "Assumptions without a word",
+      "prompt": "Assumptions that are not written down",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: x number i is drawn from p, i equals 1, and so on, n.",
+        "altText": "The formula: x number i is sampled from p, i equals 1, and so on, n.",
         "interactive": false,
         "lines": [
           {
@@ -475,44 +415,31 @@
         ]
       },
       "body": [
-        "Some conditions stand nowhere, because the authors find them normal. One is almost always there: the data in daily use comes from the same $p$ as the data in training.",
-        "A model that has only seen photos from the day may fail at night. No formula in the paper will warn you."
+        "Some assumptions are not in the text, because the authors find them normal. A very common one is that the model will later get data from the same $p$ as in training.",
+        "If this is not true, the model can be much worse than the paper says. For example, a model that has only seen photos taken by day may fail at night."
       ]
     },
     {
       "id": "step.which-data",
       "type": "mcq",
-      "prompt": "A paper says: “We assume that the entries of the list are independent.” For which list is this a bad assumption?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A paper says: “We assume that the entries of $x$ are independent.” For which data is this a bad assumption?",
       "choices": [
         {
           "id": "dice",
           "label": "The results of $100$ throws of a die",
           "correct": false,
           "feedback": {
-            "explanation": "One throw tells nothing about the next one.",
-            "misconception": "You may have looked for something with chance in it.",
-            "hint": "For which list can you guess an entry from the one before?"
+            "explanation": "The result of one throw says nothing about the next one.",
+            "hint": "For which data can you predict an entry from the one before?"
           }
         },
         {
           "id": "photos",
-          "label": "The numbers of legs of $100$ animals, drawn at random",
+          "label": "The numbers of legs of $100$ animals, chosen at random",
           "correct": false,
           "feedback": {
-            "explanation": "Each animal is drawn by itself.",
-            "misconception": "You may have thought of animals that live together.",
-            "hint": "For which list can you guess an entry from the one before?"
+            "explanation": "Each animal is chosen at random, so one number says nothing about the next one.",
+            "hint": "Which numbers hardly change from one entry to the next?"
           }
         },
         {
@@ -525,9 +452,8 @@
           "label": "The sides that $100$ thrown coins show",
           "correct": false,
           "feedback": {
-            "explanation": "One coin tells nothing about another one.",
-            "misconception": "You may have thought that all coins are alike.",
-            "hint": "For which list can you guess an entry from the one before?"
+            "explanation": "One coin says nothing about another one.",
+            "hint": "For which data can you predict an entry from the one before?"
           }
         }
       ],
@@ -535,7 +461,7 @@
         "kind": "conceptual",
         "rationale": "The question asks whether a condition fits. Nothing is calculated."
       },
-      "whyCorrect": "A second later, the temperature is almost the same. So one entry tells very much about the next one."
+      "whyCorrect": "After one second, the temperature is almost the same. So each entry says a lot about the next one, and the entries are not independent."
     }
   ]
 }
