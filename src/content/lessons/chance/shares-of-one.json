@@ -4,7 +4,7 @@
   "nodeId": "node.shares-of-one",
   "metadata": {
     "title": "Probability distributions",
-    "summary": "All chances together make exactly 1.",
+    "summary": "The probabilities of all possible outcomes add up to exactly 1.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,11 +13,11 @@
   "objectives": [
     {
       "id": "objective.shares-of-one-1",
-      "statement": "Say when a list of chances is a distribution"
+      "statement": "Say when a list of probabilities is a distribution"
     },
     {
       "id": "objective.shares-of-one-2",
-      "statement": "Find a missing chance"
+      "statement": "Find a missing probability"
     },
     {
       "id": "objective.shares-of-one-3",
@@ -40,9 +40,9 @@
   ],
   "aiApplications": [
     {
-      "title": "A share for every word",
-      "explanation": "The last part of a chatbot turns its scores into a distribution over all words on its list. No share is below $0$, and together they make $1$.",
-      "example": "A model with $50000$ words gives $50000$ shares for each new word of its answer."
+      "title": "One probability for every word",
+      "explanation": "A chatbot calculates a score for every word in its list. Its last calculation turns these scores into a distribution, so no probability is below $0$, and all of them add up to $1$.",
+      "example": "A model with $50000$ words in its list calculates $50000$ probabilities for each new word of its answer."
     }
   ],
   "bookSectionIds": [
@@ -52,7 +52,7 @@
     {
       "id": "step.cafe",
       "type": "story",
-      "prompt": "One drink for each guest",
+      "prompt": "All possible drinks",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
@@ -73,15 +73,15 @@
         ]
       },
       "body": [
-        "In a small café, each guest takes exactly one drink: tea, milk or juice. The bars show how likely each one is.",
-        "A guest surely takes one of the three. So the three chances share the whole $1$."
+        "In a small café, each guest takes exactly one drink: tea, milk or juice. The bars show the probability of each drink.",
+        "A guest certainly takes one of the three, so the three probabilities add up to $1$."
       ],
       "latex": "0.5 + 0.3 + 0.2 = 1"
     },
     {
       "id": "step.two-rules",
       "type": "story",
-      "prompt": "A distribution",
+      "prompt": "The two rules",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
@@ -102,14 +102,14 @@
         ]
       },
       "body": [
-        "Things that can happen are called outcomes. Here there are three, and exactly one of them happens.",
-        "A list with the chance of each outcome is called a distribution. It follows two rules. No chance is below $0$. All chances together make exactly $1$."
+        "There are three outcomes here, and exactly one of them happens. All outcomes together with their probabilities form a **distribution**.",
+        "It follows two rules. No probability is below $0$, and all of them add up to $1$."
       ]
     },
     {
       "id": "step.missing",
       "type": "fill-number",
-      "prompt": "The four chances form a distribution. What is the chance of “bus”?",
+      "prompt": "The four probabilities form a distribution. What is the probability of “bus”?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Four bars. Walk: 0.35. Bike: 0.25. Bus: a question mark and no bar. Car: 0.1.",
@@ -148,8 +148,7 @@
           },
           "feedback": {
             "explanation": "$0.7$ is the sum of the other three.",
-            "misconception": "You may have stopped too early.",
-            "hint": "How much is missing up to $1$?"
+            "hint": "What must all four probabilities add up to?"
           }
         },
         {
@@ -159,9 +158,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "With $0.4$ the sum is $1.1$.",
-            "misconception": "You may have left out the car.",
-            "hint": "Add up the three known chances. How much is missing up to $1$?"
+            "explanation": "If you leave out the car, you get $1 - 0.35 - 0.25 = 0.4$.",
+            "hint": "What is the sum of all three known probabilities?"
           }
         },
         {
@@ -171,16 +169,14 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "Four outcomes do not always have equal chances.",
-            "misconception": "You may have divided $1$ by $4$.",
-            "hint": "Add up the three known chances. How much is missing up to $1$?"
+            "explanation": "$0.25$ is $1$ divided by $4$. But these four outcomes are not equally likely.",
+            "hint": "What is the sum of the three known probabilities?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this number, the four chances do not make $1$.",
-        "misconception": "Hundredths are easy to add in the wrong place.",
-        "hint": "Add up the three known chances. How much is missing up to $1$?"
+        "explanation": "With this number, the four probabilities do not add up to $1$.",
+        "hint": "What is the sum of the three known probabilities?"
       },
       "check": {
         "kind": "numeric",
@@ -218,23 +214,12 @@
           "den": 10
         }
       },
-      "whyCorrect": "The other three make $0.35 + 0.25 + 0.1 = 0.7$. Up to $1$, $0.3$ is missing."
+      "whyCorrect": "The other three add up to $0.35 + 0.25 + 0.1 = 0.7$. So $1 - 0.7 = 0.3$ is left for the bus."
     },
     {
       "id": "step.which-list",
       "type": "mcq",
       "prompt": "Which list can be a distribution?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 1 to 2 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -1,
-          "max": 2
-        },
-        "tick": 1,
-        "marks": []
-      },
       "choices": [
         {
           "id": "over",
@@ -270,9 +255,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The sum is $1.1$.",
-            "misconception": "You may have looked only for numbers between $0$ and $1$.",
-            "hint": "Add up the three numbers."
+            "explanation": "The sum is $1.1$, not $1$.",
+            "hint": "Which of the other lists have the sum $1$?"
           }
         },
         {
@@ -309,9 +293,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The sum is $1$, but one number is below $0$.",
-            "misconception": "You may have checked only the sum.",
-            "hint": "Can something happen less often than never?"
+            "explanation": "The sum is $1$, but $-0.2$ is below $0$.",
+            "hint": "Which numbers can be a probability?"
           }
         },
         {
@@ -348,9 +331,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The sum is $0.9$.",
-            "misconception": "You may have thought that equal shares always fit.",
-            "hint": "Add up the three numbers."
+            "explanation": "The sum is $0.9$, not $1$.",
+            "hint": "Which of the other lists have the sum $1$?"
           }
         },
         {
@@ -428,12 +410,12 @@
           }
         }
       },
-      "whyCorrect": "No number is below $0$, and $0.7 + 0 + 0.3$ is $1$. A chance of $0$ is allowed: this outcome does not happen."
+      "whyCorrect": "No number is below $0$, and $0.7 + 0 + 0.3 = 1$. A probability of $0$ is allowed. It means that this outcome does not happen."
     },
     {
       "id": "step.small-p",
       "type": "story",
-      "prompt": "A small p",
+      "prompt": "The function p",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
@@ -454,16 +436,16 @@
         ]
       },
       "body": [
-        "The chance of one outcome is written with a small $p$. Read it aloud: p of milk equals zero point three.",
-        "In general it is $p(x)$. The $x$ stands for any of the outcomes, here for a drink. So $p$ is a function: an outcome goes in, its chance comes out.",
-        "Papers do not agree on small $p$ and large $P$. Here both mean a chance."
+        "The probability of a single outcome is often written with a small $p$. Read it aloud: p of milk equals zero point three.",
+        "In general, it is $p(x)$, where $x$ can be any outcome, here a drink. So $p$ is a function: an outcome goes in, and its probability comes out.",
+        "Papers use small $p$ and large $P$ in different ways. Here both give a probability."
       ],
       "latex": "p(\\text{milk}) = 0.3"
     },
     {
       "id": "step.sum",
       "type": "story",
-      "prompt": "The rule in one line",
+      "prompt": "The sum of all probabilities",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
@@ -484,15 +466,15 @@
         ]
       },
       "body": [
-        "You know the sign for a sum. With only $x$ below it, it means: take every outcome once.",
-        "So this line says: all chances of a distribution together make one. Read it aloud: the sum over x of p of x equals one."
+        "You know the sum sign. With only $x$ below it, the sum takes every outcome once: tea, milk and juice.",
+        "So this formula says that all probabilities of a distribution add up to $1$. Read it aloud: the sum over x of p of x equals one."
       ],
       "latex": "\\sum_x p(x) = 1"
     },
     {
       "id": "step.or",
       "type": "story",
-      "prompt": "One or the other",
+      "prompt": "One outcome or the other",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Tea: 0.5. Milk: 0.3. Juice: 0.2.",
@@ -513,15 +495,15 @@
         ]
       },
       "body": [
-        "How likely is it that a guest takes tea or juice? Add the two shares.",
-        "You may add because the outcomes exclude each other: nobody takes both. Rain and wind can come together. There, a sum would count the days with both twice."
+        "How likely is it that a guest takes tea or juice? Add the two probabilities.",
+        "This is right because nobody takes both. Rain and wind can come on the same day, so there a sum would count the days with both twice."
       ],
       "latex": "0.5 + 0.2 = 0.7"
     },
     {
       "id": "step.cat-or-fish",
       "type": "fill-number",
-      "prompt": "A program looks at a photo and names one animal. What is the chance that it says “cat” or “fish”?",
+      "prompt": "A program looks at a photo and names one animal. What is the probability that it says “cat” or “fish”?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Four bars. Dog: 0.35. Cat: 0.3. Bird: 0.2. Fish: 0.15.",
@@ -559,9 +541,8 @@
             "den": 1000
           },
           "feedback": {
-            "explanation": "$0.045$ is $0.3 \\cdot 0.15$.",
-            "misconception": "You may have multiplied.",
-            "hint": "The two outcomes are two shares of the same $1$."
+            "explanation": "$0.045$ is the product $0.3 \\cdot 0.15$.",
+            "hint": "Should “cat or fish” be more likely or less likely than “cat” alone?"
           }
         },
         {
@@ -571,8 +552,7 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.55$ is the chance of the other two.",
-            "misconception": "You may have added “dog” and “bird”.",
+            "explanation": "$0.55$ is the probability of “dog” or “bird”.",
             "hint": "Which two bars does the question name?"
           }
         },
@@ -583,16 +563,14 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.18$ is $0.15 + 0.03$.",
-            "misconception": "You may have put $0.3$ in the wrong place.",
-            "hint": "Write $0.3$ as $0.30$ first."
+            "explanation": "If you add $0.03$ instead of $0.3$, you get $0.18$.",
+            "hint": "How many hundredths are in $0.3$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the two shares together.",
-        "misconception": "Tenths and hundredths are easy to mix up.",
-        "hint": "Write $0.3$ as $0.30$. Then add."
+        "explanation": "This is not the sum of the two probabilities.",
+        "hint": "Write $0.3$ as $0.30$, and then add."
       },
       "check": {
         "kind": "numeric",
@@ -617,15 +595,15 @@
           "den": 100
         }
       },
-      "whyCorrect": "The program says only one animal, so the shares are added: $0.30 + 0.15 = 0.45$."
+      "whyCorrect": "The program names only one animal, so the probabilities are added: $0.30 + 0.15 = 0.45$."
     },
     {
       "id": "step.equal",
       "type": "story",
-      "prompt": "Equal shares",
+      "prompt": "Equal probabilities",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Four bars of the same length, each 0.25. They are labelled 1 to 4.",
+        "altText": "Four bars of the same length, labelled 1 to 4. Each one is 0.25.",
         "interactive": false,
         "outcomes": [
           {
@@ -647,26 +625,15 @@
         ]
       },
       "body": [
-        "Sometimes no outcome is more likely than another. Then every outcome gets the same share.",
-        "With $n$ outcomes, each has the chance $1$ divided by $n$. Here $n$ is $4$."
+        "Four cards show the numbers $1$ to $4$, and you take one without looking. Each card is equally likely, so each has a probability of $\\frac{1}{4} = 0.25$.",
+        "When all outcomes have the same probability, this is a **uniform distribution**. With $n$ outcomes, each probability is $1$ divided by $n$."
       ],
       "latex": "p(x) = \\frac{1}{n}"
     },
     {
       "id": "step.untrained",
       "type": "fill-number",
-      "prompt": "Say a model is not trained yet, and gives each of its $50$ words the same chance. What is $p(x)$ for each word?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Suppose a model without any training gives each of its $50$ words the same probability. What is $p(x)$ for each word?",
       "answer": {
         "op": "rat",
         "num": 2,
@@ -681,9 +648,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "With $0.5$ for each, two words would already make $1$.",
-            "misconception": "You may have written $50$ percent.",
-            "hint": "Share $1$ equally among $50$ words."
+            "explanation": "With $0.5$ for each word, two words would already add up to $1$.",
+            "hint": "What must all $50$ probabilities add up to?"
           }
         },
         {
@@ -694,8 +660,7 @@
           },
           "feedback": {
             "explanation": "$50 \\cdot 0.2$ is $10$, not $1$.",
-            "misconception": "You may have lost a zero.",
-            "hint": "How many hundredths does each of $50$ words get?"
+            "hint": "$1$ is $100$ hundredths. How many hundredths does each of the $50$ words get?"
           }
         },
         {
@@ -705,16 +670,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A chance is never above $1$.",
-            "misconception": "You may have written down the number of words.",
-            "hint": "Share $1$ equally among them."
+            "explanation": "$50$ is the number of words. A probability is never above $1$.",
+            "hint": "What must all $50$ probabilities add up to?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "Check it: $50$ times this number must be $1$.",
-        "misconception": "The place of the point is easy to miss.",
-        "hint": "$1$ is $100$ hundredths. Share them among $50$ words."
+        "explanation": "$50$ times this number is not $1$.",
+        "hint": "$1$ is $100$ hundredths. How many hundredths does each of the $50$ words get?"
       },
       "check": {
         "kind": "numeric",
@@ -737,12 +700,12 @@
           "den": 100
         }
       },
-      "whyCorrect": "$\\frac{1}{50}$ is $\\frac{2}{100}$, so $0.02$. Check it: $50 \\cdot 0.02 = 1$."
+      "whyCorrect": "Each word gets $\\frac{1}{50} = \\frac{2}{100} = 0.02$. Check: $50 \\cdot 0.02 = 1$."
     },
     {
       "id": "step.words",
       "type": "story",
-      "prompt": "One share for every word",
+      "prompt": "The distribution of a chatbot",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars for the word after “The sky is”. Blue: 0.7. Clear: 0.2. All other words together: 0.1.",
@@ -763,17 +726,17 @@
         ]
       },
       "body": [
-        "A chatbot has a list of many thousands of words and parts of words. Each gets a share of the same $1$. Most shares are tiny.",
-        "So if one share grows, the others together must shrink. Training moves the shares towards the words that really come."
+        "A chatbot has a list of many thousands of words and parts of words. Each of them gets a probability, and most of these numbers are tiny.",
+        "All of them add up to $1$. So if one of them rises, the others together must fall. Training raises the probabilities of words that really come next."
       ]
     },
     {
       "id": "step.must-fall",
       "type": "mcq",
-      "prompt": "Four words have the chances $0.3$, $0.3$, $0.2$ and $0.2$. Training raises the first one to $0.45$. What is now true for the other three?",
+      "prompt": "Four words have the probabilities $0.3$, $0.3$, $0.2$ and $0.2$. Training raises the first one to $0.45$. What is now true for the other three?",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Four bars before training: 0.3, 0.3, 0.2 and 0.2.",
+        "altText": "Four bars for the probabilities before training. Word 1: 0.3. Word 2: 0.3. Word 3: 0.2. Word 4: 0.2.",
         "interactive": false,
         "outcomes": [
           {
@@ -797,7 +760,7 @@
       "choices": [
         {
           "id": "same",
-          "label": "Together they still have $0.7$.",
+          "label": "Their sum is still $0.7$.",
           "value": {
             "op": "rat",
             "num": 7,
@@ -805,14 +768,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then all four would have $1.15$.",
-            "misconception": "You may have changed only the first word.",
-            "hint": "What must all four make together?"
+            "explanation": "Then the sum of all four would be $0.45 + 0.7 = 1.15$.",
+            "hint": "What must all four add up to?"
           }
         },
         {
           "id": "added",
-          "label": "Together they have $0.15$.",
+          "label": "Their sum is $0.15$.",
           "value": {
             "op": "rat",
             "num": 3,
@@ -820,14 +782,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$0.15$ is what the first word has gained.",
-            "misconception": "You may have stopped too early.",
-            "hint": "What must all four make together?"
+            "explanation": "$0.15$ is what the first word has gained, $0.45 - 0.3$.",
+            "hint": "What must all four add up to?"
           }
         },
         {
           "id": "each",
-          "label": "Each of them has $0.55$.",
+          "label": "Each of them is $0.55$.",
           "value": {
             "op": "mul",
             "args": [
@@ -845,14 +806,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Three times $0.55$ is more than $1$.",
-            "misconception": "You may have given the whole rest to each word.",
-            "hint": "The rest belongs to all three together."
+            "explanation": "Then these three alone would add up to $1.65$, which is more than $1$.",
+            "hint": "How much is left for all three together?"
           }
         },
         {
           "id": "right",
-          "label": "Together they have $0.55$.",
+          "label": "Their sum is $0.55$.",
           "value": {
             "op": "rat",
             "num": 11,
@@ -885,7 +845,7 @@
           }
         }
       },
-      "whyCorrect": "All four must make $1$. The first one has $0.45$, so $0.55$ is left for the other three together. How they share it is still open."
+      "whyCorrect": "All four must add up to $1$, and the first one is $0.45$. So $1 - 0.45 = 0.55$ is left for the other three together. We cannot say how they share it."
     }
   ]
 }

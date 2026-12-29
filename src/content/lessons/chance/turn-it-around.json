@@ -4,7 +4,7 @@
   "nodeId": "node.turn-it-around",
   "metadata": {
     "title": "Bayes’ rule",
-    "summary": "From “given spam” to “given the word”: Bayes’ rule.",
+    "summary": "With Bayes’ rule, you can find how likely an email is spam when it contains a certain word.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,11 +13,11 @@
   "objectives": [
     {
       "id": "objective.turn-it-around-1",
-      "statement": "Turn $P(B \\mid A)$ around to get $P(A \\mid B)$"
+      "statement": "Calculate $P(A \\mid B)$ from $P(B \\mid A)$"
     },
     {
       "id": "objective.turn-it-around-2",
-      "statement": "Say why you also need to know how common A is"
+      "statement": "Explain why you also need to know how common A is"
     },
     {
       "id": "objective.turn-it-around-3",
@@ -37,9 +37,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Sorting spam",
-      "explanation": "A filter counts words in emails that people have sorted. Bayes’ rule turns the counts into the chance that a new email is spam. Simple filters treat the words as independent inside spam, and inside good email. That is not quite true, but it often works well enough.",
-      "example": "If $8$ of $10$ spam emails and $12$ of $90$ good emails have the word “prize”, an email with this word is spam with the chance $0.4$."
+      "title": "Spam filters",
+      "explanation": "A filter counts words in emails that people have sorted, and Bayes’ rule turns the counts into the probability that a new email is spam. Simple filters treat the words as independent inside spam, and also inside good email. This is not quite true, but it often works well enough.",
+      "example": "If $8$ of $10$ spam emails and $12$ of $90$ good emails contain the word “prize”, an email with this word is spam with a probability of $0.4$."
     }
   ],
   "bookSectionIds": [
@@ -151,14 +151,14 @@
     {
       "id": "step.emails",
       "type": "story",
-      "prompt": "Is it spam?",
+      "prompt": "A word in spam emails",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for 100 emails. Row 1, spam, is marked: 8 with the word prize, 2 without it. Row 2, good emails: 12 with it, 78 without it.",
+        "altText": "A table that counts 100 emails. The row for spam is marked: 8 with the word “prize”, 2 without it. Row for good emails: 12 with it, 78 without it.",
         "interactive": false,
         "matrices": [
           {
-            "label": "prize, no prize",
+            "label": "emails",
             "rows": [
               [
                 8,
@@ -168,6 +168,14 @@
                 12,
                 78
               ]
+            ],
+            "rowNames": [
+              "spam",
+              "good"
+            ],
+            "columnNames": [
+              "prize",
+              "no prize"
             ]
           }
         ],
@@ -176,23 +184,23 @@
         }
       },
       "body": [
-        "Spam is email that nobody asked for. Here are $100$ emails, with made-up numbers. Row $1$ is spam, row $2$ is good email. Column $1$ counts the emails with the word “prize”, column $2$ the others.",
-        "Of the $10$ spam emails, $8$ have the word. So the chance of “prize”, given spam, is $0.8$.",
-        "Now a new email has the word “prize”. Is it spam with the chance $0.8$? What do you think?"
+        "Spam is email that nobody asked for. The table shows $100$ emails, with made-up numbers: how many are spam or good, and how many contain the word “prize”.",
+        "Of the $10$ spam emails, $8$ contain it. So the probability of “prize”, given spam, is $0.8$.",
+        "Now a new email contains “prize”. Is the probability that it is spam also $0.8$? Decide before you go on."
       ],
       "latex": "P(\\text{prize} \\mid \\text{spam}) = \\frac{8}{10}"
     },
     {
       "id": "step.other-group",
       "type": "story",
-      "prompt": "Now another group counts",
+      "prompt": "Only the emails with the word",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for 100 emails. Column 1, with the word prize, is marked: 8 spam emails and 12 good ones. Column 2, without it: 2 and 78.",
+        "altText": "A table that counts 100 emails. The column for the word “prize” is marked: 8 spam emails, 12 good ones. Column for emails without it: 2 spam, 78 good.",
         "interactive": false,
         "matrices": [
           {
-            "label": "prize, no prize",
+            "label": "emails",
             "rows": [
               [
                 8,
@@ -202,6 +210,14 @@
                 12,
                 78
               ]
+            ],
+            "rowNames": [
+              "spam",
+              "good"
+            ],
+            "columnNames": [
+              "prize",
+              "no prize"
             ]
           }
         ],
@@ -210,23 +226,23 @@
         }
       },
       "body": [
-        "We know that the word is there. So only column $1$ counts: $8 + 12 = 20$ emails. Only $8$ of them are spam.",
-        "If the new email is like these, its chance to be spam is $0.4$, not $0.8$.",
-        "Only a small part of the good emails has the word. But there are so many good emails that this part is $12$, more than the $8$."
+        "We know that the new email contains “prize”, so only this column counts. It has $8 + 12 = 20$ emails, and $8$ of them are spam.",
+        "If the new email is like these, the probability of spam is $0.4$, not $0.8$.",
+        "Only a small part of the good emails contains the word. But there are so many good emails that this part is $12$, more than the $8$."
       ],
       "latex": "P(\\text{spam} \\mid \\text{prize}) = \\frac{8}{20}"
     },
     {
       "id": "step.alarm",
       "type": "fill-number",
-      "prompt": "A test looks for an illness in $100$ people. Row $1$: ill. Row $2$: healthy. Column $1$: the test gives an alarm. Column $2$: no alarm. What is $P(\\text{ill} \\mid \\text{alarm})$?",
+      "prompt": "The table shows a test for an illness on $100$ people: who is ill, and for whom the test gave an alarm. What is $P(\\text{ill} \\mid \\text{alarm})$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for 100 people. Row 1, ill: 9 and 1. Row 2, healthy: 27 and 63.",
+        "altText": "A table that counts 100 people. Ill: 9 with an alarm, 1 without. Healthy: 27 with an alarm, 63 without.",
         "interactive": false,
         "matrices": [
           {
-            "label": "alarm, no alarm",
+            "label": "people",
             "rows": [
               [
                 9,
@@ -236,6 +252,14 @@
                 27,
                 63
               ]
+            ],
+            "rowNames": [
+              "ill",
+              "healthy"
+            ],
+            "columnNames": [
+              "alarm",
+              "no alarm"
             ]
           }
         ]
@@ -254,8 +278,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.9$ is $9$ out of the $10$ ill people.",
-            "misconception": "You may have mixed up the two sides of the line.",
+            "explanation": "$0.9$ is $9$ out of the $10$ ill people. This is $P(\\text{alarm} \\mid \\text{ill})$.",
             "hint": "What do we know here: the illness, or the alarm?"
           }
         },
@@ -267,7 +290,6 @@
           },
           "feedback": {
             "explanation": "$0.09$ is $9$ out of all $100$ people.",
-            "misconception": "You may have counted people without an alarm too.",
             "hint": "We know that there was an alarm. Which column counts?"
           }
         },
@@ -278,9 +300,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.36$ is the chance of an alarm.",
-            "misconception": "You may have found the right group, and stopped there.",
-            "hint": "How many people in this group are ill?"
+            "explanation": "$0.36$ is the probability of an alarm, for $36$ out of $100$ people.",
+            "hint": "How many of these $36$ people are ill?"
           }
         },
         {
@@ -291,15 +312,13 @@
           },
           "feedback": {
             "explanation": "$0.3$ is $27$ out of the $90$ healthy people.",
-            "misconception": "You may have looked at row $2$.",
             "hint": "We know that there was an alarm. Which column counts?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the share of ill people among the alarms.",
-        "misconception": "It is easy to look at the wrong group.",
-        "hint": "Only column $1$ counts. How many people are in it? How many of them are ill?"
+        "explanation": "This is not the probability of the illness, given an alarm.",
+        "hint": "Only the column for the alarm counts. How many people are in it?"
       },
       "check": {
         "kind": "numeric",
@@ -332,19 +351,19 @@
           "den": 100
         }
       },
-      "whyCorrect": "Only the alarms count: $9 + 27 = 36$ people. $9$ of them are ill, and $\\frac{9}{36}$ is $0.25$."
+      "whyCorrect": "Only the people with an alarm count, $9 + 27 = 36$. $9$ of them are ill, and $\\frac{9}{36} = 0.25$."
     },
     {
       "id": "step.two-ways",
       "type": "story",
-      "prompt": "Two ways to the same place",
+      "prompt": "Two ways to the same number",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78. The 8 at the top left is marked: spam, and with the word. Its row and its column are shaded.",
+        "altText": "A table that counts 100 emails. Spam: 8 with the word “prize”, 2 without it. Good emails: 12 with it, 78 without it. The 8 has a ring, because it is in the row for spam and in the column for “prize”.",
         "interactive": false,
         "matrices": [
           {
-            "label": "prize, no prize",
+            "label": "emails",
             "rows": [
               [
                 8,
@@ -354,6 +373,14 @@
                 12,
                 78
               ]
+            ],
+            "rowNames": [
+              "spam",
+              "good"
+            ],
+            "columnNames": [
+              "prize",
+              "no prize"
             ]
           }
         ],
@@ -363,9 +390,9 @@
         }
       },
       "body": [
-        "Often there is no table, only chances. The rule for “both” helps. You can begin with A, or with B. Each of them must be able to happen.",
-        "Say A is spam, and B is the word. $10$ of $100$ emails are spam: $0.1$. The word is in $20$ of $100$: $0.2$. Begin with A: $0.1 \\cdot 0.8 = 0.08$. Begin with B: $0.2 \\cdot 0.4 = 0.08$. Both lead to the same $8$ emails.",
-        "With letters: $P(A) \\cdot P(B \\mid A)$ is the same number as $P(B) \\cdot P(A \\mid B)$."
+        "Often there is no table, only probabilities. For “both”, we can start with A or with B, if each of them can happen.",
+        "Let A be spam and B the word “prize”. The probability of spam is $0.1$, so A first gives $0.1 \\cdot 0.8 = 0.08$. The probability of the word is $0.2$, so B first gives $0.2 \\cdot 0.4 = 0.08$. These are the same $8$ emails.",
+        "So $P(A) \\cdot P(B \\mid A)$ equals $P(B) \\cdot P(A \\mid B)$."
       ],
       "latex": "0.1 \\cdot 0.8 = 0.2 \\cdot 0.4"
     },
@@ -375,11 +402,11 @@
       "prompt": "Bayes’ rule",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78.",
+        "altText": "A table that counts 100 emails. Spam: 8 with the word “prize”, 2 without it. Good emails: 12 with it, 78 without it.",
         "interactive": false,
         "matrices": [
           {
-            "label": "prize, no prize",
+            "label": "emails",
             "rows": [
               [
                 8,
@@ -389,13 +416,21 @@
                 12,
                 78
               ]
+            ],
+            "rowNames": [
+              "spam",
+              "good"
+            ],
+            "columnNames": [
+              "prize",
+              "no prize"
             ]
           }
         ]
       },
       "body": [
-        "You know that $P(B) \\cdot P(A \\mid B)$ equals $P(A) \\cdot P(B \\mid A)$. Divide both by $P(B)$, which must not be zero. Now $P(A \\mid B)$ stands alone.",
-        "This is Bayes’ rule. It turns the two sides of the line around: from “B given A” to “A given B”.",
+        "In the last step, $P(B) \\cdot P(A \\mid B)$ was equal to $P(A) \\cdot P(B \\mid A)$. Divide both by $P(B)$, which must not be zero, and only $P(A \\mid B)$ is left on one side.",
+        "This is Bayes’ rule. It leads from “B given A” to “A given B”.",
         "Read it aloud: P of A given B equals P of A times P of B given A, over P of B."
       ],
       "latex": "P(A \\mid B) = \\frac{P(A) \\cdot P(B \\mid A)}{P(B)}"
@@ -403,10 +438,10 @@
     {
       "id": "step.before-after",
       "type": "story",
-      "prompt": "Before and after",
+      "prompt": "Before and after the word",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars for the chance of spam. Before you see the word: 0.1. After you see it: 0.4.",
+        "altText": "Two bars for the probability of spam. Before you know the word: 0.1. After you know it: 0.4.",
         "interactive": false,
         "outcomes": [
           {
@@ -420,15 +455,16 @@
         ]
       },
       "body": [
-        "Put in the numbers for the emails: $P(\\text{spam}) = 0.1$, $P(\\text{prize}) = 0.2$, and $P(\\text{prize} \\mid \\text{spam}) = 0.8$.",
-        "Before you read the email, the chance of spam was $0.1$. After you see the word, it is $0.4$. What you see can change the chance."
+        "Before you read the email, you know only how common spam is: $P(\\text{spam}) = 0.1$. A probability before we know anything new is called the **prior**.",
+        "Now you see the word. With $P(\\text{prize} \\mid \\text{spam}) = 0.8$ and $P(\\text{prize}) = 0.2$, Bayes’ rule gives $0.4$.",
+        "So the word makes spam more likely. But spam was rare before, so the probability is still below one half."
       ],
       "latex": "\\frac{0.1 \\cdot 0.8}{0.2} = 0.4"
     },
     {
       "id": "step.late",
       "type": "fill-number",
-      "prompt": "A train is late on some days: $P(\\text{late}) = 0.3$. When it is late, there is often snow: $P(\\text{snow} \\mid \\text{late}) = 0.5$. On all days together, $P(\\text{snow}) = 0.2$. Today there is snow. What is $P(\\text{late} \\mid \\text{snow})$?",
+      "prompt": "The probability that a train is late is $P(\\text{late}) = 0.3$. When it is late, there is often snow: $P(\\text{snow} \\mid \\text{late}) = 0.5$. On all days together, $P(\\text{snow}) = 0.2$. Today there is snow. What is $P(\\text{late} \\mid \\text{snow})$?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Late: 0.3. Snow, given late: 0.5. Snow: 0.2.",
@@ -462,9 +498,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.15$ is the chance of both: late, and snow.",
-            "misconception": "You may have stopped after multiplying.",
-            "hint": "We know that there is snow. By which chance do you still divide?"
+            "explanation": "$0.15$ is $0.3 \\cdot 0.5$, the probability of both: a late train and snow.",
+            "hint": "We know that there is snow. By which probability do you still divide?"
           }
         },
         {
@@ -474,8 +509,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.5$ is the chance of snow, given late.",
-            "misconception": "You may have mixed up the two sides of the line.",
+            "explanation": "$0.5$ is $P(\\text{snow} \\mid \\text{late})$, with the two sides of the line swapped.",
             "hint": "What do we know today: the snow, or the late train?"
           }
         },
@@ -486,9 +520,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.3$ is the chance of a late train on any day.",
-            "misconception": "You may have left out the snow.",
-            "hint": "What do we know today?"
+            "explanation": "$0.3$ is the prior, the probability of a late train before we know about the snow.",
+            "hint": "What does Bayes’ rule do with this number?"
           }
         },
         {
@@ -498,16 +531,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.1$ is $0.2 \\cdot 0.5$.",
-            "misconception": "You may have taken the wrong chance in front.",
-            "hint": "Which event do you want to know about? Its chance comes first."
+            "explanation": "$0.1$ is $0.2 \\cdot 0.5$. But the first factor belongs to the event that we ask about.",
+            "hint": "Let A be “late” and B be “snow”. Which number is $P(A)$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance of a late train, given snow.",
-        "misconception": "It is easy to put a number in the wrong place.",
-        "hint": "A is “late” and B is “snow”. Put the three numbers into Bayes’ rule."
+        "explanation": "This is not the probability of a late train, given snow.",
+        "hint": "Let A be “late” and B be “snow”. Which number is $P(B)$?"
       },
       "check": {
         "kind": "numeric",
@@ -548,12 +579,12 @@
           "den": 100
         }
       },
-      "whyCorrect": "$0.3 \\cdot 0.5$ is $0.15$: late, and snow. Divide by the chance of snow: $\\frac{0.15}{0.2} = \\frac{15}{20}$, and that is $0.75$."
+      "whyCorrect": "$0.3 \\cdot 0.5 = 0.15$ is the probability of both. Divide it by the probability of snow: $\\frac{0.15}{0.2} = \\frac{15}{20} = 0.75$."
     },
     {
       "id": "step.fever",
       "type": "spot-error",
-      "prompt": "$P(\\text{ill}) = 0.1$, $P(\\text{fever} \\mid \\text{ill}) = 0.6$ and $P(\\text{fever}) = 0.15$. Somebody works out three chances. Which row has the mistake?",
+      "prompt": "$P(\\text{ill}) = 0.1$, $P(\\text{fever} \\mid \\text{ill}) = 0.6$ and $P(\\text{fever}) = 0.15$. Someone calculates three probabilities. Which row contains the mistake?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Ill: 0.1. Fever, given ill: 0.6. Fever: 0.15.",
@@ -610,9 +641,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right: first ill, then fever given ill.",
-            "misconception": "You may have expected the chance $0.15$ here.",
-            "hint": "What do the two chances in this row say?"
+            "explanation": "This row is right. It starts with “ill” and multiplies by “fever”, given “ill”.",
+            "hint": "In the other two rows, what is written after the upright line?"
           }
         },
         {
@@ -743,16 +773,15 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right: $\\frac{0.06}{0.1}$ is $0.6$, as given.",
-            "misconception": "You may have thought that the fever must stand in the denominator.",
-            "hint": "What stands behind the upright line here? Its chance is the denominator."
+            "explanation": "This row is right, because $\\frac{0.06}{0.1}$ is $0.6$, as given in the question.",
+            "hint": "The denominator is the probability of what we know. Is this so in every row?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "We know that there is fever. So divide by the chance of fever, $0.15$. The result is $0.4$."
+      "whyCorrect": "In this row we know that there is fever, so the denominator is $P(\\text{fever}) = 0.15$. The result is $\\frac{0.06}{0.15} = 0.4$."
     },
     {
       "id": "step.filter",
@@ -760,11 +789,11 @@
       "prompt": "A simple spam filter",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for 100 emails. Row 1, spam: 8 with the word prize, 2 without it. Row 2, good emails: 12 and 78.",
+        "altText": "A table that counts 100 emails. Spam: 8 with the word “prize”, 2 without it. Good emails: 12 with it, 78 without it.",
         "interactive": false,
         "matrices": [
           {
-            "label": "prize, no prize",
+            "label": "emails",
             "rows": [
               [
                 8,
@@ -774,30 +803,28 @@
                 12,
                 78
               ]
+            ],
+            "rowNames": [
+              "spam",
+              "good"
+            ],
+            "columnNames": [
+              "prize",
+              "no prize"
             ]
           }
         ]
       },
       "body": [
-        "Many early spam filters worked with this rule. People had sorted many emails. The filter counted how often each word stands in spam, and how often in good email. It also counted how many of all emails were spam.",
-        "For a new email, it turned the chances around: from the words to the chance of spam. Many words together say more than one word."
+        "Many early spam filters used this rule. People had sorted many emails, and the filter counted how often each word was in spam and in good email, and how common spam was.",
+        "For a new email, it calculated the probability of spam, given its words. The probability after we have learned something new is called the **posterior**.",
+        "Many words together tell us more than a single one."
       ]
     },
     {
       "id": "step.marked",
       "type": "mcq",
-      "prompt": "A program looks for spam. It marks $9$ of $10$ spam emails. Now it has marked a new email. Which two facts do you still need to find the chance that it is spam?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A program looks for spam, and it marks $9$ of $10$ spam emails. Now it has marked a new email. Which two facts do you still need to find the probability that it is spam?",
       "choices": [
         {
           "id": "miss",
@@ -805,7 +832,6 @@
           "correct": false,
           "feedback": {
             "explanation": "You know the second fact already: $1$ of $10$ spam emails gets no mark.",
-            "misconception": "You may have looked only at the spam emails.",
             "hint": "Which other emails can get a mark?"
           }
         },
@@ -814,8 +840,7 @@
           "label": "How common spam is, and how many emails come each day",
           "correct": false,
           "feedback": {
-            "explanation": "The number of emails does not change the shares.",
-            "misconception": "You may have thought of a table with counts.",
+            "explanation": "With twice as many emails, all groups are twice as large, and the probabilities stay the same.",
             "hint": "Which other emails can get a mark?"
           }
         },
@@ -829,9 +854,8 @@
           "label": "How often spam gets no mark, and how often a good email does",
           "correct": false,
           "feedback": {
-            "explanation": "Both facts are about marks. Nothing says how many emails are spam at all.",
-            "misconception": "You may have forgotten that spam can be rare.",
-            "hint": "If only $1$ of $1000$ emails were spam, would that matter?"
+            "explanation": "Both facts are about marks. The prior is missing.",
+            "hint": "If only $1$ of $1000$ emails were spam, would that change the result?"
           }
         }
       ],
@@ -839,23 +863,12 @@
         "kind": "conceptual",
         "rationale": "The question asks which facts are missing. No number can be calculated."
       },
-      "whyCorrect": "All marked emails are of two kinds: marked spam and good emails marked by mistake. To compare the two kinds, you need how common spam is, and how often a good email gets a mark."
+      "whyCorrect": "A marked email is either spam or a good email that was marked by mistake. To compare these two groups, you need to know how common spam is, and how often a good email gets a mark."
     },
     {
       "id": "step.no-news",
       "type": "mcq",
-      "prompt": "A and B can both happen, and they are independent: $P(B \\mid A) = P(B)$. What does Bayes’ rule give for $P(A \\mid B)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Two events A and B are independent, and each of them can happen. So $P(B \\mid A) = P(B)$. What does Bayes’ rule give for $P(A \\mid B)$?",
       "choices": [
         {
           "id": "one",
@@ -867,9 +880,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then A would be sure as soon as B happens.",
-            "misconception": "You may have divided $P(B)$ by $P(B)$, and forgotten $P(A)$.",
-            "hint": "What still stands in front?"
+            "explanation": "Then A would be certain whenever B happens.",
+            "hint": "What is left of the numerator after you divide by $P(B)$?"
           }
         },
         {
@@ -890,9 +902,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$P(B)$ stands in the numerator and in the denominator, so it does not stay.",
-            "misconception": "You may have taken $P(A \\mid B)$ and $P(B \\mid A)$ for the same chance.",
-            "hint": "Put $P(B)$ in the place of $P(B \\mid A)$. What can you divide away?"
+            "explanation": "$P(B)$ is in the numerator and in the denominator, so it does not remain.",
+            "hint": "Write $P(B)$ in the place of $P(B \\mid A)$. What is left after you divide?"
           }
         },
         {
@@ -913,8 +924,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the chance of both together.",
-            "misconception": "You may have forgotten to divide.",
+            "explanation": "This is the probability that A and B both happen.",
             "hint": "What is the denominator in Bayes’ rule?"
           }
         }
@@ -953,7 +963,7 @@
           ]
         }
       },
-      "whyCorrect": "$P(B)$ stands in the numerator and in the denominator. It goes away, and $P(A)$ is left. B tells nothing about A."
+      "whyCorrect": "With $P(B)$ in the place of $P(B \\mid A)$, Bayes’ rule is $\\frac{P(A) \\cdot P(B)}{P(B)} = P(A)$. This fits, because B tells nothing about A."
     }
   ]
 }
