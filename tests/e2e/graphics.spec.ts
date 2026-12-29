@@ -59,7 +59,8 @@ test.describe('no WebGL', () => {
   });
 });
 
-test('the choice of graphics stays on the device', async ({ page }) => {
+test('the choice of graphics stays on the device', async ({ page, allowed }) => {
+  allowed.push(isWithoutChip, isRefused);
   await page.goto('/settings');
   await page.getByRole('radio', { name: /^Simple/ }).check();
   await page.reload();
