@@ -65,7 +65,7 @@ function questionLines(step: LessonStep): string[] {
         ({ id, label, min, max, step: size, initial }) =>
           `slider "${id}" (${label}): from ${evaluate(min)} to ${evaluate(max)} in steps of ${evaluate(size)}, starts at ${evaluate(initial)}`,
       );
-      return step.goal ? [...sliders, 'ANSWER: a number for each slider, such as {"value": 3}'] : [...sliders, '(Only to explore.)'];
+      return step.goal ? [...sliders, `ANSWER: a number for each slider, such as {"${step.parameters[0]!.id}": 3}`] : [...sliders, '(Only to explore.)'];
     }
   }
 }
