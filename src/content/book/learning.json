@@ -203,7 +203,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\operatorname{softmax}(s)_i = \\frac{e^{s_i}}{\\sum_j e^{s_j}}$. All results are above zero and make $1$ together. The order of the scores stays. Adding the same number to all scores changes nothing, so only differences count. With two scores, $x$ and $0$, the first chance is the sigmoid $\\sigma(x)$."
+          "text": "Softmax turns a list of scores into a distribution: $\\operatorname{softmax}(s)_i = \\frac{e^{s_i}}{\\sum_j e^{s_j}}$. All probabilities are above $0$ and add up to $1$, and the order of the scores stays the same. If you add the same number to all scores, nothing changes, so only the differences count. The numbers that go into softmax are called logits. For the two scores $x$ and $0$, the first probability is the sigmoid $\\sigma(x)$."
         }
       ]
     },
@@ -219,7 +219,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Multiplying all scores by a number above $1$ makes softmax sharper: the largest score gets more. $\\operatorname{softmax}(s / T)$ divides by the temperature $T$, a number above zero. $T$ below $1$ is sharper, $T$ above $1$ is flatter. Very large differences between the scores have the same effect as a very low temperature. That is why attention divides its scores before softmax, as you will see."
+          "text": "Before softmax, all scores can be divided by the temperature $T$, a positive number: $\\operatorname{softmax}(s / T)$. If $T$ is below $1$, the distribution becomes sharper, and the highest score gets more. If $T$ is above $1$, it becomes flatter. Doubling all scores is the same as $T = \\frac{1}{2}$, and it squares every power of $e$."
         }
       ]
     },
@@ -233,7 +233,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A one-hot list has a $1$ at the place of the right answer, and $0$ everywhere else. It is a distribution. $y \\cdot p$ is the chance that $p$ gives to the right answer. $p - y$ says how much each answer got too much or too little, and its entries make $0$ together. The right answer is also called the target or the label."
+          "text": "A one-hot vector $y$ has a $1$ for the right word and $0$ for all others, and it is a distribution. The dot product $y \\cdot p$ is the probability that the model gives to the target. The difference $p - y$ says how much each word got too much or too little, and its entries add up to $0$. Papers also call the target the label."
         }
       ]
     },
@@ -249,7 +249,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$H(y, p) = -\\sum_i y_i \\log p_i$. With a one-hot $y$ it is the surprise of the right answer: $-\\log$ of its chance. It is $0$ only if the right answer got the chance $1$. For a text, take the mean over all words. A model that gives $n$ answers the same chance has the loss $\\log n$. Some papers report the perplexity: $e$ to the power of the mean loss. In general $y$ can be any distribution, not only a one-hot list."
+          "text": "The cross-entropy is $H(y, p) = -\\sum_i y_i \\log p_i$. If $y$ is a one-hot vector, it is the surprise of the right word, minus the logarithm of its probability. It is $0$ only if this probability is $1$. The loss of a text is the mean over all its words. A model that gives $n$ words the same probability has the loss $\\log n$. Some papers give the perplexity, which is $e$ to the power of the mean loss. In general, $y$ can be any distribution."
         }
       ]
     },
@@ -263,7 +263,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "For softmax followed by the cross-entropy, the slope for each score is $\\frac{\\partial L}{\\partial s_i} = p_i - y_i$. It lies between $-1$ and $1$, and all slopes together make $0$. So the score of the right answer is pushed up, and the others are pushed down. The more wrong the model is, the larger the push."
+          "text": "For softmax followed by the cross-entropy, the slope of the loss for each logit is its probability minus its target: $\\frac{\\partial L}{\\partial s_i} = p_i - y_i$. It is always between $-1$ and $1$, and all slopes add up to $0$. An update makes the logit of the right word larger and all others smaller. The more wrong the model is, the larger are the slopes."
         }
       ]
     },
@@ -277,7 +277,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "This lesson mixes most of the level: loss, gradient descent, batches, networks, sigmoid, softmax and cross-entropy. Two older ideas come back too: the expected value and the gradient. If a question was hard, go back to the lesson that teaches it."
+          "text": "This lesson mixes most of the level: loss, gradient descent, batches, networks, the sigmoid, softmax and cross-entropy. Two older ideas come back too, the expected value and the gradient. If a question was hard, go back to the lesson that teaches it."
         }
       ]
     }

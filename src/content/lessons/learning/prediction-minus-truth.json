@@ -4,7 +4,7 @@
   "nodeId": "node.prediction-minus-truth",
   "metadata": {
     "title": "The gradient of cross-entropy",
-    "summary": "The slope for each score is surprisingly short.",
+    "summary": "The backward pass of a chatbot starts with a short formula: the probabilities minus the target.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.prediction-minus-truth-1",
-      "statement": "Work out the slope of the loss for each score: $p_i - y_i$"
+      "statement": "Calculate the slope of the loss for each logit, $p_i - y_i$"
     },
     {
       "id": "objective.prediction-minus-truth-2",
-      "statement": "Say which scores go up and which go down in one move"
+      "statement": "Say which logits an update makes larger, and which smaller"
     },
     {
       "id": "objective.prediction-minus-truth-3",
-      "statement": "Say why a model that is sure and wrong learns fast"
+      "statement": "Explain why a model that is sure and wrong learns fast"
     }
   ],
   "introducesSymbolId": null,
@@ -48,9 +48,9 @@
   ],
   "aiApplications": [
     {
-      "title": "The first step backwards",
-      "explanation": "Each time a language model learns from a word, the way back begins with this list: the chances minus the one-hot answer. From there backpropagation goes through all layers.",
-      "example": "For $p = [0.6, 0.3, 0.1]$ and the right word “milk”, the way back begins with $[0.6, -0.7, 0.1]$."
+      "title": "The start of the backward pass",
+      "explanation": "When a chatbot is trained, the backward pass starts with this vector for each word of the text: the probabilities minus the one-hot target. From there, backpropagation goes back through all layers.",
+      "example": "For $p = [0.6, 0.3, 0.1]$ and the second word as the target, the backward pass starts with $[0.6, -0.7, 0.1]$."
     }
   ],
   "bookSectionIds": [
@@ -228,10 +228,10 @@
     {
       "id": "step.question",
       "type": "story",
-      "prompt": "Where do we begin?",
+      "prompt": "From the logits to the loss",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two machines in a row. The score 0 of the right word goes in. Softmax against one other word with the score 0 gives 0.5. Minus the log gives about 0.69.",
+        "altText": "Two functions, one below the other. The logit 0 of the right word goes in. Softmax, with one other word that also has the logit 0, gives 0.5. Minus the logarithm gives about 0.69.",
         "interactive": false,
         "variable": "s",
         "input": 0,
@@ -282,17 +282,17 @@
         ]
       },
       "body": [
-        "A chatbot works out scores. Softmax turns them into chances, and the cross-entropy turns the chance of the right word into the loss. In the picture there is one other word, with the score $0$.",
-        "For training we walk back. So the first question is: how does the loss change when one of the scores $s_i$ grows a little?"
+        "Softmax turns the logits into probabilities, and the cross-entropy turns the probability of the right word into the loss. The picture shows this for the right word with the logit $0$, if the only other word has the logit $0$ too.",
+        "The backward pass goes the other way. So the first question is: how does the loss change when one of the logits $s_i$ grows a little?"
       ]
     },
     {
       "id": "step.answer",
       "type": "story",
-      "prompt": "The answer is short",
+      "prompt": "A short formula for the slopes",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists for tea, milk, salt. The chances p: 0.6, 0.3, 0.1. The right answer y: 0, 1, 0. The slopes p minus y: 0.6, minus 0.7, 0.1.",
+        "altText": "Three lists, one below the other, with a column for each of the words tea, milk and salt. The probabilities p are 0.6, 0.3 and 0.1. The target y is 0, 1 and 0. The slopes are 0.6, minus 0.7 and 0.1.",
         "interactive": false,
         "matrices": [
           {
@@ -303,6 +303,11 @@
                 0.3,
                 0.1
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk",
+              "salt"
             ]
           },
           {
@@ -316,7 +321,7 @@
             ]
           },
           {
-            "label": "slopes",
+            "label": "slope",
             "rows": [
               [
                 0.6,
@@ -328,27 +333,16 @@
         ]
       },
       "body": [
-        "The chain through softmax and log looks long. But almost everything cancels. What is left is the chance minus the right answer.",
-        "You know this list: it says how much each word got too much or too little.",
-        "Read it aloud: the slope of the loss for the score s i equals p i minus y i."
+        "The chain through softmax and the logarithm looks long, but almost everything cancels. The slope for each logit is its probability minus its target.",
+        "You know these numbers from the lesson “One-hot vectors”: they say how much each word got too much or too little. The last four stories of this lesson show where the formula comes from.",
+        "Read it aloud: partial L, partial s i, equals p i minus y i."
       ],
       "latex": "\\frac{\\partial L}{\\partial s_i} = p_i - y_i"
     },
     {
       "id": "step.right-word",
       "type": "fill-number",
-      "prompt": "A model gives $p = [0.25, 0.6, 0.15]$. The right answer is $y = [1, 0, 0]$. What is the slope of the loss for the first score?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A model gives $p = [0.25, 0.6, 0.15]$, and the target is $y = [1, 0, 0]$. What is the slope of the loss for the first logit?",
       "answer": {
         "op": "rat",
         "num": -75,
@@ -363,9 +357,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.75$ is $1 - 0.25$.",
-            "misconception": "You may have worked out truth minus prediction.",
-            "hint": "Which one comes first in the rule?"
+            "explanation": "$0.75$ is $1 - 0.25$, the target minus the prediction.",
+            "hint": "Which one comes first in the formula?"
           }
         },
         {
@@ -375,9 +368,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.25$ is the chance alone.",
-            "misconception": "You may have subtracted $0$.",
-            "hint": "What stands at the first place of $y$?"
+            "explanation": "$0.25$ is only the probability of the first word.",
+            "hint": "What is the first entry of $y$?"
           }
         },
         {
@@ -387,15 +379,13 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.6$ is the slope for the second score.",
-            "misconception": "You may have looked at the largest chance.",
-            "hint": "Look at the first place of both lists."
+            "explanation": "$0.6$ is the slope for the second logit, $0.6 - 0$.",
+            "hint": "What are the first entries of $p$ and $y$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for the first score.",
-        "misconception": "It is easy to turn the order around.",
+        "explanation": "This is not the slope for the first logit.",
         "hint": "Subtract the first entry of $y$ from the first entry of $p$."
       },
       "check": {
@@ -419,73 +409,43 @@
           "den": 100
         }
       },
-      "whyCorrect": "$0.25 - 1$ is $-0.75$. The slope is below zero: when the score of the right word grows, the loss falls."
+      "whyCorrect": "The slope is $0.25 - 1 = -0.75$. It is negative, so the loss falls when the logit of the right word grows."
     },
     {
       "id": "step.wrong-word",
       "type": "mcq",
-      "prompt": "The slope for the score of a wrong word is $0.6$. Treat the score like a weight. What does one move of gradient descent do with it?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "Two lists. The chances p: 0.25, 0.6, 0.15. The right answer y: 1, 0, 0.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "$p$",
-            "rows": [
-              [
-                0.25,
-                0.6,
-                0.15
-              ]
-            ]
-          },
-          {
-            "label": "$y$",
-            "rows": [
-              [
-                1,
-                0,
-                0
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "The slope of the loss for the logit of a wrong word is $0.6$. If gradient descent could change this logit directly, what would one update do?",
       "choices": [
         {
           "id": "raise",
-          "label": "It makes the score larger.",
+          "label": "It would make the logit larger.",
           "correct": false,
           "feedback": {
-            "explanation": "Then the wrong word would get an even larger chance.",
-            "misconception": "You may have followed the slope instead of going against it.",
-            "hint": "Which sign stands in the rule of gradient descent?"
+            "explanation": "The wrong word would then get an even larger probability.",
+            "hint": "Which sign does the update rule have before $\\eta$?"
           }
         },
         {
           "id": "zero",
-          "label": "It sets the score to $0$.",
+          "label": "It would set the logit to $0$.",
           "correct": false,
           "feedback": {
-            "explanation": "One move changes a score only by a part of the slope.",
-            "misconception": "You may have thought that a wrong word is removed.",
-            "hint": "What does the rule subtract from the old number?"
+            "explanation": "The update subtracts the learning rate times the slope, whatever the logit is.",
+            "hint": "Is the number that you subtract positive or negative?"
           }
         },
         {
           "id": "right",
-          "label": "It makes the score smaller.",
+          "label": "It would make the logit smaller.",
           "correct": true
         },
         {
           "id": "keep",
-          "label": "It leaves the score as it is.",
+          "label": "It would not change the logit.",
           "correct": false,
           "feedback": {
-            "explanation": "That happens only with the slope $0$.",
-            "misconception": "You may have thought that only the right word is trained.",
-            "hint": "What does the rule subtract from the old number?"
+            "explanation": "This happens only if the slope is $0$.",
+            "hint": "Is the number that you subtract positive or negative?"
           }
         }
       ],
@@ -493,15 +453,15 @@
         "kind": "conceptual",
         "rationale": "The question asks for the direction of a move. Nothing is calculated."
       },
-      "whyCorrect": "The rule goes against the slope. The slope is above zero, so the score gets smaller, and with it the chance of the wrong word."
+      "whyCorrect": "The slope is positive, so the update subtracts a positive number. The logit becomes smaller, and so does the probability of the wrong word."
     },
     {
       "id": "step.push",
       "type": "story",
-      "prompt": "A push for each score",
+      "prompt": "Which logits become larger",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists for tea, milk, salt. The chances p: 0.6, 0.3, 0.1. The right answer y: 0, 1, 0. The push y minus p: minus 0.6, 0.7, minus 0.1.",
+        "altText": "Three lists, one below the other, with a column for each of the words tea, milk and salt. The probabilities p are 0.6, 0.3 and 0.1. The target y is 0, 1 and 0. The difference y minus p is minus 0.6, 0.7 and minus 0.1.",
         "interactive": false,
         "matrices": [
           {
@@ -512,6 +472,11 @@
                 0.3,
                 0.1
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk",
+              "salt"
             ]
           },
           {
@@ -525,7 +490,7 @@
             ]
           },
           {
-            "label": "push",
+            "label": "$y - p$",
             "rows": [
               [
                 -0.6,
@@ -537,26 +502,15 @@
         ]
       },
       "body": [
-        "So in one move the score of the right word is pushed up, and all others are pushed down. A wrong word with a large chance is pushed down the most. The push is the slope with the other sign: $y_i - p_i$.",
-        "All pushes together make $0$: the right word goes up by as much as the others go down together.",
-        "In a network the scores themselves are worked out from weights. So the push goes further back, to the weights."
+        "An update goes against the slope, so it changes the logits in the direction $y - p$. The logit of the right word becomes larger, and all others become smaller. Of the wrong words, the most likely one changes the most.",
+        "All changes together make $0$: the right word goes up by as much as the others go down together.",
+        "In a network, the logits are calculated from weights. So the backward pass goes on to these weights."
       ]
     },
     {
       "id": "step.new-score",
       "type": "fill-number",
-      "prompt": "The right word has the score $2$ and the chance $0.4$. Treat the score like a weight, and make one move with $\\eta = 0.5$. What is the new score?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The right word has the logit $2$ and the probability $0.4$. Gradient descent changes this logit directly, with $\\eta = 0.5$. What is the logit after one update?",
       "answer": {
         "op": "rat",
         "num": 23,
@@ -571,9 +525,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.7$ is $2 - 0.3$.",
-            "misconception": "You may have lost the minus sign of the slope.",
-            "hint": "Should the score of the right word go up or down?"
+            "explanation": "$1.7$ is $2 - 0.3$. But the slope is negative, so the logit becomes larger.",
+            "hint": "What is $2 - (-0.3)$?"
           }
         },
         {
@@ -583,9 +536,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$2.6$ is $2 + 0.6$.",
-            "misconception": "You may have left out the learning rate.",
-            "hint": "Which part of the slope does this move use?"
+            "explanation": "$2.6$ is $2 + 0.6$, without the learning rate.",
+            "hint": "What is the slope multiplied by?"
           }
         },
         {
@@ -595,16 +547,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.8$ is $2 - 0.5 \\cdot 0.4$.",
-            "misconception": "You may have used the chance as the slope.",
-            "hint": "The slope is $p_i - y_i$. What is $y_i$ for the right word?"
+            "explanation": "If you use the probability instead of the slope, you get $2 - 0.5 \\cdot 0.4 = 1.8$.",
+            "hint": "What is $p_i - y_i$ for the right word?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new score.",
-        "misconception": "There are two steps, and a minus sign in each.",
-        "hint": "First the slope: the chance minus $1$. Then subtract half of the slope from $2$."
+        "explanation": "This is not the logit after one update.",
+        "hint": "First calculate the slope, the probability minus $1$."
       },
       "check": {
         "kind": "numeric",
@@ -645,23 +595,12 @@
           "den": 10
         }
       },
-      "whyCorrect": "The slope is $0.4 - 1 = -0.6$, and half of it is $-0.3$. $2 - (-0.3)$ is $2.3$. The score goes up."
+      "whyCorrect": "The slope is $0.4 - 1 = -0.6$. The update gives $2 - 0.5 \\cdot (-0.6) = 2 + 0.3 = 2.3$."
     },
     {
       "id": "step.strongest",
       "type": "mcq",
-      "prompt": "The right answer is $y = [0, 1, 0]$. For which chances is the push on the second score the strongest?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The target is $y = [0, 1, 0]$. For which prediction $p$ is the slope for the second logit furthest from $0$?",
       "choices": [
         {
           "id": "equal",
@@ -681,9 +620,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the push is $1 - 0.4 = 0.6$.",
-            "misconception": "You may have thought that a model that is not sure learns the most.",
-            "hint": "The push is what is missing to $1$. Where is that the largest?"
+            "explanation": "Here the slope is $0.4 - 1 = -0.6$. Another one is further from $0$.",
+            "hint": "The slope is $p_2 - 1$. For which $p_2$ is it far from $0$?"
           }
         },
         {
@@ -722,9 +660,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the push is $1 - 0.5 = 0.5$.",
-            "misconception": "You may have thought that two almost equal chances give the strongest push.",
-            "hint": "The push is what is missing to $1$. Where is that the largest?"
+            "explanation": "Here the slope is $0.5 - 1 = -0.5$. Another one is further from $0$.",
+            "hint": "The slope is $p_2 - 1$. For which $p_2$ is it far from $0$?"
           }
         },
         {
@@ -745,9 +682,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the push is only $1 - 0.99 = 0.01$.",
-            "misconception": "You may have thought that a large chance means a strong push.",
-            "hint": "Is there still much to correct here?"
+            "explanation": "Here the slope is $0.99 - 1 = -0.01$, which is very close to $0$. This model is right and almost sure.",
+            "hint": "The slope is $p_2 - 1$. For which $p_2$ is it far from $0$?"
           }
         }
       ],
@@ -775,15 +711,15 @@
           }
         }
       },
-      "whyCorrect": "The push is $1 - 0.01 = 0.99$. The model gave almost the whole chance to a wrong answer, so there is the most to correct."
+      "whyCorrect": "Here the slope is $0.01 - 1 = -0.99$. The model is almost sure of a wrong word, so there is the most to correct."
     },
     {
       "id": "step.fast",
       "type": "story",
-      "prompt": "Sure and wrong learns fast",
+      "prompt": "Sure and right, or sure and wrong",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars for the size of the slope. Sure and right: 0.02. Sure and wrong: 0.98.",
+        "altText": "Two bars for the size of the slope for the right word. If the model is sure and right, it is 0.02. If it is sure and wrong, it is 0.98.",
         "interactive": false,
         "outcomes": [
           {
@@ -797,16 +733,17 @@
         ]
       },
       "body": [
-        "If the model is sure and right, the slopes are almost $0$, and almost nothing changes. If it is sure and wrong, they are almost $1$ for the wrong word and $-1$ for the right one. That is the strongest push there is."
+        "If a model is sure and right, all slopes are almost $0$, so an update changes almost nothing.",
+        "If it is sure and wrong, the slope is almost $1$ for the wrong word and almost $-1$ for the right one. A slope for a logit cannot be further from $0$ than this. So these examples change the model the most."
       ]
     },
     {
       "id": "step.flat",
       "type": "story",
-      "prompt": "Why the log helps",
+      "prompt": "Why the loss has a logarithm",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars for the size of the slope. With the squared error: 0.04. With the log: 0.98.",
+        "altText": "Two bars for the size of the slope. With the squared error it is 0.04, and with the cross-entropy it is 0.98.",
         "interactive": false,
         "outcomes": [
           {
@@ -814,24 +751,24 @@
             "probability": 0.04
           },
           {
-            "label": "with the log",
+            "label": "cross-entropy",
             "probability": 0.98
           }
         ]
       },
       "body": [
-        "Say the right word has only the chance $0.02$. How much does this chance change with its own score? The rule is the same as for the sigmoid: $0.02 \\cdot 0.98 = 0.0196$. That is almost flat.",
-        "The squared error $(p - 1)^2$ has the slope $2 \\cdot (0.02 - 1)$ here, so about $-2$. In a chain the slopes are multiplied: $-2 \\cdot 0.0196$ is only about $-0.04$. Learning would be slow.",
-        "The slope of $-\\log p$ at $0.02$ is $-\\frac{1}{0.02} = -50$. Then the chain gives $-50 \\cdot 0.0196 = -0.98$. So learning is fast. The bars show the size of the two slopes."
+        "Suppose the right word gets only the probability $p = 0.02$. When its own logit grows, $p$ has the slope $0.02 \\cdot 0.98 = 0.0196$, as for the sigmoid. So $p$ changes very slowly.",
+        "The squared error $(p - 1)^2$ has the slope $2 \\cdot (0.02 - 1) = -1.96$. With the chain rule, the slope for the logit is $-1.96 \\cdot 0.0196$, only about $-0.04$.",
+        "But $-\\log p$ has the slope $-\\frac{1}{0.02} = -50$, and $-50 \\cdot 0.0196 = -0.98$. So the model learns much faster. The bars show the size of both slopes."
       ]
     },
     {
       "id": "step.why",
       "type": "story",
-      "prompt": "Why this rule? First, two parts",
+      "prompt": "Where the formula comes from: two parts of the loss",
       "visual": {
         "kind": "function-graph",
-        "altText": "Three curves for the score of the right word, against one other word with the score 0. Minus the score is a straight line that falls. The log of the sum lies near 0 on the left and climbs on the right. The loss is both added: it falls from the left to the right and gets flat close to 0.",
+        "altText": "Three graphs for the logit of the right word, if one other word has the logit 0. The first part, minus the logit, is a straight line that falls. The second part, the logarithm of the sum, is close to 0 on the left and rises on the right. The loss is the sum of both parts: it falls from left to right and comes close to 0.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -905,19 +842,19 @@
         ]
       },
       "body": [
-        "Where does the rule $p_i - y_i$ come from? Say the first word is the right one. Its chance $p_1$ is $e^{s_1}$ over the sum of all powers. The loss is $-\\log p_1$.",
-        "The log of a fraction is a difference: $\\log p_1 = \\log e^{s_1} - \\log \\sum_j e^{s_j}$. And $\\log e^{s_1}$ is $s_1$. So $\\log p_1 = s_1 - \\log \\sum_j e^{s_j}$.",
-        "The minus in front of $\\log p_1$ turns both signs around. So the loss has two parts: minus the score, plus the log of the sum. The picture shows them for one other word with the score $0$."
+        "Let the first word be the right one. Its probability $p_1$ is $e^{s_1}$ divided by the sum of all powers, and the loss is $-\\log p_1$.",
+        "The logarithm of a fraction is a difference: $\\log p_1 = \\log e^{s_1} - \\log \\sum_j e^{s_j}$. Here, $\\log e^{s_1}$ is $s_1$.",
+        "The minus sign of the loss changes both signs. So the loss has two parts: minus the logit, plus the logarithm of the sum. In the picture, the only other word has the logit $0$."
       ],
       "latex": "L = -s_1 + \\log \\sum_j e^{s_j}"
     },
     {
       "id": "step.why-sum",
       "type": "story",
-      "prompt": "Then, the slope of the log of the sum",
+      "prompt": "The slope of the logarithm of the sum",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "The curve of the log of the sum, for one other word with the score 0. At the score 0 both words have the chance 0.5, and the slope of the curve is 0.5.",
+        "altText": "The graph of the logarithm of the sum, if one other word has the logit 0. The ball is at the logit 0. There, both words have the probability 0.5, and the slope is 0.5.",
         "interactive": true,
         "expression": {
           "op": "log",
@@ -951,19 +888,19 @@
         }
       },
       "body": [
-        "Take the second part alone. The slope of a log is one over what stands inside, here the sum. The chain rule multiplies this by the slope of the sum.",
-        "When $s_1$ grows, only $e^{s_1}$ changes in the sum, and $e^{s_1}$ is its own slope. So we get $e^{s_1}$ over the sum. That is the chance $p_1$.",
-        "Move the ball. The picture has one other word with the score $0$. The slope is always the chance of the first word: $0.5$ at the score $0$, and close to $1$ far to the right."
+        "Take the second part alone. The slope of a logarithm is one over its input, so here one over the sum. The chain rule multiplies this by the slope of the sum.",
+        "When $s_1$ grows, only $e^{s_1}$ changes in the sum, and its slope is $e^{s_1}$ again. So the result is $e^{s_1}$ divided by the sum, which is $p_1$.",
+        "Move the ball. The slope is always the probability of the first word: $0.5$ at the logit $0$, and close to $1$ far to the right."
       ],
       "latex": "\\frac{e^{s_1}}{\\sum_j e^{s_j}} = p_1"
     },
     {
       "id": "step.why-right",
       "type": "story",
-      "prompt": "Both parts together",
+      "prompt": "The slope for the right word",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "The curve of the loss for the score of the right word, against one other word with the score 0. At the score 0 the chance is 0.5, and the slope of the curve is minus 0.5.",
+        "altText": "The graph of the loss for the logit of the right word, if one other word has the logit 0. The ball is at the logit 0. There, the probability is 0.5, and the slope is minus 0.5.",
         "interactive": true,
         "expression": {
           "op": "log",
@@ -1000,18 +937,18 @@
         }
       },
       "body": [
-        "The first part of the loss is $-s_1$. Its slope is $-1$. The second part has the slope $p_1$. Slopes add.",
-        "So for the right word the slope is $p_1 - 1$. In the picture the chance is $0.5$ at the score $0$, and the slope is $-0.5$."
+        "The first part of the loss is $-s_1$, with the slope $-1$. The second part has the slope $p_1$. With the sum rule, the slope for the logit of the right word is $p_1 - 1$.",
+        "At the logit $0$, the probability is $0.5$, so the slope is $-0.5$. Move the ball and compare."
       ],
       "latex": "\\frac{\\partial L}{\\partial s_1} = p_1 - 1"
     },
     {
       "id": "step.why-other",
       "type": "story",
-      "prompt": "And a wrong word?",
+      "prompt": "The slope for a wrong word",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists for three words, the first one is right. The chances p: 0.5, 0.3, 0.2. The right answer y: 1, 0, 0. The slopes p minus y: minus 0.5, 0.3, 0.2.",
+        "altText": "Three lists, one below the other, with a column for each of three words. The first word is the right one. The probabilities p are 0.5, 0.3 and 0.2. The target y is 1, 0 and 0. The slopes are minus 0.5, 0.3 and 0.2.",
         "interactive": false,
         "matrices": [
           {
@@ -1022,6 +959,11 @@
                 0.3,
                 0.2
               ]
+            ],
+            "columnNames": [
+              "first",
+              "second",
+              "third"
             ]
           },
           {
@@ -1035,7 +977,7 @@
             ]
           },
           {
-            "label": "slopes",
+            "label": "slope",
             "rows": [
               [
                 -0.5,
@@ -1047,26 +989,15 @@
         ]
       },
       "body": [
-        "Now let the score of a wrong word grow, such as $s_2$. It stands only in the sum, not in the part $-s_1$. So no $1$ is subtracted. The slope is its chance $p_2$.",
-        "For the right word $y_i$ is $1$, for all others $0$. So one short rule covers both: $p_i - y_i$."
+        "Now let the logit of a wrong word grow, such as $s_2$. It is only in the sum, not in the part $-s_1$. So its slope is $p_2$, and no $1$ is subtracted.",
+        "The target $y_i$ is $1$ for the right word and $0$ for all others. So one short formula gives both slopes: $p_i - y_i$."
       ],
       "latex": "\\frac{\\partial L}{\\partial s_2} = p_2"
     },
     {
       "id": "step.one-weight",
       "type": "fill-number",
-      "prompt": "A score is worked out with $s_1 = w \\cdot h$, and now $h = 4$. This is the right word, and its chance is $p_1 = 0.3$. What is the slope of the loss for $w$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The logit of the right word is calculated with $s_1 = w \\cdot h$, where $h = 4$. Its probability is $p_1 = 0.3$. What is the slope of the loss for $w$?",
       "answer": {
         "op": "rat",
         "num": -28,
@@ -1081,8 +1012,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.2$ is $0.3 \\cdot 4$.",
-            "misconception": "You may have treated the word as a wrong one.",
+            "explanation": "$1.2$ is $0.3 \\cdot 4$. But the slope for the logit is not $0.3$.",
             "hint": "What is $y_1$ for the right word?"
           }
         },
@@ -1093,9 +1023,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$-0.7$ is the slope for the score.",
-            "misconception": "You may have stopped one step too early.",
-            "hint": "How much does the score change when $w$ grows?"
+            "explanation": "$-0.7$ is the slope for the logit, not yet for the weight.",
+            "hint": "What is $w$ multiplied by?"
           }
         },
         {
@@ -1105,16 +1034,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$2.8$ is $(1 - 0.3) \\cdot 4$.",
-            "misconception": "You may have worked out truth minus prediction.",
-            "hint": "Which one comes first in the rule?"
+            "explanation": "If you subtract the prediction from the target, you get $(1 - 0.3) \\cdot 4 = 2.8$.",
+            "hint": "Which one comes first in the formula?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for $w$.",
-        "misconception": "One link of the chain is still missing.",
-        "hint": "First the slope for the score: $p_1 - y_1$. Then multiply by the slope of $w \\cdot h$ for $w$."
+        "explanation": "This is not the slope for the weight $w$.",
+        "hint": "First calculate the slope for the logit, $p_1 - y_1$."
       },
       "check": {
         "kind": "numeric",
@@ -1147,7 +1074,7 @@
           "den": 10
         }
       },
-      "whyCorrect": "The slope for the score is $0.3 - 1 = -0.7$. The weight is multiplied by $4$, so the slope for $w$ is $-0.7 \\cdot 4 = -2.8$."
+      "whyCorrect": "The slope for the logit is $0.3 - 1 = -0.7$. The weight is multiplied by $h = 4$, so its slope is $-0.7 \\cdot 4 = -2.8$."
     }
   ]
 }
