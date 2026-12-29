@@ -48,28 +48,27 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 3 | `chances` | Probability | 6 | done | done | done | 2 / 2 / 9 |
 | 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | 1 / 1 / 4 |
 | 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | 0 / 0 / 7 |
-| 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 3 / 0 / 51 * |
-| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 0 / 0 / 56 * |
-| 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 1 / 0 / 44 * |
-| 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 46 * |
-| 4 | `the-way-down` | The gradient | 5 | done | done | done | 1 / 1 / 56 * |
+| 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 4 / 1 / 4 |
+| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 1 / 1 / 6 |
+| 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 1 / 0 / 4 |
+| 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 1 |
+| 4 | `the-way-down` | The gradient | 5 | done | done | done | 2 / 2 / 8 |
 | 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 19 / 0 / 44 |
 | 5 | `downhill` | Gradient descent | 4 | done | done | done | 2 / 2 / 47 |
 | 5 | `first-network` | Neural networks | 4 | done | done | done | 20 / 20 / 45 |
 | 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 37 / 37 / 73 |
-| 6 | `words-as-numbers` | Tokens and embeddings | 6 | draft | draft | draft | open |
-| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | draft | draft | draft | open |
-| 6 | `attention-formula` | The attention formula | 5 | 2 of 5 | 2 of 5 | 2 of 5 | open |
-| 6 | `one-block` | The transformer block | 6 | open | open | open | open |
-| 6 | `whole-transformer` | The transformer | 5 | open | open | open | open |
-| 7 | `how-papers-speak` | Reading formulas | 5 | open | open | open | open |
-| 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | open |
-| 7 | `chance-in-papers` | Probability in papers | 4 | open | open | open | open |
-| 7 | `between-the-lines` | Reading derivations | 4 | open | open | open | open |
-| 7 | `first-papers` | Reading Attention and LoRA | 4 | open | open | open | open |
-| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | open | open | open | open |
+| 6 | `words-as-numbers` | Tokens and embeddings | 6 | draft | draft | draft | 26 / 26 / 67 |
+| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | draft | draft | draft | 16 / 16 / 42 |
+| 6 | `attention-formula` | The attention formula | 5 | 2 of 5 | 2 of 5 | 2 of 5 | 8 / 8 / 28 |
+| 6 | `one-block` | The transformer block | 6 | open | open | open | 0 / 0 / 7 |
+| 6 | `whole-transformer` | The transformer | 5 | open | open | open | 0 / 0 / 5 |
+| 7 | `how-papers-speak` | Reading formulas | 5 | open | open | open | 0 / 0 / 4 |
+| 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | 0 / 0 / 5 |
+| 7 | `chance-in-papers` | Probability in papers | 4 | open | open | open | 0 / 0 / 4 |
+| 7 | `between-the-lines` | Reading derivations | 4 | open | open | open | 1 / 1 / 5 |
+| 7 | `first-papers` | Reading Attention and LoRA | 4 | open | open | open | 0 / 0 / 5 |
+| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | open | open | open | 0 / 0 / 6 |
 
-\* A beginner has read Level 4 (0 High, 6 Medium, 12 Low), but the record is not written and nothing is fixed: step 1 below.
 
 ## Half done
 
@@ -89,11 +88,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 
 ## Next steps
 
-1. **Level 4, what the beginner found.** Medium: closer-and-closer 8 (say that it is the slope of y = x² at x = 5). power-rule 7 (one factor grows by h and adds h · x · x, and the same for each of the three). slope-of-the-log 4 (a step up on one
-   curve is a step to the right on the other). chain-rule 10 (four different numbers: input 3, target 11, w = 4, error 1, slope 2 · 1 · 3 = 6; say why it is dw). one-at-a-time 1 and 8 (y is a second input here, and the output again
-   in step 8). steepest-way 7 (the move [3, 4] is 5 steps long and scores 25, so 5 for each step). Low: closer-and-closer 6, derivative 4, moved-and-stretched 9, slopes-add 8, its-own-slope 2 and its last page (“this”), long-chains 6,
-   both-factors-move 10, steepest-way 3, all-slopes-zero 1 and 10, review-change (say once in the level that all of it is called calculus; the title is final).
-   Exact words and suggestions: `tools/final-stage/rev/beginner-level-4.md`. Then write record 238, beginner, on `01699cb`, the commit from which the sheets were made.
+1. Done: what the beginner found in Level 4 (record 238). The changed steps wait for the last sweep.
 2. Finish `words-as-numbers`, `who-looks-at-whom` and `attention-formula`: read each draft as editor, look at every picture (390 px dark, 320 px light), do what is open above, check, commit, push.
 3. Write `one-block` and `whole-transformer`, then the six units of Level 7.
 4. Reviews. Solver: being-wrong, first-network, scores-to-chances and the changed questions. Examiner: first-network, scores-to-chances. Then a beginner for Level 5. After that solver, examiner and beginner for Levels 6 and 7. A beginner for
