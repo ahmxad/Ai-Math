@@ -4,7 +4,7 @@
   "nodeId": "node.slope-for-a-weight",
   "metadata": {
     "title": "The derivative for a weight",
-    "summary": "How the loss of one prediction reacts to a weight and a bias.",
+    "summary": "The chain rule shows how the loss of one prediction reacts to a weight and to a bias.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.slope-for-a-weight-1",
-      "statement": "Find the slope of a squared error for a weight"
+      "statement": "Calculate the slope of a squared error for a weight"
     },
     {
       "id": "objective.slope-for-a-weight-2",
-      "statement": "Find it for a bias"
+      "statement": "Calculate the slope of a squared error for a bias"
     },
     {
       "id": "objective.slope-for-a-weight-3",
-      "statement": "Say why the slope for a weight is zero when its input is zero"
+      "statement": "Explain why the slope for a weight is zero when its input is zero"
     }
   ],
   "introducesSymbolId": null,
@@ -40,9 +40,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Who gets corrected, and how much",
-      "explanation": "Take a model with one layer, without a bend such as ReLU, and a squared error. For each prediction, the slope for a weight is $2$ times the error, times its input. If the error is not $0$, an input further from zero gives a slope further from zero.",
-      "example": "Error $3$, input $-6$: the slope for this weight is $-36$."
+      "title": "The same error for all weights",
+      "explanation": "Take a model that only adds its inputs times their weights and a bias, with the squared error as the loss. For one prediction, all weights share the same error. So if the error is not $0$, a weight whose input is further from zero has a slope that is further from zero.",
+      "example": "If the error is $3$ and the input is $-6$, the slope for this weight is $2 \\cdot 3 \\cdot (-6) = -36$."
     }
   ],
   "bookSectionIds": [
@@ -227,7 +227,7 @@
       "prompt": "From the weight to the loss",
       "visual": {
         "kind": "function-machine",
-        "altText": "Three rules. The weight 2 goes in. The first rule makes w times 3 plus 1 and gives 7. The second one subtracts 12 and gives minus 5. The third one squares and gives 25.",
+        "altText": "Three functions, one below the other. The weight 2 goes in. The first function multiplies it by 3 and adds 1, which gives 7. The second one subtracts 12, which gives minus 5. The third one squares this, which gives 25.",
         "interactive": true,
         "variable": "w",
         "input": 2,
@@ -260,7 +260,7 @@
             }
           },
           {
-            "label": "minus $12$",
+            "label": "$-\\ 12$",
             "expression": {
               "op": "sub",
               "left": {
@@ -292,17 +292,18 @@
         ]
       },
       "body": [
-        "A model predicts $wx + b$. Now the input $x$ is $3$ and the bias $b$ is $1$. The right answer is $12$.",
-        "Change the weight and follow it: first comes the prediction, then the error, then the squared error. That is the loss $f$."
+        "A model predicts $wx + b$. Here the input $x$ is $3$, the bias $b$ is $1$, and the right answer is $12$.",
+        "For the weight $w = 2$, the prediction is $7$. The error is the prediction minus the right answer, so it is $-5$. The loss is the squared error, $25$.",
+        "Change the weight, and see how all three numbers change."
       ]
     },
     {
       "id": "step.formula",
       "type": "story",
-      "prompt": "One formula",
+      "prompt": "The loss as one formula",
       "visual": {
         "kind": "function-machine",
-        "altText": "Three rules. The weight 2 goes in. The first rule makes w times 3 plus 1 and gives 7. The second one subtracts 12 and gives minus 5. The third one squares and gives 25.",
+        "altText": "Three functions, one below the other. The weight 2 goes in. The first function multiplies it by 3 and adds 1, which gives 7. The second one subtracts 12, which gives minus 5. The third one squares this, which gives 25.",
         "interactive": false,
         "variable": "w",
         "input": 2,
@@ -335,7 +336,7 @@
             }
           },
           {
-            "label": "minus $12$",
+            "label": "$-\\ 12$",
             "expression": {
               "op": "sub",
               "left": {
@@ -367,8 +368,8 @@
         ]
       },
       "body": [
-        "Call the right answer $t$. Then the loss is the square of prediction minus $t$.",
-        "It is a chain. The outside is a square. The inside is $wx + b - t$, the error."
+        "Let $t$ be the right answer. Then the error is $wx + b - t$, and the loss $f$ is its square.",
+        "So the loss is a composition of two functions. The inner function gives the error, and it takes two steps in the picture. The outer function squares the error."
       ],
       "latex": "f = (wx + b - t)^2"
     },
@@ -378,7 +379,7 @@
       "prompt": "The slope for the weight",
       "visual": {
         "kind": "function-machine",
-        "altText": "Three rules. The weight 2 goes in. The first rule makes w times 3 plus 1 and gives 7. The second one subtracts 12 and gives minus 5. The third one squares and gives 25.",
+        "altText": "Three functions, one below the other. The weight 2 goes in. The first function multiplies it by 3 and adds 1, which gives 7. The second one subtracts 12, which gives minus 5. The third one squares this, which gives 25.",
         "interactive": false,
         "variable": "w",
         "input": 2,
@@ -411,7 +412,7 @@
             }
           },
           {
-            "label": "minus $12$",
+            "label": "$-\\ 12$",
             "expression": {
               "op": "sub",
               "left": {
@@ -443,26 +444,15 @@
         ]
       },
       "body": [
-        "Only $w$ changes. The outside gives $2$ times the error. The inside has the slope $x$, because $w$ is multiplied by $x$.",
-        "With the numbers: the error is $-5$, and the input is $3$. So the slope is $2 \\cdot (-5) \\cdot 3 = -30$. A slightly larger weight lowers the loss."
+        "Use the chain rule, and treat every variable except $w$ as a constant. The slope of the outer function is $2$ times the error. The slope of the inner function is $x$, because $w$ is multiplied by $x$.",
+        "In the picture, the error is $-5$, and $x$ is $3$. So the slope is $2 \\cdot (-5) \\cdot 3 = -30$. It is negative, so a slightly larger weight makes the loss smaller."
       ],
       "latex": "\\frac{\\partial f}{\\partial w} = 2(wx + b - t) \\cdot x"
     },
     {
       "id": "step.find-weight",
       "type": "fill-number",
-      "prompt": "The input $x$ is $4$, the weight $w$ is $1$, and the bias $b$ is $2$. The right answer $t$ is $1$. The loss is $f = (wx + b - t)^2$. What is $\\frac{\\partial f}{\\partial w}$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "The loss of a prediction is $f = (wx + b - t)^2$, with $x = 4$, $w = 1$, $b = 2$ and the right answer $t = 1$. What is $\\frac{\\partial f}{\\partial w}$?",
       "answer": {
         "op": "rat",
         "num": 40,
@@ -476,9 +466,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is $2$ times the error.",
-            "misconception": "You may have forgotten the inside.",
-            "hint": "How much does the error change when $w$ grows by $1$?"
+            "explanation": "$10$ is $2$ times the error, which is only the slope of the outer function.",
+            "hint": "How much does the error change when only $w$ grows by $1$?"
           }
         },
         {
@@ -488,9 +477,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ is the loss.",
-            "misconception": "You may have worked out the squared error.",
-            "hint": "How high is not the same as how steep."
+            "explanation": "$25$ is the loss itself, $5^2$.",
+            "hint": "Which two slopes does the chain rule multiply?"
           }
         },
         {
@@ -500,16 +488,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is the error times the input.",
-            "misconception": "You may have forgotten the $2$ of the square.",
-            "hint": "What is the slope of a square?"
+            "explanation": "$20$ is only the error times the input, $5 \\cdot 4$.",
+            "hint": "The outer function is a square. What is its slope?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for the weight.",
-        "misconception": "First find the error.",
-        "hint": "The error is $1 \\cdot 4 + 2 - 1 = 5$. Then multiply: $2$, the error, the input."
+        "explanation": "This is not the slope of the loss for the weight.",
+        "hint": "First calculate the error, $1 \\cdot 4 + 2 - 1$."
       },
       "check": {
         "kind": "derivative",
@@ -565,44 +551,88 @@
           "den": 1
         }
       },
-      "whyCorrect": "The prediction is $6$, so the error is $5$. The slope is $2 \\cdot 5 \\cdot 4 = 40$. The prediction is too large, so a larger weight makes the loss worse."
+      "whyCorrect": "The prediction is $1 \\cdot 4 + 2 = 6$, so the error is $6 - 1 = 5$. The slope is $2 \\cdot 5 \\cdot 4 = 40$. It is positive: the prediction is too large, and a larger weight makes it even larger."
     },
     {
       "id": "step.bias",
       "type": "story",
       "prompt": "The slope for the bias",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "kind": "function-machine",
+        "altText": "Three functions, one below the other. The bias 1 goes in. The first function adds it to 2 times 3, which gives 7. The second one subtracts 12, which gives minus 5. The third one squares this, which gives 25.",
+        "interactive": true,
+        "variable": "b",
+        "input": 1,
+        "machines": [
+          {
+            "label": "$2 \\cdot 3 + b$",
+            "expression": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "rat",
+                      "num": 2,
+                      "den": 1
+                    },
+                    {
+                      "op": "rat",
+                      "num": 3,
+                      "den": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "var",
+                  "name": "b"
+                }
+              ]
+            }
+          },
+          {
+            "label": "$-\\ 12$",
+            "expression": {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "b"
+              },
+              "right": {
+                "op": "rat",
+                "num": 12,
+                "den": 1
+              }
+            }
+          },
+          {
+            "label": "squared",
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "var",
+                "name": "b"
+              },
+              "exponent": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              }
+            }
+          }
+        ]
       },
       "body": [
-        "Now only $b$ changes. The outside is the same as before. But the inside has the slope $1$: when $b$ grows by $1$, the error grows by $1$.",
-        "So the slope for the bias is $2$ times the error."
+        "Now only $b$ changes, while $w = 2$ and $x = 3$ stay the same. The slope of the outer function is again $2$ times the error.",
+        "Make $b$ larger by $1$, and the error also grows by $1$. So the slope of the inner function is $1$, and the slope for the bias is $2$ times the error. For $b = 1$, this is $2 \\cdot (-5) = -10$."
       ],
       "latex": "\\frac{\\partial f}{\\partial b} = 2(wx + b - t)"
     },
     {
       "id": "step.find-bias",
       "type": "fill-number",
-      "prompt": "The input $x$ is $4$, the weight $w$ is $3$, and the bias $b$ is $5$. The right answer $t$ is $21$. The loss is $f = (wx + b - t)^2$. What is $\\frac{\\partial f}{\\partial b}$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "The loss of a prediction is $f = (wx + b - t)^2$, with $x = 4$, $w = 3$, $b = 5$ and the right answer $t = 21$. What is $\\frac{\\partial f}{\\partial b}$?",
       "answer": {
         "op": "rat",
         "num": -8,
@@ -616,9 +646,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-32$ is the slope for the weight.",
-            "misconception": "You may have multiplied by the input.",
-            "hint": "How much does the error change when $b$ grows by $1$?"
+            "explanation": "$-32$ is the slope for the weight, $2 \\cdot (-4) \\cdot 4$.",
+            "hint": "How much does the error change when only $b$ grows by $1$?"
           }
         },
         {
@@ -628,9 +657,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The prediction is too small, so the error is below zero.",
-            "misconception": "You may have subtracted the prediction from the right answer.",
-            "hint": "The error is prediction minus right answer."
+            "explanation": "If you subtract the prediction from the right answer, you get $2 \\cdot 4 = 8$. But the error is the prediction minus the right answer.",
+            "hint": "Is the prediction too large or too small?"
           }
         },
         {
@@ -640,9 +668,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-4$ is the error.",
-            "misconception": "You may have forgotten the $2$ of the square.",
-            "hint": "What is the slope of a square?"
+            "explanation": "$-4$ is only the error.",
+            "hint": "The outer function is a square. What is its slope?"
           }
         },
         {
@@ -652,9 +679,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-40$ is $2$ times the error, times the bias.",
-            "misconception": "You may have multiplied by the bias itself.",
-            "hint": "The bias is only added. How much does the error change when $b$ grows by $1$?"
+            "explanation": "$-40$ is $2$ times the error, times the bias. But nothing is multiplied by the bias, which is only added.",
+            "hint": "How much does the error change when only $b$ grows by $1$?"
           }
         },
         {
@@ -664,16 +690,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is the loss.",
-            "misconception": "You may have worked out the squared error.",
-            "hint": "How high is not the same as how steep."
+            "explanation": "$16$ is the loss itself, $(-4)^2$.",
+            "hint": "Which two slopes does the chain rule multiply?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for the bias.",
-        "misconception": "First find the error.",
-        "hint": "The error is $3 \\cdot 4 + 5 - 21$. The slope is $2$ times the error."
+        "explanation": "This is not the slope of the loss for the bias.",
+        "hint": "First calculate the error, $3 \\cdot 4 + 5 - 21$."
       },
       "check": {
         "kind": "derivative",
@@ -729,15 +753,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The prediction is $17$, so the error is $-4$. The slope for the bias is $2 \\cdot (-4) = -8$. A slightly larger bias lowers the loss."
+      "whyCorrect": "The prediction is $3 \\cdot 4 + 5 = 17$, so the error is $17 - 21 = -4$. The slope for the bias is $2 \\cdot (-4) = -8$, so a slightly larger bias makes the loss smaller."
     },
     {
       "id": "step.two-facts",
       "type": "story",
-      "prompt": "What the slope tells",
+      "prompt": "What the input changes",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the inputs 0, 1 and 10, and a list with the slopes for the weight: 0, 6 and 60.",
+        "altText": "Two lists, one below the other. The inputs x are 0, 1 and 10. The slopes for the weight w are 0, 6 and 60.",
         "interactive": false,
         "matrices": [
           {
@@ -763,60 +787,46 @@
         ]
       },
       "body": [
-        "Look at the slope for a weight again: $2$ times the error, times the input. Say the error is $3$.",
-        "A large input makes the slope large: this weight had a strong influence on the prediction.",
-        "An input of $0$ makes the slope $0$. The weight had no influence, so changing it does not help here."
+        "The table shows three predictions with the error $3$. The slope for the weight is $2 \\cdot 3$ times the input.",
+        "With a large input, a small change of the weight has a strong effect on the prediction, so the slope is large.",
+        "With the input $0$, the weight has no effect. So its slope is $0$, and changing it does not help here."
       ]
     },
     {
       "id": "step.input-zero",
       "type": "mcq",
-      "prompt": "The input $x$ is $0$, and the error is $5$. The loss is $(wx + b - t)^2$. Which slopes are $0$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The loss is $(wx + b - t)^2$. The input $x$ is $0$, and the error is $5$. Which slopes are $0$?",
       "choices": [
         {
           "id": "both",
-          "label": "Both: for the weight and for the bias",
+          "label": "The slopes for the weight and for the bias",
           "correct": false,
           "feedback": {
-            "explanation": "The bias is added, whatever the input is.",
-            "misconception": "You may have thought that an input of $0$ stops everything.",
-            "hint": "Does the prediction change when $b$ grows?"
+            "explanation": "The bias is added to the prediction, whatever the input is. So the loss still reacts to it.",
+            "hint": "By how much does the prediction change when $b$ grows by $1$?"
           }
         },
         {
           "id": "right",
-          "label": "Only the one for the weight",
+          "label": "Only the slope for the weight",
           "correct": true
         },
         {
           "id": "bias",
-          "label": "Only the one for the bias",
+          "label": "Only the slope for the bias",
           "correct": false,
           "feedback": {
-            "explanation": "The input stands beside the weight, not beside the bias.",
-            "misconception": "You may have swapped the two.",
-            "hint": "What is $w$ multiplied by?"
+            "explanation": "The input is multiplied by the weight, and the bias is only added.",
+            "hint": "Which of the two still changes the prediction when $x$ is $0$?"
           }
         },
         {
           "id": "none",
-          "label": "None, because there is an error",
+          "label": "None, because the error is not $0$",
           "correct": false,
           "feedback": {
-            "explanation": "There is an error, but this weight had no part in it.",
-            "misconception": "You may have thought that an error always changes every weight.",
-            "hint": "What is $w \\cdot 0$, whatever $w$ is?"
+            "explanation": "The slope also depends on the effect that each number has on the prediction.",
+            "hint": "What is $w \\cdot 0$ when $w$ grows?"
           }
         }
       ],
@@ -824,7 +834,7 @@
         "kind": "conceptual",
         "rationale": "The question asks which of two numbers has an influence when the input is zero."
       },
-      "whyCorrect": "For the weight, $2 \\cdot 5$ is multiplied by the input $0$. For the bias, the slope is $2 \\cdot 5 = 10$."
+      "whyCorrect": "The slope for the weight is $2 \\cdot 5 \\cdot 0 = 0$. The slope for the bias is $2 \\cdot 5 = 10$, because the input is not a factor in it."
     },
     {
       "id": "step.several",
@@ -832,7 +842,7 @@
       "prompt": "Several weights",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the inputs 2, minus 3 and 0, and a list with the slopes for their weights: 16, minus 24 and 0.",
+        "altText": "Two lists, one below the other, with a column for each of the weights w 1, w 2 and w 3. The inputs are 2, minus 3 and 0. The slopes are 16, minus 24 and 0.",
         "interactive": false,
         "matrices": [
           {
@@ -843,6 +853,11 @@
                 -3,
                 0
               ]
+            ],
+            "columnNames": [
+              "$w_1$",
+              "$w_2$",
+              "$w_3$"
             ]
           },
           {
@@ -858,26 +873,28 @@
         ]
       },
       "body": [
-        "A model with several inputs has one weight for each of them. The error is the same for all weights. Only the last factor differs: each weight has its own input.",
-        "So the program works out $2$ times the error once. Then it multiplies it by each input.",
-        "In the picture the error is $4$. So each input is multiplied by $8$."
+        "A model with several inputs has one weight $w_i$ for each input $x_i$. The error is the same for all weights, so only the last factor is different: the input of this weight.",
+        "In the picture, the error is $4$. A program calculates $2 \\cdot 4 = 8$ once and multiplies it by each input."
       ],
       "latex": "\\frac{\\partial f}{\\partial w_i} = 2 \\cdot \\text{error} \\cdot x_i"
     },
     {
       "id": "step.second-of-two",
       "type": "fill-number",
-      "prompt": "A model predicts $w_1 x_1 + w_2 x_2 + b$. Its inputs are $x_1 = 4$ and $x_2 = -6$. Its prediction is $10$, and the right answer is $7$. The loss is the squared error. What is the slope for the weight $w_2$?",
+      "prompt": "A model predicts $w_1 x_1 + w_2 x_2 + b$. Its inputs are $x_1 = 4$ and $x_2 = -6$, its prediction is $10$, and the right answer is $7$. The loss is the squared error. What is its slope for the weight $w_2$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "kind": "neural-network",
+        "altText": "Two circles on the left with the inputs 4 and minus 6. A line goes from each of them to a circle on the right with the prediction 10. The weights and the bias are not given.",
         "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
+        "layers": [
+          [
+            "4",
+            "$-6$"
+          ],
+          [
+            "10"
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -892,9 +909,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The error is above zero, and this input is below zero.",
-            "misconception": "You may have dropped a minus sign, or subtracted the prediction from the right answer.",
-            "hint": "The error is prediction minus right answer. What sign do you get when you multiply it by $-6$?"
+            "explanation": "The error is positive, and the input $x_2$ is negative. So the slope for $w_2$ cannot be positive.",
+            "hint": "What is the prediction minus the right answer?"
           }
         },
         {
@@ -904,9 +920,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$24$ is the slope for the first weight.",
-            "misconception": "You may have used the wrong input.",
-            "hint": "Which input belongs to $w_2$?"
+            "explanation": "$24$ is the slope for the first weight, $2 \\cdot 3 \\cdot 4$.",
+            "hint": "Which input is multiplied by $w_2$?"
           }
         },
         {
@@ -916,9 +931,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-18$ is the error times the input.",
-            "misconception": "You may have forgotten the $2$ of the square.",
-            "hint": "What is the slope of a square?"
+            "explanation": "$-18$ is only the error times the input, $3 \\cdot (-6)$.",
+            "hint": "The outer function is a square. What is its slope?"
           }
         },
         {
@@ -928,8 +942,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $2$ times the error.",
-            "misconception": "You may have forgotten the input.",
+            "explanation": "$6$ is $2$ times the error, which is the slope for the bias.",
             "hint": "What is $w_2$ multiplied by?"
           }
         },
@@ -940,16 +953,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is the input. That is the slope of the prediction.",
-            "misconception": "You may have stopped before the loss.",
-            "hint": "What does the square of the error bring?"
+            "explanation": "$-6$ is the input $x_2$. This is the slope of the prediction, not of the loss.",
+            "hint": "Which other slope does the chain rule need?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for this weight.",
-        "misconception": "Find the error first. Then use the right input.",
-        "hint": "The error is $10 - 7 = 3$. Multiply: $2$, the error, the input $-6$."
+        "explanation": "This is not the slope of the loss for $w_2$.",
+        "hint": "First calculate the error, the prediction minus the right answer."
       },
       "check": {
         "kind": "numeric",
@@ -987,7 +998,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The error is $10 - 7 = 3$. The slope is $2 \\cdot 3 \\cdot (-6) = -36$. The prediction is too large. This input is below zero, so a slightly larger weight makes the prediction smaller, and the loss too."
+      "whyCorrect": "The error is $10 - 7 = 3$, and the input of $w_2$ is $-6$. So the slope is $2 \\cdot 3 \\cdot (-6) = -36$. It is negative: a larger $w_2$ makes the prediction smaller, and the prediction is too large."
     }
   ]
 }

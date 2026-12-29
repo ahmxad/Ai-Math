@@ -4,7 +4,7 @@
   "nodeId": "node.two-paths",
   "metadata": {
     "title": "Derivatives along two paths",
-    "summary": "If a change arrives on two paths, add what arrives.",
+    "summary": "If a variable changes the result along several paths, the slopes of all paths are added.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.two-paths-1",
-      "statement": "Find a slope when there are two paths"
+      "statement": "Calculate a slope when a change takes two paths"
     },
     {
       "id": "objective.two-paths-2",
-      "statement": "Say when slopes are multiplied and when they are added"
+      "statement": "Explain when slopes are multiplied and when they are added"
     },
     {
       "id": "objective.two-paths-3",
-      "statement": "Find the slope of a weight that is used several times"
+      "statement": "Calculate the slope for a weight that is used in several places"
     }
   ],
   "introducesSymbolId": null,
@@ -40,9 +40,9 @@
   ],
   "aiApplications": [
     {
-      "title": "One weight, many places",
-      "explanation": "A language model uses the same weights for every word of a text. The slope for such a weight is the sum of what arrives from all the words.",
-      "example": "The slopes $0.4$, $-0.3$ and $0.5$ from three places give $0.6$."
+      "title": "One weight in many places",
+      "explanation": "A chatbot uses the same weights for every word of a text. In training, the slope for such a weight is the sum of the slopes from all the places where it is used.",
+      "example": "If three places give the slopes $0.4$, $-0.3$ and $0.5$, the slope for this weight is $0.6$."
     }
   ],
   "bookSectionIds": [
@@ -126,14 +126,14 @@
     {
       "id": "step.bakery",
       "type": "story",
-      "prompt": "One price, two ways",
+      "prompt": "One price on two paths",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with two rows. The first column says how many coins more, the second one how many the family buys. Row 1, bread: 2 and 3. Row 2, cake: 1 and 4.",
+        "altText": "A table with a row for a loaf and a row for a cake. The first column says how many euros more it costs, and the second one how many the café buys. Loaf: 2 and 3. Cake: 1 and 4.",
         "interactive": false,
         "matrices": [
           {
-            "label": "coins more, how many",
+            "label": "",
             "rows": [
               [
                 2,
@@ -143,90 +143,130 @@
                 1,
                 4
               ]
+            ],
+            "rowNames": [
+              "loaf",
+              "cake"
+            ],
+            "columnNames": [
+              "+ €",
+              "bought"
             ]
           }
         ]
       },
       "body": [
-        "A family buys bread and cake. Flour gets more expensive by $1$ coin. A bread needs more flour than a cake: one bread costs $2$ coins more, one cake $1$ coin more.",
-        "The family buys $3$ breads and $4$ cakes. Row $1$ of the table is for bread, row $2$ for cake. First comes how many coins more, then how many the family buys.",
-        "How much more does the family pay? The change arrives on two paths."
+        "The price of flour rises by $1$ euro per kilogram. A large loaf of bread needs $2$ kilograms, so it costs $2$ euros more. A cake needs $1$, so it costs $1$ euro more.",
+        "A café buys $3$ loaves and $4$ cakes. By how much does its bill rise? The change reaches the bill on two paths, through the loaves and through the cakes."
       ]
     },
     {
       "id": "step.add",
       "type": "story",
-      "prompt": "Multiply along, add at the end",
+      "prompt": "Adding the two paths",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "A table with two rows. The first column says how many coins more, the second one how many the family buys. Row 1, bread: 2 and 3. Row 2, cake: 1 and 4.",
+        "kind": "neural-network",
+        "altText": "Circles in three columns, joined by lines with slopes. Flour is on the left, loaf and cake are in the middle, and the bill is on the right. The slope from flour to loaf is 2, and from loaf to the bill it is 3. The slope from flour to cake is 1, and from cake to the bill it is 4.",
         "interactive": false,
-        "matrices": [
-          {
-            "label": "coins more, how many",
-            "rows": [
-              [
-                2,
-                3
-              ],
-              [
-                1,
-                4
-              ]
+        "layers": [
+          [
+            "flour"
+          ],
+          [
+            "loaf",
+            "cake"
+          ],
+          [
+            "bill"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2
+            ],
+            [
+              1
             ]
-          }
+          ],
+          [
+            [
+              3,
+              4
+            ]
+          ]
         ]
       },
       "body": [
-        "Along one path, multiply as in every chain. Bread: $3 \\cdot 2 = 6$. Cake: $4 \\cdot 1 = 4$.",
-        "Both changes arrive at the same bill. So add them: $10$ coins more."
+        "The number on each line is a slope: it says how much the next amount grows when the one before it grows by $1$.",
+        "Multiply the slopes along each path, as in the chain rule. This gives $3 \\cdot 2 = 6$ euros for the loaves and $4 \\cdot 1 = 4$ euros for the cakes.",
+        "Both paths end at the same bill, so add them. The bill rises by $10$ euros."
       ],
       "latex": "3 \\cdot 2 + 4 \\cdot 1 = 10"
     },
     {
       "id": "step.rule",
       "type": "story",
-      "prompt": "The rule in signs",
+      "prompt": "The rule for two paths",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "neural-network",
+        "altText": "Circles in three columns. Lines go from x on the left to a and to b in the middle, and from both of them to y on the right.",
         "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "layers": [
+          [
+            "$x$"
+          ],
+          [
+            "$a$",
+            "$b$"
+          ],
+          [
+            "$y$"
+          ]
+        ]
       },
       "body": [
-        "A number $x$ changes $a$ and also $b$. Both go into $y$. Then the slope has one part for each path.",
-        "$y$ has two inputs, $a$ and $b$. So the slopes of $y$ get a curly d: only one of the inputs changes at a time.",
-        "With three paths there are three parts, and so on."
+        "Let $a$ and $b$ depend on $x$, and let $y$ depend on $a$ and $b$. Then the derivative of $y$ has one part for each path, however many there are.",
+        "$y$ has two inputs, $a$ and $b$, so its slopes are partial derivatives.",
+        "The functions must be smooth, without a corner at this point."
       ],
       "latex": "\\frac{dy}{dx} = \\frac{\\partial y}{\\partial a} \\cdot \\frac{da}{dx} + \\frac{\\partial y}{\\partial b} \\cdot \\frac{db}{dx}"
     },
     {
       "id": "step.two-rows",
       "type": "fill-number",
-      "prompt": "A change of $x$ reaches $y$ on two paths. The slopes along the first path are $5$ and $4$. The slopes along the second path are $-2$ and $3$. What is $\\frac{dy}{dx}$?",
+      "prompt": "A change of $x$ reaches $y$ on two paths. The slopes are $5$ and $4$ on the first path, and $-2$ and $3$ on the second. What is $\\frac{dy}{dx}$?",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "A table with two rows. Row 1: 5 and 4. Row 2: minus 2 and 3.",
+        "kind": "neural-network",
+        "altText": "Circles in three columns, joined by lines with slopes. On the first path, the slope from x to a is 5, and from a to y it is 4. On the second path, the slope from x to b is minus 2, and from b to y it is 3.",
         "interactive": false,
-        "matrices": [
-          {
-            "label": "$x$ to middle, middle to $y$",
-            "rows": [
-              [
-                5,
-                4
-              ],
-              [
-                -2,
-                3
-              ]
+        "layers": [
+          [
+            "$x$"
+          ],
+          [
+            "$a$",
+            "$b$"
+          ],
+          [
+            "$y$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              5
+            ],
+            [
+              -2
             ]
-          }
+          ],
+          [
+            [
+              4,
+              3
+            ]
+          ]
         ]
       },
       "answer": {
@@ -242,8 +282,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The second path pulls in the other direction.",
-            "misconception": "You may have dropped the minus sign.",
+            "explanation": "If you overlook the minus sign of $-2$, you get $20 + 6 = 26$.",
             "hint": "What is $-2 \\cdot 3$?"
           }
         },
@@ -254,9 +293,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-120$ is the product of all four.",
-            "misconception": "You may have thought that everything is one long chain.",
-            "hint": "Where do the two paths meet? What happens there?"
+            "explanation": "$-120$ is the product of all four slopes, as if they were on one path.",
+            "hint": "What do you do where the two paths meet?"
           }
         },
         {
@@ -266,9 +304,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is the sum of all four.",
-            "misconception": "You may have only added.",
-            "hint": "Along one path, slopes are multiplied."
+            "explanation": "$10$ is the sum of all four slopes.",
+            "hint": "What do you do with the two slopes of the same path?"
           }
         },
         {
@@ -278,16 +315,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is what arrives on the first path.",
-            "misconception": "You may have forgotten the second path.",
-            "hint": "What arrives on the other one?"
+            "explanation": "$20$ is only the first path, $5 \\cdot 4$.",
+            "hint": "What does the second path give?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for both paths together.",
-        "misconception": "Take one path at a time.",
-        "hint": "First path: $5 \\cdot 4$. Second path: $-2 \\cdot 3$. Then add."
+        "explanation": "This is not the slope for both paths together.",
+        "hint": "Start with the first path, and multiply its two slopes."
       },
       "check": {
         "kind": "numeric",
@@ -332,57 +367,43 @@
           "den": 1
         }
       },
-      "whyCorrect": "The first path brings $5 \\cdot 4 = 20$. The second one brings $-2 \\cdot 3 = -6$. Together that is $14$."
+      "whyCorrect": "The first path gives $5 \\cdot 4 = 20$, and the second one gives $-2 \\cdot 3 = -6$. Both end at $y$, so the slope is $20 - 6 = 14$."
     },
     {
       "id": "step.when-add",
       "type": "mcq",
-      "prompt": "When do you add slopes, and when do you multiply them?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Two paths lead from $x$ to $y$. When do you add slopes, and when do you multiply them?",
       "choices": [
         {
           "id": "swapped",
-          "label": "Add along one path, multiply where paths meet.",
+          "label": "Add along a path, and multiply where paths meet.",
           "correct": false,
           "feedback": {
-            "explanation": "It is the other way round.",
-            "misconception": "You may have mixed up the two.",
-            "hint": "One machine triples a change, the next one doubles it. What is the change now?"
+            "explanation": "A function with the slope $3$ and then one with the slope $2$ make a change $6$ times as large, not $5$ times.",
+            "hint": "Which calculation leads from $3$ and $2$ to $6$?"
           }
         },
         {
           "id": "right",
-          "label": "Multiply along one path, add where paths meet.",
+          "label": "Multiply along a path, and add where paths meet.",
           "correct": true
         },
         {
           "id": "always",
-          "label": "Always multiply: slopes are always multiplied.",
+          "label": "Always multiply, because of the chain rule.",
           "correct": false,
           "feedback": {
-            "explanation": "That is true for one single chain only.",
-            "misconception": "You may have thought only of the chain rule with one path.",
-            "hint": "Bread costs more and cake costs more. What happens to the bill?"
+            "explanation": "This is right for a single path. But here, two changes arrive at $y$.",
+            "hint": "What happens to the bill when the loaves and the cakes both cost more?"
           }
         },
         {
           "id": "sign",
-          "label": "Add them if they are above zero, otherwise multiply.",
+          "label": "Add them if they are positive, and otherwise multiply them.",
           "correct": false,
           "feedback": {
-            "explanation": "The sign of a slope does not matter for this.",
-            "misconception": "You may have looked for a rule about minus signs.",
-            "hint": "Ask: does one change follow the other, or do both arrive together?"
+            "explanation": "The rule is the same for positive and negative slopes.",
+            "hint": "Does one change follow the other, or do both arrive together?"
           }
         }
       ],
@@ -390,43 +411,55 @@
         "kind": "conceptual",
         "rationale": "The question asks for the rule itself. Nothing is calculated."
       },
-      "whyCorrect": "Along a path, each step makes the change larger or smaller: multiply. Where paths meet, the changes come together: add."
+      "whyCorrect": "Along a path, each function multiplies the change by its slope. Where paths meet, all their changes arrive together, so they are added."
     },
     {
       "id": "step.check",
       "type": "story",
-      "prompt": "Check it with a formula",
+      "prompt": "Checking the rule",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "neural-network",
+        "altText": "Circles in three columns. Lines go from x on the left to 2x and to x squared in the middle, and from both of them to y on the right.",
         "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "layers": [
+          [
+            "$x$"
+          ],
+          [
+            "$2x$",
+            "$x^2$"
+          ],
+          [
+            "$y$"
+          ]
+        ]
       },
       "body": [
-        "Let $a = 2x$ and $b = x^2$, and let $y = 3a + b$. The first path gives $3 \\cdot 2 = 6$. The second one gives $1 \\cdot 2x$. Together that is $6 + 2x$.",
-        "Now put everything into one formula: $y = 6x + x^2$. Its slope is $6 + 2x$. It fits."
+        "Let $a = 2x$, $b = x^2$ and $y = 3a + b$. The path through $a$ has the slopes $2$ and $3$, and gives $3 \\cdot 2 = 6$. The path through $b$ has the slopes $2x$ and $1$, and gives $2x$. Together, this is $6 + 2x$.",
+        "Now substitute $2x$ for $a$ and $x^2$ for $b$. This gives $y = 6x + x^2$, with the same derivative."
       ],
       "latex": "y = 3 \\cdot 2x + x^2, \\quad \\frac{dy}{dx} = 6 + 2x"
     },
     {
       "id": "step.with-curves",
       "type": "fill-number",
-      "prompt": "Let $a = 2x$ and $b = x^2$, and let $y = 5a + b^2$. What is $\\frac{dy}{dx}$ at $x = 3$?",
+      "prompt": "Let $a = 2x$, $b = x^2$ and $y = 5a + b^2$. What is $\\frac{dy}{dx}$ at $x = 3$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 200, with a mark at every twentieth step and a number at every fortieth. There are no dots.",
+        "kind": "neural-network",
+        "altText": "Circles in three columns. Lines go from x on the left to 2x and to x squared in the middle, and from both of them to y on the right.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 200
-        },
-        "tick": 20,
-        "marks": []
+        "layers": [
+          [
+            "$x$"
+          ],
+          [
+            "$2x$",
+            "$x^2$"
+          ],
+          [
+            "$y$"
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -441,9 +474,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$108$ is what the second path brings.",
-            "misconception": "You may have forgotten the first path.",
-            "hint": "What does $5a$ do when $x$ grows?"
+            "explanation": "$108$ is only the path through $b$.",
+            "hint": "Which two slopes are on the path through $a$?"
           }
         },
         {
@@ -453,9 +485,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$28$ is $10 + 18$.",
-            "misconception": "You may have forgotten a step of the second path.",
-            "hint": "From $x$ to $b$, and from $b$ to $y$: which two slopes are that?"
+            "explanation": "$28$ is $10 + 18$. On the path through $b$, the slope from $x$ to $b$ is missing.",
+            "hint": "What is the slope of $x^2$ at $x = 3$?"
           }
         },
         {
@@ -465,8 +496,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the slope of $b^2$ was taken at $3$.",
-            "misconception": "You may have put $x = 3$ in the place of $b$.",
+            "explanation": "If you substitute $3$ for $b$ in the slope $2b$, you get $10 + 6 \\cdot 6 = 46$.",
             "hint": "How large is $b$ when $x$ is $3$?"
           }
         },
@@ -477,16 +507,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$111$ is $y$ itself.",
-            "misconception": "You may have worked out the numbers, but not the slopes.",
-            "hint": "That was the first round. Now follow each path."
+            "explanation": "$111$ is $y$ itself, $5 \\cdot 6 + 9^2$.",
+            "hint": "Now find the slopes. Which two are on the path through $a$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $3$.",
-        "misconception": "Take one path at a time.",
-        "hint": "First path: $5 \\cdot 2$. Second path: $2b \\cdot 2x$, with $b = 9$ and $x = 3$."
+        "explanation": "This is not the slope at $x = 3$.",
+        "hint": "First calculate $b$ for $x = 3$."
       },
       "check": {
         "kind": "derivative",
@@ -551,80 +579,87 @@
           "den": 1
         }
       },
-      "whyCorrect": "The first path brings $5 \\cdot 2 = 10$. On the second one, $b$ is $9$: it brings $2 \\cdot 9 \\cdot 6 = 108$. Together that is $118$."
+      "whyCorrect": "The path through $a$ gives $5 \\cdot 2 = 10$. The path through $b$ has the slopes $2 \\cdot 3 = 6$ and, for $b = 9$, $2 \\cdot 9 = 18$, and gives $18 \\cdot 6 = 108$. Together, this is $118$."
     },
     {
       "id": "step.zero-path",
       "type": "story",
-      "prompt": "One closed path",
+      "prompt": "A path with the slope zero",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "A table with two rows. Row 1: 4 and 0. Row 2: 2 and 3.",
+        "kind": "neural-network",
+        "altText": "Circles in three columns, joined by lines with slopes. On the first path, the slope from x to a is 4, and from a to y it is 0. On the second path, the slope from x to b is 2, and from b to y it is 3.",
         "interactive": false,
-        "matrices": [
-          {
-            "label": "$x$ to middle, middle to $y$",
-            "rows": [
-              [
-                4,
-                0
-              ],
-              [
-                2,
-                3
-              ]
+        "layers": [
+          [
+            "$x$"
+          ],
+          [
+            "$a$",
+            "$b$"
+          ],
+          [
+            "$y$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              4
+            ],
+            [
+              2
             ]
-          }
+          ],
+          [
+            [
+              0,
+              3
+            ]
+          ]
         ]
       },
       "body": [
-        "One path may have a slope of $0$, for example at a ReLU below zero. Then nothing arrives on this path.",
-        "But the other path is still open. Here the slope is $0 \\cdot 4 + 3 \\cdot 2 = 6$.",
-        "That is good for training. A weight that acts on many paths rarely loses all of them."
+        "One slope on a path can be $0$, for example at a ReLU with a negative input. Then this path adds nothing.",
+        "But the other path still counts. In the picture, the slope is $0 \\cdot 4 + 3 \\cdot 2 = 6$.",
+        "This helps in training: a single path whose slope is not $0$ can be enough to change a weight."
       ]
     },
     {
       "id": "step.reuse",
       "type": "story",
-      "prompt": "The same weight, used again",
+      "prompt": "The same weight in many places",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the slopes for the three places where one weight is used: 0.5, minus 0.1 and 0.3.",
+        "altText": "A list with the slopes for one weight from three words of a text. Word 1 gives 0.5, word 2 gives minus 0.1, and word 3 gives 0.3.",
         "interactive": false,
         "matrices": [
           {
-            "label": "slopes",
+            "label": "slope",
             "rows": [
               [
                 0.5,
                 -0.1,
                 0.3
               ]
+            ],
+            "columnNames": [
+              "word 1",
+              "word 2",
+              "word 3"
             ]
           }
         ]
       },
       "body": [
-        "A language model works on every word of a text with the same weights. So one weight acts in many places at once.",
-        "Each place brings its own slope. One change of the weight reaches the same loss through every place. So add. This is no mean, so do not divide.",
-        "Here three places bring $0.5 - 0.1 + 0.3 = 0.7$."
+        "A chatbot uses the same weights for every word of a text. So each weight acts on the loss in many places, and each place is a path with its own slope.",
+        "A change of the weight changes all places together, so add the slopes.",
+        "In the table, the slope for the weight is $0.5 - 0.1 + 0.3 = 0.7$."
       ]
     },
     {
       "id": "step.three-places",
       "type": "fill-number",
-      "prompt": "A model uses the same weight in three places. The slopes that arrive there are $0.4$, $-0.3$ and $0.5$. What is the slope of the loss for this weight?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A model uses the same weight in three places. The slopes from these places are $0.4$, $-0.3$ and $0.5$. What is the slope of the loss for this weight?",
       "answer": {
         "op": "rat",
         "num": 6,
@@ -639,9 +674,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.2$ is the mean of the three.",
-            "misconception": "You may have divided by $3$.",
-            "hint": "Is this a mean, or do all changes arrive together?"
+            "explanation": "$0.2$ is the average of the three slopes.",
+            "hint": "Each place is a path. What do you do where paths meet?"
           }
         },
         {
@@ -651,8 +685,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "One path pulls in the other direction.",
-            "misconception": "You may have dropped the minus sign.",
+            "explanation": "If you overlook the minus sign of $-0.3$, you get $1.2$.",
             "hint": "What is $0.4 - 0.3$?"
           }
         },
@@ -663,9 +696,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$-0.06$ is the product.",
-            "misconception": "You may have treated the three places as one chain.",
-            "hint": "Do the changes follow each other, or do they arrive side by side?"
+            "explanation": "$-0.06$ is the product of the three slopes, as if they were on one path.",
+            "hint": "How many paths lead from this weight to the loss?"
           }
         },
         {
@@ -675,16 +707,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.5$ is only the largest one.",
-            "misconception": "You may have picked one path.",
-            "hint": "Every place counts."
+            "explanation": "$0.5$ is only the slope from the third place.",
+            "hint": "What do the other two places add?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for this weight.",
-        "misconception": "The three places lie side by side, not one after the other.",
-        "hint": "Add what arrives on each path."
+        "explanation": "This is not the slope from all three places together.",
+        "hint": "Each place is a path. What do you do where paths meet?"
       },
       "check": {
         "kind": "numeric",
@@ -714,7 +744,7 @@
           "den": 5
         }
       },
-      "whyCorrect": "Three paths meet, so the slopes are added: $0.4 - 0.3 + 0.5 = 0.6$."
+      "whyCorrect": "The three places are three paths to the same loss, so add their slopes: $0.4 - 0.3 + 0.5 = 0.6$."
     }
   ]
 }

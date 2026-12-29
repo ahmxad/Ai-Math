@@ -203,7 +203,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "For the squared error $f = (wx + b - t)^2$, the slope for the weight is $2(wx + b - t) \\cdot x$: twice the error, times the input. For the bias it is $2(wx + b - t)$. If the input is $0$, the slope for its weight is $0$ too."
+          "text": "For one prediction with the squared error $f = (wx + b - t)^2$ as its loss, the chain rule gives the slope for the weight: $2(wx + b - t) \\cdot x$, which is $2$ times the error, times the input. The slope for the bias is $2(wx + b - t)$. If there are several inputs, each weight has its own input as the last factor. If this input is $0$, the slope for the weight is $0$ too."
         }
       ]
     },
@@ -217,7 +217,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "If $x$ reaches $y$ on several paths, multiply the slopes along each path, and add the results: $\\frac{dy}{dx} = \\frac{\\partial y}{\\partial a} \\cdot \\frac{da}{dx} + \\frac{\\partial y}{\\partial b} \\cdot \\frac{db}{dx}$. A path with a slope of $0$ brings nothing, but the others still count."
+          "text": "If $x$ reaches $y$ along several paths, multiply the slopes along each path, and add the results: $\\frac{dy}{dx} = \\frac{\\partial y}{\\partial a} \\cdot \\frac{da}{dx} + \\frac{\\partial y}{\\partial b} \\cdot \\frac{db}{dx}$. A path with the slope $0$ adds nothing, but the others still count. If a weight is used in several places, each place is a path, so the slopes are added too."
         }
       ]
     },
@@ -231,7 +231,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "If $y = a \\cdot b$ and both factors change with $x$, the slope has two parts: $\\frac{dy}{dx} = \\frac{da}{dx} \\cdot b + a \\cdot \\frac{db}{dx}$. Never just multiply the two slopes. If one factor is a fixed number, only one part is left."
+          "text": "If $y = a \\cdot b$ and both factors change with $x$, the product rule gives the derivative: $\\frac{dy}{dx} = \\frac{da}{dx} \\cdot b + a \\cdot \\frac{db}{dx}$. Each slope is multiplied by the other factor, and both products are added. For example, the derivative of $x e^x$ is $e^x + x e^x$. If one factor is a constant, its slope is $0$, and only one part is left."
         }
       ]
     },
@@ -245,7 +245,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "First go forward and keep all numbers. Then start at the loss and walk back. At each layer, multiply the slope that arrives. For a weight, multiply by the number that goes into the layer. To go on to the layer before, multiply by the weight. Where paths meet, add. So one walk gives the slopes for all weights."
+          "text": "The forward pass calculates all values from the input to the loss, and keeps them. The backward pass starts at the loss and goes back through the layers. For a layer $a = wx$, multiply the slope that arrives at $a$ by the input $x$ to get the slope for the weight. Multiply it by the weight $w$ to get the slope for $x$, which goes on to the layer before. Where paths meet, add the slopes. This method is called backpropagation, and a single backward pass gives the slopes for all weights."
         }
       ]
     },
