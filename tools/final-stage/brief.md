@@ -99,3 +99,13 @@ Do not repeat the texts.
   "moves" for updates.
 - Before you write: for every story ask "what does the learner need to see here?" and check that the picture shows exactly this. Tables need names for rows and columns if a row or a column belongs to a word.
 - The steps of a lesson may grow by 10 %, not more. If the lesson is already long, cut a sentence that repeats the picture.
+
+## Added for Level 7: what the learner knows from Level 6
+
+- token, token number, vocabulary, language model, context, embedding, the embedding matrix $E$, dimension $d$, sine and cosine as waves, positional encoding, $X$ (one row for each token), attention, attention weights ($\alpha_{ij}$: token $i$ looks at token $j$), "takes in
+  information from", query, key, value, $Q$, $K$, $V$, $W^Q$, projection, attention score, $QK^{\top}$, $d_k$, $\operatorname{softmax}\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V$, causal mask, attention head, concatenation, residual connection, layer norm, feed-forward network,
+  transformer block, autoregressive. The small model has 146 parameters (144 weights and 2 biases), so say "parameters" and not "weights" for 146.
+- Level 7 teaches how to read papers. The learner has the mathematics already: each lesson shows a habit of papers, and the same thing in the words and signs that the learner knows. A quoted formula is compared with `docs/PAPER-NOTATION.md`: never change what a paper writes, and never change `paper`, `lines`
+  or `letters` of a quoted equation except the plain words in `meaning`.
+- Tables whose rows or columns belong to something (a model, a method, a word) have names for them in the picture. At 320 px there is room for about three columns with short names.
+- `tools/final-stage/show.py <slug ...>` prints all texts and pictures of finished lessons in a short form. Run every script from the root of the repository.

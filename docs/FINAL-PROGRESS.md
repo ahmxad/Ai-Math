@@ -57,12 +57,12 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 5 | `downhill` | Gradient descent | 4 | done | done | done | 2 / 2 / 47 |
 | 5 | `first-network` | Neural networks | 4 | done | done | done | 20 / 20 / 45 |
 | 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 37 / 37 / 73 |
-| 6 | `words-as-numbers` | Tokens and embeddings | 6 | draft | draft | draft | 26 / 26 / 67 |
-| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | draft | draft | draft | 16 / 16 / 42 |
-| 6 | `attention-formula` | The attention formula | 5 | 2 of 5 | 2 of 5 | 2 of 5 | 8 / 8 / 28 |
-| 6 | `one-block` | The transformer block | 6 | open | open | open | 0 / 0 / 7 |
+| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 27 / 27 / 68 |
+| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 17 / 17 / 43 |
+| 6 | `attention-formula` | The attention formula | 5 | 2 of 5 | 2 of 5 | 2 of 5 | 12 / 12 / 37 |
+| 6 | `one-block` | The transformer block | 6 | open | open | open | 12 / 12 / 34 |
 | 6 | `whole-transformer` | The transformer | 5 | open | open | open | 0 / 0 / 5 |
-| 7 | `how-papers-speak` | Reading formulas | 5 | open | open | open | 0 / 0 / 4 |
+| 7 | `how-papers-speak` | Reading formulas | 5 | open | open | open | 5 / 5 / 15 |
 | 7 | `signs-of-papers` | Notation in papers | 7 | open | open | open | 0 / 0 / 5 |
 | 7 | `chance-in-papers` | Probability in papers | 4 | open | open | open | 0 / 0 / 4 |
 | 7 | `between-the-lines` | Reading derivations | 4 | open | open | open | 1 / 1 / 5 |
@@ -72,13 +72,6 @@ The texts of Level 0 are finished; only its pictures are looked at.
 
 ## Half done
 
-- **`words-as-numbers`** (pieces-of-text, next-word, text-to-vectors, close-in-meaning, waves, where-in-the-text): a complete draft with pictures, symbol help and Library summaries. Missing: the editor has not read it, nobody has looked at
-  the pictures. Also open: `src/services/mini-transformer.ts` near lines 195 and 207, `\text{places}` becomes `\text{positions}`. `close-in-meaning` `cosine` repeats a question of `direction-only`: use [5, 5, −7, 1] and [1, 1, 1, 1],
-  norms 10 and 2, answer 0.2. A new question after its `explore`: the rows of E are tea [1, 2], cup [3, 0], hot [2, −1]. “Which number is in row cup, column hot?” Answer 6, mistakes 0 (row tea), 3 (tea with cup), 9 (cup with itself),
-  hint “Which two rows of E do you need?”. Look at waves `wheel` and `one-wave`, where-in-the-text `same-row`, pieces-of-text `language` (four named columns) at 320 px.
-- **`who-looks-at-whom`** (who-looks-at-whom, query-and-key, scores-in-a-table; three-views is a finished model lesson): a complete draft. Missing: the same two things. Look at who-looks-at-whom `formula` (three matrices), and at the
-  steps `turned` and `entry`, at 320 px. The first goal of query-and-key has no question. Proposal after `not-the-same`: “Tom” has the query [0, 2, 0, 0] and the key [2, 0, 0, 1]. What does “Tom” look for? A verb (right); a name late in the
-  text (“This is what its key offers.”); a name early in the text (“The first entry of the query is 0.”).
 - **`attention-formula`**: why-the-root and shares-in-every-row are drafted and read by the editor, without looking at the pictures. **mix-the-values, whole-formula and no-looking-ahead still have the old text.** In no-looking-ahead, step 6
   is a known weak point. The end of shares-in-every-row says that the last lesson of the unit makes some weights exactly 0.
 - **`one-block`** (several-heads, side-by-side, keep-and-correct, layer-norm, each-row-by-itself, one-block): the writer was stopped before the first change. Weak points: layer-norm says “in each large language model”, which is not true
@@ -93,7 +86,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 3. Write `one-block` and `whole-transformer`, then the six units of Level 7.
 4. Reviews. Solver: being-wrong, first-network, scores-to-chances and the changed questions. Examiner: first-network, scores-to-chances. Then a beginner for Level 5. After that solver, examiner and beginner for Levels 6 and 7. A beginner for
    the 72 questions of Level 0 with a new picture. At the end a small sweep over everything that changed after its review.
-5. Small faults: sharper-or-flatter 8, at 320 px the row names of the table touch the edge of the panel.
+5. Done: the tables that touched the edge of the panel at 320 px.
 6. Part J. Then “The end”: remove every “(planned)” from `WORDS.md` and the then useless `isPlanned` in `scripts/words.ts`, make the pictures for sharing again (`scripts/make-pictures.ts`), measure again, `FINAL-REVIEW.md`,
    the pull request, the report. Do not merge and do not publish.
 

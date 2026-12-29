@@ -315,6 +315,128 @@
       "goal": null
     },
     {
+      "id": "step.read-entry",
+      "type": "fill-number",
+      "prompt": "The picture shows the matrix $E$ of another model. Which number is in row “cup”, column “hot” of $E E^{\\top}$?",
+      "visual": {
+        "kind": "matrix-grid",
+        "altText": "A matrix E with one row for each token. tea: 1, 2. cup: 3, 4. hot: 5, minus 2.",
+        "interactive": false,
+        "matrices": [
+          {
+            "label": "$E$",
+            "rows": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                -2
+              ]
+            ],
+            "rowNames": [
+              "tea",
+              "cup",
+              "hot"
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "op": "rat",
+        "num": 7,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 23,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "If you overlook the minus sign of $-2$, you get $15 + 8 = 23$.",
+            "hint": "What is $4 \\cdot (-2)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 11,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$11$ is the dot product of “cup” and “tea”.",
+            "hint": "Which row of $E$ belongs to “hot”?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 25,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$25$ is the dot product of “cup” with itself.",
+            "hint": "Which row of $E$ belongs to “hot”?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This is not the dot product of “cup” and “hot”.",
+        "hint": "Take the rows “cup” and “hot” of $E$. What are the two products?"
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 3,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": 5,
+                  "den": 1
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 4,
+                  "den": 1
+                },
+                {
+                  "op": "rat",
+                  "num": -2,
+                  "den": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": {
+          "op": "rat",
+          "num": 7,
+          "den": 1
+        }
+      },
+      "whyCorrect": "This entry is the dot product of “cup” and “hot”: $3 \\cdot 5 + 4 \\cdot (-2) = 15 - 8 = 7$."
+    },
+    {
       "id": "step.alike",
       "type": "story",
       "prompt": "What similar embeddings mean",
@@ -453,39 +575,76 @@
     {
       "id": "step.cosine",
       "type": "fill-number",
-      "prompt": "What is the cosine of $[3, 4]$ and $[-3, 4]$? Both vectors have the norm $5$.",
+      "prompt": "The two vectors in the picture both have the norm $5$. What is their cosine?",
       "visual": {
-        "kind": "vector-plane",
-        "altText": "Two arrows from the origin. The first goes 3 steps right and 4 up. The second goes 3 steps left and 4 up.",
+        "kind": "matrix-grid",
+        "altText": "Two vectors, one below the other. The first is 2, 1, 4, 2. The second is 2, minus 4, 2, 1.",
         "interactive": false,
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -1,
-          "max": 5
-        },
-        "vectors": [
+        "matrices": [
           {
-            "x": 3,
-            "y": 4,
-            "label": "$[3, 4]$"
+            "label": "$u$",
+            "rows": [
+              [
+                2,
+                1,
+                4,
+                2
+              ]
+            ]
           },
           {
-            "x": -3,
-            "y": 4,
-            "label": "$[-3, 4]$"
+            "label": "$v$",
+            "rows": [
+              [
+                2,
+                -4,
+                2,
+                1
+              ]
+            ]
           }
         ]
       },
       "answer": {
         "op": "rat",
-        "num": 28,
-        "den": 100
+        "num": 2,
+        "den": 5
       },
       "notation": "decimal",
       "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 18,
+            "den": 25
+          },
+          "feedback": {
+            "explanation": "If you overlook the minus sign of $-4$, you get $\\frac{18}{25} = 0.72$.",
+            "hint": "What is $1 \\cdot (-4)$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 10,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$10$ is the dot product, before you divide by the norms.",
+            "hint": "A cosine is never above $1$. What is the product of the two norms?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "If you divide by only one norm, you get $\\frac{10}{5} = 2$. But a cosine is never above $1$.",
+            "hint": "Each vector has its own norm. What is still missing in the denominator?"
+          }
+        },
         {
           "value": {
             "op": "rat",
@@ -493,47 +652,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "If you overlook the minus sign of $-3$, you get $\\frac{25}{25} = 1$.",
-            "hint": "What is $3 \\cdot (-3)$?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 7,
-            "den": 1
-          },
-          "feedback": {
-            "explanation": "$7$ is the dot product, before you divide by the norms.",
-            "hint": "A cosine is never above $1$. What is the product of the two norms?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 14,
-            "den": 10
-          },
-          "feedback": {
-            "explanation": "If you divide by only one norm, you get $\\frac{7}{5} = 1.4$.",
-            "hint": "Each vector has its own norm. What is still missing in the denominator?"
-          }
-        },
-        {
-          "value": {
-            "op": "rat",
-            "num": 7,
-            "den": 10
-          },
-          "feedback": {
-            "explanation": "If you add the two norms, you get $\\frac{7}{10} = 0.7$.",
+            "explanation": "If you add the two norms, you get $\\frac{10}{10} = 1$.",
             "hint": "What does the formula of the cosine do with the two norms?"
           }
         }
       ],
       "fallbackFeedback": {
         "explanation": "This is not the cosine of the two vectors.",
-        "hint": "Begin with the dot product. What is $3 \\cdot (-3) + 4 \\cdot 4$?"
+        "hint": "Begin with the dot product. What is the sum of the four products?"
       },
       "check": {
         "kind": "numeric",
@@ -547,12 +673,27 @@
                 "args": [
                   {
                     "op": "rat",
-                    "num": 3,
+                    "num": 2,
                     "den": 1
                   },
                   {
                     "op": "rat",
-                    "num": -3,
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 1,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": -4,
                     "den": 1
                   }
                 ]
@@ -567,7 +708,22 @@
                   },
                   {
                     "op": "rat",
-                    "num": 4,
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "rat",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "rat",
+                    "num": 1,
                     "den": 1
                   }
                 ]
@@ -592,11 +748,11 @@
         },
         "expected": {
           "op": "rat",
-          "num": 28,
-          "den": 100
+          "num": 2,
+          "den": 5
         }
       },
-      "whyCorrect": "The dot product is $-9 + 16 = 7$, and the product of the norms is $5 \\cdot 5 = 25$. So the cosine is $\\frac{7}{25} = 0.28$. This is far below $1$, so the directions are not very similar."
+      "whyCorrect": "The dot product is $4 - 4 + 8 + 2 = 10$, and the product of the norms is $5 \\cdot 5 = 25$. So the cosine is $\\frac{10}{25} = 0.4$. The two directions are a little similar."
     },
     {
       "id": "step.which-entry",

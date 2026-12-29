@@ -532,6 +532,50 @@
       ]
     },
     {
+      "id": "step.looks-and-offers",
+      "type": "mcq",
+      "prompt": "In another model, the first entry of a query or a key means “animal”, and the second one means “colour”. A token has the query $[0, 3]$ and the key $[3, 0]$. Which sentence is true?",
+      "choices": [
+        {
+          "id": "swapped",
+          "label": "It looks for an animal and offers a colour.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the query and the key are swapped.",
+            "hint": "Which of the two vectors says what a token looks for?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "It looks for a colour and offers an animal.",
+          "correct": true
+        },
+        {
+          "id": "both-animal",
+          "label": "It looks for an animal and offers an animal.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The key offers an animal, but the query has a $0$ as its first entry.",
+            "hint": "What does the $3$ of the query mean?"
+          }
+        },
+        {
+          "id": "both-colour",
+          "label": "It looks for a colour and offers a colour.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The query looks for a colour, but the key has a $0$ as its second entry.",
+            "hint": "What does the $3$ of the key mean?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which vector says what a token looks for, and which one says what it offers. Nothing is calculated."
+      },
+      "whyCorrect": "The query says what the token looks for, and its $3$ is the entry for “colour”. The key says what the token offers, and its $3$ is the entry for “animal”."
+    },
+    {
       "id": "step.why-two",
       "type": "mcq",
       "prompt": "Suppose that the row of a token in $E$ is both its query and its key. Which other token gets the highest score with “calls”?",
