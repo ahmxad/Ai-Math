@@ -394,7 +394,7 @@ function MatrixTable(props: {
     </Show>
   );
   return (
-    <div class={[props.isDense ? 'text-base' : 'text-lg', props.isBeside ? 'contents' : 'grid justify-items-center gap-1']}>
+    <div class={[props.isDense ? 'text-base' : 'text-lg max-[359px]:text-base', props.isBeside ? 'contents' : 'grid justify-items-center gap-1']}>
       <Show when={props.isBeside}>{header()}</Show>
       <Show when={props.label || !(props.rowNames ?? props.columnNames)}>
         <span class="min-h-6 text-end leading-6">
