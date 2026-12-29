@@ -4,7 +4,7 @@
   "nodeId": "node.which-shapes-fit",
   "metadata": {
     "title": "Shapes of matrix products",
-    "summary": "The inner numbers must agree, and the order matters.",
+    "summary": "Two matrices can be multiplied only if their shapes fit, and their order matters.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.which-shapes-fit-1",
-      "statement": "Say which matrices can be multiplied"
+      "statement": "Check whether two matrices can be multiplied"
     },
     {
       "id": "objective.which-shapes-fit-2",
-      "statement": "Say the shape of a product"
+      "statement": "Find the shape of a matrix product"
     },
     {
       "id": "objective.which-shapes-fit-3",
-      "statement": "Say why $AB$ and $BA$ are different"
+      "statement": "Explain why $AB$ and $BA$ are mostly different"
     }
   ],
   "introducesSymbolId": null,
@@ -36,9 +36,9 @@
   ],
   "aiApplications": [
     {
-      "title": "A common mistake in AI code",
-      "explanation": "When two shapes do not fit, a program stops with a message such as “shapes cannot be multiplied (32x512 and 768x512)”. Now you can read it: the inner numbers are $512$ and $768$.",
-      "example": "Here each input is a row of the first matrix, with $512$ numbers. But the second matrix has $768$ rows, so it needs inputs with $768$ numbers."
+      "title": "A common error message",
+      "explanation": "If two shapes do not fit, a program stops with a message such as “shapes cannot be multiplied (32x512 and 768x512)”. The inner numbers, $512$ and $768$, are not equal.",
+      "example": "Here each row of the first matrix is an input with $512$ entries. But the second matrix has $768$ rows, so it needs inputs with $768$ entries."
     }
   ],
   "bookSectionIds": [
@@ -226,7 +226,7 @@
     {
       "id": "step.inner",
       "type": "story",
-      "prompt": "A row must fit a column",
+      "prompt": "Rows and columns of equal length",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix A with the rows 1, 0, 2 and 0, 3, 1, times a matrix B with the rows 4, 1 and 2, 0 and 1, 5. The result has the rows 6, 11 and 7, 5. Row 1 and column 1 are marked.",
@@ -272,17 +272,18 @@
         }
       },
       "body": [
-        "A row of $A$ meets a column of $B$. That works only if both are equally long.",
-        "The number of columns of $A$ says how long a row of $A$ is. The number of rows of $B$ says how long a column of $B$ is. Here both are $3$."
+        "Each entry of $AB$ is the dot product of a row of $A$ and a column of $B$. So this row and this column must be equally long.",
+        "The number of columns of $A$ says how long its rows are. The number of rows of $B$ says how long its columns are. Here both numbers are $3$.",
+        "Choose any entry and follow its calculation."
       ]
     },
     {
       "id": "step.rule",
       "type": "story",
-      "prompt": "Inside equal, outside the result",
+      "prompt": "Inner and outer numbers",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix A with 2 rows and 3 columns, times a matrix B with 3 rows and 2 columns. The result has 2 rows and 2 columns.",
+        "altText": "A matrix with the shape 2 by 3, times a matrix with the shape 3 by 2. The result has 2 rows and 2 columns.",
         "interactive": false,
         "matrices": [
           {
@@ -321,15 +322,15 @@
         "product": true
       },
       "body": [
-        "Write the two shapes next to each other: $2 \\times 3$ and $3 \\times 2$. The two inner numbers must be equal. Here they are $3$ and $3$.",
-        "The outer numbers are the shape of the result: $2 \\times 2$. Its rows come from $A$, its columns from $B$.",
-        "In general: $m \\times k$ times $k \\times n$ gives $m \\times n$. The $k$ disappears."
+        "Write the two shapes next to each other: $2 \\times 3$ and $3 \\times 2$. The product exists only if the two inner numbers are equal, and here both are $3$.",
+        "The outer numbers are the shape of the matrix product, $2 \\times 2$. Its rows come from the first matrix, and its columns from the second.",
+        "In general, $m \\times k$ times $k \\times n$ gives $m \\times n$."
       ]
     },
     {
       "id": "step.partner",
       "type": "mcq",
-      "prompt": "The matrix $A$ has the shape $2 \\times 4$. For which shape of $B$ does $AB$ exist?",
+      "prompt": "$A$ has the shape $2 \\times 4$. For which shape of $B$ does $AB$ exist?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix A with 2 rows and 4 columns.",
@@ -365,9 +366,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "A row of $A$ has $4$ numbers, but a column of $B$ has only $2$.",
-            "misconception": "You may have thought of adding, where both shapes are the same.",
-            "hint": "How long is a column of $B$?"
+            "explanation": "Equal shapes fit for $A + B$. But for $AB$, the inner numbers $4$ and $2$ must be equal.",
+            "hint": "A row of $A$ has $4$ entries. How long must a column of $B$ be?"
           }
         },
         {
@@ -390,9 +390,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The $2$ of $A$ and the $2$ of $B$ stand on the outside.",
-            "misconception": "You may have compared the outer numbers.",
-            "hint": "Write both shapes next to each other. Which two numbers meet?"
+            "explanation": "Here the outer numbers are both $2$, but the inner ones are $4$ and $3$.",
+            "hint": "Write both shapes next to each other. Which numbers meet?"
           }
         },
         {
@@ -405,9 +404,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "A column of $B$ has only $3$ numbers.",
-            "misconception": "You may have compared the last number of both shapes.",
-            "hint": "Which number of $B$ says how long a column is?"
+            "explanation": "Both matrices have $4$ columns, but a column of $B$ has only $3$ entries.",
+            "hint": "Which number of the shape is the length of a column?"
           }
         }
       ],
@@ -427,23 +425,12 @@
           }
         }
       },
-      "whyCorrect": "A row of $A$ has $4$ numbers. So a column of $B$ needs $4$ numbers, and $B$ needs $4$ rows."
+      "whyCorrect": "A row of $A$ has $4$ entries. So a column of $B$ needs $4$ too, which means that $B$ has $4$ rows."
     },
     {
       "id": "step.entries",
       "type": "fill-number",
-      "prompt": "$A$ has the shape $5 \\times 7$ and $B$ has the shape $7 \\times 3$. How many entries does $AB$ have?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 40, with a number at every fifth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 40
-        },
-        "tick": 5,
-        "marks": []
-      },
+      "prompt": "$A$ has the shape $5 \\times 7$, and $B$ has the shape $7 \\times 3$. How many entries does $AB$ have?",
       "answer": {
         "op": "rat",
         "num": 15,
@@ -457,9 +444,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$35$ is the number of entries of $A$.",
-            "misconception": "You may have looked at the first matrix only.",
-            "hint": "Which numbers stand on the outside?"
+            "explanation": "$35$ is $5 \\cdot 7$, the number of entries of $A$.",
+            "hint": "Where do the columns of $AB$ come from?"
           }
         },
         {
@@ -469,9 +455,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$21$ is the number of entries of $B$.",
-            "misconception": "You may have looked at the second matrix only.",
-            "hint": "Which numbers stand on the outside?"
+            "explanation": "$21$ is $7 \\cdot 3$, the number of entries of $B$.",
+            "hint": "Where do the rows of $AB$ come from?"
           }
         },
         {
@@ -481,9 +466,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $5 + 3$.",
-            "misconception": "You may have added the outer numbers.",
-            "hint": "How many numbers stand in $5$ rows of $3$?"
+            "explanation": "If you add the outer numbers, you get $5 + 3 = 8$.",
+            "hint": "How many entries are in each of the $5$ rows?"
           }
         },
         {
@@ -493,16 +477,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$49$ is $7 \\cdot 7$.",
-            "misconception": "You may have used the inner numbers.",
-            "hint": "The inner numbers disappear."
+            "explanation": "$49$ is $7 \\cdot 7$, the product of the inner numbers.",
+            "hint": "Which two numbers are the shape of $AB$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of entries.",
-        "misconception": "First find the shape of the result.",
-        "hint": "The outer numbers are $5$ and $3$."
+        "explanation": "This is not the number of entries of $AB$.",
+        "hint": "Find the shape of $AB$ first."
       },
       "check": {
         "kind": "numeric",
@@ -527,7 +509,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The result has the shape $5 \\times 3$. That is $5 \\cdot 3 = 15$ entries."
+      "whyCorrect": "The inner numbers are both $7$, so $AB$ exists. Its shape is $5 \\times 3$, which gives $5 \\cdot 3 = 15$ entries."
     },
     {
       "id": "step.order",
@@ -568,16 +550,16 @@
         "product": true
       },
       "body": [
-        "For numbers, $2 \\cdot 3$ and $3 \\cdot 2$ are the same. For matrices this is mostly false.",
-        "In the picture, $AB$ has its $1$ at the top left. The formula shows $BA$: there the $1$ stands at the bottom right.",
-        "Sometimes only one of the two exists: $2 \\times 3$ times $3 \\times 4$ fits, but $3 \\times 4$ times $2 \\times 3$ does not."
+        "For numbers, $2 \\cdot 3 = 3 \\cdot 2$. But the matrices $AB$ and $BA$ are mostly different.",
+        "In the picture, $AB$ has its $1$ at the top left. The formula shows $BA$ with the same two matrices, and there the $1$ is at the bottom right.",
+        "Sometimes only one of them exists: $2 \\times 3$ times $3 \\times 4$ fits. But $3 \\times 4$ times $2 \\times 3$ does not, because the inner numbers are $4$ and $2$."
       ],
       "latex": "BA = \\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}"
     },
     {
       "id": "step.other-order",
       "type": "mcq",
-      "prompt": "What is $BA$? Watch the order.",
+      "prompt": "What is $BA$? The first matrix is now $B$.",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Two matrices. A has the rows 1, 2 and 0, 1. B has the rows 1, 0 and 3, 1.",
@@ -758,9 +740,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is $AB$.",
-            "misconception": "You may have multiplied from left to right as they stand in the picture.",
-            "hint": "Which matrix gives the rows in $BA$?"
+            "explanation": "This is $AB$, with the rows of $A$ and the columns of $B$.",
+            "hint": "Which matrix do the rows of $BA$ come from?"
           }
         },
         {
@@ -909,9 +890,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here only entries at the same place were multiplied.",
-            "misconception": "You may have worked as if this were a sum.",
-            "hint": "A row meets a column."
+            "explanation": "Here only entries in the same place were multiplied, such as $2 \\cdot 0 = 0$.",
+            "hint": "The first entry needs all of row $1$ of $B$ and all of column $1$ of $A$."
           }
         },
         {
@@ -1060,9 +1040,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "One entry is not finished: $3 \\cdot 2 + 1 \\cdot 1$.",
-            "misconception": "You may have forgotten one of the products.",
-            "hint": "Row $2$ of $B$ meets column $2$ of $A$."
+            "explanation": "The $1$ at the bottom right is only $1 \\cdot 1$. The other product is missing.",
+            "hint": "Which numbers are in row $2$ of $B$ and in column $2$ of $A$?"
           }
         },
         {
@@ -1620,15 +1599,15 @@
           }
         }
       },
-      "whyCorrect": "The rows come from $B$, the columns from $A$. Row $2$ of $B$ and column $2$ of $A$ give $6 + 1$, so $7$."
+      "whyCorrect": "Row $1$ of $B$ gives $1 \\cdot 1 + 0 \\cdot 0 = 1$ and $1 \\cdot 2 + 0 \\cdot 1 = 2$. Row $2$ gives $3 \\cdot 1 + 1 \\cdot 0 = 3$ and $3 \\cdot 2 + 1 \\cdot 1 = 7$."
     },
     {
       "id": "step.three",
       "type": "story",
-      "prompt": "Three matrices, one after the other",
+      "prompt": "Products of three matrices",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three matrices with the shapes 1 by 2, 2 by 2 and 2 by 1.",
+        "altText": "Three matrices. A has the row 1, 2. B has the rows 3, 0 and 1, 4. C is a column with 5 and 1.",
         "interactive": false,
         "matrices": [
           {
@@ -1667,55 +1646,15 @@
         ]
       },
       "body": [
-        "With three matrices you can start on the left or on the right. The result is the same: this has been proved for all matrices that fit. Only the order of the letters must stay.",
-        "The shapes form a chain: $1 \\times 2$, $2 \\times 2$, $2 \\times 1$. Every two neighbours must fit. The result has the first and the last number: one row, one column."
+        "For $ABC$, you can begin with $AB$ and multiply it by $C$, or begin with $BC$ and multiply $A$ by it. If the shapes fit, both ways give the same result, here the one entry $33$. The order of the letters stays the same.",
+        "Write the shapes in a row: $1 \\times 2$, $2 \\times 2$, $2 \\times 1$. Numbers that meet must be equal. The first and the last number are the shape of $ABC$."
       ],
       "latex": "(AB)C = A(BC)"
     },
     {
       "id": "step.chain",
       "type": "mcq",
-      "prompt": "$A$ is $3 \\times 4$, $B$ is $4 \\times 5$ and $C$ is $5 \\times 2$. Which shape does $ABC$ have?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "A smaller chain: three matrices with the shapes 1 by 2, 2 by 2 and 2 by 1.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "$A$",
-            "rows": [
-              [
-                1,
-                2
-              ]
-            ]
-          },
-          {
-            "label": "$B$",
-            "rows": [
-              [
-                3,
-                0
-              ],
-              [
-                1,
-                4
-              ]
-            ]
-          },
-          {
-            "label": "$C$",
-            "rows": [
-              [
-                5
-              ],
-              [
-                1
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "$A$ has the shape $3 \\times 4$, $B$ has $4 \\times 5$, and $C$ has $5 \\times 2$. Which shape does $ABC$ have?",
       "choices": [
         {
           "id": "right",
@@ -1825,9 +1764,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the shape of $AB$.",
-            "misconception": "You may have stopped after the first product.",
-            "hint": "Now multiply by $C$."
+            "explanation": "This is the shape of $AB$, without $C$.",
+            "hint": "Now multiply by $C$. How many columns does $C$ have?"
           }
         },
         {
@@ -1884,9 +1822,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The rows come first.",
-            "misconception": "You may have turned the two numbers around.",
-            "hint": "The rows come from the first matrix."
+            "explanation": "The two numbers are right, but their order is not.",
+            "hint": "Which matrix do the rows of $ABC$ come from?"
           }
         },
         {
@@ -1943,9 +1880,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "These are the numbers that disappear.",
-            "misconception": "You may have taken the inner numbers.",
-            "hint": "Which numbers have no equal neighbour?"
+            "explanation": "This is the shape of $B$, whose numbers are not in the result.",
+            "hint": "Write the three shapes in a row. Which numbers are at the ends?"
           }
         }
       ],
@@ -2053,15 +1989,15 @@
           }
         }
       },
-      "whyCorrect": "$4$ meets $4$, and $5$ meets $5$. The outer numbers $3$ and $2$ remain."
+      "whyCorrect": "The shapes fit, because $4$ meets $4$ and $5$ meets $5$. The first and the last number remain: $3 \\times 2$."
     },
     {
       "id": "step.layers",
       "type": "story",
-      "prompt": "Two layers, one after the other",
+      "prompt": "Two layers in a row",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two weight matrices and an input. W2 has 1 row and 3 columns. W1 has 3 rows and 2 columns. x has 2 entries.",
+        "altText": "Two weight matrices and an input. W 2 has 1 row and 3 columns. W 1 has 3 rows and 2 columns. The input x is a column with 2 entries.",
         "interactive": false,
         "matrices": [
           {
@@ -2105,46 +2041,15 @@
         ]
       },
       "body": [
-        "Here the small number names a layer: $W_1$ is the whole matrix of layer $1$. It turns $2$ numbers into $3$. Layer $2$ turns these $3$ into $1$.",
-        "Written down, layer $1$ stands on the right, next to the input: $W_2 (W_1 x)$. So you read from right to left. The bends and biases are left out here.",
-        "In a real network a bend, such as ReLU, mostly stands between the layers. With no bends and no biases, you may multiply $W_2 W_1$ first. Then one single matrix replaces both layers."
+        "Here the subscript names the layer: $W_1$ is the whole weight matrix of layer $1$. This layer turns $2$ numbers into $3$, and layer $2$ turns these $3$ into $1$.",
+        "Layer $1$ is next to the input: $W_2 (W_1 x)$. So the calculation goes from right to left.",
+        "Biases and functions such as ReLU are left out here. Without them, one matrix, $W_2 W_1$, can replace both layers."
       ]
     },
     {
       "id": "step.second-layer",
       "type": "mcq",
-      "prompt": "Layer $1$ turns $4$ numbers into $6$. Layer $2$ turns these $6$ numbers into $2$. Which shape does the weight matrix of layer $2$ have?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "A smaller example: a matrix with 1 row and 3 columns turns 3 numbers into 1.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "$W$",
-            "rows": [
-              [
-                1,
-                2,
-                0
-              ]
-            ]
-          },
-          {
-            "label": "$x$",
-            "rows": [
-              [
-                4
-              ],
-              [
-                1
-              ],
-              [
-                5
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "Layer $1$ turns $4$ numbers into $6$, and layer $2$ turns these $6$ into $2$. Which shape does the weight matrix of layer $2$ have?",
       "choices": [
         {
           "id": "turned",
@@ -2200,9 +2105,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its rows have only $2$ numbers. They cannot meet $6$ inputs.",
-            "misconception": "You may have written the input first.",
-            "hint": "How long must one row be?"
+            "explanation": "Its rows have only $2$ entries, but layer $2$ gets $6$ inputs.",
+            "hint": "How many weights does one neuron of layer $2$ need?"
           }
         },
         {
@@ -2259,8 +2163,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is the matrix of layer $1$.",
-            "misconception": "You may have taken the wrong layer.",
+            "explanation": "This is the weight matrix of layer $1$, with $4$ inputs and $6$ outputs.",
             "hint": "What goes into layer $2$, and what comes out?"
           }
         },
@@ -2372,9 +2275,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This matrix takes $4$ numbers.",
-            "misconception": "You may have looked at the first input and the last output.",
-            "hint": "How many numbers does layer $2$ get?"
+            "explanation": "This matrix needs $4$ inputs, but layer $2$ gets the outputs of layer $1$.",
+            "hint": "How many outputs does layer $1$ have?"
           }
         }
       ],
@@ -2482,7 +2384,7 @@
           }
         }
       },
-      "whyCorrect": "Each row meets $6$ inputs, so there are $6$ columns. $2$ results need $2$ rows."
+      "whyCorrect": "Each row has $6$ weights, one for each input. Each row gives one output, so $2$ outputs need $2$ rows."
     }
   ]
 }

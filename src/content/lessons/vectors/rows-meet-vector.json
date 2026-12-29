@@ -4,7 +4,7 @@
   "nodeId": "node.rows-meet-vector",
   "metadata": {
     "title": "Matrix times vector",
-    "summary": "One dot product for each row.",
+    "summary": "To multiply a matrix by a vector, calculate one dot product for each row.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -17,11 +17,11 @@
     },
     {
       "id": "objective.rows-meet-vector-2",
-      "statement": "Say why the result has one entry for each row"
+      "statement": "Explain why the result has one entry for each row"
     },
     {
       "id": "objective.rows-meet-vector-3",
-      "statement": "Read a layer as $Wx + b$"
+      "statement": "Read the formula of a layer, $Wx + b$"
     }
   ],
   "introducesSymbolId": null,
@@ -42,8 +42,8 @@
   "aiApplications": [
     {
       "title": "A layer of a neural network",
-      "explanation": "A typical layer of a neural network multiplies a matrix of weights by its inputs and adds the biases. Often a function such as ReLU then bends the result. Some models leave out the biases.",
-      "example": "A layer with a $2048 \\times 512$ matrix takes a list of $512$ numbers and returns $2048$ numbers."
+      "explanation": "A typical layer multiplies its weight matrix by the input vector and adds the biases. Often a function such as ReLU follows. Some models have no biases.",
+      "example": "A layer with a $2048 \\times 512$ matrix takes a vector with $512$ entries and gives back one with $2048$."
     }
   ],
   "bookSectionIds": [
@@ -53,10 +53,10 @@
     {
       "id": "step.bill",
       "type": "story",
-      "prompt": "Two shopping lists, one list of prices",
+      "prompt": "Two shopping lists, one shop",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix with the rows 2, 3 and 1, 5, times a column with the prices 4 and 1. The result is a column with 11 and 9. The first row is marked.",
+        "altText": "A matrix with the rows 2, 3 and 1, 5, times a column with the prices 4 and 1. The result is a column with 11 and 9. Row 1 is marked.",
         "interactive": true,
         "matrices": [
           {
@@ -90,17 +90,18 @@
         }
       },
       "body": [
-        "Two people go shopping. Each row says how many loaves and how many apples a person buys. The prices are $4$ and $1$.",
-        "Each row meets the prices in a dot product. The first person pays $2 \\cdot 4 + 3 \\cdot 1 = 11$. Move to the second row to see the other bill."
+        "Each row is the shopping list of one person: bread first, then apples. The column holds the prices in the same order: $4$ euros for a loaf and $1$ euro for an apple.",
+        "The first person pays $2 \\cdot 4 + 3 \\cdot 1 = 11$ euros, the dot product of the first row and the prices.",
+        "Choose the second row to see what the other person pays."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "Matrix times vector",
+      "prompt": "One dot product for each row",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. The first row is marked.",
+        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. Row 1 is marked.",
         "interactive": false,
         "matrices": [
           {
@@ -134,8 +135,8 @@
         }
       },
       "body": [
-        "Take the first row and the vector, and work out their dot product. This is the first entry of the result. Then take the second row.",
-        "The vector stands as a column, and the result is a column too. We write no dot: $Wx$ means the matrix $W$ times the vector $x$. Read it aloud: W x."
+        "To multiply a matrix $W$ by a vector $x$, calculate the dot product of each row and $x$. Row $1$ gives the first entry, $2 \\cdot 5 + 1 \\cdot 4 = 14$. Row $2$ gives the second one, $0 \\cdot 5 + 3 \\cdot 4 = 12$.",
+        "The vector and the result are both columns. The product is written $Wx$, and you say: W x."
       ],
       "latex": "Wx = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}\\begin{bmatrix} 5 \\\\ 4 \\end{bmatrix} = \\begin{bmatrix} 14 \\\\ 12 \\end{bmatrix}"
     },
@@ -187,9 +188,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$22$ is the first entry.",
-            "misconception": "You may have taken the first row.",
-            "hint": "The second entry comes from the second row."
+            "explanation": "$22$ is the first entry of $Wx$.",
+            "hint": "Which row of $W$ gives the second entry?"
           }
         },
         {
@@ -199,8 +199,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$11$ is $6 + 5$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-1$, you get $6 + 5 = 11$.",
             "hint": "What is $-1 \\cdot 5$?"
           }
         },
@@ -211,16 +210,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-1$ is $2 \\cdot 2 - 1 \\cdot 5$: column $2$ met the vector.",
-            "misconception": "You may have gone down instead of across.",
-            "hint": "Take the numbers of row $2$."
+            "explanation": "If you take column $2$ of $W$ and not row $2$, you get $4 - 5 = -1$.",
+            "hint": "Which numbers are in row $2$ of $W$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the second entry.",
-        "misconception": "One row and the vector make one entry.",
-        "hint": "Row $2$ is $3$, $-1$. Take its dot product with $x$."
+        "explanation": "This is not the dot product of row $2$ and $x$.",
+        "hint": "Multiply $3, -1$ and $2, 5$ in pairs, and add."
       },
       "check": {
         "kind": "numeric",
@@ -265,7 +262,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Row $2$ meets $x$: $3 \\cdot 2$ is $6$, and $-1 \\cdot 5$ is $-5$. Together they are $1$."
+      "whyCorrect": "Row $2$ of $W$ is $3, -1$, and $x$ is $2, 5$. So the second entry is $3 \\cdot 2 + (-1) \\cdot 5 = 6 - 5 = 1$."
     },
     {
       "id": "step.whole",
@@ -527,9 +524,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "These are the four products. They are not added yet.",
-            "misconception": "You may have stopped too early.",
-            "hint": "A dot product is one number for each row."
+            "explanation": "These are the four products, but they are not added yet.",
+            "hint": "Each row gives one number. What is $3 + (-4)$?"
           }
         },
         {
@@ -610,9 +606,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the columns of $W$ met the vector.",
-            "misconception": "You may have gone down instead of across.",
-            "hint": "The first entry comes from row $1$: $1$, $4$."
+            "explanation": "If you use the columns of $W$ and not its rows, you get $1$ and $12$.",
+            "hint": "Which two numbers are in row $1$ of $W$?"
           }
         },
         {
@@ -693,8 +688,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$1 \\cdot 3 + 4 \\cdot (-1)$ is not $7$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-1$, the first entry is $3 + 4 = 7$.",
             "hint": "What is $4 \\cdot (-1)$?"
           }
         }
@@ -911,15 +905,15 @@
           }
         }
       },
-      "whyCorrect": "Row $1$: $3 - 4$ is $-1$. Row $2$: $6 + 0$ is $6$."
+      "whyCorrect": "Row $1$ gives $1 \\cdot 3 + 4 \\cdot (-1) = -1$. Row $2$ gives $2 \\cdot 3 + 0 \\cdot (-1) = 6$."
     },
     {
       "id": "step.shapes",
       "type": "story",
-      "prompt": "What must fit?",
+      "prompt": "The shape of $W$ and the two vectors",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with the rows 1, 0, 2 and 3, 1, 0, times a column x with 4, 5 and 1. The result is a column with 6 and 17. The first row is marked.",
+        "altText": "A matrix W with the rows 1, 0, 2 and 3, 1, 0, times a column x with 4, 5 and 1. The result is a column with 6 and 17. Row 1 is marked.",
         "interactive": false,
         "matrices": [
           {
@@ -958,34 +952,47 @@
         }
       },
       "body": [
-        "Every row must be as long as the vector. So the matrix needs as many columns as $x$ has entries.",
-        "The result has one entry for each row. A $2 \\times 3$ matrix takes a vector with $3$ entries and returns one with $2$.",
-        "So a matrix is a machine: a list goes in, and another list comes out. It may be longer or shorter."
+        "For a dot product, a row of $W$ and the vector $x$ must be equally long. So $W$ needs as many columns as $x$ has entries, here $3$.",
+        "Each row gives one entry of the result, so $2$ rows give $2$ entries.",
+        "Multiplying by a $2 \\times 3$ matrix is a function: its input has $3$ entries, and its output has $2$."
       ]
     },
     {
       "id": "step.out",
       "type": "mcq",
-      "prompt": "A matrix has the shape $5 \\times 3$. It is multiplied by a vector. How long is the vector, and how long is the result?",
+      "prompt": "$W$ has the shape $5 \\times 3$. How many entries must $x$ have, and how many entries does $Wx$ have?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Another matrix, with 2 rows and 4 columns.",
+        "altText": "A matrix W with 5 rows and 3 columns.",
         "interactive": false,
         "matrices": [
           {
-            "label": "another matrix",
+            "label": "$W$",
             "rows": [
               [
                 1,
                 0,
-                2,
-                5
+                2
               ],
               [
                 3,
                 1,
+                0
+              ],
+              [
+                2,
+                4,
+                1
+              ],
+              [
                 0,
-                4
+                1,
+                5
+              ],
+              [
+                1,
+                2,
+                3
               ]
             ]
           }
@@ -994,37 +1001,34 @@
       "choices": [
         {
           "id": "swapped",
-          "label": "$5$ entries go in, $3$ come out",
+          "label": "$x$ has $5$ entries, and $Wx$ has $3$",
           "correct": false,
           "feedback": {
-            "explanation": "A row has only $3$ numbers. It cannot meet $5$ entries.",
-            "misconception": "You may have read the shape from left to right.",
-            "hint": "How long is one row?"
+            "explanation": "A row of $W$ has only $3$ entries, so $x$ cannot have $5$.",
+            "hint": "Which number of the shape is the length of a row?"
           }
         },
         {
           "id": "same",
-          "label": "$3$ entries go in, $3$ come out",
+          "label": "$x$ has $3$ entries, and $Wx$ has $3$",
           "correct": false,
           "feedback": {
-            "explanation": "There is one result for each row.",
-            "misconception": "You may have thought that the length stays the same.",
-            "hint": "How many rows are there?"
+            "explanation": "The $3$ entries of $x$ are right. But each row gives one entry of $Wx$.",
+            "hint": "How many rows does $W$ have?"
           }
         },
         {
           "id": "right",
-          "label": "$3$ entries go in, $5$ come out",
+          "label": "$x$ has $3$ entries, and $Wx$ has $5$",
           "correct": true
         },
         {
           "id": "all",
-          "label": "$5$ entries go in, $15$ come out",
+          "label": "$x$ has $5$ entries, and $Wx$ has $15$",
           "correct": false,
           "feedback": {
-            "explanation": "A row has only $3$ numbers. And $15$ is the number of entries of the matrix.",
-            "misconception": "You may have multiplied the two numbers.",
-            "hint": "How long is one row, and how many rows are there?"
+            "explanation": "A row of $W$ has only $3$ entries, and $15$ is the number of all entries of $W$.",
+            "hint": "Each row gives one entry of $Wx$. How many rows are there?"
           }
         }
       ],
@@ -1032,15 +1036,15 @@
         "kind": "conceptual",
         "rationale": "The question asks which lengths fit a shape. It follows from the rule, without a calculation."
       },
-      "whyCorrect": "A row has $3$ numbers, so the vector has $3$ entries. There are $5$ rows, so the result has $5$ entries."
+      "whyCorrect": "Each row of $W$ has $3$ entries, so $x$ needs $3$ too. The $5$ rows give the $5$ entries of $Wx$."
     },
     {
       "id": "step.layer",
       "type": "story",
-      "prompt": "A whole layer",
+      "prompt": "The formula of a layer",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. The second row is marked.",
+        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. Row 2 is marked.",
         "interactive": false,
         "matrices": [
           {
@@ -1074,9 +1078,9 @@
         }
       },
       "body": [
-        "Each row holds the weights of one neuron. So $Wx$ works out the weighted sums of all neurons at once.",
-        "Each neuron also has its own bias. All biases together form a vector $b$, which is added at the end.",
-        "After that, a function such as ReLU often works on each entry. This is the bend of the layer."
+        "Each row of a weight matrix $W$ holds the weights of one neuron. Its dot product with the inputs $x$ is a weighted sum, such as $12$ for row $2$. So $Wx$ holds the weighted sums of all neurons.",
+        "Each neuron also has a bias. The biases form a vector $b$, which is added at the end.",
+        "Often a function such as ReLU follows, which works on each entry."
       ],
       "latex": "Wx + b"
     },
@@ -1194,9 +1198,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is $Wx$.",
-            "misconception": "You may have forgotten the biases.",
-            "hint": "Add the vector $b$, entry by entry."
+            "explanation": "This is $Wx$, without the biases.",
+            "hint": "Now add the vector $b$, entry by entry."
           }
         },
         {
@@ -1355,9 +1358,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here each bias was added to the wrong neuron.",
-            "misconception": "You may have mixed up the order of the biases.",
-            "hint": "The first entry of $b$ belongs to the first row."
+            "explanation": "If you add each bias to the other row, you get $10 + 10 = 20$ and $-5 - 3 = -8$.",
+            "hint": "Which entry of $b$ belongs to row $1$?"
           }
         },
         {
@@ -1438,8 +1440,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-2 \\cdot 4 + 1 \\cdot 3$ is not $11$.",
-            "misconception": "You may have overlooked the minus sign in $W$.",
+            "explanation": "If you overlook the minus sign of $-2$, the second entry is $8 + 3 + 10 = 21$.",
             "hint": "What is $-2 \\cdot 4$?"
           }
         }
@@ -1669,15 +1670,15 @@
           }
         }
       },
-      "whyCorrect": "$Wx$ has the entries $4 + 6 = 10$ and $-8 + 3 = -5$. With the biases: $10 - 3$ is $7$, and $-5 + 10$ is $5$."
+      "whyCorrect": "Row $1$ gives $1 \\cdot 4 + 2 \\cdot 3 = 10$, and with its bias $10 - 3 = 7$. Row $2$ gives $-2 \\cdot 4 + 1 \\cdot 3 = -5$, and with its bias $-5 + 10 = 5$."
     },
     {
       "id": "step.letters",
       "type": "story",
-      "prompt": "The same with letters",
+      "prompt": "The formula for one entry",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. The first row is marked.",
+        "altText": "A matrix W with the rows 2, 1 and 0, 3, times a column x with 5 and 4. The result is a column with 14 and 12. Row 1 is marked.",
         "interactive": false,
         "matrices": [
           {
@@ -1711,15 +1712,16 @@
         }
       },
       "body": [
-        "Papers often write only one entry of the result, the one in row $i$. Then $i$ stays fixed, and $j$ walks along the row.",
-        "Read it like this: to get entry $i$, multiply each weight in row $i$ by its input, and add up."
+        "One formula describes every entry of $Wx$. The subscript $i$ says which entry it is, and row $i$ of $W$ gives this entry.",
+        "For each $j$, the sum adds one product: the weight $w_{ij}$ times the input $x_j$. For $i = 1$, this is $2 \\cdot 5 + 1 \\cdot 4 = 14$.",
+        "Say: W x, i, is the sum over j of w i j times x j."
       ],
       "latex": "(Wx)_i = \\sum_j w_{ij} x_j"
     },
     {
       "id": "step.entry-two",
       "type": "fill-number",
-      "prompt": "Work out $\\sum_j w_{2j} x_j$.",
+      "prompt": "What is $\\sum_j w_{2j} x_j$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix W with the rows 1, 7, 2 and 3, 2, minus 4. A column x with 6, 5 and 2.",
@@ -1769,9 +1771,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$45$ comes from the first row.",
-            "misconception": "You may have taken row $1$.",
-            "hint": "The small $2$ in front of $j$ says which row."
+            "explanation": "$45$ is the sum for row $1$ of $W$.",
+            "hint": "Which subscript of $w_{2j}$ is the row?"
           }
         },
         {
@@ -1781,8 +1782,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$36$ is $18 + 10 + 8$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-4$, you get $18 + 10 + 8 = 36$.",
             "hint": "What is $-4 \\cdot 2$?"
           }
         },
@@ -1793,9 +1793,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$18$ is only the first product.",
-            "misconception": "You may have stopped too early.",
-            "hint": "$j$ goes through all three places."
+            "explanation": "$18$ is only the first product, $3 \\cdot 6$.",
+            "hint": "What is the product for $j = 2$?"
           }
         },
         {
@@ -1805,16 +1804,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the sum of the weights in row $2$.",
-            "misconception": "You may have forgotten the inputs.",
-            "hint": "Each weight meets its input."
+            "explanation": "$1$ is the sum of the weights in row $2$, without the inputs.",
+            "hint": "Which input belongs to the first weight, $3$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not this sum.",
-        "misconception": "The row stays the same. Only $j$ changes.",
-        "hint": "Write down row $2$. Then multiply place by place with $x$."
+        "explanation": "This is not the dot product of row $2$ and $x$.",
+        "hint": "Multiply $3, 2, -4$ and $6, 5, 2$ in pairs, and add."
       },
       "check": {
         "kind": "numeric",
@@ -1874,7 +1871,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Row $2$ is $3$, $2$, $-4$. The products are $18$, $10$ and $-8$. The sum is $20$."
+      "whyCorrect": "Row $2$ of $W$ is $3, 2, -4$, and $x$ is $6, 5, 2$. So the sum is $3 \\cdot 6 + 2 \\cdot 5 + (-4) \\cdot 2 = 18 + 10 - 8 = 20$."
     }
   ]
 }
