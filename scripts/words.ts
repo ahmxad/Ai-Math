@@ -11,25 +11,20 @@ interface Word {
   readonly gone: readonly { readonly phrase: string; readonly except: string | undefined }[];
 }
 
-/** The rows of every level that is not marked "(planned)", and of all levels for the check that the lesson exists. */
-export function wordsIn(markdown: string): { readonly all: readonly Word[]; readonly inUse: readonly Word[] } {
-  const all: Word[] = [];
-  const inUse: Word[] = [];
-  let isPlanned = true;
+/** The rows of the tables of all levels. */
+function wordsIn(markdown: string): readonly Word[] {
+  const words: Word[] = [];
   for (const line of markdown.split('\n')) {
-    if (line.startsWith('## ')) isPlanned = line.includes('(planned)');
     const [, name = '', , lesson = '', , gone = ''] = line.split('|').map(cell => cell.trim());
     if (!line.startsWith('|') || !/^[a-z0-9-]+$/.test(lesson) || /^-+$/.test(lesson)) continue;
-    const word: Word = {
+    words.push({
       word: name.replace(/\s*\*$/, ''),
       isEveryday: name.endsWith('*'),
       lesson,
       gone: [...gone.matchAll(/`([^`(]+?)\s*(?:\(([a-z0-9-]+)\))?`/g)].map(([, phrase = '', except]) => ({ phrase, except })),
-    };
-    all.push(word);
-    if (!isPlanned) inUse.push(word);
+    });
   }
-  return { all, inUse };
+  return words;
 }
 
 /** Finds the word in every form: terms, axes, matrices, queries, expanded. */
@@ -43,9 +38,9 @@ const boldIn = (text: string) => text.split('**').filter((_, index) => index % 2
 
 export function wordProblems(markdown: string, lessons: readonly Lesson[], symbols: readonly SymbolEntry[]): string[] {
   const problems: string[] = [];
-  const { all, inUse } = wordsIn(markdown);
+  const words = wordsIn(markdown);
   const place = new Map(lessons.map(({ id }, index) => [id.replace('lesson.', ''), index]));
-  for (const { word, lesson } of all) if (!place.has(lesson)) problems.push(`WORDS.md: "${word}" names the lesson "${lesson}", which does not exist`);
+  for (const { word, lesson } of words) if (!place.has(lesson)) problems.push(`WORDS.md: "${word}" names the lesson "${lesson}", which does not exist`);
   const bySymbol = new Map(symbols.map(symbol => [symbol.id, symbol]));
   // A formula is not a word.
   const plain = (file: object, where = '') => textsOf(file).map(({ path, text }) => ({ path: where + path, text: text.replace(/\$[^$]*\$/g, ' x ') }));
@@ -54,7 +49,7 @@ export function wordProblems(markdown: string, lessons: readonly Lesson[], symbo
   const help = lessons.map(lesson => [lesson.introducesSymbolId, ...(lesson.namesSymbolIds ?? [])].flatMap(id => (id && bySymbol.has(id) ? plain(bySymbol.get(id)!, `${id}.`) : [])));
   texts.forEach((own, index) => {
     const slug = lessons[index]!.id.replace('lesson.', '');
-    const taught = all.filter(({ lesson }) => lesson === slug).map(({ word }) => pattern(word));
+    const taught = words.filter(({ lesson }) => lesson === slug).map(({ word }) => pattern(word));
     for (const { path, text } of own) {
       if (text.split('**').length % 2 === 0) problems.push(`${slug}#${path}: a ** has no partner outside of a formula`);
       for (const term of boldIn(text)) {
@@ -63,7 +58,7 @@ export function wordProblems(markdown: string, lessons: readonly Lesson[], symbo
       }
     }
   });
-  for (const { word, isEveryday, lesson, gone } of inUse) {
+  for (const { word, isEveryday, lesson, gone } of words) {
     const taught = place.get(lesson);
     if (taught === undefined) continue;
     const isWord = pattern(word);

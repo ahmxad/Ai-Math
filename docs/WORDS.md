@@ -7,13 +7,13 @@ help, descriptions for screen readers, Lab, Search and badges all use these word
 use the real word everywhere. The nickname may come back once, as a reminder. It is not a second name.
 Where the word is explained, it is in bold, as in a textbook: `**variable**`, only there and only in the body of a step.
 
-**What `npm run validate:content` checks**, for every level without "(planned)" in its heading:
+**What `npm run validate:content` checks:**
 
 1. The lesson exists, and a step of it sets the word in bold. Nothing else is in bold.
 2. No lesson before it uses the word. A word with `*` is not checked, because it also has an everyday meaning, or an example in Level 0 names and explains it: use it only in this way before.
 3. No later lesson uses a phrase from the last column, and neither do later summaries and symbol help. An exception for one lesson is written as `phrase (lesson-id)`.
 
-A level loses "(planned)" when all of its lessons are rewritten. Words of Level 0 that are used from then on: add, subtract, multiply, divide, sum, product, quotient, negative number, fraction, numerator, denominator, average, decimal, round, power, base, exponent, square, square root.
+Words of Level 0 that are used from then on: add, subtract, multiply, divide, sum, product, quotient, negative number, fraction, numerator, denominator, average, decimal, round, power, base, exponent, square, square root.
 
 ## Level 1
 
@@ -80,7 +80,7 @@ A level loses "(planned)" when all of its lessons are rewritten. Words of Level 
 | element | one of the things in a set | one-of-a-set | what belongs to it | |
 | real number | any number on the number line | where-it-lives | | |
 
-## Level 3 (planned)
+## Level 3
 
 | Word | In plain words | Lesson | Nickname | Not after it |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ A level loses "(planned)" when all of its lessons are rewritten. Words of Level 
 | Gaussian | another name for normal | bell | | |
 | density * | the height of the curve: the area below it gives the probability | bell | height | |
 
-## Level 4 (planned)
+## Level 4
 
 | Word | In plain words | Lesson | Nickname | Not after it |
 |---|---|---|---|---|
@@ -122,12 +122,12 @@ A level loses "(planned)" when all of its lessons are rewritten. Words of Level 
 | forward pass | calculate from the input to the output | backwards | way forward | |
 | backward pass | calculate the derivatives from the output back to the input | backwards | walk back | `walk back`, `way back` |
 | backpropagation | calculate all derivatives of a network with one backward pass | backwards | walk back | |
-| gradient | the vector of all partial derivatives | gradient | all slopes in one list | `slopes in one list` |
+| gradient * | the vector of all partial derivatives | gradient | all slopes in one list | `slopes in one list` |
 | minimum * | the lowest point | lowest-place | valley, lowest place | `lowest place` |
 | local minimum | lower than every point near it, but perhaps not the lowest of all | lowest-place | | |
 | saddle point | the gradient is zero, but it is neither a minimum nor a maximum | all-slopes-zero | saddle | |
 
-## Level 5 (planned)
+## Level 5
 
 | Word | In plain words | Lesson | Nickname | Not after it |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ A level loses "(planned)" when all of its lessons are rewritten. Words of Level 
 | one-hot vector | one entry is 1 and all others are 0 | right-answer-as-list | right answer as a list | |
 | cross-entropy | the loss for a predicted distribution: how surprised the model is by the target | cross-entropy | | |
 
-## Level 6 (planned)
+## Level 6
 
 | Word | In plain words | Lesson | Nickname | Not after it |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ A level loses "(planned)" when all of its lessons are rewritten. Words of Level 
 | transformer block | attention and a feed-forward network, each with a residual connection and a layer norm | one-block | | |
 | autoregressive | each new token is added to the text and becomes part of the next input | mini-transformer-writes | the model writes | |
 
-## Level 7 (planned)
+## Level 7
 
 | Word | In plain words | Lesson | Nickname | Not after it |
 |---|---|---|---|---|
