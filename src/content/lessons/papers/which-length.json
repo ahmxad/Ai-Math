@@ -4,7 +4,7 @@
   "nodeId": "node.which-length",
   "metadata": {
     "title": "Norms",
-    "summary": "Squared lengths, and a small number that says which length.",
+    "summary": "There is more than one way to measure the length of a vector, and a subscript says which one is meant.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.which-length-1",
-      "statement": "Work out $\\lVert x \\rVert^2$ without a root"
+      "statement": "Calculate $\\lVert x \\rVert^2$ without a root"
     },
     {
       "id": "objective.which-length-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.which-length-3",
-      "statement": "Read a squared length as an error"
+      "statement": "Read the squared norm of a difference as an error"
     }
   ],
   "introducesSymbolId": "symbol.which-norm",
@@ -29,6 +29,7 @@
     "symbol.bold",
     "symbol.brackets",
     "symbol.decimal-point",
+    "symbol.dot",
     "symbol.equals",
     "symbol.index",
     "symbol.minus",
@@ -42,8 +43,8 @@
   ],
   "aiApplications": [
     {
-      "title": "Models that make pictures",
-      "explanation": "Such a model often learns by comparing two long lists: the right one and its own.",
+      "title": "Models that create pictures",
+      "explanation": "The training of such a model often compares two long vectors, the target and the prediction.",
       "example": "For a picture with $3072$ numbers, $\\lVert \\mathbf{y} - \\hat{\\mathbf{y}} \\rVert^2$ is a sum of $3072$ squares."
     }
   ],
@@ -54,11 +55,11 @@
     {
       "id": "step.arrow",
       "type": "story",
-      "prompt": "The length of a list",
+      "prompt": "The usual norm",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero to 3 right, 4 up.",
-        "interactive": true,
+        "altText": "An arrow x from the origin, 3 to the right and 4 up.",
+        "interactive": false,
         "x": {
           "min": -1,
           "max": 6
@@ -76,18 +77,18 @@
         ]
       },
       "body": [
-        "Move the arrow. Its length comes from its two entries: square them, add up, take the root.",
-        "For $[3, 4]$ this is $\\sqrt{9 + 16} = 5$."
+        "The norm is the length of a vector: square the entries, add the squares, and take the root. For $x = [3, 4]$, this gives $\\sqrt{9 + 16} = 5$.",
+        "To tell it apart from other norms, papers call it the **Euclidean norm**."
       ],
       "latex": "\\lVert x \\rVert = 5"
     },
     {
       "id": "step.squared",
       "type": "story",
-      "prompt": "Squared, without the root",
+      "prompt": "The squared norm",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the squared length of x equals x sub 1 squared plus x sub 2 squared plus and so on plus x sub n squared.",
+        "altText": "The formula: the squared norm of x equals x sub 1 squared plus x sub 2 squared plus and so on plus x sub n squared.",
         "interactive": false,
         "lines": [
           {
@@ -96,25 +97,15 @@
         ]
       },
       "body": [
-        "Papers like the squared length. Squaring takes the root away again, and what is left is a sum of squares.",
-        "Read it aloud: the squared length of x. For $[3, 4]$ it is $25$. A sum of squares also has simple slopes, and that helps in training."
+        "The square undoes the root, so only the sum of the squares is left. For $[3, 4]$, it is $25$.",
+        "Papers often use the squared norm, because its derivatives are simple. For $x_1$, for example, the partial derivative is $2x_1$.",
+        "Read it aloud: the squared norm of x."
       ]
     },
     {
       "id": "step.square",
       "type": "fill-number",
-      "prompt": "$x = [1, -4, 2]$. What is $\\lVert x \\rVert^2$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "Let $x = [1, -4, 2]$. What is $\\lVert x \\rVert^2$?",
       "answer": {
         "op": "rat",
         "num": 21,
@@ -128,9 +119,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the sum of the entries without signs.",
-            "misconception": "You may have forgotten to square.",
-            "hint": "What does the formula do with each entry before adding?"
+            "explanation": "$7$ is $1 + 4 + 2$, the sum of the absolute values.",
+            "hint": "What does the formula do with each entry before the numbers are added?"
           }
         },
         {
@@ -140,9 +130,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $1 - 16 + 4$.",
-            "misconception": "You may have made $(-4)^2$ negative.",
-            "hint": "What is $-4$ times $-4$?"
+            "explanation": "If you take $-16$ for the square of $-4$, you get $1 - 16 + 4 = -11$.",
+            "hint": "What is $-4 \\cdot (-4)$?"
           }
         },
         {
@@ -152,16 +141,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the sum of the entries.",
-            "misconception": "You may have added without squaring.",
-            "hint": "What does the formula do with each entry before adding?"
+            "explanation": "$-1$ is $1 - 4 + 2$, the sum of the entries without squares.",
+            "hint": "What is the square of each entry?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the squared length.",
-        "misconception": "You may have left out an entry.",
-        "hint": "Square each entry, then add."
+        "explanation": "This is not the sum of the squares.",
+        "hint": "First square each of the three entries."
       },
       "check": {
         "kind": "numeric",
@@ -215,15 +202,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$1 + 16 + 4$ is $21$. No root is needed."
+      "whyCorrect": "The squares are $1$, $16$ and $4$, and their sum is $21$."
     },
     {
       "id": "step.one",
       "type": "story",
-      "prompt": "Another way to measure",
+      "prompt": "Another norm",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero to 3 right, 4 up. A second one goes 3 right, and a third one from there 4 up.",
+        "altText": "An arrow x from the origin, 3 to the right and 4 up. Two other arrows lead to the same point: first 3 to the right, then 4 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -245,7 +232,7 @@
             "label": ""
           },
           {
-            "x": 3,
+            "x": 0,
             "y": 4,
             "label": "",
             "from": {
@@ -256,15 +243,15 @@
         ]
       },
       "body": [
-        "In a city you cannot walk straight through the houses. You go $3$ blocks and then $4$ blocks: $7$ in all. That is a length too.",
-        "A small number at the bottom says which length is meant. $2$ is the straight one, and $1$ adds the entries without their signs. If there is no number, it is mostly the straight one."
+        "In a city, you cannot walk straight through the houses. You go $3$ blocks to the right and $4$ blocks up, $7$ in all.",
+        "This is a norm too: the sum of the absolute values of the entries. The subscript says which norm is meant, $1$ for this one and $2$ for the Euclidean norm. Without a subscript, it is usually the Euclidean norm."
       ],
       "latex": "\\lVert x \\rVert_2 = 5, \\quad \\lVert x \\rVert_1 = 7"
     },
     {
       "id": "step.both",
       "type": "story",
-      "prompt": "Two small numbers at once",
+      "prompt": "A subscript and an exponent",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the squared 2 norm of x.",
@@ -276,21 +263,31 @@
         ]
       },
       "body": [
-        "Here a $2$ stands below and another one above. The lower one says which length. The upper one squares it.",
-        "Read it aloud: the squared two norm of x. “Norm” is the word for a length of a list."
+        "The lower $2$ is a subscript, which says that this is the Euclidean norm. The upper $2$ is an exponent, so the norm is squared.",
+        "Read it aloud: the squared two norm of x."
       ]
     },
     {
       "id": "step.three",
       "type": "match-pairs",
-      "prompt": "$x = [6, -8]$. Match each sign with its number.",
+      "prompt": "Here $x = [6, -8]$. Match each sign with its value.",
       "visual": {
-        "kind": "equation",
-        "altText": "The formula: x equals the vector 6, negative 8.",
+        "kind": "vector-plane",
+        "altText": "An arrow x from the origin, 6 to the right and 8 down.",
         "interactive": false,
-        "lines": [
+        "x": {
+          "min": -1,
+          "max": 9
+        },
+        "y": {
+          "min": -9,
+          "max": 1
+        },
+        "vectors": [
           {
-            "latex": "x = [6, -8]"
+            "x": 6,
+            "y": -8,
+            "label": "$x$"
           }
         ]
       },
@@ -411,47 +408,43 @@
           "leftPairId": "one",
           "rightPairId": "two",
           "feedback": {
-            "explanation": "$10$ needs squares and a root.",
-            "misconception": "You may have mixed up the small numbers.",
-            "hint": "Which length only adds the entries without their signs?"
+            "explanation": "$10$ is the Euclidean norm, with squares and a root.",
+            "hint": "What does the subscript $1$ tell you to add?"
           }
         },
         {
           "leftPairId": "two",
           "rightPairId": "square",
           "feedback": {
-            "explanation": "$100$ is the sum of the squares. The root is still missing.",
-            "misconception": "You may have stopped before the root.",
-            "hint": "Which of the signs has an exponent $2$?"
+            "explanation": "$100$ is the sum of the squares, without the root.",
+            "hint": "Which of the three signs has an exponent?"
           }
         },
         {
           "leftPairId": "square",
           "rightPairId": "two",
           "feedback": {
-            "explanation": "$10$ is the length itself.",
-            "misconception": "You may have overlooked the exponent $2$.",
-            "hint": "What is the length, times itself?"
+            "explanation": "$10$ is the norm itself, but the sign has an exponent.",
+            "hint": "What does the exponent $2$ do with the norm?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "You may have lost track of the small numbers.",
-        "hint": "Work out $6^2 + 8^2$ first. Then ask which sign takes the root."
+        "explanation": "At least one of the pairs does not fit.",
+        "hint": "Calculate the sum of the squares first. For which sign do you then take the root?"
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "$6 + 8$ is $14$. $36 + 64$ is $100$, and its root is $10$."
+      "whyCorrect": "The sum of the absolute values is $6 + 8 = 14$. The sum of the squares is $36 + 64 = 100$, and its root is $10$."
     },
     {
       "id": "step.error",
       "type": "story",
-      "prompt": "The distance as an error",
+      "prompt": "The distance from the target",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the squared length of, open bracket, bold y minus bold y hat, close bracket.",
+        "altText": "The formula: the squared norm of, open bracket, bold y minus bold y hat, close bracket.",
         "interactive": false,
         "lines": [
           {
@@ -461,30 +454,48 @@
         "letters": [
           {
             "latex": "\\mathbf{y}",
-            "meaning": "the right list"
+            "meaning": "the target, a vector"
           },
           {
             "latex": "\\hat{\\mathbf{y}}",
-            "meaning": "the predicted list"
+            "meaning": "the prediction, a vector"
           }
         ]
       },
       "body": [
-        "Subtract one list from another, and you get an arrow between them. Its squared length says how far the prediction is off.",
-        "Read it aloud: the squared length of bold y minus bold y hat. If every entry is right, it is $0$."
+        "The norm of a difference is the distance between two vectors. So this squared norm says how wrong a prediction is, and it is $0$ only if every entry is right.",
+        "The order does not matter, because $\\hat{\\mathbf{y}} - \\mathbf{y}$ has the same squares.",
+        "Read it aloud: the squared norm of bold y minus bold y hat."
       ]
     },
     {
       "id": "step.distance",
       "type": "fill-number",
-      "prompt": "$\\mathbf{y} = [4, 1, 2]$ and $\\hat{\\mathbf{y}} = [1, 3, 8]$. What is the squared error?",
+      "prompt": "What is $\\lVert \\mathbf{y} - \\hat{\\mathbf{y}} \\rVert^2$ for these two vectors?",
       "visual": {
-        "kind": "equation",
-        "altText": "The formula: the squared length of, open bracket, bold y minus bold y hat, close bracket.",
+        "kind": "matrix-grid",
+        "altText": "Two vectors. The target, bold y: 4, 1, 2. The prediction, bold y hat: 1, 3, 8.",
         "interactive": false,
-        "lines": [
+        "matrices": [
           {
-            "latex": "\\lVert \\mathbf{y} - \\hat{\\mathbf{y}} \\rVert^2"
+            "label": "$\\mathbf{y}$",
+            "rows": [
+              [
+                4,
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "$\\hat{\\mathbf{y}}$",
+            "rows": [
+              [
+                1,
+                3,
+                8
+              ]
+            ]
           }
         ]
       },
@@ -501,9 +512,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is the length of the difference.",
-            "misconception": "You may have taken the root.",
-            "hint": "What does the exponent $2$ say?"
+            "explanation": "$7$ is the norm of the difference.",
+            "hint": "What does the exponent $2$ do with the norm?"
           }
         },
         {
@@ -513,9 +523,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $(3 - 2 - 6)^2$.",
-            "misconception": "You may have added before you squared.",
-            "hint": "What do you square: each entry or their sum?"
+            "explanation": "If you add the three differences before you square, you get $(3 - 2 - 6)^2 = 25$.",
+            "hint": "What do you square in a norm, each entry or their sum?"
           }
         },
         {
@@ -525,16 +534,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the sum without signs.",
-            "misconception": "You may have used the other length.",
-            "hint": "Which length needs squares?"
+            "explanation": "$11$ is $3 + 2 + 6$, the sum of the absolute values.",
+            "hint": "Which norm is usually meant if there is no subscript?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the squared error.",
-        "misconception": "You may have used one of the two lists alone.",
-        "hint": "First subtract one list from the other, place by place."
+        "explanation": "This is not the squared norm of the difference.",
+        "hint": "First subtract the vectors, entry by entry."
       },
       "check": {
         "kind": "numeric",
@@ -612,57 +619,43 @@
           "den": 1
         }
       },
-      "whyCorrect": "The difference is $[3, -2, -6]$, and $9 + 4 + 36$ is $49$."
+      "whyCorrect": "The difference is $[3, -2, -6]$, and the sum of its squares is $9 + 4 + 36 = 49$."
     },
     {
       "id": "step.zero",
       "type": "mcq",
-      "prompt": "For which lists is $\\lVert x \\rVert^2 = 0$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "For which vectors is $\\lVert x \\rVert^2 = 0$?",
       "choices": [
         {
           "id": "sum",
-          "label": "For every list whose entries add up to $0$",
+          "label": "For all vectors whose entries add up to $0$",
           "correct": false,
           "feedback": {
-            "explanation": "$[3, -3]$ is such a list, and its squared length is $18$.",
-            "misconception": "You may have thought that entries can cancel.",
-            "hint": "Can a square be below zero?"
+            "explanation": "$[3, -3]$ is such a vector, and its squared norm is $9 + 9 = 18$.",
+            "hint": "Can the square of a number be negative?"
           }
         },
         {
           "id": "empty",
-          "label": "For no list, because each list has a length above $0$",
+          "label": "For no vector, because every norm is above $0$",
           "correct": false,
           "feedback": {
-            "explanation": "One list has the length $0$.",
-            "misconception": "You may have thought only of arrows that you can see.",
+            "explanation": "A norm is never negative, but it can be $0$.",
             "hint": "Which number has the square $0$?"
           }
         },
         {
           "id": "right",
-          "label": "Only for lists in which every entry is $0$",
+          "label": "Only for vectors in which every entry is $0$",
           "correct": true
         },
         {
           "id": "small",
-          "label": "For every list with entries from $-0.1$ to $0.1$",
+          "label": "For all vectors with entries from $-0.1$ to $0.1$",
           "correct": false,
           "feedback": {
-            "explanation": "The squares of small numbers are small, but mostly not $0$.",
-            "misconception": "You may have thought of a rounded number.",
-            "hint": "Which numbers have a square of exactly $0$?"
+            "explanation": "The squared norm of $[0.1, 0.1]$ is $0.02$. This is small, but it is not $0$.",
+            "hint": "When is a sum of squares exactly $0$?"
           }
         }
       ],
@@ -670,22 +663,12 @@
         "kind": "conceptual",
         "rationale": "The question asks what follows from a statement. Nothing is calculated."
       },
-      "whyCorrect": "Squares are never below zero, so nothing can cancel. Only zeros give the sum $0$."
+      "whyCorrect": "A square is never negative, so the squares cannot cancel. Their sum is $0$ only if each of them is $0$."
     },
     {
       "id": "step.rows",
       "type": "spot-error",
-      "prompt": "$x = [1, -2, 2]$. Which row is wrong?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: x equals the vector 1, negative 2, 2.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "x = [1, -2, 2]"
-          }
-        ]
-      },
+      "prompt": "Let $x = [1, -2, 2]$. Which row contains the mistake?",
       "lines": [
         {
           "id": "one",
@@ -720,9 +703,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. The signs do not count.",
-            "misconception": "You may have expected $1 - 2 + 2$.",
-            "hint": "What does the small $1$ mean?"
+            "explanation": "This row is correct. It adds the absolute values of the entries.",
+            "hint": "Now check the rows with a subscript $2$."
           }
         },
         {
@@ -758,9 +740,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. $(-2)^2$ is $4$.",
-            "misconception": "You may have expected a minus sign.",
-            "hint": "What is $-2$ times $-2$?"
+            "explanation": "This row is correct. The square of $-2$ is $4$.",
+            "hint": "Which other row should contain the same squares?"
           }
         },
         {
@@ -857,16 +838,15 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. If every entry is doubled, the length is doubled too.",
-            "misconception": "You may have expected $3$.",
-            "hint": "What are the entries of $2x$?"
+            "explanation": "This row is correct. The entries of $2x$ are $2$, $-4$ and $4$, and $\\sqrt{36} = 6$.",
+            "hint": "If you double a vector, its norm doubles too. Do the other rows fit this?"
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "The squares add up to $9$, and the root of $9$ is $3$. The row took the root of $5$, the sum without squares."
+      "whyCorrect": "The Euclidean norm needs the squares of the entries: $\\sqrt{1 + 4 + 4} = \\sqrt{9} = 3$. The row with the mistake adds the absolute values instead."
     }
   ]
 }

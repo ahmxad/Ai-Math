@@ -37,7 +37,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['u \\cdot v = -2', 'u dot v equals negative 2'],
     ['u_1 \\cdot v_1', 'u sub 1 times v sub 1'],
     ['2 \\cdot v', '2 times v'],
-    ['\\lVert v \\rVert = 5', 'the length of v equals 5'],
+    ['\\lVert v \\rVert = 5', 'the norm of v equals 5'],
     ['\\operatorname{softmax}\\left(\\frac{s}{T}\\right) V', 'softmax of, open bracket, s over T, close bracket V'],
     ['Q = XW^Q', 'Q equals X W Q'],
     ['e^{-\\infty}', 'e to the power of negative infinity'],
@@ -84,7 +84,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\nabla f = [4, 3]', 'the gradient of f equals the vector 4, 3'],
     ['\\nabla_\\theta L(\\theta)', 'the gradient, for theta, of L of theta'],
     ['\\lVert v \\rVert_2^2', 'the squared 2 norm of v'],
-    ['\\lVert v \\rVert^2', 'the squared length of v'],
+    ['\\lVert v \\rVert^2', 'the squared norm of v'],
     ['\\lvert S \\rvert = 3', 'the size of S equals 3'],
     ['x^{(3)}_2', 'x number 3 sub 2'],
     ['\\mathbf{x} \\cdot \\mathbf{1}', 'bold x dot bold 1'],
@@ -112,7 +112,7 @@ test('formulas are read the way a teacher reads them', () => {
     ],
     [
       '\\mathbb{E}_{t, \\mathbf{x}_0}[\\lVert \\boldsymbol{\\epsilon} - \\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_0, t) \\rVert^2]',
-      'the expected value over t, bold x sub 0, of the squared length of, open bracket, bold epsilon minus bold epsilon sub theta of bold x sub 0 and t, close bracket',
+      'the expected value over t, bold x sub 0, of the squared norm of, open bracket, bold epsilon minus bold epsilon sub theta of bold x sub 0 and t, close bracket',
     ],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);

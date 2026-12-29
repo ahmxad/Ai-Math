@@ -4,7 +4,7 @@
   "nodeId": "node.other-ways-to-write",
   "metadata": {
     "title": "Equivalent notation",
-    "summary": "One idea, many signs.",
+    "summary": "Papers can write the same calculation in different ways, for example a root as a power.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.other-ways-to-write-1",
-      "statement": "Read $\\exp(x)$"
+      "statement": "Read $\\exp(x)$, also in the softmax formula"
     },
     {
       "id": "objective.other-ways-to-write-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.other-ways-to-write-3",
-      "statement": "See when two lines of a formula say the same"
+      "statement": "Decide whether two expressions are equal"
     }
   ],
   "introducesSymbolId": "symbol.exp",
@@ -48,9 +48,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Reading code and papers side by side",
-      "explanation": "Programs write these formulas with words and signs from the keyboard. The meaning is the same.",
-      "example": "“exp(s) / exp(s).sum()” in a program is the softmax formula of a paper."
+      "title": "Formulas in programs",
+      "explanation": "Programs contain the same formulas as papers, but written with the letters and signs of a keyboard.",
+      "example": "“exp(s) / exp(s).sum()” in a Python program is the softmax of a vector $s$."
     }
   ],
   "bookSectionIds": [
@@ -60,10 +60,10 @@
     {
       "id": "step.exp",
       "type": "story",
-      "prompt": "Out of the exponent",
+      "prompt": "The function exp",
       "visual": {
         "kind": "function-machine",
-        "altText": "A machine named exp. 2 goes in, about 7.39 comes out.",
+        "altText": "A function named exp. The input is 2, and the output is about 7.39.",
         "interactive": true,
         "variable": "x",
         "input": 2,
@@ -81,8 +81,8 @@
         ]
       },
       "body": [
-        "Long exponents are hard to read, because they are so small. So papers write them in brackets on the line.",
-        "$\\exp(x)$ is the same as $e^x$. Read it aloud: exp of x. So $\\exp$ undoes a logarithm, as $e^x$ does: $\\exp(\\log x)$ is $x$, for $x$ above zero."
+        "A long exponent is hard to read, because it is printed so small. So papers often write $\\exp(x)$ for $e^x$. Read it aloud: exp of x.",
+        "Like $e^x$, this function undoes the logarithm: $\\exp(\\log x)$ is $x$, for every $x$ above zero."
       ],
       "latex": "\\exp(x) = e^x"
     },
@@ -90,17 +90,6 @@
       "id": "step.exp-log",
       "type": "fill-number",
       "prompt": "What is $\\exp(\\log 5) + \\exp(0)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 6,
@@ -114,8 +103,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $\\exp(\\log 5) + 0$.",
-            "misconception": "You may have thought that $\\exp(0)$ is $0$.",
+            "explanation": "If you take $0$ for $\\exp(0)$, you get $5 + 0 = 5$.",
             "hint": "What is $e^0$?"
           }
         },
@@ -126,8 +114,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $\\exp(0)$ alone.",
-            "misconception": "You may have thought that $\\exp(\\log 5)$ is $0$.",
+            "explanation": "$1$ is only the second term, $\\exp(0)$.",
             "hint": "What does $\\exp$ do with a logarithm?"
           }
         },
@@ -138,16 +125,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then both parts would be $1$.",
-            "misconception": "You may have thought that $\\log 5$ is $0$.",
+            "explanation": "$2$ is $1 + 1$, but $\\exp(\\log 5)$ is not $1$.",
             "hint": "$\\log 5$ is the exponent that gives $5$. What is $e$ to this power?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the sum.",
-        "misconception": "$\\exp$ and $\\log$ undo each other.",
-        "hint": "Work out both parts by themselves."
+        "explanation": "This is not the sum of the two terms.",
+        "hint": "Calculate each term first. What does $\\exp$ do with a logarithm?"
       },
       "check": {
         "kind": "numeric",
@@ -181,12 +166,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$\\exp$ takes the logarithm away again, so the first part is $5$. $e^0$ is $1$."
+      "whyCorrect": "$\\exp$ undoes the logarithm, so the first term is $5$. The second term is $e^0 = 1$. Together, this is $6$."
     },
     {
       "id": "step.softmax",
       "type": "story",
-      "prompt": "Softmax in a paper",
+      "prompt": "Softmax with exp",
       "visual": {
         "kind": "equation",
         "altText": "The formula: p sub i equals exp of s sub i over the sum over j of exp of s sub j.",
@@ -198,14 +183,14 @@
         ]
       },
       "body": [
-        "You know this one. The numerator is the power for score $i$. The denominator is the sum of the powers for all scores.",
-        "In the denominator stands $j$ and not $i$. The letter $j$ goes through all places, but $i$ is fixed. When there is no upper end at the sum sign, all places are meant."
+        "You know this formula: it is softmax. The numerator is $e$ to the power of the score $s_i$, and the denominator is the sum of these powers for all scores.",
+        "The index $i$ is fixed, because it says which probability you calculate. In the denominator, $j$ takes all values. If a sum sign has no upper end, all indices are meant."
       ]
     },
     {
       "id": "step.share",
       "type": "fill-number",
-      "prompt": "$s = [0, \\log 4]$. What is $p_2$?",
+      "prompt": "Let $s = [0, \\log 4]$. What is $p_2$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: p sub i equals exp of s sub i over the sum over j of exp of s sub j.",
@@ -230,9 +215,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$0.2$ is $p_1$.",
-            "misconception": "You may have taken the wrong place.",
-            "hint": "Which score stands at place $2$?"
+            "explanation": "$0.2$ is $p_1$, the first probability.",
+            "hint": "Which score has the index $2$?"
           }
         },
         {
@@ -242,9 +226,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the numerator.",
-            "misconception": "You may have forgotten to divide.",
-            "hint": "What is the sum of both powers?"
+            "explanation": "$4$ is only the numerator, $\\exp(\\log 4)$.",
+            "hint": "What is the sum of the two powers?"
           }
         },
         {
@@ -254,16 +237,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the first score would get nothing.",
-            "misconception": "You may have thought that $\\exp(0)$ is $0$.",
-            "hint": "What is $e^0$?"
+            "explanation": "If $p_2$ is $1$, then $p_1$ is $0$. But softmax gives every score more than $0$.",
+            "hint": "What is $\\exp(0)$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not $p_2$.",
-        "misconception": "You may have used the scores and not their powers.",
-        "hint": "Work out both powers. Divide the second one by their sum."
+        "explanation": "This is not $p_2$.",
+        "hint": "First calculate $\\exp(s_1)$ and $\\exp(s_2)$."
       },
       "check": {
         "kind": "numeric",
@@ -311,7 +292,7 @@
           "den": 5
         }
       },
-      "whyCorrect": "The powers are $1$ and $4$. $4$ out of $5$ is $0.8$."
+      "whyCorrect": "The powers are $\\exp(0) = 1$ and $\\exp(\\log 4) = 4$, and their sum is $5$. So $p_2$ is $\\frac{4}{5} = 0.8$."
     },
     {
       "id": "step.powers",
@@ -328,26 +309,14 @@
         ]
       },
       "body": [
-        "To save space, papers write fractions and roots as powers.",
-        "A minus in the exponent means: one divided by it. The exponent one half means: the root. That fits the rule for powers: $a^{1/2} \\cdot a^{1/2} = a^1$. The number $a$ must be above zero.",
-        "For a slash, the rule is the same as for the fraction bar: $a / b$ is $\\frac{a}{b}$."
+        "The exponent $-1$ means one divided by $a$, and the exponent $\\frac{1}{2}$ means the square root, for every $a$ above zero. This fits the rule for powers with the same base: $a^{1/2} \\cdot a^{1/2} = a^{1/2 + 1/2} = a$.",
+        "With this notation, a formula fits into a line of text. The slash does the same for the fraction bar: $a / b$ is $\\frac{a}{b}$."
       ]
     },
     {
       "id": "step.same",
       "type": "match-pairs",
-      "prompt": "Match what is the same.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Match each power with its value.",
       "pairs": [
         {
           "id": "minus",
@@ -424,39 +393,35 @@
           "leftPairId": "minus",
           "rightPairId": "both",
           "feedback": {
-            "explanation": "$\\frac{1}{3}$ needs the root as well.",
-            "misconception": "You may have seen only the fraction.",
-            "hint": "Is there a one half in the exponent?"
+            "explanation": "$\\frac{1}{3}$ is one divided by a root, but the exponent $-1$ does not ask for a root.",
+            "hint": "What does the minus sign in the exponent mean?"
           }
         },
         {
           "leftPairId": "half",
           "rightPairId": "both",
           "feedback": {
-            "explanation": "The minus is missing here.",
-            "misconception": "You may have thought that each such exponent gives a fraction.",
-            "hint": "What is $\\sqrt{9}$?"
+            "explanation": "With the base $9$, only a negative exponent gives a value below $1$. Here it is positive.",
+            "hint": "What does the exponent $\\frac{1}{2}$ mean?"
           }
         },
         {
           "leftPairId": "both",
           "rightPairId": "minus",
           "feedback": {
-            "explanation": "$\\frac{1}{9}$ comes without the root.",
-            "misconception": "You may have used only the minus.",
-            "hint": "What is $\\sqrt{9}$? And one divided by it?"
+            "explanation": "$\\frac{1}{9}$ is one divided by $9$, without a root.",
+            "hint": "First take the root of $9$. What does the minus sign then tell you to do?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "The minus and the one half do different things.",
-        "hint": "Minus: one divided by it. One half: the root. Take them one after the other."
+        "explanation": "At least one of the pairs does not fit.",
+        "hint": "Begin with $9^{1/2}$. Which number multiplied by itself is $9$?"
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "$\\sqrt{9}$ is $3$, and one divided by $3$ is $\\frac{1}{3}$."
+      "whyCorrect": "$9^{-1}$ is one divided by $9$, and $9^{1/2}$ is $\\sqrt{9} = 3$. For $9^{-1/2}$, take the root and divide one by it: $\\frac{1}{3}$."
     },
     {
       "id": "step.dot",
@@ -473,34 +438,22 @@
         ]
       },
       "body": [
-        "All three give the same number. Each paper chooses the one that fits its other formulas.",
-        "Between letters, the dot for “times” is often left out: $u_i v_i$ means $u_i \\cdot v_i$."
+        "All three expressions give the same number. In $u^{\\top} v$, both vectors are columns, so this is the matrix product of a row and a column.",
+        "Between letters, papers often leave out the dot: $u_i v_i$ means $u_i \\cdot v_i$."
       ]
     },
     {
       "id": "step.odd",
       "type": "mcq",
-      "prompt": "$u$ and $v$ are lists with $3$ entries, written as columns. Which one is not the same as the others?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "$u$ and $v$ are vectors with $3$ entries, written as columns. Which expression is not equal to the others?",
       "choices": [
         {
           "id": "dot",
           "label": "$u \\cdot v$",
           "correct": false,
           "feedback": {
-            "explanation": "This is the dot product, one number.",
-            "misconception": "You may have missed that one of the others is a table.",
-            "hint": "Work out the shapes: which one does not give one number?"
+            "explanation": "This is the dot product, a single number.",
+            "hint": "Which expression does not give a single number?"
           }
         },
         {
@@ -508,9 +461,8 @@
           "label": "$u^{\\top} v$",
           "correct": false,
           "feedback": {
-            "explanation": "$1 \\times 3$ meets $3 \\times 1$. That gives one number.",
-            "misconception": "You may have thought that the raised sign changes the result.",
-            "hint": "Work out the shapes: which one does not give one number?"
+            "explanation": "The shapes are $1 \\times 3$ and $3 \\times 1$, so the result is a single number, the dot product.",
+            "hint": "What are the shapes in the other expression with $\\top$?"
           }
         },
         {
@@ -523,9 +475,8 @@
           "label": "$\\sum_i u_i v_i$",
           "correct": false,
           "feedback": {
-            "explanation": "This is the dot product, written out.",
-            "misconception": "You may have looked for the longest one.",
-            "hint": "Work out the shapes: which one does not give one number?"
+            "explanation": "This is the dot product, written as a sum.",
+            "hint": "Which expression does not give a single number?"
           }
         }
       ],
@@ -533,23 +484,12 @@
         "kind": "conceptual",
         "rationale": "The question asks which shape is different. Nothing is calculated."
       },
-      "whyCorrect": "$3 \\times 1$ meets $1 \\times 3$. That gives a table with nine entries."
+      "whyCorrect": "In $u v^{\\top}$, the shapes are $3 \\times 1$ and $1 \\times 3$, so the result is a $3 \\times 3$ matrix. The other expressions are the dot product, a single number."
     },
     {
       "id": "step.minus-log",
       "type": "fill-number",
       "prompt": "What is $\\exp(-\\log 4)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 1,
@@ -563,9 +503,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A power of $e$ is never below zero.",
-            "misconception": "You may have pulled the minus sign out.",
-            "hint": "What does a minus in the exponent mean?"
+            "explanation": "A power of $e$ is never negative.",
+            "hint": "What does a minus sign in the exponent mean?"
           }
         },
         {
@@ -575,9 +514,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $\\exp(\\log 4)$.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "What does a minus in the exponent mean?"
+            "explanation": "$4$ is $\\exp(\\log 4)$, without the minus sign.",
+            "hint": "What does a minus sign in the exponent mean?"
           }
         },
         {
@@ -588,15 +526,13 @@
           },
           "feedback": {
             "explanation": "A power of $e$ is never $0$.",
-            "misconception": "You may have thought that a minus takes everything away.",
-            "hint": "What does a minus in the exponent mean?"
+            "hint": "What is $\\exp(\\log 4)$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the result.",
-        "misconception": "A minus in the exponent means: one divided by it.",
-        "hint": "What is $\\exp(\\log 4)$? Then divide one by it."
+        "explanation": "This is not the value of $\\exp(-\\log 4)$.",
+        "hint": "What is $\\exp(\\log 4)$, and what does the minus sign change?"
       },
       "check": {
         "kind": "numeric",
@@ -620,12 +556,12 @@
           "den": 4
         }
       },
-      "whyCorrect": "$\\exp(\\log 4)$ is $4$, and one divided by it is $\\frac{1}{4}$."
+      "whyCorrect": "$\\exp(\\log 4)$ is $4$. The minus sign in the exponent means one divided by this, so the result is $\\frac{1}{4} = 0.25$."
     },
     {
       "id": "step.move",
       "type": "story",
-      "prompt": "Numbers move through a sum",
+      "prompt": "A factor in front of a sum",
       "visual": {
         "kind": "equation",
         "altText": "The formula: 1 over n the sum over i of x sub i equals the sum over i of x sub i over n.",
@@ -637,24 +573,14 @@
         ]
       },
       "body": [
-        "Some factors are the same for all places. They can stand in front of the sum or inside. Both sides say the same.",
-        "With $x = [2, 4]$ and $n = 2$: half of $6$ is $3$, and $1 + 2$ is $3$ too."
+        "If all terms of a sum have the same factor, it can be in front of the sum or inside it. Here this factor is $\\frac{1}{n}$.",
+        "For $x = [2, 4]$ and $n = 2$, the left side is half of $6$, and the right side is $1 + 2$. Both are $3$."
       ]
     },
     {
       "id": "step.inside",
       "type": "mcq",
-      "prompt": "Which one is the same as $\\frac{1}{2} \\sum_i x_i^2$, for $x = [a, b]$?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: one half the sum over i of x sub i squared.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "\\frac{1}{2} \\sum_i x_i^2"
-          }
-        ]
-      },
+      "prompt": "Let $x = [a, b]$. Which expression is equal to $\\frac{1}{2} \\sum_i x_i^2$?",
       "choices": [
         {
           "id": "half",
@@ -706,9 +632,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the $2$ is squared as well.",
-            "misconception": "You may have moved the number into the square.",
-            "hint": "Does the $\\frac{1}{2}$ stand before or after squaring?"
+            "explanation": "Here the $2$ in the denominator is squared too, so each term is $\\frac{1}{4}$ of a square.",
+            "hint": "What does the exponent in $x_i^2$ belong to?"
           }
         },
         {
@@ -796,8 +721,7 @@
           "correct": false,
           "feedback": {
             "explanation": "Here the entries are added before they are squared.",
-            "misconception": "You may have moved the square out of the sum.",
-            "hint": "What is squared: each entry or the sum?"
+            "hint": "What is squared in the formula, each entry or the sum?"
           }
         },
         {
@@ -842,9 +766,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Only the first part was halved.",
-            "misconception": "You may have thought that the number belongs to the first place.",
-            "hint": "What does the $\\frac{1}{2}$ stand in front of?"
+            "explanation": "Here only the first square is multiplied by $\\frac{1}{2}$.",
+            "hint": "Which terms of the sum get the factor in front?"
           }
         }
       ],
@@ -938,7 +861,7 @@
           }
         }
       },
-      "whyCorrect": "The $\\frac{1}{2}$ goes to every part of the sum, after squaring."
+      "whyCorrect": "The sum is $a^2 + b^2$, and the factor $\\frac{1}{2}$ belongs to both terms."
     }
   ]
 }

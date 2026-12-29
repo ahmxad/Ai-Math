@@ -4,7 +4,7 @@
   "nodeId": "node.sums-over-sets",
   "metadata": {
     "title": "Sums over sets",
-    "summary": "Which things are added, and how many there are.",
+    "summary": "Papers often add over the elements of a set, such as the examples of a batch, and sometimes with two sum signs in a row.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,21 +13,22 @@
   "objectives": [
     {
       "id": "objective.sums-over-sets-1",
-      "statement": "Read $\\lvert S \\rvert$ and work out a mean over a set"
+      "statement": "Read $\\lvert S \\rvert$, and calculate a mean over a set"
     },
     {
       "id": "objective.sums-over-sets-2",
-      "statement": "Read a sum over pairs"
+      "statement": "Calculate a sum over a set of pairs"
     },
     {
       "id": "objective.sums-over-sets-3",
-      "statement": "Work out two sums in a row"
+      "statement": "Calculate two sums in a row"
     }
   ],
   "introducesSymbolId": "symbol.size",
   "usesSymbolIds": [
     "symbol.batch",
     "symbol.brackets",
+    "symbol.decimal-point",
     "symbol.dot",
     "symbol.equals",
     "symbol.fraction-bar",
@@ -45,8 +46,8 @@
   "aiApplications": [
     {
       "title": "The loss of a batch",
-      "explanation": "For each move of training, the losses of a batch are added and divided by its size.",
-      "example": "Papers write $\\frac{1}{\\lvert \\mathcal{B} \\rvert} \\sum_{i \\in \\mathcal{B}} L_i$. With $64$ examples in the batch, $\\lvert \\mathcal{B} \\rvert = 64$."
+      "explanation": "For each update, the losses of a batch are added, and the sum is divided by the number of examples. The batch is a set of indices, $\\mathcal{B}$.",
+      "example": "Papers write this mean as $\\frac{1}{\\lvert \\mathcal{B} \\rvert} \\sum_{i \\in \\mathcal{B}} L_i$. If the batch has $64$ examples, then $\\lvert \\mathcal{B} \\rvert = 64$."
     }
   ],
   "bookSectionIds": [
@@ -56,11 +57,11 @@
     {
       "id": "step.places",
       "type": "story",
-      "prompt": "Only the places in the set",
+      "prompt": "A set below the sum sign",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with five losses: 2, 9, 4, 6, 1.",
-        "interactive": true,
+        "altText": "The losses of five examples, with their indices. 1: 2. 2: 9. 3: 4. 4: 6. 5: 1.",
+        "interactive": false,
         "matrices": [
           {
             "label": "$L$",
@@ -72,24 +73,27 @@
                 6,
                 1
               ]
+            ],
+            "columnNames": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
             ]
           }
-        ],
-        "selected": {
-          "row": 1,
-          "column": 1
-        }
+        ]
       },
       "body": [
-        "Here are five losses. Move through the list.",
-        "Below a sum sign can stand a set of places. For $S = \\{1, 3, 4\\}$, only the places $1$, $3$ and $4$ are added: $2 + 4 + 6 = 12$."
+        "Here are the losses of five examples. The set $S = \\{1, 3, 4\\}$ holds the indices of three of them.",
+        "If $i \\in S$ is below the sum sign, only the losses with these indices are added: $2 + 4 + 6 = 12$."
       ],
       "latex": "\\sum_{i \\in S} L_i = 12"
     },
     {
       "id": "step.size",
       "type": "story",
-      "prompt": "How many are there?",
+      "prompt": "The size of a set",
       "visual": {
         "kind": "equation",
         "altText": "The formula: S equals the set of 1, 3, 4, the size of S equals 3.",
@@ -101,25 +105,14 @@
         ]
       },
       "body": [
-        "For a mean, you must also know how many things were added. The sign for it is two upright lines around the set. Read it aloud: the size of S.",
-        "You know these lines from the absolute value. Around one number, they take away the sign. Around a set, they count."
+        "For a mean, you also need the number of elements. It is written with one line on each side of the set. Read it aloud: the size of S.",
+        "Around a number, the same lines mean the absolute value. Around a set, they count its elements."
       ]
     },
     {
       "id": "step.count",
       "type": "fill-number",
-      "prompt": "$S = \\{5, 7, 10, 20\\}$. What is $\\lvert S \\rvert$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Let $S = \\{5, 7, 10, 20\\}$. What is $\\lvert S \\rvert$?",
       "answer": {
         "op": "rat",
         "num": 4,
@@ -133,9 +126,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$42$ is the sum of the numbers.",
-            "misconception": "You may have added what is in the set.",
-            "hint": "What do the lines count?"
+            "explanation": "$42$ is the sum of the elements.",
+            "hint": "What do the lines around a set count?"
           }
         },
         {
@@ -145,9 +137,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is the largest number in the set.",
-            "misconception": "You may have thought of the size of a number.",
-            "hint": "How many numbers stand in the curly brackets?"
+            "explanation": "$20$ is the largest element.",
+            "hint": "Would the size change if this element were $100$?"
           }
         },
         {
@@ -158,15 +149,13 @@
           },
           "feedback": {
             "explanation": "$15$ is the distance from $5$ to $20$.",
-            "misconception": "You may have thought of the length of a line.",
-            "hint": "How many numbers stand in the curly brackets?"
+            "hint": "What do the lines around a set count?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the size of the set.",
-        "misconception": "You may have worked with the numbers themselves.",
-        "hint": "Do not calculate. Count."
+        "explanation": "This is not the number of elements.",
+        "hint": "The values of the elements do not matter here. What does matter?"
       },
       "check": {
         "kind": "numeric",
@@ -201,34 +190,51 @@
           "den": 1
         }
       },
-      "whyCorrect": "Four numbers belong to $S$."
+      "whyCorrect": "The set has the four elements $5$, $7$, $10$ and $20$, so its size is $4$."
     },
     {
       "id": "step.mean",
       "type": "story",
       "prompt": "The mean over a set",
       "visual": {
-        "kind": "equation",
-        "altText": "The formula: 1 over the size of S the sum over i in S of L sub i.",
+        "kind": "matrix-grid",
+        "altText": "The same losses of five examples, with their indices. 1: 2. 2: 9. 3: 4. 4: 6. 5: 1.",
         "interactive": false,
-        "lines": [
+        "matrices": [
           {
-            "latex": "\\frac{1}{\\lvert S \\rvert} \\sum_{i \\in S} L_i"
+            "label": "$L$",
+            "rows": [
+              [
+                2,
+                9,
+                4,
+                6,
+                1
+              ]
+            ],
+            "columnNames": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
           }
         ]
       },
       "body": [
-        "Add the losses at the places in $S$, then divide by their number. With $S = \\{1, 3, 4\\}$ from before, this gives $\\frac{12}{3} = 4$.",
+        "Add the losses with the indices in $S$, and divide by the size of $S$. For $S = \\{1, 3, 4\\}$, this gives $\\frac{12}{3} = 4$.",
         "Read it aloud: one over the size of S, times the sum over i in S, of L i."
-      ]
+      ],
+      "latex": "\\frac{1}{\\lvert S \\rvert} \\sum_{i \\in S} L_i"
     },
     {
       "id": "step.mean-over",
       "type": "fill-number",
-      "prompt": "$L = [3, 1, 30, 5, 13]$ and $S = \\{1, 4, 5\\}$. What is the mean over $S$?",
+      "prompt": "Let $S = \\{1, 4, 5\\}$. What is the mean of these losses over $S$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with five losses: 3, 1, 30, 5, 13.",
+        "altText": "The losses of five examples, with their indices. 1: 3. 2: 1. 3: 30. 4: 5. 5: 13.",
         "interactive": false,
         "matrices": [
           {
@@ -241,6 +247,13 @@
                 5,
                 13
               ]
+            ],
+            "columnNames": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
             ]
           }
         ]
@@ -258,8 +271,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$21$ is the sum.",
-            "misconception": "You may have left out the fraction in front.",
+            "explanation": "$21$ is the sum of the three losses.",
             "hint": "What is $\\lvert S \\rvert$?"
           }
         },
@@ -270,9 +282,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "You divided by all $5$ places.",
-            "misconception": "You may have counted the whole list.",
-            "hint": "How many places belong to $S$?"
+            "explanation": "If you divide the sum $21$ by all $5$ losses, you get $4.2$.",
+            "hint": "How many losses did you add?"
           }
         },
         {
@@ -282,16 +293,14 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "That is the mean of $1$, $4$ and $5$.",
-            "misconception": "You may have added the places themselves.",
-            "hint": "Which losses stand at these places?"
+            "explanation": "This is the mean of $1$, $4$ and $5$. But these are the indices, not the losses.",
+            "hint": "Which loss has the index $4$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the mean over $S$.",
-        "misconception": "You may have used other places.",
-        "hint": "Find the losses at the places $1$, $4$ and $5$. Then take their mean."
+        "explanation": "This is not the mean over $S$.",
+        "hint": "First find the three losses with the indices $1$, $4$ and $5$."
       },
       "check": {
         "kind": "numeric",
@@ -329,12 +338,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The losses are $3$, $5$ and $13$. Their sum is $21$, and $\\lvert S \\rvert$ is $3$."
+      "whyCorrect": "The losses with the indices $1$, $4$ and $5$ are $3$, $5$ and $13$. Their sum is $21$, and $\\lvert S \\rvert$ is $3$, so the mean is $\\frac{21}{3} = 7$."
     },
     {
       "id": "step.pairs",
       "type": "story",
-      "prompt": "A set of pairs",
+      "prompt": "A sum over pairs",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum over the pair x, y in curly D of, open bracket, y minus x, close bracket.",
@@ -346,14 +355,14 @@
         ]
       },
       "body": [
-        "Data often comes in pairs: a question $x$ and its right answer $y$. The set of all pairs mostly has a curly letter, such as $\\mathcal{D}$ for data.",
-        "The sum goes through the set, one pair after the other. For the pair $(2, 5)$ it adds $5 - 2$."
+        "The examples for training are often pairs of an input $x$ and its target $y$. Many papers call the set of all pairs $\\mathcal{D}$, a curly D for “data”.",
+        "The sum has one term for each pair. In the pair $(2, 5)$, $x$ is $2$ and $y$ is $5$, so its term is $5 - 2 = 3$."
       ]
     },
     {
       "id": "step.pairs-sum",
       "type": "fill-number",
-      "prompt": "$\\mathcal{D} = \\{(1, 4), (2, 6), (5, 7)\\}$. What is the sum?",
+      "prompt": "Let $\\mathcal{D} = \\{(1, 4), (2, 6), (5, 7)\\}$. What is this sum?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum over the pair x, y in curly D of, open bracket, y minus x, close bracket.",
@@ -378,8 +387,7 @@
           },
           "feedback": {
             "explanation": "$17$ is the sum of all $y$.",
-            "misconception": "You may have forgotten to subtract $x$.",
-            "hint": "What does the bracket say for one pair?"
+            "hint": "What is subtracted from each $y$?"
           }
         },
         {
@@ -389,9 +397,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The sign is turned.",
-            "misconception": "You may have worked out $x - y$.",
-            "hint": "Which number of the pair is $y$?"
+            "explanation": "If you calculate $x - y$ for each pair, you get $-9$.",
+            "hint": "Is $y$ the first or the second number of a pair?"
           }
         },
         {
@@ -402,15 +409,13 @@
           },
           "feedback": {
             "explanation": "$25$ is the sum of all six numbers.",
-            "misconception": "You may have read the minus as a plus.",
-            "hint": "What does the bracket say for one pair?"
+            "hint": "What does the formula do with $x$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the sum.",
-        "misconception": "You may have left out a pair.",
-        "hint": "Work out $y - x$ for each pair. Then add the three results."
+        "explanation": "This is not the sum of $y - x$ over the three pairs.",
+        "hint": "What is the term for the pair $(1, 4)$?"
       },
       "check": {
         "kind": "numeric",
@@ -464,7 +469,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The three pairs give $3$, $4$ and $2$."
+      "whyCorrect": "The terms are $4 - 1 = 3$, $6 - 2 = 4$ and $7 - 5 = 2$. Their sum is $9$."
     },
     {
       "id": "step.two",
@@ -487,14 +492,14 @@
         ]
       },
       "body": [
-        "Here the data $\\mathcal{D}$ holds texts, and $\\lvert y \\rvert$ is the number of tokens in the text $y$. The left sum takes one text $y$ out of the data.",
-        "For this text, the right sum goes through all its tokens. Then comes the next text."
+        "Here $\\mathcal{D}$ is a set of texts, and $\\lvert y \\rvert$ is the number of tokens in the text $y$.",
+        "The first sum takes one text $y$ after the other. For each text, the second sum adds the losses of all its tokens."
       ]
     },
     {
       "id": "step.how-far",
       "type": "story",
-      "prompt": "How far the right sum goes",
+      "prompt": "The end of the second sum",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum over y in curly D of the sum from t equals 1 to the size of y of L sub t. Marked is: the size of y.",
@@ -506,14 +511,14 @@
         ]
       },
       "body": [
-        "You know $\\lvert y \\rvert$: the number of tokens in $y$. So the right sum stops at the last token of each text.",
-        "“Leo calls” has two tokens and adds two losses. “Leo calls Mia” adds three."
+        "The box shows the last value of $t$. It is different for each text, because $\\lvert y \\rvert$ depends on $y$.",
+        "Suppose $\\mathcal{D}$ has only two texts. “Tom calls” has two tokens, so it adds two losses. “Tom calls Mia” adds three. So the whole sum has five terms."
       ]
     },
     {
       "id": "step.two-sums",
       "type": "fill-number",
-      "prompt": "What is this double sum?",
+      "prompt": "What is the result of these two sums in a row?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum from i equals 1 to 2 of the sum from j equals 2 to 3 of i times j.",
@@ -537,9 +542,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is the part for $i = 1$.",
-            "misconception": "You may have stopped after the first round of $j$.",
-            "hint": "What comes for $i = 2$?"
+            "explanation": "$5$ is only the part for $i = 1$, which is $2 + 3$.",
+            "hint": "Which products do you get for $i = 2$?"
           }
         },
         {
@@ -549,9 +553,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is the part for $i = 2$.",
-            "misconception": "You may have used only the last $i$.",
-            "hint": "What comes for $i = 1$?"
+            "explanation": "$10$ is only the part for $i = 2$, which is $4 + 6$.",
+            "hint": "Which products do you get for $i = 1$?"
           }
         },
         {
@@ -561,9 +564,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $1 \\cdot 2 + 2 \\cdot 3$.",
-            "misconception": "You may have moved both letters at the same time.",
-            "hint": "How many values of $j$ belong to $i = 1$?"
+            "explanation": "$8$ is $1 \\cdot 2 + 2 \\cdot 3$. Here, $i$ and $j$ increase together.",
+            "hint": "For $i = 1$, which values does $j$ have?"
           }
         },
         {
@@ -573,16 +575,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here $i$ and $j$ were added.",
-            "misconception": "You may have overlooked the dot.",
-            "hint": "What stands between $i$ and $j$?"
+            "explanation": "If you add $i$ and $j$ in each term, you get $3 + 4 + 4 + 5 = 16$.",
+            "hint": "What does the dot between $i$ and $j$ mean?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the double sum.",
-        "misconception": "You may have left out some of the four products.",
-        "hint": "Take $i = 1$ and go through all $j$. Then do the same with $i = 2$."
+        "explanation": "This is not the result of the two sums.",
+        "hint": "Begin with $i = 1$, and add the products for all values of $j$."
       },
       "check": {
         "kind": "numeric",
@@ -662,12 +662,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$i = 1$ gives $2 + 3 = 5$. $i = 2$ gives $4 + 6 = 10$."
+      "whyCorrect": "For $i = 1$, the second sum is $1 \\cdot 2 + 1 \\cdot 3 = 5$. For $i = 2$, it is $2 \\cdot 2 + 2 \\cdot 3 = 10$. Together, this is $15$."
     },
     {
       "id": "step.product",
       "type": "story",
-      "prompt": "Products work the same way",
+      "prompt": "A product over a set",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the product over i in S of a sub i.",
@@ -679,23 +679,14 @@
         ]
       },
       "body": [
-        "With the sign $\\prod$ you multiply instead of adding. The part below says again which places count."
+        "A set can also be below the product sign $\\prod$. Then the entries with these indices are multiplied.",
+        "For $a = [7, 3, 2]$ and $S = \\{1, 3\\}$, this gives $7 \\cdot 2 = 14$."
       ]
     },
     {
       "id": "step.product-over",
       "type": "fill-number",
-      "prompt": "$a = [5, 2, 4, 3]$ and $S = \\{2, 3\\}$. What is the product over $S$?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: the product over i in S of a sub i.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "\\prod_{i \\in S} a_i"
-          }
-        ]
-      },
+      "prompt": "Let $a = [5, 2, 4, 3]$ and $S = \\{2, 3\\}$. What is $\\prod_{i \\in S} a_i$?",
       "answer": {
         "op": "rat",
         "num": 8,
@@ -709,9 +700,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $2 + 4$, or $2 \\cdot 3$.",
-            "misconception": "You may have added, or multiplied the places.",
-            "hint": "Which entries stand at the places $2$ and $3$?"
+            "explanation": "$6$ is the sum of the two entries, but also the product of the indices $2$ and $3$.",
+            "hint": "Which two entries do you need, and what does $\\prod$ do with them?"
           }
         },
         {
@@ -721,9 +711,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$120$ is the product of all entries.",
-            "misconception": "You may have overlooked the set.",
-            "hint": "Which places belong to $S$?"
+            "explanation": "$120$ is the product of all four entries.",
+            "hint": "Which indices are in $S$?"
           }
         },
         {
@@ -733,16 +722,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is $4 \\cdot 3$.",
-            "misconception": "You may have started to count at zero.",
-            "hint": "Which entry stands at place $2$?"
+            "explanation": "$12$ is $4 \\cdot 3$, the product of the last two entries.",
+            "hint": "Which entry has the index $2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the product over $S$.",
-        "misconception": "You may have used other places.",
-        "hint": "Find the entries at the two places. Then multiply them."
+        "explanation": "This is not the product over $S$.",
+        "hint": "Find the entries with the indices $2$ and $3$."
       },
       "check": {
         "kind": "numeric",
@@ -767,7 +754,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The entries are $2$ and $4$, and their product is $8$."
+      "whyCorrect": "The entries with the indices $2$ and $3$ are $2$ and $4$, and $2 \\cdot 4 = 8$."
     }
   ]
 }

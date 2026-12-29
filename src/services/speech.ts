@@ -42,7 +42,7 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\pm': 'plus or minus',
   '\\ll': 'is much less than',
   '\\gg': 'is much greater than',
-  '\\odot': 'times, place by place,',
+  '\\odot': 'times, entry by entry,',
   '\\exp': 'exp',
   '\\min': 'the smaller of',
   '\\boxed': '',
@@ -202,12 +202,12 @@ export function speak(latex: string): string {
       } else if (token === '\\lVert') {
         const inner = read(tokens.length, '\\rVert');
         at++;
-        let name = 'length';
+        let name = 'norm';
         if (tokens[at] === '_') {
           at++;
           name = `${argument()} norm`;
         }
-        // "The length of x squared" could mean the length of x².
+        // "The norm of x squared" could mean the norm of x².
         const isSquared = tokens[at] === '^' && tokens[at + 1] === '2';
         if (isSquared) at += 2;
         value(`the ${isSquared ? 'squared ' : ''}${name} of ${isOpenSum(inner) ? `, open bracket, ${inner}, close bracket` : inner}`);
