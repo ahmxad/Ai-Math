@@ -38,7 +38,7 @@
   "aiApplications": [
     {
       "title": "Spam filters",
-      "explanation": "A filter counts words in emails that people have sorted, and Bayes’ rule turns the counts into the probability that a new email is spam. Simple filters treat the words as independent inside spam, and also inside good email. This is not quite true, but it often works well enough.",
+      "explanation": "A filter counts words in emails that people have sorted, and Bayes’ rule turns the counts into the probability that a new email is spam. For several words, a simple filter multiplies their probabilities, as if the words in a spam email were independent of each other. It does the same for good email. This is not quite true, but it often works well enough.",
       "example": "If $8$ of $10$ spam emails and $12$ of $90$ good emails contain the word “prize”, an email with this word is spam with a probability of $0.4$."
     }
   ],
@@ -391,7 +391,7 @@
       },
       "body": [
         "Often there is no table, only probabilities. For “both”, we can start with A or with B, if each of them can happen.",
-        "Let A be spam and B the word “prize”. The probability of spam is $0.1$, so A first gives $0.1 \\cdot 0.8 = 0.08$. The probability of the word is $0.2$, so B first gives $0.2 \\cdot 0.4 = 0.08$. These are the same $8$ emails.",
+        "Let A be spam and B the word “prize”. The probability of spam is $0.1$, so A first gives $0.1 \\cdot 0.8 = 0.08$. The word is in $20$ of the $100$ emails, so its probability is $0.2$, and B first gives $0.2 \\cdot 0.4 = 0.08$. These are the same $8$ emails.",
         "So $P(A) \\cdot P(B \\mid A)$ equals $P(B) \\cdot P(A \\mid B)$."
       ],
       "latex": "0.1 \\cdot 0.8 = 0.2 \\cdot 0.4"
@@ -456,7 +456,7 @@
       },
       "body": [
         "Before you read the email, you know only how common spam is: $P(\\text{spam}) = 0.1$. A probability before we know anything new is called the **prior**.",
-        "Now you see the word. With $P(\\text{prize} \\mid \\text{spam}) = 0.8$ and $P(\\text{prize}) = 0.2$, Bayes’ rule gives $0.4$.",
+        "Now you see the word. $P(\\text{prize} \\mid \\text{spam})$ is $0.8$. $P(\\text{prize})$ is $0.2$, from both groups together: $0.08$ from spam and $0.12$ from good email. So Bayes’ rule gives $0.4$.",
         "So the word makes spam more likely. But spam was rare before, so the probability is still below one half."
       ],
       "latex": "\\frac{0.1 \\cdot 0.8}{0.2} = 0.4"
@@ -863,7 +863,7 @@
         "kind": "conceptual",
         "rationale": "The question asks which facts are missing. No number can be calculated."
       },
-      "whyCorrect": "A marked email is either spam or a good email that was marked by mistake. To compare these two groups, you need to know how common spam is, and how often a good email gets a mark."
+      "whyCorrect": "A marked email is either spam or a good email that was marked by mistake. To compare these two groups, you need to know how common spam is, and how often a good email gets a mark. Both groups together give the denominator."
     },
     {
       "id": "step.no-news",
