@@ -59,7 +59,7 @@ const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.re
 const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])/g;
 
 /** Letters of a word, the events in `P(A, B)` and the bracket after an E look like symbols that they are not. */
-const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?)\[|(?<=\\mathbb\{D\}_\{\\mathrm\{KL\}\})\[/g;
+const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_(?:\{(?:[^{}]|\{[^{}]*\})*\}|\w))? *)\[|(?<=\\mathbb\{D\}_\{\\mathrm\{KL\}\} *)\[/g;
 
 /** The transposed table of older papers: a raised T behind a capital letter. */
 export const RAISED_T = /(?<=[A-Z])\^(?:T(?![a-zA-Z])|\{T\})/g;

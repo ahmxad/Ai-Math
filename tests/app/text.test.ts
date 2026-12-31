@@ -33,6 +33,12 @@ test('a shape is not called a power of ten, and the word for a table holds no le
   expect(found('\\begin{bmatrix} 1 & 2 \\end{bmatrix}')).toEqual(['table']);
 });
 
+test('the brackets of an expected value and of a KL divergence are no vector', () => {
+  const isVector = (latex: string) => symbolsIn(latex, [{ latex: '[' } as unknown as SymbolEntry]).length === 1; // The rest is not read.
+  expect(['\\mathbb{E}[X]', '\\mathbb{E}_t[t^2]', '\\mathbb{E}_{x \\sim \\mathcal{D}} [r]', '\\mathbb{D}_{\\mathrm{KL}} [p]'].map(isVector)).toEqual([false, false, false, false]);
+  expect(isVector('\\mathbb{E}[X] = [1, 2]')).toBe(true);
+});
+
 test('a symbol is shown as it looks in this formula', () => {
   const matrix = { latex: 'W', foundIn: ['W', 'A', 'B', '\\begin{bmatrix}'] } as unknown as SymbolEntry; // The rest is not read.
   expect(signIn('AB = C', matrix)).toBe('A');

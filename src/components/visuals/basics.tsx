@@ -280,7 +280,10 @@ export function FunctionMachines(props: BasicProps<'function-machine'>) {
             </span>
             <Icon name="right" />
             <span class="grid min-h-12 items-center rounded-xl bg-primary-soft px-2 whitespace-nowrap">
-              <RichText text={machine.label} />
+              {/* One box around the words and the letters: in a grid, each of them would get its own line. */}
+              <span>
+                <RichText text={machine.label} />
+              </span>
             </span>
             <Icon name="right" />
             <span class="tabular-nums">{numbers()[index() + 1]}</span>
