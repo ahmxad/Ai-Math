@@ -70,7 +70,7 @@ export function ResetProgress(props: { readonly onClose: () => void; readonly on
         <button
           type="button"
           class="button button-danger px-3"
-          disabled={typed().trim() !== WORD || state() === 'working'}
+          disabled={typed().trim().toUpperCase() !== WORD || state() === 'working'}
           onClick={async event => {
             const dialog = event.currentTarget.closest('dialog')!;
             setState('working');

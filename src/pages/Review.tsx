@@ -226,8 +226,8 @@ function Outcome(props: { readonly answered: readonly Answered[]; readonly kind:
       <Show when={missed().length > 0}>
         <h2 class="mt-8 text-xl">Lessons to repeat</h2>
         <ul class="mt-3 grid gap-3">
-          <For each={missed()}>
-            {({ lesson }) => (
+          <For each={[...new Set(missed().map(({ lesson }) => lesson))]}>
+            {lesson => (
               <li>
                 <a href={links.lesson(lesson)} class="button button-quiet">
                   {lesson.metadata.title}

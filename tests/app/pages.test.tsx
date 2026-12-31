@@ -146,6 +146,8 @@ test('the settings show the start and can take it back', () => {
   click('Start from beginning');
   expect(progress().startNodeId).toBeNull();
   expect(main()).toContain('Starting point: first lesson');
+  // The button is gone, and the row that says the new start has the focus.
+  expect(document.activeElement!.textContent).toContain('Starting point: first lesson');
 });
 
 test('a round of repeating: one question, then the result', () => {

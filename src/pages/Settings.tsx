@@ -30,6 +30,7 @@ export function Settings() {
   const [theme, setTheme] = createSignal(savedTheme());
   const [graphics, setGraphics] = createSignal(savedGraphics());
   const start = () => lessons.find(({ nodeId }) => nodeId === progress().startNodeId);
+  let rows!: HTMLUListElement;
   return (
     <>
       <Title page="Settings" />
@@ -63,7 +64,7 @@ export function Settings() {
           </Choices>
         </div>
         <div>
-          <ul class="mt-6 divide-y divide-line border-y border-line">
+          <ul ref={element => (rows = element)} class="mt-6 divide-y divide-line border-y border-line">
             <Row href={links.backup} name="Backup" icon="backup">
               Download or restore your progress
             </Row>
@@ -80,7 +81,15 @@ export function Settings() {
             </Show>
           </ul>
           <Show when={start()}>
-            <button type="button" class="button button-quiet mt-4 w-full" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
+            <button
+              type="button"
+              class="button button-quiet mt-4 w-full"
+              onClick={() => {
+                void change(saved => startAt(saved, null, new Date()));
+                // This button disappears. The last row says the new starting point.
+                rows.querySelector<HTMLElement>('li:last-child a')?.focus();
+              }}
+            >
               Start from beginning
             </button>
           </Show>
