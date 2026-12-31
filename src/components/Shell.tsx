@@ -1,6 +1,7 @@
 import { useLocation } from '@solidjs/router';
 import type { JSX } from '@solidjs/web';
 import { createEffect, createMemo, createSignal, onSettled, Show, useContext } from 'solid-js';
+import { focusTitle } from '../services/focus.ts';
 import { links } from '../services/links.ts';
 import { dueReviews } from '../services/reviews.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
@@ -38,12 +39,8 @@ export function Shell(props: { readonly children?: JSX.Element }) {
   createEffect(
     () => location.pathname,
     () => {
-      // A page can choose its own place, such as the field of Search. And while the app starts, the browser reads the page by itself.
-      if (main.contains(document.activeElement) || document.querySelector('#first:not(.gone)')) return;
-      const heading = main.querySelector('h1');
-      if (!heading) return;
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
+      // A page can choose its own place, such as the field of Search.
+      if (!main.contains(document.activeElement)) focusTitle(main);
     },
   );
   const Tabs = () => (

@@ -1,10 +1,11 @@
-import { createSignal, For, Show, useContext } from 'solid-js';
+import { createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import { FinishedFormula } from '../components/FinishedFormula.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { LevelSign } from '../components/LevelSign.tsx';
 import { Stage } from '../components/Stage.tsx';
 import { Title } from '../components/Title.tsx';
 import type { UnitId } from '../contracts/curriculum.ts';
+import { focusTitle } from '../services/focus.ts';
 import { formulaPart } from '../services/formula.ts';
 import { doneIn, nextLesson } from '../services/journey.ts';
 import { links } from '../services/links.ts';
@@ -24,6 +25,8 @@ export function Formula() {
   };
   const choose = (id: UnitId | undefined) => setNear(before => (id === undefined || before === id ? null : id));
   const body = () => Math.max(0, units.findIndex(({ unit }) => unit.id === (near() ?? nextLesson(progress(), curriculum)?.unitId)));
+  let main!: HTMLElement;
+  onSettled(() => focusTitle(main));
   return (
     <div class="mx-auto flex min-h-dvh max-w-6xl flex-col">
       <Title page="Attention formula" />
@@ -32,7 +35,7 @@ export function Formula() {
           <Icon name="close" />
         </a>
       </header>
-      <main class="flex flex-1 flex-col px-5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+      <main ref={main} class="flex flex-1 flex-col px-5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <Stage
           class="-mx-5 min-h-52 flex-1"
           run={run()}

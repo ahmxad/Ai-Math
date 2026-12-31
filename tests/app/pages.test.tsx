@@ -58,6 +58,17 @@ test('a new page puts the focus on its title, so a screen reader reads it', () =
   expect(document.activeElement).toBe(document.querySelector('h1'));
 });
 
+test.each(['/lab/vectors', '/formula'])('%s puts the focus on its title too, but not while the app starts', path => {
+  const first = Object.assign(document.createElement('div'), { id: 'first' });
+  // Outside of the body, which the app fills here.
+  document.documentElement.append(first);
+  renderApp(path);
+  expect(document.activeElement).toBe(document.body);
+  first.remove();
+  renderApp(path);
+  expect(document.activeElement).toBe(document.querySelector('h1'));
+});
+
 test('the large formula says what each part is and leads to its level', () => {
   renderApp('/formula');
   expect(text('h1')).toBe('Attention');
