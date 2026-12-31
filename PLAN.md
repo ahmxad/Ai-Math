@@ -39,7 +39,7 @@ A box is ticked only after the work was checked.
 - [x] **After the release:** "Download for offline use", ordered and approved by the user, merged as `d350ea1` and published on 2026-12-28.
 
 - [ ] **8. Final stage: one complete, professional course.** Ordered and approved as a whole by the user on 2026-12-28: [docs/FINAL-STAGE.md](docs/FINAL-STAGE.md).
-  What is done: [docs/FINAL-PROGRESS.md](docs/FINAL-PROGRESS.md). It ends with a pull request, which only the user merges.
+  Finished on 2026-12-31. The pull request waits for the user, who approves the merge. What was done: [docs/FINAL-PROGRESS.md](docs/FINAL-PROGRESS.md). The most important decisions, and one lesson of each level before and after: [docs/FINAL-REVIEW.md](docs/FINAL-REVIEW.md).
 
 **The design and the features are final** (the user's decision of 2026-12-27). Apart from stage 8, only bugs, accessibility and speed are changed.
 

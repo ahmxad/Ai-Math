@@ -6,14 +6,15 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 ## Now
 
 - **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-28 from `d350ea1`.
-- **In progress:** the final stage, on the branch `final-stage`. The order is [FINAL-STAGE.md](FINAL-STAGE.md). **What is done and the exact next step: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).** All lessons are written and reviewed (`check:reviews`: 0 missing). All reviews
-  are done and their findings repaired. Open is the end. The whole stage is approved: work through it without waiting. At the end open a pull request, do not merge it and do not publish.
+- **Finished, and waiting for the user:** the final stage, on the branch `final-stage`, with an open pull request to `main`. Nothing is merged or published. What changed: [FINAL-REVIEW.md](FINAL-REVIEW.md). What was done and measured: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).
+- **Next step, only after the user says so:** merge, then publish, each with its own approval: "Publish" below. No other work is ordered.
 - Feedback of the user comes before everything else.
 
 ## Open
 
 - **Never tested:** a real iPhone, a real screen reader, a phone with a weak graphics chip, a full device, installing from the real address.
 - **Nobody but AI has read the course.** No mathematics teacher and no real beginner.
+- The update from the online version was tried in Chromium and WebKit, not in Firefox. The small open points of the course: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Left as it is, on purpose".
 - If a publication is bad, `gh run rerun <id>` with the id of the last good run of "Publish to GitHub Pages" publishes that one again. Not tried yet.
 - Weak points of the look: [design/LIGHT.md](design/LIGHT.md). Of the pictures: the end of [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 

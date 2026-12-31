@@ -1,4 +1,0 @@
-import { open, at, lessons } from './lib.ts'; import { answerWrong } from '../../../../tests/e2e/play.ts';
-const { browser, page } = await open({ viewport: { width: 390, height: 844 }, hasTouch: true }); let k = 0;
-for (const l of lessons.slice(0, 12)) for (const [i, s] of l.steps.entries()) { if (s.type !== 'fill-number' || k > 2) continue; await at(page, l.id.slice(7), i + 1); try { await answerWrong(page, s); } catch { continue; } await page.waitForTimeout(300); const r = await page.evaluate(() => { const e = document.querySelector('.player-explains'); if (!e) return null; const all = [...e.parentElement!.children].map(x => [x.className.toString().slice(0, 24), Math.round(x.getBoundingClientRect().top)]); return { all, img: e.querySelector('[role=img]')?.getAttribute('aria-label')?.slice(0, 160) }; }); if (r) { k++; console.log(l.id, i + 1, JSON.stringify(r)); } }
-await browser.close();

@@ -3,8 +3,8 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**In progress, 2026-12-31.** All lessons are written, read by the editor and reviewed, and the sweep is finished: after six rounds `check:reviews` says 0 missing (reviews 261 to 272). The last round found 0 High and 0 Medium.
-All accessibility reviewers are done and their findings repaired. Open: the end. **Next: “Next steps”.**
+**Finished, 2026-12-31.** All lessons are written, read by the editor and reviewed, and the sweep is finished: after six rounds `check:reviews` says 0 missing (reviews 261 to 272). The last round found 0 High and 0 Medium.
+All accessibility reviewers are done and their findings repaired. The pull request waits for the user.
 
 ## Parts
 
@@ -18,8 +18,8 @@ All accessibility reviewers are done and their findings repaired. Open: the end.
 | F | Lessons on a laptop | done. Every third to sixth step was measured at 1366 × 768 and 1024 × 768: nothing is hidden |
 | G | Faults seen in the app, then every page at five widths | done. Also fixed: in the placement test and the reviews, the line above the question pushed the picture under the bar on a laptop; a gap on Downloads; two forms of “Page not found”; “Check answer” in two lines at 320 px |
 | Model | Three model lessons, two versions each, the winner in `WRITING-STYLE.md` | done; they are reviewed together with their units |
-| C, D, E | Levels 1 to 7: see the units below | words, titles, texts and pictures done for all levels; reviewed once; the sweep is open, see the units |
-| H | Report a mistake, version, share preview, install data | done; the pictures are made again at the end |
+| C, D, E | Levels 1 to 7: see the units below | done for all levels: words, titles, texts, pictures and all reviews |
+| H | Report a mistake, version, share preview, install data | done; the pictures were made again on 2026-12-31 |
 | I | iOS Simulator | done. Safari on a simulated iPhone 17 opened every main page in dark and light, the Lab, the download, and a lesson with the server switched off; nothing was broken. A simulator is not an iPhone. `scripts/iphone.mjs` can be started by hand on GitHub |
 | J1 | Beginners read the whole course, two levels each | done, records 251 to 254: 0 High, 26 Medium, 68 Low. All Medium and most Low findings are fixed |
 | J2 | A reader who knows only the course opens the eight papers | done: about twenty second names and two gaps, all fixed |
@@ -27,7 +27,7 @@ All accessibility reviewers are done and their findings repaired. Open: the end.
 | J4 | An editor reads one lesson of each unit in a row | done, fixed in the same commit |
 | J5 | An art director looks at pages and pictures | done: 0 High, 17 Medium, 21 Low. All Medium findings are fixed, 6 Low ones completely and 3 in part |
 | J6 | Accessibility of the new layouts, titles and descriptions | done. First reviewer: 0 Critical, 3 High, 9 Medium, 6 Low, repaired in `59f8d4e` and `014ace0`. Second reviewer: 2 High, 6 Medium and 4 Low, all repaired except one Low (`fc05e56`, `58001c5`, `a863669`, `dcb729e`). Third reviewer (stopped early): 1 Medium, 2 Low, all repaired (`506d32f`, `874eac5`, `9bc7de7`). Fourth reviewer, for the repairs that were left: 8 of 9 work, 5 Low, all repaired (`2e6bf11`, `2ab7fbc`, `c591808`). Fifth reviewer, for all pages outside of the lessons: 0 Critical, 0 High, 5 Medium, 8 Low, all repaired (`5800e33`, `8e1496a`, `19fbb93`, `c591808`, `816fe9e`). Nobody but the tests and the session itself has looked at these last repairs |
-| End | Gate, `FINAL-REVIEW.md`, pull request, report | open |
+| End | Gate, [FINAL-REVIEW.md](FINAL-REVIEW.md), pull request, report | done |
 
 ## Units
 
@@ -95,11 +95,7 @@ No lesson file is half written, no draft is unread, and no finished review of a 
 
 ## Next steps
 
-1. Look at the GitHub run of the last push. Everything must be green.
-2. If a text changes again, its reviews are missing again: `python3 tools/final-stage/round.py sheets tools/final-stage/rev/sweep7`, and so on, until `check:reviews` says 0.
-3. “The end”: the pictures for sharing again (`npm run build`, `npx tsx scripts/make-pictures.ts`), measure again (`npm run -s texts -- measure`), `docs/FINAL-REVIEW.md` = `tools/final-stage/review/head.md` and the output of `tools/final-stage/review/side.py` (made after the last change of a text),
-   bring STATE, PLAN, DECISIONS and PAPER-NOTATION up to date, delete `tools/final-stage` from the tree, a green run, the pull request with `gh pr create`, the report of one page. It says that all reviewers were AI, that the update was not tried in Firefox, and that the words in the steps
-   grew by up to 13 % in Levels 1 to 7 (Level 6, measured on 2026-12-31), more than the 10 % of the order. Do not merge and do not publish.
+Everything of the order is done. The pull request from `final-stage` to `main` waits for the user, who also decides about publishing: [STATE.md](STATE.md), "Publish". If a text changes before that, its reviews are missing again.
 
 ## Tests
 
@@ -108,21 +104,15 @@ No lesson file is half written, no draft is unread, and no finished review of a 
 - **Update from the online version (`d350ea1`), 2026-12-31:** with a temporary test in Chromium and WebKit. The progress was the same afterwards, finished lessons with new steps stayed finished, a half-done lesson went on at the right step, and the app
   worked offline. Not tried in Firefox.
 - **Laptop, at `c004365`:** `validate:content`, `verify:answers`, `check:methods` passed, and `check:reviews` says 0 missing. At `9bc7de7`: all 726 unit tests, the types and `check:solid` passed, and in Chromium `wide lesson large-letters lab pages` in both builds (128 tests, before a last change of styles for screens below 15rem; `large-letters lesson pages app` again after it, 61 tests). Firefox is not installed on the laptop: GitHub tests it.
-- **Laptop, after the repairs of the fourth and fifth accessibility review:** all 730 unit tests, the types and `check:solid`, and in Chromium `wide lesson large-letters lab fit reset pages` in both builds (372 tests). Each new test failed on the build before the repairs.
+- **Laptop, after the repairs of the fourth and fifth accessibility review:** all 730 unit tests, the types and `check:solid`, and in Chromium `wide lesson large-letters lab fit reset pages` in both builds (372 tests). The new tests were tried on the build before the repairs and failed there, except a few lines that were added later.
 - **In dark at 390 pixels:** every step of Levels 6 and 7 was looked at on 2026-12-31. Nothing is hidden or cut off.
 - **GitHub:** run 52956738291 for `9bc7de7`: all 17 jobs passed. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
   packages is slow. Firefox sometimes starts there without WebGL; since `cd79ae7` the tests of the Lab allow this.
 
 ## Tools of this stage
 
-In `tools/final-stage/`, saved in Git with `git add -f`, because Git ignores the rest of `tools/`. Run them from the root of the project. Its folders `w/`, `m/` and `rev/` hold drafts, pictures and sheets, and stay on this laptop. When the stage
-ends, the folder is deleted from the tree and stays in the history.
-
-- `brief.md`: the complete instructions for a writer of a unit. `prompts.md`: the prompts for writer, solver, examiner and beginner, to copy and change. `units.txt`: units and lessons.
-- `show.py <lessons>` prints all texts and pictures of lessons, `expand.py` turns its short names back, `find.py "text"` finds sentences, `sub.py <file>` replaces exact sentences, `pics.py <file>` writes pictures, `npm run texts -- apply <file>` writes texts,
-  `len.py <lessons>` measures the length, `stage_book.py <book file> <lessons>` stages only these summaries, `miss.py <units>` lists missing reviews, `table.py` writes their numbers into this file, `round.py` prepares and records one round of the sweep, `st.py <lesson>:3,8` prints whole steps, `rep.py <file>` replaces parts of texts.
-- `review/`: the beginning of `docs/FINAL-REVIEW.md` and the program that writes its tables. `rev/j6-accessibility.md`, `rev/a11y/` and `rev/a11y2/`: the two accessibility reports, their scripts and the fix for the spoken formulas.
-- `shots.sh <name> <dark|light> <lessons>` after `npm run build`, then `sheets4.py <name>`: every step on a few sheets in `m/`. `npm run look -- <folder> --theme=light --size=320x640 --row=7 <lesson>:1,2`, then `strip.py <name> 640` for narrow pages.
+The programs, prompts and instructions for the writers and reviewers were in `tools/final-stage/`. They are no longer in the tree, but in the history: `git show ad90e93:tools/final-stage/brief.md`. The drafts, pictures and sheets were never in Git
+and are only on the laptop, in the same folder.
 
 ## Learned in this stage
 
@@ -155,5 +145,24 @@ From `npm run texts -- measure 4f738b1`. Words in steps, words in feedback, sent
 | 5 | 7987 | 11232 | 31 | 327 | 56 | 135 | 9 | 99 | 58 |
 | 6 | 11089 | 11600 | 26 | 342 | 56 | 76 | 144 | 115 | 54 |
 | 7 | 12098 | 15294 | 31 | 521 | 136 | 116 | 55 | 158 | 50 |
+
+### At the end, 2026-12-31
+
+From `npm run texts -- measure`.
+
+| Level | Steps | Feedback | Short % | You may have | stand | chance | table | Questions | Empty line |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 9767 | 15619 | 21 | 0 | 9 | 0 | 3 | 120 | 12 |
+| 1 | 7634 | 9725 | 20 | 0 | 2 | 44 | 0 | 102 | 0 |
+| 2 | 8325 | 9746 | 22 | 0 | 2 | 0 | 4 | 105 | 0 |
+| 3 | 8585 | 8471 | 21 | 0 | 2 | 1 | 12 | 88 | 0 |
+| 4 | 10239 | 11552 | 20 | 0 | 1 | 0 | 16 | 107 | 0 |
+| 5 | 8751 | 9409 | 18 | 0 | 1 | 0 | 3 | 99 | 0 |
+| 6 | 12484 | 11134 | 13 | 0 | 1 | 0 | 0 | 118 | 0 |
+| 7 | 13491 | 13767 | 21 | 0 | 1 | 0 | 10 | 160 | 0 |
+
+- "Chance" stays in Level 1, because "probability" is taught in Level 3. "Table" is said of real tables and rows of numbers.
+- The words in the steps of Levels 1 to 7 grew by 7 to 13 %, in Levels 1, 4, 6 and 7 by more than the 10 % of the order: a new word needs its sentence. The feedback became shorter by 4 to 16 %.
+- **Size:** the app 0.46 MB in 12 files, the course 1.02 MB in 191 files, packed (calculated from the build, not measured on the server). On the device 4.3 MB with the whole course. Before the stage: 0.43, 0.98 and 4.2 MB, measured on the server.
 
 What the reviewers found is in the records from 218 on (`docs/reviews/`). Faults that were outside the order and are fixed: `git log --grep "^fix" main..final-stage`.

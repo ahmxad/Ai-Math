@@ -1,1 +1,0 @@
-import { byId } from './lib.ts'; for (const a of process.argv.slice(2)) { const [s, n] = a.split(':'); const { visual, ...x } = byId(s!).steps[Number(n) - 1]! as any; console.log(a, JSON.stringify(x).slice(0, 1500), '\n ALT', visual?.altText, '\n'); }
