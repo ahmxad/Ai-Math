@@ -4,7 +4,7 @@ The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and w
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
 **Going on since 2026-12-31.** All lessons of Levels 1 to 7 are written, read by the editor and reviewed once by a solver, an examiner and a beginner (all AI).
-Open: the accessibility reviewer (J6), the sweep over what changed after its review, the end. **Next: number 1 under “Next steps”.**
+Open: a second accessibility reviewer (J6), the sweep over what changed after its review, the end. **Next: number 1 under “Next steps”.**
 
 ## Parts
 
@@ -26,7 +26,7 @@ Open: the accessibility reviewer (J6), the sweep over what changed after its rev
 | J3 | A mathematician and an AI researcher | done, all serious findings fixed (`39416b7`) |
 | J4 | An editor reads one lesson of each unit in a row | done, fixed in the same commit |
 | J5 | An art director looks at pages and pictures | done: 0 High, 17 Medium, 21 Low. All Medium findings are fixed, 6 Low ones completely and 3 in part |
-| J6 | Accessibility of the new layouts, titles and descriptions | open |
+| J6 | Accessibility of the new layouts, titles and descriptions | first round done: 0 Critical, 3 High, 9 Medium, 6 Low. All High and Medium and 5 Low findings are fixed (`59f8d4e`, `014ace0`), and the measurements of the reviewer were repeated. A second reviewer is open |
 | End | Gate, `FINAL-REVIEW.md`, pull request, report | open |
 
 ## Units
@@ -83,10 +83,12 @@ No lesson file is half written. Left as they are, on purpose:
 - **Art director, Low (12, and 3 in part):** the space between “soft” and “max”, the k and the Q in the fade, the cut shadow of the creature, the lines of the map of ideas, the plate “error curve” over its curve, the last band of softmax, a tab “Bookmarks” with only an icon,
   a hole in the wall of symbols, points that no page explains, a unit with the name of its first lesson, close headings in a table of `small-letters`, a line that starts with “1.” in `what-is-assumed` 5, the keypad narrower than its field.
 
+- **Accessibility, Low:** the same wrong answer is not announced a third time in a row, because its text does not change. The button still becomes “Try again”.
+
 ## Next steps
 
 1. Look at the GitHub run of the last push. Only `check:reviews` may fail. Anything else that is red is fixed first.
-2. J6: a fresh accessibility reviewer. Fix what they find.
+2. J6: a second, fresh accessibility reviewer looks at the repaired places. Fix what they find.
 3. The sweep: solver, examiner and beginner read every step that changed after its review (`python3 tools/final-stage/miss.py <units>`), until `npm run check:reviews` says 0. `python3 tools/final-stage/table.py` writes the numbers into the table above.
 4. “The end”: the pictures for sharing again (`scripts/make-pictures.ts`), measure again (`npm run texts -- measure`), `FINAL-REVIEW.md`, delete `tools/final-stage` from the tree, a green run, the pull request, the report of one page.
    Do not merge and do not publish.

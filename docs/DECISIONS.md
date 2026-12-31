@@ -473,3 +473,6 @@ The order of the user, with what was decided on the way.
 - **On a laptop, written signs grow and drawings do not.** An art director (AI) found formulas of 130 pixels in panels of 684. A formula now grows until it fills a good part of its panel, but only as long as it stays on one line.
 - **The mean on a number line is a triangle below it** (`isMean`), because a dot looked like one more number of the list.
 - **A summary has the units of its level as headings and links.** Before, 21 texts of the same look stood below each other.
+- **A formula read aloud says where a fraction and a power end**, but only where somebody who listens could take it for another formula: "open bracket 4 plus 1 close bracket over 2", and "open bracket, negative 3, close bracket squared". Short ones stay short.
+- **A new page gets the focus on its title**, as a new step always did. Only a new grade scrolls to the feedback, and not a choice after it.
+- **On a screen of up to 20rem in height the bars scroll away.** That is a laptop at 400 %. A phone on its side is higher and keeps them.
