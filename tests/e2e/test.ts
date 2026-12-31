@@ -54,6 +54,10 @@ export const test = base.extend<{ cleanBrowser: void; graphics: string; allowed:
       await context.addInitScript(choice => {
         // Pages without an address have no storage.
         if (location.protocol.startsWith('http') && !localStorage.getItem('ai-math-quest-graphics')) localStorage.setItem('ai-math-quest-graphics', choice);
+        // An element that changes its size while sizes are reported. Every browser tells only the page, and WebKit tells the test, if the computer is slow.
+        addEventListener('error', ({ message }) => {
+          if (message.includes('ResizeObserver')) console.error(message);
+        });
       }, graphics);
       const problems: string[] = [];
       context.on('weberror', error => problems.push(`uncaught: ${error.error().message}`));

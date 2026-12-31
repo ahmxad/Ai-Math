@@ -16,6 +16,9 @@ export function grow(signs: HTMLElement) {
     const wanted = Math.min(2.2, Math.max(0.6 * fits, Math.min(room.width / 520, fits)), (0.6 * room.height) / own.height);
     signs.style.zoom = String(Math.max(1, wanted));
   };
+  // Before the first paint. The signs are on the page by then.
+  queueMicrotask(measure);
   // It also hears of the change that it makes itself. Then it measures the same again, and nothing changes.
-  new ResizeObserver(measure).observe(signs);
+  // In the next frame, because for Safari it is an error if a size changes while sizes are reported.
+  new ResizeObserver(() => requestAnimationFrame(measure)).observe(signs);
 }

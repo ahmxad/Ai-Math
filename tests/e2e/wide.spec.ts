@@ -49,12 +49,12 @@ test.describe('a lesson on a laptop', () => {
   });
 
   test('makes written signs larger once, and then they keep their size', async ({ page }) => {
-    const kinds = new Map(all.filter(({ step }) => ['matrix-grid', 'mini-transformer', 'function-machine', 'equation'].includes(step.visual?.kind ?? '')).map(place => [place.step.visual!.kind, place]));
+    const places = [['longer-and-shorter', 6], ['machine', 0], ['pieces-of-text', 1], ['power-rule', 3]] as const;
     // Here they once jumped between two sizes without an end.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    for (const [kind, { lesson, step, index }] of kinds) {
-      await openStep(page, lesson, index);
+    for (const [slug, index] of places) {
+      await openStep(page, lessons.find(found => found.id === `lesson.${slug}`)!, index);
       const sizes = () =>
         page.getByRole('main').getByRole('img').first().evaluate(async picture => {
           const seen = new Set<number>();
@@ -64,7 +64,7 @@ test.describe('a lesson on a laptop', () => {
           }
           return seen.size;
         });
-      await expect.poll(sizes, { message: `${kind}: ${lesson.id} ${step.id}` }).toBe(1);
+      await expect.poll(sizes, { message: `${slug} ${index + 1}` }).toBe(1);
     }
   });
 
