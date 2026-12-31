@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
 import { saveProgress } from './open-step.ts';
 import { lessons, mainButton, openLesson, playStep } from './play.ts';
-import { expect, test } from './test.ts';
+import { expect, isSeen, test } from './test.ts';
 
 const finished = (page: Page) => page.getByText(new RegExp(`^\\d+ of ${lessons.length} lessons finished`));
 async function openReset(page: Page) {
@@ -46,6 +46,19 @@ test('progress can be reset with the keyboard alone, and Cancel is where it star
   await expect(finished(page)).toHaveText(/^0 of/);
   await page.goto('/settings');
   await expect(page.getByRole('radio', { name: 'Light' })).toBeChecked();
+});
+
+test('in a low window, the buttons do not cover the field', async ({ page }) => {
+  await openReset(page);
+  const field = page.getByLabel('Type RESET to confirm');
+  // 400 % and 200 % on a laptop.
+  for (const [width, height] of [[320, 256], [683, 328]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.getByRole('dialog').getByRole('button', { name: 'Download backup' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(field).toBeFocused();
+    await expect.poll(() => isSeen(field), { message: `${width}` }).toBe(true);
+  }
 });
 
 test('the backup from the dialog holds the progress that is deleted', async ({ page }) => {

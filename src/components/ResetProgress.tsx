@@ -63,7 +63,8 @@ export function ResetProgress(props: { readonly onClose: () => void; readonly on
           <span class="mt-3 block rounded-card bg-hint-soft p-4 text-base">Your progress could not be deleted. Nothing has changed. Try again.</span>
         </Show>
       </p>
-      <div class="sticky bottom-0 mt-4 grid gap-3 bg-surface py-3 min-[360px]:grid-cols-2">
+      {/* In a low window they would cover the field. */}
+      <div class="mt-4 grid gap-3 bg-surface py-3 min-[360px]:grid-cols-2 [@media(min-height:30rem)]:sticky [@media(min-height:30rem)]:bottom-0">
         <button type="button" class="button" autofocus onClick={event => event.currentTarget.closest('dialog')!.close()}>
           Cancel
         </button>

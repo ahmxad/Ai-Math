@@ -1,4 +1,4 @@
-import { expect, isRefused, test } from './test.ts';
+import { expect, isRefused, isSeen, test } from './test.ts';
 
 const NAMES = ['Vectors', 'Matrices', 'Slopes', 'Gradient descent', 'Distributions', 'Softmax', 'Attention', 'Mini transformer'];
 
@@ -200,6 +200,26 @@ test('a phone on its side, or 200 % on a laptop: every word can be reached', asy
   // The next instrument begins at its name, for the keyboard and for screen readers.
   await page.getByRole('button', { name: 'Next' }).tap();
   await expect(page.getByRole('heading', { level: 1, name: 'Vectors' })).toBeFocused();
+});
+
+test('a very large phone on its side: the picture keeps its height', async ({ page }) => {
+  await page.setViewportSize({ width: 932, height: 400 });
+  await page.goto('/lab/transformer');
+  expect((await page.getByRole('main').getByRole('img').first().boundingBox())!.height).toBeGreaterThan(300);
+});
+
+test('in a low window on a laptop, the button for the lesson does not cover the name that has the focus', async ({ page }) => {
+  // 125 % on a laptop.
+  await page.setViewportSize({ width: 1093, height: 525 });
+  for (const name of ['slopes', 'softmax', 'transformer']) {
+    await page.goto(`/lab/${name}`);
+    const names = page.getByRole('list', { name: 'Parts of the picture' }).getByRole('button');
+    await names.first().waitFor();
+    for (const own of await names.all()) {
+      await own.focus();
+      await expect.poll(() => isSeen(own), { message: `${name}: ${await own.textContent()}` }).toBe(true);
+    }
+  }
 });
 
 test('on the smallest phone, every word of Attention stays on the screen, also with two equal shares', async ({ page }) => {

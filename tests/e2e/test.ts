@@ -1,4 +1,4 @@
-import { test as base, type Page } from '@playwright/test';
+import { test as base, type Locator, type Page } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
@@ -24,6 +24,13 @@ export const isAtRest = (page: Page) =>
     })
     // The page is being replaced already, by the app itself.
     .catch(() => {});
+
+/** Nothing lies over all of it. Firefox does not scroll when a part of a control is in sight already, so a part is enough. */
+export const isSeen = (control: Locator) =>
+  control.evaluate(own => {
+    const { left, top, width, height } = own.getBoundingClientRect();
+    return [0.1, 0.3, 0.5, 0.7, 0.9].some(share => own.contains(document.elementFromPoint(left + width / 2, top + height * share)));
+  });
 
 /** On a busy computer, Firefox sometimes starts without WebGL and says so. Then the painted picture stays, as it should. For `allowed`, where a test asks for live glass. */
 export const isRefused = (problem: string) => problem.includes('Failed to create WebGL context');
