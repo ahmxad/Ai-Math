@@ -3,6 +3,7 @@ import { expect, test, vi } from 'vitest';
 import type { LearnerProgress } from '../../src/contracts/progress.ts';
 import { exportProgress } from '../../src/services/backup.ts';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
+import { applyTheme } from '../../src/services/theme.ts';
 import { click, fixtureLessons, renderApp, text } from './render-app.tsx';
 
 const now = new Date('2026-01-31T09:30:00.000Z');
@@ -145,4 +146,13 @@ test('the shortcut of the installed app opens the next lesson', async () => {
   renderApp('/continue', learned);
   await settle();
   expect(document.querySelector('#position')).not.toBeNull();
+});
+
+test('a contrast theme of the device decides between day and night, because it replaces only some of our colours', () => {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('forced-colors') }));
+  applyTheme('dark');
+  expect(document.documentElement.dataset.theme).toBeUndefined();
+  vi.unstubAllGlobals();
+  applyTheme('dark');
+  expect(document.documentElement.dataset.theme).toBe('dark');
 });
