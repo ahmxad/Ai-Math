@@ -48,7 +48,7 @@ export function SymbolSheet(props: { readonly symbol: SymbolEntry; readonly onCl
       onClose={() => props.onClose()}
       action={<BookmarkButton id={props.symbol.id} name={props.symbol.name} />}
       sign={
-        <span class="text-3xl">
+        <span class="text-[min(1.875rem,10vw)] leading-tight">
           <RichText text={`$${props.symbol.latex}$`} />
         </span>
       }

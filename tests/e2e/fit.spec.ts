@@ -75,6 +75,18 @@ test('no formula is wider than its tile, in any tab of the symbols', async ({ pa
   }
 });
 
+test('the sheet of a symbol with a long sign fits, and "Close" can be tapped', async ({ page }) => {
+  for (const id of ['attention', 'arg-max', 'concat']) {
+    await page.goto(`/symbols?open=${id}`);
+    const sheet = page.getByRole('dialog');
+    await sheet.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await sheet.evaluate(own => own.scrollWidth - own.clientWidth), id).toBe(0);
+    await sheet.getByRole('button', { name: 'Close' }).tap();
+    await expect(sheet).toHaveCount(0);
+  }
+});
+
 test('the page of a finished level says that its button leads to the next one, and the course marks where the learner is', async ({ page }) => {
   await page.goto('/');
   await saveProgress(page, lessons.slice(0, 25).reduce((progress, lesson) => finishLesson(progress, lesson, new Date()), newProgress(new Date())));

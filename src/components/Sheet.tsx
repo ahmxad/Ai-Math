@@ -15,15 +15,18 @@ export function Sheet(props: { readonly title: string; readonly onClose: () => v
       onClick={event => event.target === dialog && dialog.close()}
     >
       <div class="p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-        <div class="mb-3 flex items-center gap-3">
+        {/* A long sign, a small phone or large letters: the row breaks, so that "Close" stays on the screen. */}
+        <div class="mb-3 flex flex-wrap items-center gap-3">
           {props.sign}
-          <h2 id="sheet-title" class="flex-1 text-2xl">
+          <h2 id="sheet-title" class="max-w-full flex-[1_1_6rem] text-2xl wrap-break-word">
             {props.title}
           </h2>
-          {props.action}
-          <button type="button" class="icon-button" aria-label="Close" onClick={() => dialog.close()}>
-            <Icon name="close" />
-          </button>
+          <div class="ml-auto flex items-center gap-3">
+            {props.action}
+            <button type="button" class="icon-button" aria-label="Close" onClick={() => dialog.close()}>
+              <Icon name="close" />
+            </button>
+          </div>
         </div>
         {props.children}
       </div>
