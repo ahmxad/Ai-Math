@@ -31,6 +31,7 @@ Every screen and every state it can have: [SCREENS.md](SCREENS.md).
 | `Icon.tsx` | Line widths and radii | Own small drawings |
 | `TopicPicture.tsx`, `.level-*`, `.topic-*`, `.symbol-tabs` in `index.css` | Drawings of 48 by 48 with lines of 2, tiles of 4.5 rem, borders of 1.5 and 3 px, how much of a colour is mixed in | Own small drawings, and shares that were chosen by the measured contrast |
 | `src/world/shaders.ts`, `creature.ts`, `still.ts` | Colours of light, shadow and metal | A shader cannot read CSS. The ground and the colour of each level do come from the tokens |
+| `public/icon*`, `public/favicon*`, `public/apple-touch-icon.png`, `docs/logo/` | Colours of the logo | The logo is final, and an icon cannot read CSS |
 | `index.html` | Colours and font of the first load | It is on the screen before the CSS has arrived |
 
 `tests/app/pictures.test.tsx` checks positions inside a picture, such as where an arrow starts. Those tests change when the
