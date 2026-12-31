@@ -114,7 +114,7 @@ function texts(step: LessonStep) {
 
 function measure(commit: string | undefined) {
   const at = (path: string) => (commit ? execFileSync('git', ['show', `${commit}:${path}`], { encoding: 'utf8', maxBuffer: 1e8 }) : readFileSync(path, 'utf8'));
-  const list = commit ? execFileSync('git', ['ls-tree', '-r', '--name-only', commit, `${CONTENT}/lessons`], { encoding: 'utf8' }).trim().split('\n') : lessonPaths;
+  const list = commit ? execFileSync('git', ['ls-tree', '-r', '--name-only', commit, `${CONTENT}/lessons`], { encoding: 'utf8' }).split('\n').filter(path => path.endsWith('.json')) : lessonPaths;
   const lessons = list.map(path => JSON.parse(at(path)) as Lesson);
   const { unitIds } = JSON.parse(at(`${CONTENT}/manifest.json`)) as { unitIds: string[] };
   const rows = unitIds.map((unitId, level) => {
