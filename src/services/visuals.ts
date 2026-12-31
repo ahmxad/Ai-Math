@@ -222,7 +222,11 @@ export function describe(visual: VisualSpec, values: Values): string {
       const moved = Object.keys(values);
       // A slider that moves only another curve: the height of the first one stays and says nothing.
       if (first && moved.length > 0 && ![visual.variable, ...variablesIn(first.expression)].some(id => moved.includes(id))) return '';
-      return first ? `At $${visual.variable} = ${formatNumber(x)}$ the height is $${height(first.expression, visual.variable, x)}$` : '';
+      if (!first) return '';
+      const at = (place: number) => `$${height(first.expression, visual.variable, place)}$`;
+      // Without a ball, the controls change the line itself. One height alone would not tell that it turns.
+      if (moved.length > 0 && !moved.includes(visual.variable)) return `At $${visual.variable} = 0$ the height is ${at(0)}, and at $${visual.variable} = 1$ it is ${at(1)}`;
+      return `At $${visual.variable} = ${formatNumber(x)}$ the height is ${at(x)}`;
     }
     case 'coordinate-plane':
     case 'vector-plane': {

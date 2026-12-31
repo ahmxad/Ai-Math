@@ -84,7 +84,7 @@ test('letters other than the graph variable can be controlled by a slider lab', 
   } as const;
   expect(visualParameters(graph).map(({ id }) => id)).toEqual(['x']);
   expect(controllableIds(graph)).toEqual(['x', 'w']);
-  expect(describeVisual(graph, { w: 2 })).toBe('At $x = 0$ the height is $0$');
+  expect(describeVisual(graph, { w: 2 })).toBe('At $x = 0$ the height is $0$, and at $x = 1$ it is $2$');
   // The first graph does not move with this slider, so its height is no news.
   expect(describeVisual({ ...graph, functions: [{ label: 'curve', expression: square }, ...graph.functions] }, { w: 2 })).toBe('');
 });

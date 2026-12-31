@@ -4,7 +4,7 @@ import { afterEach, expect, test } from 'vitest';
 import type { Expr, VisualSpec } from '../../src/contracts/curriculum.ts';
 import { RichText } from '../../src/components/RichText.tsx';
 import { Picture } from '../../src/components/visuals/Picture.tsx';
-import { formulasOf } from '../../src/services/visuals.ts';
+import { describe, formulasOf } from '../../src/services/visuals.ts';
 
 let dispose = () => {};
 afterEach(() => {
@@ -42,6 +42,12 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$A$', rows: [[1, 2]] }, { label: '$B$', rows: [[5, 0], [6, 1]] }] }, 'Column: more', '1 times 0 plus 2 times 1 equals 2'],
   [{ ...base, kind: 'probability-chart', outcomes: [{ label: 'rain', probability: 0.3 }, { label: 'sun', probability: 0.625 }] }, 'Outcome: more', 'sun: 0.625'],
 ];
+
+test('a line that the learner turns says two heights, because one would not tell that it turns', () => {
+  const line: Expr = { op: 'add', args: [{ op: 'mul', args: [{ op: 'var', name: 'w' }, x] }, { op: 'var', name: 'b' }] };
+  const graph: VisualSpec = { ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: line }] };
+  expect(describe(graph, { w: 3, b: -1 })).toBe('At $x = 0$ the height is $−1$, and at $x = 1$ it is $2$');
+});
 
 /** What a screen reader says. */
 const spokenText = (element: Element) => {
@@ -139,7 +145,7 @@ test('the mini transformer shows its tables, says which numbers are rounded, and
   const tables = [...document.querySelectorAll('[data-testid=mini-table]')];
   expect(tables.map(table => table.textContent.includes('rounded'))).toEqual([false, false, true]);
   expect(tables[1]!.textContent).toContain('−∞');
-  expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“calls”, “Mia”: e cubed over e cubed plus .* is about 0.95$/);
+  expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“calls”, “Mia”: e cubed over open bracket e cubed plus .* close bracket is about 0.95$/);
   document.querySelector<HTMLElement>('[aria-label="Row: more"]')!.click();
   flush();
   expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“Tom”, “Mia”: .* is about 0.11$/);

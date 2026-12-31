@@ -83,20 +83,30 @@ function fraction(top: string, bottom: string): string {
   if (name && Number.isInteger(part) && part > 0 && part < whole) {
     return `${NUMBERS[part]} ${part === 1 ? name : `${name}s`}`;
   }
-  return /^(d|partial) /.test(top) && /^(d|partial) /.test(bottom) ? `${top}, ${bottom}` : `${top} over ${bottom}`;
+  if (/^(d|partial) /.test(top) && /^(d|partial) /.test(bottom)) return `${top}, ${bottom}`;
+  return `${closed(top, OVER)} over ${closed(bottom, TIMES_OR_OVER)}`;
 }
 
 function power(exponent: string): string {
   // A raised capital letter is a label: W^Q is "W Q".
   if (exponent === NAMES['\\top'] || exponent === NAMES['*'] || /^[A-Z]$/.test(exponent)) return exponent;
   if (exponent === '2') return 'squared';
-  return exponent === '3' ? 'cubed' : `to the power of ${exponent}`;
+  return exponent === '3' ? 'cubed' : `to the power of ${closed(exponent, TIMES_OR_OVER)}`;
 }
 
-/** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
 /** A plus or minus outside of spoken brackets: without brackets, nobody hears where such a part ends. */
-const isOpenSum = (spoken: string) => / (plus|minus) /.test(spoken.replace(/open bracket .*? close bracket/g, ''));
+const isOpenSum = (spoken: string): boolean => {
+  // From the inside to the outside.
+  const outside = spoken.replace(/open bracket(?:(?!open bracket).)*?close bracket/g, '');
+  return outside === spoken ? / (plus|minus) /.test(spoken) : isOpenSum(outside);
+};
+/** The bar of a fraction, and not “the sum over i”. */
+const OVER = /(?<!the sum|the product|value|,) over /;
+const TIMES_OR_OVER = new RegExp(`${OVER.source}| times `);
+/** The part of a formula in spoken brackets, if it is a sum or has another word after which nobody hears where it ends. */
+const closed = (spoken: string, open: RegExp) => (isOpenSum(spoken) || open.test(spoken) ? `open bracket ${spoken} close bracket` : spoken);
 
+/** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
 export function speak(latex: string): string {
   // Large brackets are read like small ones.
   const tokens = (latex.replace(KL, '\\kl').replace(RAISED_T, '^{\\top}').match(TOKEN) ?? []).filter(token => token !== '\\left' && token !== '\\right');
@@ -162,8 +172,9 @@ export function speak(latex: string): string {
           value(isInput ? inner.replace(',', ' and') : `the point ${inner}`);
           continue;
         }
-        // Brackets around a single number only keep two signs apart.
-        value(/^(negative )?([\d.]+|[a-z]+( sub \w+)?)$/.test(inner) ? inner : `, open bracket, ${inner}, close bracket`);
+        // Brackets around a single number only keep two signs apart. Before a power they also say what is multiplied by itself.
+        const isPower = tokens[at] === '^' && inner.startsWith('negative');
+        value(!isPower && /^(negative )?([\d.]+|[a-z]+( sub \w+)?)$/.test(inner) ? inner : `, open bracket, ${inner}, close bracket`);
       } else if (token === '-' || token === '−') {
         words.push(isAfterValue ? 'minus' : 'negative');
         isAfterValue = false;
@@ -330,7 +341,7 @@ export function speak(latex: string): string {
       .replace(/ +([,.:;])/g, '$1');
   }
 
-  return read(tokens.length);
+  return read(tokens.length).replace(/^, /, '');
 }
 
 /** Text with formulas as one plain sentence, for names that cannot hold a formula. Bold is only for the eye. */
