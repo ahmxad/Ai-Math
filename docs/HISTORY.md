@@ -6,7 +6,7 @@ Choices and their reasons: [DECISIONS.md](DECISIONS.md).
 
 ## Online
 
-**The app is online at <https://ahmxad.github.io/Ai-Math/>** since 2026-12-28. The version with "Download for offline use" was published on the same day from `d350ea1` (run 52276707734). Later commits on `main` changed only documents.
+**The app is online at <https://ahmxad.github.io/Ai-Math/>** since 2026-12-28. The version with "Download for offline use" was published on the same day from `d350ea1` (run 52276707734). The next version, the final stage, came on 2026-12-31: [STATE.md](STATE.md).
 All stages of [PLAN.md](../PLAN.md) are finished.
 
 **Next action: none. Wait for the user**, who wants to install the app on an Android phone and an iPhone and try flight mode. What the user finds comes first.

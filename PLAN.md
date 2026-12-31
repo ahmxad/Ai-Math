@@ -38,8 +38,8 @@ A box is ticked only after the work was checked.
   private data, licences, a start that cannot hang, hints and the README. Published on 2026-12-28.
 - [x] **After the release:** "Download for offline use", ordered and approved by the user, merged as `d350ea1` and published on 2026-12-28.
 
-- [ ] **8. Final stage: one complete, professional course.** Ordered and approved as a whole by the user on 2026-12-28: [docs/FINAL-STAGE.md](docs/FINAL-STAGE.md).
-  Finished on 2026-12-31. The pull request waits for the user, who approves the merge. What was done: [docs/FINAL-PROGRESS.md](docs/FINAL-PROGRESS.md). The most important decisions, and one lesson of each level before and after: [docs/FINAL-REVIEW.md](docs/FINAL-REVIEW.md).
+- [x] **8. Final stage: one complete, professional course.** Ordered and approved as a whole by the user on 2026-12-28: [docs/FINAL-STAGE.md](docs/FINAL-STAGE.md).
+  Finished, approved by the user, merged as `3dbb85d` and published on 2026-12-31. What was done: [docs/FINAL-PROGRESS.md](docs/FINAL-PROGRESS.md). The most important decisions, and one lesson of each level before and after: [docs/FINAL-REVIEW.md](docs/FINAL-REVIEW.md).
 
 **The design and the features are final** (the user's decision of 2026-12-27). Apart from stage 8, only bugs, accessibility and speed are changed.
 
@@ -49,5 +49,5 @@ No coins, chests, boosters or boss battles: the user's decision of 2026-12-24.
 
 ## Needs the user
 
-- [ ] Approve and merge the pull request of the final stage, and publish it.
+- [x] Approve and merge the pull request of the final stage, and publish it. Done on 2026-12-31.
 - [ ] Try the installed app on a real iPhone.
