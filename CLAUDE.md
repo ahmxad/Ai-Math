@@ -106,6 +106,7 @@ Also:
 - No React, SolidStart, state-management library, UI kit or backend.
 - The design and the features are final (2026-12-27), except for what [docs/FINAL-STAGE.md](docs/FINAL-STAGE.md) orders. Fix only bugs, accessibility and speed. Explorations live in `prototypes/`, which never ships and is exempt from
   sections A and B, but not from C, D and E.
+- The logo is final too: the user chose it on 2026-12-31. Never redraw, recolour or crop it. The icons are in `public/`, and the mark without a ground for other uses is in `docs/logo/`.
 - Logic and lesson data know nothing about looks. Colours, fonts, spacing and sizes come from the tokens in
   `src/styles/index.css`, also inside pictures. List every exception in `docs/REDESIGN-NOTES.md`.
 - Tests find elements by role, label or `data-testid`, never by a CSS class.

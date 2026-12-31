@@ -483,3 +483,11 @@ The order of the user, with what was decided on the way.
 - **“Less motion” gives transitions a duration of zero, and not of 0.01 ms.** With a duration above zero, every change of every property starts a transition, also of `zoom`. On a laptop, the pictures with written signs were measured during it and jumped between two sizes on every frame, only for people who had asked for no motion.
 - **A contrast theme of the device wins over the choice “Dark” or “Light”.** The browser replaces only some of our colours, so the others have to fit its background.
 - **In a question with pairs, each card fits only one sign.** "One number" was also true for an entry of a matrix, and the app refused it (`bold-letters`, step 5). Where a second reading is near, it has a feedback of its own.
+
+## Logo, 2026-12-31
+
+- **The user chose the final logo, a tree whose crown is a network.** It is an approved exception to "the design is final", and nothing else in the look changed. The files are used as they came.
+- **The maskable icons are files of their own.** `icon-512.png` has transparent corners now, and Android would show them inside its shape.
+- **The tab has a bolder drawing**, `favicon.svg`, with `favicon-32.png` for browsers that show no SVG there. Both are stored on the first visit, so the tab has its icon offline too. The other icons are asked for only when the app is installed.
+- **`icon.svg` stays stored too**, although no tab uses it any more: the measuring scripts open it as an empty page, and without it the service worker would answer with the app.
+- **The test of the icons runs on the build for GitHub Pages**, in `github-pages.spec.ts`. The old one asked `vite preview`, which answers with the first page when a file is missing, so it could not fail.

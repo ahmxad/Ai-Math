@@ -65,6 +65,37 @@ test('every page can be reloaded, and opened and reloaded without a network', as
   }
 });
 
+test('every icon is there with the size that it states, and the tab has its icon without a network', async ({ page, site }) => {
+  await page.goto(site.url);
+  await isStored(page);
+  const icons = await page.locator('link[rel=icon], link[rel=apple-touch-icon]').evaluateAll(all =>
+    (all as HTMLLinkElement[]).map(({ rel, href, sizes }) => ({ rel, src: href, sizes: sizes.value })));
+  expect(icons.map(({ src }) => src.replace(site.url, ''))).toEqual(['favicon-32.png', 'favicon.svg', 'apple-touch-icon.png']);
+  const { href, manifest } = await page.locator('link[rel=manifest]').evaluate(async link => {
+    const { href } = link as HTMLLinkElement;
+    return { href, manifest: await (await fetch(href)).json() };
+  });
+  type Picture = { readonly src: string; readonly sizes: string };
+  const pictures: Picture[] = [...manifest.icons, ...manifest.screenshots, ...manifest.shortcuts.flatMap(({ icons }: { icons: Picture[] }) => icons)];
+  for (const { src, sizes } of [...icons, ...pictures.map(({ src, sizes }) => ({ src: new URL(src, href).href, sizes }))]) {
+    // The browser itself reads the picture, and `decode` fails when there is none.
+    const real = await page.evaluate(async src => {
+      const image = Object.assign(new Image(), { src });
+      await image.decode();
+      return `${image.naturalWidth}x${image.naturalHeight}`;
+    }, src);
+    // A drawing has no size of its own.
+    if (src.endsWith('.svg')) expect(['', 'any'], src).toContain(sizes);
+    else expect(real, src).toBe(sizes);
+  }
+
+  // The server is gone, and `no-store` leaves out the browser's own cache, so only the service worker can answer. With `setOffline`, Firefox would not ask it.
+  site.trouble = () => 'breaks';
+  for (const { src } of icons.filter(({ rel }) => rel === 'icon')) {
+    expect(await page.evaluate(async src => (await fetch(src, { cache: 'no-store' })).headers.get('content-type'), src), src).toMatch(/^image\//);
+  }
+});
+
 test('every link on the main pages stays below the path', async ({ page, site }) => {
   for (const path of ['', 'course', 'course/list', 'practice', 'lab', 'book', 'settings', 'progress', 'papers']) {
     await page.goto(site.url + path);

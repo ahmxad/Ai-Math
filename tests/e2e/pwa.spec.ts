@@ -16,12 +16,11 @@ async function openOnce(page: Page, lesson: Lesson) {
   await expect.poll(() => page.evaluate(async () => (await (await caches.open('ai-math-quest-course')).keys()).filter(({ url }) => url.includes('KaTeX')).length)).toBeGreaterThan(7);
 }
 
-test('the manifest and its icons are available', async ({ page, request }) => {
+test('the manifest and its shortcuts work', async ({ page, request }) => {
   await page.goto('/');
   const href = await page.locator('link[rel=manifest]').getAttribute('href');
   const manifest = await (await request.get(href ?? '')).json();
   expect(manifest).toMatchObject({ name: 'AI Math Quest', display: 'standalone', start_url: './', scope: './' });
-  for (const { src } of [...manifest.icons, ...manifest.screenshots]) expect((await request.get(src)).ok(), src).toBe(true);
   for (const { url } of manifest.shortcuts) {
     await page.goto(url);
     await expect(page.locator('h1').first(), url).toBeVisible();

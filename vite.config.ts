@@ -119,7 +119,9 @@ export default defineConfig({
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          // Android cuts these into its own shape, so they fill the whole square and keep a wide margin.
+          { src: 'icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
         screenshots: [
@@ -135,7 +137,8 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        globPatterns: ['index.html', 'course.json', 'icon.svg', 'assets/*.{js,css,json,webp,bin,woff2}'],
+        // The measuring scripts open icon.svg as an empty page. Without it here, the service worker would answer with the app.
+        globPatterns: ['index.html', 'course.json', 'icon.svg', 'favicon.svg', 'favicon-32.png', 'assets/*.{js,css,json,webp,bin,woff2}'],
         // Firefox starts only classic service workers.
         rollupFormat: 'iife',
       },

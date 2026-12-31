@@ -7,12 +7,13 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 
 - **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-31 from `3dbb85d` (run 52992266172).
 - **Finished and online:** the final stage. The user checked the app on the phone and approved the merge and the publication on 2026-12-31. What changed: [FINAL-REVIEW.md](FINAL-REVIEW.md). What was done and measured: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).
-- **Next step:** none. No work is ordered: wait for the user.
+- **The final logo:** chosen by the user on 2026-12-31, an approved exception to "the design is final". It is on the branch `new-logo`: the icons in `public/`, the marks for later use in `docs/logo/`. Why it is built this way: [DECISIONS.md](DECISIONS.md), "Logo".
+- **Next step:** the user looks at the pull request of `new-logo` and says yes or no to merging and publishing it. Nothing else is ordered.
 - Feedback of the user comes before everything else.
 
 ## Open
 
-- **Never tested:** a real iPhone, a real screen reader, a phone with a weak graphics chip, a full device, installing from the real address.
+- **Never tested:** a real iPhone, a real screen reader, a phone with a weak graphics chip, a full device, installing from the real address, the new icon on a home screen.
 - **Nobody but AI has read the course.** No mathematics teacher and no real beginner.
 - The real address was tested in Chromium, Firefox and WebKit on the laptop, also the update and offline use: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Tests". The small open points of the course: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Left as it is, on purpose".
 - GitHub sends a direct link to a lesson with the status 404. The app opens, but a chat program may refuse to show a preview for it. The first page has one. Not tried in a real chat.
