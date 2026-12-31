@@ -206,6 +206,12 @@ test('a very large phone on its side: the picture keeps its height', async ({ pa
   await page.setViewportSize({ width: 932, height: 400 });
   await page.goto('/lab/transformer');
   expect((await page.getByRole('main').getByRole('img').first().boundingBox())!.height).toBeGreaterThan(300);
+  // As on a phone, one explanation is shown at a time.
+  const explanation = page.getByRole('region', { name: 'Explanation' });
+  await expect(explanation.getByText('A tiny language model.')).toBeVisible();
+  await expect(explanation.getByText('Which word does the model predict now?')).toBeHidden();
+  await page.getByRole('button', { name: 'Try this' }).tap();
+  await expect(explanation.getByText('Which word does the model predict now?')).toBeVisible();
 });
 
 test('in a low window on a laptop, the button for the lesson does not cover the name that has the focus', async ({ page }) => {

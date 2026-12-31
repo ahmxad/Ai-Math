@@ -1,6 +1,6 @@
 import { openStep } from './open-step.ts';
 import { answerWrong, lessons } from './play.ts';
-import { expect, test } from './test.ts';
+import { expect, isSeen, test } from './test.ts';
 
 const PAGES = ['', 'course', 'course/list', 'course/vectors', 'course/vectors/arrows', 'course/vectors/arrows/one-of-many', 'course/goals', 'course/map/chain-rule', 'practice', 'practice/topic/arrows', 'lab', 'lab/vectors', 'symbols', 'book', 'papers', 'bookmarks', 'progress', 'settings', 'settings/backup', 'search'];
 
@@ -65,6 +65,29 @@ test.describe('a lesson on a laptop', () => {
           return seen.size;
         });
       await expect.poll(sizes, { message: `${slug} ${index + 1}` }).toBe(1);
+    }
+  });
+
+  test('fits a written picture to its panel again when only the height of the window changes', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/');
+    await openStep(page, lessons.find(found => found.id === 'lesson.turn-the-table')!, 5);
+    const end = async () => {
+      const box = (await page.getByRole('main').getByRole('img').first().boundingBox())!;
+      return box.y + box.height;
+    };
+    await end();
+    await page.setViewportSize({ width: 1366, height: 480 });
+    await expect.poll(async () => (await end()) - (await page.getByRole('contentinfo').boundingBox())!.y).toBeLessThan(0);
+  });
+
+  test('in a very low window, the question scrolls away and leaves room for the answer', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 330 });
+    await page.goto('/');
+    await openStep(page, lessons.find(found => found.id === 'lesson.all-slopes-zero')!, 9);
+    for (const key of await page.getByRole('group', { name: 'Number keys' }).getByRole('button').all()) {
+      await key.focus();
+      await expect.poll(() => isSeen(key), { message: (await key.textContent())! }).toBe(true);
     }
   });
 
@@ -135,4 +158,22 @@ test('a lesson and a symbol stay under Bookmarks', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: /^Bookmark/ }).tap();
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).tap();
   await expect(page.getByRole('heading', { name: 'Bookmarks', level: 1 })).toBeFocused();
+});
+
+test('on an iPhone on its side, nothing lies below the notch, and all five tabs are in sight', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only Chrome can be told where a notch is.');
+  await page.setViewportSize({ width: 852, height: 340 });
+  const insets = { top: 0, bottom: 21, left: 59, right: 59 };
+  await (await page.context().newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets });
+  for (const path of ['', 'course', 'lab/slopes', 'formula', 'lesson/steps-to-the-right']) {
+    await page.goto(`/${path}`);
+    await page.getByRole('heading', { level: 1 }).first().waitFor();
+    for (const control of await page.getByRole('link').or(page.getByRole('button')).filter({ visible: true }).all()) {
+      const box = (await control.boundingBox())!;
+      const name = `${path}: ${(await control.getAttribute('aria-label')) ?? (await control.textContent())}`;
+      expect(box.x, name).toBeGreaterThanOrEqual(59);
+      expect(box.x + box.width, name).toBeLessThanOrEqual(852 - 59);
+    }
+    for (const tab of await page.getByRole('navigation', { name: 'Main' }).getByRole('link').all()) await expect(tab).toBeInViewport({ ratio: 1 });
+  }
 });
