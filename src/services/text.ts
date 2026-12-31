@@ -13,7 +13,8 @@ export function parseText(source: string): TextPart[] {
 
 /** HTML made by KaTeX, which escapes its input. It is hidden from screen readers: they get `speak`. */
 export const renderLatex = (latex: string, displayMode = false) =>
-  katex.renderToString(latex, { displayMode, throwOnError: false, output: 'html' });
+  // Without this, a line could end after a times sign, so that a product falls apart, or before three dots.
+  katex.renderToString(latex.replace(/\\(cdot|times)(?![a-zA-Z])/g, '\\$1\\nobreak ').replace(/([+-]) *\\dots/g, '$1\\nobreak \\dots'), { displayMode, throwOnError: false, output: 'html' });
 
 /** What means one thing as a whole. Its letters alone would say something else. */
 const WHOLE: readonly (readonly [RegExp, string])[] = [

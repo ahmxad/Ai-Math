@@ -184,7 +184,8 @@ export type VisualSpec = VisualBase &
         readonly kind: 'number-line';
         readonly range: AxisRange;
         readonly tick: number;
-        readonly marks: readonly { readonly value: number; readonly label?: string }[];
+        /** With `isMean`, a triangle below the line: the other marks are in balance on it. */
+        readonly marks: readonly { readonly value: number; readonly label?: string; readonly isMean?: true }[];
         /** How ticks between whole numbers are written. Decimals when absent. */
         readonly numbers?: 'fractions';
       }

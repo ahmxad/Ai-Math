@@ -4,6 +4,24 @@ import { traceMini, type Traced } from './mini-transformer.ts';
 
 export type VisualOf<K extends VisualSpec['kind']> = Extract<VisualSpec, { kind: K }>;
 
+const RELATION = /=|\\(?:approx|leftarrow|coloneqq|in|ll|le|ge)(?![a-z])/;
+/** A line without its subscripts and superscripts, because the equals sign of “i = 1” below a sum says nothing about the line. */
+function level(latex: string): string {
+  const next = latex.replace(/[_^]\{[^{}]*\}/g, '').replace(/(?<![_^])\{([^{}]*)\}/g, '($1)');
+  return next === latex ? latex : level(next);
+}
+/** The lines of an equation, in groups: one for each formula. A phone breaks a long formula into lines, and a laptop has room to join them again. A line of its own compares something. */
+export function formulasOf(lines: VisualOf<'equation'>['lines']): readonly (readonly string[])[] {
+  const formulas: string[][] = [];
+  for (const { latex } of lines) {
+    const at = RELATION.exec(level(latex).trimStart());
+    if (formulas.length === 0 || (at && at.index > 0)) formulas.push([latex]);
+    else formulas.at(-1)!.push(latex);
+  }
+  // With something empty beside it, a sign at the end of a line has the same space around it as inside a formula.
+  return formulas.map(all => all.map((latex, index) => `${index > 0 ? '{}' : ''}${latex}${index < all.length - 1 ? '{}' : ''}`));
+}
+
 /** Something in a picture that the learner can change with a slider, the buttons or by dragging. */
 export interface Parameter {
   readonly id: string;

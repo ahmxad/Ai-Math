@@ -1,5 +1,5 @@
 /** The first pictures a beginner meets: groups of things, the number line and the balance. */
-import { For, Repeat, Show } from 'solid-js';
+import { For, Match, Repeat, Show, Switch } from 'solid-js';
 import { decimalsFor, evaluate, formatFraction, formatNumber, toLatex, type Values } from '../../services/math.ts';
 import { chance, machineOutputs, matrixProduct, type VisualOf } from '../../services/visuals.ts';
 import { Icon } from '../Icon.tsx';
@@ -47,8 +47,9 @@ export function NumberLine(props: BasicProps<'number-line'>) {
     }
     return raised;
   };
-  const lift = () => (isRaised().includes(true) ? 22 : 0);
-  const height = () => (hasFractions() ? 100 : 84) + lift();
+  /** Where the picture begins: higher for a second row of labels, lower without any label. */
+  const top = () => (isRaised().includes(true) ? -22 : props.visual.marks.some(({ label }) => label) ? 0 : 20);
+  const height = () => (hasFractions() ? 100 : 84) - top();
   const share = (index: number) => (x(value(index)) / LINE.width) * 100;
   const drag = (event: PointerEvent) => {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
@@ -56,7 +57,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
   };
   return (
     <div class="@container relative select-none">
-      <svg ref={svg} viewBox={`0 ${-lift()} ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
+      <svg ref={svg} viewBox={`0 ${top()} ${LINE.width} ${height()}`} class="w-full" role="img" aria-label={props.visual.altText}>
         <line x1={LINE.pad - 12} x2={LINE.width - LINE.pad + 12} y1={LINE.y} y2={LINE.y} stroke="var(--color-edge)" stroke-width="var(--stroke-main)" stroke-linecap="round" />
         <g class="tick">
           <For each={ticks()}>
@@ -76,9 +77,14 @@ export function NumberLine(props: BasicProps<'number-line'>) {
         <For each={props.visual.marks.map((_, index) => index).reverse()}>
           {index => (
             <g transform={`translate(${x(value(index))} ${LINE.y})`}>
-              <Show when={props.onMove && index === 0} fallback={<circle r="7" fill="var(--color-series-1)" />}>
-                <Ball />
-              </Show>
+              <Switch fallback={<circle r="7" fill="var(--color-series-1)" />}>
+                <Match when={props.onMove && index === 0}>
+                  <Ball />
+                </Match>
+                <Match when={props.visual.marks[index]!.isMean}>
+                  <path data-testid="mean" d="M0 1L-8 13H8Z" fill="var(--color-series-2)" />
+                </Match>
+              </Switch>
             </g>
           )}
         </For>
@@ -93,7 +99,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
                 class="pointer-events-none absolute text-base whitespace-nowrap"
                 style={{
                   left: `${share(index())}%`,
-                  top: `${((15 + (isRaised()[index()] ? 0 : lift())) / height()) * 100}%`,
+                  top: `${((15 - (isRaised()[index()] ? 22 : 0) - top()) / height()) * 100}%`,
                   // In the middle above its mark, but never over the edge of the picture.
                   translate: `clamp(6px - ${share(index())}cqw, -50%, ${100 - share(index())}cqw - 100% - 6px) -50%`,
                 }}
@@ -110,7 +116,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
             <span
               aria-hidden="true"
               class="pointer-events-none absolute -translate-1/2 text-base text-muted"
-              style={{ left: `${(x(tick) / LINE.width) * 100}%`, top: `${((80 + lift()) / height()) * 100}%` }}
+              style={{ left: `${(x(tick) / LINE.width) * 100}%`, top: `${((80 - top()) / height()) * 100}%` }}
             >
               <RichText text={`$${formatFraction(tick, Math.round(1 / props.visual.tick))}$`} />
             </span>
@@ -118,7 +124,7 @@ export function NumberLine(props: BasicProps<'number-line'>) {
         </For>
       </Show>
       <Show when={props.onMove && props.visual.marks.length > 0}>
-        <DragHandle left={(x(value(0)) / LINE.width) * 100} top={((LINE.y + lift()) / height()) * 100} onDrag={drag} />
+        <DragHandle left={(x(value(0)) / LINE.width) * 100} top={((LINE.y - top()) / height()) * 100} onDrag={drag} />
       </Show>
     </div>
   );

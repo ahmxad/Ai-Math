@@ -4,6 +4,7 @@ import { afterEach, expect, test } from 'vitest';
 import type { Expr, VisualSpec } from '../../src/contracts/curriculum.ts';
 import { RichText } from '../../src/components/RichText.tsx';
 import { Picture } from '../../src/components/visuals/Picture.tsx';
+import { formulasOf } from '../../src/services/visuals.ts';
 
 let dispose = () => {};
 afterEach(() => {
@@ -204,4 +205,13 @@ test('words with a hyphen keep their text', () => {
   flush();
   expect(document.querySelector('dfn')!.textContent).toBe('z-score');
   expect(document.body.textContent).toBe('The z-score of a number on the x-axis is not a one-way street.');
+});
+
+test('a formula that a phone breaks into lines is one formula, and two formulas stay two', () => {
+  const lines = (...all: [string, ...string[]]) => formulasOf(all.map(latex => ({ latex })) as unknown as Parameters<typeof formulasOf>[0]).map(group => group.length);
+  expect(lines('L = \\sum_{(x, y) \\in \\mathcal{Z}}', '\\log \\left( p_{i=1} \\right)')).toEqual([2]);
+  expect(lines('\\theta_t \\leftarrow \\theta_{t-1}', '- \\alpha \\cdot \\hat{m}_t')).toEqual([2]);
+  expect(lines('h = W_0 x + \\Delta W x', '= W_0 x + BAx')).toEqual([2]);
+  expect(lines('m_t \\leftarrow g_t', '\\theta_t {\\leftarrow} \\theta_{t-1}')).toEqual([1, 1]);
+  expect(lines('2 + 3 = 5', 'm = \\frac{a + b}{2}')).toEqual([1, 1]);
 });

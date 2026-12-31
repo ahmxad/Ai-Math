@@ -283,6 +283,7 @@
     min-height: 3rem;
     align-items: center;
     justify-content: center;
+    text-wrap: balance;
     border: 1.5px solid var(--color-edge);
     border-radius: 0.625rem;
     padding: 0.5rem 0.875rem;
@@ -365,7 +366,20 @@
     height: 1.375rem;
     flex: none;
     outline: none;
-    accent-color: var(--color-primary);
+    appearance: none;
+    border: 2px solid var(--color-edge);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .choice-dot:checked {
+    border-color: var(--color-primary);
+    background: radial-gradient(var(--color-primary) 45%, transparent 50%);
+  }
+  /* These colours are not ours, so the browser draws its own button. */
+  @media (forced-colors: active) {
+    .choice-dot {
+      appearance: auto;
+    }
   }
   /* The square brackets around a table of numbers. */
   .matrix-brackets {
@@ -381,6 +395,33 @@
   }
   .katex-display {
     margin: 0.25rem 0;
+  }
+  /* One formula in several lines, as papers write it: the first line begins on the left and the last one ends on the right. */
+  .formula-lines {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: center;
+    margin-inline: auto;
+    font-size: var(--text-formula);
+  }
+  .formula-lines > * {
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 0.15em;
+  }
+  .formula-lines > :first-child {
+    align-self: start;
+  }
+  .formula-lines > :not(:first-child) {
+    padding-left: 1em;
+  }
+  .formula-lines > :last-child {
+    align-self: end;
+  }
+  .formula-lines + .formula-lines {
+    margin-top: 0.5rem;
   }
   /* Numbers on axes use the same digits as the formulas. */
   .tick text {
@@ -703,6 +744,23 @@
   flex: 1;
   padding: 0.75rem 1.25rem 2rem;
 }
+/* On the smallest phones, a tile and an answer are too narrow for the longest part of a formula in its usual size. */
+@media (max-width: 23rem) {
+  .token .katex,
+  .choice .katex {
+    font-size: 1em;
+  }
+}
+/* The stylesheet of KaTeX would keep the lines of one formula as far apart as two formulas. */
+.formula-lines .katex-display {
+  margin-block: 0.2em;
+}
+/* A page with only one thing to say: a title, a sentence and a button, in one column. */
+.calm {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+}
 .player-page {
   width: 100%;
   max-width: 36rem;
@@ -785,7 +843,8 @@
     background: linear-gradient(color-mix(in oklab, var(--level) 16%, transparent) 4rem, transparent 70%) 0 0 / 100% 100vh no-repeat var(--color-ground);
   }
   .level-light .player-main > h1 {
-    background-position-y: calc(-4rem - env(safe-area-inset-top));
+    /* As far up as the question stands below the top of the page. */
+    background-position-y: calc(-4rem - var(--position, 0rem) - var(--drop, 0rem) - env(safe-area-inset-top));
   }
   /* No bar at the bottom, so the first screen is higher. */
   .shell .first-screen {
@@ -1003,8 +1062,24 @@
   .player-picture .picture-drawing {
     margin-block: auto;
   }
+  .player-picture > .picture-low {
+    flex: 0 1 auto;
+    padding-block: 1.75rem;
+  }
+  /* There is room for the whole formula. If not, it still breaks where a phone breaks it. */
+  .player-picture .formula-lines {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: center;
+  }
+  /* A box that can scroll has no baseline of its own. */
+  .player-picture .formula-lines > * {
+    align-self: baseline;
+    overflow: visible;
+    padding-inline: 0;
+  }
   .player-picture .katex-display {
-    margin-block: 0.5em;
+    margin-block: 0.3em;
   }
   .player-explains {
     margin-top: 0;
@@ -1027,14 +1102,18 @@
     display: contents;
   }
   .player-main.player-plain {
-    padding-top: clamp(0rem, 24svh - 9rem, 6rem);
+    --drop: clamp(0rem, 24svh - 9rem, 6rem);
+    padding-top: var(--drop);
   }
 }
 
 @media (min-width: 80rem) {
-  /* Tables, equations and rows of machines are text. Beside so much room they may be larger than the words. */
-  .player-picture .picture-text {
-    zoom: 1.25;
+  /* The names in a drawing grow with it, or the numbers of the axes would be larger. */
+  .player-picture .picture-drawing:not(.picture-text) {
+    --closer: 1.25rem;
+    & .text-base {
+      font-size: 1.25rem;
+    }
   }
 }
 /* A large screen: everything grows a little, so that the lower part is not empty. */
@@ -1055,9 +1134,6 @@
   .player-picture {
     --fit: min(46rem, calc(var(--stage) - 2.75rem - var(--sliders, 0rem) - var(--legend, 0rem)));
     min-height: min(56rem, var(--stage));
-  }
-  .player-picture .picture-text {
-    zoom: 1.6;
   }
   .player-picture .picture-drawing:not(.picture-text) .text-base {
     font-size: 1.375rem;
@@ -1491,7 +1567,11 @@ a.lab-topic-button {
     background: var(--color-ground);
   }
   .lab-lesson {
+    position: sticky;
+    bottom: 0;
+    flex: none;
     margin-top: auto;
+    background: var(--color-surface);
     text-wrap: balance;
   }
 }

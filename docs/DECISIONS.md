@@ -469,3 +469,7 @@ The order of the user, with what was decided on the way.
 - **Papers have second names for things that the course teaches.** A reader (AI) who knew only our words opened the eight papers and missed about twenty. Each is now said once, in one sentence, where the thing is taught (`docs/WORDS.md`, "Second names"). Two gaps were larger and got a step and a question: how to read an integral (`under-the-e`), and the normal distribution of a vector (`bold-letters`).
 - **A review counts for the commit that the reviewer read.** What changed later stays missing until the last sweep, also after a small change.
 - **A slope of −1.125 is shown as −1.13.** `slopeAt` rounds away the error of the computer before the number is shortened.
+- **A formula has one form, and the screen decides about its lines.** The file gives the lines for a phone. `formulasOf` finds out which lines belong to one formula: a line of its own compares something. A laptop joins these lines again, and a phone moves the later ones in.
+- **On a laptop, written signs grow and drawings do not.** An art director (AI) found formulas of 130 pixels in panels of 684. A formula now grows until it fills a good part of its panel, but only as long as it stays on one line.
+- **The mean on a number line is a triangle below it** (`isMean`), because a dot looked like one more number of the list.
+- **A summary has the units of its level as headings and links.** Before, 21 texts of the same look stood below each other.

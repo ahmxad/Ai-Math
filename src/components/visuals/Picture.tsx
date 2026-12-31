@@ -7,6 +7,7 @@ import { Icon } from '../Icon.tsx';
 import { RichText } from '../RichText.tsx';
 import { ArithmeticGroups, EquationBalance, FractionBars, FunctionMachines, MatrixGrid, NumberLine, ProbabilityChart } from './basics.tsx';
 import { Equation } from './Equation.tsx';
+import { grow } from './grow.ts';
 import { CoordinatePlane, DerivativeTangent, FunctionGraph, GradientDescent, VectorPlane } from './graphs.tsx';
 import { MiniTransformer } from './MiniTransformer.tsx';
 import { NeuralNetwork } from './NeuralNetwork.tsx';
@@ -60,12 +61,23 @@ function Drawing(props: DrawingProps) {
   );
 }
 
-/** Written signs and not a drawing, so a wide screen may show them larger. An equation with a list below it is high enough already. */
-const isText = (visual: VisualSpec) =>
-  visual.kind === 'matrix-grid' ||
-  visual.kind === 'mini-transformer' ||
-  visual.kind === 'function-machine' ||
-  (visual.kind === 'equation' && visual.lines.length < 3 && !visual.letters && !visual.paper);
+/** Written signs and not a drawing. */
+const isText = ({ kind }: VisualSpec) => kind === 'matrix-grid' || kind === 'mini-transformer' || kind === 'function-machine' || kind === 'equation';
+
+/** The drawing in its place. An equation makes only its formula larger and not the words below it, so it does this itself. */
+function Place(props: DrawingProps) {
+  return (
+    <div class={['picture-drawing', { 'picture-text': isText(props.visual) }]}>
+      <Show when={isText(props.visual) && props.visual.kind !== 'equation'} fallback={<Drawing {...props} />}>
+        <div ref={grow}>
+          <Drawing {...props} />
+        </div>
+      </Show>
+    </div>
+  );
+}
+/** A number line is wide and low, so its card is as high as the line and not as high as the screen. */
+const cardOf = ({ kind }: VisualSpec) => ['card picture p-3', { 'picture-low': kind === 'number-line' }];
 
 /** A picture with its controls: drag the ball, use a slider, or tap the buttons beside it. */
 export function MovablePicture(props: {
@@ -85,10 +97,8 @@ export function MovablePicture(props: {
   /** Two controls sit side by side without sliders, to leave room for the text on a phone. */
   const isCompact = () => props.parameters.length > 1;
   return (
-    <div class="card picture picture-movable p-3">
-      <div class={['picture-drawing', { 'picture-text': isText(props.visual) }]}>
-        <Drawing visual={props.visual} values={props.values} onMove={move} />
-      </div>
+    <div class={[...cardOf(props.visual), 'picture-movable']}>
+      <Place visual={props.visual} values={props.values} onMove={move} />
       <p role="status" class="mt-3 text-center font-semibold">
         <RichText text={describe(props.visual, props.values)} />
       </p>
@@ -116,7 +126,8 @@ function Slider(props: {
 }) {
   const plainLabel = () => speakText(props.parameter.label);
   return (
-    <div>
+    // Without a slider, plus and minus stay close to their own number, also where there is much room.
+    <div class={{ 'mx-auto w-full max-w-44': props.isCompact }}>
       <div class={['flex text-base', props.isCompact ? 'justify-center' : 'justify-between']} aria-hidden="true">
         <span>
           <RichText text={props.parameter.label} />
@@ -171,10 +182,8 @@ export function Picture(props: { readonly visual: VisualSpec }) {
     <Show
       when={props.visual.interactive && parameters().length > 0}
       fallback={
-        <div class="card picture p-3">
-          <div class={['picture-drawing', { 'picture-text': isText(props.visual) }]}>
-            <Drawing visual={props.visual} values={{}} />
-          </div>
+        <div class={cardOf(props.visual)}>
+          <Place visual={props.visual} values={{}} />
         </div>
       }
     >
