@@ -3,9 +3,8 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**Paused on 2026-12-31 at a safe point**, on the wish of the user. No file is half written and no agent is running.
-All lessons are written, read by the editor and reviewed. Two rounds of the sweep over changed steps are done and recorded (reviews 255 to 260); **38 reviews are missing**, all for texts that the second round changed.
-Open: the findings of the second accessibility reviewer (N1 to N8 under “Half done”; none is fixed yet), a third small round of the sweep, the end. **Next: number 1 under “Next steps”.**
+**In progress, 2026-12-31.** All lessons are written, read by the editor and reviewed. The findings of the second accessibility reviewer are repaired (`fc05e56` to `7fb4b9b`). The third round of the sweep is recorded (reviews 261 to 263: 0 High) and its findings are repaired (`b78dd8e`);
+the fourth, small round is running. Open: a fresh accessibility reviewer for the repairs, and the end. **Next: “Next steps”.**
 
 ## Parts
 
@@ -27,7 +26,7 @@ Open: the findings of the second accessibility reviewer (N1 to N8 under “Half 
 | J3 | A mathematician and an AI researcher | done, all serious findings fixed (`39416b7`) |
 | J4 | An editor reads one lesson of each unit in a row | done, fixed in the same commit |
 | J5 | An art director looks at pages and pictures | done: 0 High, 17 Medium, 21 Low. All Medium findings are fixed, 6 Low ones completely and 3 in part |
-| J6 | Accessibility of the new layouts, titles and descriptions | **half done.** First reviewer: 0 Critical, 3 High, 9 Medium, 6 Low, repaired in `59f8d4e` and `014ace0`. A second one checked the repairs: 11 of 15 work, 2 work in part, 2 broke something else; 2 High, 6 Medium and 4 Low are open, see “Half done” |
+| J6 | Accessibility of the new layouts, titles and descriptions | first reviewer: 0 Critical, 3 High, 9 Medium, 6 Low, repaired in `59f8d4e` and `014ace0`. Second reviewer: 2 High, 6 Medium and 4 Low, all repaired except one Low (`fc05e56`, `58001c5`, `a863669`, `dcb729e`). **Open:** a fresh reviewer looks at these repairs |
 | End | Gate, `FINAL-REVIEW.md`, pull request, report | open |
 
 ## Units
@@ -55,58 +54,34 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | 0 / 0 / 0 |
 | 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | 0 / 0 / 0 |
 | 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 0 / 0 / 0 |
-| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 1 / 1 / 2 |
+| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 0 / 0 / 0 |
 | 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 0 / 0 / 0 |
 | 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 0 |
 | 4 | `the-way-down` | The gradient | 5 | done | done | done | 0 / 0 / 0 |
 | 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 0 / 0 / 0 |
 | 5 | `downhill` | Gradient descent | 4 | done | done | done | 0 / 0 / 0 |
-| 5 | `first-network` | Neural networks | 4 | done | done | done | 0 / 0 / 1 |
-| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 1 / 1 / 2 |
-| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 0 / 0 / 2 |
+| 5 | `first-network` | Neural networks | 4 | done | done | done | 0 / 0 / 2 |
+| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 0 / 0 / 1 |
+| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 0 / 0 / 1 |
 | 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 0 / 0 / 0 |
 | 6 | `attention-formula` | The attention formula | 5 | done | done | done | 0 / 0 / 1 |
-| 6 | `one-block` | The transformer block | 6 | done | done | done | 1 / 1 / 1 |
-| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 1 / 1 / 1 |
-| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 2 / 2 / 2 |
-| 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 1 / 1 / 1 |
-| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 1 / 1 / 1 |
-| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 1 / 1 / 1 |
+| 6 | `one-block` | The transformer block | 6 | done | done | done | 0 / 0 / 0 |
+| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 0 / 1 / 1 |
+| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 0 / 1 / 3 |
+| 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 0 / 0 / 0 |
+| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 0 / 3 / 5 |
+| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 0 / 1 / 2 |
 | 7 | `first-papers` | Reading Attention and LoRA | 4 | done | done | done | 0 / 0 / 0 |
-| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 1 / 1 / 2 |
+| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 0 / 0 / 1 |
 
 
 ## Half done
 
 No lesson file is half written, no draft is unread, and no finished review is unrecorded.
 
-### J6: the findings of the second accessibility reviewer
-
-Nothing of this is fixed. The report with all details is `tools/final-stage/rev/a11y2/report.md`, and the scripts that measured each point are beside it. The plan, after reading the code:
-
-- **N1, High. Roots, absolute values, `max`, `min`, sine, cosine and p(1 − p) have no spoken end** (45 formulas). `distance-from-zero:8` cannot be solved by hearing. Write the tests first (`tests/app/speech.test.ts`), then `git apply tools/final-stage/rev/a11y2/speech.patch`
-  (checked: it applies to `src/services/speech.ts` of `333e660`). One description repeats the old words: `five-questions:11`. Compare all descriptions of pictures of the kind `equation` with `speak` again.
-- **N2, High, made by the repair. In a light contrast theme the numbers of a matrix are invisible** (1.15:1), because the app keeps the colours of the night. Treat `matchMedia('(forced-colors: active)')` like the theme “System”, in `applyTheme` (`src/services/theme.ts:15`), in the
-  small script in `index.html:110`, and in the listener in `src/index.tsx:21`. `matchMedia` does not exist in jsdom: use `?.`.
-- **N3, Medium.** In contrast themes ŷ shows only its hat, and small fractions have no bar. `.katex { forced-color-adjust: preserve-parent-color; }` in the block for forced colours (`src/styles/index.css`, about line 183).
-- **N4, Medium.** An instrument of the Lab (`src/pages/Lab.tsx:331`, `if (from) heading.focus()`) and the formula page (`src/pages/Formula.tsx`) open without focus on their title. Both are outside of `Shell`. Put the rule “not while the app starts”
-  (`document.querySelector('#first:not(.gone)')`, now in `Shell.tsx`) into one shared function and use it in all three.
-- **N5, Medium, made by the repair.** At 400 % the tab bar covers the focus on the other pages: below 48rem of width, `.shell-nav` gets `position: static !important` for `max-height: 20rem`.
-- **N6, Medium.** The question that stays after a wrong answer can take the whole of a small screen: at 206 × 390, 204 of 899 questions leave nothing. In the effect in `StepFrame.tsx` that sets `scrollPaddingTop`, let it stay only while it is lower than 0.4 of the room between the bars
-  (`innerHeight − 64 − foot.offsetHeight`), and measure again on `resize`. Not a third: at 320 × 640 the longest questions take 189 of 499 pixels, and the test “after a wrong answer the question stays in sight” wants them there.
-- **N7, Medium.** On a low screen the page stops at the end of the explanation, and “Not correct” is hidden. In `Feedback`, use `block: 'start'` when the panel is higher than the room between the two scroll paddings, and `'nearest'` otherwise. Two calls of `scrollIntoView` one after
-  the other, as the reviewer tried, work only without gliding: the second one stops the first.
-- **N8, Medium.** Add `env(safe-area-inset-top)` to the `calc` of the scroll padding, because the question stands below the notch.
-- **Low.** L-a: the categories in `src/pages/Symbols.tsx` need the same `onFocus` as the names in `Lab.tsx`. L-b: the descriptions of `small-network-back:7` and `:8` leave out three of the six weights. L-c: “log base 2 of 8 over 2” in `divide-becomes-minus:7` has no brackets.
-  L-d (Back to a long list puts the focus far above) is not worse than before: leave it.
-
-After the fixes: build, repeat the measurements (`stay.ts`, `heights.ts`, `kbdfix.ts`, `lowpages.ts`, `scheme3.ts`, `focus.ts`, `notch1.ts`, `dupes.ts`), run the browser tests `wide large-letters lesson pages lab start`, and let a fresh reviewer look once more (prompt in `prompts.md`).
-
-### The sweep
-
-- **Missing: 10 for the solver, 10 for the examiner, 18 for the beginner.** `python3 tools/final-stage/round.py sheets tools/final-stage/rev/sweep3` writes the lists and the sheets. Do this after N1 and L-b, because they change descriptions.
-- **Pictures not looked at after `333e660`:** the 18 changed steps. Look above all at `several-heads:4` (it has no picture now, because it showed X and the question needs the keys), `bold-letters:5` (a longer card, “one number without an index”), `shapes-all-the-way:3` (a longer question),
-  `squash:2` and `waves:6` (longer texts), at 320 × 640 and 1366 × 768. Levels 6 and 7 were never seen completely in dark at 390 pixels.
+- **The sweep:** `check:reviews` names the steps that changed after their last reviewer. The lists and reports of a round are in `tools/final-stage/rev/sweep<number>/`.
+- **Found by looking, and repaired:** on a laptop, with “less motion”, the written pictures jumped between two sizes on every frame (`e5f3faa`). It was there before this stage's last reviews, and no reviewer had seen it. All 644 written pictures were measured
+  afterwards at 1366 × 768 in Chromium: none moves, none sticks out, none is hidden.
 
 ### Left as it is, on purpose
 
@@ -120,23 +95,23 @@ After the fixes: build, repeat the measurements (`stay.ts`, `heights.ts`, `kbdfi
 ## Next steps
 
 1. Look at the GitHub run of the last push. Only `check:reviews` may fail. Anything else that is red is fixed first.
-2. J6: fix N1 to N8 and the Lows a to c, tests first, as planned above. Commit in small units and push.
-3. Look at the pictures named under “The sweep”.
-4. The sweep, third round: a fresh solver, examiner and beginner, at most three agents at a time, and beside them or after them a fresh accessibility reviewer. Fix, record with `round.py record` on the commit that they read, and repeat until nothing serious is found and
-   `npm run check:reviews` says 0. `python3 tools/final-stage/table.py` writes the numbers into the table above.
+2. The sweep, until nothing serious is found and `npm run check:reviews` says 0: `python3 tools/final-stage/round.py sheets tools/final-stage/rev/sweep<number>`, a fresh solver, examiner and beginner (`prompts.md`), fix, record with `round.py record` on the commit that they read.
+   `python3 tools/final-stage/table.py` writes the numbers into the table above.
+3. A fresh accessibility reviewer, report `tools/final-stage/rev/a11y3/report.md`. Build nothing while it works.
+4. Levels 6 and 7 once completely in dark at 390 pixels: never done before 2026-12-31.
 5. “The end”: the pictures for sharing again (`npm run build`, `npx tsx scripts/make-pictures.ts`), measure again (`npm run -s texts -- measure`), `docs/FINAL-REVIEW.md` = `tools/final-stage/review/head.md` and the output of `tools/final-stage/review/side.py` (made after the last change of a text),
    bring STATE, PLAN, DECISIONS and PAPER-NOTATION up to date, delete `tools/final-stage` from the tree, a green run, the pull request with `gh pr create`, the report of one page. It says that all reviewers were AI, that the update was not tried in Firefox, and that the words in the steps
    grew by up to 12 % in Levels 1 to 7. Do not merge and do not publish.
 
 ## Tests
 
-- **Laptop, 2026-12-31, at `014ace0`:** `validate:content` (318 files), `verify:answers` (799 answers), `check:methods` (899 questions), `check:solid`, the types and all 722 unit tests passed. In Chromium also 62 browser tests
-  (`lab large-letters lesson pages start wide`) and the 6 of `wide`.
-- **At `333e660`** (only texts): `validate:content`, `check:methods`, `check:solid` and the second half of the unit tests (544) passed. The first half and `verify:answers` were not run again on the laptop. GitHub runs them with this push.
+- **Laptop, 2026-12-31, at `b78dd8e`:** `validate:content` (318 files), `verify:answers` (799 answers), `check:methods` (899 questions), `check:solid`, the types and all 725 unit tests passed. In Chromium, `lesson` and `pages` passed in both builds (61 tests, at `7fb4b9b`),
+  and `wide graphics app lab` in the finished one (51 tests, at `e5f3faa`).
 - **Update from the online version (`d350ea1`), 2026-12-31:** with a temporary test in Chromium and WebKit. The progress was the same afterwards, finished lessons with new steps stayed finished, a half-done lesson went on at the right step, and the app
   worked offline. Not tried in Firefox.
 - **`check:reviews` fails and must fail:** the table counts the missing reviews. It keeps the jobs “Check” and “All tests” red on GitHub until step 4 is done.
-- **GitHub:** run 52919429849 for `014ace0`: Lean, Chromium, Firefox and WebKit passed completely, all 722 unit tests passed, and only `check:reviews` failed. The run of the push that made this pause was not finished when this was written. The jobs sometimes stand still for many minutes while they install a browser, because the server with the packages is slow. Firefox sometimes starts there without WebGL; since `cd79ae7` the tests of the Lab allow this.
+- **GitHub:** run 52931358856 for `7fb4b9b`: Lean, all of Chromium, and 8 of the 10 parts of Firefox and WebKit passed; the last two were cancelled by the next push. In “Check”, only `check:reviews` may be red. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
+  packages is slow. Firefox sometimes starts there without WebGL; since `cd79ae7` the tests of the Lab allow this.
 
 ## Tools of this stage
 
@@ -160,8 +135,10 @@ ends, the folder is deleted from the tree and stays in the history.
 - A story must not end with the number that answers the next question. Words such as “add up to 1” directly before a question with the answer 1 are found by `check:methods`.
 - A lesson lists every symbol that its texts or pictures show in `usesSymbolIds`.
 - Three columns with names fit at 320 px, four often do not. Names of columns up to about 6 letters, texts in circles up to 4 or 5, names of machines up to 8. A negative number in a circle is `$-6$`.
-- Only one `vite preview` can run at a time: while one is open, the browser tests cannot start their own. And `npm run build` replaces the app that a reviewer is looking at.
+- While a `vite preview` is open, the browser tests cannot start their own, unless yours was started with `--bypass-lock`. And `npm run build` replaces the app that a reviewer is looking at.
 - `forced-color-adjust: none` is inherited: a colour that is kept for a picture is also kept for the letters inside.
+- After a change of a component, run the browser tests with `--project=dev` too: only this build reports the diagnostics of Solid. Without it, a fault reached GitHub.
+- An animation with a duration above zero also starts for properties that a program measures. Look for such faults with “less motion” switched on, too.
 - A push cancels the running tests of the branch: push only when their result is not needed any more.
 
 ## Start values, for the last report
