@@ -757,8 +757,8 @@
         ]
       },
       "body": [
-        "Which loss corrects a very wrong prediction faster? Suppose the right word gets only $p = 0.02$. Let only its own logit $s$ change. Then $p$ is $e^s$ divided by $e^s$ plus a fixed number. If this number is $1$, this is the sigmoid. For another number, it is the same curve, moved to the left or right. So the slope of $p$ is $p \\cdot (1 - p) = 0.02 \\cdot 0.98 = 0.0196$.",
-        "The squared error $(p - 1)^2$ has the slope $2 \\cdot (0.02 - 1) = -1.96$. With the chain rule, the slope for the logit is $-1.96 \\cdot 0.0196$, only about $-0.04$.",
+        "Which loss corrects a very wrong prediction faster? Suppose the right word gets only $p = 0.02$. Let only its own logit $s$ change. Then the sum of the other powers in softmax is a fixed number $c$, and $p = \\frac{e^s}{e^s + c}$. For $c = 1$, this is the sigmoid. For another $c$, it is the same curve, moved to the left or right. So the slope of $p$ is $p \\cdot (1 - p) = 0.02 \\cdot 0.98 = 0.0196$.",
+        "The squared error $(p - 1)^2$ has the slope $2 \\cdot (0.02 - 1) = -1.96$ for $p$. With the chain rule, the slope for the logit is $-1.96 \\cdot 0.0196$, only about $-0.04$.",
         "But the cross-entropy, $-\\log p$, has the slope $-\\frac{1}{0.02} = -50$, and $-50 \\cdot 0.0196 = -0.98$. So with it, the model learns much faster. The bars show the size of both slopes."
       ]
     },
