@@ -63,7 +63,7 @@ const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '
 /** Letters that name a vector: the dot between two of them is the dot product. */
 const VECTORS = new Set(['u', 'v', 'q', 'k']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
-const FUNCTIONS = new Set(['f', 'g', 'r', 'L', 'H', 'P', 'p', 'O', '\\pi', '\\exp', '\\kl', '\\boldsymbol', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
+const FUNCTIONS = new Set(['f', 'g', 'r', 'L', 'H', 'P', 'p', 'q', 'O', '\\pi', '\\exp', '\\kl', '\\boldsymbol', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
 /** Greek letters that stand for a number. */
 const LETTERS = new Set(['\\mu', '\\sigma', '\\theta', '\\eta', '\\alpha', '\\epsilon', '\\beta', '\\phi', '\\Phi', '\\pi']);
 
@@ -154,8 +154,8 @@ export function speak(latex: string): string {
         const isInput = FUNCTIONS.has(name);
         const inner = read(tokens.length, ')');
         at++;
-        if (isInput) words.push('of');
-        if (isInput && inner.includes(', ') && isOpenSum(inner)) {
+        if (isInput && !(name === 'p' && isOpenSum(inner) && !inner.includes(', '))) words.push('of');
+        if ((isInput && inner.includes(', ') || ['\\max', '\\min', '\\sin', '\\cos', 'p'].includes(name)) && isOpenSum(inner)) {
           value(`, open bracket, ${inner}, close bracket`);
           continue;
         }
@@ -204,12 +204,12 @@ export function speak(latex: string): string {
       } else if (token === '\\sqrt') {
         const inner = argument();
         // Otherwise nobody hears where the root ends. Commas would split the inputs of a function.
-        const needsEnd = inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
+        const needsEnd = isOpenSum(inner) || inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
         value(`the square root of ${needsEnd ? `open bracket ${inner} close bracket` : inner}`);
       }
       else if (token === '\\lvert') {
         const isSize = ['\\mathcal', 'S'].includes(tokens[at]!) || (tokens[at] === 'y' && tokens[at + 1] === '\\rvert');
-        value(`${isSize ? 'the size of' : 'the absolute value of'} ${read(tokens.length, '\\rvert')}`);
+        value(`${isSize ? 'the size of' : 'the absolute value of'} ${closed(read(tokens.length, '\\rvert'), /$^/)}`);
         at++;
       } else if (token === '\\lVert') {
         const inner = read(tokens.length, '\\rVert');
@@ -300,6 +300,8 @@ export function speak(latex: string): string {
         if (hasBase) at++;
         words.push(hasBase ? `log base ${argument()} of` : 'log of');
         isAfterValue = false;
+        // “Log of 8 over 2” could also mean that the logarithm is divided.
+        if (tokens[at] === '\\frac') value(closed(argument(), OVER));
       } else if (token === '^') {
         // A raised letter in brackets is the number of an example, or of a layer.
         if (tokens[at] === '{' && tokens[at + 1] === '(') {

@@ -23,7 +23,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['f(g(3))', 'f of, open bracket, g of 3, close bracket'],
     ['a(b + c)', 'a, open bracket, b plus c, close bracket'],
     ['(3, -2)', 'the point 3, negative 2'],
-    ['\\max(0, wx + b)', 'the maximum of 0 and w x plus b'],
+    ['\\max(0, wx + b)', 'the maximum of, open bracket, 0, w x plus b, close bracket'],
     ['\\lvert -3 \\rvert = 3', 'the absolute value of negative 3 equals 3'],
     ['\\frac{\\Delta y}{\\Delta x}', 'the change in y over the change in x'],
     ['\\log_2 8 = 3', 'log base 2 of 8 equals 3'],
@@ -67,7 +67,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\frac{4 + 1}{2} = 2.5', 'open bracket 4 plus 1 close bracket over 2 equals 2.5'],
     ['\\frac{4}{4 + 1}', '4 over open bracket 4 plus 1 close bracket'],
     ['\\frac{24}{5 \\cdot 5}', '24 over open bracket 5 times 5 close bracket'],
-    ['\\frac{\\sqrt{x + 1}}{2}', 'open bracket the square root of x plus 1 close bracket over 2'],
+    ['\\frac{\\sqrt{x + 1}}{2}', 'the square root of open bracket x plus 1 close bracket over 2'],
     ['x^{n - 1}', 'x to the power of open bracket n minus 1 close bracket'],
     ['2^{3 \\cdot 4}', '2 to the power of open bracket 3 times 4 close bracket'],
     ['(-3)^2', 'open bracket, negative 3, close bracket squared'],
@@ -102,7 +102,8 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\sqrt{2} \\approx 1.4, \\quad \\sim 100', 'the square root of 2 is about 1.4, about 100'],
     ['3 \\times ?', '3 by ?'],
     ['f(a, \\sqrt{1 - a} \\, b, t)', 'f of a and the square root of open bracket 1 minus a close bracket b, t'],
-    ['\\sqrt{a + b}', 'the square root of a plus b'],
+    ['\\sqrt{a + b}', 'the square root of open bracket a plus b close bracket'],
+    ['\\sqrt{9 + 16} = 5', 'the square root of open bracket 9 plus 16 close bracket equals 5'],
     ['\\sqrt{x_1} \\, \\mathbf{x}', 'the square root of open bracket x sub 1 close bracket bold x'],
     ['\\sqrt{x_1} + 2', 'the square root of open bracket x sub 1 close bracket plus 2'],
     ['\\sqrt{x_1} = 2', 'the square root of x sub 1 equals 2'],
@@ -139,6 +140,19 @@ test('text with formulas becomes one sentence', () => {
 test('waves, and the formula for the places in a text, are read in words', () => {
   expect(speak('\\sin(0) = 0, \\quad \\cos(0) = 1')).toBe('the sine of 0 equals 0, the cosine of 0 equals 1');
   expect(speak('\\text{PE}_{(\\text{pos}, 2i)} = \\sin(\\text{pos} / 100)')).toBe('PE sub the pair pos, 2 i equals the sine of pos over 100');
+});
+
+test('a listener hears where an absolute value, a maximum and a logarithm end', () => {
+  expect(speak('\\lvert -4 + 1 \\rvert = 5')).toBe('the absolute value of open bracket negative 4 plus 1 close bracket equals 5');
+  expect(speak('\\lvert -4 \\rvert + 1 = 5')).toBe('the absolute value of negative 4 plus 1 equals 5');
+  expect(speak('\\max(0, x + 1)')).toBe('the maximum of, open bracket, 0, x plus 1, close bracket');
+  expect(speak('\\max(0, x) + 1')).toBe('the maximum of 0 and x plus 1');
+  expect(speak('\\sin(x + 6.28)')).toBe('the sine of, open bracket, x plus 6.28, close bracket');
+  expect(speak('p(1 - p)')).toBe('p, open bracket, 1 minus p, close bracket');
+  expect(speak('p(x)')).toBe('p of x');
+  expect(speak('q(x)')).toBe('q of x');
+  expect(speak('\\log_2 \\frac{8}{2}')).toBe('log base 2 of open bracket 8 over 2 close bracket');
+  expect(speak('\\log \\frac{1}{2}')).toBe('log of one half');
 });
 
 test('a command without a spoken form is reported, not guessed', () => {
