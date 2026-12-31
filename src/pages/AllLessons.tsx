@@ -35,9 +35,9 @@ function Level(props: { readonly level: CurriculumUnit; readonly index: number; 
   const parts = () => map.parts.filter(({ unitId }) => unitId === props.level.unit.id);
   return (
     <details class="card group" open={props.next?.unitId === props.level.unit.id}>
-      <summary class="flex min-h-16 cursor-pointer items-center gap-3 rounded-card py-3 pr-5 pl-2">
+      <summary class="flex min-h-16 max-[17rem]:flex-wrap cursor-pointer items-center gap-3 rounded-card py-3 pr-5 pl-2">
         <LevelSign unitId={props.level.unit.id} index={props.index} isOn={doneIn(progress(), props.level) > 0} />
-        <h2 class="flex-1 text-xl">{props.level.unit.metadata.title}</h2>
+        <h2 class="flex-1 text-xl max-[17rem]:basis-full">{props.level.unit.metadata.title}</h2>
         <span class="text-base text-muted">
           {doneIn(progress(), props.level)} of {props.level.lessons.length}
           <span class="sr-only"> lessons finished</span>

@@ -59,7 +59,7 @@ export function Course() {
         )}
         onPick={id => navigate(links.level(partOf(id)!.unitId))}
       />
-      <div class="flex items-baseline justify-between gap-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-3">
         <h1 class="text-title">Course</h1>
         <p class="text-base text-muted">{count(progress(), lessons)} finished</p>
       </div>

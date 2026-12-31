@@ -122,7 +122,7 @@ function Choices<T extends string>(props: {
   return (
     <fieldset class="@container mt-5">
       <legend class="float-left mb-2 w-full text-xl font-[340]">{props.name}</legend>
-      <div class={['clear-both grid gap-2', props.class]}>
+      <div class={['clear-both grid gap-2 max-[17rem]:grid-cols-1', props.class]}>
         <For each={props.options}>
           {({ id, label }) => (
             <label class="segment">

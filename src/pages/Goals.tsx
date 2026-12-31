@@ -81,7 +81,7 @@ export function Goals() {
           <legend class={goal() ? 'mb-3 text-xl' : 'sr-only'}>{goal() ? 'Change goal' : 'Papers'}</legend>
           <For each={[...map.goals, null]}>
             {option => (
-              <label class="choice">
+              <label class="choice list-row">
                 <input
                   type="radio"
                   class="choice-dot"
@@ -95,7 +95,7 @@ export function Goals() {
                   {option?.title ?? 'Finish the whole course'}
                   <span class="block text-base text-muted">
                     {option ? `${option.paper}, ` : ''}
-                    <span class="whitespace-nowrap">{left(pathOf(option ?? undefined)) === 0 ? 'finished' : `${many(left(pathOf(option ?? undefined)))} left`}</span>
+                    <span class="min-[17rem]:whitespace-nowrap">{left(pathOf(option ?? undefined)) === 0 ? 'finished' : `${many(left(pathOf(option ?? undefined)))} left`}</span>
                   </span>
                 </span>
               </label>

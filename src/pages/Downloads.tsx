@@ -52,7 +52,7 @@ export function Downloads() {
             {({ unit, lessons: own }, index) => {
               const isFull = () => storedOf(own) === own.length;
               return (
-                <li class="flex min-h-16 items-center gap-4 py-2">
+                <li class="list-row flex min-h-16 items-center gap-4 py-2">
                   <LevelSign unitId={unit.id} index={index()} isOn={isFull()} />
                   <span class="flex-1 leading-snug">
                     {unit.metadata.title}
