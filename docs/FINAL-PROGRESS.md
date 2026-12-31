@@ -3,8 +3,8 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**Going on since 2026-12-31.** All lessons of Levels 1 to 7 are written, read by the editor and committed; no draft is unread.
-Open: reviews, part J, the end. **Next: number 1 under “Next steps”.**
+**Going on since 2026-12-31.** All lessons of Levels 1 to 7 are written, read by the editor and reviewed once by a solver, an examiner and a beginner (all AI).
+Open: the accessibility reviewer (J6), the sweep over what changed after its review, the end. **Next: number 1 under “Next steps”.**
 
 ## Parts
 
@@ -18,10 +18,15 @@ Open: reviews, part J, the end. **Next: number 1 under “Next steps”.**
 | F | Lessons on a laptop | done. Every third to sixth step was measured at 1366 × 768 and 1024 × 768: nothing is hidden |
 | G | Faults seen in the app, then every page at five widths | done. Also fixed: in the placement test and the reviews, the line above the question pushed the picture under the bar on a laptop; a gap on Downloads; two forms of “Page not found”; “Check answer” in two lines at 320 px |
 | Model | Three model lessons, two versions each, the winner in `WRITING-STYLE.md` | done; they are reviewed together with their units |
-| C, D, E | Levels 1 to 7: see the units below | words, titles, texts and pictures done for all levels; reviews open, see the units |
+| C, D, E | Levels 1 to 7: see the units below | words, titles, texts and pictures done for all levels; reviewed once; the sweep is open, see the units |
 | H | Report a mistake, version, share preview, install data | done; the pictures are made again at the end |
 | I | iOS Simulator | done. Safari on a simulated iPhone 17 opened every main page in dark and light, the Lab, the download, and a lesson with the server switched off; nothing was broken. A simulator is not an iPhone. `scripts/iphone.mjs` can be started by hand on GitHub |
-| J | The last attack with fresh reviewers | open |
+| J1 | Beginners read the whole course, two levels each | done, records 251 to 254: 0 High, 26 Medium, 68 Low. All Medium and most Low findings are fixed |
+| J2 | A reader who knows only the course opens the eight papers | done: about twenty second names and two gaps, all fixed |
+| J3 | A mathematician and an AI researcher | done, all serious findings fixed (`39416b7`) |
+| J4 | An editor reads one lesson of each unit in a row | done, fixed in the same commit |
+| J5 | An art director looks at pages and pictures | done: 0 High, 17 Medium, 21 Low. All Medium findings are fixed, 6 Low ones completely and 3 in part |
+| J6 | Accessibility of the new layouts, titles and descriptions | open |
 | End | Gate, `FINAL-REVIEW.md`, pull request, report | open |
 
 ## Units
@@ -32,70 +37,67 @@ The texts of Level 0 are finished; only its pictures are looked at.
 
 | Level | Unit | Title | Lessons | Words | Text | Pictures | Reviews |
 |---|---|---|---|---|---|---|---|
-| 0 | `the-line` | The number line | 4 | — | — | done | 0 / 0 / 2 |
-| 0 | `times-and-turns` | Multiplication | 4 | — | — | done | 0 / 2 / 13 |
-| 0 | `parts-of-one` | Fractions | 5 | — | — | done | 0 / 2 / 7 |
-| 0 | `after-the-point` | Decimals | 5 | — | — | done | 0 / 4 / 19 |
-| 0 | `powers-and-roots` | Powers and roots | 7 | — | — | done | 0 / 2 / 35 |
-| 1 | `letters` | Variables and equations | 4 | done | done | done | 0 / 0 / 2 |
-| 1 | `machines-and-lines` | Functions and lines | 5 | done | done | done | 1 / 1 / 3 |
-| 1 | `curves-and-bends` | Curves | 5 | done | done | done | 1 / 1 / 8 |
-| 1 | `logs` | Logarithms | 6 | done | done | done | 0 / 0 / 6 |
+| 0 | `the-line` | The number line | 4 | — | — | done | 10 / 10 / 1 |
+| 0 | `times-and-turns` | Multiplication | 4 | — | — | done | 11 / 11 / 5 |
+| 0 | `parts-of-one` | Fractions | 5 | — | — | done | 3 / 3 / 5 |
+| 0 | `after-the-point` | Decimals | 5 | — | — | done | 14 / 14 / 1 |
+| 0 | `powers-and-roots` | Powers and roots | 7 | — | — | done | 18 / 18 / 3 |
+| 1 | `letters` | Variables and equations | 4 | done | done | done | 0 / 0 / 1 |
+| 1 | `machines-and-lines` | Functions and lines | 5 | done | done | done | 1 / 1 / 0 |
+| 1 | `curves-and-bends` | Curves | 5 | done | done | done | 2 / 2 / 5 |
+| 1 | `logs` | Logarithms | 6 | done | done | done | 3 / 3 / 5 |
 | 2 | `arrows` | Vectors | 5 | done | done | done | 0 / 0 / 2 |
-| 2 | `matching` | The dot product | 5 | done | done | done | 1 / 5 / 6 |
-| 2 | `tables` | Matrices | 6 | done | done | done | 4 / 4 / 7 |
-| 2 | `table-tricks` | Transpose and sets | 5 | done | done | done | 5 / 5 / 3 |
-| 3 | `chances` | Probability | 6 | done | done | done | 2 / 2 / 9 |
-| 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | 1 / 1 / 4 |
-| 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | 0 / 0 / 7 |
-| 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 4 / 1 / 4 |
-| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 1 / 1 / 6 |
-| 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 1 / 0 / 4 |
-| 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 1 |
-| 4 | `the-way-down` | The gradient | 5 | done | done | done | 2 / 2 / 8 |
-| 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 0 / 0 / 2 |
-| 5 | `downhill` | Gradient descent | 4 | done | done | done | 1 / 1 / 3 |
+| 2 | `matching` | The dot product | 5 | done | done | done | 3 / 3 / 5 |
+| 2 | `tables` | Matrices | 6 | done | done | done | 1 / 1 / 3 |
+| 2 | `table-tricks` | Transpose and sets | 5 | done | done | done | 0 / 0 / 1 |
+| 3 | `chances` | Probability | 6 | done | done | done | 3 / 3 / 6 |
+| 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | 4 / 4 / 16 |
+| 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | 3 / 3 / 8 |
+| 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 1 / 1 / 0 |
+| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 4 / 4 / 3 |
+| 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 3 / 3 / 0 |
+| 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 3 |
+| 4 | `the-way-down` | The gradient | 5 | done | done | done | 2 / 2 / 2 |
+| 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 0 / 0 / 0 |
+| 5 | `downhill` | Gradient descent | 4 | done | done | done | 0 / 0 / 4 |
 | 5 | `first-network` | Neural networks | 4 | done | done | done | 1 / 1 / 4 |
-| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 2 / 2 / 10 |
-| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 0 / 27 / 0 |
-| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 0 / 17 / 0 |
-| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 0 / 21 / 2 |
-| 6 | `one-block` | The transformer block | 6 | done | done | done | 0 / 25 / 0 |
-| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 0 / 28 / 0 |
-| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 25 / 25 / 55 |
-| 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 36 / 36 / 80 |
-| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 20 / 20 / 43 |
-| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 20 / 20 / 44 |
-| 7 | `first-papers` | Reading Attention and LoRA | 4 | done | done | done | 21 / 21 / 47 |
-| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 36 / 36 / 71 |
+| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 3 / 3 / 2 |
+| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 1 / 1 / 3 |
+| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 0 / 0 / 0 |
+| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 3 / 3 / 2 |
+| 6 | `one-block` | The transformer block | 6 | done | done | done | 5 / 5 / 4 |
+| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 4 / 3 / 1 |
+| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 4 / 4 / 2 |
+| 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 3 / 3 / 4 |
+| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 4 / 4 / 2 |
+| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 4 / 4 / 1 |
+| 7 | `first-papers` | Reading Attention and LoRA | 4 | done | done | done | 5 / 5 / 0 |
+| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 5 / 5 / 2 |
 
 
 ## Half done
 
-No lesson file is half written. What is open:
+No lesson file is half written. Left as they are, on purpose:
 
-- **Reviews that were stopped before they had a result, so nothing is recorded:** examiner of Level 6 (both halves), beginner of Level 7.
-- **Low findings of Level 5 left as they are:** squash 8 has no line “Read it aloud” for its formula. All others are fixed in `a166992`.
-- **Pictures:** Levels 6 and 7 were seen completely at 320 px light, but only some steps at 390 px dark.
+- **Beginners:** some questions repeat a method (`weights-counting`, “overlook the minus sign”, the nine lessons on fractions and decimals). `prediction-minus-truth` 8 to 13 explains for six steps without a question. The symbol help for ∑ and cos is short.
+- **Art director, Low (12, and 3 in part):** the space between “soft” and “max”, the k and the Q in the fade, the cut shadow of the creature, the lines of the map of ideas, the plate “error curve” over its curve, the last band of softmax, a tab “Bookmarks” with only an icon,
+  a hole in the wall of symbols, points that no page explains, a unit with the name of its first lesson, close headings in a table of `small-letters`, a line that starts with “1.” in `what-is-assumed` 5, the keypad narrower than its field.
 
 ## Next steps
 
 1. Look at the GitHub run of the last push. Only `check:reviews` may fail. Anything else that is red is fixed first.
-2. Done: the 17 findings of the beginner of Level 6 (record 243) are fixed. The changed steps wait for the sweep of number 4.
-3. Reviews with fresh agents, at most three at a time, prompts in `tools/final-stage/prompts.md` (change levels, lessons and folders). Examiner for Level 6 in two halves (up to no-looking-ahead, from several-heads on). Solver, examiner and beginner for Level 7.
-   Make the sheets again first: `npm run gate -- sheets <folder> <lessons>`; a solver gets only `*.questions.md`, a beginner only `*.learner.md`. Fix, then record on the commit that they read.
-4. A beginner for the 72 questions of Level 0 with a new picture. Then a sweep over everything that changed after its review, until `npm run check:reviews` says 0.
-5. Part J.
-6. “The end”: the pictures for sharing again (`scripts/make-pictures.ts`), measure again (`npm run texts -- measure`), test the update from the online version, `FINAL-REVIEW.md`, delete `tools/final-stage` from the tree, a green run,
-   the pull request, the report of one page. Do not merge and do not publish.
+2. J6: a fresh accessibility reviewer. Fix what they find.
+3. The sweep: solver, examiner and beginner read every step that changed after its review (`python3 tools/final-stage/miss.py <units>`), until `npm run check:reviews` says 0. `python3 tools/final-stage/table.py` writes the numbers into the table above.
+4. “The end”: the pictures for sharing again (`scripts/make-pictures.ts`), measure again (`npm run texts -- measure`), `FINAL-REVIEW.md`, delete `tools/final-stage` from the tree, a green run, the pull request, the report of one page.
+   Do not merge and do not publish.
 
 ## Tests
 
-- **Laptop, 2026-12-29:** `validate:content` (317 files), `verify:answers` (798 answers), `check:methods` (897 questions) and the types passed at `0977a65` or just before it. All unit tests ran once: 717 of 718 passed; the failing one (a Lab text was too long) is
-  repaired and its file passed. Browser tests did not run here.
+- **Laptop, 2026-12-31:** `validate:content` (318 files), `verify:answers` (799 answers), `check:methods` (899 questions), `check:solid`, the types and all 719 unit tests passed.
+- **Update from the online version (`d350ea1`), 2026-12-31:** with a temporary test in Chromium and WebKit. The progress was the same afterwards, finished lessons with new steps stayed finished, a half-done lesson went on at the right step, and the app
+  worked offline. Not tried in Firefox.
 - **`check:reviews` fails and must fail:** the table counts the missing reviews. It keeps the jobs “Check” and “All tests” red on GitHub until step 4 is done.
-- **GitHub:** run 52551030265 for `2b520c5` confirmed the repairs of `offline.spec.ts:81` and `github-pages.spec.ts:90`. Besides `check:reviews`, only WebKit 1/5 failed: in `fit.spec.ts`, the runner needed 3.4 seconds
-  for the first reading, longer than the limit of 3 seconds. The page was right. The limit is now 10 seconds, and the condition is the same.
+- **GitHub:** run 52881480481 for `0c2e1b7`: everything passed in Lean, Chromium, Firefox and WebKit, only `check:reviews` failed. Firefox sometimes starts there without WebGL; since `cd79ae7` the tests of the Lab allow this.
 
 ## Tools of this stage
 
@@ -104,7 +106,7 @@ ends, the folder is deleted from the tree and stays in the history.
 
 - `brief.md`: the complete instructions for a writer of a unit. `prompts.md`: the prompts for writer, solver, examiner and beginner, to copy and change. `units.txt`: units and lessons.
 - `show.py <lessons>` prints all texts and pictures of lessons, `expand.py` turns its short names back, `find.py "text"` finds sentences, `sub.py <file>` replaces exact sentences, `pics.py <file>` writes pictures, `npm run texts -- apply <file>` writes texts,
-  `len.py <lessons>` measures the length, `stage_book.py <book file> <lessons>` stages only these summaries, `miss.py <units>` lists missing reviews.
+  `len.py <lessons>` measures the length, `stage_book.py <book file> <lessons>` stages only these summaries, `miss.py <units>` lists missing reviews, `table.py` writes their numbers into this file, `st.py <lesson>:3,8` prints whole steps, `rep.py <file>` replaces parts of texts.
 - `shots.sh <name> <dark|light> <lessons>` after `npm run build`, then `sheets4.py <name>`: every step on a few sheets in `m/`. `npm run look -- <folder> --theme=light --size=320x640 --row=7 <lesson>:1,2`, then `strip.py <name> 640` for narrow pages.
 
 ## Learned in this stage

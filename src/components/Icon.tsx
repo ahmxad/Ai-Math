@@ -37,6 +37,11 @@ const ICONS = {
   started: { line: 'M12 3.5l7 8.5-7 8.5L5 12z', pane: 'M5 12h14l-7 8.5z' },
   open: { line: 'M12 3.5l7 8.5-7 8.5L5 12z' },
   skipped: { line: 'M5 6l6 6-6 6M13 6l6 6-6 6' },
+  // Badges for finished lessons: one shard, and more of them
+  shard: { line: 'M12 3l5 8-5 10-5-10z', pane: 'M12 3l5 8H7z' },
+  shards: { line: 'M8 3l4 7-4 8-4-8zM16 6l4 7-4 8-4-8z', pane: 'M16 6l4 7-4 8-4-8z' },
+  pile: { line: 'M12 2l3.5 5L12 13 8.5 7zM6 11l3.5 5L6 22l-3.5-6zM18 11l3.5 5-3.5 6-3.5-6z', pane: 'M6 11l3.5 5L6 22l-3.5-6zM18 11l3.5 5-3.5 6-3.5-6z' },
+  hoard: { line: 'M12 2l3 4-3 4-3-4zM7 9l3 4-3 4-3-4zM17 9l3 4-3 4-3-4zM12 14l3 4-3 4-3-4z', pane: 'M12 2l3 4-3 4-3-4zM7 9l3 4-3 4-3-4zM17 9l3 4-3 4-3-4zM12 14l3 4-3 4-3-4z' },
   // Levels, each from its own mathematics
   numbers: { line: 'M2 18h20M6 15v6M12 15v6M18 15v6', pane: 'M12 3l3.5 4.5L12 12 8.5 7.5z' },
   functions: { line: 'M3 21L9 10l5 5 6-12', pane: 'M3 21L9 10l5 5 6-12v18z' },

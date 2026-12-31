@@ -52,11 +52,6 @@ export function Practice() {
             </a>
           </Show>
           <ul class="mt-4 divide-y divide-line">
-            <Row href={links.mistakes} name="My mistakes" icon="mistake">
-              {mistakes() === 0
-                ? 'No questions to repeat'
-                : `${mistakes()} ${mistakes() === 1 ? 'question that you answered wrong' : 'questions that you answered wrong'}`}
-            </Row>
             <Show when={nextLesson(progress(), curriculum)}>
               {next => (
                 <Row href={links.lesson(next())} name="Continue course" icon="course">
@@ -64,6 +59,11 @@ export function Practice() {
                 </Row>
               )}
             </Show>
+            <Row href={links.mistakes} name="My mistakes" icon="mistake">
+              {mistakes() === 0
+                ? 'No questions to repeat'
+                : `${mistakes()} ${mistakes() === 1 ? 'question that you answered wrong' : 'questions that you answered wrong'}`}
+            </Row>
             <Show when={placement}>
               <Row href={links.placement} name="Placement test" icon="skipped">
                 Find a lesson to start with

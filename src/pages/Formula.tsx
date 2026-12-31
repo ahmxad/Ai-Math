@@ -46,7 +46,7 @@ export function Formula() {
             fallback={
               <>
                 <h1 class="text-2xl">Attention</h1>
-                <p class="mt-1 text-base text-muted">
+                <p class="mt-1 max-w-2xl text-base text-muted">
                   AI models that write text, such as ChatGPT, use this formula to calculate how much each word depends on the other words. Tap a
                   part to enlarge it.
                 </p>

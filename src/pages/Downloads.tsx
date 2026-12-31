@@ -46,7 +46,7 @@ export function Downloads() {
             Remove download
           </button>
         </Show>
-        <p class="mt-4 text-base text-muted">The app uses {inWords(used())} of storage on this device.{now().phase === 'idle' ? ` With the download, it uses ${inWords(used() + now().room)}.` : ''}</p>
+        <p class="mt-4 text-base text-muted">The app uses {inWords(used())} of storage on this device.{now().phase === 'idle' ? ` Unpacked, the download needs ${inWords(now().room)} more.` : ''}</p>
         <ul class="mt-6 divide-y divide-line border-y border-line">
           <For each={units}>
             {({ unit, lessons: own }, index) => {

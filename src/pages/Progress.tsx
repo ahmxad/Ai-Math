@@ -14,7 +14,8 @@ const SHOWN = 3;
 
 const iconOf = ({ criterion }: Badge): IconName => {
   if (criterion.kind === 'unit-completed') return levelIcon(criterion.unitId);
-  return criterion.kind === 'days-learned' ? 'today' : criterion.kind === 'lesson-completed' ? 'papers' : 'course';
+  if (criterion.kind === 'lessons-completed') return criterion.count < 10 ? 'shard' : criterion.count < 50 ? 'shards' : criterion.count < 100 ? 'pile' : 'hoard';
+  return criterion.kind === 'days-learned' ? 'today' : 'papers';
 };
 
 /** What the learner can do now, in plain words. The numbers stand below it. */

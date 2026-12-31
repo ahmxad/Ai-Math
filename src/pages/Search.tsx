@@ -32,7 +32,7 @@ export function Search() {
         aria-label="Search the course"
         placeholder="Word or symbol"
         enterkeyhint="search"
-        class="block min-h-13 w-full rounded-card border border-edge bg-surface px-4"
+        class="block min-h-13 w-full rounded-card border border-edge bg-surface px-4 placeholder:text-muted"
         value={words()}
         onInput={event => setWords(event.currentTarget.value)}
       />

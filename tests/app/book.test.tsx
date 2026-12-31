@@ -6,8 +6,9 @@ test('the summaries lead to one page for each level, with the text and the symbo
   expect(text('h1')).toBe('Summaries');
   click('Basics');
   expect(text('h1')).toBe('Basics');
-  const sections = [...document.querySelectorAll('main section')];
-  expect(sections.map(section => section.querySelector('h2')?.textContent)).toEqual(['Adding']);
+  expect([...document.querySelectorAll('main h2')].map(unit => unit.textContent)).toEqual(['First steps']);
+  const sections = [...document.querySelectorAll('main section section')];
+  expect(sections.map(section => section.querySelector('h3')?.textContent)).toEqual(['Adding']);
   expect(sections[0]!.textContent).toContain('One and two make three.');
   expect(sections[0]!.querySelector('[data-testid=formula], [data-testid=formula-block]')).not.toBeNull();
   click('plus sign');

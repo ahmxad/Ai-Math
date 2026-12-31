@@ -3,6 +3,7 @@ import { RichText } from '../components/RichText.tsx';
 import { Title } from '../components/Title.tsx';
 import type { Mistake } from '../contracts/progress.ts';
 import type { LessonInfo } from '../services/content.ts';
+import { nextLesson } from '../services/journey.ts';
 import { lessonSlug, links } from '../services/links.ts';
 import { mistakesOf } from '../services/progress.ts';
 import { ROUND } from '../services/reviews.ts';
@@ -14,12 +15,13 @@ const PAGE = 10;
 
 /** The notebook: what was wrong, why, and a fresh try. */
 export function Mistakes() {
-  const { lessons } = useContext(CurriculumContext);
+  const curriculum = useContext(CurriculumContext);
+  const { lessons } = curriculum;
   const { progress } = useContext(ProgressContext);
   const all = createMemo(() => mistakesOf(progress(), lessons));
   const [shown, setShown] = createSignal(PAGE);
   return (
-    <>
+    <div class={{ calm: all().length === 0 }}>
       <Title page="My mistakes" />
       <h1 class="text-title">My mistakes</h1>
       <Show
@@ -27,9 +29,13 @@ export function Mistakes() {
         fallback={
           <>
             <p class="mt-2">There are no mistakes to repeat. Questions that you answer wrong at first will appear here.</p>
-            <a href={links.practice} class="button mt-6">
-              Go to Practice
-            </a>
+            <Show when={nextLesson(progress(), curriculum)}>
+              {next => (
+                <a href={links.lesson(next())} class="button mt-8">
+                  Continue course
+                </a>
+              )}
+            </Show>
           </>
         }
       >
@@ -48,7 +54,7 @@ export function Mistakes() {
           </button>
         </Show>
       </Show>
-    </>
+    </div>
   );
 }
 
