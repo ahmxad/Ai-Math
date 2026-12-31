@@ -75,8 +75,10 @@ export function StepFrame(props: StepFrameProps) {
   /** The answer on the screen is still the wrong one, so there is nothing new to check. Every new grade sets it, and touching the answer clears it. */
   const [isStale, setStale] = createSignal(() => grade()?.correct === false);
   let staleSince = -Infinity;
-  /** The question stays at the top while a mistake is explained. */
-  const [stays, setStays] = createSignal(false);
+  /** The height of the question, or null when it leaves too little room to stay at the top. */
+  const [height, setHeight] = createSignal<number | null>(null);
+  /** While a mistake is explained, the question stays below the bar, however far the page scrolls. */
+  const staying = createMemo(() => (grade()?.correct === false ? height() : null));
   onSettled(() => {
     heading.focus();
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
@@ -90,6 +92,21 @@ export function StepFrame(props: StepFrameProps) {
     );
     observer.observe(end);
     return () => observer.disconnect();
+  });
+  onSettled(() => {
+    const measure = () => {
+      const left = window.innerHeight - main.offsetTop - foot.offsetHeight - heading.offsetHeight;
+      setHeight(left >= LEAST_ROOM ? heading.offsetHeight : null);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    // The fonts of its formulas can arrive later.
+    const watch = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
+    watch?.observe(heading);
+    return () => {
+      window.removeEventListener('resize', measure);
+      watch?.disconnect();
+    };
   });
   createEffect(
     () => props.question !== undefined && isOver(),
@@ -106,27 +123,13 @@ export function StepFrame(props: StepFrameProps) {
     // The field that had the focus is away now.
     if (now?.correct === false && document.activeElement instanceof HTMLInputElement) button.focus({ preventScroll: true });
   });
-  createEffect(
-    () => grade()?.correct === false,
-    isExplained => {
-      if (!isExplained) return;
-      const { style } = document.documentElement;
-      const measure = () => {
-        // On a zoomed page, a long question would leave no room.
-        const isLow = window.innerHeight - main.offsetTop - foot.offsetHeight - heading.offsetHeight >= LEAST_ROOM;
-        setStays(isLow);
-        // Whatever gets the focus or scrolls into view has to stop below it.
-        style.scrollPaddingTop = isLow ? `calc(4.5rem + env(safe-area-inset-top) + ${heading.offsetHeight}px)` : '';
-      };
-      measure();
-      window.addEventListener('resize', measure);
-      return () => {
-        window.removeEventListener('resize', measure);
-        setStays(false);
-        style.scrollPaddingTop = '';
-      };
-    },
-  );
+  createEffect(staying, height => {
+    if (height === null) return;
+    // Whatever gets the focus or scrolls into view has to stop below it.
+    const { style } = document.documentElement;
+    style.scrollPaddingTop = `calc(4.5rem + env(safe-area-inset-top) + ${height}px)`;
+    return () => void (style.scrollPaddingTop = '');
+  });
   createEffect(
     () => (grade()?.correct ? props.onRight : undefined),
     // In braces: what an effect returns is its cleanup.
@@ -162,7 +165,7 @@ export function StepFrame(props: StepFrameProps) {
           class={[
             props.question ? 'text-xl' : 'mb-1 text-2xl',
             '-mx-5 px-5 pb-3',
-            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 player-question bg-ground shadow-[0_1px_0_var(--color-line)]': stays() },
+            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 player-question bg-ground shadow-[0_1px_0_var(--color-line)]': staying() !== null },
           ]}
         >
           <RichText text={props.step.prompt} />

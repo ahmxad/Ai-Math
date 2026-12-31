@@ -52,10 +52,11 @@ test('at 400 % the tabs do not cover what has the focus', async ({ page }) => {
     await page.getByRole('heading', { level: 1 }).first().waitFor();
     for (const control of await page.getByRole('main').getByRole('button').or(page.getByRole('main').getByRole('link')).filter({ visible: true }).all()) {
       await control.focus();
+      // Firefox does not scroll when a part of the control is in sight already.
       const isSeen = () =>
         control.evaluate(own => {
           const { left, top, width, height } = own.getBoundingClientRect();
-          return own.contains(document.elementFromPoint(left + width / 2, top + Math.min(height, innerHeight) / 2));
+          return [0.1, 0.3, 0.5, 0.7, 0.9].some(share => own.contains(document.elementFromPoint(left + width / 2, top + height * share)));
         });
       await expect.poll(isSeen, { message: `${path}: ${await control.textContent()}` }).toBe(true);
     }
