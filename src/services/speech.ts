@@ -183,7 +183,8 @@ export function speak(latex: string): string {
         value(fraction(top, argument()));
       } else if (['\\hat', '\\bar', '\\tilde'].includes(token)) value(`${argument()} ${token.slice(1)}`);
       else if (token === '\\mathbf' || token === '\\boldsymbol') {
-        value(`bold ${argument()}`);
+        const name = argument();
+        value(`bold ${/^[A-Z]$/.test(name) ? 'capital ' : ''}${name}`);
         isAfterVector = true;
       }
       else if (token === '\\kl') {

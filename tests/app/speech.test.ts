@@ -98,6 +98,8 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\lvert S \\rvert = 3', 'the size of S equals 3'],
     ['x^{(3)}_2', 'x number 3 sub 2'],
     ['\\mathbf{x} \\cdot \\mathbf{1}', 'bold x dot bold 1'],
+    // Only the capital letter says that it is a matrix.
+    ['\\mathbf{h} = \\mathbf{W} \\mathbf{x}', 'bold h equals bold capital W bold x'],
     ['\\sim 100', 'about 100'],
     ['\\sqrt{2} \\approx 1.4, \\quad \\sim 100', 'the square root of 2 is about 1.4, about 100'],
     ['3 \\times ?', '3 by ?'],
@@ -116,7 +118,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\hat{m}_t \\coloneqq \\bar{\\alpha}_t', 'm hat sub t is defined as alpha bar sub t'],
     ['D_{\\mathrm{KL}}(p \\,\\|\\, q)', 'the K L divergence of p and q'],
     ['\\int p(x) \\cdot x^2 \\, dx', 'the integral of p of x times x squared d x'],
-    ['\\mathcal{N}(\\mathbf{x}; \\boldsymbol{\\mu}, \\sigma^2 \\mathbf{I})', 'the normal distribution of bold x, with mean bold mu and variance sigma squared bold I'],
+    ['\\mathcal{N}(\\mathbf{x}; \\boldsymbol{\\mu}, \\sigma^2 \\mathbf{I})', 'the normal distribution of bold x, with mean bold mu and variance sigma squared bold capital I'],
     ['\\{(x^{(i)}, y^{(i)})\\}_{i=1}^{n}', 'the set of the pair x number i, y number i, for i equals 1 to n'],
     ['\\operatorname{softmax}(QK^T)', 'softmax of, open bracket, Q K transposed, close bracket'],
     ['\\min(d, k)', 'the smaller of d and k'],
