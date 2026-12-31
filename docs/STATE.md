@@ -5,10 +5,11 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 
 ## Now
 
-- **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-31 from `3dbb85d` (run 52992266172).
+- **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-31 from `ac9987a` (run 53005819291).
 - **Finished and online:** the final stage. The user checked the app on the phone and approved the merge and the publication on 2026-12-31. What changed: [FINAL-REVIEW.md](FINAL-REVIEW.md). What was done and measured: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).
-- **The final logo:** chosen by the user on 2026-12-31, an approved exception to "the design is final". It is on the branch `new-logo`: the icons in `public/`, the marks for later use in `docs/logo/`. Why it is built this way: [DECISIONS.md](DECISIONS.md), "Logo".
-- **Next step:** the user looks at the pull request of `new-logo` and says yes or no to merging and publishing it. Nothing else is ordered.
+- **The final logo:** chosen by the user on 2026-12-31, an approved exception to "the design is final". Finished and online: the icons in `public/`, the marks for later use in `docs/logo/`. Why it is built this way: [DECISIONS.md](DECISIONS.md), "Logo".
+  Checked on the real address on the laptop, in Chromium, Firefox and WebKit: the update from the version before with its progress, a first visit, every icon with its size, a direct link, the download, and offline use.
+- **Next step:** none. No work is ordered: wait for the user.
 - Feedback of the user comes before everything else.
 
 ## Open
@@ -17,7 +18,7 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 - **Nobody but AI has read the course.** No mathematics teacher and no real beginner.
 - The real address was tested in Chromium, Firefox and WebKit on the laptop, also the update and offline use: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Tests". The small open points of the course: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Left as it is, on purpose".
 - GitHub sends a direct link to a lesson with the status 404. The app opens, but a chat program may refuse to show a preview for it. The first page has one. Not tried in a real chat.
-- If a publication is bad, `gh run rerun <id>` with the id of the last good run of "Publish to GitHub Pages" publishes that one again. The one before the final stage is 52276707734. Not tried yet, and GitHub allows it only for 30 days.
+- If a publication is bad, `gh run rerun <id>` with the id of the last good run of "Publish to GitHub Pages" publishes that one again. The one before the logo is 52992266172. Not tried yet, and GitHub allows it only for 30 days.
 - Weak points of the look: [design/LIGHT.md](design/LIGHT.md). Of the pictures: the end of [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 
 ## Start
