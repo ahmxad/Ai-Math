@@ -45,6 +45,23 @@ test('a tap on a goal shows how far it is, and the keyboard stays with the choic
   await expect(goal).toBeInViewport();
 });
 
+test('at 400 % the tabs do not cover what has the focus', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 });
+  for (const path of ['/settings', '/course/numbers', '/symbols']) {
+    await page.goto(path);
+    await page.getByRole('heading', { level: 1 }).first().waitFor();
+    for (const control of await page.getByRole('main').getByRole('button').or(page.getByRole('main').getByRole('link')).filter({ visible: true }).all()) {
+      await control.focus();
+      const isSeen = () =>
+        control.evaluate(own => {
+          const { left, top, width, height } = own.getBoundingClientRect();
+          return own.contains(document.elementFromPoint(left + width / 2, top + Math.min(height, innerHeight) / 2));
+        });
+      await expect.poll(isSeen, { message: `${path}: ${await control.textContent()}` }).toBe(true);
+    }
+  }
+});
+
 test('in a contrast theme with a light background, the numbers of a matrix are dark', async ({ page, browserName }) => {
   test.skip(browserName === 'firefox', 'Playwright cannot ask the installed Firefox for this.');
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'light' });

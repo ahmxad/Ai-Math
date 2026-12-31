@@ -49,6 +49,8 @@ interface StepFrameProps extends StepProps<LessonStep> {
 const TRIES_BEFORE_ANSWER = 2;
 /** More symbol buttons than this would push everything else off a phone. They wait behind one line. */
 const MANY_SIGNS = 4;
+/** Pixels between the bars that a question has to leave for the answers and the explanation if it stays there. */
+const LEAST_ROOM = 144;
 /** Milliseconds in which a second tap still belongs to the tap on "Check answer". */
 export const DOUBLE_TAP = 400;
 
@@ -61,6 +63,7 @@ export function StepFrame(props: StepFrameProps) {
   const hasPicture = () => Boolean(props.step.visual);
   const latex = () => formulasIn(props.step).join(' ');
   const used = () => symbolsIn(latex(), symbols);
+  let main!: HTMLElement;
   let heading!: HTMLHeadingElement;
   let button!: HTMLButtonElement;
   let foot!: HTMLElement;
@@ -72,6 +75,8 @@ export function StepFrame(props: StepFrameProps) {
   /** The answer on the screen is still the wrong one, so there is nothing new to check. Every new grade sets it, and touching the answer clears it. */
   const [isStale, setStale] = createSignal(() => grade()?.correct === false);
   let staleSince = -Infinity;
+  /** The question stays at the top while a mistake is explained. */
+  const [stays, setStays] = createSignal(false);
   onSettled(() => {
     heading.focus();
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
@@ -105,10 +110,21 @@ export function StepFrame(props: StepFrameProps) {
     () => grade()?.correct === false,
     isExplained => {
       if (!isExplained) return;
-      // The question stays at the top now, so whatever gets the focus or scrolls into view has to stop below it.
       const { style } = document.documentElement;
-      style.scrollPaddingTop = `calc(4.5rem + ${heading.offsetHeight}px)`;
-      return () => void (style.scrollPaddingTop = '');
+      const measure = () => {
+        // On a zoomed page, a long question would leave no room.
+        const isLow = window.innerHeight - main.offsetTop - foot.offsetHeight - heading.offsetHeight >= LEAST_ROOM;
+        setStays(isLow);
+        // Whatever gets the focus or scrolls into view has to stop below it.
+        style.scrollPaddingTop = isLow ? `calc(4.5rem + env(safe-area-inset-top) + ${heading.offsetHeight}px)` : '';
+      };
+      measure();
+      window.addEventListener('resize', measure);
+      return () => {
+        window.removeEventListener('resize', measure);
+        setStays(false);
+        style.scrollPaddingTop = '';
+      };
     },
   );
   createEffect(
@@ -137,8 +153,7 @@ export function StepFrame(props: StepFrameProps) {
 
   return (
     <>
-      <main class={['player-main', { 'player-plain': !hasPicture() }]}>
-        {/* While something is explained, the question stays below the bar, however far the page scrolls. */}
+      <main ref={main} class={['player-main', { 'player-plain': !hasPicture() }]}>
         <h1
           ref={heading}
           tabindex="-1"
@@ -147,7 +162,7 @@ export function StepFrame(props: StepFrameProps) {
           class={[
             props.question ? 'text-xl' : 'mb-1 text-2xl',
             '-mx-5 px-5 pb-3',
-            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 player-question bg-ground shadow-[0_1px_0_var(--color-line)]': grade()?.correct === false },
+            { 'sticky top-[calc(4rem+env(safe-area-inset-top))] z-5 player-question bg-ground shadow-[0_1px_0_var(--color-line)]': stays() },
           ]}
         >
           <RichText text={props.step.prompt} />
@@ -257,7 +272,11 @@ function Feedback(props: {
   const shown = createMemo(() => props.attempt.isRevealed() || props.attempt.grade());
   // The panel can start below the visible part of a small screen.
   createEffect(shown, isShown => {
-    if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
+    if (!isShown) return;
+    const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(document.documentElement);
+    // If it is higher than the room between the bars, its beginning counts.
+    const isHigh = panel.offsetHeight > window.innerHeight - parseFloat(scrollPaddingTop) - parseFloat(scrollPaddingBottom);
+    panel.scrollIntoView?.({ block: isHigh ? 'start' : 'nearest', behavior: scrollBehavior() });
   });
   return (
     <div ref={panel} role="status">

@@ -476,4 +476,7 @@ The order of the user, with what was decided on the way.
 - **A formula read aloud says where a fraction and a power end**, but only where somebody who listens could take it for another formula: "open bracket 4 plus 1 close bracket over 2", and "open bracket, negative 3, close bracket squared". Short ones stay short.
 - **A new page gets the focus on its title**, as a new step always did. Only a new grade scrolls to the feedback, and not a choice after it.
 - **On a screen of up to 20rem in height the bars scroll away.** That is a laptop at 400 %. A phone on its side is higher and keeps them.
+- **After a wrong answer the question stays only if 144 pixels are left below it.** The room that is left counts, and not a share: on the smallest phone the longest question
+  takes 63 % and still leaves 159 pixels, but on a phone at 200 % many questions would leave nothing.
+- **A contrast theme of the device wins over the choice “Dark” or “Light”.** The browser replaces only some of our colours, so the others have to fit its background.
 - **In a question with pairs, each card fits only one sign.** "One number" was also true for an entry of a matrix, and the app refused it (`bold-letters`, step 5). Where a second reading is near, it has a feedback of its own.
