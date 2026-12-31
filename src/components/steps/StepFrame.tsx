@@ -82,7 +82,8 @@ export function StepFrame(props: StepFrameProps) {
   /** The height of the question on a wide screen, where the styles keep it at the top all the time. */
   const [wideHeight, setWideHeight] = createSignal<number | null>(null);
   onSettled(() => {
-    heading.focus();
+    // The page is at its top already. Scrolling to the question would hide a message above it.
+    heading.focus({ preventScroll: true });
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
     const observer = new IntersectionObserver(
       // A busy device reports several changes at once. Only the last one is true now.

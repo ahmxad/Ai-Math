@@ -92,8 +92,9 @@ for (const [width, height] of [[206, 390], [683, 328], [320, 256]] as const) {
   });
 }
 
-test('a message about saving scrolls away, so that it never covers a question', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
+test('a message about saving is seen, and scrolls away, so that it never covers a question', async ({ page }) => {
+  // A phone at 200 %, where the message is almost as high as the screen.
+  await page.setViewportSize({ width: 206, height: 390 });
   await page.goto('/');
   const lesson = lessons.find(found => found.id === 'lesson.now-and-next')!;
   await openStep(page, lesson, 5);
@@ -103,9 +104,14 @@ test('a message about saving scrolls away, so that it never covers a question', 
       throw new DOMException('full', 'QuotaExceededError');
     };
   });
-  await playStep(page, lesson.steps[5]!, false);
   const notice = page.getByText('Your latest progress could not be saved.');
-  await expect(notice).toBeInViewport();
+  // First the message appears on a step that is open, then it is there before the step.
+  for (const step of lesson.steps.slice(5, 7)) {
+    await playStep(page, step, false);
+    await expect(page.locator('h1')).toBeFocused();
+    await expect(notice).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(notice).not.toBeInViewport();
 });
