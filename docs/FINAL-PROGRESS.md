@@ -4,7 +4,7 @@ The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and w
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
 **Finished, 2026-12-31.** All lessons are written, read by the editor and reviewed, and the sweep is finished: after six rounds `check:reviews` says 0 missing (reviews 261 to 272). The last round found 0 High and 0 Medium.
-All accessibility reviewers are done and their findings repaired. The pull request waits for the user.
+All accessibility reviewers are done and their findings repaired. The user approved it: merged as `3dbb85d` and published on 2026-12-31.
 
 ## Parts
 
@@ -95,15 +95,24 @@ No lesson file is half written, no draft is unread, and no finished review of a 
 
 ## Next steps
 
-Everything of the order is done. The pull request from `final-stage` to `main` waits for the user, who also decides about publishing: [STATE.md](STATE.md), "Publish". If a text changes before that, its reviews are missing again.
+None. Everything of the order is done, merged and online: [STATE.md](STATE.md).
 
 ## Tests
 
+- **On the real address, laptop, 2026-12-31, version `3dbb85d`, in Chromium 161, Firefox 162 and WebKit 27.2:**
+  - *The update.* Before the merge, each browser got a profile with the online version `d350ea1`: `distance-from-zero` finished, `slope-between` stopped at step 7 of 10, the course downloaded. After the update the saved progress was
+    exactly the same. The finished lesson, which has a new step, stayed finished. The other one went on at the same step, which is now 8 of 11. Exactly the files of the new course were stored. Then with the connection cut and the browser started
+    again: that lesson could be finished, and the last lesson of each level, the Lab and Downloads opened.
+  - *A new visitor*, each part with a new profile: the first page, a direct link, 24 different lessons played to the end (one of each level in each browser), all eight instruments of the Lab, the download, and offline a lesson of each level that was never opened.
+    No request went to another host, and nothing of the course was loaded that nobody had asked for.
+  - *Times*, one browser at a time: a direct link shows the lesson after 2.0 to 2.6 s (Chromium), the download takes 6 to 7 s. Directly after publishing it took up to 66 s, with three browsers at once and files that the server near the laptop did not have yet.
+  - *The share preview* has its words and its picture (1200 × 630, 91 kB). "Report a mistake" leads to a filled-in new issue; GitHub asks for a login first, and nothing was sent, so the filled-in form itself was not seen.
+  - *Reported by the browsers, and harmless:* WebKit says "Cache API operation failed: Context is stopped" and Firefox names fonts that were not loaded, when a page is left while it still loads.
 - **Laptop, 2026-12-31, at `b78dd8e`:** `validate:content` (318 files), `verify:answers` (799 answers), `check:methods` (899 questions), `check:solid`, the types and all 725 unit tests passed. In Chromium, `lesson` and `pages` passed in both builds (61 tests, at `7fb4b9b`),
   and `wide graphics app lab` in the finished one (51 tests, at `e5f3faa`).
 - **Update from the online version (`d350ea1`), 2026-12-31:** with a temporary test in Chromium and WebKit. The progress was the same afterwards, finished lessons with new steps stayed finished, a half-done lesson went on at the right step, and the app
-  worked offline. Not tried in Firefox.
-- **Laptop, at `c004365`:** `validate:content`, `verify:answers`, `check:methods` passed, and `check:reviews` says 0 missing. At `9bc7de7`: all 726 unit tests, the types and `check:solid` passed, and in Chromium `wide lesson large-letters lab pages` in both builds (128 tests, before a last change of styles for screens below 15rem; `large-letters lesson pages app` again after it, 61 tests). Firefox is not installed on the laptop: GitHub tests it.
+  worked offline. In Firefox it was tried on the real address, see above.
+- **Laptop, at `c004365`:** `validate:content`, `verify:answers`, `check:methods` passed, and `check:reviews` says 0 missing. At `9bc7de7`: all 726 unit tests, the types and `check:solid` passed, and in Chromium `wide lesson large-letters lab pages` in both builds (128 tests, before a last change of styles for screens below 15rem; `large-letters lesson pages app` again after it, 61 tests). Not in Firefox: GitHub tests it.
 - **Laptop, after the repairs of the fourth and fifth accessibility review:** all 730 unit tests, the types and `check:solid`, and in Chromium `wide lesson large-letters lab fit reset pages` in both builds (372 tests). The new tests were tried on the build before the repairs and failed there, except a few lines that were added later.
 - **In dark at 390 pixels:** every step of Levels 6 and 7 was looked at on 2026-12-31. Nothing is hidden or cut off.
 - **GitHub:** run 52956738291 for `9bc7de7`: all 17 jobs passed. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
@@ -163,6 +172,6 @@ From `npm run texts -- measure`.
 
 - "Chance" stays in Level 1, because "probability" is taught in Level 3. "Table" is said of real tables and rows of numbers.
 - The words in the steps of Levels 1 to 7 grew by 7 to 13 %, in Levels 1, 4, 6 and 7 by more than the 10 % of the order: a new word needs its sentence. The feedback became shorter by 4 to 16 %.
-- **Size:** the app 0.46 MB in 12 files, the course 1.02 MB in 191 files, packed (calculated from the build, not measured on the server). On the device 4.3 MB with the whole course. Before the stage: 0.43, 0.98 and 4.2 MB, measured on the server.
+- **Size:** the app 0.46 MB in 12 files, the course 1.02 MB in 191 files, packed (calculated from the build). Measured on the server after publishing: 0.47 MB in 14 files, with the page itself and its service worker, and 1.03 MB in 191 files. On the device 4.3 MB with the whole course. Before the stage: 0.43, 0.98 and 4.2 MB, measured on the server.
 
 What the reviewers found is in the records from 218 on (`docs/reviews/`). Faults that were outside the order and are fixed: `git log --grep "^fix" main..final-stage`.

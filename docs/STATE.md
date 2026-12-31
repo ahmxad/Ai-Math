@@ -5,17 +5,18 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 
 ## Now
 
-- **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-28 from `d350ea1`.
-- **Finished, and waiting for the user:** the final stage, on the branch `final-stage`, with an open pull request to `main`. Nothing is merged or published. What changed: [FINAL-REVIEW.md](FINAL-REVIEW.md). What was done and measured: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).
-- **Next step, only after the user says so:** merge, then publish, each with its own approval: "Publish" below. No other work is ordered.
+- **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-31 from `3dbb85d` (run 52992266172).
+- **Finished and online:** the final stage. The user checked the app on the phone and approved the merge and the publication on 2026-12-31. What changed: [FINAL-REVIEW.md](FINAL-REVIEW.md). What was done and measured: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).
+- **Next step:** none. No work is ordered: wait for the user.
 - Feedback of the user comes before everything else.
 
 ## Open
 
 - **Never tested:** a real iPhone, a real screen reader, a phone with a weak graphics chip, a full device, installing from the real address.
 - **Nobody but AI has read the course.** No mathematics teacher and no real beginner.
-- The update from the online version was tried in Chromium and WebKit, not in Firefox. The small open points of the course: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Left as it is, on purpose".
-- If a publication is bad, `gh run rerun <id>` with the id of the last good run of "Publish to GitHub Pages" publishes that one again. Not tried yet.
+- The real address was tested in Chromium, Firefox and WebKit on the laptop, also the update and offline use: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Tests". The small open points of the course: [FINAL-PROGRESS.md](FINAL-PROGRESS.md), "Left as it is, on purpose".
+- GitHub sends a direct link to a lesson with the status 404. The app opens, but a chat program may refuse to show a preview for it. The first page has one. Not tried in a real chat.
+- If a publication is bad, `gh run rerun <id>` with the id of the last good run of "Publish to GitHub Pages" publishes that one again. The one before the final stage is 52276707734. Not tried yet, and GitHub allows it only for 30 days.
 - Weak points of the look: [design/LIGHT.md](design/LIGHT.md). Of the pictures: the end of [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
 
 ## Start
@@ -58,4 +59,5 @@ Only after the user says so, each time. A push publishes nothing.
 
 - `/tmp` has a quota. When it is full, tests fail with "Unknown system error -122": run them with `TMPDIR=$PWD/node_modules/.tmp-check`.
 - WebKit asks the computer whether there is a connection. Without Wi-Fi its tests can fail with "You are offline", and `ERR_NETWORK_CHANGED` means that the network changed meanwhile.
+- Firefox and WebKit on the laptop: `FIREFOX=/usr/bin/firefox` and `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1`. Three browsers at once make the laptop so slow that measured times mean nothing: measure one at a time.
 - A browser test that was stopped by hand can leave its server on port 4183 or 5183. Find it with `ss -ltnp` and end only that process.
