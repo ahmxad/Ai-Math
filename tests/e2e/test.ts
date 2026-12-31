@@ -25,6 +25,9 @@ export const isAtRest = (page: Page) =>
     // The page is being replaced already, by the app itself.
     .catch(() => {});
 
+/** On a busy computer, Firefox sometimes starts without WebGL and says so. Then the painted picture stays, as it should. For `allowed`, where a test asks for live glass. */
+export const isRefused = (problem: string) => problem.includes('Failed to create WebGL context');
+
 /**
  * Every test fails on uncaught errors, console errors and warnings (which is where Solid
  * prints its diagnostics), failed responses, and any request that leaves this machine.

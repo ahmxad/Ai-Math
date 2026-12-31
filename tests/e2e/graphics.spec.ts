@@ -1,12 +1,10 @@
 import type { Page } from '@playwright/test';
 import { lessons, openLesson, playStep } from './play.ts';
-import { expect, test } from './test.ts';
+import { expect, isRefused, test } from './test.ts';
 
 const world = '[data-graphics]';
 /** Chromium says this about itself when it draws live glass without a graphics chip, as in these tests. */
 const isWithoutChip = (problem: string) => problem.startsWith('console warning: [.WebGL-') && problem.includes('GPU stall due to ReadPixels');
-/** On a busy computer, Firefox sometimes starts without WebGL and says so. Then the painted picture stays, as it should. */
-const isRefused = (problem: string) => problem.includes('Failed to create WebGL context');
 const hasWebGL = (page: Page) => page.evaluate(() => document.createElement('canvas').getContext('webgl2') !== null);
 
 for (const graphics of ['full', 'simple', 'still']) {

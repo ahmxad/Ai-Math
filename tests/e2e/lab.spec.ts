@@ -1,4 +1,4 @@
-import { expect, test } from './test.ts';
+import { expect, isRefused, test } from './test.ts';
 
 const NAMES = ['Vectors', 'Matrices', 'Slopes', 'Gradient descent', 'Distributions', 'Softmax', 'Attention', 'Mini transformer'];
 
@@ -139,6 +139,7 @@ test('the ball rolls to a valley, and jumps away when the learning rate is too l
 for (const graphics of ['simple', 'full'] as const) {
   test.describe(`with ${graphics} graphics`, () => {
     test.use({ graphics });
+    test.beforeEach(({ allowed }) => void allowed.push(isRefused));
     test('an instrument starts by itself', async ({ page }) => {
       await page.goto('/lab/distributions');
       await expect(page.getByTestId('drop')).toHaveCount(100, { timeout: 15_000 });
