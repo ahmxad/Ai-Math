@@ -478,5 +478,6 @@ The order of the user, with what was decided on the way.
 - **On a screen of up to 20rem in height the bars scroll away.** That is a laptop at 400 %. A phone on its side is higher and keeps them.
 - **After a wrong answer the question stays only if 144 pixels are left below it.** The room that is left counts, and not a share: on the smallest phone the longest question
   takes 63 % and still leaves 159 pixels, but on a phone at 200 % many questions would leave nothing.
+- **“Less motion” gives transitions a duration of zero, and not of 0.01 ms.** With a duration above zero, every change of every property starts a transition, also of `zoom`. On a laptop, the pictures with written signs were measured during it and jumped between two sizes on every frame, only for people who had asked for no motion.
 - **A contrast theme of the device wins over the choice “Dark” or “Light”.** The browser replaces only some of our colours, so the others have to fit its background.
 - **In a question with pairs, each card fits only one sign.** "One number" was also true for an entry of a matrix, and the app refused it (`bold-letters`, step 5). Where a second reading is near, it has a feedback of its own.

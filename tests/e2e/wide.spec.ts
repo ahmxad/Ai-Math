@@ -48,6 +48,26 @@ test.describe('a lesson on a laptop', () => {
     }
   });
 
+  test('makes written signs larger once, and then they keep their size', async ({ page }) => {
+    const kinds = new Map(all.filter(({ step }) => ['matrix-grid', 'mini-transformer', 'function-machine', 'equation'].includes(step.visual?.kind ?? '')).map(place => [place.step.visual!.kind, place]));
+    // Here they once jumped between two sizes without an end.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    for (const [kind, { lesson, step, index }] of kinds) {
+      await openStep(page, lesson, index);
+      const sizes = () =>
+        page.getByRole('main').getByRole('img').first().evaluate(async picture => {
+          const seen = new Set<number>();
+          for (let frame = 0; frame < 20; frame++) {
+            await new Promise(requestAnimationFrame);
+            seen.add(Math.round(picture.getBoundingClientRect().height));
+          }
+          return seen.size;
+        });
+      await expect.poll(sizes, { message: `${kind}: ${lesson.id} ${step.id}` }).toBe(1);
+    }
+  });
+
   test('keeps the question above the answers and the feedback, and the pictures beside them', async ({ page }) => {
     // After an answer, its question has a second picture, which explains the answer.
     const { lesson, step, index } = all.find(({ lesson, step }) => lesson.id === 'lesson.matching-score' && step.type === 'fill-number')!;
