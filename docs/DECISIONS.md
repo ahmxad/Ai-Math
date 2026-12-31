@@ -463,6 +463,9 @@ The order of the user, with what was decided on the way.
 - **Words of Level 5 come in steps.** A change of the weights is a "move" until `now-and-next` teaches **update**. A training step is the gradient and the update together. The right answer is the **target** from `prediction` on. "Token" and
   "language model" come only in Level 6.
 - **In the backward pass, a slope arrives.** The course never calls it a signal, and never calls ReLU a gate, because a learner would take these for new words.
-- **"You say:" in Levels 1 and 2, "Read it aloud:" elsewhere.** Both stay. A minus before a sum is read "minus the sum".
+- **"Read it aloud:" everywhere.** Until 2026-12-31, Levels 1 and 2 said "You say:" in most places. An editor (AI) who read one lesson of each unit in a row noticed the change, and for somebody with little English "You say" is not clearly an instruction. A minus before a sum is read "minus the sum".
+- **Level 0 does not guess any more.** "Perhaps you ..." and "You may have ..." stood in 52 places of its feedback and nowhere later. Now it calculates the slip, as the other levels do.
+- **The last page brings a new example.** In 26 lessons it repeated the numbers that the learner had just used. The explanation stays, because Course shows it too.
+- **Papers have second names for things that the course teaches.** A reader (AI) who knew only our words opened the eight papers and missed about twenty. Each is now said once, in one sentence, where the thing is taught (`docs/WORDS.md`, "Second names"). Two gaps were larger and got a step and a question: how to read an integral (`under-the-e`), and the normal distribution of a vector (`bold-letters`).
 - **A review counts for the commit that the reviewer read.** What changed later stays missing until the last sweep, also after a small change.
 - **A slope of −1.125 is shown as −1.13.** `slopeAt` rounds away the error of the computer before the number is shortened.
