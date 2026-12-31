@@ -9,6 +9,7 @@ test.use({ viewport: { width: 320, height: 568 } });
 /** Nothing is wider than the phone, and what is hidden below is announced. */
 const expectFit = (page: Page, where: string) =>
   // Both are read at one moment, and again until the page stops scrolling: only a lasting problem counts.
+  // A busy runner once needed 3.4 seconds for the first reading alone, so the limit is longer than that.
   expect
     .poll(
       () =>
@@ -23,7 +24,7 @@ const expectFit = (page: Page, where: string) =>
             isEndHiddenSilently: isEndHidden && !document.querySelector('[aria-label="Scroll down"]'),
           };
         }),
-      { message: where, timeout: 3000 },
+      { message: where, timeout: 10_000 },
     )
     .toEqual({ pixelsTooWide: 0, isEndHiddenSilently: false });
 
