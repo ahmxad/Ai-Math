@@ -3,8 +3,8 @@
 The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and what comes next, so that a new session can go on
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
-**In progress, 2026-12-31.** All lessons are written, read by the editor and reviewed. The findings of the second accessibility reviewer are repaired (`fc05e56` to `7fb4b9b`). The third round of the sweep is recorded (reviews 261 to 263: 0 High) and its findings are repaired (`b78dd8e`);
-the fourth, small round is running. Open: a fresh accessibility reviewer for the repairs, and the end. **Next: “Next steps”.**
+**In progress, 2026-12-31.** All lessons are written, read by the editor and reviewed, and the sweep is finished: after six rounds `check:reviews` says 0 missing (reviews 261 to 272). The last round found 0 High and 0 Medium.
+Open: one red test in WebKit on GitHub, the third accessibility reviewer, and the end. **Next: “Next steps”.**
 
 ## Parts
 
@@ -50,7 +50,7 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 2 | `matching` | The dot product | 5 | done | done | done | 0 / 0 / 0 |
 | 2 | `tables` | Matrices | 6 | done | done | done | 0 / 0 / 0 |
 | 2 | `table-tricks` | Transpose and sets | 5 | done | done | done | 0 / 0 / 0 |
-| 3 | `chances` | Probability | 6 | done | done | done | 0 / 0 / 1 |
+| 3 | `chances` | Probability | 6 | done | done | done | 0 / 0 / 0 |
 | 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | 0 / 0 / 0 |
 | 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | 0 / 0 / 0 |
 | 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 0 / 0 / 0 |
@@ -60,26 +60,29 @@ The texts of Level 0 are finished; only its pictures are looked at.
 | 4 | `the-way-down` | The gradient | 5 | done | done | done | 0 / 0 / 0 |
 | 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 0 / 0 / 0 |
 | 5 | `downhill` | Gradient descent | 4 | done | done | done | 0 / 0 / 0 |
-| 5 | `first-network` | Neural networks | 4 | done | done | done | 0 / 0 / 2 |
-| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 0 / 0 / 1 |
-| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 0 / 0 / 1 |
+| 5 | `first-network` | Neural networks | 4 | done | done | done | 0 / 0 / 0 |
+| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 0 / 0 / 0 |
+| 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 0 / 0 / 0 |
 | 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 0 / 0 / 0 |
-| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 0 / 0 / 1 |
+| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 0 / 0 / 0 |
 | 6 | `one-block` | The transformer block | 6 | done | done | done | 0 / 0 / 0 |
-| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 0 / 1 / 1 |
-| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 0 / 1 / 3 |
+| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 0 / 0 / 0 |
+| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 0 / 0 / 0 |
 | 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 0 / 0 / 0 |
-| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 0 / 3 / 5 |
-| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 0 / 1 / 2 |
+| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 0 / 0 / 0 |
+| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 0 / 0 / 0 |
 | 7 | `first-papers` | Reading Attention and LoRA | 4 | done | done | done | 0 / 0 / 0 |
-| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 0 / 0 / 1 |
+| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 0 / 0 / 0 |
 
 
 ## Half done
 
-No lesson file is half written, no draft is unread, and no finished review is unrecorded.
+No lesson file is half written, no draft is unread, and no finished review of a lesson is unrecorded.
 
-- **The sweep:** `check:reviews` names the steps that changed after their last reviewer. The lists and reports of a round are in `tools/final-stage/rev/sweep<number>/`.
+- **Red in WebKit on GitHub, cause not found yet:** in run 52933797761 the new test “makes written signs larger once, and then they keep their size” (`tests/e2e/wide.spec.ts`) failed with “ResizeObserver loop completed with undelivered notifications”.
+  Probably a picture was still resized while it was measured (`src/components/visuals/grow.ts`), but this is not checked. It is not known which picture, or if it happens each time. Repair the cause and do not silence the message.
+- **The third accessibility reviewer** was asked to stop early and to write down what it had. Look for `tools/final-stage/rev/a11y3/report.md`. What it does not list as checked still needs a fresh reviewer.
+- **Left from the last two rounds, all Low:** single words in `prediction-minus-truth` 9, `bold-letters` 9, `order-matters` 2, `missing-lines` 1, `fair-start` 6, `small-network-back` 8, `where-in-the-text` 9 and `what-is-assumed` 3. Each change would open its step again.
 - **Found by looking, and repaired:** on a laptop, with “less motion”, the written pictures jumped between two sizes on every frame (`e5f3faa`). It was there before this stage's last reviews, and no reviewer had seen it. All 644 written pictures were measured
   afterwards at 1366 × 768 in Chromium: none moves, none sticks out, none is hidden.
 
@@ -94,14 +97,13 @@ No lesson file is half written, no draft is unread, and no finished review is un
 
 ## Next steps
 
-1. Look at the GitHub run of the last push. Only `check:reviews` may fail. Anything else that is red is fixed first.
-2. The sweep, until nothing serious is found and `npm run check:reviews` says 0: `python3 tools/final-stage/round.py sheets tools/final-stage/rev/sweep<number>`, a fresh solver, examiner and beginner (`prompts.md`), fix, record with `round.py record` on the commit that they read.
-   `python3 tools/final-stage/table.py` writes the numbers into the table above.
-3. A fresh accessibility reviewer, report `tools/final-stage/rev/a11y3/report.md`. Build nothing while it works.
-4. Levels 6 and 7 once completely in dark at 390 pixels: never done before 2026-12-31.
+1. Find and repair the red WebKit test above. Then run `wide` in `webkit`, `built` and `dev`.
+2. The accessibility report: read it, repair the findings, tests first, and let a fresh reviewer check what is missing.
+3. Look at `where-in-the-text` 9, `prediction-minus-truth` 9 and `what-is-assumed` 3 at 320 × 640 and 1366 × 768: their last texts were not seen in the app yet.
+4. If a text changes again, its reviews are missing again: `python3 tools/final-stage/round.py sheets tools/final-stage/rev/sweep7`, and so on, until `check:reviews` says 0.
 5. “The end”: the pictures for sharing again (`npm run build`, `npx tsx scripts/make-pictures.ts`), measure again (`npm run -s texts -- measure`), `docs/FINAL-REVIEW.md` = `tools/final-stage/review/head.md` and the output of `tools/final-stage/review/side.py` (made after the last change of a text),
    bring STATE, PLAN, DECISIONS and PAPER-NOTATION up to date, delete `tools/final-stage` from the tree, a green run, the pull request with `gh pr create`, the report of one page. It says that all reviewers were AI, that the update was not tried in Firefox, and that the words in the steps
-   grew by up to 12 % in Levels 1 to 7. Do not merge and do not publish.
+   grew by up to 13 % in Levels 1 to 7 (Level 6, measured on 2026-12-31), more than the 10 % of the order. Do not merge and do not publish.
 
 ## Tests
 
@@ -109,8 +111,9 @@ No lesson file is half written, no draft is unread, and no finished review is un
   and `wide graphics app lab` in the finished one (51 tests, at `e5f3faa`).
 - **Update from the online version (`d350ea1`), 2026-12-31:** with a temporary test in Chromium and WebKit. The progress was the same afterwards, finished lessons with new steps stayed finished, a half-done lesson went on at the right step, and the app
   worked offline. Not tried in Firefox.
-- **`check:reviews` fails and must fail:** the table counts the missing reviews. It keeps the jobs “Check” and “All tests” red on GitHub until step 4 is done.
-- **GitHub:** run 52931358856 for `7fb4b9b`: Lean, all of Chromium, and 9 of the 10 parts of Firefox and WebKit passed; the last one (WebKit 3) was cancelled by the next push. In “Check”, only `check:reviews` may be red. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
+- **Laptop, at `c004365`:** `validate:content`, `verify:answers`, `check:methods` and all 725 unit tests passed, and `check:reviews` says 0 missing. No browser test ran after the last changes of texts.
+- **In dark at 390 pixels:** every step of Levels 6 and 7 was looked at on 2026-12-31. Nothing is hidden or cut off.
+- **GitHub:** run 52933797761 for `b78dd8e`: everything passed except “Check” (only `check:reviews`, which is 0 now) and one test in WebKit 5, see “Half done”. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
   packages is slow. Firefox sometimes starts there without WebGL; since `cd79ae7` the tests of the Lab allow this.
 
 ## Tools of this stage
