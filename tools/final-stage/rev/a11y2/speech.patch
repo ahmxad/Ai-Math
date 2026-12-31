@@ -1,0 +1,28 @@
+--- a/src/services/speech.ts
++++ b/src/services/speech.ts
+@@ -154,8 +154,8 @@
+         const isInput = FUNCTIONS.has(name);
+         const inner = read(tokens.length, ')');
+         at++;
+-        if (isInput) words.push('of');
+-        if (isInput && inner.includes(', ') && isOpenSum(inner)) {
++        if (isInput && !(name === 'p' && isOpenSum(inner) && !inner.includes(', '))) words.push('of');
++        if ((isInput && inner.includes(', ') || ['\\max', '\\min', '\\sin', '\\cos', 'p'].includes(name)) && isOpenSum(inner)) {
+           value(`, open bracket, ${inner}, close bracket`);
+           continue;
+         }
+@@ -204,12 +204,12 @@
+       } else if (token === '\\sqrt') {
+         const inner = argument();
+         // Otherwise nobody hears where the root ends. Commas would split the inputs of a function.
+-        const needsEnd = inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
++        const needsEnd = isOpenSum(inner) || inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
+         value(`the square root of ${needsEnd ? `open bracket ${inner} close bracket` : inner}`);
+       }
+       else if (token === '\\lvert') {
+         const isSize = ['\\mathcal', 'S'].includes(tokens[at]!) || (tokens[at] === 'y' && tokens[at + 1] === '\\rvert');
+-        value(`${isSize ? 'the size of' : 'the absolute value of'} ${read(tokens.length, '\\rvert')}`);
++        value(`${isSize ? 'the size of' : 'the absolute value of'} ${closed(read(tokens.length, '\\rvert'), /$^/)}`);
+         at++;
+       } else if (token === '\\lVert') {
+         const inner = read(tokens.length, '\\rVert');

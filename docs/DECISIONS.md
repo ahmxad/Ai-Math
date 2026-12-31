@@ -476,3 +476,4 @@ The order of the user, with what was decided on the way.
 - **A formula read aloud says where a fraction and a power end**, but only where somebody who listens could take it for another formula: "open bracket 4 plus 1 close bracket over 2", and "open bracket, negative 3, close bracket squared". Short ones stay short.
 - **A new page gets the focus on its title**, as a new step always did. Only a new grade scrolls to the feedback, and not a choice after it.
 - **On a screen of up to 20rem in height the bars scroll away.** That is a laptop at 400 %. A phone on its side is higher and keeps them.
+- **In a question with pairs, each card fits only one sign.** "One number" was also true for an entry of a matrix, and the app refused it (`bold-letters`, step 5). Where a second reading is near, it has a feedback of its own.

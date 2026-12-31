@@ -1,0 +1,4 @@
+/** Every picture of a network: how many of its weights does the description name? */
+import { lessons } from '../../../../tests/e2e/play.ts';
+const count = (a: string, w: number) => { const s = w < 0 ? `minus ${-w}` : String(w); return new RegExp(`(?<![\\d.])(?<!${w < 0 ? 'x' : 'minus '})${s.replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(a); };
+for (const l of lessons) l.steps.forEach((s, i) => { const v: any = s.visual; if (v?.kind !== 'neural-network' || !v.weights) return; const all = v.weights.flat(2) as number[]; const says = (v.altText.match(/weight/g) ?? []).length; const miss = v.weights.map((layer: number[][]) => layer.flat().filter(w => typeof w === 'number' && !count(v.altText, w))); const groups = /(to|into) (the )?(h 1|first neuron|middle|hidden)/.test(v.altText); console.log(`${l.id.slice(7)}:${i + 1} ${all.length} weights, not named: ${JSON.stringify(miss)}${says ? '' : ' NO WEIGHT NAMED'}${groups ? '' : '  (hidden layer not named)'}`); });

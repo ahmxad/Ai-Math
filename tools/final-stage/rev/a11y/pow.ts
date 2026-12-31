@@ -1,0 +1,2 @@
+import { byId } from './lib.ts'; import { speakText } from '../../../../src/services/speech.ts';
+for (const [slug, n] of [['powers', 7], ['powers', 8], ['powers', 9]] as const) { const s = byId(slug).steps[n - 1] as any; console.log(slug, n, s.type, JSON.stringify({ p: s.prompt, body: s.body, pairs: s.pairs, choices: s.choices?.map((c: any) => c.label), why: s.whyCorrect }).slice(0, 1500)); console.log('  HEARD', [s.prompt, ...(s.body ?? []), ...(s.pairs ?? []).flatMap((p: any) => [p.left, p.right]), s.whyCorrect].filter(Boolean).map(speakText).join(' // ')); }

@@ -1,0 +1,3 @@
+import { open, at } from '../a11y/lib.ts';
+for (const theme of ['dark', 'system']) { const { browser, page, context } = await open({ viewport: { width: 390, height: 700 }, hasTouch: true, forcedColors: 'active', colorScheme: 'light' });
+  await context.addInitScript(`try { localStorage.setItem('ai-math-quest-theme', '${theme}') } catch {}`); for (const [s, n] of [['rows-meet-vector', 1], ['no-looking-ahead', 5], ['small-network', 1], ['straight-line', 2]] as const) { await at(page, s, n); await page.waitForTimeout(400); await page.locator('.picture').first().screenshot({ path: `tools/final-stage/rev/a11y2/sch-${theme}-${s}.png` }); } await browser.close(); }

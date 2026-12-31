@@ -1,0 +1,12 @@
+/** Contrast themes (emulated), light and dark: pictures, slider, brackets. */
+import { open, at } from '../a11y/lib.ts';
+const [scheme = 'light', ...steps] = process.argv.slice(2);
+const { browser, page, context } = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, forcedColors: 'active', colorScheme: scheme as 'light' }); await context.addInitScript('window.__name = f => f');
+for (const s of steps) { const [slug, n] = s.split(':'); await at(page, slug!, Number(n)); await page.waitForTimeout(350);
+  await page.locator('.picture, .player-work').first().screenshot({ path: `tools/final-stage/rev/a11y2/forced-${scheme}-${slug}-${n}.png` });
+  console.log(s, await page.evaluate(() => { const out: string[] = []; const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!; const rgb = (x: string) => { c.clearRect(0, 0, 1, 1); c.fillStyle = x; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; }; const lum = (x: number[]) => { const f = x.slice(0, 3).map(v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * f[0]! + 0.7152 * f[1]! + 0.0722 * f[2]!; }; const con = (a: string, b: string) => { const [p, q] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) => n - m); return ((p! + 0.05) / (q! + 0.05)).toFixed(2); };
+    const ground = getComputedStyle(document.body).backgroundColor; out.push(`theme ${document.documentElement.dataset.theme} canvas ${getComputedStyle(document.documentElement).backgroundColor}`);
+    for (const sel of ['.bg-series-1', '.bg-series-2', '.bg-series-3', '.slider', '.matrix-brackets']) { const e = document.querySelector(sel); if (e) { const st = getComputedStyle(e); out.push(`${sel} ${st.backgroundColor} on page ${con(st.backgroundColor, getComputedStyle(document.documentElement).backgroundColor)}`); } } void ground;
+    const svg = document.querySelector('.picture svg'); if (svg) { const seen = new Map<string, string>(); for (const e of svg.querySelectorAll('circle, path, line, rect, polyline, polygon, text')) { const st = getComputedStyle(e); for (const [k, v] of [['fill', st.fill], ['stroke', st.stroke]] as const) if (v !== 'none' && !v.includes(', 0)')) { const key = `${k} ${v}`; if (!seen.has(key)) seen.set(key, con(v.startsWith('rgb') || v.startsWith('ok') || v.startsWith('color') ? v : 'black', getComputedStyle(document.documentElement).backgroundColor)); } } out.push([...seen].slice(0, 9).map(([k, v]) => `${k} ${v}`).join(' | ')); }
+    return out.join('\n     '); })); }
+await browser.close();

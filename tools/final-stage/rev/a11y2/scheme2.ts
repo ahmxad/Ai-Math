@@ -1,0 +1,6 @@
+import { open, at } from '../a11y/lib.ts';
+for (const theme of ['dark', 'light', 'system']) { const { browser, page, context } = await open({ viewport: { width: 390, height: 700 }, hasTouch: true, forcedColors: 'active', colorScheme: 'light' });
+  await context.addInitScript(`try { localStorage.setItem('ai-math-quest-theme', '${theme}') } catch {}`); await at(page, 'rows-meet-vector', 1); await page.waitForTimeout(400);
+  const look = () => page.evaluate(() => { const c = [...document.querySelectorAll('.matrix-brackets *')].filter(e => e.children.length === 0 && /^\d+$/.test(e.textContent!.trim())); return `data-theme ${document.documentElement.dataset.theme}, numbers ${[...new Set(c.map(e => getComputedStyle(e).color))].join(' ')}`; });
+  console.log(theme, await look()); await page.addStyleTag({ content: '@media (forced-colors: active) { :root:root { color-scheme: light dark !important } }' }); await page.waitForTimeout(200); console.log('   + rule', await look());
+  await page.addStyleTag({ content: '@media (forced-colors: active) { .matrix-brackets { color: CanvasText } }' }); await page.waitForTimeout(200); console.log('   + CanvasText', await look()); await page.locator('.picture').first().screenshot({ path: `tools/final-stage/rev/a11y2/scheme-${theme}.png` }); await browser.close(); }

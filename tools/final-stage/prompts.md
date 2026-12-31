@@ -51,3 +51,11 @@ Note only what really stops, confuses or misleads you, with the exact words. Do 
 Severity: High = I am stuck or learn something wrong; Medium = I had to read it several times, or a word or step is missing; Low = a small bump.
 
 Write S/rev/b4/beginner.md: a table (lesson, High, Medium, Low), then each finding with slug:step, the exact words, what I thought when I read them, and what would have helped, in new words of about the same length. Your final answer, at most 300 words: the counts, one line for each High and Medium finding, and how the level felt as a whole. Say it if you skipped anything.
+
+## The sweep over changed steps: solver, examiner, beginner
+
+First `python3 tools/final-stage/round.py sheets S/rev/sweep3`. Take the prompts “Solve …”, “Examine …” and “Beginner reads …” above, with these changes. All three: the lists S/rev/sweep3/solver.txt, examiner.txt and beginner.txt say which steps of which lessons to read (“page” is the title, the last page and the new symbols), and the reviewer reads the lesson before a step only to know what the learner knows there. The solver opens only its list and the `.questions.md` files. The examiner does not read docs/reviews/ or other reports, so that they judge for themselves. The beginner is told that “open bracket … close bracket” in descriptions is intended, for people who hear them. Reports: S/rev/sweep3/examiner.md and beginner.md.
+
+## Accessibility, again
+
+A fresh reviewer. They edit nothing, start no agents, and stop no program that they did not start. The built app runs at http://localhost:4195 (start it with `npx vite preview --port 4195 --strictPort`, and build nothing while they work). S/rev/a11y/lib.ts opens a page or a step, and the scripts in S/rev/a11y and S/rev/a11y2 can be copied. The earlier reports are S/rev/j6-accessibility.md and S/rev/a11y2/report.md, the repairs are the commits that FINAL-PROGRESS names. They check (1) that each repair works, also in cases that nobody tried, (2) that it broke nothing else, (3) serious problems that nobody found. Section E of CLAUDE.md has the promises of the app. Report: S/rev/a11y3/report.md, with a table of the repairs, then place, what happens, whom it stops and the smallest fix.

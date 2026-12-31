@@ -1,0 +1,9 @@
+import { open, at, lessons } from './lib.ts';
+const { browser, page } = await open({ viewport: { width: 390, height: 844 } });
+await page.addInitScript(() => { (window as any).heard = []; new MutationObserver(m => m.forEach(r => { const l = (r.target instanceof Element ? r.target : r.target.parentElement)?.closest('[role=status],[role=alert]'); if (l) (window as any).heard.push(l.textContent); })).observe(document, { subtree: true, childList: true, characterData: true }); });
+const heard = () => page.evaluate(() => { const y = (window as any).heard; (window as any).heard = []; return y.map((t: string) => t.slice(0, 110)); });
+const l = lessons.find(l => l.steps.some(s => s.type === 'mcq'))!; const i = l.steps.findIndex(s => s.type === 'mcq'); const s = l.steps[i] as any; console.log(l.id, i + 1, JSON.stringify(s.choices.map((c: any) => [c.label, c.correct ?? c.id])), s.correctId ?? s.answer);
+await at(page, l.id.slice(7), i + 1); const radios = page.getByRole('radio'); const main = page.getByTestId('main-button'); const n = await radios.count(); let wrong = -1;
+for (let k = 1; k < n; k++) { await radios.nth(k).focus(); await page.keyboard.press('Space'); await main.press('Enter'); await page.waitForTimeout(500); if ((await main.textContent()) === 'Try again') { wrong = k; break; } console.log('first was right; take another lesson'); break; }
+for (let r = 1; r <= 4 && wrong >= 0; r++) { console.log(r, JSON.stringify(await heard()), await main.textContent()); if ((await main.textContent()) !== 'Try again') break; await main.press('Enter'); await page.waitForTimeout(400); await radios.nth(wrong).focus(); await page.keyboard.press('Space'); if (await main.isDisabled()) { console.log('main disabled after choosing the same answer'); break; } await heard(); await main.press('Enter'); await page.waitForTimeout(500); }
+await browser.close();
