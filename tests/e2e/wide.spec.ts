@@ -68,6 +68,28 @@ test.describe('a lesson on a laptop', () => {
     }
   });
 
+  test('never hides the focus behind the question that stays at the top', async ({ page }) => {
+    // A laptop at 150 %, and questions with many answers or keys.
+    await page.setViewportSize({ width: 1024, height: 487 });
+    await page.goto('/');
+    for (const [slug, id] of [['changes-nothing', 8], ['typical-distance', 7], ['slope-at-a-place', 4], ['longer-and-shorter', 5]] as const) {
+      const lesson = lessons.find(found => found.id === `lesson.${slug}`)!;
+      await openStep(page, lesson, id);
+      for (const key of [...Array<string>(12).fill('Tab'), ...Array<string>(12).fill('Shift+Tab')]) {
+        await page.keyboard.press(key);
+        const isHidden = () =>
+          page.evaluate(() => {
+            const own = document.activeElement!;
+            if (own === document.body || own.closest('header, footer, h1')) return false;
+            // The label is what is seen of a small field inside it.
+            const { top, bottom } = (own.closest('label') ?? own).getBoundingClientRect();
+            return (top + bottom) / 2 < document.querySelector('h1')!.getBoundingClientRect().bottom;
+          });
+        await expect.poll(isHidden, { message: `${lesson.id} ${id + 1}, ${key}` }).toBe(false);
+      }
+    }
+  });
+
   test('keeps the question above the answers and the feedback, and the pictures beside them', async ({ page }) => {
     // After an answer, its question has a second picture, which explains the answer.
     const { lesson, step, index } = all.find(({ lesson, step }) => lesson.id === 'lesson.matching-score' && step.type === 'fill-number')!;

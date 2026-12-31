@@ -79,6 +79,8 @@ export function StepFrame(props: StepFrameProps) {
   const [height, setHeight] = createSignal<number | null>(null);
   /** While a mistake is explained, the question stays below the bar, however far the page scrolls. */
   const staying = createMemo(() => (grade()?.correct === false ? height() : null));
+  /** The height of the question on a wide screen, where the styles keep it at the top all the time. */
+  const [wideHeight, setWideHeight] = createSignal<number | null>(null);
   onSettled(() => {
     heading.focus();
     // The bar at the bottom covers the page, so what is behind it does not count as visible.
@@ -97,6 +99,7 @@ export function StepFrame(props: StepFrameProps) {
     const measure = () => {
       const left = window.innerHeight - main.offsetTop - foot.offsetHeight - heading.offsetHeight;
       setHeight(left >= LEAST_ROOM ? heading.offsetHeight : null);
+      setWideHeight(window.matchMedia?.('(min-width: 64rem)').matches ? heading.offsetHeight : null);
     };
     measure();
     window.addEventListener('resize', measure);
@@ -123,13 +126,16 @@ export function StepFrame(props: StepFrameProps) {
     // The field that had the focus is away now.
     if (now?.correct === false && document.activeElement instanceof HTMLInputElement) button.focus({ preventScroll: true });
   });
-  createEffect(staying, height => {
-    if (height === null) return;
-    // Whatever gets the focus or scrolls into view has to stop below it.
-    const { style } = document.documentElement;
-    style.scrollPaddingTop = `calc(4.5rem + env(safe-area-inset-top) + ${height}px)`;
-    return () => void (style.scrollPaddingTop = '');
-  });
+  createEffect(
+    () => wideHeight() ?? staying(),
+    height => {
+      if (height === null) return;
+      // Whatever gets the focus or scrolls into view has to stop below it.
+      const { style } = document.documentElement;
+      style.scrollPaddingTop = `calc(4.5rem + env(safe-area-inset-top) + ${height}px)`;
+      return () => void (style.scrollPaddingTop = '');
+    },
+  );
   createEffect(
     () => (grade()?.correct ? props.onRight : undefined),
     // In braces: what an effect returns is its cleanup.

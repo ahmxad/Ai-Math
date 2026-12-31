@@ -234,6 +234,8 @@ test('feedback jumps into view without gliding when the learner asked for less m
 });
 
 test('only a new grade scrolls to the feedback, not every choice after it', () => {
+  // A phone.
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
   const scroll = vi.fn();
   Element.prototype.scrollIntoView = scroll;
   openStep('mcq');
@@ -246,6 +248,14 @@ test('only a new grade scrolls to the feedback, not every choice after it', () =
   expect(scroll).toHaveBeenCalledTimes(1);
   next();
   expect(document.documentElement.style.scrollPaddingTop).toBe('');
+  vi.unstubAllGlobals();
+});
+
+test('on a wide screen the question is always at the top, so nothing may stop behind it, also before an answer', () => {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(min-width: 64rem)' }));
+  openStep('mcq');
+  expect(document.documentElement.style.scrollPaddingTop).not.toBe('');
+  vi.unstubAllGlobals();
 });
 
 test('the learner can go back, and practise a finished lesson again from the start', () => {
