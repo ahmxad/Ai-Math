@@ -122,6 +122,7 @@ test('tap-build: pieces can be added, taken back and checked', () => {
     ['Remove 1', 'Remove = 3', 'Remove +', 'Remove 2'],
   );
   click('Remove = 3');
+  expect(document.activeElement?.textContent).toBe('= 3');
   piece('= 3');
   next();
   expect(status()).toContain('Correct');
@@ -142,6 +143,7 @@ test('match-pairs: a wrong pair explains itself, and matched pairs are numbered'
   tap('Second column', '2');
   tap('First column', '1 + 1');
   expect(text('[aria-label="First column"]')).toContain('Matched, pair 1');
+  expect(text('main [role=status]')).toBe('Right, 1 of 2 pairs matched');
   expect(mainButton().disabled).toBe(true);
   tap('First column', '1 + 2');
   tap('Second column', '3');
@@ -229,6 +231,21 @@ test('feedback jumps into view without gliding when the learner asked for less m
   next();
   expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'auto' }));
   vi.unstubAllGlobals();
+});
+
+test('only a new grade scrolls to the feedback, not every choice after it', () => {
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  openStep('mcq');
+  choose('7');
+  next();
+  expect(scroll).toHaveBeenCalledTimes(1);
+  // The question stays at the top now, and nothing may stop behind it.
+  expect(document.documentElement.style.scrollPaddingTop).not.toBe('');
+  choose('3');
+  expect(scroll).toHaveBeenCalledTimes(1);
+  next();
+  expect(document.documentElement.style.scrollPaddingTop).toBe('');
 });
 
 test('the learner can go back, and practise a finished lesson again from the start', () => {

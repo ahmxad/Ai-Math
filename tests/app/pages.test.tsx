@@ -49,6 +49,15 @@ test('the number of questions that are due stands on Practice, in every place', 
   expect(tab()).toBe('1Practice1 question due');
 });
 
+test('a new page puts the focus on its title, so a screen reader reads it', () => {
+  renderApp('/');
+  const link = [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label=Main] a')].find(({ textContent }) => textContent.includes('Practice'))!;
+  link.focus();
+  link.click();
+  flush();
+  expect(document.activeElement).toBe(document.querySelector('h1'));
+});
+
 test('the large formula says what each part is and leads to its level', () => {
   renderApp('/formula');
   expect(text('h1')).toBe('Attention');

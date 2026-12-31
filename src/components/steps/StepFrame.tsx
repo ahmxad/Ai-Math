@@ -102,6 +102,16 @@ export function StepFrame(props: StepFrameProps) {
     if (now?.correct === false && document.activeElement instanceof HTMLInputElement) button.focus({ preventScroll: true });
   });
   createEffect(
+    () => grade()?.correct === false,
+    isExplained => {
+      if (!isExplained) return;
+      // The question stays at the top now, so whatever gets the focus or scrolls into view has to stop below it.
+      const { style } = document.documentElement;
+      style.scrollPaddingTop = `calc(4.5rem + ${heading.offsetHeight}px)`;
+      return () => void (style.scrollPaddingTop = '');
+    },
+  );
+  createEffect(
     () => (grade()?.correct ? props.onRight : undefined),
     // In braces: what an effect returns is its cleanup.
     onRight => {
@@ -166,7 +176,6 @@ export function StepFrame(props: StepFrameProps) {
               said={question().said}
               whyCorrect={question().whyCorrect}
               hintWaits={help() !== undefined}
-              below={() => heading}
               onReveal={() => {
                 question().onReveal();
                 question().attempt.reveal();
@@ -237,8 +246,6 @@ function Feedback(props: {
   readonly whyCorrect: string;
   /** The hint opens only when the learner asks for it. */
   readonly hintWaits: boolean;
-  /** Stays above the panel, so scrolling to the panel leaves room for it. */
-  readonly below: () => HTMLElement;
   readonly onReveal: () => void;
 }) {
   let panel!: HTMLDivElement;
@@ -246,15 +253,12 @@ function Feedback(props: {
     const grade = props.attempt.grade();
     return grade && !grade.correct ? grade.feedback : undefined;
   };
+  // As a memo: `attempt` is a new object after every key, and only a new grade may move the page.
+  const shown = createMemo(() => props.attempt.isRevealed() || props.attempt.grade());
   // The panel can start below the visible part of a small screen.
-  createEffect(
-    () => props.attempt.grade() !== null || props.attempt.isRevealed(),
-    isShown => {
-      if (!isShown) return;
-      panel.style.scrollMarginTop = `${props.below().offsetHeight}px`;
-      panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
-    },
-  );
+  createEffect(shown, isShown => {
+    if (isShown) panel.scrollIntoView?.({ block: 'nearest', behavior: scrollBehavior() });
+  });
   return (
     <div ref={panel} role="status">
       <Show when={props.attempt.grade()?.correct}>

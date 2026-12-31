@@ -69,6 +69,12 @@ export function MatchPairs(props: StepProps<MatchPairsStep>) {
         onReveal: () => setMatched(props.step.pairs.map(({ id }) => id)),
       }}
     >
+      {/* The number on a right pair is only seen, so it is also said. */}
+      <p role="status" class="sr-only">
+        <Show when={matched().length > 0 && !attempt.isOver()}>
+          Right, {matched().length} of {props.step.pairs.length} pairs matched
+        </Show>
+      </p>
       <div class="grid grid-cols-2 gap-3">
         <Column side="left" />
         <Column side="right" />

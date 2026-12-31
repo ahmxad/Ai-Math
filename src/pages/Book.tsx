@@ -54,7 +54,7 @@ export function Chapter() {
           <nav aria-label="Units" class="mt-3 flex flex-wrap gap-2">
             <For each={partsOf(found)}>
               {part => (
-                <a href={`#${partSlug(part)}`} class="token text-base">
+                <a href={`#${partSlug(part)}`} class="token text-base" onClick={() => document.getElementById(partSlug(part))?.focus()}>
                   {part.title}
                 </a>
               )}

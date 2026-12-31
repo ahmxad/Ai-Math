@@ -52,11 +52,11 @@ function Level(props: { readonly level: CurriculumUnit; readonly index: number; 
           {part => (
             <section class="mt-6 break-inside-avoid">
               <h3 class="text-lg">
-                <a href={links.part(part)} class="underline">
+                <a href={links.part(part)} class="inline-flex min-h-11 items-center underline">
                   {part.title}
                 </a>
-                <span class="block text-base text-muted">{part.about}</span>
               </h3>
+              <p class="text-base text-muted">{part.about}</p>
               <ol class="mt-1 divide-y divide-line">
                 <For each={props.level.lessons.filter(({ id }) => part.lessonIds.includes(id))}>
                   {lesson => <LessonRow lesson={lesson} href={links.lesson(lesson)} isNext={props.next === lesson} />}

@@ -402,7 +402,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
               <For each={props.instrument.names}>
                 {own => (
                   <li>
-                    <button type="button" aria-pressed={part() === own.id ? 'true' : 'false'} onClick={() => explain(own.id)}>
+                    <button type="button" aria-pressed={part() === own.id ? 'true' : 'false'} onClick={() => explain(own.id)} onFocus={event => event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })}>
                       <Look look={own.look} />
                       {own.name}
                     </button>
