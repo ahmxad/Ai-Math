@@ -4,9 +4,10 @@ import { ResetProgress } from '../components/ResetProgress.tsx';
 import { Row } from '../components/Row.tsx';
 import { Title } from '../components/Title.tsx';
 import { chooseGraphics, savedGraphics, type Graphics as Choice } from '../services/graphics.ts';
-import { links } from '../services/links.ts';
+import { links, reportLink } from '../services/links.ts';
 import { startAt } from '../services/progress.ts';
 import { chooseTheme, savedTheme, type Theme } from '../services/theme.ts';
+import { VERSION } from '../services/version.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { ProgressContext } from '../state/progress.ts';
 
@@ -29,6 +30,7 @@ export function Settings() {
   const [theme, setTheme] = createSignal(savedTheme());
   const [graphics, setGraphics] = createSignal(savedGraphics());
   const start = () => lessons.find(({ nodeId }) => nodeId === progress().startNodeId);
+  let rows!: HTMLUListElement;
   return (
     <>
       <Title page="Settings" />
@@ -39,7 +41,7 @@ export function Settings() {
             name="Appearance"
             options={THEMES}
             chosen={theme()}
-            class="grid-cols-3"
+            class="grid-cols-[repeat(3,minmax(max-content,1fr))]"
             onChoose={id => {
               setTheme(id);
               chooseTheme(id);
@@ -49,7 +51,7 @@ export function Settings() {
             name="Graphics"
             options={GRAPHICS}
             chosen={graphics()}
-            class="grid-cols-2 min-[400px]:grid-cols-4"
+            class="grid-cols-2 @md:grid-cols-4"
             onChoose={id => {
               setGraphics(id);
               chooseGraphics(id);
@@ -62,7 +64,7 @@ export function Settings() {
           </Choices>
         </div>
         <div>
-          <ul class="mt-6 divide-y divide-line border-y border-line">
+          <ul ref={element => (rows = element)} class="mt-6 divide-y divide-line border-y border-line">
             <Row href={links.backup} name="Backup" icon="backup">
               Download or restore your progress
             </Row>
@@ -79,7 +81,15 @@ export function Settings() {
             </Show>
           </ul>
           <Show when={start()}>
-            <button type="button" class="button button-quiet mt-4 w-full" onClick={() => void change(saved => startAt(saved, null, new Date()))}>
+            <button
+              type="button"
+              class="button button-quiet mt-4 w-full"
+              onClick={() => {
+                void change(saved => startAt(saved, null, new Date()));
+                // This button disappears. The last row says the new starting point.
+                rows.querySelector<HTMLElement>('li:last-child a')?.focus();
+              }}
+            >
               Start from beginning
             </button>
           </Show>
@@ -87,6 +97,13 @@ export function Settings() {
           <p class="mt-8 text-base text-muted">
             Your data stays on this device. This course was made with AI assistance. Software checks the calculations, but mistakes are possible.
           </p>
+          <p class="mt-2">
+            <a href={reportLink()} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-base font-semibold text-primary underline">
+              Report a mistake
+              <span class="sr-only"> on GitHub</span>
+            </a>
+          </p>
+          <p class="text-base text-muted">Version {VERSION}</p>
         </div>
       </div>
     </>
@@ -103,9 +120,9 @@ function Choices<T extends string>(props: {
   readonly children?: JSX.Element;
 }) {
   return (
-    <fieldset class="mt-5">
+    <fieldset class="@container mt-5">
       <legend class="float-left mb-2 w-full text-xl font-[340]">{props.name}</legend>
-      <div class={['clear-both grid gap-2', props.class]}>
+      <div class={['clear-both grid gap-2 max-[17rem]:grid-cols-1', props.class]}>
         <For each={props.options}>
           {({ id, label }) => (
             <label class="segment">

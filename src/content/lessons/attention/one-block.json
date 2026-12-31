@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.one-block",
   "metadata": {
-    "title": "One block, many blocks",
-    "summary": "The parts in their order. Then the same again.",
+    "title": "The transformer block",
+    "summary": "A transformer block joins attention and the feed-forward network in a fixed order, and large models repeat it many times.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.one-block-1",
-      "statement": "Put the parts of a block in order"
+      "statement": "Put the parts of a transformer block in order"
     },
     {
       "id": "objective.one-block-2",
-      "statement": "Say why blocks can be stacked"
+      "statement": "Explain why several blocks can follow each other, and what changes from block to block"
     },
     {
       "id": "objective.one-block-3",
-      "statement": "Tell the old order from the newer one"
+      "statement": "Calculate $x + f(\\text{norm}(x))$, the order in many newer models"
     }
   ],
   "introducesSymbolId": null,
@@ -43,9 +43,9 @@
   ],
   "aiApplications": [
     {
-      "title": "The same box, again and again",
-      "explanation": "When a model is made larger, it mostly gets more blocks and a larger $d$. The parts inside stay the same.",
-      "example": "GPT-3 has $96$ blocks with $d = 12\\,288$, and about $175$ billion weights."
+      "title": "Larger models with the same parts",
+      "explanation": "A larger version of a language model usually has more blocks and a larger $d$. The parts inside each block usually stay the same.",
+      "example": "The largest GPT-3 model has $96$ blocks with $d = 12\\,288$, and about $175$ billion parameters."
     }
   ],
   "bookSectionIds": [
@@ -55,10 +55,10 @@
     {
       "id": "step.again",
       "type": "story",
-      "prompt": "Add and rescale once more",
+      "prompt": "After the feed-forward network",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. H times W 2, rounded. Mia: minus 3.64, 5.52, 0, minus 3.64. calls: minus 0.38, minus 2.34, 0, minus 0.38. Tom: minus 0.3, minus 1.2, 0, minus 0.3. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. The matrix F, rounded. Mia: minus 3.64, 5.52, 0, minus 3.64. calls: minus 0.38, minus 2.34, 0, minus 0.38. Tom: minus 0.3, minus 1.2, 0, minus 0.3. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. Row Mia is marked in all three.",
         "interactive": false,
         "texts": [
           [
@@ -78,8 +78,8 @@
         }
       },
       "body": [
-        "The feed-forward layer gives a correction $F$, the second table. As before, it is added to the input: $N + F$. Then each row is rescaled.",
-        "The result is called $Y$ here. It has one row for each token and $d$ columns. In the formula, “norm” means layer norm.",
+        "The feed-forward network got the matrix $N$ and gave $F$, the second matrix. As after attention, a residual connection adds the input to the output, and layer norm rescales each row.",
+        "The result is the matrix $Y$, with one row for each token. In the formula, “norm” means layer norm.",
         "Read it aloud: Y equals norm of N plus F."
       ],
       "latex": "Y = \\text{norm}(N + F)"
@@ -87,10 +87,10 @@
     {
       "id": "step.block",
       "type": "story",
-      "prompt": "These parts are one block",
+      "prompt": "From $X$ to $Y$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56. Row Mia is marked in all three.",
         "interactive": false,
         "texts": [
           [
@@ -110,37 +110,22 @@
         }
       },
       "body": [
-        "Now the block is complete. First attention, then add and rescale. Then the feed-forward layer, and again add and rescale.",
-        "So $X$ becomes $N$, and $N$ becomes $Y$. In a drawing of a transformer this is the box that comes again and again."
+        "Now you know the whole way from $X$ to $Y$. Attention with all its heads, a residual connection and layer norm give $N$. The feed-forward network, again with a residual connection and layer norm, gives $Y$.",
+        "All these parts together are called a **transformer block**."
       ]
     },
     {
       "id": "step.order",
       "type": "tap-build",
-      "prompt": "Put the parts of our block in order.",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "Put the parts of our transformer block in the right order.",
       "tokens": [
         {
           "id": "ffn",
-          "label": "feed-forward layer"
+          "label": "feed-forward network"
         },
         {
           "id": "norm-a",
-          "label": "add and rescale"
+          "label": "add the input and rescale"
         },
         {
           "id": "attention",
@@ -148,7 +133,7 @@
         },
         {
           "id": "norm-b",
-          "label": "add and rescale"
+          "label": "add the input and rescale"
         }
       ],
       "answers": [
@@ -174,9 +159,8 @@
             "norm-b"
           ],
           "feedback": {
-            "explanation": "First the tokens must collect something.",
-            "misconception": "You may have started with the small network.",
-            "hint": "Which part brings numbers from other rows?"
+            "explanation": "In our block, the feed-forward network works with the information that attention has brought into the rows. Here it comes too early.",
+            "hint": "Which part brings information from row to row?"
           }
         },
         {
@@ -187,27 +171,25 @@
             "norm-b"
           ],
           "feedback": {
-            "explanation": "Each of the two parts is followed by its own addition.",
-            "misconception": "You may have put both additions at the end.",
-            "hint": "What happens with $O$ before the next part begins?"
+            "explanation": "Each of the two parts has its own residual connection and its own layer norm. Here both come at the end.",
+            "hint": "What happens to the output of attention before the next part gets it?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The order does not work yet.",
-        "misconception": "Each of the two parts has its own addition.",
-        "hint": "First collect, then work on it. What follows after each of them?"
+        "explanation": "This is not the order of our block.",
+        "hint": "Which part is the first one after $X$? What follows directly after it?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The order was shown in the picture and the text. Nothing is calculated."
       },
-      "whyCorrect": "Attention collects. The result is added and rescaled. Then the small network works on each row, and its result is added and rescaled too."
+      "whyCorrect": "First, attention brings information from row to row. Its input is added, and layer norm rescales each row. Then the feed-forward network works on each row, and the same two calculations follow again."
     },
     {
       "id": "step.same-shape",
       "type": "story",
-      "prompt": "What goes in has the shape of what comes out",
+      "prompt": "Several blocks, one after the other",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
@@ -226,31 +208,14 @@
         "numbered": true
       },
       "body": [
-        "$X$ has one row for each token and $d$ columns. $Y$ has the same shape. So $Y$ can go into a second block, and its result into a third one.",
-        "Our model has one block. The small GPT-2 has $12$, and GPT-3 has $96$. Each block has its own weights."
+        "$X$ and $Y$ have the same shape: one row for each token, and $d$ columns. So $Y$ can be the input of a second block, and the output of the second block can be the input of a third one.",
+        "Each block has its own weights. Our model has only one block, the small GPT-2 has $12$, and the largest GPT-3 model has $96$."
       ]
     },
     {
       "id": "step.after-six",
       "type": "mcq",
-      "prompt": "A text has $10$ tokens and $d = 32$. It goes through $6$ blocks. Which shape does the table have at the end?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x",
-          "y"
-        ],
-        "numbered": true
-      },
+      "prompt": "A text has $10$ tokens, and $d = 32$. The model has $6$ blocks. What is the shape of the matrix after the last block?",
       "choices": [
         {
           "id": "six",
@@ -306,9 +271,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "No block adds tokens.",
-            "misconception": "You may have multiplied the rows by the number of blocks.",
-            "hint": "What does one block do with the shape?"
+            "explanation": "$60$ is $6 \\cdot 10$. But a block does not add any tokens.",
+            "hint": "What is the shape after the first block?"
           }
         },
         {
@@ -365,9 +329,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "No block makes the rows longer.",
-            "misconception": "You may have put the results side by side.",
-            "hint": "What does one block do with the shape?"
+            "explanation": "$192$ is $6 \\cdot 32$. But a block does not make the rows longer.",
+            "hint": "What is the shape after the first block?"
           }
         },
         {
@@ -424,9 +387,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the shape of the scores inside a head.",
-            "misconception": "You may have stopped in the middle of a block.",
-            "hint": "What does one block do with the shape?"
+            "explanation": "$10 \\times 10$ is the shape of the attention weights inside a head.",
+            "hint": "How many entries does the row of a token have after a block?"
           }
         },
         {
@@ -588,12 +550,12 @@
           }
         }
       },
-      "whyCorrect": "Each block gives back the shape that it got. So after $6$ blocks it is still $10 \\times 32$."
+      "whyCorrect": "The output of a block has the same shape as its input. So the shape is $10 \\times 32$ after every block, including the last one."
     },
     {
       "id": "step.why-more",
       "type": "story",
-      "prompt": "Why more than one block?",
+      "prompt": "What a second block can use",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
@@ -612,64 +574,45 @@
         "numbered": true
       },
       "body": [
-        "In the first block each token collects from rows that hold only one token and its place. In the second block the rows already hold something about the text.",
-        "So the second block can work with what the first one has found. This way a model can find something in one block, and use it in the next one."
+        "In $X$, a row describes only one token and its position. In $Y$, it can also contain information from the tokens before it. So a second block can use what the first one has found.",
+        "Take “The dog slept because it was tired”. In one block, “it” could take in information from “dog”. In a later block, “tired” could then take in information about the dog from “it”."
       ]
     },
     {
       "id": "step.second-block",
       "type": "mcq",
-      "prompt": "What is new for attention in the second block?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Y, rounded. Mia: minus 0.42, 1.61, minus 0.08, minus 1.11. calls: 1.64, minus 0.66, minus 0.94, minus 0.04. Tom: 0.19, minus 0.91, minus 0.84, 1.56.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "y"
-        ],
-        "numbered": true
-      },
+      "prompt": "What is different for attention in the second block?",
       "choices": [
         {
           "id": "right",
-          "label": "It gets rows that have already collected.",
+          "label": "Its input rows already contain information from other tokens.",
           "correct": true
         },
         {
           "id": "tokens",
-          "label": "It gets new tokens to read.",
+          "label": "It reads new tokens, which the first block has not read.",
           "correct": false,
           "feedback": {
-            "explanation": "The text stays the same.",
-            "misconception": "You may have thought that each block reads another part of the text.",
-            "hint": "Where does the input of the second block come from?"
+            "explanation": "All blocks work on the tokens of the same text.",
+            "hint": "Which matrix is the input of the second block?"
           }
         },
         {
           "id": "mask",
-          "label": "It may look at later tokens.",
+          "label": "It can also take in information from later tokens.",
           "correct": false,
           "feedback": {
-            "explanation": "The mask holds in every block.",
-            "misconception": "You may have thought that the mask is needed only once.",
-            "hint": "Where does the input of the second block come from?"
+            "explanation": "The causal mask hides the later tokens in every block.",
+            "hint": "Which matrix is the input of the second block?"
           }
         },
         {
           "id": "weights",
-          "label": "It uses the same weights for a second time.",
+          "label": "It uses the weight matrices of the first block for a second time.",
           "correct": false,
           "feedback": {
             "explanation": "Each block has its own weights.",
-            "misconception": "You may have thought of a loop.",
-            "hint": "Where does the input of the second block come from?"
+            "hint": "What is the input of the first block, and what is the input of the second one?"
           }
         }
       ],
@@ -677,21 +620,21 @@
         "kind": "conceptual",
         "rationale": "The question asks what changes from block to block. Nothing is calculated."
       },
-      "whyCorrect": "The second block gets $Y$ from the first one. In $Y$ each row has already collected something."
+      "whyCorrect": "The second block gets $Y$, the output of the first one. There, a row can already contain information from the tokens before it."
     },
     {
       "id": "step.newer",
       "type": "story",
-      "prompt": "Newer models rescale first",
+      "prompt": "The order in many newer models",
       "visual": {
         "kind": "function-machine",
-        "altText": "Three machines. 4 goes in. The first one divides by 2, and 2 comes out. The second one multiplies by 3, and 6 comes out. The third one adds the old 4, and 10 comes out.",
+        "altText": "Three functions, one after the other. The input is 4. The first one, norm, divides by 2 and gives 2. The second one, f, multiplies by 3 and gives 6. The third one adds the input 4 and gives 10.",
         "interactive": false,
         "variable": "x",
         "input": 4,
         "machines": [
           {
-            "label": "$\\text{norm}$: half of it",
+            "label": "norm",
             "expression": {
               "op": "div",
               "left": {
@@ -706,7 +649,7 @@
             }
           },
           {
-            "label": "$f$: times $3$",
+            "label": "$f$",
             "expression": {
               "op": "mul",
               "args": [
@@ -723,7 +666,7 @@
             }
           },
           {
-            "label": "plus the old $4$",
+            "label": "$+\\ 4$",
             "expression": {
               "op": "add",
               "args": [
@@ -742,27 +685,16 @@
         ]
       },
       "body": [
-        "Our model is built like the first transformer: add, then rescale. Most newer models rescale the input of each part, and add at the end.",
-        "Here $f$ is attention or the feed-forward layer. Only the copy that goes into $f$ is rescaled. The $x$ that is added stays as it is. Very deep models are easier to train in this order.",
-        "The picture shows the order with one number and two made-up rules. The norm halves, and $f$ is times $3$. Read the formula aloud: x plus f of norm of x."
+        "Our block first adds and then rescales, as in the first transformer. Many newer models rescale the input of a part and add at the end, which usually makes deep models easier to train.",
+        "In the formula, $f$ is the part. The picture uses made-up rules: norm divides by $2$, and $f$ multiplies by $3$. Then the $4$ is added without rescaling.",
+        "Read it aloud: x plus f of norm of x."
       ],
       "latex": "x + f(\\text{norm}(x))"
     },
     {
       "id": "step.old-order",
       "type": "fill-number",
-      "prompt": "Take one single number to see the order. Say $x = 6$, $\\text{norm}(x) = \\frac{x}{2}$ and $f(x) = 5x + 2$. What is $x + f(\\text{norm}(x))$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "Calculate with one number and made-up rules: $x = 6$, $\\text{norm}(x) = \\frac{x}{2}$ and $f(x) = 5x + 2$. What is $x + f(\\text{norm}(x))$?",
       "answer": {
         "op": "rat",
         "num": 23,
@@ -776,9 +708,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is the old order: first add, then divide by $2$.",
-            "misconception": "You may have rescaled at the end.",
-            "hint": "What stands inside the inner brackets?"
+            "explanation": "If you first add and then use norm, as in our block, you get $\\frac{6 + 32}{2} = 19$.",
+            "hint": "What is $\\text{norm}(6)$?"
           }
         },
         {
@@ -788,9 +719,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$22$ is $6 + 16$.",
-            "misconception": "You may have used $f$ first, and then the norm.",
-            "hint": "What stands inside the inner brackets?"
+            "explanation": "If you use $f$ before norm, you get $6 + \\frac{32}{2} = 22$.",
+            "hint": "Which function is inside the brackets of $f$?"
           }
         },
         {
@@ -800,9 +730,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$38$ is $6 + 32$.",
-            "misconception": "You may have left out the norm.",
-            "hint": "What goes into $f$?"
+            "explanation": "If you leave out norm, you get $6 + f(6) = 6 + 32 = 38$.",
+            "hint": "Which number is the input of $f$?"
           }
         },
         {
@@ -813,15 +742,13 @@
           },
           "feedback": {
             "explanation": "$17$ is only $f(\\text{norm}(x))$.",
-            "misconception": "You may have forgotten the direct way.",
-            "hint": "What is still added?"
+            "hint": "What must still be added?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the result.",
-        "misconception": "Work from the inside to the outside.",
-        "hint": "First norm of $6$. Then $f$ of that. Then add $x$."
+        "explanation": "This is not the value of $x + f(\\text{norm}(x))$.",
+        "hint": "Start inside the brackets. What is $\\text{norm}(6)$?"
       },
       "check": {
         "kind": "numeric",
@@ -866,23 +793,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$\\text{norm}(6)$ is $3$, and $f(3)$ is $15 + 2 = 17$. $6 + 17$ is $23$."
+      "whyCorrect": "$\\text{norm}(6) = 3$, and $f(3) = 5 \\cdot 3 + 2 = 17$. Then add $x$: $6 + 17 = 23$."
     },
     {
       "id": "step.all-blocks",
       "type": "fill-number",
-      "prompt": "A model has $5$ blocks with $3000$ weights each. The tables for tokens and places have $2000$ weights together. How many weights is that in all?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20000, with a number at every five thousandth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20000
-        },
-        "tick": 5000,
-        "marks": []
-      },
+      "prompt": "A model has $5$ blocks with $3000$ parameters each. The embeddings and the positional encodings have $2000$ parameters together. How many parameters are there in all?",
       "answer": {
         "op": "rat",
         "num": 17000,
@@ -896,9 +812,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15\\,000$ is only the blocks.",
-            "misconception": "You may have forgotten the first tables.",
-            "hint": "Which weights are used before the first block?"
+            "explanation": "$15\\,000$ is the number of parameters in the five blocks only.",
+            "hint": "Which parameters does the model use before the first block?"
           }
         },
         {
@@ -908,8 +823,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5000$ counts one block only.",
-            "misconception": "You may have thought that all blocks share their weights.",
+            "explanation": "If you count only one block, you get $3000 + 2000 = 5000$.",
             "hint": "How many blocks are there?"
           }
         },
@@ -920,16 +834,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25\\,000$ gives each block its own first tables.",
-            "misconception": "You may have added before multiplying.",
-            "hint": "How often are the first tables needed?"
+            "explanation": "If you count the embeddings and the positional encodings for each block, you get $5 \\cdot 5000 = 25\\,000$.",
+            "hint": "How often does the model add the positional encodings?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of weights.",
-        "misconception": "Each block has its own weights.",
-        "hint": "First all blocks. Then add the two tables."
+        "explanation": "This is not the number of all parameters.",
+        "hint": "How many parameters do the five blocks have together?"
       },
       "check": {
         "kind": "numeric",
@@ -964,7 +876,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$5 \\cdot 3000$ is $15\\,000$. With $2000$ more it is $17\\,000$."
+      "whyCorrect": "The blocks have $5 \\cdot 3000 = 15\\,000$ parameters. The embeddings and the positional encodings come only once, before the first block, so the sum is $15\\,000 + 2000 = 17\\,000$."
     }
   ]
 }

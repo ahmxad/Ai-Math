@@ -13,7 +13,8 @@ export function parseText(source: string): TextPart[] {
 
 /** HTML made by KaTeX, which escapes its input. It is hidden from screen readers: they get `speak`. */
 export const renderLatex = (latex: string, displayMode = false) =>
-  katex.renderToString(latex, { displayMode, throwOnError: false, output: 'html' });
+  // Without this, a line could end after a times sign, so that a product falls apart, or before three dots.
+  katex.renderToString(latex.replace(/\\(cdot|times)(?![a-zA-Z])/g, '\\$1\\nobreak ').replace(/([+-]) *\\dots/g, '$1\\nobreak \\dots'), { displayMode, throwOnError: false, output: 'html' });
 
 /** What means one thing as a whole. Its letters alone would say something else. */
 const WHOLE: readonly (readonly [RegExp, string])[] = [
@@ -56,10 +57,10 @@ const WHOLE: readonly (readonly [RegExp, string])[] = [
 const tokens = (latex: string) => WHOLE.reduce((text, [whole, token]) => text.replaceAll(whole, token), latex).match(/\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\S/g) ?? [];
 
 /** Above a sum or product sign, on a turned table and on the letter R, what stands high is no power. A raised capital letter is a label. */
-const NO_POWER = /(?<=\\(?:sum|prod)_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])/g;
+const NO_POWER = /(?<=\\(?:sum|prod|\})_(?:\{[^{}]*\}|\S)|\\mathbb\{R\})\^|\^(?=\{?\\top|[A-Z])/g;
 
 /** Letters of a word, the events in `P(A, B)` and the bracket after an E look like symbols that they are not. */
-const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?)\[|(?<=\\mathbb\{D\}_\{\\mathrm\{KL\}\})\[/g;
+const NO_SYMBOL = /\\text\{[^{}]*\}|(?<=P\([^()]*)[AB]|(?<=\\mathbb\{E\}(?:_(?:\{(?:[^{}]|\{[^{}]*\})*\}|\w))? *)\[|(?<=\\mathbb\{D\}_\{\\mathrm\{KL\}\} *)\[/g;
 
 /** The transposed table of older papers: a raised T behind a capital letter. */
 export const RAISED_T = /(?<=[A-Z])\^(?:T(?![a-zA-Z])|\{T\})/g;
@@ -77,10 +78,16 @@ export function symbolsIn(latex: string, symbols: readonly SymbolEntry[]): Symbo
   );
 }
 
+/** How a symbol looks in this formula: a matrix is a W in one lesson and an A in another one. */
+export const signIn = (latex: string, symbol: SymbolEntry) =>
+  symbolsIn(latex, [{ ...symbol, foundIn: [symbol.latex] }]).length > 0
+    ? symbol.latex
+    : (symbol.foundIn?.find(piece => /^[A-Za-z]$/.test(piece) && symbolsIn(latex, [{ ...symbol, foundIn: [piece] }]).length > 0) ?? symbol.latex);
+
 /** Every formula in a step that the learner sees before answering. */
 export function formulasIn(step: LessonStep): string[] {
   const own = 'latex' in step && step.latex ? [step.latex] : [];
-  const shown = step.visual.kind === 'equation' ? step.visual.lines.map(({ latex }) => latex) : [];
+  const shown = step.visual?.kind === 'equation' ? step.visual.lines.map(({ latex }) => latex) : [];
   const lines = step.type === 'spot-error' ? step.lines.map(({ latex }) => latex) : [];
   const texts = [
     step.prompt,

@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.mix-the-values",
   "metadata": {
-    "title": "Mix the values",
-    "summary": "The shares say from where. The values say what.",
+    "title": "Combining the values",
+    "summary": "Each token gets a new vector, the weighted sum of the values that all tokens pass on.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.mix-the-values-1",
-      "statement": "Work out a row of $AV$"
+      "statement": "Calculate a row of $AV$"
     },
     {
       "id": "objective.mix-the-values-2",
-      "statement": "Say what a value is for"
+      "statement": "Explain which parts of attention depend on the values"
     },
     {
       "id": "objective.mix-the-values-3",
-      "statement": "Work out the shape of the result"
+      "statement": "Find the shape of $AV$"
     }
   ],
   "introducesSymbolId": "symbol.values",
@@ -45,9 +45,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Reading from the text",
-      "explanation": "When a chatbot answers a question about a text that you gave it, the needed words stand somewhere before. Attention can bring their values to the place where the answer is written.",
-      "example": "If the share is $0.9$ for the token with the date, the result is mostly the value of the date."
+      "title": "Information from your text",
+      "explanation": "When a chatbot answers a question about a text that you gave it, the words that it needs are somewhere earlier in its context. Attention can bring their values to the token where the answer is being written.",
+      "example": "If the attention weight for the token with the date is $0.9$, all other values together share only $0.1$."
     }
   ],
   "bookSectionIds": [
@@ -57,10 +57,10 @@
     {
       "id": "step.values",
       "type": "story",
-      "prompt": "What a token hands over",
+      "prompt": "The values of the tokens",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "altText": "The text is “Mia calls Tom”. The matrix V, with one row for each token. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
         "interactive": false,
         "texts": [
           [
@@ -74,19 +74,19 @@
         ]
       },
       "body": [
-        "The shares say how much a token takes from each token. What does it take? The values. They stand in the table $V$.",
-        "In our model a value has two numbers. The first says “I am a verb”. The second says which of the two: $1$ for Mia and calls, $-1$ for Tom and helps.",
-        "Compare the rows: “Tom” hands over $[0, -1]$: no verb, and the name Tom."
+        "The attention weights say how much a token takes in from each token. What it takes in are the values, the rows of the matrix $V$.",
+        "In our model, a value has two entries. The first one is $2$ for a verb and $0$ for a name. The second one says which one it is: $1$ for “Mia” and “calls”, $-1$ for “Tom” and “helps”.",
+        "So “Tom” passes on $[0, -1]$: a name, “Tom”."
       ],
       "latex": "V \\in \\mathbb{R}^{3 \\times 2}"
     },
     {
       "id": "step.product",
       "type": "story",
-      "prompt": "Shares times values",
+      "prompt": "The product of $A$ and $V$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "altText": "The text is “Mia calls Tom”. Three matrices, with one row for each token. The attention weights A, rounded, also with one column for each token. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79. Row Tom is marked in A and in Z.",
         "interactive": false,
         "texts": [
           [
@@ -106,8 +106,8 @@
         }
       },
       "body": [
-        "You know the formula: $z_i$ is the sum of the shares times the vectors. For all tokens at once this is a product of two tables.",
-        "Row “Tom” of $A$ meets the columns of $V$. The first entry is about $0.11 \\cdot 0 + 0.79 \\cdot 2 + 0.11 \\cdot 0$, so about $1.57$. With the rounded $0.79$ you get $1.58$. The model uses more digits.",
+        "For one token, you know the calculation: multiply each value by its attention weight, and add. A matrix product does this for all tokens at once. Its result is called $Z$.",
+        "For “Tom”, the first entry is about $0.11 \\cdot 0 + 0.79 \\cdot 2 + 0.11 \\cdot 0 = 1.58$. The picture shows $1.57$, because the model calculates with more digits.",
         "Read it aloud: Z equals A times V."
       ],
       "latex": "Z = A V"
@@ -115,14 +115,30 @@
     {
       "id": "step.two-values",
       "type": "mcq",
-      "prompt": "A token takes $0.75$ from the first token and $0.25$ from the second one. The values are $[8, 0]$ and $[0, 4]$. What does it get?",
+      "prompt": "In another model, “helps” has the attention weights $0.75$ for “Tom” and $0.25$ for itself. The value of “Tom” is $[8, 0]$, and the value of “helps” is $[0, 4]$. What does “helps” take in?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two values as rows: 8, 0 and 0, 4.",
+        "altText": "Two matrices. The attention weights, in the row helps: 0.75 for “Tom” and 0.25 for “helps”. The values, one row for each token. Tom: 8, 0. helps: 0, 4.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$V$",
+            "label": "weights",
+            "rows": [
+              [
+                0.75,
+                0.25
+              ]
+            ],
+            "rowNames": [
+              "helps"
+            ],
+            "columnNames": [
+              "Tom",
+              "helps"
+            ]
+          },
+          {
+            "label": "values",
             "rows": [
               [
                 8,
@@ -132,6 +148,10 @@
                 0,
                 4
               ]
+            ],
+            "rowNames": [
+              "Tom",
+              "helps"
             ]
           }
         ]
@@ -191,9 +211,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the sum of both values.",
-            "misconception": "You may have left out the shares.",
-            "hint": "Multiply each value by its share first."
+            "explanation": "This is the sum of both values, without the attention weights.",
+            "hint": "What is $0.75 \\cdot [8, 0]$?"
           }
         },
         {
@@ -250,9 +269,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the shares have changed places.",
-            "misconception": "You may have given $0.25$ to the first token.",
-            "hint": "Which share belongs to the value $[8, 0]$?"
+            "explanation": "If you swap the two weights, you get $[2, 0] + [0, 3] = [2, 3]$.",
+            "hint": "Which weight belongs to the value of “Tom”?"
           }
         },
         {
@@ -309,9 +327,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the mean of both values.",
-            "misconception": "You may have given both tokens the same share.",
-            "hint": "Is a half taken from each?"
+            "explanation": "This is the mean of both values, as if both weights were $0.5$.",
+            "hint": "From which token does “helps” take in more?"
           }
         },
         {
@@ -547,15 +564,15 @@
           }
         }
       },
-      "whyCorrect": "$0.75 \\cdot [8, 0]$ is $[6, 0]$, and $0.25 \\cdot [0, 4]$ is $[0, 1]$. Together that is $[6, 1]$."
+      "whyCorrect": "$0.75 \\cdot [8, 0] = [6, 0]$ and $0.25 \\cdot [0, 4] = [0, 1]$. The sum is $[6, 1]$."
     },
     {
       "id": "step.explore",
       "type": "slider-lab",
-      "prompt": "Choose an entry of $Z$ and see how it is mixed.",
+      "prompt": "Choose a row and a column of $Z$, and follow how the entry is calculated.",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "altText": "The text is “Mia calls Tom”. Three matrices, with one row for each token. The attention weights A, rounded, also with one column for each token. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
         "interactive": true,
         "texts": [
           [
@@ -630,10 +647,10 @@
     {
       "id": "step.new-knowledge",
       "type": "story",
-      "prompt": "What “Tom” has learned",
+      "prompt": "What the row of “Tom” says after attention",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "altText": "The text is “Mia calls Tom”. Two matrices, with one row for each token. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79. Row Tom is marked in both.",
         "interactive": false,
         "texts": [
           [
@@ -643,6 +660,7 @@
           ]
         ],
         "tables": [
+          "x",
           "z1"
         ],
         "unmasked": true,
@@ -651,24 +669,46 @@
         }
       },
       "body": [
-        "The first number in the row “Tom” is now about $1.57$. It nearly says: there was a verb. The second one, about $0.79$, says which verb: “calls”.",
-        "In $X$, the row “Tom” only says: a name, Tom, late. Its row in $Z$ says something about the rest of the text. This helps to choose the full stop, and not another verb."
+        "In $X$, the row of “Tom” only describes this token. In $Z$, it describes what “Tom” has taken in.",
+        "Its first entry, about $1.57$, is close to $2$, so there was a verb. The second one, about $0.79$, is close to $1$, so this verb was “calls”.",
+        "This helps the prediction: the sentence already has its verb, so the full stop can follow."
       ]
     },
     {
       "id": "step.two-tokens",
       "type": "fill-number",
-      "prompt": "The values of three tokens have $7$, $-4$ and $12$ as their first entry. A token takes $0.5$, $0.5$ and $0$ from them. What is the first entry of its row in $Z$?",
+      "prompt": "Suppose that in another model, “calls” has the attention weights $0.5$ for “Mia”, $0.5$ for itself and $0$ for “Tom”. The first entries of the three values are $7$, $-4$ and $12$. What is the first entry of row “calls” in $Z$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "Two lists, one below the other, with a column for each token. The attention weights are 0.5 for “Mia”, 0.5 for “calls” and 0 for “Tom”. The first entries of the values are 7 for “Mia”, minus 4 for “calls” and 12 for “Tom”.",
         "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
+        "matrices": [
+          {
+            "label": "weights",
+            "rows": [
+              [
+                0.5,
+                0.5,
+                0
+              ]
+            ],
+            "columnNames": [
+              "Mia",
+              "calls",
+              "Tom"
+            ]
+          },
+          {
+            "label": "entries",
+            "rows": [
+              [
+                7,
+                -4,
+                12
+              ]
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -684,9 +724,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is $7 - 4$.",
-            "misconception": "You may have left out the shares.",
-            "hint": "Take a half of each number."
+            "explanation": "$3$ is $7 - 4$, without the attention weights.",
+            "hint": "What is $0.5 \\cdot 7$?"
           }
         },
         {
@@ -696,8 +735,7 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$5.5$ is $3.5 + 2$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-4$, you get $3.5 + 2 = 5.5$.",
             "hint": "What is half of $-4$?"
           }
         },
@@ -708,16 +746,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is the mean of all three numbers.",
-            "misconception": "You may have given each token the same share.",
-            "hint": "What does the share $0$ mean?"
+            "explanation": "$5$ is the mean of the three numbers, as if all weights were equal.",
+            "hint": "How much does “calls” take in from “Tom”?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the entry.",
-        "misconception": "Each number counts by its share.",
-        "hint": "Take a half of $7$ and a half of $-4$. The third token gives nothing."
+        "explanation": "This is not the weighted sum of the three numbers.",
+        "hint": "Multiply each number by its weight. The first product is $0.5 \\cdot 7$."
       },
       "check": {
         "kind": "numeric",
@@ -762,15 +798,15 @@
           "den": 2
         }
       },
-      "whyCorrect": "$3.5 - 2$ is $1.5$. The large $12$ does not count, because its share is $0$."
+      "whyCorrect": "Half of $7$ is $3.5$, and half of $-4$ is $-2$. So the entry is $3.5 - 2 = 1.5$. The $12$ has no effect, because its weight is $0$."
     },
     {
       "id": "step.why-not-keys",
       "type": "story",
-      "prompt": "Why not take the keys?",
+      "prompt": "Why the value is not the key",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "altText": "The text is “Mia calls Tom”. Two matrices, with one row for each token. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
         "interactive": false,
         "texts": [
           [
@@ -785,53 +821,37 @@
         ]
       },
       "body": [
-        "The key is there to be found. It must fit the queries. The value is there to be used. It must fit what comes after.",
-        "“calls” is found because its key says “verb”. But it hands over more: a verb, and which one. With two tables, training can improve both on their own."
+        "A token does not pass on its key, because the key has another purpose: it must match the right queries. The value must help the calculations that follow.",
+        "The key of “calls” says that it is a verb, but not which one. Its value $[2, 1]$ says both.",
+        "Keys and values have their own matrices, $W^K$ and $W^V$, so training can improve each of them for its purpose."
       ]
     },
     {
       "id": "step.only-values",
       "type": "mcq",
-      "prompt": "In our model only the table $W^V$ changes. What stays as it was for the same text?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "Suppose that only the matrix $W^V$ changes. What stays the same for the same text?",
       "choices": [
         {
           "id": "right",
-          "label": "the shares $A$",
+          "label": "The attention weights $A$",
           "correct": true
         },
         {
           "id": "result",
-          "label": "the results $Z$",
+          "label": "The result $Z$",
           "correct": false,
           "feedback": {
-            "explanation": "$Z$ is made from the values.",
-            "misconception": "You may have thought that the shares alone make $Z$.",
-            "hint": "Which tables are used for the scores?"
+            "explanation": "$Z = AV$ is calculated with the values, and these change.",
+            "hint": "Which of the two factors of $AV$ is calculated without $W^V$?"
           }
         },
         {
           "id": "values",
-          "label": "the values $V$",
+          "label": "The values $V$",
           "correct": false,
           "feedback": {
-            "explanation": "$V = X W^V$ changes together with $W^V$.",
-            "misconception": "You may have thought that only $X$ matters.",
-            "hint": "Which tables are used for the scores?"
+            "explanation": "$V = X W^V$ is calculated with $W^V$, so the values change.",
+            "hint": "Which part of attention is calculated before the values are used?"
           }
         },
         {
@@ -839,9 +859,8 @@
           "label": "Nothing stays the same.",
           "correct": false,
           "feedback": {
-            "explanation": "The scores come from $Q$ and $K$ only.",
-            "misconception": "You may have thought that every table depends on every other one.",
-            "hint": "Which tables are used for the scores?"
+            "explanation": "Not every part of attention is calculated with $W^V$.",
+            "hint": "Which vectors are the scores calculated from?"
           }
         }
       ],
@@ -849,23 +868,12 @@
         "kind": "conceptual",
         "rationale": "The question asks what depends on what. Nothing is calculated."
       },
-      "whyCorrect": "The shares come from the queries and the keys. $W^V$ has no part in them."
+      "whyCorrect": "The attention weights are calculated from the queries and the keys, and $W^V$ is not used for them."
     },
     {
       "id": "step.entries",
       "type": "fill-number",
-      "prompt": "A text has $5$ tokens. The table $A$ has $5$ rows and $5$ columns, and each value has $8$ entries. How many numbers does $Z = AV$ hold?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "A text has $5$ tokens, so $A$ has $5$ rows and $5$ columns. Each value has $8$ entries. How many entries does $Z = AV$ have?",
       "answer": {
         "op": "rat",
         "num": 40,
@@ -879,9 +887,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ is the number of shares.",
-            "misconception": "You may have counted the table $A$.",
-            "hint": "How many entries does one result have?"
+            "explanation": "$25$ is the number of attention weights in $A$.",
+            "hint": "How many entries does one row of $Z$ have?"
           }
         },
         {
@@ -891,9 +898,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$200$ is $5 \\cdot 5 \\cdot 8$.",
-            "misconception": "You may have multiplied all three numbers.",
-            "hint": "The inner number disappears in a product."
+            "explanation": "If you multiply all three numbers, you get $5 \\cdot 5 \\cdot 8 = 200$.",
+            "hint": "What is the shape of $V$, and which number is the inner one?"
           }
         },
         {
@@ -903,16 +909,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$13$ is $5 + 8$.",
-            "misconception": "You may have added.",
-            "hint": "How many rows does $Z$ have, and how many columns?"
+            "explanation": "$13$ is $5 + 8$, the number of rows plus the number of columns.",
+            "hint": "How many entries does each row of $Z$ have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not how many numbers $Z$ holds.",
-        "misconception": "$Z$ has one row for each token.",
-        "hint": "Each row of $Z$ is a mix of values. So how long is it?"
+        "explanation": "This is not the number of entries of $Z$.",
+        "hint": "First find the shape of $Z$. Each token has one row in it."
       },
       "check": {
         "kind": "numeric",
@@ -937,7 +941,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$A$ is $5 \\times 5$, and $V$ is $5 \\times 8$. So $Z$ is $5 \\times 8$, and holds $40$ numbers."
+      "whyCorrect": "$A$ is $5 \\times 5$ and $V$ is $5 \\times 8$, so $Z$ is $5 \\times 8$: one row for each token, as long as a value. That is $5 \\cdot 8 = 40$ entries."
     }
   ]
 }

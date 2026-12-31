@@ -3,8 +3,8 @@
   "unitId": "unit.learning",
   "nodeId": "node.sharper-or-flatter",
   "metadata": {
-    "title": "Sharper or flatter",
-    "summary": "Larger differences between the scores make softmax more extreme. The temperature uses this.",
+    "title": "Temperature",
+    "summary": "The temperature is a number that makes the probabilities of a chatbot more equal or less equal.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.sharper-or-flatter-1",
-      "statement": "Say what happens to softmax when all scores are multiplied"
+      "statement": "Say what happens to the probabilities if you double all scores"
     },
     {
       "id": "objective.sharper-or-flatter-2",
-      "statement": "Say what a high and a low temperature do"
+      "statement": "Explain what a low and a high temperature do"
     },
     {
       "id": "objective.sharper-or-flatter-3",
-      "statement": "Work out softmax with a temperature"
+      "statement": "Calculate softmax with a temperature"
     }
   ],
   "introducesSymbolId": "symbol.temperature",
@@ -39,9 +39,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Temperature in chatbots",
-      "explanation": "Programs that use a language model can set the temperature. For facts and computer code people mostly choose a low one, for stories a higher one.",
-      "example": "If “milk” has the chance $0.6$ at $T = 1$, a lower temperature gives it more, and a higher one gives it less."
+      "title": "The temperature in programs",
+      "explanation": "Programs that use a chatbot can often set its temperature. People usually choose a low one for facts and for computer code, and a higher one for stories.",
+      "example": "If “milk” is the most likely word, with a probability of $0.6$ at $T = 1$, a lower temperature gives it more, and a higher one gives it less."
     }
   ],
   "bookSectionIds": [
@@ -122,10 +122,10 @@
     {
       "id": "step.double",
       "type": "story",
-      "prompt": "Double all scores",
+      "prompt": "Doubling all scores",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Four bars. With the scores 1.1 and 0: 0.75 and 0.25. With doubled scores: 0.9 and 0.1.",
+        "altText": "Four bars. With the scores 1.1 and 0, tea has 0.75 and milk has 0.25. With doubled scores, tea has 0.9 and milk has 0.1.",
         "interactive": false,
         "outcomes": [
           {
@@ -147,18 +147,18 @@
         ]
       },
       "body": [
-        "Adding the same number to all scores changes nothing. But what if you multiply them?",
-        "“tea” has the score $1.1$ and “milk” $0$. The powers of $e$ are about $3$ and $1$, so the chances are $0.75$ and $0.25$.",
-        "Double both scores. Now the powers are about $9$ and $1$, and the chances are $0.9$ and $0.1$. The first word gets even more."
+        "Adding the same number to all scores changes nothing. But doubling them changes the probabilities.",
+        "“tea” has the score $1.1$, and “milk” has $0$. The powers of $e$ are about $3$ and $1$, so the probabilities are $0.75$ and $0.25$.",
+        "Now double both scores. The powers are about $9$ and $1$, and the probabilities are $0.9$ and $0.1$. So “tea” gets even more."
       ]
     },
     {
       "id": "step.why",
       "type": "story",
-      "prompt": "Why it gets sharper",
+      "prompt": "Why the difference grows",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two rows. The powers of e: 3, 1. After doubling the scores, they are squared: 9, 1.",
+        "altText": "Two lists, one below the other, with a column for tea and one for milk. The powers e to the s are 3 and 1. After doubling the scores, the powers are 9 and 1.",
         "interactive": false,
         "matrices": [
           {
@@ -168,6 +168,10 @@
                 3,
                 1
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk"
             ]
           },
           {
@@ -182,26 +186,15 @@
         ]
       },
       "body": [
-        "Doubling a score squares its power of $e$: $2s$ is $s + s$, so $e^{2s}$ is $e^s \\cdot e^s$. Squaring makes a large number much larger, and $1$ stays $1$.",
-        "Before, $3$ was three times as large as $1$. Now $9$ is nine times as large as $1$. So the largest score gets a larger share. People say: the distribution gets sharper."
+        "Doubling a score squares its power of $e$, because $e^{2s} = e^{s + s} = e^s \\cdot e^s$.",
+        "Before, $3$ was three times as large as $1$. Now $9$ is nine times as large as $1$, so the highest score gets a larger probability. People say that the distribution becomes sharper."
       ],
       "latex": "e^{2s} = (e^s)^2"
     },
     {
       "id": "step.double-share",
       "type": "fill-number",
-      "prompt": "For two words the powers of $e$ are $4$ and $3$. Now all scores are doubled. Which chance does the first word get?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "For the scores of two words, the powers of $e$ are $4$ and $3$. Now both scores are doubled. Which probability does the first word get?",
       "answer": {
         "op": "rat",
         "num": 64,
@@ -216,9 +209,8 @@
             "den": 7
           },
           "feedback": {
-            "explanation": "That is the chance before doubling.",
-            "misconception": "You may have doubled the powers. Then nothing changes.",
-            "hint": "The scores are doubled, and they are the exponents of $e$."
+            "explanation": "$\\frac{4}{7}$ is the probability before doubling.",
+            "hint": "What happens to a power of $e$ if its score is doubled?"
           }
         },
         {
@@ -228,9 +220,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is the new power of $e$.",
-            "misconception": "You may have stopped too early.",
-            "hint": "A chance is a part of the sum."
+            "explanation": "$16$ is the new power of the first word, not yet its probability.",
+            "hint": "What is the sum of the two new powers?"
           }
         },
         {
@@ -240,9 +231,8 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.36$ is the chance of the second word.",
-            "misconception": "You may have mixed up the two words.",
-            "hint": "Which power belongs to the first word?"
+            "explanation": "$0.36$ is $\\frac{9}{25}$, the probability of the second word.",
+            "hint": "What is the new power of the first word?"
           }
         },
         {
@@ -252,16 +242,14 @@
             "den": 19
           },
           "feedback": {
-            "explanation": "This is $\\frac{16}{16 + 3}$.",
-            "misconception": "You may have changed only the first word.",
-            "hint": "All scores are doubled."
+            "explanation": "If you square only the first power, you get $\\frac{16}{16 + 3}$. But both scores are doubled.",
+            "hint": "What is the new power of the second word?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new chance.",
-        "misconception": "Doubling a score does not double its power of $e$.",
-        "hint": "Square both powers of $e$. Then divide by the new sum."
+        "explanation": "This is not the new probability of the first word.",
+        "hint": "First square both powers."
       },
       "check": {
         "kind": "numeric",
@@ -318,91 +306,76 @@
           "den": 100
         }
       },
-      "whyCorrect": "Doubling the scores squares the powers: $16$ and $9$. The sum is $25$, and $\\frac{16}{25}$ is $0.64$. Before, it was only about $0.57$."
+      "whyCorrect": "Doubling the scores squares the powers: $16$ and $9$. Their sum is $25$, and $\\frac{16}{25} = 0.64$. Before, the probability was only about $0.57$."
     },
     {
       "id": "step.temperature",
       "type": "story",
-      "prompt": "A number that controls it",
+      "prompt": "Dividing all scores by one number",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Four bars for tea against milk. Low temperature: tea 0.9. Temperature 1: tea 0.75. High temperature: tea 0.57. Very high: tea 0.51.",
+        "altText": "Four bars for the probability of “tea”. At the temperature 0.5 it is 0.9, at 1 it is 0.75, at 4 it is 0.57, and at 30 it is 0.51.",
         "interactive": false,
         "outcomes": [
           {
-            "label": "T = 0.5",
+            "label": "$T = 0.5$",
             "probability": 0.9
           },
           {
-            "label": "T = 1",
+            "label": "$T = 1$",
             "probability": 0.75
           },
           {
-            "label": "T = 4",
+            "label": "$T = 4$",
             "probability": 0.57
           },
           {
-            "label": "T = 30",
+            "label": "$T = 30$",
             "probability": 0.51
           }
         ]
       },
       "body": [
-        "Before softmax, divide all scores by a number $T$ above zero. It is called the temperature.",
-        "With $T = 0.5$ the scores double: sharper. With a large $T$ they all come close to $0$, so the chances become nearly equal: flatter.",
-        "The bars show the chance of “tea” against “milk”."
+        "Before softmax, you can divide all scores by a positive number $T$, which is called the **temperature**. The bars show the probability of “tea” when the only other word is “milk”.",
+        "Dividing by $0.5$ is the same as doubling. So with $T = 0.5$, the distribution becomes sharper. With a large $T$, both scores come close to $0$, so the probabilities become almost equal. People say that the distribution becomes flatter."
       ],
       "latex": "\\operatorname{softmax}(s / T)"
     },
     {
       "id": "step.cold",
       "type": "mcq",
-      "prompt": "A chatbot runs with a very low temperature, $T = 0.001$. How does it choose the next word?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A chatbot uses a very low temperature, $T = 0.001$. How does it choose the next word?",
       "choices": [
         {
           "id": "flat",
-          "label": "It gives almost every word about the same chance, whatever its score is.",
+          "label": "All words get almost the same probability.",
           "correct": false,
           "feedback": {
-            "explanation": "That is what a very high temperature does.",
-            "misconception": "You may have turned high and low around.",
-            "hint": "What happens to the differences when you divide by $0.001$?"
+            "explanation": "This happens with a very high temperature.",
+            "hint": "What happens to the differences between the scores if you divide by $0.001$?"
           }
         },
         {
           "id": "right",
-          "label": "It nearly always takes the word with the largest score.",
+          "label": "It almost always takes the word with the highest score.",
           "correct": true
         },
         {
           "id": "same",
-          "label": "It chooses as before, because the order stays.",
+          "label": "It chooses as before, because the order of the scores stays the same.",
           "correct": false,
           "feedback": {
-            "explanation": "The order stays, but the chances change.",
-            "misconception": "You may have thought that only the order counts.",
-            "hint": "What happens to the differences when you divide by $0.001$?"
+            "explanation": "The order does stay the same, but the probabilities change.",
+            "hint": "What happens to the differences between the scores if you divide by $0.001$?"
           }
         },
         {
           "id": "low",
-          "label": "It mostly takes words with the smallest scores.",
+          "label": "It usually takes a word with a low score.",
           "correct": false,
           "feedback": {
-            "explanation": "The order of the chances never turns around.",
-            "misconception": "You may have thought that a low temperature prefers low scores.",
-            "hint": "What happens to the differences when you divide by $0.001$?"
+            "explanation": "If you divide by a positive number, the order stays the same. So the highest score still gets the largest probability.",
+            "hint": "What happens to the differences between the scores if you divide by $0.001$?"
           }
         }
       ],
@@ -410,15 +383,15 @@
         "kind": "conceptual",
         "rationale": "The question asks how a very small number changes the choice. Nothing is calculated."
       },
-      "whyCorrect": "Dividing by $0.001$ makes all differences $1000$ times as large. So the largest score gets almost the whole chance."
+      "whyCorrect": "Dividing by $0.001$ makes every difference $1000$ times as large. So the word with the highest score gets a probability of almost $1$."
     },
     {
       "id": "step.half",
       "type": "story",
-      "prompt": "Halved scores",
+      "prompt": "Halving all scores",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two rows. The powers of e: 9, 1. After dividing the scores by 2, they are square roots: 3, 1.",
+        "altText": "Two lists, one below the other, with a column for tea and one for milk. The powers e to the s are 9 and 1. After halving the scores, the powers are 3 and 1.",
         "interactive": false,
         "matrices": [
           {
@@ -428,6 +401,10 @@
                 9,
                 1
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk"
             ]
           },
           {
@@ -442,26 +419,15 @@
         ]
       },
       "body": [
-        "With $T = 2$ each score is halved. That undoes the squaring: each power of $e$ becomes its square root.",
-        "For the powers $9$ and $1$, the chances were $0.9$ and $0.1$. With $T = 2$ the powers are $3$ and $1$, and the chances are $0.75$ and $0.25$."
+        "With $T = 2$, each score is halved. This is the opposite of doubling, so each power of $e$ becomes its square root.",
+        "For example, the powers $9$ and $1$ give the probabilities $0.9$ and $0.1$. With $T = 2$, the powers are $3$ and $1$, and the probabilities are $0.75$ and $0.25$."
       ],
       "latex": "e^{s/2} = \\sqrt{e^s}"
     },
     {
       "id": "step.t-two",
       "type": "fill-number",
-      "prompt": "For two words the powers of $e$ are $16$ and $1$. Now the temperature is $T = 2$. Which chance does the first word get?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "For the scores of two words, the powers of $e$ are $16$ and $1$. Now the temperature is $T = 2$. Which probability does the first word get?",
       "answer": {
         "op": "rat",
         "num": 8,
@@ -476,9 +442,8 @@
             "den": 17
           },
           "feedback": {
-            "explanation": "That is the chance with $T = 1$.",
-            "misconception": "You may have left out the temperature.",
-            "hint": "What happens to a power of $e$ when its score is halved?"
+            "explanation": "$\\frac{16}{17}$ is the probability with $T = 1$.",
+            "hint": "What happens to a power of $e$ if its score is halved?"
           }
         },
         {
@@ -488,9 +453,8 @@
             "den": 9
           },
           "feedback": {
-            "explanation": "This is $\\frac{8}{8 + 1}$.",
-            "misconception": "You may have halved the first power of $e$.",
-            "hint": "The score is halved, and it is the exponent of $e$."
+            "explanation": "If you halve the power instead of the score, you get $\\frac{8}{8 + 1}$.",
+            "hint": "Which positive number has the square $16$?"
           }
         },
         {
@@ -500,9 +464,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the new power of $e$.",
-            "misconception": "You may have stopped too early.",
-            "hint": "A chance is a part of the sum."
+            "explanation": "$4$ is the new power of the first word, not yet its probability.",
+            "hint": "What is the sum of the two new powers?"
           }
         },
         {
@@ -512,16 +475,14 @@
             "den": 257
           },
           "feedback": {
-            "explanation": "Then the scores were doubled.",
-            "misconception": "You may have squared instead of taking the root.",
+            "explanation": "If you double the scores instead of halving them, you get $\\frac{256}{257}$.",
             "hint": "Does $T = 2$ make the scores larger or smaller?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance with $T = 2$.",
-        "misconception": "Halving a score does not halve its power of $e$.",
-        "hint": "Take the square root of both powers of $e$. Then divide by the new sum."
+        "explanation": "This is not the probability with $T = 2$.",
+        "hint": "First take the square root of both powers."
       },
       "check": {
         "kind": "numeric",
@@ -563,51 +524,59 @@
           "den": 10
         }
       },
-      "whyCorrect": "The scores are halved, so the powers become roots: $4$ and $1$. The first word gets $\\frac{4}{5}$, which is $0.8$."
+      "whyCorrect": "The scores are halved, so the powers become their square roots, $4$ and $1$. The first word gets $\\frac{4}{4 + 1} = 0.8$."
     },
     {
       "id": "step.chatbot",
       "type": "story",
-      "prompt": "What it does to a chatbot",
+      "prompt": "What the temperature does to a chatbot",
       "visual": {
-        "kind": "probability-chart",
-        "altText": "Three bars for a normal temperature. Milk: 0.6. Water: 0.3. Coffee: 0.1.",
+        "kind": "matrix-grid",
+        "altText": "A table of probabilities for three next words at three temperatures. At 0.5, milk has 0.78, water 0.2 and coffee 0.02. At 1, milk has 0.6, water 0.3 and coffee 0.1. At 2, milk has 0.47, water 0.33 and coffee 0.19.",
         "interactive": false,
-        "outcomes": [
+        "matrices": [
           {
-            "label": "milk",
-            "probability": 0.6
-          },
-          {
-            "label": "water",
-            "probability": 0.3
-          },
-          {
-            "label": "coffee",
-            "probability": 0.1
+            "label": "",
+            "rows": [
+              [
+                0.78,
+                0.2,
+                0.02
+              ],
+              [
+                0.6,
+                0.3,
+                0.1
+              ],
+              [
+                0.47,
+                0.33,
+                0.19
+              ]
+            ],
+            "rowNames": [
+              "$T{=}0.5$",
+              "$T{=}1$",
+              "$T{=}2$"
+            ],
+            "columnNames": [
+              "milk",
+              "water",
+              "coffee"
+            ]
           }
         ]
       },
       "body": [
-        "With a very low temperature a chatbot nearly always takes the most likely word. Its answers are almost the same each time. With a high one they differ more from each other, and there are more mistakes.",
-        "$T = 0$ is not possible in the formula, because you cannot divide by zero. Some programs still offer $T = 0$. Then they take the word with the largest score."
+        "The table shows made-up probabilities for the next word at three temperatures.",
+        "With a very low temperature, a chatbot almost always takes the most likely word, so its answers are almost the same each time. With a high one, the answers differ more, and they often contain more mistakes.",
+        "$T = 0$ is not possible in the formula, because you cannot divide by zero. If a program still offers it, it takes the word with the highest score."
       ]
     },
     {
       "id": "step.three-t",
       "type": "match-pairs",
-      "prompt": "Two words have the scores $0.4$ and $0$. Match each temperature with the chances.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Two words have the scores $0.4$ and $0$. Match each temperature with the rounded probabilities.",
       "pairs": [
         {
           "id": "low",
@@ -630,8 +599,7 @@
           "leftPairId": "low",
           "rightPairId": "high",
           "feedback": {
-            "explanation": "A small $T$ makes the scores larger, not smaller.",
-            "misconception": "You may have turned it around.",
+            "explanation": "A low temperature makes the difference between the scores larger, not smaller.",
             "hint": "What is $0.4$ divided by $0.1$?"
           }
         },
@@ -639,8 +607,7 @@
           "leftPairId": "high",
           "rightPairId": "low",
           "feedback": {
-            "explanation": "A large $T$ brings the scores close to $0$.",
-            "misconception": "You may have thought that heat makes it more extreme.",
+            "explanation": "A high temperature brings both scores close to $0$, so the probabilities are almost equal.",
             "hint": "What is $0.4$ divided by $100$?"
           }
         },
@@ -648,22 +615,20 @@
           "leftPairId": "one",
           "rightPairId": "high",
           "feedback": {
-            "explanation": "$T = 1$ changes nothing, and the two scores are different.",
-            "misconception": "You may have thought that $1$ makes everything equal.",
-            "hint": "Which chances lie between the other two?"
+            "explanation": "With $T = 1$, the scores stay $0.4$ and $0$. This difference is not tiny.",
+            "hint": "Which probabilities are between the other two?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "High and low are easy to turn around.",
-        "hint": "Divide the score $0.4$ by each temperature. Large scores are sharp, tiny ones are flat."
+        "explanation": "These two do not belong together.",
+        "hint": "First divide the score $0.4$ by each temperature."
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The order follows from sharper and flatter. The chances are given, and nobody works them out."
       },
-      "whyCorrect": "The small temperature makes the first score $4$: sharp. The large one makes it $0.004$: almost equal. $T = 1$ lies between."
+      "whyCorrect": "The first score becomes $4$, $0.4$ or $0.004$, and the second one stays $0$. The larger the difference, the further apart are the probabilities."
     }
   ]
 }

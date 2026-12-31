@@ -3,8 +3,8 @@
   "unitId": "unit.change",
   "nodeId": "node.moved-and-stretched",
   "metadata": {
-    "title": "Moved and stretched",
-    "summary": "What a plus and a factor do to the slope.",
+    "title": "Constants and factors",
+    "summary": "Adding a number to a function does not change its slopes, but a factor in front multiplies all of them.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.moved-and-stretched-1",
-      "statement": "Find the derivative of $x^2 + 3$"
+      "statement": "Differentiate a function with an added constant, such as $x^2 + 3$"
     },
     {
       "id": "objective.moved-and-stretched-2",
-      "statement": "Find the derivative of $5x^2$"
+      "statement": "Differentiate a function with a factor in front, such as $5x^2$"
     },
     {
       "id": "objective.moved-and-stretched-3",
-      "statement": "Say what happens to all slopes when a loss is multiplied"
+      "statement": "Explain what happens to all slopes when a loss is multiplied by a number"
     }
   ],
   "introducesSymbolId": null,
@@ -42,8 +42,8 @@
   "aiApplications": [
     {
       "title": "Scaling a loss",
-      "explanation": "Programs often multiply a loss by a number, for example to make one goal count less than another. Then all its slopes are multiplied by the same number.",
-      "example": "A loss with the slope $20$ is multiplied by $\\frac{3}{4}$. Its slope is then $15$, so it pulls less strongly on the weights."
+      "explanation": "Programs often multiply a loss by a number, for example to make one goal count less than another. This multiplies all its slopes by the same number.",
+      "example": "If a loss with the slope $20$ is multiplied by $\\frac{3}{4}$, its slope becomes $15$. So this loss now changes the weights less strongly."
     }
   ],
   "bookSectionIds": [
@@ -141,20 +141,11 @@
     {
       "id": "step.moved",
       "type": "story",
-      "prompt": "The same curve, higher up",
+      "prompt": "Moving a curve up",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two equal valley curves. The solid one has its lowest place at height 0, the dashed one at height 3.",
+        "altText": "Two axes and two parabolas of the same shape. The solid one, y = x squared, has its lowest point at the origin. The dashed one, y = x squared plus 3, has its lowest point at (0, 3). A ball is on the solid one, at the origin.",
         "interactive": true,
-        "variable": "x",
-        "x": {
-          "min": -3,
-          "max": 3
-        },
-        "y": {
-          "min": 0,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -169,7 +160,7 @@
                 "den": 1
               }
             },
-            "label": "$x^2$"
+            "label": "$y = x^2$"
           },
           {
             "expression": {
@@ -194,35 +185,36 @@
                 }
               ]
             },
-            "label": "$x^2 + 3$"
+            "label": "$y = x^2 + 3$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        }
       },
       "body": [
-        "The dashed curve is the same curve, only $3$ steps higher. Both climb and fall together.",
-        "So at every place they are equally steep."
+        "The dashed curve is always $3$ steps above the solid one. Move the ball to compare them.",
+        "So with each step to the right, both curves rise or fall by the same amount. They have the same slope at every $x$."
       ]
     },
     {
       "id": "step.constant",
       "type": "story",
-      "prompt": "A number that is added disappears",
+      "prompt": "Adding a fixed number",
       "visual": {
-        "kind": "function-graph",
-        "altText": "Graph paper with two equal valley curves. The solid one has its lowest place at height 0, the dashed one at height 3.",
-        "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -3,
-          "max": 3
-        },
-        "y": {
-          "min": 0,
-          "max": 9
-        },
-        "functions": [
-          {
-            "expression": {
+        "kind": "derivative-tangent",
+        "altText": "Two axes and the parabola y = x squared plus 3, with its lowest point at (0, 3). A ball is on it at (1, 4). From the ball, a dotted path goes 1 step to the right and 2 steps up, to the tangent.",
+        "interactive": true,
+        "expression": {
+          "op": "add",
+          "args": [
+            {
               "op": "pow",
               "base": {
                 "op": "var",
@@ -234,38 +226,27 @@
                 "den": 1
               }
             },
-            "label": "$x^2$"
-          },
-          {
-            "expression": {
-              "op": "add",
-              "args": [
-                {
-                  "op": "pow",
-                  "base": {
-                    "op": "var",
-                    "name": "x"
-                  },
-                  "exponent": {
-                    "op": "rat",
-                    "num": 2,
-                    "den": 1
-                  }
-                },
-                {
-                  "op": "rat",
-                  "num": 3,
-                  "den": 1
-                }
-              ]
-            },
-            "label": "$x^2 + 3$"
-          }
-        ]
+            {
+              "op": "rat",
+              "num": 3,
+              "den": 1
+            }
+          ]
+        },
+        "variable": "x",
+        "at": 1,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        }
       },
       "body": [
-        "Adding a fixed number moves the curve up or down. It does not change any slope. So this number is not there any more in the derivative.",
-        "$x^2$, $x^2 + 3$ and $x^2 - 100$ all have the derivative $2x$."
+        "The ball is now on $y = x^2 + 3$, but the slopes are the same as for $y = x^2$.",
+        "A number that does not change when $x$ changes is called a **constant**. If it is added, it disappears in the derivative: $x^2$, $x^2 + 3$ and $x^2 - 100$ all have the derivative $2x$."
       ],
       "latex": "y = x^2 + 3, \\quad \\frac{dy}{dx} = 2x"
     },
@@ -273,17 +254,6 @@
       "id": "step.plus-seven",
       "type": "fill-number",
       "prompt": "Let $f(x) = x^3 + 7$. What is $f'(2)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 12,
@@ -297,9 +267,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The $7$ is still in your result.",
-            "misconception": "You may have kept the $7$.",
-            "hint": "Does the $7$ change how steep the curve is?"
+            "explanation": "If you add the $7$ to the slope, you get $19$.",
+            "hint": "What does the constant $7$ do to the curve?"
           }
         },
         {
@@ -309,9 +278,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is the height at this place.",
-            "misconception": "You may have put $2$ into $f$ instead of its derivative.",
-            "hint": "Find the derivative first."
+            "explanation": "$15$ is $f(2)$, the height at $x = 2$.",
+            "hint": "What is the derivative of $x^3 + 7$?"
           }
         },
         {
@@ -321,16 +289,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $3 \\cdot 2$.",
-            "misconception": "You may have forgotten the square.",
-            "hint": "Which exponent is left on the $x$?"
+            "explanation": "If you forget the square in $3x^2$, you get $3 \\cdot 2 = 6$.",
+            "hint": "What is $2^2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $2$.",
-        "misconception": "Only one part of the function matters for the slope.",
-        "hint": "The derivative of $x^3$ is $3x^2$. What happens to the $7$?"
+        "explanation": "This is not the slope at $x = 2$.",
+        "hint": "What is the derivative of $x^3$, and what happens to the $7$?"
       },
       "check": {
         "kind": "derivative",
@@ -368,25 +334,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "The $7$ only moves the curve. The derivative is $3x^2$, and $3 \\cdot 4$ is $12$."
+      "whyCorrect": "The constant $7$ only moves the curve up, so $f'(x) = 3x^2$. For $x = 2$, this is $3 \\cdot 4 = 12$."
     },
     {
       "id": "step.stretched",
       "type": "story",
-      "prompt": "Three times as high",
+      "prompt": "Multiplying by a number",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two valley curves. Both have their lowest place at 0, 0. At x = 1 one has the height 1, the other one has the height 3.",
+        "altText": "Two axes and two parabolas with their lowest point at the origin. The dashed one, y = 3 times x squared, rises more steeply than the solid one, y = x squared. Two dots at x = 1 are at the heights 1 and 3.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -3,
-          "max": 3
-        },
-        "y": {
-          "min": 0,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -401,7 +358,7 @@
                 "den": 1
               }
             },
-            "label": "$x^2$"
+            "label": "$y = x^2$"
           },
           {
             "expression": {
@@ -426,13 +383,32 @@
                 }
               ]
             },
-            "label": "$3x^2$"
+            "label": "$y = 3x^2$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        },
+        "points": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 3
           }
         ]
       },
       "body": [
-        "Now every height is $3$ times as large. So every climb is $3$ times as large too, for the same step to the right.",
-        "That makes every slope $3$ times as large: $3 \\cdot 2x = 6x$."
+        "On the dashed curve, every height is $3$ times as large. At $x = 1$, it is $3$ instead of $1$.",
+        "So each step to the right changes $y$ by $3$ times as much, and every slope is $3$ times as large: $3 \\cdot 2x = 6x$."
       ],
       "latex": "y = 3x^2, \\quad \\frac{dy}{dx} = 3 \\cdot 2x = 6x"
     },
@@ -441,19 +417,43 @@
       "type": "story",
       "prompt": "A factor stays",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
+        "kind": "derivative-tangent",
+        "altText": "Two axes and the parabola y = x squared divided by 2. A ball is on it at (2, 2). From the ball, a dotted path goes 1 step to the right and 2 steps up, to the tangent.",
+        "interactive": true,
+        "expression": {
+          "op": "div",
+          "left": {
+            "op": "pow",
+            "base": {
+              "op": "var",
+              "name": "x"
+            },
+            "exponent": {
+              "op": "rat",
+              "num": 2,
+              "den": 1
+            }
+          },
+          "right": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
         },
-        "tick": 1,
-        "marks": []
+        "variable": "x",
+        "at": 2,
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
       },
       "body": [
-        "This holds for every function $g$ that has a slope, and for every fixed number $c$. The factor $c$ stays in front of the derivative.",
-        "It also holds for fractions: $\\frac{x^2}{2}$ is one half of $x^2$. So its slope is one half of $2x$, and that is $x$."
+        "For every constant $c$ and every function $g$ that has a derivative, the factor $c$ stays.",
+        "It can also be a fraction. $\\frac{x^2}{2}$ is one half of $x^2$, so its derivative is one half of $2x$, which is $x$. Move the ball to check this."
       ],
       "latex": "f(x) = c \\cdot g(x), \\quad f'(x) = c \\cdot g'(x)"
     },
@@ -461,17 +461,6 @@
       "id": "step.two-cubed",
       "type": "fill-number",
       "prompt": "Let $f(x) = 2x^3$. What is $f'(4)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 200, with a mark at every twentieth step and a number at every fortieth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 200
-        },
-        "tick": 20,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 96,
@@ -485,9 +474,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$128$ is the height at this place.",
-            "misconception": "You may have put $4$ into $f$ instead of its derivative.",
-            "hint": "Find the derivative first."
+            "explanation": "$128$ is $f(4)$, the height at $x = 4$.",
+            "hint": "What is the derivative of $2x^3$?"
           }
         },
         {
@@ -497,9 +485,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "There is a $2$ in front, and $4^2$ is $4 \\cdot 4$.",
-            "misconception": "You may have lost the factor, or worked out $2 \\cdot 4$ for $4^2$.",
-            "hint": "What is $3 \\cdot 4^2$? How many times as steep is $2x^3$?"
+            "explanation": "If you leave out the factor $2$, you get $3 \\cdot 4^2 = 48$.",
+            "hint": "What does the factor $2$ do to every slope of $x^3$?"
           }
         },
         {
@@ -509,9 +496,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$24$ is $2 \\cdot 3 \\cdot 4$.",
-            "misconception": "You may have forgotten the square.",
-            "hint": "Which exponent is left on the $x$?"
+            "explanation": "If you forget the square in $x^2$, you get $2 \\cdot 3 \\cdot 4 = 24$.",
+            "hint": "What is $4^2$?"
           }
         },
         {
@@ -521,16 +507,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$32$ is $2 \\cdot 4^2$.",
-            "misconception": "You may have forgotten the $3$ that comes down.",
-            "hint": "What is the derivative of $x^3$?"
+            "explanation": "$32$ is $2 \\cdot 4^2$, without the factor that the exponent gives.",
+            "hint": "What is the derivative of $x^3$ alone?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $4$.",
-        "misconception": "The factor stays, and the rule for powers does the rest.",
-        "hint": "The derivative is $2 \\cdot 3x^2$. Put $4$ in the place of $x$."
+        "explanation": "This is not the slope at $x = 4$.",
+        "hint": "The factor $2$ stays. What is the derivative of $x^3$?"
       },
       "check": {
         "kind": "derivative",
@@ -568,23 +552,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The $2$ stays: $2 \\cdot 3x^2 = 6x^2$. At $4$ this is $6 \\cdot 16 = 96$."
+      "whyCorrect": "The factor $2$ stays, so $f'(x) = 2 \\cdot 3x^2 = 6x^2$. For $x = 4$, this is $6 \\cdot 16 = 96$."
     },
     {
       "id": "step.both",
       "type": "mcq",
-      "prompt": "Which one is the derivative of $-2x^3 + 4$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "What is the derivative of $-2x^3 + 4$?",
       "choices": [
         {
           "id": "kept",
@@ -623,9 +596,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "A number that is added does not change any slope.",
-            "misconception": "You may have kept the $4$.",
-            "hint": "What does the $+ 4$ do to the curve?"
+            "explanation": "The $4$ is still there, but a constant that is added changes no slope.",
+            "hint": "What is the derivative of $-2x^3$ alone?"
           }
         },
         {
@@ -672,9 +644,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-2$ and $3$ are multiplied, not added.",
-            "misconception": "You may have worked out $-2 + 3$.",
-            "hint": "The slope of $x^3$ is $3x^2$. Now take it $-2$ times."
+            "explanation": "If you add $-2$ and $3$ instead of multiplying them, you get $1$, so $1 \\cdot x^2$.",
+            "hint": "What does the factor $-2$ do to every slope of $x^3$?"
           }
         },
         {
@@ -704,8 +675,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "One factor is missing.",
-            "misconception": "You may have forgotten the number that comes down.",
+            "explanation": "The factor $-2$ is there, but the factor that the exponent gives is missing.",
             "hint": "What is the derivative of $x^3$ alone?"
           }
         }
@@ -771,23 +741,12 @@
           }
         }
       },
-      "whyCorrect": "The $4$ disappears. $-2$ stays as a factor, and $x^3$ gives $3x^2$. Together: $-2 \\cdot 3x^2 = -6x^2$."
+      "whyCorrect": "The constant $4$ disappears, and the factor $-2$ stays. The derivative of $x^3$ is $3x^2$, so the result is $-2 \\cdot 3x^2 = -6x^2$."
     },
     {
       "id": "step.pairs",
       "type": "match-pairs",
       "prompt": "Match each function with its derivative.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
       "pairs": [
         {
           "id": "third",
@@ -887,57 +846,44 @@
           "leftPairId": "eight",
           "rightPairId": "line",
           "feedback": {
-            "explanation": "$8$ alone is a level line.",
-            "misconception": "You may have taken the height for the slope.",
-            "hint": "How much does a level line climb?"
+            "explanation": "The graph of $y = 8$ is a horizontal line. $8$ is its height, not its slope.",
+            "hint": "By how much does the constant $8$ change when $x$ grows by $1$?"
           }
         },
         {
           "leftPairId": "line",
           "rightPairId": "four",
           "feedback": {
-            "explanation": "$8x$ is a straight line. Its slope is one number.",
-            "misconception": "You may have looked for the same letters.",
-            "hint": "How much does $8x$ grow when $x$ grows by $1$?"
+            "explanation": "The graph of $y = 8x$ is a straight line, so its slope is the same for every $x$.",
+            "hint": "By how much does $8x$ grow when $x$ grows by $1$?"
           }
         },
         {
           "leftPairId": "third",
           "rightPairId": "four",
           "feedback": {
-            "explanation": "Here the slope of $x^3$ is divided by $3$.",
-            "misconception": "You may have looked for any answer with an $x$.",
-            "hint": "What is one third of $3x^2$?"
+            "explanation": "The derivative of $x^3$ is $3x^2$, so the derivative of $\\frac{x^3}{3}$ is one third of this.",
+            "hint": "Which exponent does $x$ have in the derivative?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That does not fit.",
-        "misconception": "Look at one function at a time.",
-        "hint": "A factor stays. A number that is added disappears."
+        "explanation": "These two do not belong together.",
+        "hint": "A factor stays, and a constant that is added disappears."
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "One third of $3x^2$ is $x^2$. $8$ never changes. $4 \\cdot 2x$ is $8x$, and the $1$ disappears. $8x$ climbs $8$ for each step."
+      "whyCorrect": "One third of $3x^2$ is $x^2$. The constant $8$ has the derivative $0$. For $4x^2 + 1$, the derivative is $4 \\cdot 2x = 8x$. The line $y = 8x$ has the slope $8$."
     },
     {
       "id": "step.scaled-loss",
       "type": "story",
-      "prompt": "What a factor does to training",
+      "prompt": "Scaling a loss",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two valley curves with the same lowest place. The dashed one is half as high everywhere.",
+        "altText": "Two axes and two parabolas, for a loss and for half of this loss. Both have their lowest point at the origin. At every other x, the dashed one is half as high as the solid one.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -3,
-          "max": 3
-        },
-        "y": {
-          "min": 0,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -977,28 +923,26 @@
             },
             "label": "half of the loss"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 10
+        }
       },
       "body": [
-        "Multiply a loss by $10$, and all its slopes are $10$ times as large. Its lowest place stays where it is.",
-        "Papers often write one half in front of a squared error. The slope of $\\frac{x^2}{2}$ is $x$, without a $2$. That is only for shorter formulas."
+        "The picture shows a loss and half of it. With the factor $\\frac{1}{2}$, all slopes are half as large, but the lowest point stays at the same $x$. With the factor $10$, all slopes are $10$ times as large.",
+        "Papers often write $\\frac{1}{2}$ in front of a squared error, because the derivative of $\\frac{x^2}{2}$ is $x$, without the $2$."
       ]
     },
     {
       "id": "step.new-loss",
       "type": "fill-number",
-      "prompt": "At the present weight, a loss has the slope $20$. A program uses a new loss: $\\frac{3}{4}$ of the old one, plus $1$. What is the slope of the new loss?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "At the current weight, a loss has the slope $20$. A program uses a new loss: $\\frac{3}{4}$ of the old one, plus $1$. What is the slope of the new loss?",
       "answer": {
         "op": "rat",
         "num": 15,
@@ -1012,9 +956,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The $1$ is still in your result.",
-            "misconception": "You may have added the $1$ to the slope.",
-            "hint": "What does adding a fixed number do to a slope?"
+            "explanation": "If you add the $1$ to the slope, you get $16$.",
+            "hint": "What does a constant that is added do to a slope?"
           }
         },
         {
@@ -1024,9 +967,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The factor $\\frac{3}{4}$ makes every climb smaller. So the slope gets smaller too.",
-            "misconception": "You may have thought that a factor changes nothing.",
-            "hint": "How large is $\\frac{3}{4}$ of the old slope?"
+            "explanation": "$20$ is the slope of the old loss.",
+            "hint": "What does the factor $\\frac{3}{4}$ do to every slope?"
           }
         },
         {
@@ -1036,16 +978,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is one quarter of $20$.",
-            "misconception": "You may have forgotten the $3$.",
-            "hint": "Three quarters: how many quarters are that?"
+            "explanation": "$5$ is only one quarter of $20$.",
+            "hint": "How many quarters does the new loss use?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope of the new loss.",
-        "misconception": "Two things were changed. Which of them matters for the slope?",
-        "hint": "Only the factor counts. What is $\\frac{3}{4}$ of $20$?"
+        "explanation": "This is not the slope of the new loss.",
+        "hint": "Which of the two changes the slope, the factor or the $1$ that is added?"
       },
       "check": {
         "kind": "numeric",
@@ -1070,7 +1010,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The factor also multiplies the slope: $\\frac{3}{4} \\cdot 20 = 15$. The $1$ moves the loss up and changes no slope."
+      "whyCorrect": "The factor also multiplies the slope, so it is $\\frac{3}{4} \\cdot 20 = 15$. The $1$ only moves the loss up and changes no slope."
     }
   ]
 }

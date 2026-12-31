@@ -6,7 +6,7 @@ import { Icon } from './Icon.tsx';
 import { Pieces } from './Pieces.tsx';
 import { SaveNotice } from './SaveNotice.tsx';
 
-/** The bar above a lesson, a review or the placement test: close, how far, and storage problems. */
+/** The bar above a lesson, a review or the placement test: close and how far, and below it storage problems. */
 export function PlayerHeader(props: {
   readonly closeLabel: string;
   /** Today, unless it says otherwise. */
@@ -18,26 +18,29 @@ export function PlayerHeader(props: {
   readonly children?: JSX.Element;
 }) {
   return (
-    <header class={['sticky top-0 z-10 pt-[env(safe-area-inset-top)]', { 'player-head bg-ground': props.share < 1 }]}>
-      <div class="flex h-16 items-center gap-3 px-3">
-        <a href={props.closeTo ?? links.home} class={['icon-button', { 'bg-ground': props.share === 1 }]} aria-label={props.closeLabel}>
-          <Icon name="close" />
-        </a>
-        <Show
-          when={props.pieces}
-          fallback={
-            <Show when={props.share < 1}>
-              <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
-                <div class="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${props.share * 100}%` }} />
-              </div>
-            </Show>
-          }
-        >
-          {pieces => <Pieces lessonId={pieces().lessonId} total={pieces().total} lit={pieces().lit} isRight={pieces().isRight} />}
-        </Show>
-        {props.children}
-      </div>
+    <>
+      <header class={['sticky top-0 z-10 pt-[env(safe-area-inset-top)]', { 'player-head bg-ground': props.share < 1 }]}>
+        <div class="player-bar flex h-16 items-center gap-3 px-3">
+          <a href={props.closeTo ?? links.home} class={['icon-button', { 'bg-ground': props.share === 1 }]} aria-label={props.closeLabel}>
+            <Icon name="close" />
+          </a>
+          <Show
+            when={props.pieces}
+            fallback={
+              <Show when={props.share < 1}>
+                <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+                  <div class="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${props.share * 100}%` }} />
+                </div>
+              </Show>
+            }
+          >
+            {pieces => <Pieces lessonId={pieces().lessonId} total={pieces().total} lit={pieces().lit} isRight={pieces().isRight} />}
+          </Show>
+          {props.children}
+        </div>
+      </header>
+      {/* Not in the bar: it would cover the question that stays below it. */}
       <SaveNotice />
-    </header>
+    </>
   );
 }

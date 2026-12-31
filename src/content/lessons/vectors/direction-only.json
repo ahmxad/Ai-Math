@@ -3,8 +3,8 @@
   "unitId": "unit.vectors",
   "nodeId": "node.direction-only",
   "metadata": {
-    "title": "Only the direction",
-    "summary": "A score that does not care how long the arrows are.",
+    "title": "Cosine similarity",
+    "summary": "The cosine similarity compares the directions of two arrows, whatever their lengths are.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.direction-only-1",
-      "statement": "Work out the cosine of two vectors"
+      "statement": "Calculate the cosine of two vectors"
     },
     {
       "id": "objective.direction-only-2",
-      "statement": "Say what $1$, $0$ and $-1$ mean"
+      "statement": "Explain what the cosines $1$, $0$ and $-1$ mean"
     },
     {
       "id": "objective.direction-only-3",
-      "statement": "Say why search tools compare directions"
+      "statement": "Explain why search tools compare directions"
     }
   ],
   "introducesSymbolId": "symbol.cos",
@@ -40,8 +40,8 @@
   "aiApplications": [
     {
       "title": "Search by meaning",
-      "explanation": "A search tool can find a text that shares no word with your question. It compares the directions of their lists, often with the cosine.",
-      "example": "You search for “cheap flights”. A page about “low-cost plane tickets” can be found, because the two lists point almost the same way."
+      "explanation": "A search tool can find a text that shares no word with your question. It compares the directions of their vectors, often with the cosine similarity.",
+      "example": "If you search for “cheap flights”, it can find a page about “low-cost plane tickets”, because the two vectors have almost the same direction."
     }
   ],
   "bookSectionIds": [
@@ -295,10 +295,10 @@
     {
       "id": "step.unfair",
       "type": "story",
-      "prompt": "An unfair score",
+      "prompt": "Directions without lengths",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows from zero. u goes 1 right and 1 up. a goes 2 right and 2 up, in the same direction. b goes 5 right.",
+        "altText": "Three arrows from the origin. The arrow u goes 1 step right and 1 up. The arrow a goes 2 steps right and 2 up, in the same direction as u. The arrow b goes 5 steps right.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -327,17 +327,17 @@
         ]
       },
       "body": [
-        "Remember: $a$ points exactly the same way as $u$. But $u \\cdot b$ is $5$, and $u \\cdot a$ is only $4$. The long arrow wins.",
-        "Often we want to compare only the directions. Then the lengths must go."
+        "The arrow $a$ has the same direction as $u$, but the longer arrow $b$ has the higher dot product: $u \\cdot a = 4$ and $u \\cdot b = 5$.",
+        "Often only the direction should count, because the vector of a long text can have a larger norm than that of a short text about the same topic. So we need a score that does not depend on the lengths."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "Divide by both lengths",
+      "prompt": "Cosine similarity",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero. u goes 3 right and 4 up. v goes 4 right and 3 up.",
+        "altText": "Two arrows from the origin. The arrow u goes 3 steps right and 4 up. The arrow v goes 4 steps right and 3 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -361,19 +361,19 @@
         ]
       },
       "body": [
-        "Take the dot product. Then divide it by the length of $u$ times the length of $v$. The result is called the cosine, or cosine similarity.",
-        "Read it aloud: the cosine of u and v. If you know cos from school: it is the same, for the angle between the arrows. If not, you need no more than this formula.",
-        "Neither vector may have the length $0$, because you cannot divide by zero."
+        "Divide the dot product by the product of the two norms. This removes the effect of the lengths. The result is called the **cosine similarity** of $u$ and $v$, or their cosine. Read it aloud: the cosine of u and v.",
+        "If you know the cosine from school: it is the same one, for the angle between the two arrows. If not, you need only this formula.",
+        "Neither norm may be $0$, because you cannot divide by zero."
       ],
       "latex": "\\cos(u, v) = \\frac{u \\cdot v}{\\lVert u \\rVert \\, \\lVert v \\rVert}"
     },
     {
       "id": "step.worked",
       "type": "story",
-      "prompt": "One example, line by line",
+      "prompt": "An example with numbers",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero. u goes 3 right and 4 up. v goes 4 right and 3 up.",
+        "altText": "Two arrows from the origin. The arrow 3, 4 goes 3 steps right and 4 up. The arrow 4, 3 goes 4 steps right and 3 up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -397,9 +397,9 @@
         ]
       },
       "body": [
-        "First the dot product: $12 + 12$ is $24$.",
-        "Then the lengths. Both are $5$, because $9 + 16$ is $25$.",
-        "Now divide $24$ by $5 \\cdot 5$. As hundredths, $\\frac{24}{25}$ is $\\frac{96}{100}$, so $0.96$. The two arrows point almost the same way."
+        "The dot product is $12 + 12 = 24$. Both norms are $5$, because $9 + 16 = 25$.",
+        "So divide $24$ by $5 \\cdot 5 = 25$. As a decimal, $\\frac{24}{25}$ is $\\frac{96}{100} = 0.96$.",
+        "This is almost $1$, the cosine of two arrows with exactly the same direction."
       ],
       "latex": "\\frac{24}{5 \\cdot 5} = 0.96"
     },
@@ -409,7 +409,7 @@
       "prompt": "Let $u = [3, 4]$ and $v = [-3, 4]$. What is $\\cos(u, v)$?",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero. u goes 3 right and 4 up. v goes 3 left and 4 up.",
+        "altText": "Two arrows from the origin. The arrow u goes 3 steps right and 4 up. The arrow v goes 3 steps left and 4 up.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -445,9 +445,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is the dot product.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Which two lengths do you divide by?"
+            "explanation": "$7$ is the dot product, before you divide by the norms.",
+            "hint": "What is the norm of $u$?"
           }
         },
         {
@@ -457,9 +456,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$1.4$ is $7$ divided by $5$.",
-            "misconception": "You may have divided by one length only.",
-            "hint": "How long is $v$?"
+            "explanation": "If you divide by only one norm, you get $\\frac{7}{5} = 1.4$.",
+            "hint": "What is the norm of $v$?"
           }
         },
         {
@@ -469,9 +467,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.7$ is $7$ divided by $5 + 5$.",
-            "misconception": "You may have added the lengths.",
-            "hint": "The two lengths are multiplied."
+            "explanation": "If you add the two norms, you get $\\frac{7}{10} = 0.7$.",
+            "hint": "What does the formula do with the two norms?"
           }
         },
         {
@@ -481,16 +478,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That would mean exactly the same direction.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-3$, you get $\\frac{25}{25} = 1$. But the two arrows have different directions.",
             "hint": "What is $3 \\cdot (-3)$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the cosine.",
-        "misconception": "You need three numbers: the dot product and two lengths.",
-        "hint": "The dot product is $3 \\cdot (-3) + 4 \\cdot 4$. How long are $u$ and $v$?"
+        "explanation": "This is not the cosine of $u$ and $v$.",
+        "hint": "Begin with the dot product. What is $3 \\cdot (-3) + 4 \\cdot 4$?"
       },
       "check": {
         "kind": "numeric",
@@ -611,15 +606,15 @@
           "den": 25
         }
       },
-      "whyCorrect": "The dot product is $-9 + 16$, so $7$. Both lengths are $5$. And $\\frac{7}{25}$ is $0.28$."
+      "whyCorrect": "The dot product is $-9 + 16 = 7$, and both norms are $5$. So the cosine is $\\frac{7}{25} = 0.28$."
     },
     {
       "id": "step.range",
       "type": "story",
-      "prompt": "Always from $-1$ to $1$",
+      "prompt": "Values from $-1$ to $1$",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 1 to 1. Three places have names: minus 1 is opposite, 0 is square corner, 1 is same direction.",
+        "altText": "A number line from minus 1 to 1. Minus 1 has the label “opposite”, 0 has the label “right angle”, and 1 has the label “same”.",
         "interactive": false,
         "range": {
           "min": -1,
@@ -633,7 +628,7 @@
           },
           {
             "value": 0,
-            "label": "square corner"
+            "label": "right angle"
           },
           {
             "value": 1,
@@ -642,31 +637,15 @@
         ]
       },
       "body": [
-        "The cosine never leaves the numbers from $-1$ to $1$, however long the arrows are.",
-        "$1$ means exactly the same direction. $0$ means a square corner. $-1$ means exactly the opposite direction.",
-        "So you can compare any two scores fairly."
+        "However long two vectors are, their cosine is always between $-1$ and $1$.",
+        "It is $1$ for exactly the same direction, $0$ for a right angle, and $-1$ for exactly opposite directions.",
+        "So you can compare the cosines of vectors with very different lengths."
       ]
     },
     {
       "id": "step.values",
       "type": "match-pairs",
-      "prompt": "Let $u = [6, 8]$, with the length $10$. Match each vector with its cosine to $u$.",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "A list u with the numbers 6 and 8.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "$u$",
-            "rows": [
-              [
-                6,
-                8
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "The vector $u = [6, 8]$ has the norm $10$. Match each vector with the cosine of $u$ and this vector.",
       "pairs": [
         {
           "id": "short",
@@ -926,56 +905,51 @@
           "leftPairId": "near",
           "rightPairId": "short",
           "feedback": {
-            "explanation": "$[0, 20]$ goes straight up. $u$ also goes to the right.",
-            "misconception": "You may have looked only at the dot product. It is the largest one.",
-            "hint": "Divide $160$ by both lengths."
+            "explanation": "$[0, 20]$ goes straight up, but $u$ also goes to the right. So the directions are not the same.",
+            "hint": "The dot product is $160$. What is the norm of $[0, 20]$?"
           }
         },
         {
           "leftPairId": "short",
           "rightPairId": "near",
           "feedback": {
-            "explanation": "$[3, 4]$ is half of $u$, so it has exactly the same direction.",
-            "misconception": "You may have thought that a shorter arrow fits less.",
-            "hint": "Divide $50$ by $10 \\cdot 5$."
+            "explanation": "$[3, 4]$ is half of $u$. It is shorter, but it has exactly the same direction.",
+            "hint": "Which cosine belongs to the same direction?"
           }
         },
         {
           "leftPairId": "corner",
           "rightPairId": "turned",
           "feedback": {
-            "explanation": "$-24 + 24$ is $0$.",
-            "misconception": "You may have looked only at the minus sign.",
-            "hint": "What is $0$ divided by both lengths?"
+            "explanation": "The dot product with $[-4, 3]$ is $-24 + 24 = 0$.",
+            "hint": "What is $0$ divided by the two norms?"
           }
         },
         {
           "leftPairId": "turned",
           "rightPairId": "corner",
           "feedback": {
-            "explanation": "$-36 - 64$ is $-100$, not $0$.",
-            "misconception": "You may have thought that opposite arrows cancel.",
-            "hint": "Does this arrow meet $u$ in a square corner?"
+            "explanation": "The dot product with $[-6, -8]$ is $-36 - 64 = -100$, not $0$.",
+            "hint": "By which scalar do you multiply $u$ to get this vector?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This vector has another cosine.",
-        "misconception": "The dot product alone is not enough, unless it is $0$.",
-        "hint": "Is it a number times $u$? If not, divide the dot product by both lengths."
+        "explanation": "At least one vector has another cosine.",
+        "hint": "Which vectors are a scalar times $u$? For the others, calculate the dot product."
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "$[3, 4]$ is half of $u$, and $[-6, -8]$ is $u$ turned around. With $[-4, 3]$ the dot product is $0$. For $[0, 20]$ it is $160$, and $160$ divided by $10 \\cdot 20$ is $0.8$."
+      "whyCorrect": "$[3, 4]$ has the same direction as $u$, and $[-6, -8]$ the opposite one. With $[-4, 3]$, the dot product is $0$. With $[0, 20]$, it is $160$, and $\\frac{160}{10 \\cdot 20} = 0.8$."
     },
     {
       "id": "step.scale",
       "type": "story",
-      "prompt": "Stretching changes nothing",
+      "prompt": "The cosine of a scaled vector",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows from zero. u goes 3 right and 1 up. v goes 1 right and 2 up. 2v goes 2 right and 4 up, in the same direction as v.",
+        "altText": "Three arrows from the origin. The arrow u goes 3 steps right and 1 up. The arrow v goes 1 step right and 2 up. The arrow 2v goes 2 steps right and 4 up, in the same direction as v.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -1004,27 +978,15 @@
         ]
       },
       "body": [
-        "Double $v$. The dot product doubles, and so does the length. When you divide, the two cancel each other. The cosine stays the same.",
-        "This holds for every number above zero.",
-        "A number below zero turns the arrow around. Then the cosine changes its sign."
+        "The vector $2v$ is twice as long as $v$. Its dot product with $u$ also doubles, from $5$ to $10$. The norm below the fraction bar doubles too, so the cosine stays the same.",
+        "This is true for every scalar above zero. A negative scalar turns the arrow around, so the cosine changes its sign."
       ],
       "latex": "\\cos(u, 2v) = \\cos(u, v)"
     },
     {
       "id": "step.both-turned",
       "type": "mcq",
-      "prompt": "The cosine of $u$ and $v$ is $0.3$. Which of these is $0.3$ too?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 1 to 1, with a number at each half step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -1,
-          "max": 1
-        },
-        "tick": 0.5,
-        "marks": []
-      },
+      "prompt": "The cosine of $u$ and $v$ is $0.3$. Which of these is also $0.3$?",
       "choices": [
         {
           "id": "first",
@@ -1036,9 +998,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here only $u$ was turned around. So the cosine changes its sign.",
-            "misconception": "You may have thought that no number changes the cosine.",
-            "hint": "What does $-2$ do to the arrow $u$?"
+            "explanation": "$-2u$ goes in the opposite direction of $u$, but $5v$ keeps the direction of $v$. So this cosine is $-0.3$.",
+            "hint": "How many arrows must turn around, so that the angle stays the same?"
           }
         },
         {
@@ -1051,9 +1012,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here only $v$ was turned around. So the cosine changes its sign.",
-            "misconception": "You may have looked for the smallest change.",
-            "hint": "Do the two arrows still point roughly the same way?"
+            "explanation": "$-v$ goes in the opposite direction of $v$, and $u$ stays as it is. So this cosine is $-0.3$.",
+            "hint": "How many arrows must turn around, so that the angle stays the same?"
           }
         },
         {
@@ -1076,9 +1036,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The cosine itself is $0.3$ here. But a minus sign stands in front of it.",
-            "misconception": "You may have overlooked the first minus sign.",
-            "hint": "What does the minus sign in front do to $0.3$?"
+            "explanation": "Both arrows turn around, so the cosine itself is $0.3$. But the minus sign in front makes it $-0.3$.",
+            "hint": "Look at the sign in front of $\\cos$ in the other expressions."
           }
         }
       ],
@@ -1113,15 +1072,15 @@
           }
         }
       },
-      "whyCorrect": "The lengths do not matter. In $\\cos(-4u, -v)$ both arrows turn around. So the space between them is the same as before."
+      "whyCorrect": "In $\\cos(-4u, -v)$, both arrows turn around, so the angle between them stays the same. The factor $4$ changes only a length."
     },
     {
       "id": "step.search",
       "type": "story",
-      "prompt": "Search by meaning",
+      "prompt": "Comparing a question with texts",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists. The question is 3, 4. Text A is 0, 10. Text B is 4, 3.",
+        "altText": "Three vectors, one below the other. The question is 3, 4. Text A is 0, 10. Text B is 4, 3.",
         "interactive": false,
         "matrices": [
           {
@@ -1154,35 +1113,19 @@
         ]
       },
       "body": [
-        "Many search tools turn your question into a list of numbers, and every text too. Then they compare the directions with the cosine.",
-        "Why not the plain dot product? Here text A gets $40$ and text B only $24$. Text A wins only because its arrow is so long.",
-        "The cosine of text A is $0.8$, and the one of text B is $0.96$. So text B fits better. The lists are made up."
+        "Many search tools turn your question and every text into vectors, and compare their directions with the cosine.",
+        "Text A has the higher dot product, $40$, and text B has only $24$. But this is only because the vector of text A is longer.",
+        "The cosine is $\\frac{40}{5 \\cdot 10} = 0.8$ for text A and $\\frac{24}{5 \\cdot 5} = 0.96$ for text B, so text B fits better. The numbers are made up."
       ]
     },
     {
       "id": "step.best-text",
       "type": "mcq",
-      "prompt": "The question is $[3, 4]$, with the length $5$. Which text has the highest cosine to the question?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "One list with two entries: 3, 4.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "question",
-            "rows": [
-              [
-                3,
-                4
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "The question $[3, 4]$ has the norm $5$. Which text has the highest cosine with the question?",
       "choices": [
         {
           "id": "short",
-          "label": "$[5, 0]$, length $5$",
+          "label": "$[5, 0]$, norm $5$",
           "value": {
             "op": "div",
             "left": {
@@ -1238,14 +1181,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$15$ divided by $5 \\cdot 5$ is $0.6$.",
-            "misconception": "You may have picked the text with the same length.",
-            "hint": "The cosine compares directions. Is there a text with more than $0.6$?"
+            "explanation": "The cosine is $\\frac{15}{5 \\cdot 5} = 0.6$, and another text has a higher one.",
+            "hint": "Which arrows go to the right and also up, as the question does?"
           }
         },
         {
           "id": "minus",
-          "label": "$[-5, 12]$, length $13$",
+          "label": "$[-5, 12]$, norm $13$",
           "value": {
             "op": "div",
             "left": {
@@ -1301,14 +1243,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-15 + 48$ is $33$. Divided by $5 \\cdot 13$ this is about $0.51$.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "What is $3 \\cdot (-5)$?"
+            "explanation": "The dot product is $-15 + 48 = 33$, so the cosine is $\\frac{33}{5 \\cdot 13}$, about $0.51$.",
+            "hint": "Which arrows go to the right and also up, as the question does?"
           }
         },
         {
           "id": "right",
-          "label": "$[5, 12]$, length $13$",
+          "label": "$[5, 12]$, norm $13$",
           "value": {
             "op": "div",
             "left": {
@@ -1366,7 +1307,7 @@
         },
         {
           "id": "long",
-          "label": "$[24, 7]$, length $25$",
+          "label": "$[24, 7]$, norm $25$",
           "value": {
             "op": "div",
             "left": {
@@ -1422,9 +1363,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$100$ divided by $5 \\cdot 25$ is $0.8$.",
-            "misconception": "You may have picked the highest dot product.",
-            "hint": "This arrow is very long. Divide by its length."
+            "explanation": "This text has the highest dot product, $72 + 28 = 100$. But the cosine is only $\\frac{100}{5 \\cdot 25} = 0.8$.",
+            "hint": "Calculate the cosines of the other texts too."
           }
         }
       ],
@@ -1664,7 +1604,7 @@
           }
         }
       },
-      "whyCorrect": "$63$ divided by $5 \\cdot 13$ is almost a whole, about $0.97$. The list $[24, 7]$ has a higher dot product, $100$, but its cosine is only $0.8$."
+      "whyCorrect": "The dot product is $15 + 48 = 63$, so the cosine is $\\frac{63}{5 \\cdot 13}$, about $0.97$. The vector $[24, 7]$ has a higher dot product, $100$, but its cosine is only $0.8$."
     }
   ]
 }

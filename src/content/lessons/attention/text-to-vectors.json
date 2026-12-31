@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.text-to-vectors",
   "metadata": {
-    "title": "A vector for each token",
-    "summary": "A table gives each token its own list of numbers.",
+    "title": "Embeddings",
+    "summary": "A model replaces each token by a vector, its embedding, because it can calculate with vectors.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.text-to-vectors-1",
-      "statement": "Find the vector of a token in a table"
+      "statement": "Compare the embeddings of two tokens, entry by entry"
     },
     {
       "id": "objective.text-to-vectors-2",
-      "statement": "Say what $d$ means"
+      "statement": "Use the dimension $d$ to count the numbers in the embedding matrix"
     },
     {
       "id": "objective.text-to-vectors-3",
-      "statement": "Turn a short text into a table with one row for each token"
+      "statement": "Write a short text as a matrix with one row for each token, and find its shape"
     }
   ],
   "introducesSymbolId": "symbol.width",
@@ -36,9 +36,9 @@
   ],
   "aiApplications": [
     {
-      "title": "The input of a language model",
-      "explanation": "Before anything else happens, each token is replaced by its vector. From then on the model calculates with vectors, and no longer with token numbers.",
-      "example": "The small version of the model GPT-2 has $50\\,257$ tokens and $d = 768$. Its table alone has about $39$ million numbers."
+      "title": "The first step of a language model",
+      "explanation": "A language model first replaces each token by its embedding. From then on, it calculates with vectors, and the token numbers are no longer needed.",
+      "example": "The smallest version of GPT-2 has $50\\,257$ tokens and $d = 768$. So its embedding matrix alone holds about $39$ million numbers."
     }
   ],
   "bookSectionIds": [
@@ -48,10 +48,10 @@
     {
       "id": "step.embedding",
       "type": "story",
-      "prompt": "From a number to a list",
+      "prompt": "A vector for each token",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix, with one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -65,17 +65,17 @@
         ]
       },
       "body": [
-        "A token number says nothing about the token. So the model gives each token its own list of numbers, a vector. This vector is called the embedding of the token.",
-        "All embeddings stand in one table, with one row for each token of the vocabulary."
+        "A token number only says which token it is. To calculate with a token, a model needs numbers that describe it. So each token has its own vector, which is called its **embedding**.",
+        "All embeddings are the rows of one matrix, the embedding matrix. In the picture, its name is “E”. It has one row for each token of the vocabulary: the embedding of “Mia” is $[2, 0, 1, 0]$."
       ]
     },
     {
       "id": "step.meaning",
       "type": "story",
-      "prompt": "What the four places mean here",
+      "prompt": "What the entries mean here",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix, with one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -89,18 +89,18 @@
         ]
       },
       "body": [
-        "In our model the job of each place was chosen, not learned. The first one says “I am a name”. The second one says “I am a verb”.",
-        "The third one says which of the two: $1$ for Mia and calls, $-1$ for Tom and helps. The fourth one is for the end of a sentence.",
-        "In a trained model nobody chooses this. Mostly you cannot say what one place means."
+        "In our model, the meaning of each entry was chosen. A $2$ as the first entry means “name”, as the second “verb”, and as the fourth “end of the sentence”.",
+        "The third entry tells two tokens of the same kind apart: $1$ for “Mia” and “calls”, and $-1$ for “Tom” and “helps”.",
+        "In a trained model, nobody chooses this, and a single entry usually has no clear meaning."
       ]
     },
     {
       "id": "step.differ",
       "type": "mcq",
-      "prompt": "At which place are the vectors of “Mia” and “helps” the same?",
+      "prompt": "Which entry is the same in the embeddings of “Mia” and “helps”?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix, with one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -116,37 +116,34 @@
       "choices": [
         {
           "id": "first",
-          "label": "only at the first place",
+          "label": "Only the first one",
           "correct": false,
           "feedback": {
-            "explanation": "There “Mia” has $2$, and “helps” has $0$.",
-            "misconception": "You may have looked at the two names.",
-            "hint": "Compare the two rows, place by place."
+            "explanation": "The first entry is $2$ for “Mia” and $0$ for “helps”.",
+            "hint": "Compare the next entries in the same way."
           }
         },
         {
           "id": "third",
-          "label": "only at the third place",
+          "label": "Only the third one",
           "correct": false,
           "feedback": {
-            "explanation": "There “Mia” has $1$, and “helps” has $-1$.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "Compare the two rows, place by place."
+            "explanation": "The third entry is $1$ for “Mia” and $-1$ for “helps”.",
+            "hint": "Compare the other entries, and look at the signs too."
           }
         },
         {
           "id": "right",
-          "label": "only at the fourth place",
+          "label": "Only the fourth one",
           "correct": true
         },
         {
           "id": "none",
-          "label": "at no place",
+          "label": "None of them",
           "correct": false,
           "feedback": {
-            "explanation": "One place is the same.",
-            "misconception": "You may have thought that different tokens share nothing.",
-            "hint": "Compare the two rows, place by place."
+            "explanation": "The two tokens are different, but one of their entries is the same.",
+            "hint": "Compare the two rows, entry by entry."
           }
         }
       ],
@@ -154,15 +151,15 @@
         "kind": "conceptual",
         "rationale": "The entries are compared, and nothing is calculated."
       },
-      "whyCorrect": "Both have $0$ at the fourth place, because neither is a full stop. At all other places they are different."
+      "whyCorrect": "The fourth entry is $0$ for both, because neither of them is a full stop. The other entries are different."
     },
     {
       "id": "step.width",
       "type": "story",
-      "prompt": "How long is each list?",
+      "prompt": "The dimension $d$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix, with one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -176,8 +173,8 @@
         ]
       },
       "body": [
-        "The letter $d$ stands for the number of entries in each vector. Here $d$ is $4$.",
-        "All tokens get lists of the same length. So the table has $5$ rows and $4$ columns.",
+        "Every embedding of our model has $4$ entries. Papers use the letter $d$ for this number, the dimension of the vectors.",
+        "It is the same for all tokens, so our embedding matrix has $5$ rows and $d = 4$ columns.",
         "Read it aloud: d equals four."
       ],
       "latex": "d = 4"
@@ -185,18 +182,7 @@
     {
       "id": "step.table-size",
       "type": "fill-number",
-      "prompt": "A model has $1000$ tokens in its vocabulary, and $d = 8$. It reads a text of $20$ tokens. How many numbers does its table of embeddings hold?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10000, with a number at every two thousandth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10000
-        },
-        "tick": 2000,
-        "marks": []
-      },
+      "prompt": "A model has $1000$ tokens in its vocabulary, and $d = 8$. It reads a text of $20$ tokens. How many numbers are in its embedding matrix?",
       "answer": {
         "op": "rat",
         "num": 8000,
@@ -210,9 +196,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$160$ is $20 \\cdot 8$, the vectors of this text.",
-            "misconception": "You may have counted only the tokens of the text.",
-            "hint": "The table has a row for each token of the vocabulary."
+            "explanation": "$160$ is $20 \\cdot 8$, the number of entries for the tokens of this text.",
+            "hint": "Which tokens have a row in the embedding matrix?"
           }
         },
         {
@@ -222,9 +207,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1008$ is $1000 + 8$.",
-            "misconception": "You may have added rows and columns.",
-            "hint": "Each token has $8$ numbers of its own."
+            "explanation": "$1008$ is $1000 + 8$, the number of rows plus the number of columns.",
+            "hint": "Each row holds $8$ numbers. How many are in two rows?"
           }
         },
         {
@@ -235,15 +219,13 @@
           },
           "feedback": {
             "explanation": "$1000$ is the number of rows.",
-            "misconception": "You may have counted one number for each token.",
-            "hint": "How many numbers stand in each row?"
+            "hint": "How many numbers are in each row?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not how many numbers the table holds.",
-        "misconception": "The table has one row for each token of the vocabulary.",
-        "hint": "Rows times columns: how many of each are there?"
+        "explanation": "This is not how many numbers the embedding matrix holds.",
+        "hint": "How many rows does this matrix have, and how many columns?"
       },
       "check": {
         "kind": "numeric",
@@ -268,15 +250,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "There are $1000$ rows with $8$ numbers each. $1000 \\cdot 8$ is $8000$. The length of the text does not matter."
+      "whyCorrect": "Each of the $1000$ tokens has a row with $8$ numbers, so there are $1000 \\cdot 8 = 8000$. The length of the text does not matter."
     },
     {
       "id": "step.look-up",
       "type": "story",
-      "prompt": "A text becomes a table",
+      "prompt": "The matrix of a text",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The vectors of the tokens. Mia: 2, 0, 1, 0. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 0.",
+        "altText": "Two matrices. The embedding matrix, with one row for each token of the vocabulary. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2. The matrix of the text “Mia calls Tom”. Mia: 2, 0, 1, 0. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 0.",
         "interactive": false,
         "texts": [
           [
@@ -286,21 +268,22 @@
           ]
         ],
         "tables": [
+          "E",
           "tokens"
         ]
       },
       "body": [
-        "For each token of the text, the model takes the row of this token. It writes the rows below each other, in the order of the text.",
-        "So a text with $3$ tokens becomes a table with $3$ rows and $d$ columns. Nothing is calculated, the rows are only looked up."
+        "The model reads “Mia calls Tom”. For each token, it takes the row of this token from the embedding matrix “E”. These rows, in the order of the text, are the matrix “tokens” in the picture.",
+        "So $3$ tokens become a matrix with $3$ rows and $d$ columns. Nothing is calculated here: the rows are only looked up."
       ]
     },
     {
       "id": "step.two-tokens",
       "type": "mcq",
-      "prompt": "Which table belongs to the text “helps Mia”?",
+      "prompt": "Which matrix belongs to the text “helps Mia”?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix, with one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -319,8 +302,7 @@
           "label": "$\\begin{bmatrix} 2 & 0 & 1 & 0 \\\\ 0 & 2 & -1 & 0 \\end{bmatrix}$",
           "correct": false,
           "feedback": {
-            "explanation": "These are the right rows in the wrong order.",
-            "misconception": "You may have written the name first.",
+            "explanation": "This is the matrix of “Mia helps”. The rows are right, but not their order.",
             "hint": "Which token comes first in the text?"
           }
         },
@@ -329,8 +311,7 @@
           "label": "$\\begin{bmatrix} 0 & 2 & 1 & 0 \\\\ 2 & 0 & 1 & 0 \\end{bmatrix}$",
           "correct": false,
           "feedback": {
-            "explanation": "The first row belongs to “calls”.",
-            "misconception": "You may have looked at the row above.",
+            "explanation": "This is the matrix of “calls Mia”, because $[0, 2, 1, 0]$ belongs to “calls”.",
             "hint": "What is the third entry of “helps”?"
           }
         },
@@ -344,8 +325,7 @@
           "label": "$\\begin{bmatrix} 0 & 2 & -1 & 0 \\\\ 2 & 0 & -1 & 0 \\end{bmatrix}$",
           "correct": false,
           "feedback": {
-            "explanation": "The second row belongs to “Tom”.",
-            "misconception": "You may have mixed up the two names.",
+            "explanation": "This is the matrix of “helps Tom”, because $[2, 0, -1, 0]$ belongs to “Tom”.",
             "hint": "What is the third entry of “Mia”?"
           }
         }
@@ -354,27 +334,12 @@
         "kind": "conceptual",
         "rationale": "The rows are looked up in the table. Nothing is calculated."
       },
-      "whyCorrect": "“helps” is $[0, 2, -1, 0]$ and comes first. “Mia” is $[2, 0, 1, 0]$ and comes second."
+      "whyCorrect": "“helps” comes first in the text, so its embedding $[0, 2, -1, 0]$ is the first row. The second row is $[2, 0, 1, 0]$, the embedding of “Mia”."
     },
     {
       "id": "step.shape",
       "type": "mcq",
-      "prompt": "A model has $100$ tokens in its vocabulary and $d = 16$. It reads a text with $6$ tokens. Which shape does the table of this text have?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "E"
-        ]
-      },
+      "prompt": "A model has $100$ tokens in its vocabulary, and $d = 16$. It reads a text with $6$ tokens. What is the shape of the matrix of this text?",
       "choices": [
         {
           "id": "vocabulary",
@@ -405,9 +370,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the table with all embeddings.",
-            "misconception": "You may have taken the whole vocabulary.",
-            "hint": "How many rows are taken out of it for this text?"
+            "explanation": "$100 \\times 16$ is the shape of the whole embedding matrix.",
+            "hint": "How many of its rows does the model take for this text?"
           }
         },
         {
@@ -468,9 +432,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then each token would be a column.",
-            "misconception": "You may have written the columns first.",
-            "hint": "In a shape, what comes first: rows or columns?"
+            "explanation": "Here the rows and the columns are swapped.",
+            "hint": "What does one row of this matrix belong to?"
           }
         },
         {
@@ -502,9 +465,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then each token would have $100$ entries.",
-            "misconception": "You may have used the size of the vocabulary as the length of a vector.",
-            "hint": "Which letter says how long each vector is?"
+            "explanation": "With this shape, each token would have $100$ entries. But $100$ is the size of the vocabulary.",
+            "hint": "Which letter says how many entries each embedding has?"
           }
         }
       ],
@@ -562,15 +524,15 @@
           }
         }
       },
-      "whyCorrect": "There is one row for each of the $6$ tokens, and each row has $d = 16$ entries."
+      "whyCorrect": "There is one row for each of the $6$ tokens in the text, and each row has $d = 16$ entries."
     },
     {
       "id": "step.learned",
       "type": "story",
-      "prompt": "These numbers are weights",
+      "prompt": "Embeddings are parameters",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix, with one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -584,8 +546,8 @@
         ]
       },
       "body": [
-        "The table of embeddings belongs to the weights of the model. In a trained model, training finds these numbers too, like all other weights.",
-        "At first they are random. Then each move of gradient descent changes the rows of the tokens a little."
+        "The numbers in the embedding matrix are parameters of the model, as all weights are.",
+        "In a large model, they are random at first. Then training changes them with gradient descent, together with all other parameters. So nobody has to write a vector for each token. Papers also call such a learned vector a representation."
       ]
     }
   ]

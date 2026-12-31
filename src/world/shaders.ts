@@ -128,7 +128,7 @@ const SOFT = `vec3 soft(sampler2D from,vec2 uv,int lod){ vec2 size=vec2(textureS
 export const SKY_FRAGMENT = `${HEAD}
 uniform sampler2D SKY, LIGHT; uniform vec2 R, U, QUIET; uniform vec3 A, C; uniform vec4 VIEW; uniform float DAY, HEAT; out vec4 o;
 ${SOFT}void main(){ vec2 uv=gl_FragCoord.xy/R, s=(uv*2.-1.)/U; vec2 move=(C.xy-A.xy)/A.z; float zoom=log2(1.9/A.z);
-  vec2 q=s*(.30-.012*zoom)+A.xy*.055+move*.035; q.x+=.02*zoom; vec3 sky=texture(SKY,vec2(.5+q.x,.5-q.y*.667)).rgb;
+  vec2 q=s*(.30-.012*zoom)+A.xy*.055+move*.035; q.x+=.02*zoom; vec2 size=vec2(textureSize(SKY,0)); vec3 sky=texture(SKY,.5+vec2(q.x*size.y/size.x,-q.y)*.667).rgb;
   vec3 light=soft(LIGHT,uv,DAY>.5?1:2), wide=soft(LIGHT,uv,DAY>.5?3:4);
   // Behind the glass the sky is darker, so that unlit pieces can be seen.
   if(DAY<.5){ vec2 e=(uv-vec2(.5,1.-QUIET.x*.52))/vec2(.62,max(.12,QUIET.x*.46)); sky*=1.-(.45+.25*HEAT)*exp(-dot(e,e)*1.1); }

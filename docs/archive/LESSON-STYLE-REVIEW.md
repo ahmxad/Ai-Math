@@ -1,6 +1,6 @@
 # Three lessons, old and new
 
-The explanations and the feedback of three lessons in the style of [WRITING-STYLE.md](WRITING-STYLE.md), next to the text from commit `386d75d`.
+The explanations and the feedback of three lessons in the style of [WRITING-STYLE.md](../WRITING-STYLE.md), next to the text from commit `386d75d`.
 Numbers, answers and the ids from before are the same. Long screens were split: a step without an old text is the second half of the one before it. Rows without a change are left out. No other lesson was changed.
 
 ## Level 0: Steps to the right

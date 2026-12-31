@@ -3,8 +3,8 @@
   "unitId": "unit.papers",
   "nodeId": "node.read-lora",
   "metadata": {
-    "title": "Reading: LoRA",
-    "summary": "A large change from two thin tables.",
+    "title": "Reading LoRA",
+    "summary": "LoRA prepares a large model for a new task by training only a few small matrices that are added to it.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.read-lora-1",
-      "statement": "Read equation (3) of the LoRA paper"
+      "statement": "Read equation (3) of the LoRA paper with the five questions"
     },
     {
       "id": "objective.read-lora-2",
-      "statement": "Count the weights that are trained"
+      "statement": "Count the weights that LoRA trains"
     },
     {
       "id": "objective.read-lora-3",
-      "statement": "Say why the model is unchanged at the start"
+      "statement": "Explain why the model is unchanged at the start"
     }
   ],
   "introducesSymbolId": "symbol.much-less",
@@ -42,9 +42,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Many small changes for one model",
-      "explanation": "With LoRA, one large model can stay in memory, together with many small pairs $B$ and $A$.",
-      "example": "Some pairs are for the language of doctors, others for law texts. Such files are often a hundred times smaller than the model."
+      "title": "Many tasks for one model",
+      "explanation": "With LoRA, one large model can stay in memory, together with the small matrices for many tasks.",
+      "example": "The matrices for medical texts are in one file, and those for law are in another. Such a file is often less than one hundredth of the size of the model."
     }
   ],
   "bookSectionIds": [
@@ -54,7 +54,7 @@
     {
       "id": "step.paper",
       "type": "story",
-      "prompt": "Teach a large model something new",
+      "prompt": "A new task for a large model",
       "visual": {
         "kind": "equation",
         "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
@@ -75,14 +75,14 @@
         }
       },
       "body": [
-        "A company has a trained model with billions of weights. It should learn the language of doctors. To move all weights again costs very much.",
-        "The paper called LoRA has an idea for this. Here is its equation, as it stands there. Take the five questions."
+        "A company has a trained model with billions of parameters, and now it should answer medical questions. Updating all parameters again needs a lot of memory and time.",
+        "The authors of the LoRA paper have a cheaper method. This is their equation (3). Ask the five questions about it."
       ]
     },
     {
       "id": "step.letters",
       "type": "story",
-      "prompt": "What do the letters mean?",
+      "prompt": "The letters",
       "visual": {
         "kind": "equation",
         "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
@@ -98,15 +98,15 @@
         "letters": [
           {
             "latex": "W_0",
-            "meaning": "a table of the trained model, frozen"
+            "meaning": "a weight matrix of the trained model, frozen"
           },
           {
             "latex": "\\Delta W",
-            "meaning": "the change of this table"
+            "meaning": "the change of this matrix"
           },
           {
             "latex": "B, A",
-            "meaning": "two thin tables, these are trained"
+            "meaning": "two small matrices, which are trained"
           },
           {
             "latex": "h",
@@ -115,14 +115,14 @@
         ]
       },
       "body": [
-        "The sentence before the equation names them. $W_0$ is the old table. It is frozen: no move changes it.",
-        "You know $\\Delta$: a change, new minus old. So $\\Delta W$ is a table too, with the same shape as $W_0$. The second line replaces it by a product, $BA$."
+        "$W_0$ is a weight matrix of the trained model. It is frozen, so no update changes it.",
+        "$\\Delta$ means a change, new minus old. So $\\Delta W$ is what training adds to $W_0$, and it has the same shape. In the second line, the authors write this change as the product $BA$, because two small matrices have far fewer weights."
       ]
     },
     {
       "id": "step.trained",
       "type": "mcq",
-      "prompt": "What does training change here?",
+      "prompt": "Which numbers does training change here?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
@@ -138,48 +138,45 @@
         "letters": [
           {
             "latex": "W_0",
-            "meaning": "a table of the trained model"
+            "meaning": "a weight matrix of the trained model"
           },
           {
             "latex": "B, A",
-            "meaning": "two thin tables"
+            "meaning": "two small matrices"
           }
         ]
       },
       "choices": [
         {
           "id": "w",
-          "label": "$W_0$, because it holds the most weights",
+          "label": "Those in $W_0$, because it has the most weights",
           "correct": false,
           "feedback": {
-            "explanation": "$W_0$ is frozen.",
-            "misconception": "You may have thought that training always moves everything.",
-            "hint": "What did the last step say about each letter?"
+            "explanation": "$W_0$ is frozen, so its weights stay the same.",
+            "hint": "Which matrices are new in this equation?"
           }
         },
         {
           "id": "x",
-          "label": "$x$, because it is the input",
+          "label": "Those in $x$, because it is the input",
           "correct": false,
           "feedback": {
-            "explanation": "The input is data.",
-            "misconception": "You may have mixed up data and weights.",
-            "hint": "What did the last step say about each letter?"
+            "explanation": "The input is data, and training does not change data.",
+            "hint": "Which letters are weights?"
           }
         },
         {
           "id": "right",
-          "label": "Only $B$ and $A$",
+          "label": "Only those in $B$ and $A$",
           "correct": true
         },
         {
           "id": "all",
-          "label": "$W_0$, $B$ and $A$ together",
+          "label": "Those in $W_0$, $B$ and $A$",
           "correct": false,
           "feedback": {
-            "explanation": "One of these three is frozen.",
-            "misconception": "You may have overlooked a word.",
-            "hint": "What did the last step say about each letter?"
+            "explanation": "One of these three matrices is frozen.",
+            "hint": "Which matrix comes from the model that is already trained?"
           }
         }
       ],
@@ -187,15 +184,15 @@
         "kind": "conceptual",
         "rationale": "The question asks what the letters stand for. Nothing is calculated."
       },
-      "whyCorrect": "$W_0$ stays as it is. The change comes only from the two thin tables."
+      "whyCorrect": "$W_0$ is frozen, and $x$ is data. So only the weights in $B$ and $A$ are trained."
     },
     {
       "id": "step.shapes",
       "type": "story",
-      "prompt": "Which shapes do they have?",
+      "prompt": "The shapes",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: W sub 0 is in R d by k, B is in R d by r A is in R r by k, r is much less than the smaller of d and k.",
+        "altText": "The formula: W sub 0 is in R d by k, B is in R d by r, A is in R r by k, r is much less than the minimum of d and k.",
         "interactive": false,
         "lines": [
           {
@@ -207,14 +204,14 @@
         ]
       },
       "body": [
-        "The paper gives these shapes. In $BA$ the two $r$ meet, and $d \\times k$ is left: the shape of $W_0$. So the two tables can be added.",
-        "The new sign says: $r$ is much less than the smaller one of $d$ and $k$. Read it aloud: r is much less than the smaller of d and k. How much is “much”? The sign has no exact border."
+        "The paper gives these shapes. In $BA$, both inner numbers are $r$, so the product is $d \\times k$, like $W_0$, and the two can be added. Here $x$ is a column, not a row as in the attention paper.",
+        "The sign $\\ll$ is new. Read it aloud: r is much less than the minimum of d and k. So $B$ has only a few columns, and $A$ has only a few rows."
       ]
     },
     {
       "id": "step.count",
       "type": "fill-number",
-      "prompt": "$d = 1000$, $k = 1000$ and $r = 5$. How many weights do $B$ and $A$ hold together?",
+      "prompt": "Let $d = 1000$, $k = 1000$ and $r = 5$. How many weights do $B$ and $A$ have together?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: B is in R d by r, A is in R r by k.",
@@ -238,9 +235,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $B$ alone.",
-            "misconception": "You may have stopped too early.",
-            "hint": "How many weights does $A$ hold?"
+            "explanation": "$5000$ is the number of weights in $B$ alone.",
+            "hint": "How many weights does $A$ have?"
           }
         },
         {
@@ -250,8 +246,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the number of weights in $W_0$.",
-            "misconception": "You may have counted the product.",
+            "explanation": "$1\\,000\\,000$ is the number of weights in $W_0$, $1000 \\cdot 1000$.",
             "hint": "How many columns does $B$ have?"
           }
         },
@@ -262,16 +257,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the sum of the sizes.",
-            "misconception": "You may have added and not multiplied.",
-            "hint": "How many weights does a $1000 \\times 5$ table hold? There are two tables."
+            "explanation": "$2005$ is $1000 + 1000 + 5$, the sum of the three sizes.",
+            "hint": "How many weights does a $1000 \\times 5$ matrix have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of weights.",
-        "misconception": "A table holds rows times columns.",
-        "hint": "Count $B$, count $A$, then add."
+        "explanation": "This is not the number of weights in both matrices.",
+        "hint": "Calculate rows times columns for $B$ and for $A$."
       },
       "check": {
         "kind": "numeric",
@@ -316,12 +309,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "Each table holds $5000$ weights. $W_0$ holds a million, so only one hundredth of that is trained."
+      "whyCorrect": "$B$ has $1000 \\cdot 5 = 5000$ weights, and $A$ has $5 \\cdot 1000 = 5000$. Together that is $10\\,000$. $W_0$ has a million, which is a hundred times as many."
     },
     {
       "id": "step.words",
       "type": "story",
-      "prompt": "Say it in words",
+      "prompt": "The words",
       "visual": {
         "kind": "equation",
         "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
@@ -336,14 +329,14 @@
         ]
       },
       "body": [
-        "New output = old output + a small correction.",
-        "And the correction? First $A$ makes a short list with $r$ entries out of $x$. Then $B$ makes a long list out of it again. So all that is new must pass through $r$ numbers. The paper calls $r$ the rank: that is the “low rank” in its title."
+        "The new output is the old output plus a correction. For the correction $BAx$, begin next to $x$: $A$ turns $x$ into a short vector with $r$ entries, and $B$ turns this one into a vector that is as long as the old output.",
+        "A large matrix that is the product of two such small ones, like $BA$, is called **low-rank**. The paper calls $r$ the rank."
       ]
     },
     {
       "id": "step.numbers",
       "type": "story",
-      "prompt": "Try small numbers",
+      "prompt": "Small numbers",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A product. B is a column: 1, 2. A is a row: 3, 1.",
@@ -377,24 +370,61 @@
         }
       },
       "body": [
-        "Take $x = [2, 1]$ and $r = 1$. First $Ax = 3 \\cdot 2 + 1 \\cdot 1 = 7$: one number. Then $B$ times $7$ gives $[7, 14]$.",
-        "The old model may give $W_0 x = [5, 5]$. So $h = [5, 5] + [7, 14] = [12, 19]$. The table $BA$ was never needed for this."
+        "Let $r = 1$, and let $x$ be the column $[2, 1]$. Then $Ax = 3 \\cdot 2 + 1 \\cdot 1 = 7$, a single number. $B$ times $7$ is $[7, 14]$.",
+        "If the old output is $W_0 x = [5, 5]$, the new one is $h = [5, 5] + [7, 14] = [12, 19]$.",
+        "The picture also shows the matrix $BA$, but you do not need it for this."
       ]
     },
     {
       "id": "step.output",
       "type": "fill-number",
-      "prompt": "$W_0 x = [5, 5]$. $A = [3, 1]$ is a row, $B = [2, -1]$ stands as a column, and $x = [1, 2]$. What is the first entry of $h$?",
+      "prompt": "Here are $A$, $B$, the input $x$ and the old output $W_0 x$. What is the first entry of $h = W_0 x + BAx$?",
       "visual": {
-        "kind": "equation",
-        "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
+        "kind": "matrix-grid",
+        "altText": "Four small matrices. A is the row 3, 1. B is the column 2, minus 1. The input x is the column 1, 2. The old output, W sub 0 x, is the column 5, 5.",
         "interactive": false,
-        "lines": [
+        "matrices": [
           {
-            "latex": "h = W_0 x + \\Delta W x"
+            "label": "$A$",
+            "rows": [
+              [
+                3,
+                1
+              ]
+            ]
           },
           {
-            "latex": "= W_0 x + BAx"
+            "label": "$B$",
+            "rows": [
+              [
+                2
+              ],
+              [
+                -1
+              ]
+            ]
+          },
+          {
+            "label": "$x$",
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          {
+            "label": "$W_0x$",
+            "rows": [
+              [
+                5
+              ],
+              [
+                5
+              ]
+            ]
           }
         ]
       },
@@ -411,9 +441,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is the correction alone.",
-            "misconception": "You may have forgotten the old output.",
-            "hint": "What is added to $BAx$?"
+            "explanation": "$10$ is the first entry of $BAx$, which is only the correction.",
+            "hint": "What do you add to the correction?"
           }
         },
         {
@@ -423,9 +452,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$0$ is the second entry of $h$.",
-            "misconception": "You may have taken the wrong place.",
-            "hint": "Which entry of $B$ belongs to the first place?"
+            "explanation": "$0$ is the second entry of $h$, $5 + (-1) \\cdot 5$.",
+            "hint": "Which entry of $B$ belongs to the first entry of $h$?"
           }
         },
         {
@@ -435,16 +463,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $5 + 2$.",
-            "misconception": "You may have left out $Ax$.",
-            "hint": "What is $3 \\cdot 1 + 1 \\cdot 2$?"
+            "explanation": "$7$ is $5 + 2$. But the $2$ from $B$ must be multiplied by $Ax$ first.",
+            "hint": "What is $Ax = 3 \\cdot 1 + 1 \\cdot 2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the first entry.",
-        "misconception": "You may have left out one of the two tables.",
-        "hint": "Work out $Ax$ first. Multiply it by the first entry of $B$. Then add the old output."
+        "explanation": "This is not the first entry of $h$.",
+        "hint": "Calculate $Ax$ first. It is a single number."
       },
       "check": {
         "kind": "numeric",
@@ -509,12 +535,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$Ax$ is $5$, $2 \\cdot 5$ is $10$, and $5 + 10$ is $15$."
+      "whyCorrect": "$Ax = 3 \\cdot 1 + 1 \\cdot 2 = 5$. The first entry of $B$ is $2$, so the correction is $2 \\cdot 5 = 10$, and $5 + 10 = 15$."
     },
     {
       "id": "step.start",
       "type": "mcq",
-      "prompt": "The paper starts training with $B = 0$, a table with only zeros. What does the model do before the first move?",
+      "prompt": "The paper starts the training with $B = 0$, a matrix with only zeros. What does the model do before the first update?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: h equals W sub 0 x plus the change in W x equals W sub 0 x plus B A x.",
@@ -534,9 +560,8 @@
           "label": "It gives only zeros.",
           "correct": false,
           "feedback": {
-            "explanation": "Only the second part becomes $0$.",
-            "misconception": "You may have thought that everything is multiplied by $B$.",
-            "hint": "What is left of the sum when $BAx$ is $0$?"
+            "explanation": "Only $BAx$ is $0$. The other part of the sum is still there.",
+            "hint": "What is left of $W_0 x + BAx$?"
           }
         },
         {
@@ -544,24 +569,22 @@
           "label": "It gives random results.",
           "correct": false,
           "feedback": {
-            "explanation": "$A$ starts with random numbers, but they are multiplied by $0$.",
-            "misconception": "You may have thought of a new model.",
-            "hint": "What is left of the sum when $BAx$ is $0$?"
+            "explanation": "$A$ starts with random numbers, but they are multiplied by the zeros in $B$.",
+            "hint": "What is $BAx$ if $B$ is $0$?"
           }
         },
         {
           "id": "right",
-          "label": "Exactly the same as the old model.",
+          "label": "It gives the same results as the old model.",
           "correct": true
         },
         {
           "id": "stuck",
-          "label": "Nothing can be learned, because all is $0$.",
+          "label": "It cannot be trained, because $BA$ is $0$.",
           "correct": false,
           "feedback": {
-            "explanation": "The slope for $B$ is not $0$, because $A$ is not $0$.",
-            "misconception": "You may have thought that a zero stays zero.",
-            "hint": "What is left of the sum when $BAx$ is $0$?"
+            "explanation": "The slopes for $B$ depend on $A$, which starts with random numbers. So they are usually not $0$, and $B$ changes.",
+            "hint": "What is $h$ if $BAx$ is $0$?"
           }
         }
       ],
@@ -569,12 +592,12 @@
         "kind": "conceptual",
         "rationale": "The question asks what is left of a sum. Nothing is calculated."
       },
-      "whyCorrect": "$BAx$ is $0$, so $h = W_0 x$. Training starts from the old model and not from nothing."
+      "whyCorrect": "$BAx$ is $0$, so $h = W_0 x$, the output of the old model. The training then begins with what the old model can already do."
     },
     {
       "id": "step.purpose",
       "type": "story",
-      "prompt": "What is it for?",
+      "prompt": "The purpose",
       "visual": {
         "kind": "equation",
         "altText": "The formula: W sub 0 plus B A.",
@@ -586,21 +609,52 @@
         ]
       },
       "body": [
-        "Only few weights are trained and saved. For another task you take another $B$ and $A$, and $W_0$ stays.",
-        "After training, $BA$ can be added to $W_0$ once. Then the model has its old size and is as fast as before. The paper also multiplies $BA$ by a fixed number, which the equation leaves out."
+        "Only the few weights in $B$ and $A$ are trained and saved. The authors assume that such a low-rank change is enough for a new task. For the next task, use another pair, and keep $W_0$.",
+        "After training, $BA$ can be added to $W_0$. Then the model is as large and as fast as before.",
+        "The paper also multiplies $BA$ by a constant, which equation (3) leaves out."
       ]
     },
     {
       "id": "step.merge",
       "type": "fill-number",
-      "prompt": "$W_0$ has the rows $[1, 2]$ and $[12, 4]$. $B$ is the column $[2, -1]$, and $A$ is the row $[3, 1]$. The tables are added after training. Which number stands in row $2$, column $1$?",
+      "prompt": "After training, $BA$ is added to $W_0$. What is the entry of $W_0 + BA$ in row $2$, column $1$?",
       "visual": {
-        "kind": "equation",
-        "altText": "The formula: W sub 0 plus B A.",
+        "kind": "matrix-grid",
+        "altText": "Three matrices. W sub 0 has two rows: 1, 2 and 12, 4. B is the column 2, minus 1. A is the row 3, 1.",
         "interactive": false,
-        "lines": [
+        "matrices": [
           {
-            "latex": "W_0 + BA"
+            "label": "$W_0$",
+            "rows": [
+              [
+                1,
+                2
+              ],
+              [
+                12,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "$B$",
+            "rows": [
+              [
+                2
+              ],
+              [
+                -1
+              ]
+            ]
+          },
+          {
+            "label": "$A$",
+            "rows": [
+              [
+                3,
+                1
+              ]
+            ]
           }
         ]
       },
@@ -617,9 +671,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ stands in row $1$.",
-            "misconception": "You may have taken the wrong row.",
-            "hint": "Which entry of $B$ belongs to row $2$?"
+            "explanation": "$7$ is the entry in row $1$, column $1$: $1 + 2 \\cdot 3$.",
+            "hint": "Which entry of $B$ is in row $2$?"
           }
         },
         {
@@ -629,9 +682,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the minus sign got lost.",
-            "misconception": "You may have read $-1$ as $1$.",
-            "hint": "What is $-1 \\cdot 3$? Add it to the entry of $W_0$."
+            "explanation": "If you overlook the minus sign of $-1$, you get $12 + 3 = 15$.",
+            "hint": "What is $-1 \\cdot 3$?"
           }
         },
         {
@@ -641,9 +693,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the entry of $BA$ alone.",
-            "misconception": "You may have forgotten the old table.",
-            "hint": "Which entry of $W_0$ stands at this place?"
+            "explanation": "$-3$ is the entry of $BA$ alone.",
+            "hint": "Which entry of $W_0$ is in row $2$, column $1$?"
           }
         },
         {
@@ -653,16 +704,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ stands in column $2$.",
-            "misconception": "You may have taken the wrong column.",
-            "hint": "Which entry of $A$ belongs to column $1$?"
+            "explanation": "$3$ is the entry in row $2$, column $2$: $4 + (-1) \\cdot 1$.",
+            "hint": "Which entry of $A$ is in column $1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the entry.",
-        "misconception": "You may have taken an entry from another place.",
-        "hint": "Multiply row $2$ of $B$ by column $1$ of $A$. Then add the entry of $W_0$."
+        "explanation": "This is not the entry in row $2$, column $1$.",
+        "hint": "First find this entry of $BA$. It is one entry of $B$ times one entry of $A$."
       },
       "check": {
         "kind": "numeric",
@@ -697,7 +746,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$-1 \\cdot 3$ is $-3$, and $12 - 3$ is $9$."
+      "whyCorrect": "Row $2$ of $B$ is $-1$, and column $1$ of $A$ is $3$, so $BA$ has the entry $-1 \\cdot 3 = -3$ there. In $W_0$, it is $12$, and $12 - 3 = 9$."
     }
   ]
 }

@@ -142,6 +142,9 @@ export interface ChanceBar {
 export interface Matrix {
   readonly label: string;
   readonly rows: readonly [readonly number[], ...(readonly number[])[]];
+  /** Short names, one for each row or column, such as words or days. Lists below each other take the names of the columns from the first one. */
+  readonly rowNames?: readonly string[];
+  readonly columnNames?: readonly string[];
 }
 
 /** A published paper. The app only links to it: nothing is loaded from there. */
@@ -181,7 +184,8 @@ export type VisualSpec = VisualBase &
         readonly kind: 'number-line';
         readonly range: AxisRange;
         readonly tick: number;
-        readonly marks: readonly { readonly value: number; readonly label?: string }[];
+        /** With `isMean`, a triangle below the line: the other marks are in balance on it. */
+        readonly marks: readonly { readonly value: number; readonly label?: string; readonly isMean?: true }[];
         /** How ticks between whole numbers are written. Decimals when absent. */
         readonly numbers?: 'fractions';
       }
@@ -319,7 +323,8 @@ export type VisualSpec = VisualBase &
 interface StepBase {
   readonly id: StepId;
   readonly prompt: string;
-  readonly visual: VisualSpec;
+  /** Left out when a picture would not help. */
+  readonly visual?: VisualSpec;
 }
 
 /** Every question says why its answer is right, after a right answer and after showing it. */
@@ -332,6 +337,7 @@ interface QuestionBase extends StepBase {
 /** Explanation without a question. */
 export interface StoryStep extends StepBase {
   readonly type: 'story';
+  readonly visual: VisualSpec;
   readonly body: readonly string[];
   readonly latex?: string;
 }
@@ -436,6 +442,7 @@ export interface SliderGoal {
 
 export interface SliderLabStep extends StepBase {
   readonly type: 'slider-lab';
+  readonly visual: VisualSpec;
   readonly parameters: readonly [SliderParameter, ...SliderParameter[]];
   /** `null` means free exploration with no right answer. */
   readonly goal: SliderGoal | null;

@@ -82,6 +82,7 @@ export function Symbols() {
                 type="button"
                 style={levelColour(index())}
                 aria-pressed={!isSearch() && tab === now() ? 'true' : 'false'}
+                onFocus={event => event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })}
                 onClick={event => {
                   event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'center', behavior: scrollBehavior() });
                   setWords('');

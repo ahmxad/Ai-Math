@@ -23,7 +23,7 @@ const featuresOf = (lesson: Lesson): string[] => [
   lesson.unitId,
   ...lesson.steps.flatMap(step => [
     step.type,
-    step.visual.kind,
+    step.visual?.kind ?? 'no picture',
     ...(step.type === 'fill-number' ? [step.notation ?? 'plain', evaluate(step.answer) < 0 ? 'negative' : 'positive'] : []),
     ...(step.type === 'fill-number' && step.notation === undefined && !Number.isInteger(evaluate(step.answer)) ? ['fraction'] : []),
   ]),
@@ -65,7 +65,7 @@ async function type(page: Page, value: Expr, notation?: 'decimal') {
     await page.waitForTimeout(420);
     await mainButton(page).tap();
   }
-  while ((await page.getByLabel('Your answer').inputValue()) !== '') await keys.getByLabel('Delete last digit').tap();
+  while ((await page.getByRole('textbox', { name: 'Your answer' }).inputValue()) !== '') await keys.getByLabel('Delete last digit').tap();
   if (value.op !== 'rat') throw new Error('An answer to type must be a plain number');
   const text = notation === 'decimal' ? String(value.num / value.den) : `${value.num}${value.den === 1 ? '' : `/${value.den}`}`;
   for (const key of text) {
@@ -170,6 +170,15 @@ export async function answerWrong(page: Page, step: LessonStep) {
   await entries(page, step)!.wrong[0]!.enter();
   if (step.type !== 'match-pairs') await mainButton(page).tap();
   await expect(page.locator('main [role=status]').last()).toContainText('Not correct');
+}
+
+/** Gives the right answer. A step without a question stays as it is. */
+export async function answerRight(page: Page, step: LessonStep) {
+  const known = entries(page, step);
+  if (!known) return;
+  await known.right.enter();
+  if (step.type !== 'match-pairs') await mainButton(page).tap();
+  await expect(page.locator('main [role=status]').last()).toContainText('Correct');
 }
 
 /** Goes through one step. With `mistakes`, first gives every wrong answer and reads what the app says. */

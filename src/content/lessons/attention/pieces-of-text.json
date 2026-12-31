@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.pieces-of-text",
   "metadata": {
-    "title": "Text in pieces",
-    "summary": "A model reads numbers, not letters. So a text is cut into tokens.",
+    "title": "Tokens",
+    "summary": "Before a chatbot can read a text, the text is cut into tokens, which are words or parts of words, and each token gets a number.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.pieces-of-text-1",
-      "statement": "Say what a token is"
+      "statement": "Explain what a token is, and count the tokens of a text"
     },
     {
       "id": "objective.pieces-of-text-2",
-      "statement": "Write a text as a list of token numbers"
+      "statement": "Write a text as a list of token numbers, and explain what these numbers say"
     },
     {
       "id": "objective.pieces-of-text-3",
-      "statement": "Say what belongs to the language of our small model"
+      "statement": "Count the sentences that a small language allows"
     }
   ],
   "introducesSymbolId": null,
@@ -33,9 +33,9 @@
   ],
   "aiApplications": [
     {
-      "title": "The first thing that happens to your question",
-      "explanation": "A chatbot cuts your text into tokens and replaces each one by its number. Prices and limits of such services are counted in tokens too.",
-      "example": "A vocabulary of a large model has many thousands of tokens, often between $30\\,000$ and $250\\,000$."
+      "title": "Tokens in a chatbot",
+      "explanation": "A chatbot cuts your question into tokens and replaces each one by its number. The prices and limits of such services are usually counted in tokens too.",
+      "example": "The vocabulary of a large model often has between $30\\,000$ and $250\\,000$ tokens."
     }
   ],
   "bookSectionIds": [
@@ -45,32 +45,39 @@
     {
       "id": "step.no-letters",
       "type": "story",
-      "prompt": "A model reads no letters",
+      "prompt": "A text as a list of numbers",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The number of each token in the text. Mia: 1. calls: 3. Tom: 2.",
+        "kind": "matrix-grid",
+        "altText": "The text “Mia calls Tom” as a list of token numbers. Mia: 1. calls: 3. Tom: 2.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "numbers"
+        "matrices": [
+          {
+            "label": "token number",
+            "rows": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "columnNames": [
+              "Mia",
+              "calls",
+              "Tom"
+            ]
+          }
         ]
       },
       "body": [
-        "A model can only calculate with numbers. So a text must become numbers first.",
-        "The text is cut into pieces. Each piece is called a token. Then each token gets a number.",
-        "The picture shows the three tokens of “Mia calls Tom” with their numbers."
+        "A model can only calculate with numbers, so a text must become a list of numbers first.",
+        "A program cuts the text into small pieces. Such a piece, a word or a part of a word, is called a **token**.",
+        "Each token has a number. So “Mia calls Tom” becomes the list $[1, 3, 2]$."
       ]
     },
     {
       "id": "step.vocabulary",
       "type": "story",
-      "prompt": "The list of all tokens",
+      "prompt": "The vocabulary",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
@@ -87,14 +94,14 @@
         ]
       },
       "body": [
-        "The model has a fixed list of tokens. This list is called the vocabulary.",
-        "The vocabulary here has only $5$ tokens. The full stop is a token too. The number says at which place of the list a token stands."
+        "Where do the numbers come from? The model has a fixed list of all its tokens, which is called the **vocabulary**. The number of a token is its place in this list, so “Mia” has the number $1$.",
+        "The vocabulary in the picture has only $5$ tokens: two names, two verbs and the full stop, which is a token too."
       ]
     },
     {
       "id": "step.as-numbers",
       "type": "mcq",
-      "prompt": "Write “Tom helps Mia” as a list of token numbers.",
+      "prompt": "Which list of token numbers belongs to the text “Tom helps Mia”?",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
@@ -116,9 +123,8 @@
           "label": "$[1, 2, 4]$",
           "correct": false,
           "feedback": {
-            "explanation": "That is “Mia Tom helps”.",
-            "misconception": "You may have sorted the numbers.",
-            "hint": "Which token comes first in the text?"
+            "explanation": "$[1, 2, 4]$ is “Mia Tom helps”.",
+            "hint": "The list keeps the order of the text. Which token comes first?"
           }
         },
         {
@@ -126,9 +132,8 @@
           "label": "$[1, 4, 2]$",
           "correct": false,
           "feedback": {
-            "explanation": "That is “Mia helps Tom”.",
-            "misconception": "You may have read the text from right to left.",
-            "hint": "Which token comes first in the text?"
+            "explanation": "$[1, 4, 2]$ is “Mia helps Tom”, so the two names are swapped.",
+            "hint": "Who helps in this text, “Mia” or “Tom”?"
           }
         },
         {
@@ -141,9 +146,8 @@
           "label": "$[2, 3, 1]$",
           "correct": false,
           "feedback": {
-            "explanation": "That is “Tom calls Mia”.",
-            "misconception": "You may have looked at the wrong row.",
-            "hint": "Which number stands beside “helps”?"
+            "explanation": "$[2, 3, 1]$ is “Tom calls Mia”.",
+            "hint": "Which number belongs to “helps”?"
           }
         }
       ],
@@ -151,12 +155,12 @@
         "kind": "conceptual",
         "rationale": "The numbers are looked up in the vocabulary. Nothing is calculated."
       },
-      "whyCorrect": "“Tom” has the number $2$, “helps” has $4$, and “Mia” has $1$. The order of the text stays."
+      "whyCorrect": "“Tom” has the number $2$, “helps” has $4$, and “Mia” has $1$. The list keeps the order of the text."
     },
     {
       "id": "step.only-names",
       "type": "story",
-      "prompt": "The numbers are only names",
+      "prompt": "What a token number says",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The number of each token. Mia: 1. Tom: 2. calls: 3. helps: 4. Full stop: 5.",
@@ -174,7 +178,7 @@
       },
       "body": [
         "“helps” has the number $4$, and “Tom” has $2$. This does not mean that “helps” is twice as much as “Tom”.",
-        "The number of a token is like the number of a bus. It says which one, and not how much."
+        "The number only says which token it is, as the number of a bus says which bus it is. So a model does not calculate with it. A later lesson shows what it uses instead."
       ]
     },
     {
@@ -202,8 +206,7 @@
           "label": "“calls” means more than “Mia”.",
           "correct": false,
           "feedback": {
-            "explanation": "A token number is not an amount.",
-            "misconception": "You may have compared the sizes of the numbers.",
+            "explanation": "A token number is not an amount, so a larger number does not mean more.",
             "hint": "What does the number of a bus tell you?"
           }
         },
@@ -212,9 +215,8 @@
           "label": "“calls” comes up three times as often.",
           "correct": false,
           "feedback": {
-            "explanation": "The numbers do not count anything.",
-            "misconception": "You may have read the number as a count.",
-            "hint": "What does the number of a bus tell you?"
+            "explanation": "A token number does not count how often a token is used.",
+            "hint": "Where does the number of a token come from?"
           }
         },
         {
@@ -222,14 +224,13 @@
           "label": "“calls” and “Mia” have almost the same meaning.",
           "correct": false,
           "feedback": {
-            "explanation": "Two near numbers do not mean two near meanings.",
-            "misconception": "You may have looked at the distance between the numbers.",
-            "hint": "What does the number of a bus tell you?"
+            "explanation": "Numbers that are close do not mean similar tokens. “Tom” has $2$ and “calls” has $3$, but one is a name and the other is a verb.",
+            "hint": "Where does the number of a token come from?"
           }
         },
         {
           "id": "right",
-          "label": "They stand at different places of the list.",
+          "label": "They have different places in the vocabulary.",
           "correct": true
         }
       ],
@@ -237,50 +238,44 @@
         "kind": "conceptual",
         "rationale": "The question asks what a token number means. Nothing is calculated."
       },
-      "whyCorrect": "A token number only says which token it is. A model that sorts its vocabulary in another way works just as well."
+      "whyCorrect": "A token number only says which place a token has in the vocabulary. If the tokens had another order from the start, the model could work just as well."
     },
     {
       "id": "step.smaller",
       "type": "story",
-      "prompt": "Pieces smaller than words",
+      "prompt": "Parts of words",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "The word “unhappily” as a list of three token numbers: 71, 12 and 305.",
+        "altText": "The word “unhappily” as a list of three token numbers. un: 71. happi: 12. ly: 305.",
         "interactive": false,
         "matrices": [
           {
-            "label": "“unhappily”",
+            "label": "token number",
             "rows": [
               [
                 71,
                 12,
                 305
               ]
+            ],
+            "columnNames": [
+              "un",
+              "happi",
+              "ly"
             ]
           }
         ]
       },
       "body": [
-        "Large models do not have every word in their list. They cut a rare word into smaller pieces.",
-        "For example, “unhappily” may become three tokens: “un”, “happi” and “ly”. So a model can also read a word that is new to it.",
-        "The pieces and numbers here are made up. Every model has its own list."
+        "New words and rare names appear all the time, so no vocabulary can hold every word. Large models therefore cut rare words into parts.",
+        "For example, “unhappily” may become the three tokens “un”, “happi” and “ly”. So a model can also read a word that is not in its vocabulary.",
+        "These parts and numbers are made up. Other models have other vocabularies and cut words differently."
       ]
     },
     {
       "id": "step.count",
       "type": "fill-number",
-      "prompt": "A text has $6$ words. One of them is cut into $3$ tokens. Each other word is one token. There is no full stop. How many tokens does the model read?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A text has $6$ words. One of them is cut into $3$ tokens, and each other word is one token. There is no full stop. How many tokens does the model read?",
       "answer": {
         "op": "rat",
         "num": 8,
@@ -295,8 +290,7 @@
           },
           "feedback": {
             "explanation": "$6$ is the number of words.",
-            "misconception": "You may have counted the long word only once.",
-            "hint": "How many tokens does the long word give?"
+            "hint": "How many tokens come from the word that is cut?"
           }
         },
         {
@@ -306,8 +300,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ counts the long word one time too many.",
-            "misconception": "You may have added $3$ to all $6$ words.",
+            "explanation": "$9$ is the sum of $6$ and $3$. This counts the word that is cut twice: as one word and as three tokens.",
             "hint": "How many words stay whole?"
           }
         },
@@ -318,16 +311,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is only the long word.",
-            "misconception": "You may have forgotten the words that stay whole.",
-            "hint": "How many words stay whole?"
+            "explanation": "$3$ is only the number of tokens from the word that is cut.",
+            "hint": "How many tokens do the other words give?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of tokens.",
-        "misconception": "A token can be a word or a part of a word.",
-        "hint": "First count the words that stay whole. Then add the pieces of the long word."
+        "explanation": "This is not the number of tokens.",
+        "hint": "How many of the $6$ words stay whole?"
       },
       "check": {
         "kind": "numeric",
@@ -360,48 +351,46 @@
           "den": 1
         }
       },
-      "whyCorrect": "$5$ words stay whole, and one gives $3$ tokens. $5 + 3$ is $8$."
+      "whyCorrect": "$5$ words stay whole and give one token each. The other word gives $3$ tokens, so the model reads $8$ tokens."
     },
     {
       "id": "step.language",
       "type": "story",
-      "prompt": "A very small language",
+      "prompt": "A small language",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. The number of each token in the text. Mia: 1. calls: 3. Tom: 2.",
+        "kind": "matrix-grid",
+        "altText": "The sentence “Mia calls Tom.” as a list of four token numbers. Mia: 1. calls: 3. Tom: 2. Full stop: 5.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "numbers"
+        "matrices": [
+          {
+            "label": "token number",
+            "rows": [
+              [
+                1,
+                3,
+                2,
+                5
+              ]
+            ],
+            "columnNames": [
+              "Mia",
+              "calls",
+              "Tom",
+              "“.”"
+            ]
+          }
         ]
       },
       "body": [
-        "In this level you build one model, piece by piece. It is a real transformer, only very small.",
-        "Its language has one kind of sentence: a name, then “calls” or “helps”, then the other name, then a full stop. “Mia calls Tom.” is one of them.",
-        "The model reads the sentence from the left. At each place it says what may come next."
+        "In this level, you build a complete model step by step: a transformer, as most chatbots are, but a very small one.",
+        "Its language has one kind of sentence: a name, then “calls” or “helps”, then the other name, and a full stop.",
+        "The model reads from left to right. After each token, it predicts the next one."
       ]
     },
     {
       "id": "step.sentences",
       "type": "fill-number",
-      "prompt": "A third name, “Ann”, joins the language. No name comes twice in a sentence. How many different sentences are there now?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Now there is a third name, “Ann”. A sentence still has two different names, with “calls” or “helps” between them. How many different sentences are possible?",
       "answer": {
         "op": "rat",
         "num": 12,
@@ -415,9 +404,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$18$ would also count “Mia calls Mia”.",
-            "misconception": "You may have chosen both names freely.",
-            "hint": "When the first name is fixed, how many names are left for the end?"
+            "explanation": "$18$ is $3 \\cdot 2 \\cdot 3$. This also counts sentences with the same name twice, such as “Mia calls Mia.”",
+            "hint": "When the first name is chosen, how many names are left for the end?"
           }
         },
         {
@@ -427,9 +415,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is the number of beginnings, such as “Mia calls”.",
-            "misconception": "You may have stopped after the verb.",
-            "hint": "How many names can come at the end?"
+            "explanation": "$6$ is $3 \\cdot 2$, the number of beginnings such as “Mia calls”.",
+            "hint": "How many names can follow each beginning?"
           }
         },
         {
@@ -439,16 +426,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ adds the choices.",
-            "misconception": "You may have worked out $3 + 2 + 2$.",
-            "hint": "For each first name there are two verbs. Do you add or multiply?"
+            "explanation": "$7$ is the sum of $3$, $2$ and $2$.",
+            "hint": "Each of the three first names can have either verb. How many beginnings is that?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of sentences.",
-        "misconception": "There are three choices, one after the other.",
-        "hint": "Choose the first name, then the verb, then one of the names that are left."
+        "explanation": "This is not the number of possible sentences.",
+        "hint": "How many names can come first, and how many verbs can follow each of them?"
       },
       "check": {
         "kind": "numeric",
@@ -478,15 +463,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "There are $3$ first names, then $2$ verbs, then $2$ names that are left. $3 \\cdot 2 \\cdot 2$ is $12$."
+      "whyCorrect": "There are $3$ first names, then $2$ verbs, and then $2$ names that are left. So the number of sentences is $3 \\cdot 2 \\cdot 2$, which is $12$."
     },
     {
       "id": "step.weights",
       "type": "story",
-      "prompt": "146 numbers, chosen and not trained",
+      "prompt": "The parameters of our model",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "A matrix with the name E. It has one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -500,18 +485,18 @@
         ]
       },
       "body": [
-        "Our model has $146$ weights. The picture shows $20$ of them. You will meet them all.",
-        "They were not found by training. They were chosen, with the help of a computer search. So they are small whole numbers, and each part has a clear job.",
-        "A trained model is built from the same parts. But its numbers are hard to understand."
+        "Our model has $146$ parameters. The picture shows the first $20$, in the matrix “E”.",
+        "Training did not find them. We gave each one a clear purpose, and a program searched for small whole numbers that work.",
+        "A trained model has the same parts, but there it is hard to say what a single number means."
       ]
     },
     {
       "id": "step.rounded",
       "type": "story",
-      "prompt": "When a number is rounded",
+      "prompt": "Rounded numbers",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "A table from a later lesson. The text is “Mia calls Tom”. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
+        "altText": "A matrix from a later lesson, marked as rounded. Its name is A, and it has one row for each token of “Mia calls Tom”. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11.",
         "interactive": false,
         "texts": [
           [
@@ -526,8 +511,8 @@
         "unmasked": true
       },
       "body": [
-        "Later there will be tables like this one. “rounded” stands beside it, because the picture shows at most two digits after the point.",
-        "The app itself goes on with all digits. That is why a row can seem wrong by a tiny bit: $0.11 + 0.79 + 0.11$ is $1.01$, but the exact numbers make $1$."
+        "This matrix comes from a later lesson. “rounded” means that the picture shows at most two places after the point, but the app calculates with more.",
+        "So a sum can look slightly wrong. In the first row, $0.11 + 0.79 + 0.11$ is $1.01$, but the exact numbers add up to $1$."
       ]
     }
   ]

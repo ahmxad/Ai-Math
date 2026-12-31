@@ -3,8 +3,8 @@
   "unitId": "unit.chance",
   "nodeId": "node.surprise",
   "metadata": {
-    "title": "How surprising?",
-    "summary": "Minus the log of a chance measures surprise.",
+    "title": "Surprise",
+    "summary": "The surprise of an outcome is minus the logarithm of its probability, so an unlikely outcome has a large surprise.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.surprise-1",
-      "statement": "Work out the surprise $-\\log p(x)$"
+      "statement": "Calculate the surprise $-\\log p(x)$"
     },
     {
       "id": "objective.surprise-2",
-      "statement": "Say why surprises are added"
+      "statement": "Explain why the surprises of independent events are added"
     },
     {
       "id": "objective.surprise-3",
-      "statement": "Say what the loss of a chatbot has to do with surprise"
+      "statement": "Explain why the loss of a chatbot is a surprise"
     }
   ],
   "introducesSymbolId": null,
@@ -43,8 +43,8 @@
   "aiApplications": [
     {
       "title": "The surprise of the real word",
-      "explanation": "When a chatbot is trained, its loss for a word is $-\\log$ of the chance that it gave to the real word. Training makes the mean of these numbers smaller.",
-      "example": "If the real word had the chance $0.7$, the loss is about $0.36$. With $0.1$ it is about $2.3$."
+      "explanation": "When a chatbot is trained, its loss for a word is $-\\log$ of the probability that it gave to the real word. Training makes the mean of these losses smaller.",
+      "example": "If the real word had a probability of $0.7$, the loss is about $0.36$. With $0.1$, it is about $2.3$."
     }
   ],
   "bookSectionIds": [
@@ -54,10 +54,10 @@
     {
       "id": "step.news",
       "type": "story",
-      "prompt": "Is this news?",
+      "prompt": "Likely and unlikely outcomes",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars for a desert. Sun: 0.99. Rain: 0.01.",
+        "altText": "Two bars for the weather in a desert. Sun: 0.99. Rain: 0.01.",
         "interactive": false,
         "outcomes": [
           {
@@ -71,17 +71,17 @@
         ]
       },
       "body": [
-        "You live in a desert. “The sun shines today” does not surprise you. “It rains today” does. The rarer something is, the more it surprises.",
-        "We want a number for this. For something sure, it should be $0$. For something rare, it should be large."
+        "In a desert, the sun shines almost every day. “It was sunny today” surprises nobody there, but “It rained today” does. The less likely an outcome is, the more it surprises.",
+        "We want to measure this with a number. It should be $0$ for an outcome that is certain, and large for one that is very unlikely."
       ]
     },
     {
       "id": "step.ball",
       "type": "slider-lab",
-      "prompt": "This is the curve of $-\\log x$. Move the ball towards $0$, then to $1$. Does the height fit a surprise?",
+      "prompt": "This is the graph of $-\\log x$ for a probability $x$. Move the ball towards $0$, and then to $1$. What happens to its height?",
       "visual": {
         "kind": "function-graph",
-        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 1 it reaches 0. A ball sits on the curve.",
+        "altText": "Two axes and the graph of minus log x, for x from 0 to 1. Close to 0, it is very high. From there it falls, and at x = 1 its height is 0. A ball is on the graph.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -111,7 +111,7 @@
       "parameters": [
         {
           "id": "x",
-          "label": "chance $x$",
+          "label": "probability $x$",
           "min": {
             "op": "rat",
             "num": 1,
@@ -139,10 +139,10 @@
     {
       "id": "step.log",
       "type": "story",
-      "prompt": "Minus the log",
+      "prompt": "The surprise of an outcome",
       "visual": {
         "kind": "function-graph",
-        "altText": "A graph over the numbers from 0 to 1. Just right of 0 the curve is very high. At 0.1 its height is about 2.3, at 0.5 about 0.7. At 1 it reaches 0.",
+        "altText": "Two axes and the graph of minus log x, for x from 0 to 1. Close to 0, it is very high. Its height is about 2.3 at 0.1, about 0.7 at 0.5, and 0 at 1.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -170,26 +170,16 @@
         ]
       },
       "body": [
-        "You know this curve from the loss of a chatbot: minus the log of a chance. Read it aloud: minus the log of p of x.",
-        "It fits exactly. At the chance $1$ its height is $0$. Towards $0$ it grows without end. So we call this number the surprise of the outcome. Papers also call it information."
+        "You know this graph from the loss of a chatbot: it is minus the logarithm of a probability.",
+        "At $1$, the height is $0$, which fits a certain outcome. Towards $0$, it grows without end, which fits a very unlikely one. So this number is called the surprise of the outcome. Papers also call it information.",
+        "From now on, $x$ is the outcome, and $p(x)$ is its probability. Read it aloud: minus log p of x."
       ],
       "latex": "-\\log p(x)"
     },
     {
       "id": "step.pairs",
       "type": "match-pairs",
-      "prompt": "Match each chance with its surprise.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Match each probability with its surprise.",
       "pairs": [
         {
           "id": "one",
@@ -290,8 +280,7 @@
           "leftPairId": "one",
           "rightPairId": "e",
           "feedback": {
-            "explanation": "$-\\log 1$ is $0$. Something sure does not surprise.",
-            "misconception": "You may have thought that the largest chance has the number $1$ as its surprise.",
+            "explanation": "An outcome with a probability of $1$ is certain, so it does not surprise.",
             "hint": "Which power of $e$ gives $1$?"
           }
         },
@@ -299,8 +288,7 @@
           "leftPairId": "e",
           "rightPairId": "one",
           "feedback": {
-            "explanation": "$\\log \\frac{1}{e}$ is $-1$, not $0$.",
-            "misconception": "You may have thought of $\\log 1$.",
+            "explanation": "Only a certain outcome has the surprise $0$, and $\\frac{1}{e}$ is about $0.37$.",
             "hint": "Write $\\frac{1}{e}$ as a power of $e$."
           }
         },
@@ -308,37 +296,24 @@
           "leftPairId": "half",
           "rightPairId": "one",
           "feedback": {
-            "explanation": "Only something sure has the surprise $0$.",
-            "misconception": "You may have thought that one half is neither rare nor sure, so $0$.",
-            "hint": "What is the log of one divided by $2$?"
+            "explanation": "The surprise $0$ belongs to a certain outcome. This one comes only half of the time.",
+            "hint": "The logarithm of a fraction is a difference. What is $\\log \\frac{1}{2}$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the surprise of this chance.",
-        "misconception": "Two minus signs are easy to mix up.",
-        "hint": "Write the chance as a power of $e$, or as one divided by a number. Then turn the sign of the log."
+        "explanation": "This is not the surprise of this probability.",
+        "hint": "Find the logarithm of the probability first. Then change its sign."
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "$\\log 1$ is $0$. $\\frac{1}{e}$ is $e^{-1}$, and $-(-1)$ is $1$. $-\\log \\frac{1}{2}$ is $\\log 2$. $-\\log e^{-3}$ is $3$."
+      "whyCorrect": "$\\log 1 = 0$, so the first surprise is $0$. Because $\\frac{1}{e} = e^{-1}$, the second one is $-(-1) = 1$. The third one is $-\\log \\frac{1}{2} = \\log 2$, and the last one is $-(-3) = 3$."
     },
     {
       "id": "step.from-surprise",
       "type": "mcq",
-      "prompt": "An outcome has the surprise $4$. What was its chance?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "An outcome has the surprise $4$. What is its probability?",
       "choices": [
         {
           "id": "quarter",
@@ -351,8 +326,7 @@
           "correct": false,
           "feedback": {
             "explanation": "The surprise of $\\frac{1}{4}$ is $\\log 4$, about $1.4$.",
-            "misconception": "You may have turned the number upside down.",
-            "hint": "What undoes the log?"
+            "hint": "What undoes the logarithm?"
           }
         },
         {
@@ -365,9 +339,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "A chance is never below $0$.",
-            "misconception": "You may have undone only the minus.",
-            "hint": "$\\log p(x)$ is $-4$. What undoes the log?"
+            "explanation": "$-4$ is $\\log p(x)$. A probability is never negative.",
+            "hint": "If $\\log p(x) = -4$, what is $p(x)$?"
           }
         },
         {
@@ -396,9 +369,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$e^4$ is about $55$, but a chance is at most $1$.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "$-\\log p(x) = 4$. What is $\\log p(x)$?"
+            "explanation": "$e^4$ is about $55$, but a probability is at most $1$.",
+            "hint": "If $-\\log p(x) = 4$, what is $\\log p(x)$?"
           }
         }
       ],
@@ -434,15 +406,15 @@
           ]
         }
       },
-      "whyCorrect": "$-\\log p(x) = 4$ means $\\log p(x) = -4$. So $p(x)$ is $e^{-4}$, about $0.018$."
+      "whyCorrect": "$-\\log p(x) = 4$ means that $\\log p(x) = -4$. So $p(x) = e^{-4}$, which is about $0.018$."
     },
     {
       "id": "step.add",
       "type": "story",
-      "prompt": "Surprises add up",
+      "prompt": "Adding surprises",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 5. Dots labelled A, B and both sit on 0.7, on 2.3 and on 3.",
+        "altText": "A number line from 0 to 5 for the surprise. Dots labelled A, B and both are at about 0.7, 2.3 and 3.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -465,26 +437,16 @@
         ]
       },
       "body": [
-        "Two independent things happen: A with the chance $0.5$ and B with $0.1$. Their chances are multiplied: $0.05$.",
-        "In the formula, $a$ and $b$ are the two chances. The log turns times into plus, so the surprises are added: about $0.7$ and $2.3$ make $3$. That feels right: two separate news items surprise you by the sum of both. Both chances must be above $0$."
+        "Let A and B be independent events with the probabilities $0.5$ and $0.1$. For both together, multiply: $0.5 \\cdot 0.1 = 0.05$.",
+        "The logarithm turns a product into a sum, so the surprises are added. Here they are about $0.7$ and $2.3$, which makes $3$ for both together.",
+        "In the formula, $a$ and $b$ are the two probabilities. Both must be above $0$."
       ],
       "latex": "-\\log (ab) = (-\\log a) + (-\\log b)"
     },
     {
       "id": "step.two-news",
       "type": "fill-number",
-      "prompt": "Two independent things happen. One has the surprise $1.2$, the other $0.5$. What is the surprise of both together?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Two independent events have the surprises $1.2$ and $0.5$. What is the surprise if both happen?",
       "answer": {
         "op": "rat",
         "num": 17,
@@ -499,9 +461,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.6$ is $1.2 \\cdot 0.5$.",
-            "misconception": "You may have multiplied. That is right for the chances, not for the surprises.",
-            "hint": "What does the log do with a product?"
+            "explanation": "$0.6$ is $1.2 \\cdot 0.5$. But only the probabilities are multiplied, not the surprises.",
+            "hint": "What does the logarithm do with a product?"
           }
         },
         {
@@ -511,9 +472,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.7$ is $1.2 - 0.5$.",
-            "misconception": "You may have subtracted one from the other.",
-            "hint": "Can both together surprise less than one alone?"
+            "explanation": "$0.7$ is $1.2 - 0.5$. But both together are less likely than one alone, so their surprise is above $1.2$.",
+            "hint": "The logarithm of a product is a sum. What does this mean for the surprises?"
           }
         },
         {
@@ -523,16 +483,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.2$ is the larger one of the two.",
-            "misconception": "You may have thought that only the larger surprise counts.",
-            "hint": "Can the second one bring nothing at all?"
+            "explanation": "$1.2$ is only the surprise of the first event.",
+            "hint": "How much does the second event add?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the surprise of both.",
-        "misconception": "Chances and surprises follow different rules.",
-        "hint": "The chances are multiplied. What happens to their logs?"
+        "explanation": "This is not the surprise of both events together.",
+        "hint": "The probabilities are multiplied. What happens to their logarithms?"
       },
       "check": {
         "kind": "numeric",
@@ -557,15 +515,15 @@
           "den": 10
         }
       },
-      "whyCorrect": "The chances are multiplied, so the surprises are added: $1.2 + 0.5 = 1.7$."
+      "whyCorrect": "The events are independent, so their probabilities are multiplied, and their surprises are added: $1.2 + 0.5 = 1.7$."
     },
     {
       "id": "step.tenth",
       "type": "story",
-      "prompt": "Ten times as rare",
+      "prompt": "Ten times less likely",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots labelled 0.1, 0.01 and 0.001 sit on about 2.3, on 4.6 and on 6.9.",
+        "altText": "A number line from 0 to 10 for the surprise. The probability 0.1 is at about 2.3, 0.01 is at about 4.6, and 0.001 is at about 6.9.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -588,25 +546,29 @@
         ]
       },
       "body": [
-        "The surprise of the chance $0.1$ is about $2.3$. How large is it for $0.01$? That is $0.1 \\cdot 0.1$, so $2.3$ is added once more.",
-        "Each time something gets ten times as rare, the surprise grows by about $2.3$. It grows step by step, while the chances shrink fast."
+        "The surprise of the probability $0.1$ is about $2.3$. Because $0.01 = 0.1 \\cdot 0.1$, its surprise is about $2.3 + 2.3 = 4.6$.",
+        "Each time you divide a probability by $10$, the surprise grows by $\\log 10$, which is about $2.3$. So it grows in equal steps, even when the probabilities become tiny."
       ],
       "latex": "-\\log 0.01 \\approx 4.6"
     },
     {
       "id": "step.halved",
       "type": "mcq",
-      "prompt": "A model gave the real word the chance $0.2$. After a bad training run it gives only $0.1$. What happens to the surprise?",
+      "prompt": "A model gave the real word a probability of $0.2$. After training with other texts, it gives this word only $0.1$. What happens to the surprise?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
+        "kind": "probability-chart",
+        "altText": "Two bars for the probability of the real word. Before the training: 0.2. After it: 0.1.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
+        "outcomes": [
+          {
+            "label": "before",
+            "probability": 0.2
+          },
+          {
+            "label": "after",
+            "probability": 0.1
+          }
+        ]
       },
       "choices": [
         {
@@ -632,9 +594,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Twice $-\\log 0.2$ is about $3.2$, but $-\\log 0.1$ is about $2.3$.",
-            "misconception": "You may have thought: half the chance, twice the surprise.",
-            "hint": "What does the log make of “divided by $2$”?"
+            "explanation": "Twice $-\\log 0.2$ is about $3.2$, but $-\\log 0.1$ is only about $2.3$.",
+            "hint": "The logarithm of a fraction is a difference. What is $\\log \\frac{0.2}{2}$?"
           }
         },
         {
@@ -694,8 +655,7 @@
           "correct": false,
           "feedback": {
             "explanation": "$-\\log 0.1$ is the whole new surprise, not how much it grew.",
-            "misconception": "You may have forgotten the old surprise.",
-            "hint": "What does the log make of “divided by $2$”?"
+            "hint": "Subtract the old surprise, $-\\log 0.2$, from it."
           }
         },
         {
@@ -724,9 +684,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$0.1$ is how much the chance changed.",
-            "misconception": "You may have compared the chances, not their logs.",
-            "hint": "What does the log make of “divided by $2$”?"
+            "explanation": "$0.1$ is how much smaller the probability became.",
+            "hint": "Compare the two surprises instead, $-\\log 0.2$ and $-\\log 0.1$."
           }
         }
       ],
@@ -771,7 +730,7 @@
           }
         }
       },
-      "whyCorrect": "$0.1$ is $\\frac{0.2}{2}$. The log turns “divided by” into minus: $\\log 0.1 = \\log 0.2 - \\log 2$. The minus in front turns it around, so the surprise grows by $\\log 2$, about $0.69$."
+      "whyCorrect": "$0.1$ is $\\frac{0.2}{2}$, so $\\log 0.1 = \\log 0.2 - \\log 2$. With the opposite signs, the new surprise is $-\\log 0.2 + \\log 2$. So it grew by $\\log 2$, which is about $0.69$."
     },
     {
       "id": "step.loss",
@@ -797,19 +756,19 @@
         ]
       },
       "body": [
-        "Say a small model has only these three words to choose from. Now you know what its loss measures. For each real next word, it is the surprise of the model.",
-        "If “blue” comes, the loss is about $0.36$. If “falling” comes, it is about $2.3$. Training makes real texts less surprising for the model.",
-        "Of course a model feels nothing. “Surprise” is only a name for this number."
+        "Suppose a small model can only choose between these three words. Its loss is minus the logarithm of the probability of the real next word, so it is the surprise of this word.",
+        "If “blue” comes, the loss is about $0.36$, and if “falling” comes, it is about $2.3$. Training makes real texts less surprising for the model.",
+        "A model feels nothing. “Surprise” is only the name of this number."
       ],
       "latex": "-\\log 0.7 \\approx 0.36"
     },
     {
       "id": "step.best",
       "type": "mcq",
-      "prompt": "Model A has a mean loss of $2.1$ for each word of a text. Model B has $1.8$ for the same words. What does that say?",
+      "prompt": "For the same text, model A has a mean loss of $2.1$ for each word, and model B has $1.8$. What does this tell you?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 5. Dots labelled A and B sit on 2.1 and on 1.8.",
+        "altText": "A number line from 0 to 5 for the mean loss. A dot labelled A is at 2.1, and a dot labelled B is at 1.8.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -830,37 +789,34 @@
       "choices": [
         {
           "id": "a",
-          "label": "A gave the real words larger chances on the whole.",
+          "label": "A gave the text a larger probability than B.",
           "correct": false,
           "feedback": {
-            "explanation": "A larger surprise belongs to smaller chances.",
-            "misconception": "You may have thought that more is better.",
-            "hint": "What does a high chance do to the surprise?"
+            "explanation": "A larger loss belongs to a smaller probability.",
+            "hint": "Which of the two models has the smaller loss?"
           }
         },
         {
           "id": "share",
-          "label": "B guessed the right word in more cases.",
+          "label": "For B, the real word was more often the most likely one.",
           "correct": false,
           "feedback": {
-            "explanation": "The loss looks at the chances of the real words. It does not count right guesses.",
-            "misconception": "You may have mixed up the loss with a number of hits.",
-            "hint": "What is measured for each word?"
+            "explanation": "The loss measures the probabilities of the real words. It does not count how often the real word was the most likely one.",
+            "hint": "What does the loss measure for a single word?"
           }
         },
         {
           "id": "right",
-          "label": "B was less surprised by this text.",
+          "label": "On average, the words of the text surprised B less.",
           "correct": true
         },
         {
           "id": "every",
-          "label": "B gave every single word a larger chance.",
+          "label": "B gave every single word a larger probability than A.",
           "correct": false,
           "feedback": {
-            "explanation": "Only the means are known. For some words A may be better.",
-            "misconception": "You may have read a mean as a rule for each word.",
-            "hint": "What does a mean say about a single word?"
+            "explanation": "Only the means are known. For some words, A may have given the larger probability.",
+            "hint": "If one mean is smaller, must every single number be smaller?"
           }
         }
       ],
@@ -868,7 +824,7 @@
         "kind": "conceptual",
         "rationale": "Two means are given. The question is what they mean, not how to calculate them."
       },
-      "whyCorrect": "The mean loss is the mean surprise. B has the smaller one, so on the whole the real words fitted better to its chances."
+      "whyCorrect": "The mean loss is the mean surprise, and it is smaller for B. So B also gave the whole text a larger probability than A."
     }
   ]
 }

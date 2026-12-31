@@ -1,4 +1,5 @@
-import type { CoursePart, Lesson } from '../contracts/curriculum.ts';
+import type { CoursePart, Lesson, LessonStep } from '../contracts/curriculum.ts';
+import { VERSION } from './version.ts';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -50,3 +51,11 @@ export const links = {
   idea: (lesson: Pick<Lesson, 'id'>) => `${base}/course/map/${lessonSlug(lesson)}`,
   lesson: (lesson: Pick<Lesson, 'id'>) => `${base}/lesson/${lessonSlug(lesson)}`,
 };
+
+/** A new issue on GitHub, already filled in. Nothing is sent before the person sends it there. */
+export function reportLink(lesson?: Lesson, step?: LessonStep) {
+  const place = lesson && step && `step ${lesson.steps.indexOf(step) + 1} of ${lesson.metadata.title}`;
+  const about = place ? [`Lesson: ${lesson.metadata.title} (${lessonSlug(lesson)})`, `Step: ${place.split(' ')[1]} (${step.id})`] : [];
+  const body = ['What is wrong?', '', '', '---', ...about, `Version: ${VERSION}`].join('\n');
+  return `https://github.com/ahmxad/Ai-Math/issues/new?${new URLSearchParams({ title: place ? `Mistake in ${place}` : 'Mistake in the app', body })}`;
+}

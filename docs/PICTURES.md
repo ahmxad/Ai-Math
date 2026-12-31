@@ -15,23 +15,24 @@ lesson and fails when a lesson uses something the app cannot show.
 
 | `kind` | What moves | Sentence | Notes |
 |---|---|---|---|
-| `number-line` | `value`: the first mark | Now at 3 | One step is one `tick`. Other marks stay. `numbers: 'fractions'` writes ticks between whole numbers as fractions. |
+| `number-line` | `value`: the first mark | Now at 3 | One step is one `tick`. Other marks stay. A mark with `isMean` is a triangle below the line. `numbers: 'fractions'` writes ticks between whole numbers as fractions. |
 | `fraction` | `numerator`: the filled parts of the first bar | 3 of 4 equal parts | Equally long bars below each other, each with an optional label. |
 | `arithmetic-groups` | `group-1`, `group-2`, …: the size of each group | 2 + 3 = 5 | See below. |
 | `equation-balance` | the `variable`, 0 to 10 | Left 3, right 5. The right side is heavier. | Drawn level when not interactive. |
 | `coordinate-plane` | `x`, `y`: the first point | 3 right, 2 up | Whole steps. `joined` draws lines between the points. |
 | `vector-plane` | `x`, `y`: the first arrow | 3 right, 2 up | Arrows start at zero, or at `from`. Up to four colours. The movable one shows its two numbers as a dotted path. An arrow that a shorter one covers is drawn wide. With `score: true` the sentence adds the dot product of the first two arrows. |
-| `function-graph` | the `variable`: a point on the first function | At x = 2 the height is 4 | Up to three functions. `area` fills the space between the first one and the axis. `points` draws examples from the data as dots. |
+| `function-graph` | the `variable`: a point on the first function | At x = 2 the height is 4 | Up to four functions, better three. `area` fills the space between the first one and the axis. `points` draws examples from the data as dots. |
 | `derivative-tangent` | the `variable`: where the line touches | At x = 1 the slope is 2 | Shows one unit to the right and the slope as a dotted triangle. A slider lab with the parameter `zoom` moves closer to the point instead. |
 | `gradient-descent` | `steps`: from 0 to `steps` | After 2 moves: x = 1, height 1 | The height range comes from the curve. |
-| `function-machine` | the `variable`: what goes in, from -5 to 5 | 3 goes in, then 4, and 8 comes out | One row for each machine: in on the left, out on the right. The output of a row goes into the next. |
+| `function-machine` | the `variable`: what goes in, from -5 to 5 | Input 3, then 4, output 8 | One row for each machine: in on the left, out on the right. The output of a row goes into the next. |
 | `matrix-grid` | `row`, `column`: what is chosen, counted from 1 | Row 2, column 1: 3 | See below. |
 | `probability-chart` | `outcome`: which bar is chosen, counted from 1 | rain: 0.3 | One bar for each outcome. A full bar is a chance of 1. `probability: null` shows a question mark and no bar. |
 
 `matrix-grid` draws one or more tables of numbers between square brackets. A vector is a table with one row or one
 column. A chosen row or column is tinted, and the entry where both meet has a ring. With `product: true` there are
 exactly two tables: the app multiplies them, draws the result behind them, and the sentence shows the calculation of
-the chosen entry. For a question, give `matrices` without `product`: then no result is drawn. Up to eight
+the chosen entry. `rowNames` and `columnNames` write a short name at each row and column, such as words or days: use them whenever a row or
+column stands for something, and never put such names into `label`. Lists below each other show the `columnNames` of the first one. For a question, give `matrices` without `product`: then no result is drawn. Up to eight
 columns fit next to each other at 320 px.
 
 `arithmetic-groups` draws dots in rows of five. `add` shows the groups with a plus between them.
@@ -82,7 +83,7 @@ A letter without a parameter has no value, and the curve cannot be drawn.
 
 ## Looking at a lesson
 
-`npm run build` and then `npm run screenshots -- <folder> [lesson-slug ...]` photographs every step at
-390 px in the light and the dark theme. Give each axis at most ten whole steps, so that one box is one
+`npm run build` and then `npm run look -- <folder> [lesson-slug ...]` photographs every step at
+390 px in the light and the dark theme. `--size=1366x768` shows them on a laptop. Give each axis at most ten whole steps, so that one box is one
 step and a slope looks as steep as it is. A graph
 gets equal units only when its height range is 0.55 to 1.3 times its width range, so prefer square ranges.

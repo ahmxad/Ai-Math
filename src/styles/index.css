@@ -68,6 +68,8 @@
 
   --text-title: 2rem;
   --text-tick: 14px;
+  /* 1.25rem, and a little smaller below 360 px, so that a long formula fits without scrolling. */
+  --text-formula: clamp(1.1rem, 5.6vw, 1.25rem);
   --font-tick: KaTeX_Main, serif;
   --radius-card: 0.875rem;
 }
@@ -119,6 +121,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
+    /* On an iPhone on its side, the notch covers one of the two sides. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     font-size: 1.125rem;
     font-weight: 360;
     line-height: 1.6;
@@ -137,8 +141,10 @@
     line-height: 1.12;
   }
   strong,
-  b {
+  b,
+  dfn {
     font-weight: 640;
+    font-style: normal;
   }
   p {
     text-wrap: pretty;
@@ -151,6 +157,7 @@
   [tabindex='-1']:focus-visible {
     outline: none;
   }
+  /* Transitions get no time at all: even 0.01 ms would start one for every property of every element, also for the `zoom` that `grow` measures. Animations keep a little, because code waits for their end. */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -158,7 +165,7 @@
       animation-duration: 0.01ms !important;
       animation-delay: 0s !important;
       transition-delay: 0s !important;
-      transition-duration: 0.01ms !important;
+      transition-duration: 0s !important;
     }
   }
   /* The same for "No motion" in the settings. */
@@ -169,7 +176,7 @@
       animation-duration: 0.01ms !important;
       animation-delay: 0s !important;
       transition-delay: 0s !important;
-      transition-duration: 0.01ms !important;
+      transition-duration: 0s !important;
     }
   }
   /* High contrast colours of the device remove backgrounds and shadows, so the state of a control needs a frame of its own. */
@@ -190,6 +197,24 @@
     .level-bar > span,
     .download-bar > span {
       background: Highlight !important;
+    }
+    /* These colours are the picture itself. */
+    .bg-series-1,
+    .bg-series-2,
+    .bg-series-3,
+    .slider,
+    .matrix-brackets {
+      forced-color-adjust: none;
+    }
+    /* The browser puts a plate behind each piece of a text. In a formula they would cover the letter below a hat and the bar of a fraction. */
+    .katex {
+      forced-color-adjust: preserve-parent-color;
+    }
+    .slider {
+      background-image: linear-gradient(CanvasText) !important;
+    }
+    .matrix-brackets {
+      --bracket: linear-gradient(CanvasText 0 0) !important;
     }
     .segment:has(:checked),
     .token[aria-pressed='true'],
@@ -279,12 +304,19 @@
     min-height: 3rem;
     align-items: center;
     justify-content: center;
+    text-wrap: balance;
     border: 1.5px solid var(--color-edge);
     border-radius: 0.625rem;
     padding: 0.5rem 0.875rem;
     background: var(--color-surface);
     font-size: 1.25rem;
     line-height: 1.3;
+  }
+  /* On the smallest phones, a long word such as “independent” would touch the frame. */
+  @media (max-width: 23rem) {
+    .token {
+      font-size: 1.125rem;
+    }
   }
   .token:active {
     background: var(--color-primary-soft);
@@ -339,6 +371,7 @@
     display: grid;
     min-height: 2.75rem;
     place-items: center;
+    padding-inline: 0.75rem;
     border: 1.5px solid var(--color-edge);
     border-radius: 0.75rem;
     corner-shape: bevel;
@@ -360,7 +393,20 @@
     height: 1.375rem;
     flex: none;
     outline: none;
-    accent-color: var(--color-primary);
+    appearance: none;
+    border: 2px solid var(--color-edge);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .choice-dot:checked {
+    border-color: var(--color-primary);
+    background: radial-gradient(var(--color-primary) 45%, transparent 50%);
+  }
+  /* These colours are not ours, so the browser draws its own button. */
+  @media (forced-colors: active) {
+    .choice-dot {
+      appearance: auto;
+    }
   }
   /* The square brackets around a table of numbers. */
   .matrix-brackets {
@@ -376,6 +422,33 @@
   }
   .katex-display {
     margin: 0.25rem 0;
+  }
+  /* One formula in several lines, as papers write it: the first line begins on the left and the last one ends on the right. */
+  .formula-lines {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: center;
+    margin-inline: auto;
+    font-size: var(--text-formula);
+  }
+  .formula-lines > * {
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 0.15em;
+  }
+  .formula-lines > :first-child {
+    align-self: start;
+  }
+  .formula-lines > :not(:first-child) {
+    padding-left: 1em;
+  }
+  .formula-lines > :last-child {
+    align-self: end;
+  }
+  .formula-lines + .formula-lines {
+    margin-top: 0.5rem;
   }
   /* Numbers on axes use the same digits as the formulas. */
   .tick text {
@@ -568,6 +641,11 @@
 .level-sign-on {
   color: color-mix(in oklab, var(--level) 50%, var(--color-ink));
 }
+@media (forced-colors: active) {
+  .token[aria-pressed='true'] .level-sign {
+    color: inherit;
+  }
+}
 .level-row-done .level-sign {
   filter: drop-shadow(0 0 0.5rem var(--level));
 }
@@ -698,6 +776,23 @@
   flex: 1;
   padding: 0.75rem 1.25rem 2rem;
 }
+/* On the smallest phones, a tile and an answer are too narrow for the longest part of a formula in its usual size. */
+@media (max-width: 23rem) {
+  .token .katex,
+  .choice .katex {
+    font-size: 1em;
+  }
+}
+/* The stylesheet of KaTeX would keep the lines of one formula as far apart as two formulas. */
+.formula-lines .katex-display {
+  margin-block: 0.2em;
+}
+/* A page with only one thing to say: a title, a sentence and a button, in one column. */
+.calm {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+}
 .player-page {
   width: 100%;
   max-width: 36rem;
@@ -705,14 +800,55 @@
   margin-inline: auto;
   padding: 0.5rem 1.25rem 2.5rem;
 }
+.player-work {
+  display: flex;
+  flex-direction: column;
+}
+/* On a phone, what explains the answer comes after the answer. */
+.player-picture {
+  display: contents;
+}
+.player-answer {
+  order: 1;
+}
+.player-picture ~ .player-answer {
+  margin-top: 1rem;
+}
+.player-explains {
+  order: 2;
+  margin-top: 1.25rem;
+}
+.player-keys {
+  display: flex;
+  gap: 0.75rem;
+}
 .player-foot {
   position: sticky;
   bottom: 0;
-  display: flex;
-  gap: 0.75rem;
   border-top: 1px solid var(--color-line);
   background: var(--color-ground);
   padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+/* A page at 400 % has no room for bars that stay. They scroll away with the page. On a wide screen the question stays too, so more room is needed. */
+@media (max-height: 20rem), (min-width: 64rem) and (max-height: 26rem) {
+  html {
+    scroll-padding-block: 0.5rem !important;
+  }
+  .player-head,
+  .player-foot,
+  .player-main > h1 {
+    position: static !important;
+  }
+  .player-main > h1 {
+    background: none !important;
+  }
+}
+/* On a wide screen the tabs are on the left, where they cover nothing. */
+@media (max-height: 20rem) and (max-width: 47.99rem) {
+  .shell-nav {
+    position: static;
+  }
 }
 
 @media (min-width: 48rem) {
@@ -723,10 +859,13 @@
   .shell-nav {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 6.5rem;
+    width: calc(6.5rem + env(safe-area-inset-left));
+    padding-left: env(safe-area-inset-left);
     grid-template-columns: 1fr;
-    align-content: center;
-    gap: 0.75rem;
+    align-content: safe center;
+    /* Five tabs need 20rem. A phone on its side has little more. */
+    gap: clamp(0rem, (100svh - 20rem - env(safe-area-inset-bottom)) / 4, 0.75rem);
+    overflow-y: auto;
   }
   .shell-head {
     padding-inline: 1.5rem;
@@ -739,6 +878,29 @@
   }
   .shell-reading {
     max-width: 44rem;
+  }
+  /* A step: one column in the middle, and bars from edge to edge. */
+  .player {
+    --side: max(1.25rem, calc((100% - 40rem) / 2));
+    max-width: none;
+  }
+  .player-bar {
+    margin-inline: calc(var(--side) - 0.75rem);
+    padding-inline: 0;
+  }
+  .player-main,
+  .player-foot,
+  .player-position {
+    padding-inline: var(--side);
+  }
+  /* The light of the level goes on behind the bar and the question as if they had no ground of their own. */
+  .level-light .player-head,
+  .level-light .player-main > h1 {
+    background: linear-gradient(color-mix(in oklab, var(--level) 16%, transparent) 4rem, transparent 70%) 0 0 / 100% 100vh no-repeat var(--color-ground);
+  }
+  .level-light .player-main > h1 {
+    /* As far up as the question stands below the top of the page. */
+    background-position-y: calc(-4rem - var(--position, 0rem) - var(--drop, 0rem) - env(safe-area-inset-top));
   }
   /* No bar at the bottom, so the first screen is higher. */
   .shell .first-screen {
@@ -763,7 +925,8 @@
     top: 1rem;
     flex-direction: column;
     margin: 0;
-    padding: 0.75rem 0;
+    /* Room for the frame of the focus, which a row that scrolls cuts off. */
+    padding: 0.75rem 0.375rem;
   }
   .symbol-tabs button {
     justify-content: space-between;
@@ -872,38 +1035,165 @@
     position: relative;
   }
 
-  /* A step: its picture on the left, and the question with the answers on the right. */
+  /* A step: its picture on the left, as high as the screen allows, and the question with the answers on the right. */
   .player {
-    max-width: 76rem;
+    --side: max(2.5rem, calc((100% - 80rem) / 2));
+  }
+  .player > .split {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+  }
+  /* The line with the topic and the number of the question. */
+  .player:has(> .player-position) {
+    --position: 3.25rem;
+  }
+  .player-position {
+    min-height: 3.25rem;
+  }
+  .player-main,
+  .player-foot {
+    display: grid;
+    column-gap: 3rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
   .player-main {
-    --fit: 58svh;
-    display: grid;
     align-content: start;
     align-items: start;
-    column-gap: 3.5rem;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     /* The last row takes the height of the picture, so that the rows of the words stay close together. */
     grid-template-rows: repeat(6, min-content) 1fr;
-    padding-top: 2rem;
-  }
-  .player-main > * {
-    grid-column: 2;
+    padding-block: 0 1.5rem;
   }
   .player-work {
     display: contents;
   }
-  .player-work > * {
+  .player-main > *,
+  .player-work > *,
+  .player-keys {
     grid-column: 2;
   }
-  .player-work > .player-picture {
+  .player-answer,
+  .player-explains {
+    order: 0;
+  }
+  /* The question stays in sight. */
+  .player-main > h1 {
     position: sticky;
-    top: 6rem;
+    z-index: 5;
+    top: calc(4rem + env(safe-area-inset-top));
+    margin-bottom: 0;
+    padding-top: 1.5rem;
+    background-color: var(--color-ground);
+    box-shadow: none;
+  }
+  .player-picture {
+    /* What the two bars and the space around the picture leave. */
+    --stage: calc(100svh - 11.75rem - var(--position, 0rem) - env(safe-area-inset-top));
+    /* The height that is left for the drawing itself. More than 36rem would only make its letters larger than the text. */
+    --fit: min(36rem, calc(var(--stage) - 2.75rem - var(--sliders, 0rem) - var(--legend, 0rem)));
+    position: sticky;
+    top: calc(5.5rem + env(safe-area-inset-top));
+    display: flex;
+    min-height: min(44rem, var(--stage));
+    max-height: var(--stage);
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+  }
+  .player-work > .player-picture {
     grid-column: 1;
     grid-row: 1 / -1;
   }
-  .player-foot {
-    padding-left: calc(53.5% + 1rem);
+  .player-picture:has(> .picture-movable) {
+    --sliders: 7.5rem;
+  }
+  .player-picture:has(.picture-legend) {
+    --legend: 2.5rem;
+  }
+  .player-picture > .picture {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  .player-picture .picture-drawing {
+    margin-block: auto;
+  }
+  .player-picture > .picture-low {
+    flex: 0 1 auto;
+    padding-block: 1.75rem;
+  }
+  /* There is room for the whole formula. If not, it still breaks where a phone breaks it. */
+  .player-picture .formula-lines {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: center;
+  }
+  /* A box that can scroll has no baseline of its own. */
+  .player-picture .formula-lines > * {
+    align-self: baseline;
+    overflow: visible;
+    padding-inline: 0;
+  }
+  .player-picture .katex-display {
+    margin-block: 0.3em;
+  }
+  .player-explains {
+    margin-top: 0;
+  }
+  .player-picture ~ .player-answer {
+    margin-top: 0.5rem;
+  }
+  /* A step without a picture: one calm column in the middle. */
+  .player-main.player-plain,
+  .player-foot.player-plain {
+    justify-content: center;
+    grid-template-columns: minmax(0, 40rem);
+  }
+  .player-plain > *,
+  .player-plain .player-work > *,
+  .player-plain .player-explains {
+    grid-column: 1;
+  }
+  .player-plain .player-work > .player-picture {
+    display: contents;
+  }
+  .player-main.player-plain {
+    --drop: clamp(0rem, 24svh - 9rem, 6rem);
+    padding-top: var(--drop);
+  }
+}
+
+@media (min-width: 80rem) {
+  /* The names in a drawing grow with it, or the numbers of the axes would be larger. */
+  .player-picture .picture-drawing:not(.picture-text) {
+    --closer: 1.25rem;
+    & .text-base {
+      font-size: 1.25rem;
+    }
+  }
+}
+/* A large screen: everything grows a little, so that the lower part is not empty. */
+@media (min-width: 100rem) and (min-height: 56rem) {
+  .player {
+    --side: max(2.5rem, calc((100% - 100rem) / 2));
+  }
+  .player-main {
+    font-size: 1.25rem;
+  }
+  .player-main > h1 {
+    font-size: 1.875rem;
+  }
+  .player-main.player-plain,
+  .player-foot.player-plain {
+    grid-template-columns: minmax(0, 46rem);
+  }
+  .player-picture {
+    --fit: min(46rem, calc(var(--stage) - 2.75rem - var(--sliders, 0rem) - var(--legend, 0rem)));
+    min-height: min(56rem, var(--stage));
+  }
+  .player-picture .picture-drawing:not(.picture-text) .text-base {
+    font-size: 1.375rem;
   }
 }
 
@@ -911,6 +1201,7 @@
 .lab {
   position: fixed;
   inset: 0;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1017,7 +1308,7 @@ a.lab-topic-button {
 .lab-topic .katex {
   line-height: 0.9;
 }
-@media (max-width: 55.99rem) {
+@media (max-width: 55.99rem), (max-height: 29.99rem) {
   .lab-topic,
   .lab-lesson {
     display: none;
@@ -1073,7 +1364,7 @@ a.lab-topic-button {
 }
 /* Room for the longest result: if it grew during a drag, the picture would move under the finger. */
 .lab-says {
-  height: 6rem;
+  min-height: 6rem;
   padding: 0.5rem 1rem 0;
   line-height: 1.3;
 }
@@ -1203,7 +1494,7 @@ a.lab-topic-button {
   animation: from-left 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 /* A very small phone, a phone on its side, or large letters: the picture keeps its height, and the page scrolls. */
-@media (max-height: 39rem) and (max-width: 55.99rem), (max-width: 21.5rem) {
+@media (max-height: 39rem) and (max-width: 55.99rem), (max-height: 29.99rem), (max-width: 21.5rem) {
   .lab {
     overflow-y: auto;
   }
@@ -1227,21 +1518,79 @@ a.lab-topic-button {
   .level-sign {
     display: none;
   }
-  .player-foot .button {
-    min-width: 0;
+  :root {
+    --text-title: 1.5rem;
+  }
+  /* The words of a row or a card stand below its picture, with the whole width. */
+  .list-row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .list-row > .flex-1 {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .topic-card {
+    grid-template: none / minmax(0, 1fr);
+  }
+  .topic-card > * {
+    grid-column: 1;
+  }
+  .level-row > svg {
+    display: none;
+  }
+  /* A wide picture scrolls by itself, and not the page. */
+  .player-picture .picture {
+    overflow-x: auto;
+  }
+  /* So that each number key has 44 pixels. */
+  .player-main {
+    padding-inline: 20px;
+  }
+  .player-main > h1 {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+}
+/* Letters of 200 % on a phone: the arrows beside the main button do not grow, so that its name has room. */
+@media (max-width: 15rem) {
+  .player-foot {
     padding-inline: 0.5rem;
+  }
+  .player-keys {
+    gap: 0.25rem;
+  }
+  .player-foot :is(.button, .icon-button)[aria-label] {
+    width: 48px;
+    min-width: 48px;
+    padding: 0;
+  }
+  .player-answer .grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* A slider gets a line of its own below its two buttons, or its ball lies on them. */
+  .player-picture :has(> .slider) {
+    flex-wrap: wrap;
+  }
+  .player-picture .slider {
+    order: 1;
+    flex-basis: 100%;
+  }
+  /* A short word such as “query” stays in one piece. */
+  .token {
+    padding-inline: 0.125rem;
   }
 }
 /* Large letters need more lines. The picture may move here, because the page scrolls anyway. */
 @media (max-width: 21.5rem) {
+  .player-foot .button {
+    min-width: 2.75rem;
+    padding-inline: 0.5rem;
+  }
   .lab-topic {
     height: auto;
     min-height: 6.75rem;
     padding-bottom: 0.5rem;
-  }
-  .lab-says {
-    height: auto;
-    min-height: 6rem;
   }
   .lab-head,
   .lab-topics,
@@ -1250,7 +1599,7 @@ a.lab-topic-button {
   }
 }
 /* On a wide screen the words stand beside the picture. */
-@media (min-width: 56rem) {
+@media (min-width: 56rem) and (min-height: 30rem) {
   /* The picture and its result on the left, everything about it on the right. */
   .lab {
     display: grid;
@@ -1275,7 +1624,7 @@ a.lab-topic-button {
     padding: 0.5rem 1.5rem 1rem;
   }
   .lab-says {
-    height: 4.25rem;
+    min-height: 4.25rem;
     padding: 0;
   }
   .lab-controls {
@@ -1293,6 +1642,8 @@ a.lab-topic-button {
     flex-direction: column;
     gap: 1.25rem;
     overflow-y: auto;
+    /* The button for the lesson stays at the bottom, and what has the focus stays above it. */
+    scroll-padding-bottom: 6.5rem;
     background: color-mix(in oklab, var(--color-surface) 82%, transparent);
     padding: 1.5rem;
   }
@@ -1332,11 +1683,15 @@ a.lab-topic-button {
     background: var(--color-ground);
   }
   .lab-lesson {
+    position: sticky;
+    bottom: 0;
+    flex: none;
     margin-top: auto;
+    background: var(--color-surface);
     text-wrap: balance;
   }
 }
-@media (min-width: 56rem) and (max-width: 79.99rem) {
+@media (min-width: 56rem) and (max-width: 79.99rem) and (min-height: 30rem) {
   .lab-now {
     grid-template-columns: minmax(0, 1fr);
   }

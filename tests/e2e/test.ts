@@ -1,4 +1,4 @@
-import { test as base, type Page } from '@playwright/test';
+import { test as base, type Locator, type Page } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
@@ -24,6 +24,16 @@ export const isAtRest = (page: Page) =>
     })
     // The page is being replaced already, by the app itself.
     .catch(() => {});
+
+/** Nothing lies over all of it. Firefox does not scroll when a part of a control is in sight already, so a part is enough. */
+export const isSeen = (control: Locator) =>
+  control.evaluate(own => {
+    const { left, top, width, height } = own.getBoundingClientRect();
+    return [0.1, 0.3, 0.5, 0.7, 0.9].some(share => own.contains(document.elementFromPoint(left + width / 2, top + height * share)));
+  });
+
+/** On a busy computer, Firefox sometimes starts without WebGL and says so. Then the painted picture stays, as it should. For `allowed`, where a test asks for live glass. */
+export const isRefused = (problem: string) => problem.includes('Failed to create WebGL context');
 
 /**
  * Every test fails on uncaught errors, console errors and warnings (which is where Solid
@@ -51,6 +61,10 @@ export const test = base.extend<{ cleanBrowser: void; graphics: string; allowed:
       await context.addInitScript(choice => {
         // Pages without an address have no storage.
         if (location.protocol.startsWith('http') && !localStorage.getItem('ai-math-quest-graphics')) localStorage.setItem('ai-math-quest-graphics', choice);
+        // An element that changes its size while sizes are reported. Every browser tells only the page, and WebKit tells the test, if the computer is slow.
+        addEventListener('error', ({ message }) => {
+          if (message.includes('ResizeObserver')) console.error(message);
+        });
       }, graphics);
       const problems: string[] = [];
       context.on('weberror', error => problems.push(`uncaught: ${error.error().message}`));

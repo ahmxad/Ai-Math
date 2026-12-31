@@ -1,5 +1,4 @@
 import { createMemo, For, useContext } from 'solid-js';
-import { Icon } from '../components/Icon.tsx';
 import { LessonRow } from '../components/LessonRow.tsx';
 import { LevelSign } from '../components/LevelSign.tsx';
 import { Title } from '../components/Title.tsx';
@@ -36,15 +35,15 @@ function Level(props: { readonly level: CurriculumUnit; readonly index: number; 
   const parts = () => map.parts.filter(({ unitId }) => unitId === props.level.unit.id);
   return (
     <details class="card group" open={props.next?.unitId === props.level.unit.id}>
-      <summary class="flex min-h-16 cursor-pointer items-center gap-3 rounded-card py-3 pr-5 pl-2">
+      <summary class="flex min-h-16 max-[17rem]:flex-wrap cursor-pointer items-center gap-3 rounded-card py-3 pr-5 pl-2">
         <LevelSign unitId={props.level.unit.id} index={props.index} isOn={doneIn(progress(), props.level) > 0} />
-        <h2 class="flex-1 text-xl">{props.level.unit.metadata.title}</h2>
+        <h2 class="flex-1 text-xl max-[17rem]:basis-full">{props.level.unit.metadata.title}</h2>
         <span class="text-base text-muted">
           {doneIn(progress(), props.level)} of {props.level.lessons.length}
           <span class="sr-only"> lessons finished</span>
         </span>
-        <span class="text-muted group-open:rotate-180">
-          <Icon name="down" />
+        <span class="text-2xl text-muted group-open:rotate-45" aria-hidden="true">
+          +
         </span>
       </summary>
       <div class="px-5 pb-5 lg:columns-2 lg:gap-x-12">
@@ -53,11 +52,11 @@ function Level(props: { readonly level: CurriculumUnit; readonly index: number; 
           {part => (
             <section class="mt-6 break-inside-avoid">
               <h3 class="text-lg">
-                <a href={links.part(part)} class="underline">
+                <a href={links.part(part)} class="inline-flex min-h-11 items-center underline">
                   {part.title}
                 </a>
-                <span class="block text-base text-muted">{part.about}</span>
               </h3>
+              <p class="text-base text-muted">{part.about}</p>
               <ol class="mt-1 divide-y divide-line">
                 <For each={props.level.lessons.filter(({ id }) => part.lessonIds.includes(id))}>
                   {lesson => <LessonRow lesson={lesson} href={links.lesson(lesson)} isNext={props.next === lesson} />}

@@ -24,15 +24,16 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\to': 'goes to',
   '\\partial': 'partial',
   '\\nabla': 'the gradient of',
-  '\\max': 'the larger of',
+  '\\max': 'the maximum of',
   '\\cos': 'the cosine of',
   '\\sin': 'the sine of',
   '\\dots': 'and so on',
+  '\\int': 'the integral of',
   '\\in': 'is in',
   '\\notin': 'is not in',
   '\\top': 'transposed',
   '\\mid': 'given',
-  '\\sim': 'is drawn from',
+  '\\sim': 'is sampled from',
   '\\infty': 'infinity',
   '\\leftarrow': 'becomes',
   '\\coloneqq': 'is defined as',
@@ -42,7 +43,7 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\pm': 'plus or minus',
   '\\ll': 'is much less than',
   '\\gg': 'is much greater than',
-  '\\odot': 'times, place by place,',
+  '\\odot': 'times, entry by entry,',
   '\\exp': 'exp',
   '\\min': 'the smaller of',
   '\\boxed': '',
@@ -62,7 +63,7 @@ const STRUCTURES = new Set(['\\frac', '\\sqrt', '\\log', '\\lvert', '\\rvert', '
 /** Letters that name a vector: the dot between two of them is the dot product. */
 const VECTORS = new Set(['u', 'v', 'q', 'k']);
 /** Letters that name a function when a bracket follows: f(x) is "f of x", not "f times x". */
-const FUNCTIONS = new Set(['f', 'g', 'r', 'L', 'H', 'P', 'p', 'O', '\\pi', '\\exp', '\\kl', '\\boldsymbol', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
+const FUNCTIONS = new Set(['f', 'g', 'r', 'L', 'H', 'P', 'p', 'q', 'O', '\\pi', '\\exp', '\\kl', '\\boldsymbol', '\\sigma', '\\operatorname{softmax}', '\\operatorname{Attention}', '\\operatorname{Concat}', '\\operatorname{FFN}', '\\operatorname{LayerNorm}']);
 /** Greek letters that stand for a number. */
 const LETTERS = new Set(['\\mu', '\\sigma', '\\theta', '\\eta', '\\alpha', '\\epsilon', '\\beta', '\\phi', '\\Phi', '\\pi']);
 
@@ -82,20 +83,30 @@ function fraction(top: string, bottom: string): string {
   if (name && Number.isInteger(part) && part > 0 && part < whole) {
     return `${NUMBERS[part]} ${part === 1 ? name : `${name}s`}`;
   }
-  return /^(d|partial) /.test(top) && /^(d|partial) /.test(bottom) ? `${top}, ${bottom}` : `${top} over ${bottom}`;
+  if (/^(d|partial) /.test(top) && /^(d|partial) /.test(bottom)) return `${top}, ${bottom}`;
+  return `${closed(top, OVER)} over ${closed(bottom, TIMES_OR_OVER)}`;
 }
 
 function power(exponent: string): string {
   // A raised capital letter is a label: W^Q is "W Q".
   if (exponent === NAMES['\\top'] || exponent === NAMES['*'] || /^[A-Z]$/.test(exponent)) return exponent;
   if (exponent === '2') return 'squared';
-  return exponent === '3' ? 'cubed' : `to the power of ${exponent}`;
+  return exponent === '3' ? 'cubed' : `to the power of ${closed(exponent, TIMES_OR_OVER)}`;
 }
 
-/** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
 /** A plus or minus outside of spoken brackets: without brackets, nobody hears where such a part ends. */
-const isOpenSum = (spoken: string) => / (plus|minus) /.test(spoken.replace(/open bracket .*? close bracket/g, ''));
+const isOpenSum = (spoken: string): boolean => {
+  // From the inside to the outside.
+  const outside = spoken.replace(/open bracket(?:(?!open bracket).)*?close bracket/g, '');
+  return outside === spoken ? / (plus|minus) /.test(spoken) : isOpenSum(outside);
+};
+/** The bar of a fraction, and not “the sum over i”. */
+const OVER = /(?<!the sum|the product|value|,) over /;
+const TIMES_OR_OVER = new RegExp(`${OVER.source}| times `);
+/** The part of a formula in spoken brackets, if it is a sum or has another word after which nobody hears where it ends. */
+const closed = (spoken: string, open: RegExp) => (isOpenSum(spoken) || open.test(spoken) ? `open bracket ${spoken} close bracket` : spoken);
 
+/** Reads a formula aloud, for example `-\frac{1}{2}` as "negative one half". */
 export function speak(latex: string): string {
   // Large brackets are read like small ones.
   const tokens = (latex.replace(KL, '\\kl').replace(RAISED_T, '^{\\top}').match(TOKEN) ?? []).filter(token => token !== '\\left' && token !== '\\right');
@@ -143,8 +154,8 @@ export function speak(latex: string): string {
         const isInput = FUNCTIONS.has(name);
         const inner = read(tokens.length, ')');
         at++;
-        if (isInput) words.push('of');
-        if (isInput && inner.includes(', ') && isOpenSum(inner)) {
+        if (isInput && !(name === 'p' && isOpenSum(inner) && !inner.includes(', '))) words.push('of');
+        if ((isInput && inner.includes(', ') || ['\\max', '\\min', '\\sin', '\\cos', 'p'].includes(name)) && isOpenSum(inner)) {
           value(`, open bracket, ${inner}, close bracket`);
           continue;
         }
@@ -161,8 +172,9 @@ export function speak(latex: string): string {
           value(isInput ? inner.replace(',', ' and') : `the point ${inner}`);
           continue;
         }
-        // Brackets around a single number only keep two signs apart.
-        value(/^(negative )?([\d.]+|[a-z]+( sub \w+)?)$/.test(inner) ? inner : `, open bracket, ${inner}, close bracket`);
+        // Brackets around a single number only keep two signs apart. Before a power they also say what is multiplied by itself.
+        const isPower = tokens[at] === '^' && inner.startsWith('negative');
+        value(!isPower && /^(negative )?([\d.]+|[a-z]+( sub \w+)?)$/.test(inner) ? inner : `, open bracket, ${inner}, close bracket`);
       } else if (token === '-' || token === '−') {
         words.push(isAfterValue ? 'minus' : 'negative');
         isAfterValue = false;
@@ -171,7 +183,8 @@ export function speak(latex: string): string {
         value(fraction(top, argument()));
       } else if (['\\hat', '\\bar', '\\tilde'].includes(token)) value(`${argument()} ${token.slice(1)}`);
       else if (token === '\\mathbf' || token === '\\boldsymbol') {
-        value(`bold ${argument()}`);
+        const name = argument();
+        value(`bold ${/^[A-Z]$/.test(name) ? 'capital ' : ''}${name}`);
         isAfterVector = true;
       }
       else if (token === '\\kl') {
@@ -192,28 +205,38 @@ export function speak(latex: string): string {
       } else if (token === '\\sqrt') {
         const inner = argument();
         // Otherwise nobody hears where the root ends. Commas would split the inputs of a function.
-        const needsEnd = inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
+        const needsEnd = isOpenSum(inner) || inner.includes(' ') && !/^([)\]},=]|\\(approx|rVert|rvert|quad|end|text|\}))?$/.test(tokens[at] ?? '');
         value(`the square root of ${needsEnd ? `open bracket ${inner} close bracket` : inner}`);
       }
       else if (token === '\\lvert') {
         const isSize = ['\\mathcal', 'S'].includes(tokens[at]!) || (tokens[at] === 'y' && tokens[at + 1] === '\\rvert');
-        value(`${isSize ? 'the size of' : 'the absolute value of'} ${read(tokens.length, '\\rvert')}`);
+        value(`${isSize ? 'the size of' : 'the absolute value of'} ${closed(read(tokens.length, '\\rvert'), /$^/)}`);
         at++;
       } else if (token === '\\lVert') {
         const inner = read(tokens.length, '\\rVert');
         at++;
-        let name = 'length';
+        let name = 'norm';
         if (tokens[at] === '_') {
           at++;
           name = `${argument()} norm`;
         }
-        // "The length of x squared" could mean the length of x².
+        // "The norm of x squared" could mean the norm of x².
         const isSquared = tokens[at] === '^' && tokens[at + 1] === '2';
         if (isSquared) at += 2;
         value(`the ${isSquared ? 'squared ' : ''}${name} of ${isOpenSum(inner) ? `, open bracket, ${inner}, close bracket` : inner}`);
       } else if (token === '\\{') {
-        value(`the set of ${read(tokens.length, '\\}')}`);
+        const inside = read(tokens.length, '\\}');
         at++;
+        if (tokens[at] !== '_') {
+          value(`the set of ${inside}`);
+          continue;
+        }
+        // Behind a set, an index says how many elements there are.
+        at++;
+        value(`the set of ${inside.replace('the point', 'the pair')}, for ${argument()}`);
+        if (tokens[at] !== '^') continue;
+        at++;
+        words.push(`to ${argument()}`);
       } else if (token === '\\begin') {
         argument();
         value(`the matrix with rows ${read(tokens.length, '\\end')}`);
@@ -228,9 +251,10 @@ export function speak(latex: string): string {
         value('the normal distribution');
         if (tokens[at] !== '(') continue;
         at++;
-        const [mean, variance] = read(tokens.length, ')').split(', ');
+        const inside = read(tokens.length, ')').split('; ');
         at++;
-        words.push(`with mean ${mean} and variance ${variance}`);
+        const [mean, variance] = inside.at(-1)!.split(', ');
+        words.push(`${inside.length > 1 ? `of ${inside[0]!.trim()}, ` : ''}with mean ${mean} and variance ${variance}`);
       } else if (token === '\\mathbb') {
         const letter = argument();
         if (letter === 'E' && ['[', '_'].includes(tokens[at]!)) {
@@ -239,7 +263,7 @@ export function speak(latex: string): string {
           if (tokens[at] === '_') {
             at++;
             const drawn = argument().replaceAll('the point', 'the pair');
-            words.push(drawn.includes('is drawn from') ? `, where ${drawn},` : `over ${drawn},`);
+            words.push(drawn.includes('is sampled from') ? `, where ${drawn},` : `over ${drawn},`);
           }
           words.push('of');
           at++;
@@ -260,7 +284,7 @@ export function speak(latex: string): string {
           at++;
           const limit = argument().replaceAll('the point', 'the pair');
           // A single letter or a set below names what is counted, without a start.
-          words.push(sign === '_' && /^([a-z]|the pair \w, \w)( is in .*)?$/.test(limit) ? `over ${limit.replace(' is in ', ' in ')}` : `${word} ${limit}`);
+          words.push(sign === '_' && /^([a-z]|the pair \w, \w)( is (not )?in .*)?$/.test(limit) ? `over ${limit.replace(/ is (not )?in /, ' $1in ')}` : `${word} ${limit}`);
         }
         words.push('of');
         isAfterValue = false;
@@ -277,6 +301,8 @@ export function speak(latex: string): string {
         if (hasBase) at++;
         words.push(hasBase ? `log base ${argument()} of` : 'log of');
         isAfterValue = false;
+        // “Log of 8 over 2” could also mean that the logarithm is divided.
+        if (tokens[at] === '\\frac') value(closed(argument(), OVER));
       } else if (token === '^') {
         // A raised letter in brackets is the number of an example, or of a layer.
         if (tokens[at] === '{' && tokens[at + 1] === '(') {
@@ -318,11 +344,11 @@ export function speak(latex: string): string {
       .replace(/ +([,.:;])/g, '$1');
   }
 
-  return read(tokens.length);
+  return read(tokens.length).replace(/^, /, '');
 }
 
-/** Text with formulas as one plain sentence, for names that cannot hold a formula. */
+/** Text with formulas as one plain sentence, for names that cannot hold a formula. Bold is only for the eye. */
 export const speakText = (text: string): string =>
   parseText(text)
-    .map(part => ('latex' in part ? speak(part.latex) : part.text))
+    .map(part => ('latex' in part ? speak(part.latex) : part.text.replaceAll('**', '')))
     .join('');

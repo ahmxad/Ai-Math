@@ -3,8 +3,11 @@
 A free web app that takes a complete beginner from zero mathematics to reading AI research papers. It teaches only the
 mathematics that AI needs: 178 short lessons in eight levels, from numbers to transformers and real papers.
 
-It works on a phone, a tablet or a computer. After the first visit it also works without the internet. There is no account,
-no advertising and no tracking. Your progress stays on your device, so download a backup now and then: You, Settings, Backup.
+It works on a phone, a tablet or a computer. There is no account, no advertising and no tracking. Your progress stays on your
+device, so download a backup now and then: Settings, Backup.
+
+**Without the internet:** a lesson that you opened once stays available. For the whole course, tap "Download for offline use" on
+the page Course, or in Settings, Downloads. It is about 1 MB to download and takes about 4 MB on the device.
 
 ## Install it
 
@@ -16,7 +19,8 @@ The app is online at <https://ahmxad.github.io/Ai-Math/>.
 from its new icon while you are still online. The installed app and Safari keep separate progress.
 More: [docs/ios-install.md](docs/ios-install.md).
 
-The app has not been tested on a real iPhone or iPad yet.
+It was opened in Safari on a simulated iPhone: the pages, the Lab, the download and a lesson without a network worked.
+A simulator is not an iPhone, and the app has not been tested on a real one yet.
 
 ## Made with AI
 
@@ -54,7 +58,9 @@ npm run dev                       # http://localhost:5173
 | `npm run check:reviews` | no question changed after its last review |
 | `npm run verify:answers` | proves the answer keys with SymPy |
 | `npm run verify:lean` | checks the formal proofs |
-| `npm run test:e2e` | builds, then tests in Chromium, Firefox and WebKit, including offline |
+| `npm run test:e2e` | builds, then tests in Chromium, Firefox and WebKit, including offline. This takes more than an hour on one computer |
+
+GitHub runs all of them for every push and every pull request, in parallel ([tests.yml](.github/workflows/tests.yml)). `main` accepts only what passed.
 
 `npm run build` writes to `dist/`. `npm run build:pages` writes the build for GitHub Pages, below the path `/Ai-Math/`, to `dist-pages/`.
 

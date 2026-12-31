@@ -3,8 +3,8 @@
   "unitId": "unit.vectors",
   "nodeId": "node.changes-nothing",
   "metadata": {
-    "title": "The table that changes nothing",
-    "summary": "What goes in comes out again.",
+    "title": "The identity matrix",
+    "summary": "Multiplying by the identity matrix changes nothing, as multiplying a number by 1 does.",
     "estimatedMinutes": 6
   },
   "prerequisiteLessonIds": [
@@ -17,11 +17,11 @@
     },
     {
       "id": "objective.changes-nothing-2",
-      "statement": "Say why it changes nothing"
+      "statement": "Explain why multiplying by $I$ changes nothing"
     },
     {
       "id": "objective.changes-nothing-3",
-      "statement": "Choose the size of $I$ that fits"
+      "statement": "Choose the $I$ with the shape that fits a product"
     }
   ],
   "introducesSymbolId": "symbol.identity",
@@ -37,9 +37,9 @@
   ],
   "aiApplications": [
     {
-      "title": "A layer that begins with I",
-      "explanation": "Training changes the weights of a layer little by little. Some networks begin with $I$ as such a table. If the layer only multiplies by its table, it first passes on every list unchanged. Then training decides what to change.",
-      "example": "With $I$ as its weights, and nothing else, a layer gives back $[7, -2, 5]$ for $[7, -2, 5]$. After a little training the table is $I$ with small changes."
+      "title": "Starting with the identity matrix",
+      "explanation": "Before training, the weights of a layer need some first values. A few networks begin with $I$ as the weight matrix. If the layer calculates only $Wx$, it then passes on every vector unchanged, and training changes the weights little by little.",
+      "example": "With $W = I$, such a layer gives back $[7, -2, 5]$ for $[7, -2, 5]$. After a little training, $W$ is $I$ with small changes."
     }
   ],
   "bookSectionIds": [
@@ -463,10 +463,10 @@
     {
       "id": "step.meet",
       "type": "story",
-      "prompt": "A table meets a list",
+      "prompt": "A product that changes nothing",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with the rows 1, 0, 0 and 0, 1, 0 and 0, 0, 1, times a list x with 7, minus 2, 5. The result is 7, minus 2, 5. Row 1 is marked.",
+        "altText": "A matrix W with the rows 1, 0, 0 and 0, 1, 0 and 0, 0, 1, times a column x with 7, minus 2 and 5. The result is a column with 7, minus 2 and 5. Row 1 is marked.",
         "interactive": true,
         "matrices": [
           {
@@ -511,17 +511,17 @@
         }
       },
       "body": [
-        "Here a table is multiplied with a list. Choose a row, and see what comes out.",
-        "The list comes out as it went in. This table changes nothing."
+        "Here a matrix $W$ is multiplied by a vector $x$. Choose each row, and follow how its entry of the result is calculated.",
+        "The result is the same as $x$. So multiplying by this matrix changes nothing."
       ]
     },
     {
       "id": "step.pick",
       "type": "story",
-      "prompt": "Each row picks one entry",
+      "prompt": "Each row keeps one entry",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with the rows 1, 0, 0 and 0, 1, 0 and 0, 0, 1, times a list x with 7, minus 2, 5. The result is 7, minus 2, 5. Row 2 is marked.",
+        "altText": "A matrix W with the rows 1, 0, 0 and 0, 1, 0 and 0, 0, 1, times a column x with 7, minus 2 and 5. The result is a column with 7, minus 2 and 5. Row 2 is marked.",
         "interactive": false,
         "matrices": [
           {
@@ -566,18 +566,18 @@
         }
       },
       "body": [
-        "Look at row $2$: $0$, $1$, $0$. The zeros drop two entries. The $1$ keeps the one in the middle.",
-        "Row $1$ keeps the first entry, and row $3$ keeps the last one. So every entry stays at its place."
+        "The zeros in row $2$ remove two entries of $x$, and the $1$ keeps the middle one. In the same way, row $1$ keeps the first entry, and row $3$ the last one.",
+        "The ones go from the top left to the bottom right. These entries of a matrix are called the **diagonal**."
       ],
       "latex": "0 \\cdot 7 + 1 \\cdot (-2) + 0 \\cdot 5 = -2"
     },
     {
       "id": "step.which",
       "type": "mcq",
-      "prompt": "Which table gives back every list $[a, b]$ as it was?",
+      "prompt": "Which matrix $W$ gives $Wx = x$ for every $x$ with two entries, such as $[6, 9]$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with two entries: 6 and 9.",
+        "altText": "A column x with the entries 6 and 9.",
         "interactive": false,
         "matrices": [
           {
@@ -664,9 +664,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here both entries of the result are $a + b$.",
-            "misconception": "You may have thought that a $1$ always changes nothing.",
-            "hint": "What does the row $1$, $1$ make out of $a$ and $b$?"
+            "explanation": "For $[6, 9]$, both entries of the result are $6 + 9 = 15$.",
+            "hint": "The first entry should be $6$. By which number must the $9$ be multiplied, so that it disappears?"
           }
         },
         {
@@ -721,9 +720,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This gives $[b, a]$: the two entries change places.",
-            "misconception": "You may have looked only at how many ones there are.",
-            "hint": "Which entry does the first row keep?"
+            "explanation": "This matrix swaps the two entries, so $[6, 9]$ becomes $[9, 6]$.",
+            "hint": "Which entry of $x$ should row $1$ keep?"
           }
         },
         {
@@ -830,9 +828,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This gives $[a, a]$: the second entry is lost.",
-            "misconception": "You may have looked only at the first row.",
-            "hint": "Which entry does the second row keep?"
+            "explanation": "Here both rows keep the first entry, so $[6, 9]$ becomes $[6, 6]$.",
+            "hint": "Which entry of $x$ should row $2$ keep?"
           }
         }
       ],
@@ -936,12 +933,12 @@
           }
         }
       },
-      "whyCorrect": "The first row keeps $a$, and the second row keeps $b$. So $[a, b]$ comes out again."
+      "whyCorrect": "Row $1$ keeps the first entry, $1 \\cdot 6 + 0 \\cdot 9 = 6$, and row $2$ keeps the second one, $0 \\cdot 6 + 1 \\cdot 9 = 9$. The same happens with any other two entries."
     },
     {
       "id": "step.name",
       "type": "story",
-      "prompt": "Its name",
+      "prompt": "The identity matrix",
       "visual": {
         "kind": "matrix-grid",
         "altText": "The matrix I sub 3 with the rows 1, 0, 0 and 0, 1, 0 and 0, 0, 1.",
@@ -970,42 +967,14 @@
         ]
       },
       "body": [
-        "This table is called the identity matrix. It has as many rows as columns. The ones go from the top left to the bottom right.",
-        "Papers write $I$ for it. A small number can say how many rows it has. Often it is left out, and $I$ has the size that fits.",
-        "Read it aloud: I three."
+        "If a matrix has as many rows as columns, ones on the diagonal and zeros everywhere else, it is called the **identity matrix**. Its letter is $I$.",
+        "In $I_3$, the subscript says that there are three rows. Read it aloud: I three. Without a subscript, $I$ has the shape that fits the calculation."
       ]
     },
     {
       "id": "step.zeros",
       "type": "fill-number",
       "prompt": "How many zeros does $I_6$ have?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "The matrix I sub 3 with the rows 1, 0, 0 and 0, 1, 0 and 0, 0, 1.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "$I_3$",
-            "rows": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1,
-                0
-              ],
-              [
-                0,
-                0,
-                1
-              ]
-            ]
-          }
-        ]
-      },
       "answer": {
         "op": "rat",
         "num": 30,
@@ -1019,9 +988,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$36$ is the number of all entries.",
-            "misconception": "You may have counted the ones too.",
-            "hint": "How many ones are there?"
+            "explanation": "$36$ is the number of all entries, $6 \\cdot 6$.",
+            "hint": "How many of these entries are ones?"
           }
         },
         {
@@ -1031,9 +999,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is the number of ones.",
-            "misconception": "You may have counted the other entries.",
-            "hint": "How many entries does the whole table have?"
+            "explanation": "$6$ is the number of ones, because the diagonal has $6$ entries.",
+            "hint": "How many entries does the whole matrix have?"
           }
         },
         {
@@ -1044,15 +1011,13 @@
           },
           "feedback": {
             "explanation": "$5$ is the number of zeros in one row.",
-            "misconception": "You may have stopped after one row.",
-            "hint": "How many rows are there?"
+            "hint": "How many rows does $I_6$ have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of zeros.",
-        "misconception": "The table has as many rows as columns.",
-        "hint": "In each row, only one entry is not zero."
+        "explanation": "This is not the number of zeros in $I_6$.",
+        "hint": "In each row, only one entry is not zero. How many zeros are in one row of $I_6$?"
       },
       "check": {
         "kind": "numeric",
@@ -1085,15 +1050,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "There are $6 \\cdot 6 = 36$ entries. One in each row is a $1$. So $36 - 6 = 30$ are zeros."
+      "whyCorrect": "$I_6$ has $6 \\cdot 6 = 36$ entries, and the $6$ entries on the diagonal are ones. So $36 - 6 = 30$ entries are zeros."
     },
     {
       "id": "step.both",
       "type": "story",
-      "prompt": "It is like the number 1",
+      "prompt": "$I$ and the number $1$",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix I with the rows 1, 0 and 0, 1, times a matrix A with the rows 4, 8, 3 and 6, 0, 5. The result has the rows 4, 8, 3 and 6, 0, 5. Row 1 and column 2 are marked. It can be moved.",
+        "altText": "A matrix I with the rows 1, 0 and 0, 1, times a matrix A with the rows 4, 8, 3 and 6, 0, 5. The result has the rows 4, 8, 3 and 6, 0, 5. Row 1 and column 2 are marked.",
         "interactive": true,
         "matrices": [
           {
@@ -1132,18 +1097,18 @@
         }
       },
       "body": [
-        "A number stays the same when you multiply it by $1$. A table stays the same when you multiply it by $I$.",
-        "It does not matter on which side $I$ stands. But its size must fit to that side."
+        "A number stays the same if you multiply it by $1$. A matrix $A$ stays the same if you multiply it by $I$. In $IA$, for example, each column of $A$ comes back unchanged.",
+        "$I$ can be on either side of $A$, if its shape fits there."
       ],
       "latex": "IA = A, \\quad AI = A"
     },
     {
       "id": "step.size",
       "type": "mcq",
-      "prompt": "$A$ has $2$ rows and $3$ columns. Which product exists and gives $A$ again?",
+      "prompt": "$A$ has $2$ rows and $3$ columns. Which of these products exists and is equal to $A$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix A with 2 rows and 3 columns.",
+        "altText": "A matrix A with 2 rows and 3 columns. Row 1: 4, 8, 3. Row 2: 6, 0, 5.",
         "interactive": false,
         "matrices": [
           {
@@ -1169,9 +1134,8 @@
           "label": "$I_3 A$",
           "correct": false,
           "feedback": {
-            "explanation": "$I_3$ has $3$ columns, but $A$ has $2$ rows. They do not fit.",
-            "misconception": "You may have taken the right size for the other side.",
-            "hint": "Which two numbers meet in the middle?"
+            "explanation": "$I_3$ has $3$ columns, but $A$ has only $2$ rows, so this product does not exist.",
+            "hint": "Now try the right side of $A$. How many rows must a matrix there have?"
           }
         },
         {
@@ -1179,9 +1143,8 @@
           "label": "$A I_2$",
           "correct": false,
           "feedback": {
-            "explanation": "$A$ has $3$ columns, but $I_2$ has $2$ rows. They do not fit.",
-            "misconception": "You may have taken the number of rows of $A$.",
-            "hint": "Which two numbers meet in the middle?"
+            "explanation": "$A$ has $3$ columns, but $I_2$ has only $2$ rows, so this product does not exist.",
+            "hint": "How many rows must a matrix on the right of $A$ have?"
           }
         },
         {
@@ -1189,9 +1152,8 @@
           "label": "$I_3 A I_2$",
           "correct": false,
           "feedback": {
-            "explanation": "Already $I_3 A$ does not fit: $I_3$ has $3$ columns, but $A$ has $2$ rows.",
-            "misconception": "You may have mixed up the two sides.",
-            "hint": "Which two numbers meet between $I_3$ and $A$?"
+            "explanation": "Neither side fits: $I_3$ has $3$ columns, but $A$ has $2$ rows. And $A$ has $3$ columns, but $I_2$ has $2$ rows.",
+            "hint": "How many rows must a matrix on the right of $A$ have?"
           }
         },
         {
@@ -1204,15 +1166,15 @@
         "kind": "conceptual",
         "rationale": "Only the shapes decide: the inner numbers must agree. No entry is calculated."
       },
-      "whyCorrect": "$A$ has $3$ columns, and $I_3$ has $3$ rows. So they fit, and $I_3$ changes nothing."
+      "whyCorrect": "$A$ has $3$ columns and $I_3$ has $3$ rows, so the product exists. Multiplying by $I_3$ changes nothing."
     },
     {
       "id": "step.stretch",
       "type": "story",
-      "prompt": "A number in front of I",
+      "prompt": "A scalar in front of $I$",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix 3I with the rows 3, 0 and 0, 3, times a list x with 4, minus 1. The result is 12, minus 3. Row 1 is marked.",
+        "altText": "A matrix 3I with the rows 3, 0 and 0, 3, times a column x with 4 and minus 1. The result is a column with 12 and minus 3. Row 1 is marked.",
         "interactive": false,
         "matrices": [
           {
@@ -1247,18 +1209,18 @@
         }
       },
       "body": [
-        "A number in front of a table multiplies every entry. So $3I$ has $3$ where $I$ has $1$. The zeros stay zeros.",
-        "$3I$ makes every entry of a list three times as large. No entry is mixed with another one."
+        "A scalar multiplies every entry of a matrix. So $3I$ has $3$ on the diagonal, and the zeros stay zeros.",
+        "Multiplied by a vector, $3I$ has the same effect as the scalar $3$: here $[4, -1]$ becomes $[12, -3]$."
       ],
       "latex": "3I = \\begin{bmatrix} 3 & 0 \\\\ 0 & 3 \\end{bmatrix}"
     },
     {
       "id": "step.four",
       "type": "mcq",
-      "prompt": "Which table makes both entries of every list $[a, b]$ four times as large?",
+      "prompt": "Which matrix $W$ gives $Wx = 4x$ for every $x$ with two entries, such as $[6, 9]$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with two entries: 6 and 9.",
+        "altText": "A column x with the entries 6 and 9.",
         "interactive": false,
         "matrices": [
           {
@@ -1385,9 +1347,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here each result is $4a + 4b$. The entries are mixed.",
-            "misconception": "You may have put the $4$ everywhere.",
-            "hint": "What should the first row do with $b$?"
+            "explanation": "For $[6, 9]$, both entries of the result are $4 \\cdot 6 + 4 \\cdot 9 = 60$.",
+            "hint": "What are the two entries of $4 \\cdot [6, 9]$?"
           }
         },
         {
@@ -1509,9 +1470,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Only the first entry gets four times as large.",
-            "misconception": "You may have changed only one row.",
-            "hint": "What does the second row make out of $b$?"
+            "explanation": "Here $[6, 9]$ becomes $[24, 9]$, so only the first entry is multiplied by $4$.",
+            "hint": "Which number in row $2$ is multiplied by the $9$?"
           }
         },
         {
@@ -1604,9 +1564,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the first result is $a + 4b$.",
-            "misconception": "You may have kept the ones of $I$ and changed the zeros.",
-            "hint": "What should the first row do with $b$?"
+            "explanation": "For $[6, 9]$, the first entry of the result is $1 \\cdot 6 + 4 \\cdot 9 = 42$, not $24$.",
+            "hint": "What happens to each entry of $I$ if you multiply it by $4$?"
           }
         }
       ],
@@ -1730,7 +1689,7 @@
           }
         }
       },
-      "whyCorrect": "This is $4I$. The first row gives $4a$, and the second row gives $4b$."
+      "whyCorrect": "This matrix is $4I$. For $[6, 9]$, row $1$ gives $4 \\cdot 6 = 24$, and row $2$ gives $4 \\cdot 9 = 36$."
     }
   ]
 }

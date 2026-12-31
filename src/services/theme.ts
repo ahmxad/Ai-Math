@@ -14,10 +14,12 @@ export function savedTheme(): Theme {
 
 export function applyTheme(theme: Theme): void {
   const root = document.documentElement;
-  if (theme === 'system') delete root.dataset.theme;
+  // A contrast theme of the device replaces only some of our colours. The others have to fit its background.
+  const isOfDevice = theme === 'system' || window.matchMedia?.('(forced-colors: active)').matches;
+  if (isOfDevice) delete root.dataset.theme;
   else root.dataset.theme = theme;
   // The phone's status bar takes the colour of the page.
-  const isDark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const isDark = isOfDevice ? window.matchMedia?.('(prefers-color-scheme: dark)').matches : theme === 'dark';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', isDark ? '#070c0f' : '#f1f5f4');
 }
 

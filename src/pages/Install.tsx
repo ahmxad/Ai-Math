@@ -32,7 +32,7 @@ export function Install() {
         <p class="mt-4 rounded-card bg-hint-soft p-5">
           On iPhone, the installed app and Safari store your progress separately. If you have finished lessons in Safari, download a
           backup first, and then restore it in the installed app. You can do both on the page{' '}
-          <a href={links.backup} class="font-semibold text-primary underline">
+          <a href={links.backup} class="-my-3 inline-block py-3 font-semibold text-primary underline">
             Backup
           </a>
           .

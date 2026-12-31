@@ -3,8 +3,8 @@
   "unitId": "unit.papers",
   "nodeId": "node.read-attention",
   "metadata": {
-    "title": "Reading: attention",
-    "summary": "A real equation from a real paper, with the five questions.",
+    "title": "Reading the attention paper",
+    "summary": "The five questions are enough to read the main formula of the first transformer in the paper itself.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.read-attention-1",
-      "statement": "Read equation (1) of “Attention Is All You Need”"
+      "statement": "Read equation (1) of “Attention Is All You Need” with the five questions"
     },
     {
       "id": "objective.read-attention-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.read-attention-3",
-      "statement": "Say what each part is for"
+      "statement": "Explain what each part is for"
     }
   ],
   "introducesSymbolId": null,
@@ -42,7 +42,6 @@
     "symbol.root",
     "symbol.shape",
     "symbol.softmax",
-    "symbol.temperature",
     "symbol.transpose",
     "symbol.values",
     "symbol.vector"
@@ -50,8 +49,8 @@
   "aiApplications": [
     {
       "title": "Where this equation is used",
-      "explanation": "Nearly all large language models use this equation, in each layer and in each head.",
-      "example": "When a new paper about attention appears, it often shows this line first and then says which part it changes."
+      "explanation": "Most large language models use this equation, usually in every block and in every attention head.",
+      "example": "A new paper that changes attention often shows this equation first. Then it says which part it changes, and why."
     }
   ],
   "bookSectionIds": [
@@ -61,7 +60,7 @@
     {
       "id": "step.paper",
       "type": "story",
-      "prompt": "Your first paper",
+      "prompt": "The main equation of the paper",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
@@ -82,14 +81,14 @@
         }
       },
       "body": [
-        "This is the main equation of the paper that introduced the transformer. It stands there as you see it here.",
-        "You have built this formula in level 6. Now read it as somebody who opens the paper for the first time. Take the five questions, one after the other."
+        "This equation is from the paper that introduced the transformer. In Level 6, you built it part by part.",
+        "Now read it like someone who opens the paper for the first time. Ask the five questions: the letters, the shapes, the words, small numbers and the purpose."
       ]
     },
     {
       "id": "step.letters",
       "type": "story",
-      "prompt": "What do the letters mean?",
+      "prompt": "The letters",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
@@ -122,14 +121,14 @@
         ]
       },
       "body": [
-        "The text before the equation says it. The paper calls the rows “packed together” into tables.",
-        "One sign looks different here: the paper writes $K^T$ with a plain letter. It is the turned table, like $K^{\\top}$. It is no power and no temperature."
+        "The text before the equation says that all queries together form the matrix $Q$. As in Level 6, each query is a row.",
+        "One sign is different from Level 6. The paper writes the transpose of $K$ as $K^T$, with the letter T, and this course writes $K^{\\top}$. This T is not the temperature."
       ]
     },
     {
       "id": "step.letter-t",
       "type": "mcq",
-      "prompt": "How can you tell that $K^T$ is not a power?",
+      "prompt": "How can you find out that $K^T$ is not a power?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V. Marked is: K transposed.",
@@ -146,27 +145,25 @@
       "choices": [
         {
           "id": "always",
-          "label": "$T$ is a capital letter, and powers have small letters.",
+          "label": "The T is a capital letter, and an exponent never is.",
           "correct": false,
           "feedback": {
-            "explanation": "$0.9^T$ would be a power.",
-            "misconception": "You may have taken a rule that does not exist.",
-            "hint": "What does the large letter stand for?"
+            "explanation": "An exponent can be a capital letter too. If $M$ is a number, $0.9^M$ is a power.",
+            "hint": "What kind of thing is $K$?"
           }
         },
         {
           "id": "right",
-          "label": "$K$ is a table, and the text names no number $T$.",
+          "label": "$K$ is a matrix, and the text names no number T.",
           "correct": true
         },
         {
           "id": "big",
-          "label": "$T$ is a letter, and powers are written with numbers.",
+          "label": "The T is a letter, and exponents are written as numbers.",
           "correct": false,
           "feedback": {
-            "explanation": "In $0.9^t$ the exponent is a letter.",
-            "misconception": "You may have thought of school.",
-            "hint": "What does the large letter stand for?"
+            "explanation": "An exponent can be a letter, such as the $t$ in $0.9^t$.",
+            "hint": "What would the text have to say about the T if it were an exponent?"
           }
         },
         {
@@ -174,9 +171,8 @@
           "label": "There is a root below it, so a power would cancel.",
           "correct": false,
           "feedback": {
-            "explanation": "The root belongs to $d_k$ alone.",
-            "misconception": "You may have looked at the wrong part.",
-            "hint": "What does the large letter stand for?"
+            "explanation": "The root is only around $d_k$, so it says nothing about $K^T$.",
+            "hint": "Is $K$ a number, a vector or a matrix?"
           }
         }
       ],
@@ -184,31 +180,34 @@
         "kind": "conceptual",
         "rationale": "The question asks how a sign is read. Nothing is calculated."
       },
-      "whyCorrect": "First look at the large letter: it is a table. Then look for a definition: there is no number called $T$."
+      "whyCorrect": "$K$ is a matrix. And if the T were an exponent, the paper would have to say which number it is. So the T is a label, and it means “transposed”."
     },
     {
       "id": "step.shapes",
       "type": "story",
-      "prompt": "Which shapes do they have?",
+      "prompt": "The shapes",
       "visual": {
         "kind": "equation",
         "altText": "The formula: open bracket, n by 64, close bracket times, open bracket, 64 by n, close bracket gives n by n.",
         "interactive": false,
         "lines": [
           {
-            "latex": "(n \\times 64) \\cdot (64 \\times n) \\text{ gives } n \\times n"
+            "latex": "(n \\times 64) \\cdot (64 \\times n)"
+          },
+          {
+            "latex": "\\text{gives } n \\times n"
           }
         ]
       },
       "body": [
-        "The paper uses $d_k = 64$. The values have $64$ entries as well. For a text with $n$ tokens, $Q$, $K$ and $V$ are $n \\times 64$.",
-        "So $QK^T$ is $n \\times n$: one score for each pair of tokens. Dividing and softmax do not change the shape."
+        "The paper uses $d_k = 64$, and its values also have $64$ entries. So for $n$ tokens, $Q$, $K$ and $V$ are all $n \\times 64$.",
+        "In $QK^T$, the inner numbers are $64$, and the outer ones give $n \\times n$: one score for each pair of tokens. The division and softmax keep this shape."
       ]
     },
     {
       "id": "step.shape-rows",
       "type": "spot-error",
-      "prompt": "A text has $10$ tokens, and the sizes are those of the paper. Which row is wrong?",
+      "prompt": "A text has $10$ tokens, and the other sizes are those of the paper. Which row contains the mistake?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
@@ -329,9 +328,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. The two $64$ meet.",
-            "misconception": "You may have expected a $64$ in the result.",
-            "hint": "Which numbers are left?"
+            "explanation": "This row is right. $10 \\times 64$ times $64 \\times 10$ gives $10 \\times 10$.",
+            "hint": "What is the shape of $V$?"
           }
         },
         {
@@ -440,9 +438,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. Softmax works row by row and keeps the shape.",
-            "misconception": "You may have thought that softmax makes one number.",
-            "hint": "How many shares does each row have?"
+            "explanation": "This row is right. Softmax changes the numbers in each row, but not the shape.",
+            "hint": "What are the attention weights multiplied by at the end?"
           }
         },
         {
@@ -659,12 +656,12 @@
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "$10 \\times 10$ meets $10 \\times 64$. The two $10$ in the middle disappear, so each token gets a row with $64$ entries."
+      "whyCorrect": "The attention weights are $10 \\times 10$, and $V$ is $10 \\times 64$. The outer numbers give $10 \\times 64$, so each token gets a row with $64$ entries."
     },
     {
       "id": "step.words",
       "type": "tap-build",
-      "prompt": "Say it in words. Build the order in which it is worked out.",
+      "prompt": "Say the equation in words: put its parts in the order of the calculation. One part does not belong to it.",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
@@ -689,11 +686,11 @@
         },
         {
           "id": "share",
-          "label": "make shares in each row"
+          "label": "turn each row into weights"
         },
         {
           "id": "mix",
-          "label": "mix the values"
+          "label": "add the weighted values"
         },
         {
           "id": "add",
@@ -717,9 +714,8 @@
             "mix"
           ],
           "feedback": {
-            "explanation": "The root stands inside the brackets of softmax.",
-            "misconception": "You may have read from left to right.",
-            "hint": "What must be finished before softmax can start?"
+            "explanation": "If you divide after softmax, the weights of a token no longer add up to $1$.",
+            "hint": "Which part is inside the brackets of softmax?"
           }
         },
         {
@@ -731,8 +727,7 @@
             "add"
           ],
           "feedback": {
-            "explanation": "Adding the input comes later, in another equation.",
-            "misconception": "You may have thought of the whole block.",
+            "explanation": "The residual connection adds the input. That is another part of the transformer block.",
             "hint": "Is there a plus sign in this equation?"
           }
         },
@@ -744,27 +739,25 @@
             "share"
           ],
           "feedback": {
-            "explanation": "The values stand behind the brackets.",
-            "misconception": "You may have started with the last letter.",
-            "hint": "What tells you how much of each value is taken?"
+            "explanation": "The values are multiplied by the attention weights, which must be calculated first.",
+            "hint": "Which part of the equation does not need any other result?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the order.",
-        "misconception": "One of the pieces does not belong to this equation.",
-        "hint": "Start inside the innermost brackets, with the numerator of the fraction."
+        "explanation": "This is not the order of the calculation.",
+        "hint": "Start with the innermost part, the numerator of the fraction."
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks for an order. Nothing is calculated."
       },
-      "whyCorrect": "Scores, divided scores, shares, mixed values. One sentence: each token collects from the values, and queries and keys decide how much."
+      "whyCorrect": "The innermost part is $QK^T$. Then follow the root, softmax and $V$. In one sentence: each token gets a weighted sum of the values, and the queries and keys decide the weights."
     },
     {
       "id": "step.root",
       "type": "fill-number",
-      "prompt": "The paper uses $d_k = 64$. By which number are the scores divided?",
+      "prompt": "The paper uses $d_k = 64$. By which number does it divide the scores?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V. Marked is: the square root of d sub k.",
@@ -791,8 +784,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$64$ is $d_k$ itself.",
-            "misconception": "You may have overlooked the root.",
+            "explanation": "$64$ is $d_k$ itself, but the equation has a root around it.",
             "hint": "Which number times itself is $64$?"
           }
         },
@@ -803,9 +795,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$32$ is half of $64$.",
-            "misconception": "You may have mixed up the root and half.",
-            "hint": "Which number times itself is $64$?"
+            "explanation": "$32$ is half of $64$, but a square root is not a half.",
+            "hint": "What is $32 \\cdot 32$?"
           }
         },
         {
@@ -815,15 +806,13 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4 \\cdot 4$ is only $16$.",
-            "misconception": "You may have thought of $4 \\cdot 4 \\cdot 4$.",
-            "hint": "Which number times itself is $64$?"
+            "explanation": "$4$ is the square root of $16$.",
+            "hint": "Try a larger number, and multiply it by itself."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The scores are not divided by this number.",
-        "misconception": "You may have divided $64$ by something, and not looked for its root.",
+        "explanation": "This is not the square root of $64$.",
         "hint": "Which number times itself is $64$?"
       },
       "check": {
@@ -842,15 +831,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$8 \\cdot 8$ is $64$."
+      "whyCorrect": "$8 \\cdot 8 = 64$, so $\\sqrt{64} = 8$."
     },
     {
       "id": "step.numbers",
       "type": "story",
-      "prompt": "Try small numbers",
+      "prompt": "Small numbers",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two tables. Scores of one token: 0, 0. Values as rows: 6, 1 and 2, 3.",
+        "altText": "Four small matrices. The scores of one token: 0, 0. Its attention weights: 0.5, 0.5. The matrix V, with value 1: 6, 1, and value 2: 2, 3. The result: 4, 2.",
         "interactive": false,
         "matrices": [
           {
@@ -859,6 +848,15 @@
               [
                 0,
                 0
+              ]
+            ]
+          },
+          {
+            "label": "weights",
+            "rows": [
+              [
+                0.5,
+                0.5
               ]
             ]
           },
@@ -873,19 +871,32 @@
                 2,
                 3
               ]
+            ],
+            "rowNames": [
+              "value 1",
+              "value 2"
+            ]
+          },
+          {
+            "label": "result",
+            "rows": [
+              [
+                4,
+                2
+              ]
             ]
           }
         ]
       },
       "body": [
-        "Now one row of the equation, with two tokens. Both scores are $0$. Dividing leaves them $0$, and softmax gives two equal shares: $0.5$ and $0.5$.",
-        "So the token gets half of each value: $[3, 0.5] + [1, 1.5] = [4, 2]$."
+        "Take one token in a text with two tokens. Both of its scores are $0$. Divided by the root, they are still $0$, and softmax gives two equal weights.",
+        "So the token takes in half of each value: $0.5 \\cdot [6, 1] + 0.5 \\cdot [2, 3] = [3, 0.5] + [1, 1.5] = [4, 2]$."
       ]
     },
     {
       "id": "step.mix-one",
       "type": "fill-number",
-      "prompt": "$d_k = 4$. One token has the scores $2 \\log 3$ and $0$. The values are $[8, 0]$ and $[4, 4]$. What is the first entry of its result?",
+      "prompt": "Let $d_k = 4$. One token has the scores $2 \\log 3$ and $0$, and the values are $[8, 0]$ and $[4, 4]$. What is the first entry of its result?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
@@ -904,6 +915,7 @@
         "num": 7,
         "den": 1
       },
+      "notation": "decimal",
       "mistakes": [
         {
           "value": {
@@ -912,9 +924,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is the mean of $8$ and $4$.",
-            "misconception": "You may have given both tokens the same share.",
-            "hint": "What are the scores after dividing by $\\sqrt{4}$?"
+            "explanation": "If both weights were $0.5$, you would get $4 + 2 = 6$. But the two scores are different.",
+            "hint": "What are the scores after the division by $\\sqrt{4}$?"
           }
         },
         {
@@ -924,8 +935,7 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "Here the scores were not divided.",
-            "misconception": "You may have forgotten the root.",
+            "explanation": "If you do not divide the scores, the weights are $0.9$ and $0.1$, and you get $7.6$.",
             "hint": "What is $2 \\log 3$ divided by $\\sqrt{4}$?"
           }
         },
@@ -936,16 +946,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the shares have changed places.",
-            "misconception": "You may have given the larger share to the second token.",
-            "hint": "Which score is larger?"
+            "explanation": "If you swap the two weights, you get $0.25 \\cdot 8 + 0.75 \\cdot 4 = 5$.",
+            "hint": "Which value belongs to the larger score?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the first entry.",
-        "misconception": "There are three moves: divide, make shares, mix.",
-        "hint": "After dividing, the scores are $\\log 3$ and $0$. Which powers of $e$ do they give?"
+        "explanation": "This is not the first entry of the result.",
+        "hint": "After the division, the scores are $\\log 3$ and $0$. Which powers of $e$ do they give?"
       },
       "check": {
         "kind": "numeric",
@@ -1068,12 +1076,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "Divided by $2$, the scores are $\\log 3$ and $0$. The powers are $3$ and $1$, so the shares are $0.75$ and $0.25$. $6 + 1$ is $7$."
+      "whyCorrect": "Divided by $\\sqrt{4} = 2$, the scores are $\\log 3$ and $0$. Their powers are $3$ and $1$, so the weights are $0.75$ and $0.25$. The first entry is $0.75 \\cdot 8 + 0.25 \\cdot 4 = 6 + 1 = 7$."
     },
     {
       "id": "step.purpose",
       "type": "story",
-      "prompt": "What is it for?",
+      "prompt": "The purpose",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V.",
@@ -1088,14 +1096,14 @@
         ]
       },
       "body": [
-        "With this equation each token collects what it needs from the other tokens. The model needs no other way to pass information between places. That is what the title of the paper says.",
-        "The authors also suspect why the root helps: without it, large scores push softmax to a place where its slopes are tiny."
+        "With this equation, each token takes in information from other tokens. Nothing else in the transformer brings information from one position to another. This explains the title “Attention Is All You Need”.",
+        "The root has a purpose too. The authors suspect that without it, large scores push softmax into a range where its slopes are very small."
       ]
     },
     {
       "id": "step.no-root",
       "type": "mcq",
-      "prompt": "A program leaves out the root. $d_k$ is $64$. What happens at the start of training?",
+      "prompt": "A program leaves out the root, and $d_k$ is $64$. What happens at the start of training?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: Attention of Q, K, V equals softmax of, open bracket, Q K transposed over the square root of d sub k, close bracket V. Marked is: the square root of d sub k.",
@@ -1112,37 +1120,34 @@
       "choices": [
         {
           "id": "shape",
-          "label": "The shapes do not fit any more.",
+          "label": "The shapes of the weights and of $V$ do not fit any more.",
           "correct": false,
           "feedback": {
-            "explanation": "Dividing by a number changes no shape.",
-            "misconception": "You may have thought that each part is there for the shapes.",
-            "hint": "How large do scores of long lists get, and what does softmax do then?"
+            "explanation": "Dividing by a single number never changes a shape.",
+            "hint": "How large are the scores without the division?"
           }
         },
         {
           "id": "right",
-          "label": "Softmax gives one token almost everything, and little is learned.",
+          "label": "One token often gets almost all the weight, and the slopes of softmax are very small.",
           "correct": true
         },
         {
           "id": "equal",
-          "label": "All tokens get the same share.",
+          "label": "All tokens get about the same weight, so the result is the mean of the values.",
           "correct": false,
           "feedback": {
-            "explanation": "That happens with small scores.",
-            "misconception": "You may have turned it around.",
-            "hint": "How large do scores of long lists get, and what does softmax do then?"
+            "explanation": "The weights are only equal if the scores are. Without the root, the scores are $8$ times as large, and so are their differences.",
+            "hint": "What does softmax do with large differences between the scores?"
           }
         },
         {
           "id": "nothing",
-          "label": "Nothing changes, because the root only makes the numbers look tidy.",
+          "label": "Nothing changes, because all scores change by the same factor.",
           "correct": false,
           "feedback": {
-            "explanation": "Softmax reacts strongly to the size of the scores.",
-            "misconception": "You may have thought that all scores shrink together, so nothing changes.",
-            "hint": "How large do scores of long lists get, and what does softmax do then?"
+            "explanation": "The differences between the scores are $8$ times as large, and softmax reacts to these differences.",
+            "hint": "Compare softmax of $[1, 0]$ and of $[8, 0]$. What changes?"
           }
         }
       ],
@@ -1150,7 +1155,7 @@
         "kind": "conceptual",
         "rationale": "The question asks what a part is for. Nothing is calculated."
       },
-      "whyCorrect": "The scores spread about $8$ times as wide. Then one share is close to $1$, and the slopes are close to $0$."
+      "whyCorrect": "Without the root, the scores are $8$ times as large. So softmax often gives one token a weight close to $1$. There, its slopes are close to $0$, so training can hardly improve the queries and keys."
     }
   ]
 }

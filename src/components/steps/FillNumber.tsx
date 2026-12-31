@@ -27,6 +27,8 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
   );
   /** Every wrong try lights one more product, but never the last one: that would show the answer. */
   const lit = (parts: number) => (attempt.isOver() ? parts : Math.min(attempt.tries(), parts - 1));
+  /** Before the first answer the picture would be an empty line, which explains nothing. */
+  const hasLight = createMemo(() => lit(walk()?.parts.length ?? 0) > 0);
   const [said, setSaid] = createSignal<string>();
   const press = (key: string) => setTyped(text => (key === 'delete' ? text.slice(0, -1) : text + key));
   const check = () => {
@@ -36,10 +38,29 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
     attempt.submit(gradeNumber(props.step, number), typed());
   };
 
+  const Walk = () => (
+    <Show when={walk()}>
+      {found => (
+        <>
+          <LightWalk walk={found()} lit={lit(found().parts.length)} mark={attempt.isOver() ? evaluate(props.step.answer) : value()} />
+          <Show when={lit(found().parts.length)} keyed>
+            {parts => (
+              // The words come when the last shadow has fallen.
+              <p class="light-said text-center text-base text-muted" style={{ '--delay': `${parts * 420}ms` }}>
+                {walkInWords(found(), parts)}
+              </p>
+            )}
+          </Show>
+        </>
+      )}
+    </Show>
+  );
+
   return (
     <StepFrame
       {...props}
       question={{ attempt, whyCorrect: props.step.whyCorrect, canCheck: value() !== null, onCheck: check, onReveal: () => setTyped(''), said: said() }}
+      explains={hasLight() ? Walk : undefined}
     >
       <Show
         when={!attempt.isOver()}
@@ -61,7 +82,8 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
             onInput={event => setTyped(event.currentTarget.value)}
             onKeyDown={event => event.key === 'Enter' && check()}
           />
-          <div role="group" aria-label="Number keys" class="mx-auto mt-2 grid max-w-md grid-cols-6 gap-[3px]">
+          {/* With 13 keys, six in a row would leave one alone. */}
+          <div role="group" aria-label="Number keys" class={['mx-auto mt-2 grid max-w-md gap-[3px]', keys().length > 12 ? 'grid-cols-5' : 'grid-cols-6']}>
             <For each={keys()}>
               {key => (
                 <button type="button" class="token min-w-0 px-0" aria-label={KEY_NAMES[key]} onClick={() => press(key)}>
@@ -76,25 +98,6 @@ export function FillNumber(props: StepProps<FillNumberStep>) {
             </p>
           </Show>
         </div>
-      </Show>
-      <Show when={walk()}>
-        {found => (
-          <div class="mt-5">
-            <LightWalk
-              walk={found()}
-              lit={lit(found().parts.length)}
-              mark={attempt.isOver() ? evaluate(props.step.answer) : value()}
-            />
-            <Show when={lit(found().parts.length)} keyed>
-              {parts => (
-                // The words come when the last shadow has fallen.
-                <p class="light-said text-center text-base text-muted" style={{ '--delay': `${parts * 420}ms` }}>
-                  {walkInWords(found(), parts)}
-                </p>
-              )}
-            </Show>
-          </div>
-        )}
       </Show>
     </StepFrame>
   );

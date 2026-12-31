@@ -49,6 +49,26 @@ test('the number of questions that are due stands on Practice, in every place', 
   expect(tab()).toBe('1Practice1 question due');
 });
 
+test('a new page puts the focus on its title, so a screen reader reads it', () => {
+  renderApp('/');
+  const link = [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label=Main] a')].find(({ textContent }) => textContent.includes('Practice'))!;
+  link.focus();
+  link.click();
+  flush();
+  expect(document.activeElement).toBe(document.querySelector('h1'));
+});
+
+test.each(['/lab/vectors', '/formula'])('%s puts the focus on its title too, but not while the app starts', path => {
+  const first = Object.assign(document.createElement('div'), { id: 'first' });
+  // Outside of the body, which the app fills here.
+  document.documentElement.append(first);
+  renderApp(path);
+  expect(document.activeElement).toBe(document.body);
+  first.remove();
+  renderApp(path);
+  expect(document.activeElement).toBe(document.querySelector('h1'));
+});
+
 test('the large formula says what each part is and leads to its level', () => {
   renderApp('/formula');
   expect(text('h1')).toBe('Attention');
@@ -126,6 +146,8 @@ test('the settings show the start and can take it back', () => {
   click('Start from beginning');
   expect(progress().startNodeId).toBeNull();
   expect(main()).toContain('Starting point: first lesson');
+  // The button is gone, and the row that says the new start has the focus.
+  expect(document.activeElement!.textContent).toContain('Starting point: first lesson');
 });
 
 test('a round of repeating: one question, then the result', () => {

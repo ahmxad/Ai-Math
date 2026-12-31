@@ -1,5 +1,5 @@
 /**
- * The mini transformer of level 6: one block with two attention heads and 146 weights, small enough to follow by hand.
+ * The mini transformer of level 6: one block with two attention heads and 146 parameters, small enough to follow by hand.
  * It is built like the first transformer, with the norm after each addition. Every number in the lessons comes from here.
  * The weights were chosen with a search, not by training. They are whole numbers, so that nothing is rounded early.
  */
@@ -192,7 +192,7 @@ export function traceMini(text: readonly MiniToken[], options: MiniOptions = {})
     numbers: weights('\\text{number}', text.map(numberOf), rowNames),
     similar: product('E E^{\\top}', WEIGHTS.E, transpose(WEIGHTS.E), { rowNames: TOKENS, columnNames: TOKENS }),
     E: weights('E', WEIGHTS.E, TOKENS),
-    P: weights('\\text{places}', WEIGHTS.P, ['1', '2', '3']),
+    P: weights('\\text{positions}', WEIGHTS.P, ['1', '2', '3']),
     'W-Q1': weights(`W${mark(1)}^Q`, WEIGHTS.Q1),
     'W-K1': weights(`W${mark(1)}^K`, WEIGHTS.K1),
     'W-V1': weights(`W${mark(1)}^V`, WEIGHTS.V1),
@@ -204,7 +204,7 @@ export function traceMini(text: readonly MiniToken[], options: MiniOptions = {})
     'b-1': weights('b_1', WEIGHTS.b1),
     'W-2': weights('W_2', WEIGHTS.W2),
     tokens: weights('\\text{tokens}', looked, rowNames),
-    places: weights('\\text{places}', WEIGHTS.P.slice(0, text.length), places),
+    places: weights('\\text{positions}', WEIGHTS.P.slice(0, text.length), places),
     x,
     q1: one.q,
     k1: one.k,

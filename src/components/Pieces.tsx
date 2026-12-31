@@ -39,7 +39,7 @@ export function Pieces(props: { readonly lessonId: LessonId; readonly total: num
     return units.indexOf(map.parts.find(({ lessonIds }) => lessonIds.includes(props.lessonId))?.unitId ?? units[0]!) + 1;
   };
   return (
-    <div ref={row} class="flex h-6 min-w-0 flex-1 items-center" style={{ '--glass': `var(--color-theme-${level()})`, '--flash': `var(--color-flash-${level()})` }} aria-hidden="true">
+    <div ref={row} class="mx-auto flex h-6 max-w-160 min-w-0 flex-1 items-center" style={{ '--glass': `var(--color-theme-${level()})`, '--flash': `var(--color-flash-${level()})` }} aria-hidden="true">
       <For each={Array.from({ length: props.total }, (_, i) => i)}>
         {index => (
           <svg viewBox="-1.15 -1.15 2.3 2.3" class={['piece h-full min-w-0 flex-1', { 'piece-lit': index < props.lit }]}>

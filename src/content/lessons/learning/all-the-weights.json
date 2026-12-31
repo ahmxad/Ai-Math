@@ -3,8 +3,8 @@
   "unitId": "unit.learning",
   "nodeId": "node.all-the-weights",
   "metadata": {
-    "title": "One name for all the numbers",
-    "summary": "Theta stands for every weight and every bias.",
+    "title": "Parameters",
+    "summary": "The parameters of a model are all its weights and biases, and papers write them together as the Greek letter theta.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,11 +13,11 @@
   "objectives": [
     {
       "id": "objective.all-the-weights-1",
-      "statement": "Say what $\\theta$ stands for"
+      "statement": "Say which numbers belong to $\\theta$"
     },
     {
       "id": "objective.all-the-weights-2",
-      "statement": "Count the parameters of a layer"
+      "statement": "Count the parameters of a neuron and of a layer"
     },
     {
       "id": "objective.all-the-weights-3",
@@ -46,9 +46,9 @@
   ],
   "aiApplications": [
     {
-      "title": "What a download contains",
-      "explanation": "When you download an open model, almost the whole file is $\\theta$: a very long list of numbers. The program around it is small.",
-      "example": "A model with $7$ billion parameters and $2$ bytes for each needs about $14$ billion bytes, or $14$ gigabytes."
+      "title": "The file of a model",
+      "explanation": "Some companies let everybody download their models. Almost the whole file consists of the parameters $\\theta$, and the program that calculates with them is small.",
+      "example": "If a model has $7$ billion parameters and each of them needs $2$ bytes, its file has about $14$ billion bytes, or $14$ gigabytes."
     }
   ],
   "bookSectionIds": [
@@ -58,10 +58,10 @@
     {
       "id": "step.count",
       "type": "story",
-      "prompt": "How many numbers?",
+      "prompt": "The numbers in a small network",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. Two inputs, x 1 and x 2, stand on the left. Two neurons stand in the middle, and the prediction y hat stands on the right. Each circle is joined with each circle of the next column: 4 lines, then 2 lines.",
+        "altText": "A small network. The inputs x 1 and x 2 are on the left, two neurons are in the middle, and the neuron for the prediction y hat is on the right. Four lines go from the inputs to the middle, and two lines go from the middle to the right.",
         "interactive": false,
         "layers": [
           [
@@ -78,17 +78,17 @@
         ]
       },
       "body": [
-        "Each line in this picture is a weight: $4$ lines, and then $2$. Each of the $3$ neurons also has a bias: two in the middle and one on the right. So there are $6 + 3 = 9$ numbers.",
-        "Training changes all of them. Nobody wants to write nine names each time, and real models have far more."
+        "Each line in this network is a weight, so there are $4 + 2 = 6$ weights. Each of the $3$ neurons, two in the middle and one on the right, also has a bias, which is not drawn.",
+        "So the network has $6 + 3 = 9$ numbers that training changes. Each of them is called a **parameter**."
       ]
     },
     {
       "id": "step.theta",
       "type": "story",
-      "prompt": "One letter for all",
+      "prompt": "One letter for all parameters",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the name theta: 2, minus 1 and 3. These are two weights and one bias.",
+        "altText": "The vector theta with a name above each entry. The first weight is 2, the second weight is minus 1, and the bias is 3.",
         "interactive": false,
         "matrices": [
           {
@@ -99,31 +99,25 @@
                 -1,
                 3
               ]
+            ],
+            "columnNames": [
+              "$w_1$",
+              "$w_2$",
+              "$b$"
             ]
           }
         ]
       },
       "body": [
-        "So all these numbers together get one name, the Greek letter theta. It is one long list. The order does not matter, but it stays fixed.",
-        "Papers call these numbers parameters. Read it aloud: theta."
+        "Formulas with a letter for each parameter would be too long. So papers write all parameters as one vector $\\theta$, the Greek letter theta. They say that the model is parameterized by $\\theta$.",
+        "The picture shows the $\\theta$ of a neuron with two weights and a bias. You may choose the order of the entries, but then it must stay the same."
       ],
       "latex": "\\theta = [w_1, w_2, b]"
     },
     {
       "id": "step.neuron",
       "type": "fill-number",
-      "prompt": "A neuron has $5$ inputs, with one weight for each, and one bias. How many numbers are in its $\\theta$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A neuron has $5$ inputs, a weight for each input, and one bias. How many entries does its $\\theta$ have?",
       "answer": {
         "op": "rat",
         "num": 6,
@@ -137,9 +131,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is the number of weights.",
-            "misconception": "You may have forgotten the bias.",
-            "hint": "Which other number can training change?"
+            "explanation": "$5$ is only the number of weights.",
+            "hint": "Which other number of the neuron does training change?"
           }
         },
         {
@@ -149,9 +142,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ would be two numbers for each input.",
-            "misconception": "You may have given each input its own bias.",
-            "hint": "The bias is added once, at the end."
+            "explanation": "With a bias for each input, there would be $5 + 5 = 10$ entries.",
+            "hint": "How many biases does a single neuron add?"
           }
         },
         {
@@ -161,16 +153,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$11$ also counts the $5$ inputs.",
-            "misconception": "You may have counted the inputs as parameters.",
-            "hint": "Inputs come from the data. Which numbers are inside the neuron?"
+            "explanation": "If you also count the $5$ inputs, you get $5 + 5 + 1 = 11$.",
+            "hint": "Does training change the inputs?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of parameters.",
-        "misconception": "It is easy to count too much or too little.",
-        "hint": "Count the numbers that training can change."
+        "explanation": "This is not the number of parameters.",
+        "hint": "Which numbers of the neuron does training change?"
       },
       "check": {
         "kind": "numeric",
@@ -195,15 +185,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$5$ weights and $1$ bias are $6$ numbers."
+      "whyCorrect": "The neuron has $5$ weights and $1$ bias, so $\\theta$ has $5 + 1 = 6$ entries."
     },
     {
       "id": "step.layer",
       "type": "story",
-      "prompt": "A whole layer",
+      "prompt": "The parameters of a layer",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with two rows and three columns, and a list b with two numbers. W: 1, 0, 2 and 4, 1, minus 1. b: 3 and 5.",
+        "altText": "A weight matrix W with the rows 1, 0, 2 and 4, 1, minus 1. Beside it is the vector b with the entries 3 and 5.",
         "interactive": false,
         "matrices": [
           {
@@ -235,26 +225,15 @@
         ]
       },
       "body": [
-        "A layer with $3$ inputs and $2$ neurons has a table of weights: one row for each neuron, one column for each input. That is $2 \\cdot 3 = 6$ weights.",
-        "Each neuron adds one bias: $2$ more. Together there are $8$ parameters."
+        "This layer has $3$ inputs and $2$ neurons. Its weight matrix $W$ has a row for each neuron and a column for each input, so there are $2 \\cdot 3 = 6$ weights.",
+        "The vector $b$ holds one bias for each neuron. Together, the layer has $8$ parameters."
       ],
       "latex": "2 \\cdot 3 + 2 = 8"
     },
     {
       "id": "step.layer-count",
       "type": "fill-number",
-      "prompt": "A layer has $4$ inputs and $3$ neurons. Each neuron has a bias. How many parameters does the layer have?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A layer has $4$ inputs and $3$ neurons, each with a bias. How many parameters does the layer have?",
       "answer": {
         "op": "rat",
         "num": 15,
@@ -268,8 +247,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is the number of weights.",
-            "misconception": "You may have forgotten the biases.",
+            "explanation": "$12$ is only the number of weights, $3 \\cdot 4$.",
             "hint": "How many biases does the layer have?"
           }
         },
@@ -280,9 +258,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $12 + 4$.",
-            "misconception": "You may have given each input a bias.",
-            "hint": "Who adds the bias: an input, or a neuron?"
+            "explanation": "With a bias for each input, there would be $12 + 4 = 16$ parameters.",
+            "hint": "Does a bias belong to an input or to a neuron?"
           }
         },
         {
@@ -292,9 +269,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$13$ is $12 + 1$.",
-            "misconception": "You may have counted one bias for the whole layer.",
-            "hint": "Each neuron has its own."
+            "explanation": "With one bias for the whole layer, there would be $12 + 1 = 13$ parameters.",
+            "hint": "How many neurons have their own bias?"
           }
         },
         {
@@ -304,16 +280,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is $4 + 3$.",
-            "misconception": "You may have added instead of multiplying.",
-            "hint": "Each neuron has one weight for each input, and one bias."
+            "explanation": "$7$ is $4 + 3$, the inputs and the neurons together.",
+            "hint": "How many weights does a single neuron have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of parameters.",
-        "misconception": "It is easy to mix up inputs and neurons.",
-        "hint": "First count the entries of the weight table. Then add the biases."
+        "explanation": "This is not the number of parameters.",
+        "hint": "First count the entries of the weight matrix."
       },
       "check": {
         "kind": "numeric",
@@ -348,15 +322,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "There are $3 \\cdot 4 = 12$ weights, and $3$ biases. $12 + 3$ is $15$."
+      "whyCorrect": "There are $3 \\cdot 4 = 12$ weights and $3$ biases, so the layer has $12 + 3 = 15$ parameters."
     },
     {
       "id": "step.gradient",
       "type": "story",
-      "prompt": "One slope for each number",
+      "prompt": "One slope for each parameter",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists of the same length. Theta: 2, minus 1, 3. The gradient of the loss: 4, 0, minus 6.",
+        "altText": "Two vectors, one below the other, with a column for each of the parameters w 1, w 2 and b. Theta has the entries 2, minus 1 and 3. The gradient of the loss has the entries 4, 0 and minus 6.",
         "interactive": false,
         "matrices": [
           {
@@ -367,6 +341,11 @@
                 -1,
                 3
               ]
+            ],
+            "columnNames": [
+              "$w_1$",
+              "$w_2$",
+              "$b$"
             ]
           },
           {
@@ -382,8 +361,8 @@
         ]
       },
       "body": [
-        "With other numbers in $\\theta$, the predictions and the errors are different. So the loss is a function of $\\theta$, and it has a gradient.",
-        "The gradient has one slope for each parameter. So it is a list exactly as long as $\\theta$.",
+        "The predictions depend on the parameters, so the loss does too. It is a function of $\\theta$, written $L(\\theta)$.",
+        "Its gradient has one entry for each parameter. In the picture, the slope for $w_2$ is $0$, so a small change of $w_2$ has almost no effect on the loss.",
         "Read it aloud: the gradient of L of theta."
       ],
       "latex": "\\nabla L(\\theta)"
@@ -392,17 +371,6 @@
       "id": "step.slopes",
       "type": "fill-number",
       "prompt": "A layer has $10$ inputs and $20$ neurons, each with a bias. How many slopes does the gradient of the loss have for this layer?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 400, with a number at every hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 400
-        },
-        "tick": 100,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 220,
@@ -416,9 +384,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$200$ is the number of weights.",
-            "misconception": "You may have forgotten the biases.",
-            "hint": "Does the loss also depend on the biases?"
+            "explanation": "$200$ is only the number of weights, $20 \\cdot 10$.",
+            "hint": "Which other parameters does the layer have?"
           }
         },
         {
@@ -428,9 +395,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$210$ is $200 + 10$.",
-            "misconception": "You may have added one bias for each input.",
-            "hint": "Who has a bias: an input, or a neuron?"
+            "explanation": "With a bias for each input, there would be $200 + 10 = 210$ slopes.",
+            "hint": "Does a bias belong to an input or to a neuron?"
           }
         },
         {
@@ -440,9 +406,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ is $10 + 20$.",
-            "misconception": "You may have added instead of multiplying.",
-            "hint": "Each neuron has one weight for each input, and one bias."
+            "explanation": "$30$ is $10 + 20$, the inputs and the neurons together.",
+            "hint": "How many weights does a single neuron have?"
           }
         },
         {
@@ -452,16 +417,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "There is one loss, but many slopes.",
-            "misconception": "You may have thought of the loss itself.",
-            "hint": "How many numbers could you change a little?"
+            "explanation": "The loss is one number, but it has a slope for each parameter.",
+            "hint": "How many weights does the layer have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of slopes.",
-        "misconception": "It is easy to forget a part of the layer.",
-        "hint": "There is one slope for each parameter. Count the parameters."
+        "explanation": "This is not the number of slopes.",
+        "hint": "There is one slope for each parameter. How many weights does the layer have?"
       },
       "check": {
         "kind": "numeric",
@@ -496,42 +459,48 @@
           "den": 1
         }
       },
-      "whyCorrect": "There are $200$ weights and $20$ biases, so $220$ parameters. Each one has its own slope."
+      "whyCorrect": "The layer has $20 \\cdot 10 = 200$ weights and $20$ biases. These are $220$ parameters, and the gradient has one slope for each of them."
     },
     {
       "id": "step.sizes",
       "type": "story",
-      "prompt": "How long is this list?",
+      "prompt": "The size of large models",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the name theta: 2, minus 1 and 3. Real lists are far longer.",
+        "altText": "A table with the number of parameters in billions. The largest version of GPT-2 has 1.5, and the largest version of GPT-3 has 175.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$\\theta$",
+            "label": "billions",
             "rows": [
               [
-                2,
-                -1,
-                3
+                1.5
+              ],
+              [
+                175
               ]
+            ],
+            "rowNames": [
+              "GPT-2",
+              "GPT-3"
             ]
           }
         ]
       },
       "body": [
-        "For the shop model, $\\theta$ has $2$ numbers. Small language models have a few hundred million, and large ones have many billion.",
-        "“A model with $7$ billion parameters” means: $\\theta$ has about $7 \\times 10^9$ numbers. The formula says that $\\theta$ is a list of $n$ real numbers."
+        "Models for language can have billions of parameters. The table shows the largest versions of GPT-2 and GPT-3.",
+        "If a model has $7$ billion parameters, its $\\theta$ has $7 \\times 10^9$ entries.",
+        "The formula says that $\\theta$ is a vector of $n$ real numbers. Here, $n$ is the number of parameters, and no longer the number of examples."
       ],
       "latex": "\\theta \\in \\mathbb{R}^n"
     },
     {
       "id": "step.belongs",
       "type": "mcq",
-      "prompt": "Which of these numbers is a part of $\\theta$?",
+      "prompt": "Which of these numbers belongs to $\\theta$?",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. Two inputs, x 1 and x 2, on the left. Two neurons in the middle, and the prediction y hat on the right.",
+        "altText": "A small network. The inputs x 1 and x 2 are on the left, two neurons are in the middle, and the prediction y hat is on the right. Lines join each circle to every circle of the next column.",
         "interactive": false,
         "layers": [
           [
@@ -553,9 +522,8 @@
           "label": "The first input $x_1$",
           "correct": false,
           "feedback": {
-            "explanation": "The input comes from the data. It is another one for each example.",
-            "misconception": "You may have thought that everything in the picture belongs to $\\theta$.",
-            "hint": "What does training change?"
+            "explanation": "The inputs belong to the examples, and each example has its own.",
+            "hint": "Which numbers does training change?"
           }
         },
         {
@@ -565,12 +533,11 @@
         },
         {
           "id": "real",
-          "label": "The real value $y$",
+          "label": "The target $y$",
           "correct": false,
           "feedback": {
-            "explanation": "This value belongs to the example.",
-            "misconception": "You may have mixed up the data and the model.",
-            "hint": "What does training change?"
+            "explanation": "The target belongs to the example, and the model does not use it for its prediction.",
+            "hint": "Which numbers stay the same from one example to the next?"
           }
         },
         {
@@ -578,9 +545,8 @@
           "label": "The loss $L$",
           "correct": false,
           "feedback": {
-            "explanation": "The loss is worked out from the predictions. It is a result.",
-            "misconception": "You may have thought that training sets the loss. It can only change it through other numbers.",
-            "hint": "Which numbers are inside the model?"
+            "explanation": "The loss is a result, which is calculated from the predictions and the targets.",
+            "hint": "Which numbers does training change directly?"
           }
         }
       ],
@@ -588,23 +554,12 @@
         "kind": "conceptual",
         "rationale": "The question asks which numbers are parameters. Nothing is calculated."
       },
-      "whyCorrect": "Training changes the weights and the biases. So the bias belongs to $\\theta$. The input, the real value and the loss do not."
+      "whyCorrect": "$\\theta$ holds the weights and the biases, because training changes them. The input and the target belong to the example, and the loss is a result."
     },
     {
       "id": "step.memory",
       "type": "fill-number",
-      "prompt": "A layer has $3$ inputs and $5$ neurons, each with a bias. A byte is a small unit of memory, and each parameter needs $2$ bytes. How many bytes does the layer need?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 100
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "A layer has $3$ inputs and $5$ neurons, each with a bias. Each parameter needs $2$ bytes of memory. How many bytes does the layer need?",
       "answer": {
         "op": "rat",
         "num": 40,
@@ -619,8 +574,7 @@
           },
           "feedback": {
             "explanation": "$20$ is the number of parameters.",
-            "misconception": "You may have stopped too early.",
-            "hint": "How many bytes does each of them need?"
+            "hint": "How many bytes does each parameter need?"
           }
         },
         {
@@ -630,9 +584,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ is the memory for the weights only.",
-            "misconception": "You may have forgotten the biases.",
-            "hint": "Which other numbers can training change?"
+            "explanation": "$30$ is only the memory for the $15$ weights.",
+            "hint": "How many biases does the layer have?"
           }
         },
         {
@@ -642,9 +595,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$36$ is $2 \\cdot 18$.",
-            "misconception": "You may have given each input a bias.",
-            "hint": "Who adds the bias: an input, or a neuron?"
+            "explanation": "With a bias for each input, there would be $15 + 3 = 18$ parameters and $36$ bytes.",
+            "hint": "Does a bias belong to an input or to a neuron?"
           }
         },
         {
@@ -654,16 +606,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $2 \\cdot 8$.",
-            "misconception": "You may have added inputs and neurons.",
-            "hint": "Each neuron has one weight for each input, and one bias. Each of these numbers needs $2$ bytes."
+            "explanation": "If you add the inputs and the neurons, you get $2 \\cdot (3 + 5) = 16$. But the bytes are for the parameters.",
+            "hint": "How many weights does the layer have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the memory for this layer.",
-        "misconception": "It is easy to skip one of the steps.",
-        "hint": "First count all parameters. Then think about the bytes."
+        "explanation": "This is not the memory for this layer.",
+        "hint": "First count all parameters of the layer."
       },
       "check": {
         "kind": "numeric",
@@ -708,7 +658,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "There are $15$ weights and $5$ biases, so $20$ parameters. With $2$ bytes for each, that makes $40$ bytes."
+      "whyCorrect": "There are $5 \\cdot 3 = 15$ weights and $5$ biases, so the layer has $20$ parameters. They need $20 \\cdot 2 = 40$ bytes."
     }
   ]
 }

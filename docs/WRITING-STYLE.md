@@ -3,7 +3,7 @@
 For every text in the app: buttons, headings, messages, unit names, and the explanations in lessons. The model is a good
 textbook publisher or a well-made system app. Many readers are not native speakers of English, and all of them are adults.
 
-All changed interface texts, old and new: [COPY-REVIEW.md](COPY-REVIEW.md). What a lesson must contain: [LESSON-STANDARD.md](LESSON-STANDARD.md).
+All changed interface texts, old and new: [COPY-REVIEW.md](archive/COPY-REVIEW.md). What a lesson must contain: [LESSON-STANDARD.md](LESSON-STANDARD.md).
 
 ## Rules
 
@@ -66,8 +66,8 @@ Write like an experienced teacher who sits beside the reader.
 7. **Feedback names the mistake that leads to this answer.** Calculate where each mistake ends. If an overlooked minus sign leads to the choice, say so, with the numbers: "If you overlook the minus sign of $-2$, you get
    $18 + 27 = 45$".
 8. **No stiff phrases.** Say what the person does or sees.
-9. **A new text is not longer than the old one.** This holds from Level 1 on, for each lesson, counted once for its steps and once for its feedback. It may be longer only where a reviewer shows that something was missing.
-   Level 0 became 20% longer in its steps and 15% longer in its feedback. A guess such as "It is easy to miscount" is no reason for a mistake: leave the reason out.
+9. **Length, for each lesson of levels 1 to 7:** the steps may become up to 10% longer than before, because words are taught now. The feedback becomes shorter. A guess such as "It is easy to
+   miscount" is no reason for a mistake: leave the reason out.
 10. **Use the real word, once it is taught.** Subtract, numerator, denominator, base and exponent are taught in Level 0, where the idea first appears. After that, write these words, and not "take away", "top number" or "small number".
 11. The rules of the lesson standard stay: nothing is used before it is taught, and one word has one meaning in the whole course.
 
@@ -78,4 +78,53 @@ Write like an experienced teacher who sits beside the reader.
 | To write this walk in a short way, we use the sign $+$. | We write this walk with the sign $+$. |
 | It is of importance that both lists have the same length. | Both lists must have the same number of entries. |
 
-Whole lessons, old and new: [LESSON-STYLE-REVIEW.md](LESSON-STYLE-REVIEW.md).
+## The model lessons
+
+`keep-the-balance` (level 1), `rows-meet-columns` (level 2) and `three-views` (level 6) are the example for all lessons of levels 1 to 7. Read them before you write. Two versions of each
+were compared by a fresh beginner and a fresh examiner (both AI). The beginner preferred the version with everyday situations, and the examiner the exact one with plain headings. The model has
+both, and is shorter than either.
+
+**A story step.** The heading names the mathematics. The text starts with one concrete case and its numbers, gives the reason for each step, and ends with a result or a check.
+
+> **Undoing a subtraction**
+>
+> With a coupon, a sandwich costs $3$ euros less, and you pay $4$. If $x$ is the usual price, then $x - 3 = 4$.
+>
+> To undo the subtraction, add $3$ on both sides. This gives $x = 4 + 3 = 7$.
+>
+> Check: $7 - 3 = 4$ is true.
+
+**A new word.** First the thing, then its name in bold, in the lesson that [WORDS.md](WORDS.md) says. At most one new word on a screen, and not in a heading before it is explained.
+
+> Two expressions with an equals sign between them form an **equation**. This one is true only for $x = 3$.
+
+**A formula.** Say what each sign does with the numbers on this screen, and how to read it aloud.
+
+> The subscripts say which entry it is: row $i$ of $A$ and column $j$ of $B$. For each $k$, the sum adds one product: first of the first entries, then of the second ones. For $i = 2$ and $j = 1$,
+> this is $3 \cdot 4 + 0 \cdot 2 = 12$.
+
+**Numbers with a meaning**, in the small transformer: say which number means what.
+
+> Its row in $X$ is $[0, 2, 1, 0]$, and the $2$ means that it is a verb. [...] So the query is $[2, 0, 0, -2]$. Its $2$ looks for a name, and its $-2$ looks for a token early in the text.
+
+**Feedback after a wrong answer**, in at most two short sentences and one hint:
+
+| When | Pattern | Example |
+|---|---|---|
+| The wrong answer has a meaning of its own | X is ... | $24$ is the entry in row $1$, column $2$. *Hint:* The row comes first. Which numbers are in row $2$ of $A$? |
+| One slip leads exactly to this number | If you ..., you get ... | If you overlook the minus sign of $-3$, you get $21 + 6 = 27$. *Hint:* What is $2 \cdot (-3)$? |
+| An equation | Put it in | $2 - 6$ is $-4$, not $-8$. *Hint:* Start at $-8$ on the number line and go $6$ steps to the right. Do you reach zero? |
+| Several ways lead there, or nobody knows | Only what is wrong | Here both are rows. An entry of $AB$ also needs a column. |
+
+- **Calculate every feedback to its end.** If the slip that you name does not give exactly this number, write something else. Two wrong answers never have the same cause.
+- Say what someone does, never what they think: not "If you think that ...", and not "You may have ...". `misconception` stays empty: everything is in the explanation.
+- The hint asks for one small next step. It contains neither the right answer nor the whole calculation, and it does not only repeat the question.
+- `fallbackFeedback` is for all other answers: say what the answer is not, then give the first step.
+- `whyCorrect` shows the calculation with the numbers of this question, and a check where one exists.
+
+**Words that need care.** *Any, every, always, only, never, nothing else, is called*: add the condition, or delete the word. Say when weights were chosen by hand, and "in AI papers" when a word means
+something narrower elsewhere. An AI does not know, think, want or see.
+
+**Everyday situations** are short, true for an adult, and finished: a question that is asked is also answered. Prices are in euros. One situation for one step is enough, and many steps need none.
+
+Whole lessons, old and new: [LESSON-STYLE-REVIEW.md](archive/LESSON-STYLE-REVIEW.md).

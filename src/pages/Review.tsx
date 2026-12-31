@@ -9,7 +9,7 @@ import type { LearnerProgress } from '../contracts/progress.ts';
 import type { LessonInfo } from '../services/content.ts';
 import { isQuestion } from '../services/grading.ts';
 import { isDone } from '../services/journey.ts';
-import { asked, lessonSlug, links, partSlug } from '../services/links.ts';
+import { asked, lessonSlug, links, reportLink, partSlug } from '../services/links.ts';
 import { mistakesOf, noteMistake, recordRepeat, type StepResult } from '../services/progress.ts';
 import { dueReviews, nextReviewAt, onDay, recordReview, reviewStep, ROUND } from '../services/reviews.ts';
 import { earnBadges } from '../services/rewards.ts';
@@ -173,11 +173,11 @@ function Round(props: {
       >
         {item => (
           <>
-            <p id="position" class="px-5 pt-2 text-base text-muted">
+            <p id="position" class="player-position px-5 pt-2 text-base text-muted">
               Question {answered().length + 1} of {total()}: {item.lesson.metadata.title}
             </p>
             <LessonLoader id={item.lesson.id}>
-              {loaded => <StepPlayer step={item.pick(loaded)} onDone={result => done(item, item.pick(loaded).id, result)} />}
+              {loaded => <StepPlayer step={item.pick(loaded)} onDone={result => done(item, item.pick(loaded).id, result)} report={reportLink(loaded, item.pick(loaded))} />}
             </LessonLoader>
           </>
         )}
@@ -226,8 +226,8 @@ function Outcome(props: { readonly answered: readonly Answered[]; readonly kind:
       <Show when={missed().length > 0}>
         <h2 class="mt-8 text-xl">Lessons to repeat</h2>
         <ul class="mt-3 grid gap-3">
-          <For each={missed()}>
-            {({ lesson }) => (
+          <For each={[...new Set(missed().map(({ lesson }) => lesson))]}>
+            {lesson => (
               <li>
                 <a href={links.lesson(lesson)} class="button button-quiet">
                   {lesson.metadata.title}

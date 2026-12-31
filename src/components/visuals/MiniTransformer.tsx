@@ -7,7 +7,8 @@ import { RichText } from '../RichText.tsx';
 /** A full stop alone is hard to see. */
 const shown = (name: string) => (name === '.' ? '“.”' : name);
 
-const written = (value: number) => (Number.isFinite(value) ? formatNumber(value) : '−∞');
+/** A rounded number has both of its places, so that 3.30 and −1.75 stand below each other in the same way. */
+const written = (value: number) => (!Number.isFinite(value) ? '−∞' : isRounded(value) ? value.toFixed(2).replace('-', '−') : formatNumber(value));
 
 /** Tables of the mini transformer, worked out when they are drawn. The chosen entry of the last one has a ring. */
 export function MiniTransformer(props: { readonly visual: VisualOf<'mini-transformer'>; readonly values: Values }) {
@@ -43,10 +44,11 @@ function MiniTable(props: { readonly table: Traced; readonly row?: number; reado
   const hasRowNames = () => props.table.rowNames.some(name => name !== '');
   const isShortened = () => props.table.rows.some(row => row.some(isRounded));
   /** Room for “−0.73”. A table with a column for each token of the vocabulary needs small digits then, to fit a small phone. */
+  const isWide = () => props.table.rows.some(row => row.some(value => isRounded(value) && value < 0));
+  const vocabularyWidth = () => (isWide() ? 'w-10 min-[23rem]:w-12 lg:w-14' : 'w-10');
   const width = () => {
-    const isWide = props.table.rows.some(row => row.some(value => isRounded(value) && value < 0));
-    if (props.table.rows[0]!.length > 4) return isWide ? 'w-10 text-sm' : 'w-10';
-    if (isWide) return 'w-12';
+    if (props.table.rows[0]!.length > 4) return [vocabularyWidth(), { 'text-xs min-[23rem]:text-sm lg:text-base': isWide() }];
+    if (isWide()) return 'w-12 min-[23rem]:w-14';
     return props.table.columnNames || isShortened() ? 'w-10.5' : 'w-9';
   };
   return (
@@ -61,7 +63,7 @@ function MiniTable(props: { readonly table: Traced; readonly row?: number; reado
         <Show when={props.table.columnNames}>
           {names => (
             <div class="col-start-2 flex px-1.5">
-              <For each={names()}>{name => <span class={['text-center text-muted', names().length > 4 ? 'w-10' : 'w-10.5']}>{shown(name)}</span>}</For>
+              <For each={names()}>{name => <span class={['text-center text-muted', names().length > 4 ? vocabularyWidth() : isWide() ? 'w-12 min-[23rem]:w-14' : 'w-10.5']}>{shown(name)}</span>}</For>
             </div>
           )}
         </Show>

@@ -3,8 +3,8 @@
   "unitId": "unit.learning",
   "nodeId": "node.scores-to-shares",
   "metadata": {
-    "title": "From scores to chances",
-    "summary": "Softmax turns any list of scores into a distribution.",
+    "title": "Softmax",
+    "summary": "Softmax turns a list of scores, such as the scores of all possible next words, into probabilities that add up to $1$.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.scores-to-shares-1",
-      "statement": "Turn scores into chances with softmax"
+      "statement": "Calculate probabilities with softmax"
     },
     {
       "id": "objective.scores-to-shares-2",
-      "statement": "Say why the result is always a distribution"
+      "statement": "Explain why the result of softmax is always a distribution"
     },
     {
       "id": "objective.scores-to-shares-3",
-      "statement": "Say what happens when all scores grow by the same number"
+      "statement": "Say what happens if you add the same number to all scores"
     }
   ],
   "introducesSymbolId": "symbol.softmax",
@@ -37,13 +37,14 @@
     "symbol.plus",
     "symbol.power",
     "symbol.sum",
-    "symbol.vector"
+    "symbol.vector",
+    "symbol.distribution"
   ],
   "aiApplications": [
     {
       "title": "Choosing the next word",
-      "explanation": "The last step of a chatbot is a softmax over all pieces of text it can choose from. Softmax also stands inside the network, in the part called attention. There it shares out how much each word looks at the others.",
-      "example": "With the scores $1.8$, $1.1$ and $0$, “tea” gets the chance $0.6$, “milk” $0.3$ and “salt” $0.1$."
+      "explanation": "The last step of a chatbot is a softmax over all words and parts of words that it can write. Softmax is also used inside the network, in the part called attention. There it says how much each word takes in from each other word.",
+      "example": "If the score of one word is lower by $1$ than the score of another, it gets only about $0.37$ times its probability."
     }
   ],
   "bookSectionIds": [
@@ -146,50 +147,63 @@
     {
       "id": "step.scores",
       "type": "story",
-      "prompt": "Scores are not chances",
+      "prompt": "Scores are not probabilities",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list of scores for the words tea, milk and salt: 1.8, 1.1, 0.",
+        "altText": "The scores s of three words. Tea has 1.8, milk has 1.1 and salt has 0.",
         "interactive": false,
         "matrices": [
           {
-            "label": "score $s$",
+            "label": "",
             "rows": [
               [
                 1.8,
                 1.1,
                 0
               ]
+            ],
+            "rowNames": [
+              "$s$"
+            ],
+            "columnNames": [
+              "tea",
+              "milk",
+              "salt"
             ]
           }
         ]
       },
       "body": [
-        "After “I would like a cup of”, a chatbot gives each word a score. Here “tea” has $1.8$, “milk” $1.1$ and “salt” $0$. A score can be any number, also below zero.",
-        "We want chances: none below zero, and all together $1$. How do we get there?"
+        "After “I would like a cup of”, a chatbot gives each word a score. The picture shows made-up scores for three words.",
+        "A score can be any number, even a negative one. But we want probabilities: none of them is negative, and together they add up to $1$."
       ]
     },
     {
       "id": "step.two-steps",
       "type": "story",
-      "prompt": "Two steps",
+      "prompt": "From scores to probabilities",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with two rows for the words tea, milk and salt. The scores: 1.8, 1.1, 0. E to the power of each score, rounded: 6, 3, 1.",
+        "altText": "Three lists, one below the other, with a column for each of the words tea, milk and salt. The scores s are 1.8, 1.1 and 0. The powers e to the s are about 6, 3 and 1. The probabilities p are 0.6, 0.3 and 0.1.",
         "interactive": false,
         "matrices": [
           {
-            "label": "score $s$",
+            "label": "$s$",
             "rows": [
               [
                 1.8,
                 1.1,
                 0
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk",
+              "salt"
             ]
           },
           {
-            "label": "$e^s$, about",
+            "label": "$e^s$",
             "rows": [
               [
                 6,
@@ -197,19 +211,29 @@
                 1
               ]
             ]
+          },
+          {
+            "label": "$p$",
+            "rows": [
+              [
+                0.6,
+                0.3,
+                0.1
+              ]
+            ]
           }
         ]
       },
       "body": [
-        "Step one: take $e$ to the power of each score. A calculator gives about $6$, $3$ and $1$. Now nothing can be below zero, and the order stays.",
-        "Step two: divide each one by the sum. The sum is $10$. So the chances are $0.6$, $0.3$ and $0.1$."
+        "First, take $e$ to the power of each score, as in Level 1. A calculator gives about $6$, $3$ and $1$. Now every number is positive, and the order stays the same.",
+        "Then divide each number by the sum, which is $10$. So the probabilities are about $0.6$, $0.3$ and $0.1$."
       ],
       "latex": "6 + 3 + 1 = 10"
     },
     {
       "id": "step.softmax",
       "type": "story",
-      "prompt": "It has a name",
+      "prompt": "The softmax function",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Tea: 0.6. Milk: 0.3. Salt: 0.1.",
@@ -230,8 +254,8 @@
         ]
       },
       "body": [
-        "These two steps together are called softmax. In the formula, $s$ is the list of scores, and $i$ is the word you ask for. In the denominator, $j$ runs through all words.",
-        "“Max”, because the largest score gets the largest share. “Soft”, because the others get something too.",
+        "The function that does both is called **softmax**. In the formula, $s$ holds the scores, and $i$ is the index of one word. In the denominator, $j$ runs through all words.",
+        "The name says “max”, because the highest score gets the largest probability, and “soft”, because the others get something too.",
         "Read it aloud: softmax of s, entry i, equals e to the power of s i, over the sum over j of e to the power of s j."
       ],
       "latex": "\\operatorname{softmax}(s)_i = \\frac{e^{s_i}}{\\sum_j e^{s_j}}"
@@ -239,24 +263,7 @@
     {
       "id": "step.share",
       "type": "fill-number",
-      "prompt": "For three words, a calculator gives these powers of $e$: $10$, $2$ and $8$. Which chance does softmax give to the third word?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "A list of the three powers of e: 10, 2, 8.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "$e^s$",
-            "rows": [
-              [
-                10,
-                2,
-                8
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "For the scores of three words, a calculator gives these powers of $e$: $10$, $2$ and $8$. Which probability does softmax give to the third word?",
       "answer": {
         "op": "rat",
         "num": 4,
@@ -271,9 +278,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.8$ is $8$ out of $10$.",
-            "misconception": "You may have divided by the largest number.",
-            "hint": "By what must you divide, so that all chances together make $1$?"
+            "explanation": "$0.8$ is $\\frac{8}{10}$. But $10$ is only the power of the first word.",
+            "hint": "What is the sum of all three powers?"
           }
         },
         {
@@ -283,9 +289,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A chance is never above $1$.",
-            "misconception": "You may have stopped after the first step.",
-            "hint": "What is the second step of softmax?"
+            "explanation": "$8$ is the power of the third word. A probability is never above $1$.",
+            "hint": "By what does softmax divide each power?"
           }
         },
         {
@@ -295,9 +300,8 @@
             "den": 12
           },
           "feedback": {
-            "explanation": "This is $8$ divided by the other two together.",
-            "misconception": "You may have left the word itself out of the sum.",
-            "hint": "The sum in the denominator goes over all words."
+            "explanation": "If you divide by the powers of the two other words only, you get $\\frac{8}{12}$.",
+            "hint": "The sum in the denominator contains the powers of all three words."
           }
         },
         {
@@ -307,16 +311,14 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "That would be the same share for each word.",
-            "misconception": "You may have divided $1$ by three.",
-            "hint": "Do the three words have the same score?"
+            "explanation": "$\\frac{1}{3}$ would be right if all three scores were equal.",
+            "hint": "What is the sum of all three powers?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance of the third word.",
-        "misconception": "It is easy to divide by the wrong number.",
-        "hint": "Add up all three powers. Which part of it is the $8$?"
+        "explanation": "This is not the probability of the third word.",
+        "hint": "First add all three powers."
       },
       "check": {
         "kind": "numeric",
@@ -354,7 +356,7 @@
           "den": 10
         }
       },
-      "whyCorrect": "The sum is $10 + 2 + 8 = 20$, and $\\frac{8}{20}$ is $0.4$."
+      "whyCorrect": "The sum is $10 + 2 + 8 = 20$, and $\\frac{8}{20} = 0.4$."
     },
     {
       "id": "step.always",
@@ -362,12 +364,12 @@
       "prompt": "Always a distribution",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Three bars. Tea: 0.6. Milk: 0.3. Salt: 0.1.",
+        "altText": "Four bars. Tea: 0.59. Milk: 0.3. Salt: 0.1. Car: 0.01.",
         "interactive": false,
         "outcomes": [
           {
             "label": "tea",
-            "probability": 0.6
+            "probability": 0.59
           },
           {
             "label": "milk",
@@ -376,33 +378,26 @@
           {
             "label": "salt",
             "probability": 0.1
+          },
+          {
+            "label": "car",
+            "probability": 0.01
           }
         ]
       },
       "body": [
-        "Each power of $e$ is above zero, so each chance is above zero. And each one is divided by the sum of all, so together they make exactly $1$.",
-        "No word gets exactly $0$, however low its score is. So a chatbot can pick a strange word, but only very rarely. Before they draw, many programs leave out the least likely words."
+        "Every power of $e$ is positive, so every probability is positive too. And because each power is divided by the sum of all powers, the probabilities add up to $1$.",
+        "No word gets exactly $0$, however low its score is. In the picture, “car” has the score $-2$ and still gets about $0.01$. So a chatbot could choose a very strange word. Many programs remove the least likely words before they sample one."
       ]
     },
     {
       "id": "step.equal",
       "type": "mcq",
-      "prompt": "Two words both have the score $-100$. There are no other words. What does softmax give?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Two words both have the score $-100$, and there are no other words. What does softmax give to each of them?",
       "choices": [
         {
           "id": "ones",
-          "label": "$1$ for each word",
+          "label": "$1$",
           "value": {
             "op": "rat",
             "num": 1,
@@ -410,14 +405,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then both chances together would be $2$.",
-            "misconception": "You may have thought that equal scores make both words sure.",
-            "hint": "What must all chances make together?"
+            "explanation": "If both probabilities were $1$, they would add up to $2$.",
+            "hint": "What must the two probabilities add up to?"
           }
         },
         {
           "id": "right",
-          "label": "$0.5$ for each word",
+          "label": "$0.5$",
           "value": {
             "op": "rat",
             "num": 1,
@@ -427,7 +421,7 @@
         },
         {
           "id": "zeros",
-          "label": "$0$ for each word",
+          "label": "$0$",
           "value": {
             "op": "rat",
             "num": 0,
@@ -435,14 +429,13 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Softmax never gives exactly $0$.",
-            "misconception": "You may have thought that a score below zero gives no chance.",
-            "hint": "Is $e^{-100}$ exactly zero? And what must all chances make together?"
+            "explanation": "$e^{-100}$ is tiny, but it is above $0$. So softmax does not give $0$.",
+            "hint": "The two scores are equal. What does this say about the two probabilities?"
           }
         },
         {
           "id": "hundred",
-          "label": "$-100$ for each word",
+          "label": "$-100$",
           "value": {
             "op": "rat",
             "num": -100,
@@ -450,9 +443,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the score. A chance is never below zero.",
-            "misconception": "You may have stopped too early.",
-            "hint": "What must all chances make together?"
+            "explanation": "$-100$ is the score. A probability is never negative.",
+            "hint": "What must the two probabilities add up to?"
           }
         }
       ],
@@ -499,19 +491,19 @@
           }
         }
       },
-      "whyCorrect": "$e^{-100}$ is tiny, but above zero. Both powers are equal, so each word gets one half. How high or low the scores are does not matter. Only the differences count."
+      "whyCorrect": "The scores are equal, so the powers are equal too, and each word gets one half. It does not matter how low the scores are. Only the difference between them counts."
     },
     {
       "id": "step.shift",
       "type": "story",
-      "prompt": "The same added to all",
+      "prompt": "The same number added to all scores",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table. The scores 1, 3, 2 and the scores 11, 13, 12 give the same chances: 0.09, 0.67, 0.24.",
+        "altText": "Three lists, one below the other. The scores s are 1, 3 and 2. The scores s plus 10 are 11, 13 and 12. The probabilities p for both are about 0.09, 0.67 and 0.24.",
         "interactive": false,
         "matrices": [
           {
-            "label": "scores",
+            "label": "$s$",
             "rows": [
               [
                 1,
@@ -521,7 +513,7 @@
             ]
           },
           {
-            "label": "plus 10",
+            "label": "$s + 10$",
             "rows": [
               [
                 11,
@@ -531,7 +523,7 @@
             ]
           },
           {
-            "label": "chances",
+            "label": "$p$",
             "rows": [
               [
                 0.09,
@@ -543,26 +535,16 @@
         ]
       },
       "body": [
-        "Add the same number $c$ to all scores. Then each power of $e$ is multiplied by $e^c$, because $e^{s + c} = e^s \\cdot e^c$.",
-        "This factor stands in the numerator and in each part of the sum. So it cancels, and the chances stay the same. For example, take two other words with the powers $3$ and $1$. The first share is $\\frac{3}{4}$. The powers become $3 e^c$ and $1 e^c$, and the share is still $\\frac{3}{4}$."
+        "If you add the same number $c$ to all scores, each power of $e$ is multiplied by $e^c$, because $e^{s + c} = e^s \\cdot e^c$.",
+        "This factor is in the numerator and in every part of the sum, so it cancels, and the probabilities stay the same.",
+        "For example, let the powers of two words be $3$ and $1$. The first probability is $\\frac{3}{4}$. With the factor, it is $\\frac{3 e^c}{3 e^c + 1 e^c}$, which is still $\\frac{3}{4}$."
       ],
       "latex": "\\operatorname{softmax}(s + c) = \\operatorname{softmax}(s)"
     },
     {
       "id": "step.same-chances",
       "type": "mcq",
-      "prompt": "The scores of two words are $[2, 5]$. Which scores give the same chances?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The scores of two words are $[2, 5]$. Which scores give the same probabilities?",
       "choices": [
         {
           "id": "double",
@@ -574,9 +556,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Both scores were doubled. Then the difference grows from $3$ to $6$.",
-            "misconception": "You may have thought that you may multiply all scores by the same number.",
-            "hint": "What may you add to all scores without a change?"
+            "explanation": "If you double both scores, the difference between them grows from $3$ to $6$.",
+            "hint": "What can you do with both scores, so that the difference stays $3$?"
           }
         },
         {
@@ -589,9 +570,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then the first word gets the large chance.",
-            "misconception": "You may have thought that the order does not matter.",
-            "hint": "What may you add to all scores without a change?"
+            "explanation": "Here the scores are swapped, so the probabilities are swapped too.",
+            "hint": "Which of the two words must have the higher score?"
           }
         },
         {
@@ -614,9 +594,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Only one score was changed.",
-            "misconception": "You may have thought that a small change does not matter.",
-            "hint": "What may you add to all scores without a change?"
+            "explanation": "Only the first score has changed, so the difference is now $4$.",
+            "hint": "What is the difference between the scores $2$ and $5$?"
           }
         }
       ],
@@ -652,7 +631,7 @@
           }
         }
       },
-      "whyCorrect": "From both scores $5$ was subtracted. The second score is still $3$ larger than the first one, so the chances are the same."
+      "whyCorrect": "If you subtract $5$ from both scores, you get $[-3, 0]$. The second score is still $3$ higher than the first one, so the probabilities are the same."
     },
     {
       "id": "step.last-step",
@@ -660,43 +639,48 @@
       "prompt": "The last step of a chatbot",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A long list with scores: 2.1, minus 0.3, 5.4, 0.8, minus 3. Real lists have about a hundred thousand entries.",
+        "altText": "A small part of a long list of logits. The: 2.1. Milk: minus 0.3. Tea: 5.4. Hot: 0.8. Car: minus 3.",
         "interactive": false,
         "matrices": [
           {
-            "label": "scores",
+            "label": "logits",
             "rows": [
               [
-                2.1,
-                -0.3,
-                5.4,
-                0.8,
+                2.1
+              ],
+              [
+                -0.3
+              ],
+              [
+                5.4
+              ],
+              [
+                0.8
+              ],
+              [
                 -3
               ]
+            ],
+            "rowNames": [
+              "the",
+              "milk",
+              "tea",
+              "hot",
+              "car"
             ]
           }
         ]
       },
       "body": [
-        "A language model has a list of all pieces of text it can write, often about a hundred thousand. For each of them the last layer gives a score. Papers call these scores logits, often with the letter $z$. In an earlier level $z$ was something else.",
-        "Softmax turns them into chances. Then one piece is drawn, and the model starts again with the longer text."
+        "A chatbot has a list of all words and parts of words that it can write, often more than a hundred thousand. Its last layer calculates a score for each of them.",
+        "The numbers that go into softmax are called **logits**. Papers often write them with the letter $z$, which had other meanings in earlier lessons.",
+        "Softmax turns the logits into probabilities. Then the program samples one word, adds it to the text, and the model starts again."
       ]
     },
     {
       "id": "step.five-zeros",
       "type": "fill-number",
-      "prompt": "Five words all have the score $0$. Which chance does softmax give to each one?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Five words all have the score $0$. Which probability does softmax give to each word?",
       "answer": {
         "op": "rat",
         "num": 2,
@@ -711,9 +695,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A score of $0$ is not a chance of $0$.",
-            "misconception": "You may have mixed up scores and chances.",
-            "hint": "What is $e^0$? Then divide by the sum for all five words."
+            "explanation": "A score of $0$ does not give a probability of $0$, because $e^0$ is not $0$.",
+            "hint": "What is $e^0$?"
           }
         },
         {
@@ -723,9 +706,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is $e^0$.",
-            "misconception": "You may have stopped after the first step.",
-            "hint": "By what do you still divide?"
+            "explanation": "$1$ is $e^0$, the power for each word.",
+            "hint": "What is the sum of all five powers?"
           }
         },
         {
@@ -735,16 +717,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "That would fit for two words.",
-            "misconception": "You may have thought of the sigmoid, which gives $0.5$ at $0$.",
-            "hint": "How many words share the whole $1$?"
+            "explanation": "With $0.5$ for each word, the five probabilities would add up to $2.5$.",
+            "hint": "What must all five probabilities add up to?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the chance of each word.",
-        "misconception": "A score is not a chance.",
-        "hint": "First work out $e^0$ for each word. Then divide by the sum."
+        "explanation": "This is not the probability of each word.",
+        "hint": "First calculate $e^0$ for each word."
       },
       "check": {
         "kind": "numeric",
@@ -810,7 +790,7 @@
           "den": 10
         }
       },
-      "whyCorrect": "$e^0$ is $1$ for each word, so the sum is $5$. Each word gets $\\frac{1}{5}$, which is $0.2$."
+      "whyCorrect": "$e^0$ is $1$ for each word, so the sum is $5$. Each word gets $\\frac{1}{5} = 0.2$."
     }
   ]
 }

@@ -3,8 +3,8 @@
   "unitId": "unit.papers",
   "nodeId": "node.extra-surprise",
   "metadata": {
-    "title": "Extra surprise",
-    "summary": "What it costs to expect the wrong chances.",
+    "title": "KL divergence",
+    "summary": "The KL divergence says how much more surprised you are, on average, if you expect the wrong probabilities.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.extra-surprise-1",
-      "statement": "Say what $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ measures"
+      "statement": "Explain what $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ measures"
     },
     {
       "id": "objective.extra-surprise-2",
-      "statement": "Work it out for chances such as one half and one quarter"
+      "statement": "Calculate it for small distributions"
     },
     {
       "id": "objective.extra-surprise-3",
-      "statement": "Say how it belongs to the cross-entropy"
+      "statement": "Explain how it is connected to the cross-entropy"
     }
   ],
   "introducesSymbolId": "symbol.divergence",
@@ -44,8 +44,8 @@
   "aiApplications": [
     {
       "title": "Learning from a larger model",
-      "explanation": "A small model can learn from the chances of a large one, and not only from the right tokens.",
-      "example": "If the large model says “Tom $0.6$, Leo $0.3$”, the small one also learns that “Leo” would be possible. This is called distillation."
+      "explanation": "A small model can be trained on the probabilities of a large one, and not only on the tokens that really come next.",
+      "example": "If the large model gives “Tom” $0.6$ and “Leo” $0.3$, the small one also learns that “Leo” was possible. This is called distillation."
     }
   ],
   "bookSectionIds": [
@@ -55,66 +55,90 @@
     {
       "id": "step.wrong",
       "type": "story",
-      "prompt": "You expect the wrong weather",
+      "prompt": "Expecting the wrong probabilities",
       "visual": {
-        "kind": "probability-chart",
-        "altText": "What you expect: sun 0.25, rain 0.5, snow 0.25.",
+        "kind": "matrix-grid",
+        "altText": "A table with a column for each of the outcomes sun, rain and snow. What you expect, q: 0.25, 0.5, 0.25. The true distribution, p: 0.5, 0.25, 0.25.",
         "interactive": false,
-        "outcomes": [
+        "matrices": [
           {
-            "label": "sun",
-            "probability": 0.25
-          },
-          {
-            "label": "rain",
-            "probability": 0.5
-          },
-          {
-            "label": "snow",
-            "probability": 0.25
+            "label": "probability",
+            "rows": [
+              [
+                0.25,
+                0.5,
+                0.25
+              ],
+              [
+                0.5,
+                0.25,
+                0.25
+              ]
+            ],
+            "rowNames": [
+              "$q$",
+              "$p$"
+            ],
+            "columnNames": [
+              "sun",
+              "rain",
+              "snow"
+            ]
           }
         ]
       },
       "body": [
-        "In a new town you expect: sun $0.25$, rain $0.5$, snow $0.25$. Call this $q$. In truth, $p$ is: sun $0.5$, rain $0.25$, snow $0.25$.",
-        "Every day has a surprise for you. Because you expect the wrong chances, you are surprised more than necessary. How much more?"
+        "In a new town, you expect rain on half of the days. The row $q$ shows the probabilities that you expect. The true distribution is $p$, with sun on half of the days.",
+        "The surprise of an outcome is minus the logarithm of the probability that you expected. Because $q$ is wrong, your mean surprise is larger than necessary. This lesson measures how much larger."
       ]
     },
     {
       "id": "step.extra",
       "type": "story",
-      "prompt": "Day by day",
+      "prompt": "The extra surprise of each outcome",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with three rows. Sun: surprise with q 2, with p 1. Rain: 1 and 2. Snow: 2 and 2.",
-        "interactive": true,
+        "altText": "A table with a column for each of the outcomes sun, rain and snow. Surprise with q: 2, 1, 2. Surprise with p: 1, 2, 2. Extra surprise: 1, minus 1, 0. The row of the extra surprise is marked.",
+        "interactive": false,
         "matrices": [
           {
-            "label": "with $q$, with $p$",
+            "label": "surprise",
             "rows": [
               [
                 2,
-                1
-              ],
-              [
                 1,
                 2
               ],
               [
+                1,
                 2,
                 2
+              ],
+              [
+                1,
+                -1,
+                0
               ]
+            ],
+            "rowNames": [
+              "$q$",
+              "$p$",
+              "extra"
+            ],
+            "columnNames": [
+              "sun",
+              "rain",
+              "snow"
             ]
           }
         ],
         "selected": {
-          "row": 1,
-          "column": 1
+          "row": 3
         }
       },
       "body": [
-        "With base $2$, a chance of $\\frac{1}{4}$ has the surprise $2$. A chance of $\\frac{1}{2}$ has the surprise $1$. The rows are sun, rain and snow.",
-        "Sun surprises you by $2$. With the true chances it would be $1$. That is $1$ too much. For rain it is $1$ less, and for snow there is no difference."
+        "With base $2$, the probability $\\frac{1}{4}$ has the surprise $2$, and $\\frac{1}{2}$ has the surprise $1$. The rows show the surprise with $q$, the surprise with $p$, and the difference.",
+        "Sun surprises you by $2$. With the true probabilities, it would be only $1$, so the extra surprise is $1$. For rain it is $-1$, and for snow it is $0$."
       ]
     },
     {
@@ -123,7 +147,7 @@
       "prompt": "The mean of the extra surprise",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the K L divergence of p and q equals the sum over x of p of x log of p of x over q x.",
+        "altText": "The formula: the K L divergence of p and q equals the sum over x of p of x log of open bracket p of x over q of x close bracket.",
         "interactive": false,
         "lines": [
           {
@@ -135,17 +159,18 @@
         ]
       },
       "body": [
-        "How often do the days come? As often as the true $p$ says. So the mean is $0.5 \\cdot 1 + 0.25 \\cdot (-1) + 0.25 \\cdot 0 = 0.25$.",
-        "The logarithm of the fraction is the difference of the two surprises. Read the left side aloud: the K L divergence of p and q. K and L are the first letters of two names: Kullback and Leibler."
+        "The days follow the true distribution $p$, so the mean extra surprise is $0.5 \\cdot 1 + 0.25 \\cdot (-1) + 0.25 \\cdot 0 = 0.25$. It is called the **KL divergence**, after Kullback and Leibler. The two lines only separate $p$ and $q$.",
+        "The surprise with $q$ is $-\\log q(x)$, and the surprise with $p$ is $-\\log p(x)$. The first minus the second is $-\\log q(x) + \\log p(x)$. This is $\\log p(x) - \\log q(x)$, the logarithm of the fraction. Here the base is $2$, but papers usually take the natural logarithm.",
+        "Every outcome that is possible in $p$ needs a probability above $0$ in $q$, because you cannot divide by $0$."
       ]
     },
     {
       "id": "step.one-part",
       "type": "fill-number",
-      "prompt": "For one outcome, $p(x) = \\frac{1}{4}$ and $q(x) = \\frac{1}{32}$. Take base $2$. What does this outcome add to the sum?",
+      "prompt": "For one outcome, $p(x) = \\frac{1}{4}$ and $q(x) = \\frac{1}{32}$. What does this outcome add to the sum, with base $2$?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: p of x log base 2 of p of x over q x.",
+        "altText": "The formula: p of x log base 2 of open bracket p of x over q of x close bracket.",
         "interactive": false,
         "lines": [
           {
@@ -166,9 +191,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the logarithm alone.",
-            "misconception": "You may have forgotten how often the outcome comes.",
-            "hint": "What stands in front of the logarithm?"
+            "explanation": "$3$ is only the logarithm of the fraction.",
+            "hint": "What is in front of the logarithm?"
           }
         },
         {
@@ -178,9 +202,8 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "Here the fraction was turned around.",
-            "misconception": "You may have put $q$ in the numerator.",
-            "hint": "Which one is the numerator?"
+            "explanation": "If you swap $p(x)$ and $q(x)$ in the fraction, you get $\\frac{1}{4} \\cdot \\log_2 \\frac{1}{8} = -\\frac{3}{4}$.",
+            "hint": "Which of the two is the numerator?"
           }
         },
         {
@@ -190,16 +213,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is the fraction alone.",
-            "misconception": "You may have forgotten the logarithm.",
-            "hint": "$2$ to which power is $8$? Multiply this exponent by $p(x)$."
+            "explanation": "$8$ is only the fraction.",
+            "hint": "$2$ to which power is $8$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not this part of the sum.",
-        "misconception": "You may have left out one of three things: the fraction, the logarithm, the chance in front.",
-        "hint": "Work out the fraction first, then the logarithm, then multiply by $p(x)$."
+        "explanation": "This is not the product of $p(x)$ and the logarithm.",
+        "hint": "Calculate the fraction $\\frac{p(x)}{q(x)}$ first."
       },
       "check": {
         "kind": "numeric",
@@ -240,12 +261,12 @@
           "den": 4
         }
       },
-      "whyCorrect": "The fraction is $8$, its logarithm is $3$, and a quarter of $3$ is $\\frac{3}{4}$."
+      "whyCorrect": "$\\frac{1}{4}$ is $8$ times as large as $\\frac{1}{32}$, so the fraction is $8$. Its logarithm is $3$, and $\\frac{1}{4} \\cdot 3 = \\frac{3}{4}$."
     },
     {
       "id": "step.zero",
       "type": "story",
-      "prompt": "Never below zero",
+      "prompt": "The KL divergence is never negative",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the K L divergence of p and q is greater than or equal to 0.",
@@ -257,17 +278,17 @@
         ]
       },
       "body": [
-        "A single part of the sum can be below zero, as for the rain. The whole sum cannot. Nobody can be less surprised, on average, than somebody with the true chances.",
-        "If $p$ and $q$ are the same, every fraction is $1$, and $\\log 1$ is $0$. Then the result is $0$. It is $0$ only then."
+        "One part of the sum can be negative, as for rain. The whole sum is never negative: on average, nobody is less surprised than someone who expects the true probabilities.",
+        "If $p$ and $q$ are equal, every fraction is $1$ and every logarithm is $0$, so the KL divergence is $0$. If $p$ and $q$ are different, it is always above $0$."
       ]
     },
     {
       "id": "step.whole",
       "type": "fill-number",
-      "prompt": "$p = \\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\right]$ and $q = \\left[\\frac{1}{8}, \\frac{1}{2}, \\frac{1}{8}, \\frac{1}{4}\\right]$. Take base $2$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$?",
+      "prompt": "Let $p = \\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\right]$ and $q = \\left[\\frac{1}{8}, \\frac{1}{2}, \\frac{1}{8}, \\frac{1}{4}\\right]$. What is $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ with base $2$?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the sum over x of p of x log base 2 of p of x over q x.",
+        "altText": "The formula: the sum over x of p of x log base 2 of open bracket p of x over q of x close bracket.",
         "interactive": false,
         "lines": [
           {
@@ -288,8 +309,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the first part.",
-            "misconception": "You may have stopped after the first outcome.",
+            "explanation": "$1$ is only the first part, $\\frac{1}{2} \\cdot 2$.",
             "hint": "What do the other three outcomes add?"
           }
         },
@@ -300,8 +320,7 @@
             "den": 8
           },
           "feedback": {
-            "explanation": "Two of the parts are below zero.",
-            "misconception": "You may have lost the minus signs.",
+            "explanation": "If you overlook the minus signs of two logarithms, you get $1 + \\frac{1}{4} + \\frac{1}{8} = \\frac{11}{8}$.",
             "hint": "What is $\\log_2 \\frac{1}{2}$?"
           }
         },
@@ -312,9 +331,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The four logarithms add up to $0$, but they do not count the same.",
-            "misconception": "You may have forgotten how often each outcome comes.",
-            "hint": "What stands in front of each logarithm?"
+            "explanation": "$0$ is the sum of the four logarithms alone.",
+            "hint": "By what is each logarithm multiplied?"
           }
         },
         {
@@ -324,16 +342,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "That is the divergence in the other order.",
-            "misconception": "You may have multiplied by $q(x)$ and put $q(x)$ in the numerator.",
-            "hint": "Which letter stands in front of the logarithm?"
+            "explanation": "$\\frac{1}{2}$ is $D_{\\mathrm{KL}}(q \\,\\|\\, p)$, with $p$ and $q$ swapped.",
+            "hint": "Which distribution is in front of the logarithm?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the divergence.",
-        "misconception": "There are four parts. Two of them are below zero, and one is $0$.",
-        "hint": "Work out the four fractions first, then their logarithms. Then use $p(x)$."
+        "explanation": "This is not the KL divergence of $p$ and $q$.",
+        "hint": "Calculate the four fractions $\\frac{p(x)}{q(x)}$ first."
       },
       "check": {
         "kind": "numeric",
@@ -472,36 +488,25 @@
           "den": 8
         }
       },
-      "whyCorrect": "The logarithms are $2$, $-1$, $0$ and $-1$. So the parts are $1$, $-\\frac{1}{4}$, $0$ and $-\\frac{1}{8}$."
+      "whyCorrect": "The fractions are $4$, $\\frac{1}{2}$, $1$ and $\\frac{1}{2}$, so the logarithms are $2$, $-1$, $0$ and $-1$. Multiplied by $p(x)$, they give $1 - \\frac{1}{4} + 0 - \\frac{1}{8} = \\frac{5}{8}$."
     },
     {
       "id": "step.same",
       "type": "mcq",
-      "prompt": "A paper reports $D_{\\mathrm{KL}}(p \\,\\|\\, q) = 0$. What does this say?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: the K L divergence of p and q equals 0.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "D_{\\mathrm{KL}}(p \\,\\|\\, q) = 0"
-          }
-        ]
-      },
+      "prompt": "A paper reports $D_{\\mathrm{KL}}(p \\,\\|\\, q) = 0$. What does this tell you?",
       "choices": [
         {
           "id": "never",
-          "label": "$q$ never gives a surprise.",
+          "label": "If you expect $q$, no outcome ever surprises you.",
           "correct": false,
           "feedback": {
-            "explanation": "Rain can surprise you even if you know the true chances.",
-            "misconception": "You may have mixed up surprise and extra surprise.",
-            "hint": "What is compared with what?"
+            "explanation": "Rain can surprise you even if you expect the true probabilities. Only the extra surprise is $0$.",
+            "hint": "Which two surprises does the KL divergence compare?"
           }
         },
         {
           "id": "right",
-          "label": "$p$ and $q$ give the same chances.",
+          "label": "$p$ and $q$ give each outcome the same probability.",
           "correct": true
         },
         {
@@ -510,18 +515,16 @@
           "correct": false,
           "feedback": {
             "explanation": "Then the extra surprise would be large.",
-            "misconception": "You may have read $0$ as “no connection”.",
             "hint": "When is there no extra surprise?"
           }
         },
         {
           "id": "half",
-          "label": "All outcomes have the same chance.",
+          "label": "All outcomes have the same probability in $p$.",
           "correct": false,
           "feedback": {
-            "explanation": "$p$ can be any distribution.",
-            "misconception": "You may have thought of a fair coin.",
-            "hint": "What must be true for every fraction $\\frac{p(x)}{q(x)}$?"
+            "explanation": "$p$ can be any distribution, and not only the uniform one.",
+            "hint": "Which value of the fraction $\\frac{p(x)}{q(x)}$ has the logarithm $0$?"
           }
         }
       ],
@@ -529,12 +532,12 @@
         "kind": "conceptual",
         "rationale": "The question asks what a result says. Nothing is calculated."
       },
-      "whyCorrect": "There is no extra surprise only when $q$ expects exactly what $p$ does."
+      "whyCorrect": "The KL divergence is $0$ only if $p$ and $q$ are equal. Then expecting $q$ causes no extra surprise."
     },
     {
       "id": "step.cross",
       "type": "story",
-      "prompt": "The part of the loss that can go away",
+      "prompt": "KL divergence and cross-entropy",
       "visual": {
         "kind": "equation",
         "altText": "The formula: H of p and q equals H of p and p plus the K L divergence of p and q.",
@@ -549,25 +552,15 @@
         ]
       },
       "body": [
-        "Here $p$ is the truth and $q$ is the model. The cross-entropy $H(p, q)$ is the whole mean surprise. A part of it is always there, even with the true chances: $H(p, p)$. The rest is extra.",
-        "A model $q$ can only change the last part. So making the cross-entropy small and making the divergence small is the same goal."
+        "Let $p$ be the true distribution and $q$ the distribution of a model. The cross-entropy $H(p, q)$ is the mean surprise of the model.",
+        "A part of it, $H(p, p)$, stays even if the model gives the true probabilities. The rest is the KL divergence.",
+        "Training can only change $q$. So if the cross-entropy becomes smaller, the KL divergence becomes smaller by the same amount."
       ]
     },
     {
       "id": "step.loss",
       "type": "fill-number",
-      "prompt": "A model has the loss $2.3$. With the true chances it would be $1.8$. What is the divergence?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A model has the cross-entropy $2.3$. With the true probabilities, it would be $1.8$. What is the KL divergence?",
       "answer": {
         "op": "rat",
         "num": 1,
@@ -582,9 +575,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$4.1$ is the sum of both.",
-            "misconception": "You may have added.",
-            "hint": "Which part is extra?"
+            "explanation": "$4.1$ is $2.3 + 1.8$. But the $1.8$ is already a part of the $2.3$.",
+            "hint": "Which part of the $2.3$ is extra?"
           }
         },
         {
@@ -594,9 +586,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$1.8$ is the part that nobody can take away.",
-            "misconception": "You may have taken the wrong part.",
-            "hint": "What is left of $2.3$?"
+            "explanation": "$1.8$ is the part that no model can make smaller.",
+            "hint": "What is the rest of the $2.3$?"
           }
         },
         {
@@ -606,16 +597,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$2.3$ is the whole surprise.",
-            "misconception": "You may have forgotten the part that is always there.",
-            "hint": "What would be left with the true chances?"
+            "explanation": "$2.3$ is the whole mean surprise.",
+            "hint": "Which part of it stays even with the true probabilities?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the divergence.",
-        "misconception": "The loss has two parts.",
-        "hint": "Subtract the part that is always there."
+        "explanation": "This is not the extra surprise.",
+        "hint": "Which of the two parts of the cross-entropy do you know?"
       },
       "check": {
         "kind": "numeric",
@@ -638,56 +627,43 @@
           "den": 2
         }
       },
-      "whyCorrect": "$2.3 - 1.8$ is $0.5$. Only this part can get smaller in training."
+      "whyCorrect": "The rest of the cross-entropy is $2.3 - 1.8 = 0.5$. Only this part can become smaller in training."
     },
     {
       "id": "step.teacher",
       "type": "mcq",
-      "prompt": "A small model learns from a large one. $p$ are the chances of the large model, $q$ those of the small one. In training, $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ gets small. What does this mean?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: the K L divergence of p and q.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "D_{\\mathrm{KL}}(p \\,\\|\\, q)"
-          }
-        ]
-      },
+      "prompt": "A small model with the distribution $q$ learns from a large one with the distribution $p$. Training makes $D_{\\mathrm{KL}}(p \\,\\|\\, q)$ small. What does this mean?",
       "choices": [
         {
           "id": "size",
-          "label": "The small model gets as many weights as the large one.",
+          "label": "The small model gets as many parameters as the large one.",
           "correct": false,
           "feedback": {
-            "explanation": "The formula knows only chances, no weights.",
-            "misconception": "You may have thought of the size of the models.",
-            "hint": "What do $p$ and $q$ stand for?"
+            "explanation": "The formula contains only probabilities, and no number of parameters.",
+            "hint": "What are $p$ and $q$?"
           }
         },
         {
           "id": "large",
-          "label": "The large model gets better.",
+          "label": "The large model gives better predictions than before.",
           "correct": false,
           "feedback": {
-            "explanation": "Only the small model is trained.",
-            "misconception": "You may have mixed up the two models.",
-            "hint": "Which of the two changes?"
+            "explanation": "Only the small model is trained, so $p$ does not change.",
+            "hint": "Which of the two distributions changes?"
           }
         },
         {
           "id": "sure",
-          "label": "The small model becomes sure of each token.",
+          "label": "The small model becomes almost sure of each next token.",
           "correct": false,
           "feedback": {
-            "explanation": "If the large model is unsure, the small one will be too.",
-            "misconception": "You may have thought of a right answer with the chance $1$.",
-            "hint": "To what should the chances of the small model come close?"
+            "explanation": "If the large model is not sure, the small one should not be sure either.",
+            "hint": "Which probabilities should $q$ come close to?"
           }
         },
         {
           "id": "right",
-          "label": "The small model gives nearly the same chances as the large one.",
+          "label": "The small model gives nearly the same probabilities as the large one.",
           "correct": true
         }
       ],
@@ -695,7 +671,7 @@
         "kind": "conceptual",
         "rationale": "The question asks what a formula is used for. Nothing is calculated."
       },
-      "whyCorrect": "A small divergence means little extra surprise: the small model expects almost what the large one says."
+      "whyCorrect": "A small KL divergence means little extra surprise, so $q$ is close to $p$."
     }
   ]
 }

@@ -4,6 +4,24 @@ import { traceMini, type Traced } from './mini-transformer.ts';
 
 export type VisualOf<K extends VisualSpec['kind']> = Extract<VisualSpec, { kind: K }>;
 
+const RELATION = /=|\\(?:approx|leftarrow|coloneqq|in|ll|le|ge)(?![a-z])/;
+/** A line without its subscripts and superscripts, because the equals sign of “i = 1” below a sum says nothing about the line. */
+function level(latex: string): string {
+  const next = latex.replace(/[_^]\{[^{}]*\}/g, '').replace(/(?<![_^])\{([^{}]*)\}/g, '($1)');
+  return next === latex ? latex : level(next);
+}
+/** The lines of an equation, in groups: one for each formula. A phone breaks a long formula into lines, and a laptop has room to join them again. A line of its own compares something. */
+export function formulasOf(lines: VisualOf<'equation'>['lines']): readonly (readonly string[])[] {
+  const formulas: string[][] = [];
+  for (const { latex } of lines) {
+    const at = RELATION.exec(level(latex).trimStart());
+    if (formulas.length === 0 || (at && at.index > 0)) formulas.push([latex]);
+    else formulas.at(-1)!.push(latex);
+  }
+  // With something empty beside it, a sign at the end of a line has the same space around it as inside a formula.
+  return formulas.map(all => all.map((latex, index) => `${index > 0 ? '{}' : ''}${latex}${index < all.length - 1 ? '{}' : ''}`));
+}
+
 /** Something in a picture that the learner can change with a slider, the buttons or by dragging. */
 export interface Parameter {
   readonly id: string;
@@ -28,6 +46,21 @@ const alongX = (id: string, { min, max }: AxisRange, initial: number): Parameter
   step: max - min > 10 ? 1 : 0.5,
   initial,
 });
+
+/** The same, but the ball stays on the paper: from the first place it goes only as far as the graph has a height inside the picture. */
+function alongGraph(expression: Expr | undefined, id: string, xs: AxisRange, ys: AxisRange, initial: number): Parameter {
+  const all = alongX(id, xs, initial);
+  // With other letters, the height is not known here.
+  if (!expression || variablesIn(expression).some(name => name !== id)) return all;
+  const isOn = (x: number) => {
+    const y = evaluate(expression, { [id]: x });
+    return x >= all.min && x <= all.max && y >= ys.min && y <= ys.max;
+  };
+  let [min, max] = [initial, initial];
+  while (isOn(min - all.step)) min -= all.step;
+  while (isOn(max + all.step)) max += all.step;
+  return { ...all, min, max };
+}
 
 const point = (x: AxisRange, y: AxisRange, first?: { readonly x: number; readonly y: number }): Parameter[] =>
   first
@@ -65,13 +98,13 @@ export function visualParameters(visual: VisualSpec): Parameter[] {
     case 'equation-balance':
       return [{ id: visual.variable, label: `$${visual.variable}$`, min: 0, max: 10, step: 1, initial: 0 }];
     case 'function-graph':
-      return [alongX(visual.variable, visual.x, Math.max(0, visual.x.min))];
+      return [alongGraph(visual.functions[0]?.expression, visual.variable, visual.x, visual.y, Math.max(0, visual.x.min))];
     case 'coordinate-plane':
       return point(visual.x, visual.y, visual.points[0]);
     case 'vector-plane':
       return point(visual.x, visual.y, visual.vectors[0]);
     case 'derivative-tangent':
-      return [alongX(visual.variable, visual.x, visual.at)];
+      return [alongGraph(visual.expression, visual.variable, visual.x, visual.y, visual.at)];
     case 'gradient-descent':
       return [{ id: 'steps', label: 'Moves made', min: 0, max: visual.steps, step: 1, initial: 0 }];
     case 'function-machine':
@@ -189,7 +222,11 @@ export function describe(visual: VisualSpec, values: Values): string {
       const moved = Object.keys(values);
       // A slider that moves only another curve: the height of the first one stays and says nothing.
       if (first && moved.length > 0 && ![visual.variable, ...variablesIn(first.expression)].some(id => moved.includes(id))) return '';
-      return first ? `At $${visual.variable} = ${formatNumber(x)}$ the height is $${height(first.expression, visual.variable, x)}$` : '';
+      if (!first) return '';
+      const at = (place: number) => `$${height(first.expression, visual.variable, place)}$`;
+      // Without a ball, the controls change the line itself. One height alone would not tell that it turns.
+      if (moved.length > 0 && !moved.includes(visual.variable)) return `At $${visual.variable} = 0$ the height is ${at(0)}, and at $${visual.variable} = 1$ it is ${at(1)}`;
+      return `At $${visual.variable} = ${formatNumber(x)}$ the height is ${at(x)}`;
     }
     case 'coordinate-plane':
     case 'vector-plane': {
@@ -214,7 +251,7 @@ export function describe(visual: VisualSpec, values: Values): string {
     case 'function-machine': {
       const outputs = machineOutputs(visual, values).map(value => `$${formatNumber(value)}$`);
       const between = outputs.slice(0, -1).map(output => `, then ${output}`);
-      return `$${formatNumber(values[visual.variable] ?? visual.input)}$ goes in${between.join('')}, and ${outputs.at(-1)} comes out`;
+      return `Input $${formatNumber(values[visual.variable] ?? visual.input)}$${between.join('')}, output ${outputs.at(-1)}`;
     }
     case 'matrix-grid': {
       const [first, second] = visual.matrices;
@@ -223,7 +260,9 @@ export function describe(visual: VisualSpec, values: Values): string {
       const entries = first.rows[row - 1]!;
       if (!visual.product || !second) {
         const isList = first.rows.length === 1 || entries.length === 1;
-        return `${isList ? `Place ${row * column}` : `Row ${row}, column ${column}`}: $${formatNumber(entries[column - 1]!)}$`;
+        const [rowName, columnName] = [first.rowNames?.[row - 1], first.columnNames?.[column - 1]];
+        const place = isList ? (rowName ?? columnName ?? `Place ${row * column}`) : `${rowName ?? `Row ${row}`}, ${columnName ?? `column ${column}`}`;
+        return `${place}: $${formatNumber(entries[column - 1]!)}$`;
       }
       const written = (value: number) => (value < 0 ? `(${formatNumber(value)})` : formatNumber(value));
       const parts = entries.map((entry, index) => `${written(entry)} \\cdot ${written(second.rows[index]![column - 1]!)}`);
@@ -238,7 +277,7 @@ export function describe(visual: VisualSpec, values: Values): string {
       if (visual.texts.length > 1) {
         const chances = rows.map(([value]) => value!);
         const best = chances.indexOf(Math.max(...chances));
-        return `The largest chance: “${rowNames[best]}”, about $${formatNumber(chances[best]!)}$`;
+        return `The highest probability: “${rowNames[best]}”, about $${formatNumber(chances[best]!)}$`;
       }
       const row = (values.row ?? visual.selected?.row ?? 1) - 1;
       const column = (values.column ?? visual.selected?.column ?? 1) - 1;

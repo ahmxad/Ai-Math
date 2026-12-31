@@ -38,7 +38,7 @@ export function Download(props: { /** One line in a list. */ readonly isRow?: bo
   );
 
   return (
-    <div ref={element => (root = element)} class="min-w-0 flex-1" onFocusIn={event => (focused = event.target)}>
+    <div ref={element => (root = element)} class={['min-w-0', { 'flex-1': props.isRow }]} onFocusIn={event => (focused = event.target)}>
       {/* Always here, so that a screen reader says what appears in it. */}
       <div role="status">
         <Show when={isBusy()}>

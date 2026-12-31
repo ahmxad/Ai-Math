@@ -3,8 +3,8 @@
   "unitId": "unit.chance",
   "nodeId": "node.spreads-add",
   "metadata": {
-    "title": "Spreads add up",
-    "summary": "Add independent numbers, and their variances add.",
+    "title": "The variance of a sum",
+    "summary": "The variance of a sum is the sum of the variances, if the numbers are independent.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.spreads-add-1",
-      "statement": "Find the variance of a sum of independent numbers"
+      "statement": "Calculate the variance of a sum of independent random variables"
     },
     {
       "id": "objective.spreads-add-2",
-      "statement": "Say why the numbers must be independent"
+      "statement": "Explain why they must be independent"
     },
     {
       "id": "objective.spreads-add-3",
-      "statement": "Say why the scores of long lists spread wider"
+      "statement": "Explain why the dot products of vectors with many entries have a larger variance"
     }
   ],
   "introducesSymbolId": null,
@@ -41,8 +41,8 @@
   "aiApplications": [
     {
       "title": "Why scores are divided",
-      "explanation": "A model that compares long lists gets scores that spread widely. A transformer, the kind of model behind most chatbots, therefore divides each score by a fixed number.",
-      "example": "Take lists with $64$ places and independent entries, with the mean $0$ and the variance $1$. The variance of the score is $64$. Divided by $8$, the scores have the variance $1$."
+      "explanation": "A model that compares vectors with many entries by their dot product gets scores with a large variance. A transformer, the kind of model behind most chatbots, therefore divides each score by a fixed number.",
+      "example": "Take two vectors with $64$ entries each, all independent, with the mean $0$ and the variance $1$. Their score has the variance $64$. If you divide the score by $8$, its variance is divided by $8^2 = 64$, so it becomes $1$."
     }
   ],
   "bookSectionIds": [
@@ -52,64 +52,64 @@
     {
       "id": "step.one-coin",
       "type": "story",
-      "prompt": "One coin, two numbers",
+      "prompt": "A coin as a random variable",
       "visual": {
         "kind": "probability-chart",
         "altText": "Two bars. Minus 1: 0.5. 1: 0.5.",
         "interactive": false,
         "outcomes": [
           {
-            "label": "-1",
+            "label": "$-1$",
             "probability": 0.5
           },
           {
-            "label": "1",
+            "label": "$1$",
             "probability": 0.5
           }
         ]
       },
       "body": [
-        "Throw a coin. Heads counts $1$, tails counts $-1$. The mean is $0$.",
-        "Both numbers are $1$ step away from the mean. So the variance is $1$."
+        "Throw a coin, and let $x$ be $1$ for heads and $-1$ for tails. Both are equally likely, so the mean is $0$.",
+        "The differences from the mean are $1$ and $-1$, and both squares are $1$. So the variance is $1$."
       ],
       "latex": "0.5 \\cdot (-1)^2 + 0.5 \\cdot 1^2 = 1"
     },
     {
       "id": "step.two-coins",
       "type": "story",
-      "prompt": "Add two coins",
+      "prompt": "The sum of two coins",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars for the sum of two coins. Minus 2: 0.25. 0: 0.5. 2: 0.25.",
         "interactive": false,
         "outcomes": [
           {
-            "label": "-2",
+            "label": "$-2$",
             "probability": 0.25
           },
           {
-            "label": "0",
+            "label": "$0$",
             "probability": 0.5
           },
           {
-            "label": "2",
+            "label": "$2$",
             "probability": 0.25
           }
         ]
       },
       "body": [
-        "Throw two coins and add their numbers. Half of the time, one is $1$ and the other is $-1$. Then the sum is $0$. The other half, both are the same, and the sum is $2$ or $-2$.",
-        "The mean is still $0$, and the squared distances are $4$, $0$ and $4$. The variance is now $2$. It has doubled, because two independent numbers with the variance $1$ were added."
+        "Throw two coins, and add their numbers. Half of the time, the coins show different sides, and the sum is $0$. Otherwise it is $2$ or $-2$.",
+        "The mean is still $0$, so the squared differences are $4$, $0$ and $4$. The variance is now $2$, twice as large as for one coin."
       ],
       "latex": "0.25 \\cdot 4 + 0.5 \\cdot 0 + 0.25 \\cdot 4 = 2"
     },
     {
       "id": "step.rule",
       "type": "story",
-      "prompt": "The variances add",
+      "prompt": "Adding the variances",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 5. A dot labelled one coin sits on 1 and a dot labelled two coins sits on 2.",
+        "altText": "A number line from 0 to 5 for the variance. One coin is at 1, and two coins are at 2.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -128,25 +128,14 @@
         ]
       },
       "body": [
-        "A number that is drawn from a distribution is called a random number. The variance of the distribution is also called the variance of the number.",
-        "Add two independent random numbers. Then the variance of the sum is the sum of the two variances."
+        "Two random variables are independent if knowing one of them does not change the probabilities of the other. The first coin, for example, tells you nothing about the second one.",
+        "If you add independent random variables, the variance of the sum is the sum of their variances. For the two coins, it is $1 + 1 = 2$. This rule has been proved."
       ]
     },
     {
       "id": "step.two-parts",
       "type": "fill-number",
-      "prompt": "A bus ride has three parts with independent times. The first two have the variances $9$ and $16$. The third part always takes exactly $7$ minutes. What is the variance of the whole time?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "A bus ride has three parts, and their times are independent. The first two have the variances $9$ and $16$. The third part always takes exactly $7$ minutes. What is the variance of the total time?",
       "answer": {
         "op": "rat",
         "num": 25,
@@ -162,8 +151,7 @@
           },
           "feedback": {
             "explanation": "$32$ is $9 + 16 + 7$. But $7$ is a time, not a variance.",
-            "misconception": "You may have added all the numbers in the text.",
-            "hint": "How much does the time of the third part spread?"
+            "hint": "How much does the time of the third part change from ride to ride?"
           }
         },
         {
@@ -173,9 +161,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$74$ is $9 + 16 + 7^2$.",
-            "misconception": "You may have squared the $7$ minutes.",
-            "hint": "How far is the third time from its own mean?"
+            "explanation": "$74$ is $9 + 16 + 7^2$. But $7$ is a time, not a difference from the mean.",
+            "hint": "How far is the time of the third part from its own mean?"
           }
         },
         {
@@ -185,9 +172,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$144$ is $9 \\cdot 16$.",
-            "misconception": "You may have multiplied, as with chances.",
-            "hint": "What does the rule do with the variances?"
+            "explanation": "$144$ is $9 \\cdot 16$. Multiplying is right for the probabilities of independent events, but not for the variance of a sum.",
+            "hint": "What does the rule for a sum do with the variances?"
           }
         },
         {
@@ -197,16 +183,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$12.5$ is the mean of the two variances.",
-            "misconception": "You may have taken the mean, as with a list.",
-            "hint": "Can the whole ride spread less than its second part alone?"
+            "explanation": "$12.5$ is the mean of $9$ and $16$. But the total time cannot have a smaller variance than its second part alone.",
+            "hint": "What does the rule for a sum do with the variances?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the variance of the whole time.",
-        "misconception": "You may have used the $7$ minutes as a variance.",
-        "hint": "How much does the third time spread? Then add the variances."
+        "explanation": "This is not the variance of the total time.",
+        "hint": "What is the variance of a time that never changes?"
       },
       "check": {
         "kind": "numeric",
@@ -231,7 +215,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The third time is always the same. So it does not spread, and its variance is $0$. The times are independent, so the variances add: $9 + 16 + 0 = 25$."
+      "whyCorrect": "The third part always takes the same time, so its variance is $0$. The times are independent, so the variance of the sum is $9 + 16 + 0 = 25$."
     },
     {
       "id": "step.not-independent",
@@ -239,7 +223,7 @@
       "prompt": "When they are not independent",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 5. A dot labelled two coins sits on 2 and a dot labelled one coin twice sits on 4.",
+        "altText": "A number line from 0 to 5 for the variance. Two coins are at 2, and one coin counted twice is at 4.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -258,27 +242,16 @@
         ]
       },
       "body": [
-        "Now throw only one coin, and count its number twice: $x + x$. The sum is $2$ or $-2$, never $0$. Nothing can cancel.",
-        "$x + x$ is $2x$. You know what doubling does: the variance is multiplied by $2^2$. So here it is $4$, not $2$.",
-        "The rule fails, because the two numbers are not independent. They are the same number. The formula shows it: the mean is $0$, so $x^2$ is the squared distance."
+        "Now throw only one coin, and count its number twice: $x + x$. The sum is $2$ or $-2$, but never $0$.",
+        "$x + x$ is $2x$, and doubling all numbers multiplies the variance by $2^2$. So it is $4$, and not $1 + 1 = 2$.",
+        "The rule does not work here, because the two numbers are the same: if you know one, you know the other. The formula shows what happens to each square."
       ],
       "latex": "(2x)^2 = 4x^2"
     },
     {
       "id": "step.same-number",
       "type": "fill-number",
-      "prompt": "A random number $x$ has the variance $2$. What is the variance of $x + x + x$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A random variable $x$ has the variance $2$. What is the variance of $x + x + x$?",
       "answer": {
         "op": "rat",
         "num": 18,
@@ -292,9 +265,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $2 + 2 + 2$. That would need three independent numbers.",
-            "misconception": "You may have used the rule for independent numbers.",
-            "hint": "Does the first $x$ tell you something about the second one?"
+            "explanation": "$6$ is $2 + 2 + 2$. This would be right for three independent random variables.",
+            "hint": "If you know the first $x$, what do you know about the second one?"
           }
         },
         {
@@ -304,9 +276,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $2^3$.",
-            "misconception": "You may have multiplied the variances.",
-            "hint": "$x + x + x$ is $3x$. What does that do to every distance?"
+            "explanation": "$8$ is $2 \\cdot 2 \\cdot 2$. But here nothing multiplies one variance by another.",
+            "hint": "$x + x + x$ is $3x$. What happens to every distance from the mean?"
           }
         },
         {
@@ -316,16 +287,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Every distance has changed.",
-            "misconception": "You may have thought that the same number brings nothing new.",
-            "hint": "$x + x + x$ is $3x$. What does that do to every distance?"
+            "explanation": "$2$ is the variance of $x$ alone. In the sum, every distance from the mean is larger.",
+            "hint": "Write $x + x + x$ as a product. What happens to every distance?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the variance of $3x$.",
-        "misconception": "The three parts are the same number, not three independent ones.",
-        "hint": "$x + x + x$ is $3x$. Every distance is three times as large. What about its square?"
+        "explanation": "This is not the variance of $3x$.",
+        "hint": "Every distance from the mean is $3$ times as large. What about its square?"
       },
       "check": {
         "kind": "numeric",
@@ -358,23 +327,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$x + x + x$ is $3x$. Every distance is $3$ times as large, so every square is $9$ times as large, and $9 \\cdot 2$ is $18$."
+      "whyCorrect": "$x + x + x = 3x$. Every distance from the mean is $3$ times as large, so its square is $9$ times as large, and the variance is $9 \\cdot 2 = 18$."
     },
     {
       "id": "step.which-two",
       "type": "mcq",
-      "prompt": "For which two numbers may you add the variances to get the variance of the sum?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "For which pair can you add the variances to get the variance of the sum?",
       "choices": [
         {
           "id": "height",
@@ -382,8 +340,7 @@
           "correct": false,
           "feedback": {
             "explanation": "A person who is tall in the morning is also tall in the evening.",
-            "misconception": "You may have thought of two times of measuring as two separate things.",
-            "hint": "Does the first number tell you something about the second?"
+            "hint": "Does the first number tell you something about the second one?"
           }
         },
         {
@@ -391,9 +348,8 @@
           "label": "The number of heads and the number of tails when you throw a coin ten times",
           "correct": false,
           "feedback": {
-            "explanation": "With $4$ heads there are $6$ tails. Their sum is always $10$ and does not spread at all.",
-            "misconception": "You may have thought: heads and tails are two different things.",
-            "hint": "Does the first number tell you something about the second?"
+            "explanation": "With $4$ heads there are $6$ tails. The sum is always $10$, so its variance is $0$.",
+            "hint": "What must be true for two numbers, so that you can add their variances?"
           }
         },
         {
@@ -406,9 +362,8 @@
           "label": "The temperature at noon and one hour later",
           "correct": false,
           "feedback": {
-            "explanation": "A hot noon is followed by a hot hour.",
-            "misconception": "You may have thought of two different times as two separate things.",
-            "hint": "Does the first number tell you something about the second?"
+            "explanation": "After a hot noon, the next hour is usually hot too.",
+            "hint": "In which pair does the first number tell you nothing about the second one?"
           }
         }
       ],
@@ -416,15 +371,15 @@
         "kind": "conceptual",
         "rationale": "The question asks which two numbers are independent. No variance is calculated."
       },
-      "whyCorrect": "One die tells nothing about the other. So the two numbers are independent, and their variances add."
+      "whyCorrect": "One die tells you nothing about the other. So the two numbers are independent, and their variances add up."
     },
     {
       "id": "step.many",
       "type": "story",
-      "prompt": "Many numbers",
+      "prompt": "Adding many random variables",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. Dots labelled 1, 10 and 100 sit on 1, on 10 and on 100.",
+        "altText": "A number line from 0 to 100 for the variance of the sum, with a mark at every tenth step and a number at every twentieth. For n = 1 it is at 1, for n = 10 at 10, and for n = 100 at 100.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -434,30 +389,30 @@
         "marks": [
           {
             "value": 1,
-            "label": "1"
+            "label": "$n=1$"
           },
           {
             "value": 10,
-            "label": "10"
+            "label": "$n=10$"
           },
           {
             "value": 100,
-            "label": "100"
+            "label": "$n=100$"
           }
         ]
       },
       "body": [
-        "Go on adding. If all numbers are independent, each one brings its own variance.",
-        "So $n$ independent numbers with the variance $1$ have a sum with the variance $n$. With $100$ numbers it is $100$."
+        "The rule also works for three or more independent random variables: each one adds its own variance.",
+        "So if you add $n$ of them, each with the variance $1$, the sum has the variance $n$. For $n = 100$, it is $100$."
       ]
     },
     {
       "id": "step.score",
       "type": "story",
-      "prompt": "The score of long lists",
+      "prompt": "The dot product of vectors with many entries",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists with four random numbers each. u is 1, minus 1, 1, 1. v is minus 1, minus 1, 1, minus 1.",
+        "altText": "Two vectors with four random entries each. u is 1, minus 1, 1, 1. v is minus 1, minus 1, 1, minus 1.",
         "interactive": false,
         "matrices": [
           {
@@ -485,26 +440,15 @@
         ]
       },
       "body": [
-        "The dot product of $u$ and $v$ is a sum too: one product for each place.",
-        "Say each entry is $1$ or $-1$, equally likely, and all are independent. Then each product is again $1$ or $-1$, equally likely. So its variance is $1$. A product of two other random numbers has the variance $1$ too, if they are independent, with $\\mu = 0$ and $\\sigma^2 = 1$. We do not show here why.",
-        "Say the lists have $d$ places. The $d$ products are independent too, so their variances add up: the score has the variance $d$. That is why the scores of long lists spread wider, although the entries are not larger."
+        "The dot product of $u$ and $v$ is a sum too, with one product for each index.",
+        "Suppose each entry is $1$ or $-1$, equally likely, and all are independent. Then each product is also $1$ or $-1$, equally likely, so its variance is $1$.",
+        "If each vector has $d$ entries, there are $d$ independent products, so the dot product has the variance $d$. This is also true for other independent entries with the mean $0$ and the variance $1$."
       ]
     },
     {
       "id": "step.long-lists",
       "type": "fill-number",
-      "prompt": "Two random lists have $300$ places each. All entries are independent, with the mean $0$ and the variance $3$. Use this without a proof: each product in the dot product has the variance $9$, and these products are independent. What is the variance of the dot product?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 4000, with a number at every thousandth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 4000
-        },
-        "tick": 1000,
-        "marks": []
-      },
+      "prompt": "Two vectors have $300$ entries each, all independent, with the mean $0$ and the variance $3$. Because the means are $0$, each product in their dot product has the variance $3 \\cdot 3 = 9$. The products are independent too. What is the variance of the dot product?",
       "answer": {
         "op": "rat",
         "num": 2700,
@@ -518,8 +462,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is the variance of one single product.",
-            "misconception": "You may have thought that a sum spreads like one of its parts.",
+            "explanation": "$9$ is the variance of a single product.",
             "hint": "How many products are added?"
           }
         },
@@ -530,9 +473,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$300$ is the number of products.",
-            "misconception": "You may have used the variance $1$ from the last step.",
-            "hint": "How much does each product bring?"
+            "explanation": "$300$ is the number of products. It would be right if each one had the variance $1$.",
+            "hint": "What is the variance of each product here?"
           }
         },
         {
@@ -542,8 +484,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$900$ is $300 \\cdot 3$.",
-            "misconception": "You may have used the variance of one entry. But the dot product adds products.",
+            "explanation": "$900$ is $300 \\cdot 3$. But $3$ is the variance of an entry, and products are added here.",
             "hint": "What is the variance of one product?"
           }
         },
@@ -554,9 +495,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5400$ is $600 \\cdot 9$.",
-            "misconception": "You may have counted the places of both lists.",
-            "hint": "Two entries make one product. How many products are there?"
+            "explanation": "$5400$ is $600 \\cdot 9$, as if each of the $600$ entries were a product.",
+            "hint": "How many entries does one product need?"
           }
         },
         {
@@ -566,16 +506,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$24300$ is $300 \\cdot 9^2$.",
-            "misconception": "You may have squared the variance. It is made of squares already.",
-            "hint": "Independent numbers are added. What happens to their variances?"
+            "explanation": "$24300$ is $300 \\cdot 9^2$. But $9$ is already a variance, so it is not squared again.",
+            "hint": "What does the rule for a sum do with the variances?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the variance of the score.",
-        "misconception": "The dot product is a sum of products.",
-        "hint": "How many products are there? Which variance does each product have?"
+        "explanation": "This is not the variance of the dot product.",
+        "hint": "How many products are there, and what is the variance of each one?"
       },
       "check": {
         "kind": "numeric",
@@ -600,15 +538,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "There is one product for each place, so $300$ products. They are independent, and each has the variance $9$. So the variances add up to $300 \\cdot 9 = 2700$."
+      "whyCorrect": "There is one product for each index, so $300$ products. They are independent, and each has the variance $9$. So the sum has the variance $300 \\cdot 9 = 2700$."
     },
     {
       "id": "step.shrink",
       "type": "story",
-      "prompt": "Bring it back",
+      "prompt": "Making the variance smaller",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. A dot labelled after sits on 1 and a dot labelled before sits on 100.",
+        "altText": "A number line from 0 to 100 for the variance, with a mark at every tenth step and a number at every twentieth. Before the division, it is at 100. After it, it is at 1.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -627,8 +565,8 @@
         ]
       },
       "body": [
-        "You can make the spread small again. Divide every score by the same number.",
-        "Say the variance is $100$. Dividing by $10$ is multiplying by $\\frac{1}{10}$. So the variance is multiplied by $\\frac{1}{100}$, and it is $1$ again."
+        "A dot product is often used as a score. You can make its variance small again if you divide every score by the same number.",
+        "Suppose the variance is $100$, and every score is divided by $10$. This is the same as multiplying it by $\\frac{1}{10}$. So the variance is multiplied by $\\frac{1}{10^2} = \\frac{1}{100}$, and it becomes $1$."
       ],
       "latex": "\\frac{1}{10^2} \\cdot 100 = 1"
     },
@@ -636,22 +574,6 @@
       "id": "step.divide-scores",
       "type": "fill-number",
       "prompt": "The scores in a model have the variance $100$. The model divides each score by $5$. What is the new variance?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. A dot labelled before sits on 100.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 100
-        },
-        "tick": 10,
-        "marks": [
-          {
-            "value": 100,
-            "label": "before"
-          }
-        ]
-      },
       "answer": {
         "op": "rat",
         "num": 4,
@@ -665,9 +587,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is $100$ divided by $5$.",
-            "misconception": "You may have divided the variance by the same number as the scores.",
-            "hint": "The distances are divided by $5$. What about their squares?"
+            "explanation": "$20$ is $100$ divided by $5$. But the variance is made of squared distances.",
+            "hint": "If a distance is divided by $5$, by which number is its square divided?"
           }
         },
         {
@@ -677,9 +598,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$500$ is $5 \\cdot 100$.",
-            "misconception": "You may have multiplied.",
-            "hint": "Smaller scores spread less."
+            "explanation": "$500$ is $5 \\cdot 100$. But smaller scores have a smaller variance.",
+            "hint": "What happens to every distance from the mean?"
           }
         },
         {
@@ -689,16 +609,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The scores have become smaller, so they spread less.",
-            "misconception": "You may have thought of adding: that changes nothing.",
-            "hint": "The distances are divided by $5$. What about their squares?"
+            "explanation": "$100$ is the old variance. The new scores are closer together.",
+            "hint": "What happens to every distance from the mean, and to its square?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new variance.",
-        "misconception": "The variance is made of squares.",
-        "hint": "Every distance is divided by $5$. So every square is divided by what?"
+        "explanation": "This is not the new variance.",
+        "hint": "Every distance from the mean is divided by $5$. What about its square?"
       },
       "check": {
         "kind": "numeric",
@@ -729,7 +647,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Every distance is divided by $5$, so every squared distance is divided by $25$. $\\frac{100}{25}$ is $4$."
+      "whyCorrect": "Every distance from the mean is divided by $5$, so its square is divided by $25$. The new variance is $\\frac{100}{25} = 4$."
     }
   ]
 }

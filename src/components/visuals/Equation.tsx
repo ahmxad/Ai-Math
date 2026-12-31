@@ -1,13 +1,22 @@
 import { For, Show } from 'solid-js';
-import type { VisualOf } from '../../services/visuals.ts';
+import { formulasOf, type VisualOf } from '../../services/visuals.ts';
 import { Formula, RichText } from '../RichText.tsx';
+import { grow } from './grow.ts';
 
 /** An equation to read, what its letters stand for, and the paper it comes from. */
 export function Equation(props: { readonly visual: VisualOf<'equation'> }) {
   return (
     <figure>
       <div role="img" aria-label={props.visual.altText}>
-        <For each={props.visual.lines}>{line => <Formula latex={line.latex} />}</For>
+        <div ref={grow}>
+          <For each={formulasOf(props.visual.lines)}>
+            {lines => (
+              <div class="formula-lines">
+                <For each={lines}>{latex => <Formula latex={latex} />}</For>
+              </div>
+            )}
+          </For>
+        </div>
       </div>
       <Show when={props.visual.letters}>
         {letters => (

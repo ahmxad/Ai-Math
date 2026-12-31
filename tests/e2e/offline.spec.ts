@@ -15,6 +15,9 @@ const ready = (page: Page) => page.locator('main').getByText('Ready to use offli
 const percent = async (page: Page) => Number(await bar(page).getAttribute('aria-valuenow'));
 const LONG = { timeout: 25_000 };
 
+/** The app always tries. Without a connection, the service worker answers for a lesson that is not stored, and each browser reports that. */
+const isUnanswered = (problem: string) => /\b504\b/.test(problem) && isCourseFile(problem);
+
 /** The app is there, and its service worker answers. */
 async function visit(page: Page, site: Site, path = '') {
   await page.goto(site.url + path);
@@ -39,8 +42,14 @@ const stored = (page: Page) =>
     const keys = (await caches.has('ai-math-quest-course')) ? await (await caches.open('ai-math-quest-course')).keys() : [];
     return keys.map(({ url }) => url.replace(/.*(?=assets\/)/, '')).filter(name => name.startsWith('assets/'));
   });
+/** In Firefox, Playwright's `setOffline` does not reach the requests of a service worker. So the server is gone too. */
+const goOffline = async (page: Page, site: Site) => {
+  site.trouble = () => 'breaks';
+  await page.context().setOffline(true);
+};
 /** Playwright does not tell a page of Firefox that was loaded offline that the connection is back. Firefox itself does. */
-const goOnline = async (page: Page) => {
+const goOnline = async (page: Page, site: Site) => {
+  site.trouble = () => null;
   await page.context().setOffline(false);
   if (page.context().browser()?.browserType().name() === 'firefox') await page.evaluate(() => window.dispatchEvent(new Event('online')));
 };
@@ -69,14 +78,15 @@ test.describe('with a good connection', () => {
     await expect(button(page)).toHaveCount(0);
   });
 
-  test('a lesson that was opened works offline to its end, and another one says what to do', async ({ page, context, site }) => {
+  test('a lesson that was opened works offline to its end, and another one says what to do', async ({ page, site, allowed }) => {
     test.setTimeout(150_000);
+    allowed.push(isUnanswered);
     // Straight to the lesson, so it is loaded before the service worker answers.
     await visit(page, site, `lesson/${slug()}`);
     const fonts = site.course().filter(file => file.includes('KaTeX'));
     await expect.poll(async () => (await stored(page)).filter(file => file.includes('KaTeX')).length, LONG).toBe(fonts.length);
     expect(lessonsIn(await stored(page))).toHaveLength(1);
-    await context.setOffline(true);
+    await goOffline(page, site);
     await openLesson(page, site);
     for (const step of first!.steps) await playStep(page, step, false);
     await expect(page.locator('h1')).toHaveText(/finished/);
@@ -84,10 +94,10 @@ test.describe('with a good connection', () => {
     await expect(button(page)).toHaveCount(0);
 
     await page.goto(`${site.url}lesson/${slug(second)}`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('You are offline');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('No connection');
     await expect(page.getByText('Connect to the internet, and it opens by itself.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'View all lessons' })).toBeVisible();
-    await goOnline(page);
+    await goOnline(page, site);
     await expect(page.locator('#position')).toBeVisible(LONG);
   });
 
@@ -150,7 +160,8 @@ test.describe('with a good connection', () => {
     expect((await stored(page)).length).toBe(count);
   });
 
-  test('removing the download deletes the lessons and keeps the progress', async ({ page, context, site }) => {
+  test('removing the download deletes the lessons and keeps the progress', async ({ page, site, allowed }) => {
+    allowed.push(isUnanswered);
     await visit(page, site);
     await withProgress(page);
     await download(page, site);
@@ -159,10 +170,10 @@ test.describe('with a good connection', () => {
     await expect(button(page)).toBeVisible(LONG);
     expect(lessonsIn(await stored(page))).toEqual([]);
     await hasProgress(page, site);
-    await context.setOffline(true);
+    await goOffline(page, site);
     await hasProgress(page, site);
     await page.goto(`${site.url}lesson/${slug()}`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('You are offline');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('No connection');
   });
 
   test('the offer comes after the first finished lesson, and only once', async ({ page, site }) => {
@@ -265,8 +276,7 @@ test.describe('when something is broken on purpose', () => {
     expect(await percent(page)).toBeGreaterThan(10);
 
     site.asked = [];
-    site.trouble = () => null;
-    await goOnline(page);
+    await goOnline(page, site);
     await expect(ready(page)).toBeVisible(LONG);
     expect(site.asked.filter(file => there.includes(file))).toEqual([]);
   });
@@ -370,7 +380,7 @@ test.describe('when something is broken on purpose', () => {
     await visit(page, site);
     site.trouble = file => (file.startsWith(CHANGED) ? 'hangs' : null);
     await page.goto(`${site.url}lesson/${slug()}`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lesson not available', LONG);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('No connection', LONG);
     site.trouble = () => null;
     await page.getByRole('button', { name: 'Try again' }).click();
     await expect(page.locator('#position')).toBeVisible(LONG);

@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.query-and-key",
   "metadata": {
-    "title": "What I look for, what I offer",
-    "summary": "Each token has a query and a key. Their dot product is a score.",
+    "title": "Queries and keys",
+    "summary": "Each token has a query, which says what it looks for, and a key, which says what it offers to other tokens.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.query-and-key-1",
-      "statement": "Say what a query and a key are for"
+      "statement": "Explain what the query and the key of a token are for"
     },
     {
       "id": "objective.query-and-key-2",
-      "statement": "Work out the score of a query and a key"
+      "statement": "Calculate the score of a query and a key"
     },
     {
       "id": "objective.query-and-key-3",
-      "statement": "Say why a token needs two different vectors"
+      "statement": "Explain why a token needs two different vectors"
     }
   ],
   "introducesSymbolId": "symbol.queries",
@@ -39,9 +39,9 @@
   ],
   "aiApplications": [
     {
-      "title": "The words query and key",
-      "explanation": "The names come from programs that search. You type what you look for: the query. The program compares it with a short label of each thing that it has stored: the key. In a transformer nobody writes these vectors. Training finds the weights that make them.",
-      "example": "In our model, a query of a verb asks for an early name."
+      "title": "Where the two names come from",
+      "explanation": "The names come from databases: a query is what you search for, and a key is the label under which something is stored. In a transformer, nobody writes queries and keys. Training finds the weights that produce them.",
+      "example": "In our small model, the query of a verb looks for a name early in the text. In a trained model, it is usually hard to say what a query looks for."
     }
   ],
   "bookSectionIds": [
@@ -51,10 +51,10 @@
     {
       "id": "step.two-lists",
       "type": "story",
-      "prompt": "A question and a label",
+      "prompt": "What a token looks for",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1.",
+        "altText": "The text is “Mia calls Tom”. The matrix A of attention weights, rounded, with a row and a column for each token. Row Mia: 0.11, 0.79, 0.11. Row calls: 0.84, 0.04, 0.11. Row Tom: 0.11, 0.79, 0.11. The 0.84 in row calls, column Mia is marked.",
         "interactive": false,
         "texts": [
           [
@@ -64,23 +64,26 @@
           ]
         ],
         "tables": [
-          "q1",
-          "k1"
-        ]
+          "a1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 2,
+          "column": 1
+        }
       },
       "body": [
-        "Where do the shares come from? Each token gets two more vectors.",
-        "The query says what this token looks for. The key says what this token offers, so that others can find it.",
-        "Think of a search in a shop. You type what you want. Each product has a label. The search compares your words with every label."
+        "“calls” takes in most from “Mia”. How does the model find this weight? It works like a search in a library: you know what you want, and you compare it with the titles of the books.",
+        "So each token gets a vector that says what it looks for. This vector is called its **query**."
       ]
     },
     {
       "id": "step.queries",
       "type": "story",
-      "prompt": "All queries in one table",
+      "prompt": "The queries of all tokens",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0.",
+        "altText": "The text is “Mia calls Tom”. The matrix Q, with one row for each token. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. Row calls is marked.",
         "interactive": false,
         "texts": [
           [
@@ -97,19 +100,19 @@
         }
       },
       "body": [
-        "The queries of all tokens stand in a table called $Q$, one row for each token.",
-        "The row of “calls” is $[2, 0, 0, -2]$. The first number asks for a name. The last one is below zero, so it asks for something early.",
-        "The two names have $[0, 2, 0, 0]$. They ask for a verb."
+        "The queries are the rows of the matrix $Q$, which has $3$ rows and $4$ columns.",
+        "The query of “calls” is $[2, 0, 0, -2]$. Its $2$ looks for a name, and its $-2$ looks for a token early in the text.",
+        "“Mia” and “Tom” look for a verb, so their $2$ is the second entry."
       ],
       "latex": "Q \\in \\mathbb{R}^{3 \\times 4}"
     },
     {
       "id": "step.score",
       "type": "story",
-      "prompt": "A query meets a key",
+      "prompt": "Comparing a query with a key",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0.",
+        "altText": "The text is “Mia calls Tom”. Three matrices, with one row for each token. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. Marked are the row calls of Q, the row Mia of K, and the 6.",
         "interactive": false,
         "texts": [
           [
@@ -129,25 +132,44 @@
         }
       },
       "body": [
-        "The dot product of a query and a key is a score. A high score means: the key offers what the query looks for.",
-        "“calls” asks with $[2, 0, 0, -2]$. “Mia” offers $[2, 0, 0, -1]$: a name, and early. The score is $4 + 2 = 6$."
+        "A second vector says what a token offers, so that others can find it. This is its **key**, a row of the matrix $K$.",
+        "The key of “Mia” is $[2, 0, 0, -1]$. It offers a name early in the text.",
+        "The dot product of a query and a key is their score. “calls” and “Mia” match well, so their score is high."
       ],
       "latex": "2 \\cdot 2 + (-2) \\cdot (-1) = 6"
     },
     {
       "id": "step.late-name",
       "type": "fill-number",
-      "prompt": "The query is $[5, 0, 0, -2]$. A key is $[3, 6, 0, 4]$. What is the score?",
+      "prompt": "A query is $[5, 0, 0, -2]$, and a key is $[3, 6, 0, 4]$. What is their score?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 30, with a number at every fifth step. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "Two lists, one below the other. The query is 5, 0, 0, minus 2. The key is 3, 6, 0, 4.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 30
-        },
-        "tick": 5,
-        "marks": []
+        "matrices": [
+          {
+            "label": "query",
+            "rows": [
+              [
+                5,
+                0,
+                0,
+                -2
+              ]
+            ]
+          },
+          {
+            "label": "key",
+            "rows": [
+              [
+                3,
+                6,
+                0,
+                4
+              ]
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -162,8 +184,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$23$ is $15 + 8$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-2$, you get $15 + 8 = 23$.",
             "hint": "What is $-2 \\cdot 4$?"
           }
         },
@@ -174,9 +195,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$13$ counts the $6$ as well.",
-            "misconception": "You may have treated $0 \\cdot 6$ as $6$.",
-            "hint": "What is $0 \\cdot 6$?"
+            "explanation": "If you calculate $0 \\cdot 6$ as $6$, you get $15 + 6 - 8 = 13$.",
+            "hint": "What is any number multiplied by $0$?"
           }
         },
         {
@@ -186,16 +206,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is only the first product.",
-            "misconception": "You may have stopped after the first place.",
-            "hint": "What do the last entries give?"
+            "explanation": "$15$ is only the first product, $5 \\cdot 3$.",
+            "hint": "Which other product is not zero?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the score.",
-        "misconception": "The score is a dot product.",
-        "hint": "Multiply place by place, then add up. Watch the minus sign."
+        "explanation": "This is not the dot product of the query and the key.",
+        "hint": "Multiply the entries with the same index. Two of the four products are zero."
       },
       "check": {
         "kind": "numeric",
@@ -240,7 +258,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$5 \\cdot 3$ is $15$, and $-2 \\cdot 4$ is $-8$. $15 - 8$ is $7$. The $6$ does not count, because the query has a $0$ there."
+      "whyCorrect": "$5 \\cdot 3 + (-2) \\cdot 4 = 15 - 8 = 7$. The $6$ of the key has no effect, because the query has a $0$ there."
     },
     {
       "id": "step.compare",
@@ -248,7 +266,7 @@
       "prompt": "The scores of one query",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0.",
+        "altText": "The text is “Mia calls Tom”. Three matrices, with one row for each token. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. Row calls is marked in Q and in the product.",
         "interactive": false,
         "texts": [
           [
@@ -267,8 +285,9 @@
         }
       },
       "body": [
-        "“calls” compares its query with all three keys. The scores are $6$, $0$ and $2$.",
-        "“Mia” wins: a name, and early. “Tom” is a name too, but late, so its score is lower. “calls” itself is no name, so it gets $0$."
+        "The query of “calls” is compared with the keys of all tokens, including its own. The scores are $6$, $0$ and $2$.",
+        "“Tom” is a name too, but a late one, so its score is only $4 - 2 = 2$. “calls” itself offers a verb and gets $0$.",
+        "Later, softmax turns these scores into attention weights, and the highest score gives the largest weight."
       ]
     },
     {
@@ -277,7 +296,7 @@
       "prompt": "The query is $[2, 0, 4]$. Which key gets the highest score?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A query with the entries 2, 0, 4.",
+        "altText": "The query, a row with the entries 2, 0, 4.",
         "interactive": false,
         "matrices": [
           {
@@ -333,9 +352,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $-6 + 0 + 12 = 6$.",
-            "misconception": "You may have looked only at the last entry.",
-            "hint": "What does the first entry add to the score?"
+            "explanation": "If you overlook the minus sign of $-3$, you get $6 + 12 = 18$. But the score is $-6 + 12 = 6$.",
+            "hint": "Does the first entry of this key raise or lower the score?"
           }
         },
         {
@@ -348,9 +366,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $0$, because the query has a $0$ there.",
-            "misconception": "You may have looked for the largest number.",
-            "hint": "Which entry of the key meets the $4$?"
+            "explanation": "The score is $0$, because the $9$ is multiplied by $0$.",
+            "hint": "Which entries of a key have an effect on the score with this query?"
           }
         },
         {
@@ -433,9 +450,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Its score is $4 + 0 + 4 = 8$.",
-            "misconception": "You may have looked only at the first entry.",
-            "hint": "Which entry of the key meets the $4$?"
+            "explanation": "The score is $2 \\cdot 2 + 0 \\cdot 6 + 4 \\cdot 1 = 8$, and another key gets more.",
+            "hint": "Which entry of a key counts more here, the first or the last?"
           }
         }
       ],
@@ -485,15 +501,15 @@
           }
         }
       },
-      "whyCorrect": "$2 + 0 + 8$ is $10$. The last entry counts most, but the first one counts too. What stands in the middle does not matter."
+      "whyCorrect": "The score is $2 \\cdot 1 + 0 \\cdot 3 + 4 \\cdot 2 = 10$. The other keys get $6$, $0$ and $8$."
     },
     {
       "id": "step.not-the-same",
       "type": "story",
-      "prompt": "Looking for one thing, offering another",
+      "prompt": "Why a token has two vectors",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1.",
+        "altText": "The text is “Mia calls Tom”. Two matrices, with one row for each token. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. Row calls is marked in both.",
         "interactive": false,
         "texts": [
           [
@@ -511,17 +527,61 @@
         }
       },
       "body": [
-        "The token “calls” looks for a name. But it offers a verb: its key is $[0, 2, 0, 0]$. So its query and its key are different.",
-        "That is why a score has a direction. “calls” asks “Mia” is one score. “Mia” asks “calls” is another one."
+        "“calls” looks for a name, but it offers a verb. So its query $[2, 0, 0, -2]$ and its key $[0, 2, 0, 0]$ are different.",
+        "This is why the direction matters. When “calls” looks at “Mia”, the score is $6$. When “Mia” looks at “calls”, it is $2 \\cdot 2 = 4$."
       ]
+    },
+    {
+      "id": "step.looks-and-offers",
+      "type": "mcq",
+      "prompt": "In another model, the first entry of a query or a key means “animal”, and the second one means “colour”. A token has the query $[0, 3]$ and the key $[3, 0]$. Which sentence is true?",
+      "choices": [
+        {
+          "id": "swapped",
+          "label": "It looks for an animal and offers a colour.",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here the query and the key are swapped.",
+            "hint": "Which of the two vectors says what a token looks for?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "It looks for a colour and offers an animal.",
+          "correct": true
+        },
+        {
+          "id": "both-animal",
+          "label": "It looks for an animal and offers an animal.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The key offers an animal, but the query has a $0$ as its first entry.",
+            "hint": "What does the $3$ of the query mean?"
+          }
+        },
+        {
+          "id": "both-colour",
+          "label": "It looks for a colour and offers a colour.",
+          "correct": false,
+          "feedback": {
+            "explanation": "The query looks for a colour, but the key has a $0$ as its second entry.",
+            "hint": "What does the $3$ of the key mean?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks which vector says what a token looks for, and which one says what it offers. Nothing is calculated."
+      },
+      "whyCorrect": "The query says what the token looks for, and its $3$ is the entry for “colour”. The key says what the token offers, and its $3$ is the entry for “animal”."
     },
     {
       "id": "step.why-two",
       "type": "mcq",
-      "prompt": "Suppose the row of a token in $E$ is both its query and its key. Which token gets a high score with “calls”?",
+      "prompt": "Suppose that the row of a token in $E$ is both its query and its key. Which other token gets the highest score with “calls”?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "E. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
+        "altText": "The embedding matrix E, with one row for each token. Mia: 2, 0, 1, 0. Tom: 2, 0, minus 1, 0. calls: 0, 2, 1, 0. helps: 0, 2, minus 1, 0. Full stop: 0, 0, 0, 2.",
         "interactive": false,
         "texts": [
           [
@@ -540,9 +600,8 @@
           "label": "“Mia”, because a verb needs a name",
           "correct": false,
           "feedback": {
-            "explanation": "The vector of “calls” does not ask for a name. It says “I am a verb”.",
-            "misconception": "You may have thought of what the verb needs.",
-            "hint": "Which vectors are alike in the table?"
+            "explanation": "“Mia” only gets $1$, from the third entries. The row of “calls” says that it is a verb, and nothing in it looks for a name.",
+            "hint": "Which entry of “calls” is the largest?"
           }
         },
         {
@@ -552,22 +611,20 @@
         },
         {
           "id": "stop",
-          "label": "the full stop, because it comes at the end",
+          "label": "The full stop, because it is at the end",
           "correct": false,
           "feedback": {
-            "explanation": "Its vector shares nothing with the vector of “calls”.",
-            "misconception": "You may have thought of the order in a sentence.",
-            "hint": "Which vectors are alike in the table?"
+            "explanation": "The score is $0$, because all products of the two rows are zero.",
+            "hint": "Calculate the score of “calls” with each other row."
           }
         },
         {
           "id": "none",
-          "label": "No token gets a score above zero.",
+          "label": "None, because no other score is above zero",
           "correct": false,
           "feedback": {
-            "explanation": "“calls” and “helps” give a score above zero.",
-            "misconception": "You may have thought that different tokens never match.",
-            "hint": "Which vectors are alike in the table?"
+            "explanation": "A score is above zero if the positive products are larger than the negative ones. This is true for two of the other tokens.",
+            "hint": "Compare the second entries of all rows."
           }
         }
       ],
@@ -575,22 +632,38 @@
         "kind": "conceptual",
         "rationale": "The question asks which tokens are alike. The scores were seen in an earlier lesson."
       },
-      "whyCorrect": "With one vector for both jobs, a token would mostly find tokens like itself. A verb would find verbs, and not the name that it needs."
+      "whyCorrect": "“helps” gets $2 \\cdot 2 + 1 \\cdot (-1) = 3$, because it is a verb too. With one vector for both purposes, a verb would look at other verbs more than at the name that it needs."
     },
     {
       "id": "step.own-score",
       "type": "fill-number",
-      "prompt": "A token has the query $[0, 3, -2]$ and the key $[4, 5, 2]$. What score does it get when it asks itself?",
+      "prompt": "A token has the query $[0, 3, -2]$ and the key $[4, 5, 2]$. What is the score when it looks at itself?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "Two lists, one below the other. The query is 0, 3, minus 2. The key is 4, 5, 2.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
+        "matrices": [
+          {
+            "label": "query",
+            "rows": [
+              [
+                0,
+                3,
+                -2
+              ]
+            ]
+          },
+          {
+            "label": "key",
+            "rows": [
+              [
+                4,
+                5,
+                2
+              ]
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -605,8 +678,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is $15 + 4$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-2$, you get $15 + 4 = 19$.",
             "hint": "What is $-2 \\cdot 2$?"
           }
         },
@@ -617,9 +689,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is only the middle product.",
-            "misconception": "You may have forgotten the last entry.",
-            "hint": "What do the last entries give?"
+            "explanation": "$15$ is only the second product, $3 \\cdot 5$.",
+            "hint": "What is the product of the last entries?"
           }
         },
         {
@@ -629,16 +700,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A token may well find something in itself.",
-            "misconception": "You may have thought that a token cannot ask itself.",
-            "hint": "Work out the dot product as for any other token."
+            "explanation": "$0$ is only the first product, $0 \\cdot 4$. A token is compared with its own key too, as with every other one.",
+            "hint": "What are the other two products?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the score.",
-        "misconception": "A token asks itself in the same way as all others.",
-        "hint": "Take the dot product of the query and the key."
+        "explanation": "This is not the dot product of the query and the key.",
+        "hint": "Multiply the entries with the same index. What are the three products?"
       },
       "check": {
         "kind": "numeric",
@@ -683,7 +752,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$0 + 15 - 4$ is $11$. Each token is also compared with itself."
+      "whyCorrect": "$0 \\cdot 4 + 3 \\cdot 5 + (-2) \\cdot 2 = 0 + 15 - 4 = 11$. For its own key, the calculation is the same as for every other key."
     }
   ]
 }

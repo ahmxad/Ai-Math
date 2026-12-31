@@ -6,6 +6,7 @@
  * 1. Shape: each JSON file is type-checked by tsc against src/contracts/curriculum.ts,
  *    so the contracts stay the only schema.
  * 2. Meaning: ids, references, prerequisite graph, formulas, answer keys.
+ * 3. Words: docs/WORDS.md, for the content of the app.
  *
  * Whether the answers are mathematically right is scripts/verify-answers.py's job.
  */
@@ -34,6 +35,7 @@ import { restsOn } from '../src/services/course-map.ts';
 import { isQuestion } from '../src/services/grading.ts';
 import { symbolsIn } from '../src/services/text.ts';
 import { unspokenCommands } from '../src/services/speech.ts';
+import { wordProblems } from './words.ts';
 
 const REPO = resolve(import.meta.dirname, '..');
 
@@ -80,12 +82,18 @@ export interface ValidationResult {
   readonly fileCount: number;
 }
 
-export async function validateContent(contentDir: string, strict = false): Promise<ValidationResult> {
+export async function validateContent(contentDir: string, strict = false, words?: string): Promise<ValidationResult> {
   const problems: string[] = [];
   const files = loadFiles(contentDir, problems);
   problems.push(...(await checkShapes(files)));
   // The checks below trust the contract types, so they only run on well-shaped content.
   if (problems.length === 0) problems.push(...checkMeaning(files));
+  if (problems.length === 0 && words !== undefined) {
+    const all = <T>(type: string) => files.filter(file => file.type === type).map(({ data }) => data as T);
+    const lessons = new Map(all<Lesson>('Lesson').map(lesson => [lesson.nodeId, lesson]));
+    const inOrder = all<CurriculumManifest>('CurriculumManifest').flatMap(({ nodes }) => nodes.flatMap(({ id }) => lessons.get(id) ?? []));
+    problems.push(...wordProblems(words, inOrder, all<SymbolEntry>('SymbolEntry')));
+  }
   if (strict) {
     for (const [, type] of FILE_TYPES) {
       // Boss battles are possible, but the course has none by choice.
@@ -547,6 +555,9 @@ function matrixProblems({ matrices, product, selected }: Extract<VisualSpec, { k
   if (matrices.some(({ rows }) => rows.some(row => row.length === 0 || row.length !== rows[0].length))) {
     problems.push('all rows of a table must be equally long');
   }
+  if (matrices.some(({ rows, rowNames = rows, columnNames = rows[0] }) => rowNames.length !== rows.length || columnNames.length !== rows[0].length)) {
+    problems.push('a table needs one name for each row, or one for each column');
+  }
   if (product && (matrices.length !== 2 || width !== second?.rows.length)) {
     problems.push('a product needs two tables, and as many columns in the first as rows in the second');
   }
@@ -584,10 +595,10 @@ function stepProblems(step: LessonStep): string[] {
   const uniqueIds = (items: readonly { readonly id: string }[], what: string) => {
     if (new Set(items.map(item => item.id)).size !== items.length) problems.push(`${what} ids must be unique`);
   };
-  if (step.visual.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
-  if (step.visual.kind === 'equation') problems.push(...equationProblems(step.visual));
-  if (step.visual.kind === 'mini-transformer') problems.push(...miniProblems(step.visual));
-  if (step.visual.kind === 'neural-network') problems.push(...networkProblems(step.visual));
+  if (step.visual?.kind === 'matrix-grid') problems.push(...matrixProblems(step.visual));
+  if (step.visual?.kind === 'equation') problems.push(...equationProblems(step.visual));
+  if (step.visual?.kind === 'mini-transformer') problems.push(...miniProblems(step.visual));
+  if (step.visual?.kind === 'neural-network') problems.push(...networkProblems(step.visual));
   switch (step.type) {
     case 'story':
     case 'fill-number': // Its `check` is mandatory in the contract.
@@ -698,8 +709,9 @@ function* formulasIn(value: unknown, at: string): Generator<{ latex: string | nu
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const strict = args.includes('--strict');
-  const dir = resolve(args.find(arg => !arg.startsWith('--')) ?? join(REPO, 'src/content'));
-  const { problems, fileCount } = await validateContent(dir, strict);
+  const other = args.find(arg => !arg.startsWith('--'));
+  const dir = resolve(other ?? join(REPO, 'src/content'));
+  const { problems, fileCount } = await validateContent(dir, strict, other ? undefined : readFileSync(join(REPO, 'docs/WORDS.md'), 'utf8'));
   for (const problem of problems) console.error(`error ${problem}`);
   const where = relative(process.cwd(), dir) || '.';
   if (problems.length > 0) {

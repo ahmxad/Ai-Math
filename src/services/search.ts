@@ -38,7 +38,7 @@ const EMPTY = new Set('a the of is what to in does mean symbol with an and how d
 /** Signs that somebody can type or paste, as the words that their symbols are found by. */
 const SPOKEN: Readonly<Record<string, string>> = {
   '%': 'percent', '=': 'equals', '+': 'plus', '−': 'minus', '<': 'less', '≤': 'less', '≥': 'greater than', '√': 'root', '±': 'plus or minus', '∝': 'proportional', '∏': 'product', 'λ': 'lambda', 'π': 'pi', '∑': 'sum', '≈': 'about equal', '∇': 'gradient', '∂': 'partial',
-  '∈': '\\in', '∞': 'infinity', '·': 'times', '×': 'times', '⊙': 'place by place', 'α': 'alpha', 'β': 'beta', 'δ': 'delta', 'ε': 'epsilon', 'η': 'eta', 'θ': 'theta',
+  '∈': '\\in', '∞': 'infinity', '·': 'times', '×': 'times', '⊙': 'entry by entry', 'α': 'alpha', 'β': 'beta', 'δ': 'delta', 'ε': 'epsilon', 'η': 'eta', 'θ': 'theta',
   // The second one is the micro sign that some keyboards type.
   'μ': 'mu', 'µ': 'mu', 'σ': 'sigma',
 };

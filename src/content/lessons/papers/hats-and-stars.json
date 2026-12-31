@@ -4,7 +4,7 @@
   "nodeId": "node.hats-and-stars",
   "metadata": {
     "title": "Hats, stars and bars",
-    "summary": "Small marks that make a new name.",
+    "summary": "A small mark on a letter makes a new name, and many papers use these marks with the same few meanings.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,21 +13,22 @@
   "objectives": [
     {
       "id": "objective.hats-and-stars-1",
-      "statement": "Say what a star, a hat, a bar and a tilde mostly mean"
+      "statement": "Say what a star, a hat, a bar and a tilde usually mean"
     },
     {
       "id": "objective.hats-and-stars-2",
-      "statement": "Work out a guess $\\hat{\\mu}$ and a mean $\\bar{x}$"
+      "statement": "Calculate an estimate $\\hat{\\mu}$ and a mean $\\bar{x}$"
     },
     {
       "id": "objective.hats-and-stars-3",
-      "statement": "Say why a mark still needs its definition"
+      "statement": "Read a statement about the optimal parameters $\\theta^*$"
     }
   ],
   "introducesSymbolId": "symbol.marks",
   "usesSymbolIds": [
     "symbol.arg-max",
     "symbol.at-most",
+    "symbol.bold",
     "symbol.brackets",
     "symbol.decimal-point",
     "symbol.epsilon",
@@ -48,9 +49,9 @@
   ],
   "aiApplications": [
     {
-      "title": "What training really gives",
-      "explanation": "A paper proves something about the best weights $\\theta^*$. The program in the experiment has other ones.",
-      "example": "So a good reader asks: does this sentence speak about $\\theta^*$ or about the trained model $\\hat{\\theta}$?"
+      "title": "Optimal and trained parameters",
+      "explanation": "Some papers prove a statement about the optimal parameters $\\theta^*$. But the model in their experiment has trained parameters, which are usually not optimal.",
+      "example": "So check each statement: is it about $\\theta^*$, or about the trained parameters $\\hat{\\theta}$?"
     }
   ],
   "bookSectionIds": [
@@ -72,27 +73,18 @@
         ]
       },
       "body": [
-        "Papers need many names. Instead of a new letter, they often put a mark on an old one. So you see that both belong together.",
-        "Read them aloud: theta star, theta hat, x bar, x tilde. You know the hat from the prediction $\\hat{y}$."
+        "Things that belong together often get the same letter, and a mark tells them apart. You know the hat from $\\hat{y}$. Read these aloud: theta star, theta hat, x bar, x tilde.",
+        "A subscript can also make a new name. In one paper of this level, $\\mathbf{x}_0$ is a photo without noise. Many papers use bold letters for vectors, so this is a whole vector and not an entry."
       ]
     },
     {
       "id": "step.star",
       "type": "story",
-      "prompt": "The star: the best one",
+      "prompt": "The star",
       "visual": {
         "kind": "function-graph",
-        "altText": "A curve like a valley. Its lowest point is at w equals 2, with the height 1.",
-        "interactive": true,
-        "variable": "w",
-        "x": {
-          "min": -2,
-          "max": 6
-        },
-        "y": {
-          "min": 0,
-          "max": 17
-        },
+        "altText": "The graph of the loss L. It falls to its lowest point, a dot at w = 2 with the height 1, and then rises.",
+        "interactive": false,
         "functions": [
           {
             "expression": {
@@ -127,28 +119,33 @@
             },
             "label": "$L$"
           }
+        ],
+        "variable": "w",
+        "x": {
+          "min": -2,
+          "max": 6
+        },
+        "y": {
+          "min": 0,
+          "max": 17
+        },
+        "points": [
+          {
+            "x": 2,
+            "y": 1
+          }
         ]
       },
       "body": [
-        "A star mostly marks the best value. $w^*$ is the place with the smallest loss. Here it is $2$.",
-        "A raised star is no times sign. It is a part of the name, like a label."
+        "This loss is smallest for the weight $2$. The best possible weight is called **optimal**, and it often gets a star, so $w^* = 2$.",
+        "The star is only a label, and nothing is multiplied."
       ],
       "latex": "w^* = \\argmin_w L(w)"
     },
     {
       "id": "step.best-loss",
       "type": "fill-number",
-      "prompt": "$L(w) = (w - 4)^2 + 3$. What is $L(w^*)$?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: w star equals the arg min, over w, of L of w.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "w^* = \\argmin_w L(w)"
-          }
-        ]
-      },
+      "prompt": "Let $L(w) = (w - 4)^2 + 3$, and let $w^*$ be the optimal weight. What is $L(w^*)$?",
       "answer": {
         "op": "rat",
         "num": 3,
@@ -162,9 +159,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is $w^*$ itself.",
-            "misconception": "You may have stopped at the place.",
-            "hint": "How large is the loss at this place?"
+            "explanation": "$4$ is the optimal weight itself.",
+            "hint": "What is the loss for this weight?"
           }
         },
         {
@@ -174,9 +170,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is the loss at $w = 0$.",
-            "misconception": "You may have put in zero.",
-            "hint": "For which $w$ is the square $0$? What is the loss there?"
+            "explanation": "$19$ is the loss for $w = 0$.",
+            "hint": "For which $w$ is the square $0$?"
           }
         },
         {
@@ -186,16 +181,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The square is $0$, but something is added to it.",
-            "misconception": "You may have forgotten the $3$.",
-            "hint": "What does the formula give for $w = 4$?"
+            "explanation": "The square is $0$ for the optimal weight, but the loss has a second term.",
+            "hint": "What is added to the square?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the loss at the best place.",
-        "misconception": "$w^*$ is the place with the smallest loss.",
-        "hint": "Find $w^*$ first. Then put it into $L$."
+        "explanation": "This is not the loss for the optimal weight.",
+        "hint": "First find $w^*$, the weight with the smallest loss."
       },
       "check": {
         "kind": "substitution",
@@ -242,12 +235,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$w^*$ is $4$, and there the loss is $0 + 3$."
+      "whyCorrect": "The square is $0$ for $w = 4$, so $w^*$ is $4$. The loss there is $0 + 3 = 3$."
     },
     {
       "id": "step.hat",
       "type": "story",
-      "prompt": "The hat: guessed from data",
+      "prompt": "The hat",
       "visual": {
         "kind": "equation",
         "altText": "The formula: mu hat equals 1 over n the sum from i equals 1 to n of x sub i.",
@@ -259,14 +252,14 @@
         ]
       },
       "body": [
-        "Nobody has measured all people. So nobody knows the true mean height $\\mu$. But you can measure $n$ people and take their mean.",
-        "This is a guess for $\\mu$, and it gets a hat: $\\hat{\\mu}$. Read it aloud: mu hat. The people that you measured are a sample. Another sample gives another $\\hat{\\mu}$."
+        "Nobody has measured all adults, so nobody knows their true mean height $\\mu$. But you can choose $n$ adults at random and calculate the mean of their heights.",
+        "This value is called an **estimate**, because it is calculated from data and should be close to the true one. Its sign often has a hat: $\\hat{\\mu}$. Other adults would give another estimate."
       ]
     },
     {
       "id": "step.guess",
       "type": "fill-number",
-      "prompt": "A sample is $[5, 9, 4]$. What is $\\hat{\\mu}$?",
+      "prompt": "You have measured three values, $x = [5, 9, 4]$. What is the estimate $\\hat{\\mu}$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: mu hat equals 1 over n the sum from i equals 1 to n of x sub i.",
@@ -290,9 +283,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$18$ is the sum.",
-            "misconception": "You may have forgotten to divide.",
-            "hint": "What is $n$?"
+            "explanation": "$18$ is the sum of the values.",
+            "hint": "What is $n$ here?"
           }
         },
         {
@@ -302,9 +294,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is the middle number when you sort them.",
-            "misconception": "You may have looked for the middle one.",
-            "hint": "What do you get when all three have the same share?"
+            "explanation": "$5$ is the value in the middle if you sort them.",
+            "hint": "What does the formula do with the three values?"
           }
         },
         {
@@ -314,16 +305,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is the largest number.",
-            "misconception": "You may have mixed up the hat and the star.",
-            "hint": "Which mark means “guessed from data”?"
+            "explanation": "$9$ is the largest value.",
+            "hint": "What does the sum sign in the formula tell you to do?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not $\\hat{\\mu}$.",
-        "misconception": "You may have made a mistake with the sum.",
-        "hint": "Add the three numbers. Divide by how many there are."
+        "explanation": "This is not the mean of the three values.",
+        "hint": "First add the three values."
       },
       "check": {
         "kind": "numeric",
@@ -361,12 +350,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$18$ divided by $3$ is $6$."
+      "whyCorrect": "The sum is $5 + 9 + 4 = 18$, and $n$ is $3$, so $\\hat{\\mu} = \\frac{18}{3} = 6$."
     },
     {
       "id": "step.others",
       "type": "story",
-      "prompt": "Bar and tilde",
+      "prompt": "The bar and the tilde",
       "visual": {
         "kind": "equation",
         "altText": "The formula: x bar equals 1 over n the sum from i equals 1 to n of x sub i, x tilde equals x plus epsilon.",
@@ -378,35 +367,24 @@
         ]
       },
       "body": [
-        "A bar is mostly a mean. A tilde is mostly a changed copy, for example a photo with a little noise added. Here the noise is called $\\epsilon$.",
-        "These are habits and no laws. In one paper of this level, a hat means “corrected”."
+        "A bar usually marks a mean, and a tilde a changed copy, such as a photo with a little noise. Here the noise is $\\epsilon$. The mean $\\bar{x}$ is calculated in the same way as $\\hat{\\mu}$. But the hat says that it is an estimate.",
+        "These are habits. In one paper of this level, a hat means “corrected”, so always look for the definition."
       ]
     },
     {
       "id": "step.habits",
       "type": "match-pairs",
-      "prompt": "What do these marks mostly mean? Match them.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "What do these marks usually mean? Match them.",
       "pairs": [
         {
           "id": "star",
           "left": "$\\theta^*$",
-          "right": "the best weights"
+          "right": "the optimal parameters"
         },
         {
           "id": "hat",
           "left": "$\\hat{\\mu}$",
-          "right": "a guess for the true mean"
+          "right": "an estimate of the true mean"
         },
         {
           "id": "bar",
@@ -424,59 +402,45 @@
           "leftPairId": "star",
           "rightPairId": "hat",
           "feedback": {
-            "explanation": "The best value is not a guess.",
-            "misconception": "You may have mixed up star and hat.",
-            "hint": "Which mark did the prediction have?"
+            "explanation": "$\\theta^*$ is the best possible value. An estimate is only close to a true value.",
+            "hint": "Which mark does the prediction $\\hat{y}$ have?"
           }
         },
         {
           "leftPairId": "hat",
           "rightPairId": "bar",
           "feedback": {
-            "explanation": "Both are means, but $\\hat{\\mu}$ is a guess for something that nobody knows.",
-            "misconception": "You may have looked only at the calculation.",
-            "hint": "Which mark means that something was guessed from data?"
+            "explanation": "Both signs are means, but $\\mu$ is the letter for the true mean, which nobody knows.",
+            "hint": "Which mark shows that a value is only close to the true one?"
           }
         },
         {
           "leftPairId": "bar",
           "rightPairId": "hat",
           "feedback": {
-            "explanation": "$\\bar{x}$ is the mean of the numbers that you have.",
-            "misconception": "You may have looked only at the calculation.",
-            "hint": "Which mark means that something was guessed from data?"
+            "explanation": "$\\bar{x}$ is exactly the mean of the entries that you have.",
+            "hint": "Which letter is used for a true mean?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "You may have mixed up two marks.",
-        "hint": "Which mark did the prediction $\\hat{y}$ have? Start there."
+        "explanation": "These two do not belong together.",
+        "hint": "Begin with the hat. What did you calculate from the heights of a few adults?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks for the usual meaning of a mark. Nothing is calculated."
       },
-      "whyCorrect": "Star: best. Hat: guessed. Bar: mean. Tilde: changed."
+      "whyCorrect": "A star usually means optimal, and a hat means estimated. A bar is usually a mean, and a tilde a changed copy."
     },
     {
       "id": "step.all",
       "type": "mcq",
-      "prompt": "A paper says: $L(\\theta^*) \\le L(\\theta)$ for all $\\theta$. What does this mean?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: L of, open bracket, theta star, close bracket is less than or equal to L of theta.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "L(\\theta^*) \\le L(\\theta)"
-          }
-        ]
-      },
+      "prompt": "A paper says that $L(\\theta^*) \\le L(\\theta)$ for all $\\theta$. What does this mean?",
       "choices": [
         {
           "id": "right",
-          "label": "No other weights have a smaller loss.",
+          "label": "No other parameters have a smaller loss.",
           "correct": true
         },
         {
@@ -484,8 +448,7 @@
           "label": "The loss of $\\theta^*$ is $0$.",
           "correct": false,
           "feedback": {
-            "explanation": "The smallest loss can be far above $0$.",
-            "misconception": "You may have thought that the best is always perfect.",
+            "explanation": "The smallest loss that is possible can be above $0$.",
             "hint": "What is the smallest value of $(w - 4)^2 + 3$?"
           }
         },
@@ -494,19 +457,17 @@
           "label": "The numbers in $\\theta^*$ are the smallest ones.",
           "correct": false,
           "feedback": {
-            "explanation": "Two losses are compared here, not two lists of weights.",
-            "misconception": "You may have overlooked the $L$.",
-            "hint": "What stands on both sides of the sign?"
+            "explanation": "The formula compares two losses, and not the parameters themselves.",
+            "hint": "What is on the two sides of the sign $\\le$?"
           }
         },
         {
           "id": "start",
-          "label": "$\\theta^*$ is where training starts.",
+          "label": "Training starts with $\\theta^*$.",
           "correct": false,
           "feedback": {
-            "explanation": "The start mostly has a large loss.",
-            "misconception": "You may have mixed up the star and a small zero.",
-            "hint": "Which mark means “the best”?"
+            "explanation": "Training usually starts with random parameters, and many others have a smaller loss.",
+            "hint": "What does a star usually mean?"
           }
         }
       ],
@@ -514,12 +475,12 @@
         "kind": "conceptual",
         "rationale": "The question asks how a line is read. Nothing is calculated."
       },
-      "whyCorrect": "Whatever $\\theta$ you choose, its loss is at least as large."
+      "whyCorrect": "For every $\\theta$ that you choose, the loss is at least as large as $L(\\theta^*)$. So $\\theta^*$ are the optimal parameters."
     },
     {
       "id": "step.unknown",
       "type": "story",
-      "prompt": "Nobody has ever seen it",
+      "prompt": "Optimal and trained parameters",
       "visual": {
         "kind": "equation",
         "altText": "The formula: theta star, theta hat.",
@@ -531,25 +492,14 @@
         ]
       },
       "body": [
-        "For a large model, nobody can find $\\theta^*$. It is a name for something that exists in thought.",
-        "Training ends at weights that are good enough. Papers often call them $\\hat{\\theta}$."
+        "For a large model, nobody knows the optimal parameters $\\theta^*$.",
+        "If the loss hardly changes any more, papers say that the training has converged. Its last parameters are often called $\\hat{\\theta}$, because they are an estimate of $\\theta^*$."
       ]
     },
     {
       "id": "step.bar",
       "type": "fill-number",
-      "prompt": "$x = [0.1, 0.2, 0.9]$. What is $\\bar{x}$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1, with a number at every tenth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 0.1,
-        "marks": []
-      },
+      "prompt": "Let $x = [0.1, 0.2, 0.9]$. What is $\\bar{x}$?",
       "answer": {
         "op": "rat",
         "num": 2,
@@ -564,8 +514,7 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$1.2$ is the sum.",
-            "misconception": "You may have forgotten to divide.",
+            "explanation": "$1.2$ is the sum of the entries.",
             "hint": "How many entries does $x$ have?"
           }
         },
@@ -576,9 +525,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$0.2$ is the number in the middle.",
-            "misconception": "You may have looked for the middle one.",
-            "hint": "What does the bar ask for?"
+            "explanation": "$0.2$ is the entry in the middle.",
+            "hint": "What does a bar usually mean?"
           }
         },
         {
@@ -589,15 +537,13 @@
           },
           "feedback": {
             "explanation": "$0.9$ is the largest entry.",
-            "misconception": "You may have mixed up bar and star.",
-            "hint": "What does the bar ask for?"
+            "hint": "What does a bar usually mean?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the mean.",
-        "misconception": "A bar mostly stands for the mean.",
-        "hint": "Add the entries. Divide by $3$."
+        "explanation": "This is not the mean of the entries.",
+        "hint": "First add the three entries."
       },
       "check": {
         "kind": "numeric",
@@ -635,7 +581,7 @@
           "den": 5
         }
       },
-      "whyCorrect": "$1.2$ divided by $3$ is $0.4$."
+      "whyCorrect": "The sum is $0.1 + 0.2 + 0.9 = 1.2$, and $\\frac{1.2}{3} = 0.4$."
     }
   ]
 }

@@ -21,7 +21,7 @@ export function LessonRow(props: { readonly lesson: LessonInfo; readonly href: s
   const state = () => lessonState(progress(), lessons, props.lesson);
   return (
     <li>
-      <a href={props.href} class="flex min-h-14 items-center gap-3 py-2">
+      <a href={props.href} class="list-row flex min-h-14 items-center gap-3 py-2">
         <span class={state() === 'done' ? 'text-right-ink' : props.isNext ? 'text-primary' : 'text-muted'}>
           <Icon name={ICON[state()]} isOn={state() !== 'open'} />
         </span>

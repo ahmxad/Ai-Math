@@ -3,8 +3,8 @@
   "unitId": "unit.change",
   "nodeId": "node.review-change",
   "metadata": {
-    "title": "Mixed review: change",
-    "summary": "Ten questions, most of them about slopes.",
+    "title": "Review of calculus",
+    "summary": "Mixed questions about derivatives, the chain rule, partial derivatives, backpropagation and the gradient.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.review-change-1",
-      "statement": "Choose the right rule for a derivative"
+      "statement": "Choose the right rule to differentiate a function"
     },
     {
       "id": "objective.review-change-2",
-      "statement": "Work with a chain, with several inputs and with the gradient"
+      "statement": "Work with compositions, with several inputs and with the gradient"
     },
     {
       "id": "objective.review-change-3",
-      "statement": "Read the notation of slopes in papers"
+      "statement": "Read derivatives and gradients in papers"
     }
   ],
   "introducesSymbolId": null,
@@ -49,9 +49,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Reading a training rule",
-      "explanation": "Papers write training with slopes and gradients. You can now read what they stand for, and work them out for a small network.",
-      "example": "$\\frac{\\partial f}{\\partial w_1}$ says how the loss $f$ reacts when only the weight $w_1$ changes."
+      "title": "Reading formulas about training",
+      "explanation": "Papers describe training with partial derivatives and gradients. You can now read these signs, and calculate them for a small network.",
+      "example": "$\\frac{\\partial f}{\\partial w_1}$ says how the loss $f$ reacts if only the weight $w_1$ changes."
     }
   ],
   "bookSectionIds": [
@@ -62,17 +62,6 @@
       "id": "step.between",
       "type": "fill-number",
       "prompt": "What is the slope of the curve $y = x^3$ between $x = 1$ and $x = 3$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 13,
@@ -86,9 +75,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$26$ is the climb.",
-            "misconception": "You may have stopped too early.",
-            "hint": "How many steps to the right are these $26$?"
+            "explanation": "$26$ is the change in $y$, from $1$ to $27$.",
+            "hint": "By how much does $x$ change?"
           }
         },
         {
@@ -98,8 +86,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is $\\frac{27}{3}$.",
-            "misconception": "You may have used only the second point.",
+            "explanation": "$9$ is $\\frac{27}{3}$, the height divided by $x$ at the second point alone.",
             "hint": "How high is the curve at $x = 1$?"
           }
         },
@@ -110,16 +97,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$24$ is the slope of $x^3$ at $3$ minus the slope at $1$.",
-            "misconception": "You may have used the derivative.",
-            "hint": "Here two points are given. Find both heights."
+            "explanation": "If you subtract the slope at $x = 1$ from the slope at $x = 3$, you get $27 - 3 = 24$. For two points, you need the heights.",
+            "hint": "What is $x^3$ at $x = 1$ and at $x = 3$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope between these two points.",
-        "misconception": "Climb divided by steps to the right.",
-        "hint": "The heights are $1$ and $27$."
+        "explanation": "This is not the slope between these two points.",
+        "hint": "Divide the change in $y$ by the change in $x$. How high are the two points?"
       },
       "check": {
         "kind": "numeric",
@@ -174,23 +159,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The curve climbs from $1$ to $27$, so $26$. It takes $2$ steps for that. $\\frac{26}{2}$ is $13$."
+      "whyCorrect": "The height changes from $1$ to $27$, so by $26$, while $x$ changes by $2$. The slope is $\\frac{26}{2} = 13$."
     },
     {
       "id": "step.derivative",
       "type": "mcq",
-      "prompt": "Which one is the derivative of $2x^5 - 3x + 8$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "What is the derivative of $2x^5 - 3x + 8$?",
       "choices": [
         {
           "id": "kept",
@@ -236,9 +210,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-3x$ is a straight line. Its slope is one number.",
-            "misconception": "You may have kept the $x$.",
-            "hint": "How much does $-3x$ change for one step?"
+            "explanation": "$-3x$ is a straight line, so its derivative is a single number.",
+            "hint": "What is the slope of the line $y = -3x$?"
           }
         },
         {
@@ -313,9 +286,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The $8$ is a fixed number. Its slope is $0$.",
-            "misconception": "You may have added $-3 + 8$.",
-            "hint": "What does a fixed number do to a slope?"
+            "explanation": "$5$ is $-3 + 8$. But the $8$ is a constant, so its derivative is $0$.",
+            "hint": "What is the derivative of $-3x$ alone?"
           }
         },
         {
@@ -353,8 +325,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The exponent gets smaller by $1$.",
-            "misconception": "You may have done only half of the rule.",
+            "explanation": "The factor $10$ is right, but the exponent is still $5$.",
             "hint": "What is the derivative of $x^5$?"
           }
         }
@@ -445,22 +416,33 @@
           }
         }
       },
-      "whyCorrect": "$2 \\cdot 5x^4$ is $10x^4$. $-3x$ has the slope $-3$. The $8$ disappears."
+      "whyCorrect": "The term $2x^5$ gives $2 \\cdot 5x^4 = 10x^4$, and $-3x$ gives $-3$. The derivative of the constant $8$ is $0$."
     },
     {
       "id": "step.neuron",
       "type": "fill-number",
-      "prompt": "A neuron with ReLU has the inputs $[5, -2]$, the weights $[2, 3]$ and the bias $5$. First it takes the dot product, then it adds the bias. Then ReLU cuts off below zero. What comes out?",
+      "prompt": "A neuron has the inputs $5$ and $-2$, the weights $2$ and $3$, and the bias $5$. At the end, its sum goes through ReLU. What is the output?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "kind": "neural-network",
+        "altText": "Two circles on the left with the inputs 5 and minus 2. A line with the weight 2 goes from the 5 to a circle on the right, and a line with the weight 3 goes from the minus 2 to the same circle. The output is unknown. The bias is not drawn.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
+        "layers": [
+          [
+            "5",
+            "$-2$"
+          ],
+          [
+            "?"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -475,9 +457,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the dot product.",
-            "misconception": "You may have forgotten the bias.",
-            "hint": "What comes after the dot product?"
+            "explanation": "$4$ is the sum of the two products, without the bias.",
+            "hint": "What does a neuron add at the end?"
           }
         },
         {
@@ -487,8 +468,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$21$ is $10 + 6 + 5$.",
-            "misconception": "You may have dropped the minus sign of the input.",
+            "explanation": "If you overlook the minus sign of the input $-2$, you get $10 + 6 + 5 = 21$.",
             "hint": "What is $3 \\cdot (-2)$?"
           }
         },
@@ -499,16 +479,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "ReLU changes only numbers below zero.",
-            "misconception": "You may have thought that ReLU always gives $0$.",
-            "hint": "What goes into ReLU here?"
+            "explanation": "ReLU gives $0$ only if its input is zero or negative.",
+            "hint": "What is the input of ReLU here?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the output of the neuron.",
-        "misconception": "There are three things to do, one after the other.",
-        "hint": "The dot product is $10 - 6$. Add the bias. Then ReLU."
+        "explanation": "This is not the output of the neuron.",
+        "hint": "First multiply each input by its weight. Then add the two products and the bias."
       },
       "check": {
         "kind": "numeric",
@@ -568,23 +546,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The dot product is $10 - 6 = 4$. With the bias it is $4 + 5 = 9$. That is above zero, so ReLU lets it pass."
+      "whyCorrect": "The products are $10$ and $-6$. With the bias, the sum is $10 - 6 + 5 = 9$. It is positive, so ReLU does not change it."
     },
     {
       "id": "step.chain",
       "type": "fill-number",
       "prompt": "Let $y = (x^2 - 11)^4$. What is $\\frac{dy}{dx}$ at $x = 3$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 200 to 200, with a number at every hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -200,
-          "max": 200
-        },
-        "tick": 100,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": -192,
@@ -598,9 +565,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The bracket is $9 - 11$, and that is below zero.",
-            "misconception": "You may have lost a minus sign.",
-            "hint": "What is $(-2) \\cdot (-2) \\cdot (-2)$?"
+            "explanation": "The size is right, but the sign is not. The value in the brackets is $9 - 11 = -2$.",
+            "hint": "What is $(-2)^3$?"
           }
         },
         {
@@ -610,9 +576,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-32$ is the slope of the outside only.",
-            "misconception": "You may have forgotten the inside.",
-            "hint": "How steep is $x^2 - 11$ at $3$?"
+            "explanation": "$-32$ is $4 \\cdot (-2)^3$, the slope of the outer function alone.",
+            "hint": "What is the slope of $x^2 - 11$ at $x = 3$?"
           }
         },
         {
@@ -622,9 +587,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-26$ is $-32 + 6$.",
-            "misconception": "You may have added the two slopes.",
-            "hint": "What do you do with the two slopes of a chain?"
+            "explanation": "If you add the two slopes, you get $-32 + 6 = -26$.",
+            "hint": "What does the chain rule do with the two slopes?"
           }
         },
         {
@@ -634,9 +598,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $y$ itself.",
-            "misconception": "You may have worked out the height.",
-            "hint": "You need two slopes."
+            "explanation": "$16$ is $y$ itself, $(-2)^4$.",
+            "hint": "What is the derivative of the outer function?"
           }
         },
         {
@@ -646,9 +609,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$96$ is $(-2)^4 \\cdot 6$.",
-            "misconception": "You may have left the outside as it was.",
-            "hint": "What is the derivative of a fourth power?"
+            "explanation": "$96$ is $(-2)^4 \\cdot 6$. Here the outer function was not differentiated.",
+            "hint": "What is the derivative of $x^4$?"
           }
         },
         {
@@ -658,9 +620,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here the outside got the number $3$.",
-            "misconception": "You may have put $x = 3$ into $4x^3$.",
-            "hint": "Which number goes into the outside function?"
+            "explanation": "If you use $3$ as the input of the outer function, you get $4 \\cdot 27 \\cdot 6 = 648$.",
+            "hint": "What is the value in the brackets at $x = 3$?"
           }
         },
         {
@@ -670,9 +631,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "One factor is missing. It should be $4 \\cdot (-2)^3 \\cdot 6$.",
-            "misconception": "You may have lost the $4$ that comes down, or the exponent of the bracket.",
-            "hint": "What is the derivative of a fourth power?"
+            "explanation": "If you leave out the factor $4$ or the exponent $3$ of the outer derivative, you get $-48$.",
+            "hint": "What is the derivative of $x^4$?"
           }
         },
         {
@@ -682,16 +642,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$(-2)^3$ is not $-2 \\cdot 3$.",
-            "misconception": "You may have multiplied by the exponent.",
+            "explanation": "If you calculate $-2 \\cdot 3$ instead of $(-2)^3$, you get $4 \\cdot (-6) \\cdot 6 = -144$.",
             "hint": "What is $(-2) \\cdot (-2) \\cdot (-2)$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $3$.",
-        "misconception": "Outside and inside: multiply two slopes.",
-        "hint": "The bracket is $9 - 11 = -2$. The outside gives $4 \\cdot (-2)^3$. What does the inside give?"
+        "explanation": "This is not the slope at $x = 3$.",
+        "hint": "The outer function has the derivative $4(x^2 - 11)^3$. What is the slope of the inner one?"
       },
       "check": {
         "kind": "derivative",
@@ -735,23 +693,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "The bracket is $-2$, so the outside gives $4 \\cdot (-2)^3 = -32$. The inside has the slope $2 \\cdot 3 = 6$. Together: $-192$."
+      "whyCorrect": "The value in the brackets is $-2$, so the outer function has the slope $4 \\cdot (-2)^3 = -32$. The inner function has the slope $2 \\cdot 3 = 6$. The product is $-32 \\cdot 6 = -192$."
     },
     {
       "id": "step.sorts",
       "type": "match-pairs",
-      "prompt": "Match each function with its derivative. Here $x$ is above zero.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Match each function with its derivative. In every row, $x$ is above zero.",
       "pairs": [
         {
           "id": "exp",
@@ -915,54 +862,54 @@
           "leftPairId": "exp",
           "rightPairId": "factor",
           "feedback": {
-            "explanation": "Here the $2$ stands in the exponent, beside the $x$.",
-            "misconception": "You may have treated it like a factor in front.",
-            "hint": "What is the inside, and what is its slope?"
+            "explanation": "In $e^{2x}$, the $2$ is in the exponent, so the exponent of the derivative is $2x$ too.",
+            "hint": "What is the inner function, and what is its slope?"
           }
         },
         {
           "leftPairId": "inside",
           "rightPairId": "log",
           "feedback": {
-            "explanation": "Here the $2$ stands inside the log.",
-            "misconception": "You may have treated it like a factor in front.",
-            "hint": "$\\log(2x)$ is $\\log 2 + \\log x$."
+            "explanation": "$\\frac{2}{x}$ belongs to a factor $2$ in front of the logarithm. Here the $2$ is inside.",
+            "hint": "$\\log(2x)$ is $\\log 2 + \\log x$. What is the derivative of the constant $\\log 2$?"
           }
         },
         {
           "leftPairId": "factor",
           "rightPairId": "exp",
           "feedback": {
-            "explanation": "Here the $2$ is only a factor in front.",
-            "misconception": "You may have used the chain rule.",
-            "hint": "What goes into $e$: $x$ or $2x$?"
+            "explanation": "In $2e^x$, the $2$ is a constant factor, and the exponent is only $x$.",
+            "hint": "What happens to a constant factor when you differentiate?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That does not fit.",
-        "misconception": "Look where the $2$ stands.",
-        "hint": "In front it is a factor. Inside it belongs to the chain rule."
+        "explanation": "At least one function has the wrong derivative.",
+        "hint": "Is the $2$ a factor in front, or does it belong to the inner function?"
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "A factor in front stays. Inside, the chain rule brings the slope of $2x$. For $\\log(2x)$ that is $\\frac{1}{2x} \\cdot 2 = \\frac{1}{x}$."
+      "whyCorrect": "In $2e^x$ and $2\\log x$, the $2$ is a constant factor and stays. In $e^{2x}$ and $\\log(2x)$, the chain rule gives the factor $2$, and $\\frac{1}{2x} \\cdot 2$ is $\\frac{1}{x}$."
     },
     {
       "id": "step.expected",
       "type": "fill-number",
-      "prompt": "A weight is changed by a random number: by $5$ with the chance $0.2$, and by $-3$ with the chance $0.8$. What is the expected change?",
+      "prompt": "A program changes a weight by a random number: by $5$ with a probability of $0.2$, and by $-3$ with a probability of $0.8$. What is the expected value of the change?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "probability-chart",
+        "altText": "A bar for each change of the weight. The change 5 has the probability 0.2, and the change minus 3 has the probability 0.8.",
         "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "outcomes": [
+          {
+            "label": "$5$",
+            "probability": 0.2
+          },
+          {
+            "label": "$-3$",
+            "probability": 0.8
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -978,8 +925,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "The second change is below zero.",
-            "misconception": "You may have dropped the minus sign.",
+            "explanation": "If you overlook the minus sign of $-3$, you get $1 + 2.4 = 3.4$.",
             "hint": "What is $0.8 \\cdot (-3)$?"
           }
         },
@@ -990,9 +936,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the mean of $5$ and $-3$. It is also the first part alone.",
-            "misconception": "You may have treated both changes as equally likely, or forgotten the second one.",
-            "hint": "The second change comes four times as often."
+            "explanation": "$1$ is the mean of $5$ and $-3$, but they are not equally likely. It is also the first product alone, $0.2 \\cdot 5$.",
+            "hint": "Which product belongs to the change $-3$?"
           }
         },
         {
@@ -1002,16 +947,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $5 - 3$.",
-            "misconception": "You may have forgotten the chances.",
-            "hint": "Weigh each change with its chance."
+            "explanation": "$2$ is $5 - 3$, without the probabilities.",
+            "hint": "Multiply each change by its probability first."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the expected change.",
-        "misconception": "Multiply each change by its chance, and add up.",
-        "hint": "$0.2 \\cdot 5$ is one part. What is the other one?"
+        "explanation": "This is not the expected value of the change.",
+        "hint": "Multiply each change by its probability, and add the two products."
       },
       "check": {
         "kind": "numeric",
@@ -1056,23 +999,12 @@
           "den": 5
         }
       },
-      "whyCorrect": "$0.2 \\cdot 5$ is $1$, and $0.8 \\cdot (-3)$ is $-2.4$. Together that is $-1.4$."
+      "whyCorrect": "Multiply each change by its probability, and add: $0.2 \\cdot 5 + 0.8 \\cdot (-3) = 1 - 2.4 = -1.4$."
     },
     {
       "id": "step.partial",
       "type": "fill-number",
       "prompt": "Let $f(x, y) = x^2 y + y^2$. What is $\\frac{\\partial f}{\\partial y}$ at $x = 3$, $y = 5$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 19,
@@ -1086,9 +1018,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$30$ is the slope for $x$.",
-            "misconception": "You may have changed the wrong letter.",
-            "hint": "Which letter stands in the denominator?"
+            "explanation": "$30$ is the partial derivative for $x$, $2 \\cdot 3 \\cdot 5$.",
+            "hint": "Which variable is in the denominator?"
           }
         },
         {
@@ -1098,9 +1029,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is the slope of $y^2$.",
-            "misconception": "You may have lost the first part.",
-            "hint": "What is $x^2$ here: a letter that changes or a factor?"
+            "explanation": "$10$ is only the slope of the second term, $y^2$.",
+            "hint": "In $x^2 y$, treat $x^2$ as a constant factor. What is its derivative for $y$?"
           }
         },
         {
@@ -1110,16 +1040,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$70$ is $f$ itself.",
-            "misconception": "You may have worked out the result instead of a slope.",
-            "hint": "Find the slope first. Treat $x$ like a fixed number."
+            "explanation": "$70$ is the output of $f$ at this point, $45 + 25$.",
+            "hint": "Differentiate first, with $x$ as a constant."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not this slope.",
-        "misconception": "Only $y$ changes. $x^2$ is a fixed factor.",
-        "hint": "The slope is $x^2 + 2y$."
+        "explanation": "This is not the partial derivative for $y$.",
+        "hint": "Treat $x$ as a constant, and differentiate both terms."
       },
       "check": {
         "kind": "derivative",
@@ -1174,22 +1102,31 @@
           "den": 1
         }
       },
-      "whyCorrect": "$x^2$ is a factor in front of $y$, so it brings $9$. $y^2$ brings $2 \\cdot 5 = 10$. Together: $19$."
+      "whyCorrect": "In $x^2 y$, the constant factor $x^2 = 9$ stays. The term $y^2$ gives $2 \\cdot 5 = 10$. Together, this is $19$."
     },
     {
       "id": "step.wrong-way",
       "type": "mcq",
-      "prompt": "The gradient of a loss is $[-3, 2]$. A program changes the weights by a small move. Which move makes the loss larger?",
+      "prompt": "The picture shows the gradient of a loss, $[-3, 2]$. With which of these small moves does the loss grow?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "vector-plane",
+        "altText": "Two axes and the gradient as an arrow from the origin. It goes 3 steps to the left and 2 steps up.",
         "interactive": false,
-        "range": {
+        "x": {
           "min": -5,
           "max": 5
         },
-        "tick": 1,
-        "marks": []
+        "y": {
+          "min": -5,
+          "max": 5
+        },
+        "vectors": [
+          {
+            "x": -3,
+            "y": 2,
+            "label": "$\\nabla f$"
+          }
+        ]
       },
       "choices": [
         {
@@ -1202,9 +1139,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This goes exactly against the gradient, so the loss falls.",
-            "misconception": "You may have looked for the best move.",
-            "hint": "The question asks for the move that makes it worse."
+            "explanation": "The dot product with the gradient is $-0.9 - 0.4 = -1.3$, so the loss falls.",
+            "hint": "Which sign must the dot product have, so that the loss grows?"
           }
         },
         {
@@ -1227,9 +1163,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-3 \\cdot 0.5 + 2 \\cdot 0.6$ is $-0.3$: the loss falls.",
-            "misconception": "You may have thought that the largest move always wins.",
-            "hint": "Work out the dot product with the gradient."
+            "explanation": "The dot product with the gradient is $-1.5 + 1.2 = -0.3$, so the loss falls.",
+            "hint": "Calculate the dot product with the gradient for the other moves too."
           }
         },
         {
@@ -1242,9 +1177,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-0.3 + 0.2$ is $-0.1$: the loss falls a little.",
-            "misconception": "You may have thought that equal steps cancel each other.",
-            "hint": "Both weights count. Work out the dot product."
+            "explanation": "The dot product with the gradient is $-0.3 + 0.2 = -0.1$, so the loss falls a little.",
+            "hint": "Calculate the dot product with the gradient for the other moves too."
           }
         }
       ],
@@ -1294,32 +1228,20 @@
           }
         }
       },
-      "whyCorrect": "The dot product with the gradient is $-0.3 + 0.8 = 0.5$. It is above zero, so the loss grows. The other three are below zero."
+      "whyCorrect": "The dot product with the gradient is $-0.3 + 0.8 = 0.5$. It is positive, so the loss grows. For the other three moves, it is negative."
     },
     {
       "id": "step.paper",
       "type": "mcq",
-      "prompt": "A paper says: “At this place $\\nabla f = [0, 0]$.” Here $f$ is a loss with two weights. What follows?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A paper says: “At this point, $\\nabla f = [0, 0]$.” Here $f$ is a loss with two weights. What does this tell you?",
       "choices": [
         {
           "id": "loss-zero",
-          "label": "The loss is $0$, so the model is perfect.",
+          "label": "The loss is $0$, so the model makes no errors.",
           "correct": false,
           "feedback": {
-            "explanation": "The slopes are $0$, not the loss.",
-            "misconception": "You may have mixed up how high and how steep.",
-            "hint": "Can a valley lie high up?"
+            "explanation": "The slopes are $0$, but the loss itself can be any number.",
+            "hint": "What does each entry of the gradient say?"
           }
         },
         {
@@ -1327,9 +1249,8 @@
           "label": "Both weights are $0$.",
           "correct": false,
           "feedback": {
-            "explanation": "The gradient holds slopes, not weights.",
-            "misconception": "You may have read the list as the list of weights.",
-            "hint": "What stands in the entries of a gradient?"
+            "explanation": "The entries of the gradient are slopes, not weights.",
+            "hint": "What does each entry of the gradient say?"
           }
         },
         {
@@ -1337,9 +1258,8 @@
           "label": "No other weights give a smaller loss.",
           "correct": false,
           "feedback": {
-            "explanation": "There may be a deeper valley, or this may be a saddle.",
-            "misconception": "You may have thought that a zero gradient always means the lowest place.",
-            "hint": "Which kinds of places have a zero gradient?"
+            "explanation": "This can also be a saddle point or a maximum, or there can be a deeper valley.",
+            "hint": "At which kinds of points is the gradient zero?"
           }
         },
         {
@@ -1352,22 +1272,39 @@
         "kind": "conceptual",
         "rationale": "The question asks what a zero gradient says and what it does not say."
       },
-      "whyCorrect": "All slopes are $0$, so the loss is flat right here. It may be a valley, a top or a saddle."
+      "whyCorrect": "Both slopes are $0$, so the loss is flat at this point. It can be a minimum, a maximum or a saddle point."
     },
     {
       "id": "step.back",
       "type": "fill-number",
-      "prompt": "A network works out $a = w_1 x$, then $z = w_2 a$, and the loss $f$. Here $x = 4$, $w_1 = 0.5$ and $w_2 = -3$. On the way back, $\\frac{\\partial f}{\\partial z}$ is $2$. What is $\\frac{\\partial f}{\\partial w_1}$?",
+      "prompt": "A network calculates $a = w_1 x$, then $z = w_2 a$, and then the loss $f$. Here $x = 4$, $w_1 = 0.5$ and $w_2 = -3$. In the backward pass, $\\frac{\\partial f}{\\partial z}$ is $2$. What is $\\frac{\\partial f}{\\partial w_1}$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "kind": "neural-network",
+        "altText": "Three circles in a row, joined by lines. The input 4 goes to a with the weight 0.5, and a goes to z with the weight minus 3.",
         "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
+        "layers": [
+          [
+            "4"
+          ],
+          [
+            "$a$"
+          ],
+          [
+            "$z$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              0.5
+            ]
+          ],
+          [
+            [
+              -3
+            ]
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -1382,9 +1319,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the slope for $w_2$.",
-            "misconception": "You may have stopped in the second layer.",
-            "hint": "The change of $w_1$ goes through both layers."
+            "explanation": "$4$ is the slope for $w_2$, $2 \\cdot a = 2 \\cdot 2$.",
+            "hint": "First find the slope for $a$."
           }
         },
         {
@@ -1394,8 +1330,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is the slope for $a$.",
-            "misconception": "You may have stopped one step too early.",
+            "explanation": "$-6$ is the slope for $a$, $2 \\cdot (-3)$.",
             "hint": "What is $w_1$ multiplied by?"
           }
         },
@@ -1406,9 +1341,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $2 \\cdot 4$.",
-            "misconception": "You may have skipped the second layer.",
-            "hint": "What does the second layer do with a change of $a$?"
+            "explanation": "$8$ is $2 \\cdot 4$. The slope of layer $2$ is missing.",
+            "hint": "What is the slope of $z = w_2 a$ when $a$ changes?"
           }
         },
         {
@@ -1418,16 +1352,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-3$ is $2 \\cdot (-3) \\cdot 0.5$.",
-            "misconception": "You may have multiplied by the weight $w_1$ itself.",
-            "hint": "The weight changes. What is it multiplied by?"
+            "explanation": "If you multiply by the weight $w_1$ itself, you get $-6 \\cdot 0.5 = -3$.",
+            "hint": "Which factor of $a = w_1 x$ stays constant when $w_1$ changes?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for $w_1$.",
-        "misconception": "Walk back through the second layer, then through the first one.",
-        "hint": "Multiply $2$ by $w_2$, then by $x$."
+        "explanation": "This is not the slope of the loss for $w_1$.",
+        "hint": "First go back through layer $2$ to find the slope for $a$."
       },
       "check": {
         "kind": "numeric",
@@ -1457,7 +1389,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Back through the second layer: $2 \\cdot (-3) = -6$. In the first layer, $w_1$ is multiplied by $x$: $-6 \\cdot 4 = -24$."
+      "whyCorrect": "Back through layer $2$, multiply by $w_2$: the slope for $a$ is $2 \\cdot (-3) = -6$. In layer $1$, multiply by the input: the slope for $w_1$ is $-6 \\cdot 4 = -24$."
     }
   ]
 }

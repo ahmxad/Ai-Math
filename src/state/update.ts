@@ -33,8 +33,11 @@ export async function keepApp(): Promise<void> {
     waiting = registration.waiting;
     setReady(waiting !== null && serviceWorker.controller !== null);
   };
+  const watch = () => registration.installing?.addEventListener('statechange', look);
   look();
-  registration.addEventListener('updatefound', () => registration.installing?.addEventListener('statechange', look));
+  // The browser may have found a new version before this page began to listen.
+  watch();
+  registration.addEventListener('updatefound', watch);
   // An installed app can stay open for days.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') registration.update().catch(() => {});

@@ -23,7 +23,7 @@ test('formulas are read the way a teacher reads them', () => {
     ['f(g(3))', 'f of, open bracket, g of 3, close bracket'],
     ['a(b + c)', 'a, open bracket, b plus c, close bracket'],
     ['(3, -2)', 'the point 3, negative 2'],
-    ['\\max(0, wx + b)', 'the larger of 0 and w x plus b'],
+    ['\\max(0, wx + b)', 'the maximum of, open bracket, 0, w x plus b, close bracket'],
     ['\\lvert -3 \\rvert = 3', 'the absolute value of negative 3 equals 3'],
     ['\\frac{\\Delta y}{\\Delta x}', 'the change in y over the change in x'],
     ['\\log_2 8 = 3', 'log base 2 of 8 equals 3'],
@@ -33,10 +33,11 @@ test('formulas are read the way a teacher reads them', () => {
     ['e^{-1}', 'e to the power of negative 1'],
     ['\\sum_{i=1}^{3} x_i', 'the sum from i equals 1 to 3 of x sub i'],
     ['\\sum_i w_i x_i', 'the sum over i of w sub i x sub i'],
+    ['\\sum_{i \\notin S} x_i', 'the sum over i not in S of x sub i'],
     ['u \\cdot v = -2', 'u dot v equals negative 2'],
     ['u_1 \\cdot v_1', 'u sub 1 times v sub 1'],
     ['2 \\cdot v', '2 times v'],
-    ['\\lVert v \\rVert = 5', 'the length of v equals 5'],
+    ['\\lVert v \\rVert = 5', 'the norm of v equals 5'],
     ['\\operatorname{softmax}\\left(\\frac{s}{T}\\right) V', 'softmax of, open bracket, s over T, close bracket V'],
     ['Q = XW^Q', 'Q equals X W Q'],
     ['e^{-\\infty}', 'e to the power of negative infinity'],
@@ -58,10 +59,20 @@ test('formulas are read the way a teacher reads them', () => {
     ['P_{\\Phi}(y_t \\mid x, y_{<t})', 'P sub Phi of y sub t given x and y before t'],
     ['-\\log p(x)', 'negative log of p of x'],
     ['\\prod_{i=1}^{n} p(x_i)', 'the product from i equals 1 to n of p of x sub i'],
-    ['x \\sim p', 'x is drawn from p'],
+    ['x \\sim p', 'x is sampled from p'],
     ['\\mu - 2', 'mu minus 2'],
     ['\\sigma^2 = 4', 'sigma squared equals 4'],
-    ['\\frac{x - \\mu}{\\sigma}', 'x minus mu over sigma'],
+    // Without the brackets, these would sound like false sentences.
+    ['\\frac{x - \\mu}{\\sigma}', 'open bracket x minus mu close bracket over sigma'],
+    ['\\frac{4 + 1}{2} = 2.5', 'open bracket 4 plus 1 close bracket over 2 equals 2.5'],
+    ['\\frac{4}{4 + 1}', '4 over open bracket 4 plus 1 close bracket'],
+    ['\\frac{24}{5 \\cdot 5}', '24 over open bracket 5 times 5 close bracket'],
+    ['\\frac{\\sqrt{x + 1}}{2}', 'the square root of open bracket x plus 1 close bracket over 2'],
+    ['x^{n - 1}', 'x to the power of open bracket n minus 1 close bracket'],
+    ['2^{3 \\cdot 4}', '2 to the power of open bracket 3 times 4 close bracket'],
+    ['(-3)^2', 'open bracket, negative 3, close bracket squared'],
+    ['-3^2', 'negative 3 squared'],
+    ['4 \\cdot (-3)', '4 times negative 3'],
     ['\\hat{y} = 9', 'y hat equals 9'],
     ['w \\leftarrow w - \\eta \\cdot L\'(w)', 'w becomes w minus eta times L prime of w'],
     ['f_\\theta(x)', 'f sub theta of x'],
@@ -72,9 +83,9 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\operatorname{softmax}(s / T)', 'softmax of, open bracket, s over T, close bracket'],
     ['H(y, p)', 'H of y and p'],
     ['\\mathbb{E}[x] = 3', 'the expected value of x equals 3'],
-    ['\\mathbb{E}_{x \\sim p}[f(x)]', 'the expected value, where x is drawn from p, of f of x'],
+    ['\\mathbb{E}_{x \\sim p}[f(x)]', 'the expected value, where x is sampled from p, of f of x'],
     ['P(x_i \\mid x_1, \\dots, x_{i-1})', 'P of x sub i given x sub 1, and so on, x sub open bracket i minus 1 close bracket'],
-    ['x \\sim \\mathcal{N}(0, 1)', 'x is drawn from the normal distribution with mean 0 and variance 1'],
+    ['x \\sim \\mathcal{N}(0, 1)', 'x is sampled from the normal distribution with mean 0 and variance 1'],
     ['\\mathcal{N}(\\mu, \\sigma^2)', 'the normal distribution with mean mu and variance sigma squared'],
     ["f'(x) = 2x", 'f prime of x equals 2 x'],
     ["f'(g(x)) \\cdot g'(x)", 'f prime of, open bracket, g of x, close bracket times g prime of x'],
@@ -83,15 +94,18 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\nabla f = [4, 3]', 'the gradient of f equals the vector 4, 3'],
     ['\\nabla_\\theta L(\\theta)', 'the gradient, for theta, of L of theta'],
     ['\\lVert v \\rVert_2^2', 'the squared 2 norm of v'],
-    ['\\lVert v \\rVert^2', 'the squared length of v'],
+    ['\\lVert v \\rVert^2', 'the squared norm of v'],
     ['\\lvert S \\rvert = 3', 'the size of S equals 3'],
     ['x^{(3)}_2', 'x number 3 sub 2'],
     ['\\mathbf{x} \\cdot \\mathbf{1}', 'bold x dot bold 1'],
+    // Only the capital letter says that it is a matrix.
+    ['\\mathbf{h} = \\mathbf{W} \\mathbf{x}', 'bold h equals bold capital W bold x'],
     ['\\sim 100', 'about 100'],
     ['\\sqrt{2} \\approx 1.4, \\quad \\sim 100', 'the square root of 2 is about 1.4, about 100'],
     ['3 \\times ?', '3 by ?'],
     ['f(a, \\sqrt{1 - a} \\, b, t)', 'f of a and the square root of open bracket 1 minus a close bracket b, t'],
-    ['\\sqrt{a + b}', 'the square root of a plus b'],
+    ['\\sqrt{a + b}', 'the square root of open bracket a plus b close bracket'],
+    ['\\sqrt{9 + 16} = 5', 'the square root of open bracket 9 plus 16 close bracket equals 5'],
     ['\\sqrt{x_1} \\, \\mathbf{x}', 'the square root of open bracket x sub 1 close bracket bold x'],
     ['\\sqrt{x_1} + 2', 'the square root of open bracket x sub 1 close bracket plus 2'],
     ['\\sqrt{x_1} = 2', 'the square root of x sub 1 equals 2'],
@@ -103,6 +117,9 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\theta^* = \\argmin_\\theta L(\\theta)', 'theta star equals the arg min, over theta, of L of theta'],
     ['\\hat{m}_t \\coloneqq \\bar{\\alpha}_t', 'm hat sub t is defined as alpha bar sub t'],
     ['D_{\\mathrm{KL}}(p \\,\\|\\, q)', 'the K L divergence of p and q'],
+    ['\\int p(x) \\cdot x^2 \\, dx', 'the integral of p of x times x squared d x'],
+    ['\\mathcal{N}(\\mathbf{x}; \\boldsymbol{\\mu}, \\sigma^2 \\mathbf{I})', 'the normal distribution of bold x, with mean bold mu and variance sigma squared bold capital I'],
+    ['\\{(x^{(i)}, y^{(i)})\\}_{i=1}^{n}', 'the set of the pair x number i, y number i, for i equals 1 to n'],
     ['\\operatorname{softmax}(QK^T)', 'softmax of, open bracket, Q K transposed, close bracket'],
     ['\\min(d, k)', 'the smaller of d and k'],
     [
@@ -111,7 +128,7 @@ test('formulas are read the way a teacher reads them', () => {
     ],
     [
       '\\mathbb{E}_{t, \\mathbf{x}_0}[\\lVert \\boldsymbol{\\epsilon} - \\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_0, t) \\rVert^2]',
-      'the expected value over t, bold x sub 0, of the squared length of, open bracket, bold epsilon minus bold epsilon sub theta of bold x sub 0 and t, close bracket',
+      'the expected value over t, bold x sub 0, of the squared norm of, open bracket, bold epsilon minus bold epsilon sub theta of bold x sub 0 and t, close bracket',
     ],
   ];
   for (const [latex, spoken] of cases) expect(speak(latex)).toBe(spoken);
@@ -119,11 +136,25 @@ test('formulas are read the way a teacher reads them', () => {
 
 test('text with formulas becomes one sentence', () => {
   expect(speakText('At $-2$, because $\\frac{1}{2}$')).toBe('At negative 2, because one half');
+  expect(speakText('A **matrix** has the size $2$')).toBe('A matrix has the size 2');
 });
 
 test('waves, and the formula for the places in a text, are read in words', () => {
   expect(speak('\\sin(0) = 0, \\quad \\cos(0) = 1')).toBe('the sine of 0 equals 0, the cosine of 0 equals 1');
   expect(speak('\\text{PE}_{(\\text{pos}, 2i)} = \\sin(\\text{pos} / 100)')).toBe('PE sub the pair pos, 2 i equals the sine of pos over 100');
+});
+
+test('a listener hears where an absolute value, a maximum and a logarithm end', () => {
+  expect(speak('\\lvert -4 + 1 \\rvert = 5')).toBe('the absolute value of open bracket negative 4 plus 1 close bracket equals 5');
+  expect(speak('\\lvert -4 \\rvert + 1 = 5')).toBe('the absolute value of negative 4 plus 1 equals 5');
+  expect(speak('\\max(0, x + 1)')).toBe('the maximum of, open bracket, 0, x plus 1, close bracket');
+  expect(speak('\\max(0, x) + 1')).toBe('the maximum of 0 and x plus 1');
+  expect(speak('\\sin(x + 6.28)')).toBe('the sine of, open bracket, x plus 6.28, close bracket');
+  expect(speak('p(1 - p)')).toBe('p, open bracket, 1 minus p, close bracket');
+  expect(speak('p(x)')).toBe('p of x');
+  expect(speak('q(x)')).toBe('q of x');
+  expect(speak('\\log_2 \\frac{8}{2}')).toBe('log base 2 of open bracket 8 over 2 close bracket');
+  expect(speak('\\log \\frac{1}{2}')).toBe('log of one half');
 });
 
 test('a command without a spoken form is reported, not guessed', () => {

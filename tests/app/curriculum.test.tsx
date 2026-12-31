@@ -30,7 +30,7 @@ function problems(step: LessonStep): string[] {
   );
   flush();
   if (!root.querySelector('h1')?.textContent) found.push('nothing is shown');
-  if (!root.querySelector('[role=img]')) found.push('there is no picture');
+  if (step.visual && !root.querySelector('[role=img]')) found.push('there is no picture');
   if (root.querySelector('[title^=ParseError]')) found.push('a formula cannot be drawn');
   if (/NaN|undefined|Infinity/.test(root.innerHTML)) found.push('a value is missing in the picture');
   dispose();

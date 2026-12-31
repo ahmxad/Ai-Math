@@ -9,6 +9,7 @@ import { Matrices, Vectors } from '../components/lab/planes.tsx';
 import { Attention, Softmax, Transformer } from '../components/lab/words.tsx';
 import { RichText } from '../components/RichText.tsx';
 import { Title } from '../components/Title.tsx';
+import { focusTitle } from '../services/focus.ts';
 import { savedGraphics } from '../services/graphics.ts';
 import { firstValues, GROUPS, INSTRUMENTS, sentenceOf, textOf, withText, type Instrument, type InstrumentId, type Part } from '../services/lab.ts';
 import { links } from '../services/links.ts';
@@ -325,11 +326,8 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
   };
 
   let picture!: HTMLDivElement;
-  let heading!: HTMLHeadingElement;
-  // The button to the next instrument disappeared with the page before.
-  onSettled(() => {
-    if (from) heading.focus();
-  });
+  let head!: HTMLElement;
+  onSettled(() => focusTitle(head));
   onSettled(() => {
     const measure = () => picture.clientWidth > 0 && setRoom({ width: picture.clientWidth, height: picture.clientHeight });
     measure();
@@ -350,11 +348,11 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
       onPointerCancel={release}
     >
       <Title page={`Lab: ${props.instrument.name}`} />
-      <header class="lab-head">
+      <header ref={head} class="lab-head">
         <a href={links.lab} class="icon-button" aria-label="Back to Lab">
           <Icon name="back" />
         </a>
-        <h1 ref={element => (heading = element)} tabindex="-1" class="flex-1 text-xl font-semibold">
+        <h1 class="flex-1 text-xl font-semibold">
           {props.instrument.name}
         </h1>
         <nav aria-label="Instrument" class="flex">
@@ -402,7 +400,7 @@ function OneInstrument(props: { readonly instrument: Instrument }) {
               <For each={props.instrument.names}>
                 {own => (
                   <li>
-                    <button type="button" aria-pressed={part() === own.id ? 'true' : 'false'} onClick={() => explain(own.id)}>
+                    <button type="button" aria-pressed={part() === own.id ? 'true' : 'false'} onClick={() => explain(own.id)} onFocus={event => event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })}>
                       <Look look={own.look} />
                       {own.name}
                     </button>

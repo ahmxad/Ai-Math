@@ -3,8 +3,8 @@
   "unitId": "unit.vectors",
   "nodeId": "node.rows-meet-columns",
   "metadata": {
-    "title": "Rows meet columns",
-    "summary": "Every row of the first table meets every column of the second.",
+    "title": "Matrix multiplication",
+    "summary": "Each entry of the product is the dot product of a row and a column.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "objective.rows-meet-columns-1",
-      "statement": "Work out one entry of a matrix product"
+      "statement": "Calculate one entry of a matrix product"
     },
     {
       "id": "objective.rows-meet-columns-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "objective.rows-meet-columns-3",
-      "statement": "Say why a program puts many inputs into one matrix"
+      "statement": "Calculate the results for many inputs with one matrix product"
     }
   ],
   "introducesSymbolId": null,
@@ -38,8 +38,8 @@
   "aiApplications": [
     {
       "title": "Many inputs at once",
-      "explanation": "In training, programs mostly do not send one example after the other through a layer. They put many into one matrix, called a batch. Graphics cards are built for such products.",
-      "example": "With $32$ examples in a batch, one product gives the results for all $32$."
+      "explanation": "In training, a program usually does not send one example after the other through a layer. It puts many examples into one matrix, because graphics cards are built to calculate such products quickly.",
+      "example": "With $32$ examples in one matrix, a single matrix product gives the results for all $32$."
     }
   ],
   "bookSectionIds": [
@@ -49,14 +49,14 @@
     {
       "id": "step.two-shops",
       "type": "story",
-      "prompt": "Two shops, two lists of prices",
+      "prompt": "Two shopping lists, two shops",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix with the rows 2, 3 and 1, 5, times a matrix with the columns 4, 1 and 3, 2. The result has the rows 11, 12 and 9, 13. Row 1 and column 1 are marked.",
         "interactive": true,
         "matrices": [
           {
-            "label": "people",
+            "label": "shopping lists",
             "rows": [
               [
                 2,
@@ -89,15 +89,15 @@
         }
       },
       "body": [
-        "Two people compare two shops. Each row is a shopping list. Each column holds the prices of one shop: first bread, then apples.",
-        "Every list meets every shop. So there are four bills, and they form a table again.",
-        "Choose a row and a column, and see which bill they make."
+        "Each row of the first matrix is a shopping list: bread first, then apples. Each column of the second matrix holds the prices in one shop, in the same order.",
+        "In the first shop, the first list costs $2 \\cdot 4 + 3 \\cdot 1 = 11$, the dot product of a row and a column.",
+        "Choose other rows and columns. The four totals form a matrix again."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "Matrix times matrix",
+      "prompt": "The matrix product",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix A with the rows 1, 2 and 3, 0, times a matrix B with the rows 4, 1 and 2, 5. The result has the rows 8, 11 and 12, 3. Row 1 and column 2 are marked.",
@@ -137,16 +137,15 @@
         }
       },
       "body": [
-        "Take a row of the first matrix and a column of the second one. Their dot product is one entry of the result.",
-        "Its place is where both meet: row $1$ and column $2$ give the entry in row $1$, column $2$. Here $1 \\cdot 1 + 2 \\cdot 5$ is $11$.",
-        "We write $AB$, without a sign between the letters. Read it aloud: A B."
-      ],
-      "latex": "AB = \\begin{bmatrix} 1 & 2 \\\\ 3 & 0 \\end{bmatrix}\\begin{bmatrix} 4 & 1 \\\\ 2 & 5 \\end{bmatrix} = \\begin{bmatrix} 8 & 11 \\\\ 12 & 3 \\end{bmatrix}"
+        "The dot product of a row of $A$ and a column of $B$ is one entry of the result. Row $1$ and column $2$ give the entry in row $1$, column $2$: $1 \\cdot 1 + 2 \\cdot 5 = 11$.",
+        "All these entries together are the **matrix product** $AB$. Read it aloud: A B.",
+        "A row of $A$ must have as many entries as a column of $B$."
+      ]
     },
     {
       "id": "step.one-entry",
       "type": "fill-number",
-      "prompt": "What stands in row $2$, column $1$ of $AB$?",
+      "prompt": "What is the entry in row $2$, column $1$ of $AB$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix A with the rows 4, 6 and 3, 2. A matrix B with the rows 7, 0 and minus 3, 4.",
@@ -193,9 +192,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$24$ stands in row $1$, column $2$.",
-            "misconception": "You may have mixed up the row and the column.",
-            "hint": "Take row $2$ of $A$ and column $1$ of $B$."
+            "explanation": "$24$ is the entry in row $1$, column $2$.",
+            "hint": "The row comes first. Which numbers are in row $2$ of $A$?"
           }
         },
         {
@@ -205,8 +203,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$27$ is $21 + 6$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-3$, you get $21 + 6 = 27$.",
             "hint": "What is $2 \\cdot (-3)$?"
           }
         },
@@ -217,16 +214,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$21$ is only the first product, or row $2$ met row $1$.",
-            "misconception": "You may have stopped too early, or gone across in $B$.",
-            "hint": "Go down in $B$: column $1$ is $7$, $-3$."
+            "explanation": "$21$ is only the first product, $3 \\cdot 7$.",
+            "hint": "Column $1$ of $B$ goes down. Which two numbers does it hold?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This entry stands at another place, or a product is missing.",
-        "misconception": "One row of $A$, one column of $B$.",
-        "hint": "Row $2$ of $A$ is $3$, $2$. Column $1$ of $B$ is $7$, $-3$."
+        "explanation": "This is not the dot product of row $2$ of $A$ and column $1$ of $B$.",
+        "hint": "Multiply $3, 2$ and $7, -3$ in pairs, and add."
       },
       "check": {
         "kind": "numeric",
@@ -271,12 +266,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "Row $2$ of $A$ meets column $1$ of $B$: $21 - 6$ is $15$."
+      "whyCorrect": "Row $2$ of $A$ is $3, 2$, and column $1$ of $B$ is $7, -3$. So the entry is $3 \\cdot 7 + 2 \\cdot (-3) = 21 - 6 = 15$."
     },
     {
       "id": "step.all-four",
       "type": "story",
-      "prompt": "All entries, one after the other",
+      "prompt": "Calculating row by row",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix A with the rows 1, 2 and 3, 0, times a matrix B with the rows 4, 1 and 2, 5. The result has the rows 8, 11 and 12, 3. Row 1 and column 1 are marked.",
@@ -316,8 +311,8 @@
         }
       },
       "body": [
-        "Start with row $1$. Let it meet column $1$, then column $2$. This gives the first row of the result.",
-        "Then take row $2$ and do the same. Nothing else happens in a matrix product, however large it is."
+        "Take row $1$ of $A$ first. Combine it with column $1$ and then with column $2$ of $B$. This gives $8$ and $11$, the first row of the result.",
+        "Row $2$ of $A$ gives the second row in the same way: $12$ and $3$. Choose any entry and follow its calculation."
       ]
     },
     {
@@ -504,9 +499,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here only entries at the same place were multiplied.",
-            "misconception": "You may have worked as if this were a sum.",
-            "hint": "A row meets a column."
+            "explanation": "Here only entries in the same place were multiplied, such as $2 \\cdot 1 = 2$.",
+            "hint": "For the first entry, combine all of row $1$ of $A$ with all of column $1$ of $B$."
           }
         },
         {
@@ -655,9 +649,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is $BA$.",
-            "misconception": "You may have started with the rows of $B$.",
-            "hint": "The rows come from the first matrix, $A$."
+            "explanation": "This is $BA$. Its entries come from rows of $B$ and columns of $A$.",
+            "hint": "In $AB$, the rows come from $A$."
           }
         },
         {
@@ -952,8 +945,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The entry $-2$ was read as $2$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you read the entry $-2$ of $B$ as $2$, you get this matrix.",
             "hint": "What is $2 \\cdot 4 + 1 \\cdot (-2)$?"
           }
         }
@@ -1366,12 +1358,12 @@
           }
         }
       },
-      "whyCorrect": "Row $1$: $2 + 5$ is $7$, and $8 - 2$ is $6$. Row $2$: $0 + 15$ is $15$, and $0 - 6$ is $-6$."
+      "whyCorrect": "Row $1$ of $A$ gives $2 \\cdot 1 + 1 \\cdot 5 = 7$ and $2 \\cdot 4 + 1 \\cdot (-2) = 6$. Row $2$ gives $0 \\cdot 1 + 3 \\cdot 5 = 15$ and $0 \\cdot 4 + 3 \\cdot (-2) = -6$."
     },
     {
       "id": "step.letters",
       "type": "story",
-      "prompt": "One entry with letters",
+      "prompt": "The formula for one entry",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix A with the rows 1, 2 and 3, 0, times a matrix B with the rows 4, 1 and 2, 5. The result has the rows 8, 11 and 12, 3. Row 2 and column 1 are marked.",
@@ -1411,15 +1403,16 @@
         }
       },
       "body": [
-        "This formula stands in many papers. Row $i$ and column $j$ stay fixed. The third letter, $k$, walks along the row of $A$ and down the column of $B$.",
-        "For $i = 2$ and $j = 1$ it says $3 \\cdot 4 + 0 \\cdot 2 = 12$."
+        "Papers describe all entries of $AB$ with one formula. The subscripts say which entry it is: row $i$ of $A$ and column $j$ of $B$.",
+        "The index $k$ is the place in this row and in this column. For $k = 1$, multiply their first entries, and for $k = 2$ their second ones. For $i = 2$ and $j = 1$, this is $3 \\cdot 4 + 0 \\cdot 2 = 12$.",
+        "Say: A B, i j, is the sum over k of A i k times B k j."
       ],
       "latex": "(AB)_{ij} = \\sum_k a_{ik} b_{kj}"
     },
     {
       "id": "step.which-meet",
       "type": "mcq",
-      "prompt": "Which two lists do you need for the entry $(AB)_{31}$?",
+      "prompt": "What do you need to calculate the entry $(AB)_{31}$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "Two matrices. A has 3 rows and 2 columns. B has 2 rows and 3 columns.",
@@ -1470,9 +1463,8 @@
           "label": "Row $1$ of $A$ and column $3$ of $B$",
           "correct": false,
           "feedback": {
-            "explanation": "These two make the entry in row $1$, column $3$.",
-            "misconception": "You may have mixed up the two small numbers.",
-            "hint": "Which comes first, the row or the column?"
+            "explanation": "These two give the entry $(AB)_{13}$.",
+            "hint": "Does the first subscript name the row or the column?"
           }
         },
         {
@@ -1480,9 +1472,8 @@
           "label": "Row $3$ of $A$ and row $1$ of $B$",
           "correct": false,
           "feedback": {
-            "explanation": "Rows of $A$ meet columns of $B$.",
-            "misconception": "You may have gone across in both matrices.",
-            "hint": "In the second matrix you go down."
+            "explanation": "Here both are rows. An entry of $AB$ also needs a column.",
+            "hint": "Which of the two matrices gives the column?"
           }
         },
         {
@@ -1490,9 +1481,8 @@
           "label": "Column $3$ of $A$ and row $1$ of $B$",
           "correct": false,
           "feedback": {
-            "explanation": "$A$ has no column $3$.",
-            "misconception": "You may have mixed up rows and columns.",
-            "hint": "Which matrix gives the row?"
+            "explanation": "Here the row comes from $B$ and the column from $A$. It must be the other way round.",
+            "hint": "Which matrix does the first subscript belong to?"
           }
         }
       ],
@@ -1500,7 +1490,7 @@
         "kind": "conceptual",
         "rationale": "The question asks which row and column belong to a place. Nothing is calculated."
       },
-      "whyCorrect": "The first small number is the row of $A$, the second the column of $B$."
+      "whyCorrect": "The first subscript, $3$, is the row of $A$. The second one, $1$, is the column of $B$."
     },
     {
       "id": "step.batch",
@@ -1545,15 +1535,15 @@
         }
       },
       "body": [
-        "A layer turns one vector into another one. What if there are many input vectors? Put them next to each other, as the columns of one matrix. Here there are two.",
-        "Then one matrix product works out all the weighted sums. Column $2$ of the result belongs to input $2$.",
-        "Many programs put the inputs into rows instead. The idea is the same."
+        "A layer multiplies its weight matrix $W$ by an input vector. Many inputs can be the columns of one matrix. Here there are two.",
+        "One matrix product then gives all results, and its column $2$ belongs to input $2$. Graphics cards calculate one large product much faster than many small ones.",
+        "Many programs write the inputs as rows instead."
       ]
     },
     {
       "id": "step.batch-entry",
       "type": "fill-number",
-      "prompt": "The inputs are the columns of $X$. The results are the columns of $WX$. What is the second entry of the result for the third input?",
+      "prompt": "The columns of $X$ are three inputs, and the columns of $WX$ are their results. What is the second entry of the result for the third input?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix W with the rows 1, 0 and minus 3, 5. A matrix X with the columns 3, 1 and 0, 4 and 2, 3.",
@@ -1602,8 +1592,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$21$ is $6 + 15$.",
-            "misconception": "You may have overlooked the minus sign.",
+            "explanation": "If you overlook the minus sign of $-3$, you get $6 + 15 = 21$.",
             "hint": "What is $-3 \\cdot 2$?"
           }
         },
@@ -1614,9 +1603,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is the first entry for input $3$.",
-            "misconception": "You may have taken row $1$ of $W$.",
-            "hint": "The second entry comes from row $2$."
+            "explanation": "$2$ is the first entry of this result.",
+            "hint": "Which row of $W$ gives the second entry?"
           }
         },
         {
@@ -1626,16 +1614,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is the second entry for input $2$.",
-            "misconception": "You may have taken the middle column.",
-            "hint": "Input $3$ is the third column of $X$: $2$, $3$."
+            "explanation": "$20$ is the second entry for the second input.",
+            "hint": "Which column of $X$ is the third input?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not this entry.",
-        "misconception": "One row of $W$, one column of $X$.",
-        "hint": "Row $2$ of $W$ is $-3$, $5$. Column $3$ of $X$ is $2$, $3$."
+        "explanation": "This is not the dot product of a row of $W$ and a column of $X$ that you need.",
+        "hint": "Row $2$ of $W$ is $-3, 5$, and column $3$ of $X$ is $2, 3$."
       },
       "check": {
         "kind": "numeric",
@@ -1680,7 +1666,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Row $2$ of $W$ meets column $3$ of $X$: $-6 + 15$ is $9$."
+      "whyCorrect": "The second entry comes from row $2$ of $W$, and the third input is column $3$ of $X$. This gives $-3 \\cdot 2 + 5 \\cdot 3 = -6 + 15 = 9$."
     }
   ]
 }

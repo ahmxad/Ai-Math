@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.whole-formula",
   "metadata": {
-    "title": "The whole formula",
-    "summary": "You know all parts. Now read them together.",
+    "title": "The attention formula",
+    "summary": "One formula contains the whole calculation of attention, from the queries, keys and values to the result.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.whole-formula-1",
-      "statement": "Read the formula of attention aloud"
+      "statement": "Read the attention formula, and explain what each part does"
     },
     {
       "id": "objective.whole-formula-2",
-      "statement": "Say which part is worked out first"
+      "statement": "Put the parts of the calculation in the right order"
     },
     {
       "id": "objective.whole-formula-3",
-      "statement": "Follow one token through the whole formula"
+      "statement": "Calculate the result of attention for one query"
     }
   ],
   "introducesSymbolId": "symbol.attention",
@@ -47,9 +47,9 @@
   ],
   "aiApplications": [
     {
-      "title": "One line behind many models",
-      "explanation": "Models for text, pictures, speech and proteins use this formula. What changes is where the rows of the tables come from.",
-      "example": "For a picture, a row can stand for a small square of the picture instead of a token."
+      "title": "One formula in many models",
+      "explanation": "Many models for text, images, speech and proteins use this formula. What differs is what a row of the matrices belongs to.",
+      "example": "In a model for images, a row can belong to a small square of the image instead of a token."
     }
   ],
   "bookSectionIds": [
@@ -59,10 +59,10 @@
     {
       "id": "step.read",
       "type": "story",
-      "prompt": "A famous line",
+      "prompt": "All parts in one formula",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "altText": "The text is “Mia calls Tom”. Three matrices, with one row for each token. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
         "interactive": false,
         "texts": [
           [
@@ -78,8 +78,9 @@
         ]
       },
       "body": [
-        "This is the formula of attention. You have met every sign in it. Papers write $\\operatorname{Attention}(Q, K, V)$ for the whole.",
-        "Read it aloud: softmax of, Q times K transposed, over the root of d k. Then times V."
+        "The result of attention is the product of the attention weights and $V$. For the weights, divide the scores $QK^{\\top}$ by $\\sqrt{d_k}$ and take the softmax of each row. Written in one line, this is the attention formula.",
+        "Papers call it $\\operatorname{Attention}(Q, K, V)$.",
+        "Read it aloud: softmax of Q times K transposed over the root of d k, times V."
       ],
       "latex": "\\operatorname{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right) V"
     },
@@ -89,7 +90,7 @@
       "prompt": "From the inside to the outside",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. Q times K transposed, divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "altText": "The text is “Mia calls Tom”. Four matrices, with one row for each token. The scores, Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. The scores divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. The attention weights A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. The result Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
         "interactive": false,
         "texts": [
           [
@@ -107,36 +108,28 @@
         "unmasked": true
       },
       "body": [
-        "Read such a formula from the inside. There are four parts.",
-        "First compare: $QK^{\\top}$ gives the scores. Then divide by $\\sqrt{d_k}$. Softmax makes shares in every row. Then the shares mix the values $V$.",
-        "The picture shows the four tables, one after the other."
+        "Read the formula from the inside to the outside. Each part gives one matrix of the picture.",
+        "$QK^{\\top}$ compares every query with every key, which gives the scores. They are divided by $\\sqrt{d_k}$, which is $2$ here. Then softmax turns each row into attention weights, and these are multiplied by $V$. So each token gets its weighted sum of the values."
       ]
     },
     {
       "id": "step.sort",
       "type": "tap-build",
-      "prompt": "Build the calculation in the right order. Two pieces do not belong to it.",
+      "prompt": "Put the parts of the formula in the order of the calculation. Two parts do not belong to it.",
       "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
+        "kind": "equation",
+        "altText": "The attention formula: softmax of Q times K transposed over the root of d k, and all of this times V.",
         "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "q1",
-          "k1",
-          "v1"
+        "lines": [
+          {
+            "latex": "\\operatorname{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right) V"
+          }
         ]
       },
       "tokens": [
         {
           "id": "mix",
-          "label": "mix the values"
+          "label": "multiply by $V$"
         },
         {
           "id": "compare",
@@ -144,7 +137,7 @@
         },
         {
           "id": "shares",
-          "label": "make shares in every row"
+          "label": "softmax for each row"
         },
         {
           "id": "divide",
@@ -152,7 +145,7 @@
         },
         {
           "id": "columns",
-          "label": "make shares in every column"
+          "label": "softmax for each column"
         },
         {
           "id": "whole",
@@ -176,8 +169,7 @@
             "mix"
           ],
           "feedback": {
-            "explanation": "The formula has a root in the denominator.",
-            "misconception": "You may have divided by $d_k$ itself.",
+            "explanation": "Here the scores are divided by $d_k$ itself.",
             "hint": "What is the denominator in the formula?"
           }
         },
@@ -189,9 +181,8 @@
             "mix"
           ],
           "feedback": {
-            "explanation": "Each token that collects needs shares that make $1$.",
-            "misconception": "You may have mixed up rows and columns.",
-            "hint": "Which token does a row of scores belong to?"
+            "explanation": "With a softmax for each column, the weights of one token usually do not add up to $1$.",
+            "hint": "Are the scores of one token in a row or in a column?"
           }
         },
         {
@@ -202,9 +193,8 @@
             "mix"
           ],
           "feedback": {
-            "explanation": "Softmax needs the smaller scores.",
-            "misconception": "You may have divided the shares. Then they would not make $1$.",
-            "hint": "What must happen before softmax, so that it does not get too sharp?"
+            "explanation": "If you divide after softmax, the attention weights become smaller and no longer add up to $1$.",
+            "hint": "In the formula, what is inside the brackets of softmax?"
           }
         },
         {
@@ -215,93 +205,56 @@
             "shares"
           ],
           "feedback": {
-            "explanation": "The values are mixed by the shares.",
-            "misconception": "You may have used the raw scores for the mix.",
-            "hint": "What do the scores become before they mix anything?"
+            "explanation": "Here the scores are multiplied by $V$ before they are attention weights.",
+            "hint": "In the formula, what is on the left of $V$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The order does not work yet.",
-        "misconception": "The inside of the brackets comes first.",
-        "hint": "Look at the formula. What stands deepest inside?"
+        "explanation": "This is not the order of the calculation.",
+        "hint": "Start with the innermost part of the formula. What is in the numerator?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The order follows from the brackets of the formula. Nothing is calculated."
       },
-      "whyCorrect": "First the scores, then the root, then softmax, and at the end $V$."
+      "whyCorrect": "The innermost part is $QK^{\\top}$, so the scores come first. Then follow the division by $\\sqrt{d_k}$, softmax for each row, and the product with $V$."
     },
     {
       "id": "step.one-token",
       "type": "story",
-      "prompt": "One token all the way",
+      "prompt": "The whole calculation for “Tom”",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "Four lists for the token Tom. Scores: 0, 4, 0. Divided: 0, 2, 0. Shares, rounded: 0.11, 0.79, 0.11. Result, rounded: 1.57, 0.79.",
+        "kind": "mini-transformer",
+        "altText": "The text is “Mia calls Tom”. Four matrices, with one row for each token. The scores divided by the root of d k. Mia: 0, 2, 0. calls: 3, 0, 1. Tom: 0, 2, 0. The attention weights A, rounded. Mia: 0.11, 0.79, 0.11. calls: 0.84, 0.04, 0.11. Tom: 0.11, 0.79, 0.11. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79. Row Tom is marked in the scores, in A and in Z.",
         "interactive": false,
-        "matrices": [
-          {
-            "label": "scores",
-            "rows": [
-              [
-                0,
-                4,
-                0
-              ]
-            ]
-          },
-          {
-            "label": "divided",
-            "rows": [
-              [
-                0,
-                2,
-                0
-              ]
-            ]
-          },
-          {
-            "label": "shares",
-            "rows": [
-              [
-                0.11,
-                0.79,
-                0.11
-              ]
-            ]
-          },
-          {
-            "label": "result",
-            "rows": [
-              [
-                1.57,
-                0.79
-              ]
-            ]
-          }
-        ]
+        "texts": [
+          [
+            "Mia",
+            "calls",
+            "Tom"
+          ]
+        ],
+        "tables": [
+          "d1",
+          "a1",
+          "v1",
+          "z1"
+        ],
+        "unmasked": true,
+        "selected": {
+          "row": 3
+        }
       },
       "body": [
-        "Follow the row “Tom” in our model. The scores $0$, $4$, $0$ are halved to $0$, $2$, $0$.",
-        "Softmax gives about $0.11$, $0.79$, $0.11$. These shares mix the three values. The result is about $[1.57, 0.79]$."
+        "The scores of “Tom” are $0$, $4$ and $0$. Divided by $\\sqrt{4} = 2$, they are $0$, $2$ and $0$, and softmax gives about $0.11$, $0.79$ and $0.11$.",
+        "The weighted sum of the values is about $[1.57, 0.79]$. Almost all of it comes from “calls”."
       ]
     },
     {
       "id": "step.whole-way",
       "type": "fill-number",
-      "prompt": "Here $d_k = 4$. A query has the scores $0$ and $2 \\log 3$ with two keys. Their values are $[8]$ and $[4]$. What is the result?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "In another model, $d_k = 4$. A query has the scores $0$ and $2 \\log 3$ with two keys, and their values are $[8]$ and $[4]$. What is the result for this query?",
       "answer": {
         "op": "rat",
         "num": 5,
@@ -316,9 +269,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is the mean of the two values.",
-            "misconception": "You may have given both tokens the same share.",
-            "hint": "Different scores give different shares. What does softmax make of them?"
+            "explanation": "$6$ is the mean of the two values, as if both weights were $0.5$.",
+            "hint": "What are the two scores after the division?"
           }
         },
         {
@@ -328,9 +280,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is $0.75 \\cdot 8 + 0.25 \\cdot 4$.",
-            "misconception": "You may have exchanged the two shares.",
-            "hint": "Which token has the higher score?"
+            "explanation": "If you swap the two weights, you get $0.75 \\cdot 8 + 0.25 \\cdot 4 = 7$.",
+            "hint": "Which key has the higher score?"
           }
         },
         {
@@ -340,16 +291,14 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$4.4$ comes from the shares $0.1$ and $0.9$.",
-            "misconception": "You may have forgotten to divide by the root.",
+            "explanation": "If you do not divide the scores, the weights are $0.1$ and $0.9$, and you get $4.4$.",
             "hint": "What is $\\sqrt{d_k}$ here?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the result.",
-        "misconception": "Go from the inside of the formula to the outside.",
-        "hint": "Divide both scores by the root. Then softmax. Then mix the values."
+        "explanation": "This is not the result of attention for this query.",
+        "hint": "First divide both scores by $\\sqrt{d_k}$. What are they then?"
       },
       "check": {
         "kind": "numeric",
@@ -520,15 +469,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "Divided by $\\sqrt{4} = 2$, the scores are $0$ and $\\log 3$. The powers of $e$ are $1$ and $3$, so the shares are $0.25$ and $0.75$. $2 + 3$ is $5$."
+      "whyCorrect": "Divided by $\\sqrt{4} = 2$, the scores are $0$ and $\\log 3$. Their powers are $1$ and $3$, so the weights are $0.25$ and $0.75$. The result is $0.25 \\cdot 8 + 0.75 \\cdot 4 = 2 + 3 = 5$."
     },
     {
       "id": "step.first-wrong",
       "type": "spot-error",
-      "prompt": "Here $d_k = 4$, and one query meets two keys. Every row is calculated correctly. But not every row fits the formula. Which is the first row that does not fit?",
+      "prompt": "Someone calculated attention for one query and two keys, with $d_k = 4$. Every row is calculated correctly, but one does not follow the formula. Which one?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "The query 2, 0, 1, 1. Two keys, both 3, 5, 0, 2. Two values: 6 and 10.",
+        "altText": "The query is 2, 0, 1, 1. The matrix K has two rows, and both keys are 3, 5, 0, 2. The matrix V has two rows. Value 1 is 6, and value 2 is 10.",
         "interactive": false,
         "matrices": [
           {
@@ -557,6 +506,10 @@
                 0,
                 2
               ]
+            ],
+            "rowNames": [
+              "key 1",
+              "key 2"
             ]
           },
           {
@@ -568,6 +521,10 @@
               [
                 10
               ]
+            ],
+            "rowNames": [
+              "value 1",
+              "value 2"
             ]
           }
         ]
@@ -651,9 +608,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. It is the dot product of the query with a key.",
-            "misconception": "You may have expected the $5$ to count. It meets a $0$.",
-            "hint": "Which part of the formula comes next?"
+            "explanation": "This is the dot product of the query and a key, so it is a score, as in $QK^{\\top}$. Both keys give the same one.",
+            "hint": "What does the formula do with each score next?"
           }
         },
         {
@@ -757,9 +713,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row does what the formula says: softmax of the scores of both keys. Both are $2$ here.",
-            "misconception": "You may have thought that shares must differ.",
-            "hint": "Check the rows before it. Do they do what the formula says?"
+            "explanation": "This is softmax of the two numbers from the row before, which are both $2$.",
+            "hint": "What must happen to a score before softmax?"
           }
         },
         {
@@ -810,24 +765,23 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row is right. The shares mix the two values.",
-            "misconception": "You may have noticed that $8$ comes up twice. That is by chance.",
-            "hint": "Check the rows before it. Do they do what the formula says?"
+            "explanation": "Each attention weight is multiplied by its value, and the results are added, as in the formula.",
+            "hint": "Compare each row with one part of the formula, from the inside to the outside."
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "The formula divides by $\\sqrt{d_k}$, and $\\sqrt{4}$ is $2$. So $\\frac{8}{2} = 4$ goes into softmax. Here the shares stay equal, but with different scores the result would change."
+      "whyCorrect": "The formula divides by $\\sqrt{d_k} = \\sqrt{4} = 2$, so $\\frac{8}{2} = 4$ goes into softmax. Here the weights are $0.5$ and $0.5$ in both cases, because the two scores are equal. With different scores, the result would change."
     },
     {
       "id": "step.shapes",
       "type": "story",
-      "prompt": "The shapes fit together",
+      "prompt": "The shapes of all parts",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
+        "altText": "The text is “Mia calls Tom”. Three matrices, with one row for each token. The scores, Q times K transposed. Mia: 0, 4, 0. calls: 6, 0, 2. Tom: 0, 4, 0. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1. The result Z, rounded. Mia: 1.57, 0.79. calls: 0.08, 0.77. Tom: 1.57, 0.79.",
         "interactive": false,
         "texts": [
           [
@@ -837,35 +791,22 @@
           ]
         ],
         "tables": [
+          "s1",
+          "v1",
           "z1"
         ],
         "unmasked": true
       },
       "body": [
-        "With $3$ tokens, $Q$ is $3 \\times 4$ and $K^{\\top}$ is $4 \\times 3$. The scores are $3 \\times 3$.",
-        "Dividing and softmax keep this shape. Then $3 \\times 3$ meets $V$ with $3 \\times 2$, and the result is $3 \\times 2$."
+        "In our model, $Q$ is $3 \\times 4$ and $K^{\\top}$ is $4 \\times 3$, so the scores are $3 \\times 3$. The division and softmax keep this shape.",
+        "Multiplied by $V$, which is $3 \\times 2$, the weights give a $3 \\times 2$ result: one row for each query, and each row is as long as a value."
       ],
       "latex": "(3 \\times 4) \\cdot (4 \\times 3) \\cdot (3 \\times 2)"
     },
     {
       "id": "step.result-shape",
       "type": "mcq",
-      "prompt": "A text has $9$ tokens. $V$ is $9 \\times 32$, and $Q$ and $K$ are $9 \\times 64$. Which shape does the result of attention have?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "A text has $9$ tokens. $V$ has the shape $9 \\times 32$, and $Q$ and $K$ have the shape $9 \\times 64$. What is the shape of the result of attention?",
       "choices": [
         {
           "id": "queries",
@@ -921,9 +862,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the shape of $Q$.",
-            "misconception": "You may have thought that the result looks like the queries.",
-            "hint": "Which table stands last in the product?"
+            "explanation": "$9 \\times 64$ is the shape of $Q$ and $K$.",
+            "hint": "Which matrix is the last one in the formula?"
           }
         },
         {
@@ -980,9 +920,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is the shape of the scores.",
-            "misconception": "You may have stopped before the values.",
-            "hint": "What are the shares multiplied by?"
+            "explanation": "$9 \\times 9$ is the shape of the scores and of the attention weights.",
+            "hint": "What are the attention weights multiplied by?"
           }
         },
         {
@@ -1039,8 +978,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "These are the numbers of columns.",
-            "misconception": "You may have lost the tokens.",
+            "explanation": "$64$ and $32$ are the numbers of entries in a key and in a value.",
             "hint": "How many tokens get a result?"
           }
         },
@@ -1203,15 +1141,15 @@
           }
         }
       },
-      "whyCorrect": "The shares are $9 \\times 9$. Multiplied by $V$ with $9 \\times 32$, they give $9 \\times 32$: one row for each token."
+      "whyCorrect": "The attention weights are $9 \\times 9$. Multiplied by $V$, which is $9 \\times 32$, they give $9 \\times 32$: one row with $32$ entries for each token."
     },
     {
       "id": "step.self",
       "type": "story",
-      "prompt": "Attention to itself",
+      "prompt": "Self-attention",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "altText": "The text is “Mia calls Tom”. Four matrices, with one row for each token. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Q. Mia: 0, 2, 0, 0. calls: 2, 0, 0, minus 2. Tom: 0, 2, 0, 0. K. Mia: 2, 0, 0, minus 1. calls: 0, 2, 0, 0. Tom: 2, 0, 0, 1. V. Mia: 0, 1. calls: 2, 1. Tom: 0, minus 1.",
         "interactive": false,
         "texts": [
           [
@@ -1221,12 +1159,15 @@
           ]
         ],
         "tables": [
-          "x"
+          "x",
+          "q1",
+          "k1",
+          "v1"
         ]
       },
       "body": [
-        "In our model $Q$, $K$ and $V$ all come from the same text. This is called self-attention.",
-        "The first transformer was made for translation. There, the translation that is being written also asks the original text. Then $Q$ comes from one text, and $K$ and $V$ come from the other. The formula stays the same."
+        "In our model, $Q$, $K$ and $V$ all come from the same text. This is called self-attention.",
+        "The first transformer translated texts. There, each new token of the translation also looks at the original text: $Q$ comes from the translation, and $K$ and $V$ come from the original. The formula stays the same."
       ]
     }
   ]

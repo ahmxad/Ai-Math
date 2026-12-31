@@ -450,7 +450,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
     line: 'A tiny language model that predicts the next word',
     what: 'A tiny language model. It reads the words at the top, calculates downwards, and predicts the next word at the bottom.',
     task: 'Tap “Mia” at the top to change it to “Tom”. Which word does the model predict now?',
-    use: 'Chatbots are built in the same way, but with billions of trained numbers. The $146$ numbers here were chosen by hand.',
+    use: 'Chatbots are built in the same way, but with billions of trained numbers. The $146$ numbers here were found with a search.',
     hint: 'Tap a word at the bottom to add it, or a word at the top to change it.',
     names: [
       { id: 'plus', name: 'Filled square', text: 'A number above zero. The larger the square, the larger the number.', look: ['area', 'series-2'] },
@@ -459,7 +459,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       { id: 'head1', name: 'Left lines (blue)', text: 'How much a word collects from earlier words. Here a name looks for a verb, and a verb for a name.', look: ['line', 'tint'] },
       { id: 'head2', name: 'Right lines (violet)', text: 'Attention again, with other numbers. It can look elsewhere: here mostly at the first word.', look: ['line', 'series-4'] },
       { id: 'network', name: 'Network', text: 'A small neural network: it multiplies and adds the four numbers of one word, and gets four new ones.', look: ['area', 'edge'] },
-      { id: 'chance', name: 'Chances', text: 'The last word gives every possible next word a probability. The highest bar is the most likely next word.', look: ['area', 'ball'] },
+      { id: 'chance', name: 'Probabilities', text: 'The last word gives every possible next word a probability. The highest bar is the most likely next word.', look: ['area', 'ball'] },
     ],
     parts: [],
     state: { ...withText(['Mia', 'calls']), stage: 4 },
@@ -467,7 +467,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const text = textOf(values);
       const chances = chancesOf(text);
       return chances
-        ? `The text “${sentence(text)}” runs through numbers, attention and a network to the chances of the next word: ${chances.map((chance, index) => `${TOKENS[index] === '.' ? 'full stop' : TOKENS[index]} ${twoPlaces(chance)}`).join(', ')}.`
+        ? `The text “${sentence(text)}” runs through numbers, attention and a network to the probabilities of the next word: ${chances.map((chance, index) => `${TOKENS[index] === '.' ? 'full stop' : TOKENS[index]} ${twoPlaces(chance)}`).join(', ')}.`
         : `The text “${sentence(text)}”.`;
     },
     says: values => {
@@ -478,7 +478,7 @@ export const INSTRUMENTS: readonly [Instrument, ...Instrument[]] = [
       const stage = STAGES[Math.floor(values.stage ?? 4)];
       if (stage) return stage;
       const best = largest(chances);
-      return [`Most likely next word: ${TOKENS[best] === '.' ? 'full stop' : TOKENS[best]}`, `Its chance is ${aboutShare(chances[best]!)}. Tap it to add it.`];
+      return [`Most likely next word: ${TOKENS[best] === '.' ? 'full stop' : TOKENS[best]}`, `Its probability is ${aboutShare(chances[best]!)}. Tap it to add it.`];
     },
     play: { key: 'stage', pace: 1300, end: values => (chancesOf(textOf(values)) ? 4 : 0), after: moved => ('stage' in moved ? 4 : 'play') },
   },

@@ -3,8 +3,8 @@
   "unitId": "unit.change",
   "nodeId": "node.derivative",
   "metadata": {
-    "title": "A slope for every place",
-    "summary": "One function gives the slope of a curve everywhere.",
+    "title": "The derivative",
+    "summary": "The derivative of a function is a second function, which gives the slope of the first one at every point.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.derivative-1",
-      "statement": "Read $\\frac{dy}{dx}$"
+      "statement": "Read $\\frac{dy}{dx}$ and explain what it means"
     },
     {
       "id": "objective.derivative-2",
-      "statement": "Use $\\frac{dy}{dx} = 2x$ for the curve $y = x^2$"
+      "statement": "Calculate the slope of $y = x^2$ at any point with $\\frac{dy}{dx} = 2x$"
     },
     {
       "id": "objective.derivative-3",
-      "statement": "Say what the derivative of a line is"
+      "statement": "Give the derivative of a straight line"
     }
   ],
   "introducesSymbolId": "symbol.derivative",
@@ -42,8 +42,8 @@
   "aiApplications": [
     {
       "title": "The slope of the loss",
-      "explanation": "Training works out the derivative of the loss for every weight. It tells how the loss reacts when this weight changes a little.",
-      "example": "For the loss $w^2$ and the weight $0.6$, the slope is $1.2$."
+      "explanation": "Training calculates the derivative of the loss for every weight. It says how the loss reacts when this weight changes a little.",
+      "example": "If the loss is $w^2$ and the weight is $-1.5$, the slope of the loss is $2 \\cdot (-1.5) = -3$."
     }
   ],
   "bookSectionIds": [
@@ -121,10 +121,10 @@
     {
       "id": "step.move",
       "type": "story",
-      "prompt": "Every place has its slope",
+      "prompt": "A slope for every point",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "The valley curve with a ball at x = 1. The tangent there climbs 2 for one step to the right.",
+        "altText": "Two axes and the parabola y = x squared with a ball at (1, 1). From the ball, a dotted path goes 1 step to the right and 2 steps up, to the tangent.",
         "interactive": true,
         "expression": {
           "op": "pow",
@@ -141,8 +141,8 @@
         "variable": "x",
         "at": 1,
         "x": {
-          "min": -3,
-          "max": 3
+          "min": -4,
+          "max": 4
         },
         "y": {
           "min": -1,
@@ -150,21 +150,21 @@
         }
       },
       "body": [
-        "Move the ball. For each place $x$ the picture shows a slope.",
-        "So the slope is a function too: a place goes in, and a slope comes out. Do you see a pattern?"
+        "Move the ball, and read the slope below the picture. At $x = 1$ it is $2$, at $x = 2$ it is $4$, and at $x = -1$ it is $-2$.",
+        "Each input $x$ has exactly one slope, so the slope is a function too."
       ]
     },
     {
       "id": "step.pattern",
       "type": "story",
-      "prompt": "The slope is twice the place",
+      "prompt": "The slopes of $y = x^2$",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with two rows. The upper row has the places minus 1, 0, 1, 2 and 3. The lower row has the slopes minus 2, 0, 2, 4 and 6.",
+        "altText": "Two rows of numbers. The upper one has the values of x: minus 1, 0, 1, 2 and 3. The lower one has the slopes: minus 2, 0, 2, 4 and 6.",
         "interactive": false,
         "matrices": [
           {
-            "label": "place $x$",
+            "label": "$x$",
             "rows": [
               [
                 -1,
@@ -190,59 +190,41 @@
         ]
       },
       "body": [
-        "Compare the two rows for the curve $y = x^2$. The slope is always twice the place: $2x$.",
-        "Is this always true, or only for these five places?"
+        "The table shows the slope of $y = x^2$ for five values of $x$. Each slope is two times its $x$, so it is $2x$.",
+        "Five examples do not prove that this is true for every $x$. For this, we need the limit."
       ]
     },
     {
       "id": "step.reason",
       "type": "story",
-      "prompt": "Why it is true everywhere",
+      "prompt": "The slope at any point",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "A table with two rows. The upper row has the places minus 1, 0, 1, 2 and 3. The lower row has the slopes minus 2, 0, 2, 4 and 6.",
+        "kind": "equation",
+        "altText": "Two equations. The square of x plus h, minus x squared, equals two x h plus h squared. This divided by h equals two x plus h.",
         "interactive": false,
-        "matrices": [
+        "lines": [
           {
-            "label": "place $x$",
-            "rows": [
-              [
-                -1,
-                0,
-                1,
-                2,
-                3
-              ]
-            ]
+            "latex": "(x + h)^2 - x^2 = 2xh + h^2"
           },
           {
-            "label": "slope",
-            "rows": [
-              [
-                -2,
-                0,
-                2,
-                4,
-                6
-              ]
-            ]
+            "latex": "\\frac{2xh + h^2}{h} = 2x + h"
           }
         ]
       },
       "body": [
-        "Do the same as in the last lesson, but with the letter $x$ for the place. The second point lies $h$ further right.",
-        "The climb is $(x + h)^2 - x^2$. As before, $(x + h)^2$ is $x^2 + 2xh + h^2$: now each strip is $x \\cdot h$, and it comes twice. So $2xh + h^2$ is left. Divide by $h$: that is $2x + h$.",
-        "When $h$ shrinks, only $2x$ remains. So it is true for every $x$."
+        "Now the first point is at $x$, and the second one is $h$ further right. So $y$ changes by $(x + h)^2 - x^2$.",
+        "The square $(x + h)^2$ consists of $x^2$, two strips of $x \\cdot h$ and $h^2$. Without $x^2$, $2xh + h^2$ is left. Divided by $h$, this is $2x + h$.",
+        "When $h$ comes closer and closer to $0$, the slope comes closer and closer to $2x$."
       ],
       "latex": "\\lim_{h \\to 0} \\frac{(x + h)^2 - x^2}{h} = 2x"
     },
     {
       "id": "step.name",
       "type": "story",
-      "prompt": "It is called the derivative",
+      "prompt": "The derivative",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "The valley curve with a ball at x = 1. The tangent there climbs 2 for one step to the right.",
+        "altText": "Two axes and the parabola y = x squared with a ball at (1, 1). From the ball, a dotted path goes 1 step to the right and 2 steps up, to the tangent.",
         "interactive": false,
         "expression": {
           "op": "pow",
@@ -259,8 +241,8 @@
         "variable": "x",
         "at": 1,
         "x": {
-          "min": -3,
-          "max": 3
+          "min": -4,
+          "max": 4
         },
         "y": {
           "min": -1,
@@ -268,27 +250,16 @@
         }
       },
       "body": [
-        "The function that gives the slope at every place is called the derivative. Here $dy$ stands for a tiny climb, and $dx$ for the tiny step that goes with it.",
-        "It looks like climb divided by step, and that is the idea behind it. But it is one sign for the limit.",
-        "Read it aloud: d y, d x, equals two x."
+        "The function that gives the slope at every point is called the **derivative**. The derivative of $x^2$ is $2x$.",
+        "We write it as $\\frac{dy}{dx}$. This is a single sign for the limit, and its form shows where it comes from: a tiny change in $y$, divided by a tiny change in $x$.",
+        "Read the formula aloud: d y, d x, equals two x."
       ],
       "latex": "\\frac{dy}{dx} = 2x"
     },
     {
       "id": "step.at-minus-four",
       "type": "fill-number",
-      "prompt": "For the curve $y = x^2$, what is the slope at $x = -4$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 20 to 20, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -20,
-          "max": 20
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "What is the slope of the curve $y = x^2$ at $x = -4$?",
       "answer": {
         "op": "rat",
         "num": -8,
@@ -302,9 +273,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is the height at this place.",
-            "misconception": "You may have put $-4$ into $x^2$.",
-            "hint": "The slope has its own rule: $2x$."
+            "explanation": "$16$ is the height of the curve at $x = -4$, because $(-4)^2 = 16$.",
+            "hint": "What is the derivative of $x^2$?"
           }
         },
         {
@@ -314,9 +284,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Left of $0$ this curve falls.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "What is $2$ times a number below zero?"
+            "explanation": "$8$ is the slope at $x = 4$. At $x = -4$ the curve falls.",
+            "hint": "Substitute $-4$ for $x$ in $2x$. Which sign does the product have?"
           }
         },
         {
@@ -326,16 +295,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is $-4 + 2$.",
-            "misconception": "You may have added instead of multiplying.",
-            "hint": "$2x$ means $2 \\cdot x$."
+            "explanation": "If you add $2$ and $-4$, you get $-2$.",
+            "hint": "Which calculation does $2x$ mean?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at this place.",
-        "misconception": "The height and the slope come from two different rules.",
-        "hint": "Put $-4$ into $2x$."
+        "explanation": "This is not the slope at $x = -4$.",
+        "hint": "The derivative of $x^2$ is $2x$. Substitute $-4$ for $x$."
       },
       "check": {
         "kind": "derivative",
@@ -363,23 +330,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$\\frac{dy}{dx} = 2x$, and $2 \\cdot (-4)$ is $-8$. The curve falls steeply there."
+      "whyCorrect": "The derivative of $x^2$ is $2x$. For $x = -4$, this gives $2 \\cdot (-4) = -8$, so the curve falls steeply there."
     },
     {
       "id": "step.where-minus-five",
       "type": "fill-number",
-      "prompt": "At which place $x$ does the curve $y = x^2$ have the slope $-5$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Let $y = x^2$. At which $x$ is $\\frac{dy}{dx} = -5$?",
       "answer": {
         "op": "rat",
         "num": -5,
@@ -394,9 +350,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "At $-10$ the slope is $-20$.",
-            "misconception": "You may have put $-5$ in the place of $x$.",
-            "hint": "Here the slope is given. Which place belongs to it?"
+            "explanation": "$-10$ is the slope at $x = -5$. But $-5$ is the slope here, not $x$.",
+            "hint": "Which equation says that $2x$ has the value $-5$?"
           }
         },
         {
@@ -406,9 +361,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "At $2.5$ the slope is $5$: there the curve climbs.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "On which side of $0$ does this curve fall?"
+            "explanation": "At $x = 2.5$ the curve rises with the slope $5$.",
+            "hint": "On which side of the y-axis does the curve fall?"
           }
         },
         {
@@ -418,16 +372,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ is the height at $x = -5$.",
-            "misconception": "You may have used the rule for the height.",
-            "hint": "Which rule gives the slope?"
+            "explanation": "$25$ is the height of the curve at $x = -5$.",
+            "hint": "What is the derivative of $x^2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "The curve has another slope there.",
-        "misconception": "Now you go backwards: from the slope to the place.",
-        "hint": "Solve $2x = -5$."
+        "explanation": "At this $x$, the slope is not $-5$.",
+        "hint": "Solve the equation $2x = -5$."
       },
       "check": {
         "kind": "equation",
@@ -459,25 +411,16 @@
           }
         ]
       },
-      "whyCorrect": "The slope is $2x$. $2x = -5$ gives $x = -2.5$. There the tangent falls $5$ for one step."
+      "whyCorrect": "The slope is $2x$, so $2x = -5$. Divide both sides by $2$: $x = -2.5$. Check: $2 \\cdot (-2.5) = -5$."
     },
     {
       "id": "step.two-graphs",
       "type": "story",
-      "prompt": "The curve and its derivative",
+      "prompt": "The graph of the derivative",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two graphs. The valley curve falls until 0 and then climbs. The second graph is a straight line. It lies below the axis on the left of 0, crosses it at 0 and lies above it on the right.",
+        "altText": "Two axes, a parabola and a dashed straight line. The parabola falls to the origin and rises again. The line is its derivative, 2x. It is below the x-axis on the left, goes through the origin, and is above the x-axis on the right.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -3,
-          "max": 3
-        },
-        "y": {
-          "min": -6,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -509,22 +452,31 @@
                 }
               ]
             },
-            "label": "its slope, $2x$"
+            "label": "derivative, $2x$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 4
+        },
+        "y": {
+          "min": -4,
+          "max": 6
+        }
       },
       "body": [
-        "Draw the derivative as a graph of its own. Up means now: how steep.",
-        "Where the curve falls, the derivative lies below the axis. At the lowest place it is $0$. Where the curve climbs, it lies above the axis."
+        "The derivative is a function, so it has a graph of its own. Its height at $x$ is the slope of the parabola at the same $x$.",
+        "Where the parabola falls, the derivative is below the x-axis. At the lowest point of the parabola, it is $0$. Where the parabola rises, it is above the x-axis."
       ]
     },
     {
       "id": "step.flatter",
       "type": "mcq",
-      "prompt": "A curve climbs everywhere. But the further right you go, the flatter it gets. What is true for its derivative?",
+      "prompt": "This curve rises everywhere, but it becomes flatter to the right. What is true for its derivative?",
       "visual": {
         "kind": "function-graph",
-        "altText": "A curve that climbs from left to right, quickly at first and then more and more slowly.",
+        "altText": "Two axes and a curve that rises from left to right, quickly at first and then more and more slowly.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -561,17 +513,16 @@
       "choices": [
         {
           "id": "growing",
-          "label": "It is above zero and gets larger.",
+          "label": "It is above zero and becomes larger.",
           "correct": false,
           "feedback": {
-            "explanation": "The height gets larger, but the slope does not.",
-            "misconception": "You may have mixed up how high and how steep.",
-            "hint": "Which is steeper: the start of the curve or its end?"
+            "explanation": "The height becomes larger, but the slope does not.",
+            "hint": "Where is the curve steeper, on the left or on the right?"
           }
         },
         {
           "id": "right",
-          "label": "It is above zero and gets smaller.",
+          "label": "It is above zero and becomes smaller.",
           "correct": true
         },
         {
@@ -579,9 +530,8 @@
           "label": "It is below zero.",
           "correct": false,
           "feedback": {
-            "explanation": "Then the curve would fall.",
-            "misconception": "You may have thought that getting flatter means going down.",
-            "hint": "Does the height ever get smaller?"
+            "explanation": "If the derivative were below zero, the curve would fall.",
+            "hint": "Which sign does the slope of a rising curve have?"
           }
         },
         {
@@ -589,9 +539,8 @@
           "label": "It stays the same.",
           "correct": false,
           "feedback": {
-            "explanation": "Then the curve would be a straight line.",
-            "misconception": "You may have looked only at the direction: always up.",
-            "hint": "Is the climb for one step the same at the start and at the end?"
+            "explanation": "If the slope stayed the same, the graph would be a straight line.",
+            "hint": "Does the curve rise by the same amount with every step to the right?"
           }
         }
       ],
@@ -599,15 +548,15 @@
         "kind": "conceptual",
         "rationale": "The question asks how the shape of a curve and its derivative belong together. No numbers are given."
       },
-      "whyCorrect": "Climbing means a slope above zero. Getting flatter means that this slope gets smaller. The height still grows."
+      "whyCorrect": "The curve rises, so its slope is positive. It becomes flatter, so this slope becomes smaller, although the height still grows."
     },
     {
       "id": "step.lines",
       "type": "story",
-      "prompt": "Lines and level lines",
+      "prompt": "The derivative of a straight line",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two straight lines. One climbs 3 for each step and crosses the upright axis at 1. The other one is level at the height 5.",
+        "altText": "Two axes and two straight lines. The line y = 3x + 1 rises 3 steps with each step to the right and crosses the y-axis at the height 1. The line y = 5 is horizontal.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -657,25 +606,14 @@
         ]
       },
       "body": [
-        "A straight line is equally steep everywhere. So its derivative is one fixed number: for $y = 3x + 1$ it is $3$.",
-        "A level line does not climb at all. So for $y = 5$ the derivative is $0$."
+        "A straight line has the same slope everywhere. So the derivative of $y = 3x + 1$ is $3$, the coefficient of $x$.",
+        "A horizontal line neither rises nor falls. So the derivative of $y = 5$ is $0$."
       ]
     },
     {
       "id": "step.pairs",
       "type": "match-pairs",
       "prompt": "Match each function with its derivative.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
       "pairs": [
         {
           "id": "four",
@@ -761,95 +699,84 @@
           "leftPairId": "four",
           "rightPairId": "four-x",
           "feedback": {
-            "explanation": "$y = 4$ is a level line at the height $4$.",
-            "misconception": "You may have taken the height for the slope.",
-            "hint": "How much does a level line climb?"
+            "explanation": "$4$ is the height of the horizontal line $y = 4$, not its slope.",
+            "hint": "How much does this line rise with one step to the right?"
           }
         },
         {
           "leftPairId": "fall",
           "rightPairId": "four-x",
           "feedback": {
-            "explanation": "This line falls.",
-            "misconception": "You may have overlooked the minus in front of $4x$.",
-            "hint": "How much does $y$ change when $x$ grows by $1$?"
+            "explanation": "If you overlook the minus sign in $1 - 4x$, you get the slope $4$. But this line falls.",
+            "hint": "What is the coefficient of $x$?"
           }
         },
         {
           "leftPairId": "four-x",
           "rightPairId": "square",
           "feedback": {
-            "explanation": "$4x$ is a straight line. Its slope is the same everywhere.",
-            "misconception": "You may have thought that every derivative has an $x$ in it.",
-            "hint": "What is the slope of a straight line?"
+            "explanation": "The value of $2x$ depends on $x$. But the graph of $y = 4x$ is a straight line, so its slope is the same everywhere.",
+            "hint": "By how much does $4x$ grow when $x$ grows by $1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That does not fit.",
-        "misconception": "Is it a level line, a straight line or a curve?",
-        "hint": "Ask for each one: how much does $y$ change when $x$ grows a little?"
+        "explanation": "These two do not belong together.",
+        "hint": "Three of the graphs are straight lines. What is the slope of each one?"
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "A level line has the slope $0$. A straight line has the number in front of $x$ as its slope. For $x^2$ the slope is $2x$."
+      "whyCorrect": "The line $y = 4$ is horizontal, so its derivative is $0$. For the lines $y = 4x$ and $y = 1 - 4x$, the derivative is the coefficient of $x$, so $4$ and $-4$. For $y = x^2$, it is $2x$."
     },
     {
       "id": "step.training",
       "type": "story",
-      "prompt": "What training works out",
+      "prompt": "The derivative of a loss",
       "visual": {
-        "kind": "function-graph",
-        "altText": "A valley curve. Right means a weight, up means the loss. The lowest place is at 0.",
+        "kind": "derivative-tangent",
+        "altText": "Two axes and a curve for the loss, with its lowest point at (1, 0). A ball is on it at (minus 1, 4). From the ball, a dotted path goes 1 step to the right and 4 steps down, to the tangent.",
         "interactive": false,
-        "variable": "x",
+        "expression": {
+          "op": "pow",
+          "base": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "w"
+            },
+            "right": {
+              "op": "rat",
+              "num": 1,
+              "den": 1
+            }
+          },
+          "exponent": {
+            "op": "rat",
+            "num": 2,
+            "den": 1
+          }
+        },
+        "variable": "w",
+        "at": -1,
         "x": {
           "min": -3,
-          "max": 3
+          "max": 5
         },
         "y": {
-          "min": 0,
+          "min": -1,
           "max": 9
-        },
-        "functions": [
-          {
-            "expression": {
-              "op": "pow",
-              "base": {
-                "op": "var",
-                "name": "x"
-              },
-              "exponent": {
-                "op": "rat",
-                "num": 2,
-                "den": 1
-              }
-            },
-            "label": "loss"
-          }
-        ]
+        }
       },
       "body": [
-        "Picture a loss that depends on one weight. The derivative says for every value of the weight: this is how the loss reacts to a small change.",
-        "In training, the program works out this slope again and again, for each weight of the model. Then it changes each weight a little."
+        "This curve is a loss that depends on one weight, $w$. The derivative says how the loss reacts to a small change of $w$. At the ball, the slope is $-4$, so the loss becomes smaller when $w$ grows a little.",
+        "In training, a program calculates this slope for each weight of the model, changes every weight a little, and starts again."
       ]
     },
     {
       "id": "step.loss-slope",
       "type": "fill-number",
-      "prompt": "The loss of a tiny model is $w^2$, where $w$ is its only weight. Now $w$ is $0.6$. How steep is the loss there?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The loss of a tiny model is $w^2$, where $w$ is its only weight. What is the slope of the loss for $w = 0.6$?",
       "answer": {
         "op": "rat",
         "num": 6,
@@ -864,9 +791,8 @@
             "den": 25
           },
           "feedback": {
-            "explanation": "$0.36$ is the loss itself.",
-            "misconception": "You may have worked out $0.6 \\cdot 0.6$.",
-            "hint": "How high is not the same as how steep."
+            "explanation": "$0.36$ is the loss itself, $0.6 \\cdot 0.6$.",
+            "hint": "What is the derivative of $w^2$?"
           }
         },
         {
@@ -876,9 +802,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$2.6$ is $2 + 0.6$.",
-            "misconception": "You may have added instead of multiplying.",
-            "hint": "The rule says $2$ times the place."
+            "explanation": "If you add $2$ and $0.6$, you get $2.6$.",
+            "hint": "Which calculation does $2w$ mean?"
           }
         },
         {
@@ -888,16 +813,14 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$0.6$ is the weight.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Which rule gives the slope of a square?"
+            "explanation": "$0.6$ is the weight itself.",
+            "hint": "What is the derivative of $w^2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope of this loss.",
-        "misconception": "It is the same curve as before, only with the letter $w$.",
-        "hint": "For $x^2$ the slope is $2x$. What is it for $w^2$?"
+        "explanation": "This is not the slope of the loss for $w = 0.6$.",
+        "hint": "The derivative of $x^2$ is $2x$. What is the derivative of $w^2$?"
       },
       "check": {
         "kind": "derivative",
@@ -925,7 +848,7 @@
           "den": 5
         }
       },
-      "whyCorrect": "The letter does not matter: for $w^2$ the slope is $2w$. $2 \\cdot 0.6$ is $1.2$."
+      "whyCorrect": "The derivative of $w^2$ is $2w$, because the name of the variable does not matter. For $w = 0.6$, this gives $2 \\cdot 0.6 = 1.2$."
     }
   ]
 }

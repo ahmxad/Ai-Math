@@ -3,8 +3,8 @@
   "unitId": "unit.change",
   "nodeId": "node.slope-of-the-log",
   "metadata": {
-    "title": "The slope of the log",
-    "summary": "For $\\log x$ the slope is one divided by the place.",
+    "title": "The derivative of log x",
+    "summary": "The slope of $\\log x$ is $1$ divided by $x$, so the graph is steep close to zero and becomes flatter to the right.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.slope-of-the-log-1",
-      "statement": "Find the slope of $\\log x$ at a place"
+      "statement": "Calculate the slope of $\\log x$ at any $x$ above zero"
     },
     {
       "id": "objective.slope-of-the-log-2",
-      "statement": "Find the derivative of $-3\\log x$"
+      "statement": "Differentiate $-3\\log x$"
     },
     {
       "id": "objective.slope-of-the-log-3",
-      "statement": "Say why a loss reacts strongly to a tiny chance"
+      "statement": "Explain why a loss reacts strongly to a tiny probability"
     }
   ],
   "introducesSymbolId": null,
@@ -43,9 +43,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Why bad guesses are corrected strongly",
-      "explanation": "The loss of a chatbot is minus the log of the chance that it gave the real next word. The slope of this loss is $-\\frac{1}{p}$. The smaller the chance was, the stronger the pull.",
-      "example": "For the chance $0.5$ the slope is $-2$. For $0.04$ it is $-25$."
+      "title": "Why bad predictions are corrected strongly",
+      "explanation": "The loss of a chatbot is minus the logarithm of the probability $p$ that it gave to the real next word. The slope of this loss is $-\\frac{1}{p}$, so the loss reacts more strongly when this probability is small.",
+      "example": "For the probability $0.5$, the slope is $-2$. For $0.04$, it is $-25$."
     }
   ],
   "bookSectionIds": [
@@ -132,10 +132,10 @@
     {
       "id": "step.graph",
       "type": "story",
-      "prompt": "Steep first, then flat",
+      "prompt": "The slopes of $\\log x$",
       "visual": {
         "kind": "derivative-tangent",
-        "altText": "The curve of log x, right of the upright axis. A ball sits at 1, 0. The tangent there climbs 1 for one step to the right.",
+        "altText": "Two axes and the graph of log x. It comes up from far below, close to the y-axis, crosses the x-axis at 1, and then rises more and more slowly. A ball is on it at (1, 0). From the ball, a dotted path goes 1 step to the right and 1 step up, to the tangent.",
         "interactive": true,
         "expression": {
           "op": "log",
@@ -156,46 +156,45 @@
         }
       },
       "body": [
-        "This is the curve of $\\log x$, with the base $e$ as in AI papers. It starts far below and climbs quickly. Further right it gets flatter and flatter.",
-        "Move the ball and compare the place with the slope."
+        "This is the graph of $\\log x$, the natural logarithm. It rises everywhere, but it becomes flatter and flatter to the right.",
+        "Move the ball, and compare $x$ with the slope. At $x = 1$, both are $1$. At $x = 2$, the slope is only $0.5$."
       ]
     },
     {
       "id": "step.rule",
       "type": "story",
-      "prompt": "One divided by the place",
+      "prompt": "The derivative of $\\log x$",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table for log x. The upper row has the places 0.5, 1, 2 and 4. The lower row has the slopes 2, 1, 0.5 and 0.25.",
+        "altText": "A table with the rows x and slope, for the function log x. For x = 0.5, the slope is 2. For x = 1, it is 1. For x = 2, it is 0.5. For x = 4, it is 0.25.",
         "interactive": false,
         "matrices": [
           {
-            "label": "place $x$",
+            "label": "",
             "rows": [
               [
                 0.5,
                 1,
                 2,
                 4
-              ]
-            ]
-          },
-          {
-            "label": "slope",
-            "rows": [
+              ],
               [
                 2,
                 1,
                 0.5,
                 0.25
               ]
+            ],
+            "rowNames": [
+              "$x$",
+              "slope"
             ]
           }
         ]
       },
       "body": [
-        "At $2$ the slope is one half. At $4$ it is one quarter. So the slope is $\\frac{1}{x}$.",
-        "This holds for every $x$ above zero. For other numbers there is no log."
+        "In each column, the slope is $1$ divided by $x$. So the derivative of $\\log x$ is $\\frac{1}{x}$, and the reason follows in a later step.",
+        "This holds for every $x$ above zero. Other numbers have no logarithm."
       ],
       "latex": "f(x) = \\log x, \\quad f'(x) = \\frac{1}{x}"
     },
@@ -203,22 +202,12 @@
       "id": "step.at-one-fifth",
       "type": "fill-number",
       "prompt": "What is the slope of $\\log x$ at $x = 0.2$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 5,
         "den": 1
       },
+      "notation": "decimal",
       "mistakes": [
         {
           "value": {
@@ -227,9 +216,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "$0.2$ is the place.",
-            "misconception": "You may have named the place instead of the slope.",
-            "hint": "What is $1$ divided by $0.2$?"
+            "explanation": "$0.2$ is $x$ itself, not the slope.",
+            "hint": "What is the derivative of $\\log x$?"
           }
         },
         {
@@ -239,9 +227,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "This curve climbs everywhere.",
-            "misconception": "You may have mixed up its height and its slope: the height is below zero here.",
-            "hint": "Is $1$ divided by $0.2$ above or below zero?"
+            "explanation": "At $x = 0.2$ the height is negative, but the curve rises, so its slope is positive.",
+            "hint": "Is $\\frac{1}{0.2}$ positive or negative?"
           }
         },
         {
@@ -251,16 +238,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$0.5$ is the slope at $x = 2$.",
-            "misconception": "You may have overlooked the point.",
-            "hint": "How often does $0.2$ fit into $1$?"
+            "explanation": "$0.5$ is the slope at $x = 2$, not at $x = 0.2$.",
+            "hint": "How many times does $0.2$ fit into $1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at this place.",
-        "misconception": "The slope is one divided by the place.",
-        "hint": "How often does $0.2$ fit into $1$?"
+        "explanation": "This is not the slope at $x = 0.2$.",
+        "hint": "The slope is $1$ divided by $x$. How many times does $0.2$ fit into $1$?"
       },
       "check": {
         "kind": "derivative",
@@ -283,25 +268,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "$\\frac{1}{0.2}$ is $5$, because $0.2$ fits $5$ times into $1$. So close to $0$ the curve is steep."
+      "whyCorrect": "The slope is $\\frac{1}{0.2} = 5$, because $0.2$ fits $5$ times into $1$. So the curve is steep close to $0$."
     },
     {
       "id": "step.mirror",
       "type": "story",
-      "prompt": "Where the rule comes from",
+      "prompt": "Where the derivative of $\\log x$ comes from",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two curves and two straight lines. e to the power of x climbs steeply. Its tangent at the height 4 climbs 4 for one step to the right. log x is the mirror image. Its tangent at the place 4 climbs 1 for four steps to the right.",
+        "altText": "Two axes, the curves of e to the power of x and of log x, and a tangent for each one. Each point of the first curve is on the second one with its two coordinates exchanged. The tangent of the first curve touches it at a dot at the height 4 and rises 4 steps with one step to the right. The tangent of log x touches it at a dot at x = 4 and rises 1 step with four steps to the right.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -1,
-          "max": 6
-        },
-        "y": {
-          "min": -1,
-          "max": 6
-        },
         "functions": [
           {
             "expression": {
@@ -359,7 +335,7 @@
                 }
               ]
             },
-            "label": "tangent, height 4"
+            "label": "slope $4$"
           },
           {
             "expression": {
@@ -395,30 +371,38 @@
                 }
               ]
             },
-            "label": "tangent, place 4"
+            "label": "slope $\\frac{1}{4}$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -1,
+          "max": 6
+        },
+        "y": {
+          "min": -1,
+          "max": 6
+        },
+        "points": [
+          {
+            "x": 1.386,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 1.386
           }
         ]
       },
       "body": [
-        "$\\log x$ undoes $e^x$. So right and up swap their places. The two curves are mirror images.",
-        "Where $e^x$ has the height $4$, its tangent climbs $4$ for one step to the right. Swap both directions: at the place $4$, the tangent of the log climbs $1$ for $4$ steps to the right. That is the slope $\\frac{1}{4}$."
+        "$\\log x$ undoes $e^x$, so inputs and outputs change places. A step up on one curve is a step to the right on the other one.",
+        "At the height $4$, the slope of $e^x$ is $4$, so its tangent rises by $4$ with one step to the right. Now exchange the two directions: at $x = 4$, the tangent of $\\log x$ rises by $1$ with $4$ steps to the right. So its slope is $\\frac{1}{4}$, and this works for every $x$ above zero."
       ]
     },
     {
       "id": "step.steepest",
       "type": "mcq",
-      "prompt": "At which of these places is the curve of $\\log x$ the steepest?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "At which of these points is the graph of $\\log x$ steepest?",
       "choices": [
         {
           "id": "ten",
@@ -430,9 +414,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "There the slope is only $0.1$.",
-            "misconception": "You may have thought: the higher, the steeper. That is true for $e^x$.",
-            "hint": "What is $1$ divided by $10$?"
+            "explanation": "Of these points, the graph is highest at $x = 10$, but its slope there is only $0.1$.",
+            "hint": "Does $\\frac{1}{x}$ become larger or smaller when $x$ grows?"
           }
         },
         {
@@ -445,9 +428,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "There the slope is $1$. Another place has a larger one.",
-            "misconception": "You may have chosen the place where the log is $0$.",
-            "hint": "What is $1$ divided by a number below $1$?"
+            "explanation": "At $x = 1$ the slope is $1$, and at another of these points it is larger.",
+            "hint": "How large is $\\frac{1}{x}$ when $x$ is between $0$ and $1$?"
           }
         },
         {
@@ -470,9 +452,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "There the slope is $2$. Another place has a larger one.",
-            "misconception": "You may have thought that all places below $1$ are the same.",
-            "hint": "How often does each number fit into $1$?"
+            "explanation": "At $x = 0.5$ the slope is $2$, and at another of these points it is larger.",
+            "hint": "How many times does each $x$ fit into $1$?"
           }
         }
       ],
@@ -528,23 +509,12 @@
           }
         }
       },
-      "whyCorrect": "The slope is one divided by the place. The smallest place gives the largest slope: $\\frac{1}{0.1} = 10$."
+      "whyCorrect": "The slope is $\\frac{1}{x}$, so the smallest $x$ gives the largest slope, $\\frac{1}{0.1} = 10$."
     },
     {
       "id": "step.with-factor",
       "type": "fill-number",
       "prompt": "Let $f(x) = 12\\log x + x^2$. What is $f'(4)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 60
-        },
-        "tick": 10,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 11,
@@ -558,9 +528,8 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "$\\frac{33}{4}$ is $\\frac{1}{4} + 8$.",
-            "misconception": "You may have lost the factor $12$.",
-            "hint": "What happens to a factor in front of a function?"
+            "explanation": "If you leave out the factor $12$, you get $\\frac{1}{4} + 8 = \\frac{33}{4}$.",
+            "hint": "What is the derivative of $12\\log x$?"
           }
         },
         {
@@ -570,9 +539,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the slope of the first part.",
-            "misconception": "You may have lost the second part.",
-            "hint": "What is the slope of $x^2$ at $4$?"
+            "explanation": "$3$ is only the slope of $12\\log x$.",
+            "hint": "What is the slope of $x^2$ at $x = 4$?"
           }
         },
         {
@@ -582,8 +550,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$19$ is $3 + 16$.",
-            "misconception": "You may have used the height of $x^2$ instead of its slope.",
+            "explanation": "$19$ is $3 + 16$. But $16$ is the height of $x^2$, not its slope.",
             "hint": "What is the derivative of $x^2$?"
           }
         },
@@ -594,16 +561,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$56$ is $48 + 8$.",
-            "misconception": "You may have multiplied by $4$ instead of dividing.",
-            "hint": "The slope of $\\log x$ is $\\frac{1}{x}$."
+            "explanation": "If you multiply $12$ by $4$ instead of dividing, you get $48 + 8 = 56$.",
+            "hint": "What is the derivative of $\\log x$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope at $4$.",
-        "misconception": "Find the derivative of both parts, then add.",
-        "hint": "The derivative is $12 \\cdot \\frac{1}{x} + 2x$. Put $4$ in the place of $x$."
+        "explanation": "This is not the slope at $x = 4$.",
+        "hint": "Differentiate $12\\log x$ and $x^2$, and add the results."
       },
       "check": {
         "kind": "derivative",
@@ -653,25 +618,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "The derivative is $\\frac{12}{x} + 2x$. At $4$ this is $3 + 8 = 11$."
+      "whyCorrect": "The derivative is $f'(x) = \\frac{12}{x} + 2x$. For $x = 4$, this is $3 + 8 = 11$."
     },
     {
       "id": "step.factor-inside",
       "type": "story",
-      "prompt": "A factor inside the log",
+      "prompt": "A factor inside the logarithm",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with two curves of the same form. One lies a bit more than 1 step higher than the other one everywhere.",
+        "altText": "Two axes and two curves of the same shape, log x and the dashed log of 3x. At every x, the dashed curve is about 1.1 higher.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 6
-        },
-        "y": {
-          "min": -3,
-          "max": 3
-        },
         "functions": [
           {
             "expression": {
@@ -703,11 +659,20 @@
             },
             "label": "$\\log(3x)$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 6
+        },
+        "y": {
+          "min": -3,
+          "max": 3
+        }
       },
       "body": [
-        "You know that $\\log(3x)$ is $\\log 3 + \\log x$, for $x$ above zero. The part $\\log 3$ is a fixed number.",
-        "A fixed number changes no slope. So $\\log(3x)$ has the slope $\\frac{1}{x}$ too. The curve is only moved up."
+        "For $x$ above zero, $\\log(3x)$ is $\\log 3 + \\log x$. Here $\\log 3$ is a constant, about $1.1$.",
+        "So the factor $3$ only moves the graph up, and this changes no slope. The derivative of $\\log(3x)$ is $\\frac{1}{x}$, as for $\\log x$."
       ],
       "latex": "\\log(3x) = \\log 3 + \\log x"
     },
@@ -715,17 +680,6 @@
       "id": "step.pairs",
       "type": "match-pairs",
       "prompt": "Match each function with its derivative. Here $x$ is above zero.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
       "pairs": [
         {
           "id": "plain",
@@ -841,39 +795,43 @@
           "leftPairId": "plain",
           "rightPairId": "outside",
           "feedback": {
-            "explanation": "Here the $8$ stands inside the log.",
-            "misconception": "You may have treated it like a factor in front.",
-            "hint": "Split it: $\\log(8x)$ is $\\log 8 + \\log x$."
+            "explanation": "Here the factor $8$ is inside the logarithm, not in front of it.",
+            "hint": "Write $\\log(8x)$ as a sum of two logarithms."
           }
         },
         {
           "leftPairId": "fixed",
           "rightPairId": "plain",
           "feedback": {
-            "explanation": "There is no $x$ in $\\log 8$. It is a fixed number.",
-            "misconception": "You may have seen a log and used the rule.",
-            "hint": "How much does a fixed number change?"
+            "explanation": "There is no $x$ in $\\log 8$, so it is a constant.",
+            "hint": "What is the derivative of a constant?"
           }
         },
         {
           "leftPairId": "fixed",
           "rightPairId": "outside",
           "feedback": {
-            "explanation": "There is no $x$ in $\\log 8$. It is a fixed number.",
-            "misconception": "You may have looked only for the $8$.",
-            "hint": "How much does a fixed number change?"
+            "explanation": "In $\\log 8$, the $8$ is not a factor in front of a logarithm.",
+            "hint": "By how much does $\\log 8$ change when $x$ grows by $1$?"
+          }
+        },
+        {
+          "leftPairId": "minus",
+          "rightPairId": "plain",
+          "feedback": {
+            "explanation": "$\\frac{1}{x}$ is the derivative of $\\log x$, without the minus sign.",
+            "hint": "The graph of $-\\log x$ falls. Which sign does its slope have?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That does not fit.",
-        "misconception": "Look where the $8$ stands: in front of the log or inside it.",
-        "hint": "A factor in front stays. A factor inside only moves the curve up."
+        "explanation": "These two do not belong together.",
+        "hint": "What is in front of the logarithm: a factor, a minus sign or nothing?"
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "A factor in front stays. Inside the log it only moves the curve. And $\\log 8$ alone never changes."
+      "whyCorrect": "$\\log(8x)$ is $\\log 8 + \\log x$, so its derivative is $\\frac{1}{x}$. A factor in front stays, as in $8\\log x$ and $-\\log x$. The constant $\\log 8$ has the derivative $0$."
     },
     {
       "id": "step.loss",
@@ -881,17 +839,8 @@
       "prompt": "The slope of the loss",
       "visual": {
         "kind": "function-graph",
-        "altText": "A curve between 0 and 1. Close to 0 it is very high and falls steeply. Then it gets flatter and reaches the height 0 at 1.",
+        "altText": "Two axes and the graph of minus log p for p from 0 to 1. Close to p = 0 it is very high and falls steeply. Then it becomes flatter and reaches the height 0 at p = 1. Dots are at (0.01, 4.6) and (0.5, 0.69).",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": 0,
-          "max": 1
-        },
-        "y": {
-          "min": 0,
-          "max": 5
-        },
         "functions": [
           {
             "expression": {
@@ -900,41 +849,49 @@
                 "op": "log",
                 "arg": {
                   "op": "var",
-                  "name": "x"
+                  "name": "p"
                 }
               }
             },
             "label": "$-\\log p$"
           }
+        ],
+        "variable": "p",
+        "x": {
+          "min": 0,
+          "max": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 5
+        },
+        "points": [
+          {
+            "x": 0.5,
+            "y": 0.69
+          },
+          {
+            "x": 0.01,
+            "y": 4.61
+          }
         ]
       },
       "body": [
-        "A chatbot gives the real next word the chance $p$. The loss is $-\\log p$. Its slope is $-\\frac{1}{p}$, for $p$ above zero.",
-        "It is below zero: a larger chance for the real word gives a smaller loss.",
-        "If $p$ was tiny, the slope is very far from zero. So training corrects a bad guess strongly."
+        "If a chatbot gives the real next word the probability $p$, its loss is $-\\log p$. The slope of this loss is $-\\frac{1}{p}$, for $p$ above zero. It is negative, because a larger probability gives a smaller loss.",
+        "The dots are at $p = 0.5$ and $p = 0.01$. For the tiny probability, the slope is very far from zero, so training corrects such a bad prediction strongly."
       ],
       "latex": "-\\frac{1}{0.5} = -2, \\quad -\\frac{1}{0.01} = -100"
     },
     {
       "id": "step.bad-guess",
       "type": "fill-number",
-      "prompt": "A chatbot gave the real next word only the chance $0.04$. The loss is $-\\log p$. What is its slope at $p = 0.04$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
-      },
+      "prompt": "A chatbot gave the real next word only the probability $0.04$. The loss is $-\\log p$. What is its slope at $p = 0.04$?",
       "answer": {
         "op": "rat",
         "num": -25,
         "den": 1
       },
+      "notation": "decimal",
       "mistakes": [
         {
           "value": {
@@ -943,9 +900,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A larger chance makes the loss smaller. So the slope is below zero.",
-            "misconception": "You may have lost the minus in front of the log.",
-            "hint": "What happens to a factor $-1$?"
+            "explanation": "If you overlook the minus sign in $-\\log p$, you get $25$. But this loss falls when $p$ grows.",
+            "hint": "Which sign does the slope of a falling graph have?"
           }
         },
         {
@@ -955,9 +911,8 @@
             "den": 25
           },
           "feedback": {
-            "explanation": "$-0.04$ is minus the chance.",
-            "misconception": "You may have forgotten to divide.",
-            "hint": "How often does $0.04$ fit into $1$?"
+            "explanation": "$-0.04$ is only the probability with a minus sign.",
+            "hint": "What is the derivative of $\\log p$?"
           }
         },
         {
@@ -967,16 +922,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$0.04$ is four hundredths, not four tenths.",
-            "misconception": "You may have put the point in the wrong place.",
-            "hint": "How often does $0.04$ fit into $1.00$?"
+            "explanation": "$-2.5$ is the slope at $p = 0.4$, not at $p = 0.04$.",
+            "hint": "How many times does $0.04$ fit into $1.00$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope of the loss.",
-        "misconception": "The slope of $-\\log p$ is $-\\frac{1}{p}$.",
-        "hint": "How often does $0.04$ fit into $1$?"
+        "explanation": "This is not the slope of the loss at $p = 0.04$.",
+        "hint": "The slope is $-\\frac{1}{p}$. How many times does $0.04$ fit into $1$?"
       },
       "check": {
         "kind": "derivative",
@@ -1002,7 +955,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$0.04$ fits $25$ times into $1$. With the minus in front, the slope is $-25$. This guess was bad, so the correction is strong."
+      "whyCorrect": "$0.04$ fits $25$ times into $1$, so the slope is $-\\frac{1}{0.04} = -25$. This is far from zero, because the probability was small."
     }
   ]
 }

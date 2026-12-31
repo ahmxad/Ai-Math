@@ -155,6 +155,8 @@ test('first visit: without a connection it says so, and goes on when the connect
   site.trouble = { files: APP, kind: 'never answers', times: Infinity };
   await page.goto(site.url, START);
   await expect.poll(() => site.met).toBe(1);
+  // The download starts before the page is read to its end, and that end must not count as another load.
+  await page.waitForLoadState('domcontentloaded');
   const loads = countLoads(page);
   await context.setOffline(true);
   await expect(page.getByText('You are offline.')).toBeVisible({
@@ -165,6 +167,15 @@ test('first visit: without a connection it says so, and goes on when the connect
   site.trouble = null;
   await context.setOffline(false);
   await isOpen(page);
+});
+
+test('later visit: with the colours of the day, whose pictures never arrived, the app starts without a connection', async ({ page, context, site }) => {
+  site.isCached = false;
+  await installed(page, site);
+  await page.evaluate(() => localStorage.setItem('ai-math-quest-theme', 'light'));
+  await context.setOffline(true);
+  await page.goto(`${site.url}course/list`, START);
+  await hasProgress(page);
 });
 
 test('later visit: a start that hangs is tried again, then offers the button, and keeps the progress', async ({ page, site }) => {

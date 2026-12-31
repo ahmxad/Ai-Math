@@ -3,8 +3,8 @@
   "unitId": "unit.papers",
   "nodeId": "node.log-likelihood",
   "metadata": {
-    "title": "How well does the model fit?",
-    "summary": "One number for all the data: the log-likelihood.",
+    "title": "Log-likelihood",
+    "summary": "The likelihood is the probability that a model gives to all the data together, and papers usually write its logarithm.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,11 +13,11 @@
   "objectives": [
     {
       "id": "objective.log-likelihood-1",
-      "statement": "Work out the likelihood of a few examples"
+      "statement": "Calculate the likelihood of a few examples"
     },
     {
       "id": "objective.log-likelihood-2",
-      "statement": "Say why papers take the logarithm"
+      "statement": "Calculate a log-likelihood, and use it to compare two models"
     },
     {
       "id": "objective.log-likelihood-3",
@@ -47,8 +47,8 @@
   "aiApplications": [
     {
       "title": "Training a language model",
-      "explanation": "“We train by maximum likelihood” is a common sentence in papers about language models.",
-      "example": "It says: the weights are moved so that the real next tokens get larger chances. That is the same as making the cross-entropy loss small."
+      "explanation": "Many papers about language models say that they train with maximum likelihood.",
+      "example": "This means that training changes the parameters so that the tokens that really come next get larger probabilities. Making the cross-entropy loss small is the same goal."
     }
   ],
   "bookSectionIds": [
@@ -58,10 +58,10 @@
     {
       "id": "step.coin",
       "type": "story",
-      "prompt": "Which model fits?",
+      "prompt": "The probability of three days",
       "visual": {
         "kind": "probability-chart",
-        "altText": "The model says: sun 0.8, rain 0.2.",
+        "altText": "Two bars for the probabilities of the model. Sun: 0.8. Rain: 0.2.",
         "interactive": false,
         "outcomes": [
           {
@@ -75,14 +75,14 @@
         ]
       },
       "body": [
-        "A model says: sun has the chance $0.8$. Then you see three days: sun, sun, rain.",
-        "How well does the model fit these days? Work out which chance it gave to exactly this: $0.8 \\cdot 0.8 \\cdot 0.2 = 0.128$. The days are independent here."
+        "A model gives sun the probability $0.8$ and rain $0.2$. How well does it fit three days with sun, sun and rain?",
+        "Calculate which probability it gives to exactly these days. If they are independent, this is $0.8 \\cdot 0.8 \\cdot 0.2 = 0.128$."
       ]
     },
     {
       "id": "step.word",
       "type": "story",
-      "prompt": "A word for this chance",
+      "prompt": "The probability of all the data",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the product from i equals 1 to n of p sub theta of x number i.",
@@ -94,17 +94,18 @@
         ]
       },
       "body": [
-        "This number is called the likelihood. The data is fixed: it has happened. What you change is the model, so $\\theta$.",
-        "Read it aloud: the product, for i from one to n, of p theta of x i. A large likelihood says: under this model, the data is no surprise."
+        "The data is fixed, because it has already happened. Only the parameters $\\theta$ of the model can change. Seen as a function of $\\theta$, the probability of the data is called the **likelihood**.",
+        "For independent examples, it is the product of their probabilities. The larger it is, the better the model fits the data.",
+        "Read it aloud: the product of all p theta of x number i."
       ]
     },
     {
       "id": "step.other",
       "type": "fill-number",
-      "prompt": "Another model says: sun $0.6$, rain $0.4$. Which likelihood does it give to sun, sun, rain?",
+      "prompt": "Another model gives sun the probability $0.6$ and rain $0.4$. What is its likelihood for the three independent days sun, sun, rain?",
       "visual": {
         "kind": "probability-chart",
-        "altText": "The model says: sun 0.6, rain 0.4.",
+        "altText": "Two bars for the probabilities of the other model. Sun: 0.6. Rain: 0.4.",
         "interactive": false,
         "outcomes": [
           {
@@ -131,9 +132,8 @@
             "den": 5
           },
           "feedback": {
-            "explanation": "A chance is never above $1$.",
-            "misconception": "You may have added.",
-            "hint": "What does $\\prod$ ask for?"
+            "explanation": "$1.6$ is the sum of the three probabilities. But a probability is never above $1$.",
+            "hint": "What does the sign $\\prod$ tell you to do?"
           }
         },
         {
@@ -143,9 +143,8 @@
             "den": 125
           },
           "feedback": {
-            "explanation": "That belongs to three days with sun.",
-            "misconception": "You may have counted the rain as sun.",
-            "hint": "Which chance does the model give to the third day?"
+            "explanation": "$0.216$ is $0.6 \\cdot 0.6 \\cdot 0.6$, the likelihood for three days with sun.",
+            "hint": "Which probability does the model give to the third day?"
           }
         },
         {
@@ -155,16 +154,14 @@
             "den": 25
           },
           "feedback": {
-            "explanation": "That belongs to the two days with sun.",
-            "misconception": "You may have stopped too early.",
-            "hint": "How many days are there?"
+            "explanation": "$0.36$ is $0.6 \\cdot 0.6$, for the first two days only.",
+            "hint": "Which probability does the model give to the third day?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the likelihood.",
-        "misconception": "Each day has a chance of its own.",
-        "hint": "Multiply the chances of all three days."
+        "explanation": "This is not the probability of all three days together.",
+        "hint": "Write down the probability of each day first."
       },
       "check": {
         "kind": "numeric",
@@ -194,12 +191,12 @@
           "den": 125
         }
       },
-      "whyCorrect": "$0.6 \\cdot 0.6 \\cdot 0.4$ is $0.144$. The first model had $0.128$, so this one fits a little better."
+      "whyCorrect": "The likelihood is $0.6 \\cdot 0.6 \\cdot 0.4 = 0.144$. The first model had $0.128$, so this one fits the three days a little better."
     },
     {
       "id": "step.logs",
       "type": "story",
-      "prompt": "Why the logarithm",
+      "prompt": "The logarithm of the likelihood",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the sum from i equals 1 to n of log of p sub theta of x number i.",
@@ -211,25 +208,14 @@
         ]
       },
       "body": [
-        "With a million examples, the product becomes so small that a computer rounds it to $0$. The logarithm helps: it turns the product into a sum.",
-        "The result is called the log-likelihood. The best model stays the best one, because a larger number has a larger logarithm."
+        "With a million examples, the product is usually so small that a computer rounds it to $0$. The logarithm avoids this, because it turns the product into a sum: the log-likelihood.",
+        "A larger number has a larger logarithm. So the model with the largest likelihood also has the largest log-likelihood."
       ]
     },
     {
       "id": "step.log-two",
       "type": "fill-number",
-      "prompt": "A model gives three examples the chances $\\frac{1}{2}$, $\\frac{1}{4}$ and $\\frac{1}{16}$. Take logarithms with base $2$. What is the log-likelihood?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A model gives three independent examples the probabilities $\\frac{1}{2}$, $\\frac{1}{4}$ and $\\frac{1}{16}$. What is the log-likelihood with base $2$?",
       "answer": {
         "op": "rat",
         "num": -7,
@@ -243,8 +229,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The logarithm of a number below $1$ is negative.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "The logarithm of a number below $1$ is negative, so the sum is negative too.",
             "hint": "$2$ to which power is $\\frac{1}{4}$?"
           }
         },
@@ -255,9 +240,8 @@
             "den": 128
           },
           "feedback": {
-            "explanation": "That is the likelihood without logarithm.",
-            "misconception": "You may have multiplied the chances.",
-            "hint": "What is $\\log_2$ of each chance?"
+            "explanation": "This is $\\frac{1}{128}$, the likelihood itself.",
+            "hint": "What is $\\log_2 \\frac{1}{2}$?"
           }
         },
         {
@@ -267,16 +251,14 @@
             "den": 3
           },
           "feedback": {
-            "explanation": "That is the mean of the three logarithms.",
-            "misconception": "You may have divided at the end.",
-            "hint": "Does the formula have a fraction in front?"
+            "explanation": "This is the mean of the three logarithms.",
+            "hint": "Does the formula for the log-likelihood divide by $n$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the log-likelihood.",
-        "misconception": "Each example gives one logarithm.",
-        "hint": "Work out three logarithms with base $2$. Then add them."
+        "explanation": "This is not the sum of the three logarithms.",
+        "hint": "Calculate the logarithm of each probability first."
       },
       "check": {
         "kind": "numeric",
@@ -330,7 +312,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The logarithms are $-1$, $-2$ and $-4$."
+      "whyCorrect": "The logarithms with base $2$ are $-1$, $-2$ and $-4$, and their sum is $-7$. Check: the likelihood is $\\frac{1}{2} \\cdot \\frac{1}{4} \\cdot \\frac{1}{16} = \\frac{1}{128}$, and $\\log_2 \\frac{1}{128} = -7$."
     },
     {
       "id": "step.maximum",
@@ -342,29 +324,41 @@
         "interactive": false,
         "lines": [
           {
-            "latex": "\\theta^* = \\argmax_\\theta \\sum_{i=1}^{n} \\log p_\\theta(x^{(i)})"
+            "latex": "\\theta^* ="
+          },
+          {
+            "latex": "\\argmax_\\theta \\sum_{i=1}^{n} \\log p_\\theta(x^{(i)})"
           }
         ]
       },
       "body": [
-        "Now the goal: choose the weights that make the log-likelihood as large as possible. Papers call this maximum likelihood.",
-        "It means: choose the model for which the data is least surprising. All parts of this line are signs that you know."
+        "Now the goal is to find the parameters $\\theta^*$ with the largest log-likelihood. Papers call this maximum likelihood.",
+        "The surprise of an example is minus the logarithm of its probability. So $\\theta^*$ also makes the total surprise as small as possible."
       ]
     },
     {
       "id": "step.compare",
       "type": "mcq",
-      "prompt": "Two models are tested on the same texts. Model A has the log-likelihood $-12$, model B has $-30$. Which one fits better?",
+      "prompt": "On the same texts, model A has the log-likelihood $-12$, and model B has $-30$. Which model fits better?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 40 to 0, with a number at every tenth step. There are no dots.",
+        "altText": "A number line from minus 40 to 0 for the log-likelihood, with a number at every tenth step. A dot labelled A is at minus 12, and a dot labelled B is at minus 30.",
         "interactive": false,
         "range": {
           "min": -40,
           "max": 0
         },
         "tick": 10,
-        "marks": []
+        "marks": [
+          {
+            "value": -30,
+            "label": "B"
+          },
+          {
+            "value": -12,
+            "label": "A"
+          }
+        ]
       },
       "choices": [
         {
@@ -372,24 +366,22 @@
           "label": "Model B, because $30$ is more than $12$",
           "correct": false,
           "feedback": {
-            "explanation": "The minus signs count.",
-            "misconception": "You may have compared the numbers without their signs.",
-            "hint": "Which number lies further to the right on the number line?"
+            "explanation": "Both numbers are negative, and $-30$ is less than $-12$.",
+            "hint": "Which dot is further to the right on the number line?"
           }
         },
         {
           "id": "none",
-          "label": "Nobody can say, because both are below zero",
+          "label": "Nobody can say, because both are negative",
           "correct": false,
           "feedback": {
-            "explanation": "Logarithms of chances are never above zero.",
-            "misconception": "You may have thought that a good result must be positive.",
-            "hint": "Which chance has the logarithm $0$?"
+            "explanation": "The logarithm of a probability below $1$ is always negative, so this is normal.",
+            "hint": "Which of the two numbers is larger?"
           }
         },
         {
           "id": "right",
-          "label": "Model A, because $-12$ is larger",
+          "label": "Model A, because $-12$ is more than $-30$",
           "correct": true
         },
         {
@@ -397,9 +389,8 @@
           "label": "Model B, because its loss is smaller",
           "correct": false,
           "feedback": {
-            "explanation": "A log-likelihood is no loss: here larger is better.",
-            "misconception": "You may have used the rule for losses.",
-            "hint": "What do you get when you put a minus sign in front of both?"
+            "explanation": "A log-likelihood is not a loss: a larger one is better.",
+            "hint": "With a minus sign in front of both, which model has the smaller number?"
           }
         }
       ],
@@ -407,12 +398,12 @@
         "kind": "conceptual",
         "rationale": "The question asks which number is better. Nothing is calculated."
       },
-      "whyCorrect": "$-12$ is larger than $-30$. Model A gave the texts larger chances."
+      "whyCorrect": "$-12$ is larger than $-30$. A larger log-likelihood means a larger likelihood, so model A fits the texts better."
     },
     {
       "id": "step.negative",
       "type": "story",
-      "prompt": "With a minus sign: a loss",
+      "prompt": "From the log-likelihood to a loss",
       "visual": {
         "kind": "equation",
         "altText": "The formula: L of theta equals negative 1 over n the sum from i equals 1 to n of log of p sub theta of x number i.",
@@ -424,25 +415,14 @@
         ]
       },
       "body": [
-        "Training makes a loss small. So a minus sign goes in front, and mostly the mean is taken. This is the negative log-likelihood, or NLL.",
-        "For a language model it is the cross-entropy loss that you know: the mean surprise about the right tokens."
+        "Training makes a loss small, but the log-likelihood should become large. So papers put a minus sign in front, and usually divide by $n$. This is the negative log-likelihood, or NLL.",
+        "In a language model, each probability is given the tokens before it. Then this is the cross-entropy loss: the mean surprise of the tokens that really come next."
       ]
     },
     {
       "id": "step.nll",
       "type": "fill-number",
-      "prompt": "A text has $5$ tokens. Its log-likelihood is $-10$. What is the mean negative log-likelihood?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -10,
-          "max": 10
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "A text has $5$ tokens, and its log-likelihood is $-10$. What is the mean negative log-likelihood of a token?",
       "answer": {
         "op": "rat",
         "num": 2,
@@ -456,9 +436,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The minus sign in front turns the sign.",
-            "misconception": "You may have only divided.",
-            "hint": "What does “negative” ask for?"
+            "explanation": "$-2$ is the mean of the logarithms, without the minus sign in front.",
+            "hint": "What is $-(-10)$?"
           }
         },
         {
@@ -468,9 +447,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is not divided yet.",
-            "misconception": "You may have only turned the sign.",
-            "hint": "How many tokens share the sum?"
+            "explanation": "$10$ is the negative log-likelihood of the whole text.",
+            "hint": "How many tokens does the text have?"
           }
         },
         {
@@ -480,16 +458,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Here $10$ and $5$ were multiplied.",
-            "misconception": "You may have turned the fraction around.",
-            "hint": "What does $\\frac{1}{n}$ do?"
+            "explanation": "$50$ is $10 \\cdot 5$. But the formula divides by the number of tokens.",
+            "hint": "What is $\\frac{1}{5}$ of $10$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the mean.",
-        "misconception": "Two things happen: the sign turns, and the sum is divided.",
-        "hint": "Turn the sign. Then divide by the number of tokens."
+        "explanation": "This is not the mean for one token.",
+        "hint": "Change the sign of $-10$ first."
       },
       "check": {
         "kind": "numeric",
@@ -514,28 +490,17 @@
           "den": 1
         }
       },
-      "whyCorrect": "$10$ divided by $5$ is $2$: the mean surprise of a token."
+      "whyCorrect": "The minus sign turns $-10$ into $10$, and $\\frac{10}{5} = 2$. So the mean surprise of a token is $2$."
     },
     {
       "id": "step.names",
       "type": "match-pairs",
-      "prompt": "Match each name with what it is.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The examples are independent. Match each name with what it is.",
       "pairs": [
         {
           "id": "likelihood",
           "left": "likelihood",
-          "right": "product of the chances"
+          "right": "product of the probabilities"
         },
         {
           "id": "log",
@@ -550,7 +515,7 @@
         {
           "id": "ml",
           "left": "maximum likelihood",
-          "right": "a goal: choose the best weights"
+          "right": "a goal: find the best parameters"
         }
       ],
       "mistakes": [
@@ -558,31 +523,28 @@
           "leftPairId": "likelihood",
           "rightPairId": "log",
           "feedback": {
-            "explanation": "A logarithm turns a product into a sum.",
-            "misconception": "You may have mixed up the first two.",
-            "hint": "Which name has “log” in it?"
+            "explanation": "The logarithm turns the product into a sum, so “log” in the name belongs to the sum.",
+            "hint": "For independent examples, do you multiply or add the probabilities?"
           }
         },
         {
           "leftPairId": "nll",
           "rightPairId": "ml",
           "feedback": {
-            "explanation": "One of them is a number, the other one is a goal.",
-            "misconception": "You may have looked only at the word likelihood.",
+            "explanation": "The negative log-likelihood is a number that you can calculate, not a goal.",
             "hint": "Which name says that something should become as large as possible?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "One of the pairs does not fit.",
-        "misconception": "The four names sound alike.",
-        "hint": "Look for the extra word: log, negative or maximum."
+        "explanation": "These two do not belong together.",
+        "hint": "Which extra word does each name have: log, negative or maximum?"
       },
       "verification": {
         "kind": "conceptual",
         "rationale": "The question asks what names mean. Nothing is calculated."
       },
-      "whyCorrect": "“Log” turns the product into a sum. “Negative” makes a loss of it. “Maximum” is the goal."
+      "whyCorrect": "The logarithm turns the product into a sum, and the minus sign turns the sum into a loss. “Maximum” names the goal."
     }
   ]
 }

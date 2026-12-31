@@ -18,7 +18,7 @@ import { keepApp } from './state/update.ts';
 
 applyTheme(savedTheme());
 markStill();
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(savedTheme()));
+for (const query of ['(prefers-color-scheme: dark)', '(forced-colors: active)']) matchMedia(query).addEventListener('change', () => applyTheme(savedTheme()));
 
 const App = createApp();
 /** Storage normally answers at once. A device where it never does still gets its lessons. */

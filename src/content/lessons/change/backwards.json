@@ -3,8 +3,8 @@
   "unitId": "unit.change",
   "nodeId": "node.backwards",
   "metadata": {
-    "title": "From the end to the start",
-    "summary": "Two layers, and all slopes in one walk back.",
+    "title": "Backpropagation",
+    "summary": "Backpropagation finds the slope of the loss for every weight of a network, starting at the loss and going back to the input.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.backwards-1",
-      "statement": "Work out the numbers of two layers forwards"
+      "statement": "Calculate the values of a network with two layers in the forward pass"
     },
     {
       "id": "objective.backwards-2",
-      "statement": "Work out the slopes from the end to the start"
+      "statement": "Calculate the slopes for both weights in the backward pass"
     },
     {
       "id": "objective.backwards-3",
-      "statement": "Say why the way back saves so much work"
+      "statement": "Explain why the backward pass saves so much work"
     }
   ],
   "introducesSymbolId": null,
@@ -42,9 +42,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Backpropagation",
-      "explanation": "All common programs for AI train neural networks this way. Forward: work out the prediction and keep the numbers. Backward: walk from the loss to the first layer, and collect the slopes.",
-      "example": "For a neuron with the input $0.5$ and the arriving slope $-3$, the slope for the weight is $-1.5$."
+      "title": "How neural networks are trained",
+      "explanation": "The common programs for AI train neural networks with backpropagation. The forward pass calculates the prediction and keeps the values of all layers. The backward pass goes from the loss to the first layer and calculates the slope for each weight.",
+      "example": "If a neuron has the input $0.5$, and the slope $-3$ arrives at its output, the slope for the weight is $-3 \\cdot 0.5 = -1.5$."
     }
   ],
   "bookSectionIds": [
@@ -54,67 +54,52 @@
     {
       "id": "step.forward",
       "type": "story",
-      "prompt": "The way forward",
+      "prompt": "The forward pass",
       "visual": {
-        "kind": "function-machine",
-        "altText": "Two rules. The input 3 goes in. The first rule makes 2 times x and gives 6. The second rule makes 5 times x and gives 30.",
-        "interactive": true,
-        "variable": "x",
-        "input": 3,
-        "machines": [
-          {
-            "label": "layer 1: $2x$",
-            "expression": {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 2,
-                  "den": 1
-                },
-                {
-                  "op": "var",
-                  "name": "x"
-                }
-              ]
-            }
-          },
-          {
-            "label": "layer 2: $5x$",
-            "expression": {
-              "op": "mul",
-              "args": [
-                {
-                  "op": "rat",
-                  "num": 5,
-                  "den": 1
-                },
-                {
-                  "op": "var",
-                  "name": "x"
-                }
-              ]
-            }
-          }
+        "kind": "neural-network",
+        "altText": "Three circles in a row, joined by lines. The input 3 goes to the first layer with the weight 2, and its output is 6. This goes to the second layer with the weight 5, and its output is 30.",
+        "interactive": false,
+        "layers": [
+          [
+            "3"
+          ],
+          [
+            "6"
+          ],
+          [
+            "30"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              2
+            ]
+          ],
+          [
+            [
+              5
+            ]
+          ]
         ]
       },
       "body": [
-        "Here is a tiny network with two layers and one weight in each. The first weight $w_1$ is $2$, the second weight $w_2$ is $5$. The input $x$ is $3$.",
-        "Layer $1$ gives $a = w_1 x = 6$. Layer $2$ gives the prediction $z = w_2 a = 30$.",
-        "The right answer is $28$. So the error is $2$, and the loss is $f = 2^2 = 4$."
+        "This small network has two layers with one neuron each, and no biases. The input is $x = 3$, and the weights are $w_1 = 2$ and $w_2 = 5$.",
+        "Layer $1$ calculates $a = w_1 x = 6$, and layer $2$ calculates the prediction $z = w_2 a = 30$. The right answer is $28$, so the error is $2$ and the loss is $f = 2^2 = 4$.",
+        "This calculation from the input to the output is called the **forward pass**."
       ]
     },
     {
       "id": "step.question",
       "type": "story",
-      "prompt": "Two weights, two questions",
+      "prompt": "From the loss back to the weights",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the numbers of the way forward: x is 3, a is 6, z is 30, f is 4.",
+        "altText": "A list with the values from the forward pass: x is 3, a is 6, z is 30 and f is 4.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$x, a, z, f$",
+            "label": "",
             "rows": [
               [
                 3,
@@ -122,27 +107,32 @@
                 30,
                 4
               ]
+            ],
+            "columnNames": [
+              "$x$",
+              "$a$",
+              "$z$",
+              "$f$"
             ]
           }
         ]
       },
       "body": [
-        "Training needs two slopes: how does the loss react to $w_2$, and how does it react to $w_1$?",
-        "$w_2$ is near the end. $w_1$ is further away: its change goes through layer $2$ as well.",
-        "The trick is to start at the end, at the loss. Then walk back, one step at a time. Keep all the numbers from the way forward, you will need them."
+        "Training needs the slopes of the loss $f$ for both weights. A change of $w_2$ goes only through layer $2$, but a change of $w_1$ goes through both layers.",
+        "So we start at the loss and go back, one function at a time. This is called the **backward pass**. It needs the values from the forward pass again, so we keep them, as in the table."
       ]
     },
     {
       "id": "step.last-step",
       "type": "story",
-      "prompt": "Start at the loss",
+      "prompt": "The slope for the prediction",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the numbers of the way forward: x is 3, a is 6, z is 30, f is 4.",
+        "altText": "A list with the values from the forward pass: x is 3, a is 6, z is 30 and f is 4. The column for z is marked.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$x, a, z, f$",
+            "label": "",
             "rows": [
               [
                 3,
@@ -150,13 +140,22 @@
                 30,
                 4
               ]
+            ],
+            "columnNames": [
+              "$x$",
+              "$a$",
+              "$z$",
+              "$f$"
             ]
           }
-        ]
+        ],
+        "selected": {
+          "column": 3
+        }
       },
       "body": [
-        "First: how does the loss react to the prediction $z$? The loss is a square, so the slope is $2$ times the error: $2 \\cdot 2 = 4$.",
-        "Every slope that comes next uses this number."
+        "First we find how the loss reacts to the prediction $z$. The loss is the square of the error, so its slope is $2$ times the error. The error is $2$, so this is $2 \\cdot 2 = 4$. The loss is $4$ too, but only by accident.",
+        "Both weights change the loss only through $z$. So the slopes for both of them contain this factor $4$."
       ],
       "latex": "\\frac{\\partial f}{\\partial z} = 2 \\cdot 2 = 4"
     },
@@ -166,16 +165,20 @@
       "prompt": "Back through layer 2",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two rows. Upper row, the numbers a and z: 6 and 30. Lower row, the slopes of the loss f for a and for z: 20 and 4.",
+        "altText": "Two lists, one below the other, with a column for a and a column for z. The values are 6 and 30. The slopes of the loss f are 20 and 4.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$a, z$",
+            "label": "value",
             "rows": [
               [
                 6,
                 30
               ]
+            ],
+            "columnNames": [
+              "$a$",
+              "$z$"
             ]
           },
           {
@@ -190,26 +193,43 @@
         ]
       },
       "body": [
-        "The prediction is $z = w_2 a$. Two things can change it: the weight $w_2$ and the number $a$.",
-        "The slope of $w_2 a$ for the weight is $a$. So multiply $4$ by $6$. This is for training.",
-        "The slope of $w_2 a$ for $a$ is $w_2$. So multiply $4$ by $5$. We carry this result on to layer $1$."
+        "The prediction $z = w_2 a$ depends on $w_2$ and on $a$, so we find both slopes.",
+        "When only $w_2$ changes, $a = 6$ is a constant factor. The slope for $w_2$ is $4 \\cdot 6 = 24$, and training uses it to change this weight.",
+        "When only $a$ changes, $w_2 = 5$ is a constant factor. The slope for $a$ is $4 \\cdot 5 = 20$, and we need it for layer $1$."
       ],
       "latex": "\\frac{\\partial f}{\\partial w_2} = 24, \\quad \\frac{\\partial f}{\\partial a} = 4 \\cdot 5 = 20"
     },
     {
       "id": "step.second-weight",
       "type": "fill-number",
-      "prompt": "A new network: $a = w_1 x$ and $z = w_2 a$. Here $x = 2$, $w_1 = 4$ and $w_2 = 3$. The right answer is $25$, and the loss $f$ is the squared error. What is $\\frac{\\partial f}{\\partial w_2}$?",
+      "prompt": "Another network calculates $a = w_1 x$ and $z = w_2 a$, with $x = 2$, $w_1 = 4$ and $w_2 = 3$. The right answer is $25$, and the loss $f$ is the squared error. What is $\\frac{\\partial f}{\\partial w_2}$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "kind": "neural-network",
+        "altText": "Three circles in a row, joined by lines. The input 2 goes to a with the weight 4, and a goes to z with the weight 3.",
         "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
+        "layers": [
+          [
+            "2"
+          ],
+          [
+            "$a$"
+          ],
+          [
+            "$z$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              4
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -224,8 +244,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-2$ is $2$ times the error.",
-            "misconception": "You may have stopped after the first step back.",
+            "explanation": "$-2$ is $2$ times the error, which is the slope for the prediction $z$.",
             "hint": "What is $w_2$ multiplied by?"
           }
         },
@@ -236,9 +255,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The prediction is too small, so the error is below zero.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "The error is prediction minus right answer."
+            "explanation": "If you subtract the prediction from the right answer, the error has the wrong sign, and you get $16$.",
+            "hint": "Is the prediction too large or too small?"
           }
         },
         {
@@ -248,9 +266,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is the slope for $a$.",
-            "misconception": "You may have multiplied by the weight.",
-            "hint": "For the weight you need the number that goes into its layer."
+            "explanation": "$-6$ is the slope for $a$, $-2 \\cdot 3$.",
+            "hint": "Which factor of $z = w_2 a$ stays constant when $w_2$ changes?"
           }
         },
         {
@@ -260,16 +277,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-8$ is the error times $a$.",
-            "misconception": "You may have forgotten the $2$ of the square.",
-            "hint": "What is the slope of a square?"
+            "explanation": "$-8$ is only the error times $a$, $-1 \\cdot 8$.",
+            "hint": "The loss is the square of the error. What is its slope for $z$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for $w_2$.",
-        "misconception": "First go forward and find $a$, $z$ and the error.",
-        "hint": "$a = 8$, $z = 24$, and the error is $-1$. Now start at the end."
+        "explanation": "This is not the slope of the loss for $w_2$.",
+        "hint": "Start with the forward pass, and calculate $a$ and $z$."
       },
       "check": {
         "kind": "derivative",
@@ -325,7 +340,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Forward: $a = 8$, $z = 24$, error $-1$. Back: $\\frac{\\partial f}{\\partial z} = -2$. For $w_2$ multiply by $a$: $-2 \\cdot 8 = -16$."
+      "whyCorrect": "In the forward pass, $a = 4 \\cdot 2 = 8$ and $z = 3 \\cdot 8 = 24$, so the error is $-1$. In the backward pass, the slope for $z$ is $2 \\cdot (-1) = -2$. For $w_2$, multiply it by $a$: $-2 \\cdot 8 = -16$."
     },
     {
       "id": "step.layer-one",
@@ -333,49 +348,70 @@
       "prompt": "Back through layer 1",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two rows. Upper row, the numbers a and z: 6 and 30. Lower row, the slopes of the loss f for a and for z: 20 and 4.",
+        "altText": "Two lists, one below the other, with a column for each weight. The weights w 1 and w 2 are 2 and 5. The slopes of the loss f are 60 and 24.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$a, z$",
+            "label": "weight",
             "rows": [
               [
-                6,
-                30
+                2,
+                5
               ]
+            ],
+            "columnNames": [
+              "$w_1$",
+              "$w_2$"
             ]
           },
           {
             "label": "slope of $f$",
             "rows": [
               [
-                20,
-                4
+                60,
+                24
               ]
             ]
           }
         ]
       },
       "body": [
-        "Back to the first network, with $x = 3$. Now comes layer $1$: $a = w_1 x$. The slope $20$ arrives from layer $2$. For the weight, multiply it by the input $x$.",
-        "Done. We found both slopes, and nothing was worked out twice."
+        "In the first network, the slope for $a$ is $20$. Layer $1$ calculates $a = w_1 x$. When $w_1$ changes, $x = 3$ is a constant factor, so multiply $20$ by $3$.",
+        "Now we know the slopes for both weights. Each step used the slope from the step before, so nothing was calculated twice."
       ],
       "latex": "\\frac{\\partial f}{\\partial w_1} = 20 \\cdot 3 = 60"
     },
     {
       "id": "step.first-weight",
       "type": "fill-number",
-      "prompt": "The network of the question before: $a = w_1 x$ and $z = w_2 a$, with $x = 2$, $w_1 = 4$ and $w_2 = 3$. The right answer is $25$. So $\\frac{\\partial f}{\\partial z}$ is $-2$. What is $\\frac{\\partial f}{\\partial w_1}$?",
+      "prompt": "The network of the last question calculates $a = w_1 x$ and $z = w_2 a$, with $x = 2$, $w_1 = 4$ and $w_2 = 3$. The slope $\\frac{\\partial f}{\\partial z}$ is $-2$. What is $\\frac{\\partial f}{\\partial w_1}$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every tenth step. There are no dots.",
+        "kind": "neural-network",
+        "altText": "Three circles in a row, joined by lines. The input 2 goes to a with the weight 4, and a goes to z with the weight 3.",
         "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 10,
-        "marks": []
+        "layers": [
+          [
+            "2"
+          ],
+          [
+            "$a$"
+          ],
+          [
+            "$z$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              4
+            ]
+          ],
+          [
+            [
+              3
+            ]
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -390,8 +426,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is the slope for $a$.",
-            "misconception": "You may have stopped one step too early.",
+            "explanation": "$-6$ is the slope for $a$, $-2 \\cdot 3$.",
             "hint": "What is $w_1$ multiplied by?"
           }
         },
@@ -402,9 +437,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-4$ is $-2 \\cdot 2$.",
-            "misconception": "You may have skipped layer $2$.",
-            "hint": "The change of $w_1$ goes through both layers."
+            "explanation": "$-4$ is $-2 \\cdot 2$. The slope of layer $2$ is missing.",
+            "hint": "What is the slope of $z = w_2 a$ when $a$ changes?"
           }
         },
         {
@@ -414,9 +448,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-48$ is $-2 \\cdot 3 \\cdot 8$.",
-            "misconception": "You may have used $a$ instead of the input.",
-            "hint": "Which number goes into layer $1$?"
+            "explanation": "If you use $a$ instead of the input of layer $1$, you get $-6 \\cdot 8 = -48$.",
+            "hint": "What is $w_1$ multiplied by?"
           }
         },
         {
@@ -426,16 +459,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-24$ is $-2 \\cdot 3 \\cdot 4$.",
-            "misconception": "You may have multiplied by the weight itself.",
-            "hint": "The weight changes. What is it multiplied by?"
+            "explanation": "If you multiply by the weight $w_1$ itself, you get $-6 \\cdot 4 = -24$.",
+            "hint": "Which factor of $a = w_1 x$ stays constant when $w_1$ changes?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for $w_1$.",
-        "misconception": "Walk back through layer $2$, then through layer $1$.",
-        "hint": "Through layer $2$: multiply by $w_2$. In layer $1$: multiply by $x$."
+        "explanation": "This is not the slope of the loss for $w_1$.",
+        "hint": "First go back through layer $2$ to find the slope for $a$."
       },
       "check": {
         "kind": "derivative",
@@ -491,15 +522,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "Back through layer $2$: $-2 \\cdot 3 = -6$. That is the slope for $a$. In layer $1$, multiply by the input: $-6 \\cdot 2 = -12$."
+      "whyCorrect": "Back through layer $2$, multiply by $w_2$: the slope for $a$ is $-2 \\cdot 3 = -6$. In layer $1$, multiply by the input: the slope for $w_1$ is $-6 \\cdot 2 = -12$."
     },
     {
       "id": "step.saves",
       "type": "story",
-      "prompt": "Why backwards?",
+      "prompt": "One backward pass for all weights",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three rows, for a model with 2, with 100 and with 1000 weights. One weight at a time, it takes 2, 100 and 1000 walks forward. On the way back it takes 1 walk each time.",
+        "altText": "Three lists, one below the other, for models with 2, 100 and 1000 weights. If you change one weight after the other, you need 2, 100 and 1000 forward passes. With the other method, 1 backward pass is enough each time.",
         "interactive": false,
         "matrices": [
           {
@@ -513,7 +544,7 @@
             ]
           },
           {
-            "label": "one by one",
+            "label": "forward",
             "rows": [
               [
                 2,
@@ -523,7 +554,7 @@
             ]
           },
           {
-            "label": "way back",
+            "label": "backward",
             "rows": [
               [
                 1,
@@ -535,40 +566,44 @@
         ]
       },
       "body": [
-        "You could change one weight a little, go all the way forward, and see what the loss does. Then the same for the next weight. For a billion weights, that is a billion walks forward.",
-        "On the way back, all slopes come out in one walk. It takes about as much work as a few walks forward.",
-        "This method is called backpropagation. Without it, training a large model would take far too long."
+        "You could also find each slope with a tiny change of one weight and a new forward pass. This takes one forward pass for each weight, so billions for a large model.",
+        "A single backward pass gives the slopes for all weights, with about as much work as a few forward passes.",
+        "This method is called **backpropagation**. Without it, training a large model would take far too long."
       ]
     },
     {
       "id": "step.reuse",
       "type": "mcq",
-      "prompt": "On the way back you find $\\frac{\\partial f}{\\partial a}$, the slope for the number between the layers. Why do you keep it?",
+      "prompt": "The backward pass also calculates $\\frac{\\partial f}{\\partial a}$, the slope for the value between the layers. Why is this slope needed?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "neural-network",
+        "altText": "Three circles in a row. A line goes from x to a, and another one from a to z.",
         "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "layers": [
+          [
+            "$x$"
+          ],
+          [
+            "$a$"
+          ],
+          [
+            "$z$"
+          ]
+        ]
       },
       "choices": [
         {
           "id": "change",
-          "label": "Training uses it to change the number $a$.",
+          "label": "Training uses it to change the value $a$.",
           "correct": false,
           "feedback": {
-            "explanation": "$a$ is not a weight. It is worked out from the input each time.",
-            "misconception": "You may have thought that every slope belongs to something that training changes.",
+            "explanation": "$a$ is not a weight. It is calculated again for each input.",
             "hint": "Which numbers of the network does training change?"
           }
         },
         {
           "id": "right",
-          "label": "The weights of layers closer to the input need it.",
+          "label": "The slopes for weights closer to the input need it.",
           "correct": true
         },
         {
@@ -576,19 +611,17 @@
           "label": "It shows whether the prediction is right.",
           "correct": false,
           "feedback": {
-            "explanation": "For this you compare the prediction with the right answer.",
-            "misconception": "You may have mixed up the slope and the error.",
-            "hint": "Whose change goes through $a$ on its way to the loss?"
+            "explanation": "For this, you compare the prediction with the right answer.",
+            "hint": "Which weight changes the loss through $a$?"
           }
         },
         {
           "id": "second",
-          "label": "The weight $w_2$ in the next layer needs it.",
+          "label": "The slope for the weight $w_2$ in the next layer needs it.",
           "correct": false,
           "feedback": {
-            "explanation": "For $w_2$ you need the number $a$ itself, not the slope for $a$.",
-            "misconception": "You may have mixed up these two, or the order of the layers.",
-            "hint": "Whose change goes through $a$ on its way to the loss?"
+            "explanation": "The slope for $w_2$ needs the value $a$ itself, not the slope for $a$.",
+            "hint": "Which weight changes the loss through $a$?"
           }
         }
       ],
@@ -596,47 +629,64 @@
         "kind": "conceptual",
         "rationale": "The question asks why a result in between is kept. Nothing is calculated."
       },
-      "whyCorrect": "A change of an earlier weight goes through $a$. For $w_1$, you multiply this number by the input $x$. Weights still closer to the input need it too, so it is worked out only once."
+      "whyCorrect": "A change of $w_1$ reaches the loss through $a$, so the slope for $w_1$ is this slope times the input $x$. In a network with more layers, all weights before $a$ need it."
     },
     {
       "id": "step.meet",
       "type": "story",
-      "prompt": "Where paths meet, add",
+      "prompt": "Adding where paths meet",
       "visual": {
-        "kind": "matrix-grid",
-        "altText": "A list with the slopes that arrive at a from two sides: 5 and minus 2.",
+        "kind": "neural-network",
+        "altText": "A circle a on the left, joined by lines to two neurons on the right. In the backward pass, the slope 5 arrives at a from the first neuron, and the slope minus 2 from the second one.",
         "interactive": false,
-        "matrices": [
-          {
-            "label": "arrives at $a$",
-            "rows": [
-              [
-                5,
-                -2
-              ]
+        "layers": [
+          [
+            "$a$"
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "weights": [
+          [
+            [
+              5
+            ],
+            [
+              -2
             ]
-          }
+          ]
         ]
       },
       "body": [
-        "In a real network, the number $a$ goes on to many neurons. On the way back, a slope arrives from each of them.",
-        "You know what to do: these are several paths, so add. Here $5 + (-2) = 3$ goes on to the layer before."
+        "In a real network, the output $a$ of a neuron usually goes to many neurons. In the backward pass, a slope arrives from each of them.",
+        "These are several paths to the loss, so add the slopes. In the picture, the slope for $a$ is $5 + (-2) = 3$, and the backward pass goes on with this slope."
       ]
     },
     {
       "id": "step.one-step-back",
       "type": "fill-number",
-      "prompt": "In a large network, one neuron works out $a = w x$ with $x = 0.5$ and $w = 4$. On the way back, the slope $-3$ arrives at $a$. What is the slope of the loss for $w$?",
+      "prompt": "In a large network, one neuron calculates $a = wx$ with $x = 0.5$ and $w = 4$. In the backward pass, the slope $-3$ arrives at $a$. What is the slope of the loss for $w$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "kind": "neural-network",
+        "altText": "Two circles, joined by a line. The input 0.5 goes to a with the weight 4.",
         "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
+        "layers": [
+          [
+            "0.5"
+          ],
+          [
+            "$a$"
+          ]
+        ],
+        "weights": [
+          [
+            [
+              4
+            ]
+          ]
+        ]
       },
       "answer": {
         "op": "rat",
@@ -652,9 +702,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-12$ is $-3 \\cdot 4$. This goes on to $x$.",
-            "misconception": "You may have multiplied by the weight.",
-            "hint": "For the weight: what is it multiplied by?"
+            "explanation": "$-12$ is $-3 \\cdot 4$, the slope for the input $x$.",
+            "hint": "Which factor of $wx$ stays constant when $w$ changes?"
           }
         },
         {
@@ -664,9 +713,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "A minus arrives, and the input is above zero.",
-            "misconception": "You may have dropped the minus sign.",
-            "hint": "What is $-3 \\cdot 0.5$?"
+            "explanation": "If you overlook the minus sign of $-3$, you get $1.5$.",
+            "hint": "Which sign does the product of a negative and a positive number have?"
           }
         },
         {
@@ -676,9 +724,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is $-3 \\cdot 4 \\cdot 0.5$.",
-            "misconception": "You may have multiplied by both numbers.",
-            "hint": "Only one of them stands beside the weight."
+            "explanation": "$-6$ is $-3 \\cdot 4 \\cdot 0.5$, with both factors of $wx$.",
+            "hint": "What is the slope of $wx$ when only $w$ changes?"
           }
         },
         {
@@ -688,16 +735,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$-2.5$ is $-3 + 0.5$.",
-            "misconception": "You may have added.",
-            "hint": "Along one path, slopes are multiplied."
+            "explanation": "If you add the slope and the input, you get $-3 + 0.5 = -2.5$.",
+            "hint": "What does the chain rule do with the slopes on a path?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope for $w$.",
-        "misconception": "You need only this one step. The rest of the network is already in the $-3$.",
-        "hint": "Multiply what arrives by the slope of $wx$ for the weight."
+        "explanation": "This is not the slope of the loss for $w$.",
+        "hint": "What is the slope of $wx$ when only $w$ changes?"
       },
       "check": {
         "kind": "numeric",
@@ -722,7 +767,7 @@
           "den": 2
         }
       },
-      "whyCorrect": "For the weight, the slope of $wx$ is the input $0.5$. So it is $-3 \\cdot 0.5 = -1.5$. The rest of the network does not matter any more."
+      "whyCorrect": "When $w$ changes, the slope of $wx$ is the input $0.5$. So the slope of the loss is $-3 \\cdot 0.5 = -1.5$. The $-3$ already contains the rest of the network."
     }
   ]
 }

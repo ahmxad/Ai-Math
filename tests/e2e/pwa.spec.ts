@@ -5,7 +5,7 @@ import { extname } from 'node:path';
 import type { Page } from '@playwright/test';
 import type { Lesson } from '../../src/contracts/curriculum.ts';
 import { finishLesson, newProgress } from '../../src/services/progress.ts';
-import { saveProgress } from './open-step.ts';
+import { savedProgress, saveProgress } from './open-step.ts';
 import { lessons, openLesson, playStep } from './play.ts';
 import { expect, test } from './test.ts';
 
@@ -21,12 +21,18 @@ test('the manifest and its icons are available', async ({ page, request }) => {
   const href = await page.locator('link[rel=manifest]').getAttribute('href');
   const manifest = await (await request.get(href ?? '')).json();
   expect(manifest).toMatchObject({ name: 'AI Math Quest', display: 'standalone', start_url: './', scope: './' });
-  for (const { src } of manifest.icons) expect((await request.get(src)).ok(), src).toBe(true);
+  for (const { src } of [...manifest.icons, ...manifest.screenshots]) expect((await request.get(src)).ok(), src).toBe(true);
+  for (const { url } of manifest.shortcuts) {
+    await page.goto(url);
+    await expect(page.locator('h1').first(), url).toBeVisible();
+    await expect(page.locator('h1').first(), url).not.toHaveText('Page not found');
+  }
 });
 
 test('an installed app opens and works without a network', async ({ page, context }) => {
   await page.goto('/');
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  // On the first visit, the two pictures behind the pages are stored last.
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open('ai-math-quest-course')).keys()).filter(({ url }) => url.endsWith('.webp')).length)).toBe(2);
   await context.setOffline(true);
 
   // A fresh page and an address that is not a file: only the service worker can answer.
@@ -53,6 +59,7 @@ test('a whole lesson can be done without a network, and is still finished after 
   await openLesson(offline, lesson!);
   for (const step of lesson!.steps) await playStep(offline, step, false);
   await expect(offline.locator('h1')).toHaveText(/^(Lesson|Unit|Level) finished/);
+  await expect.poll(async () => (await savedProgress(offline))?.nodes[lesson!.nodeId]?.status).toBe('completed');
   await offline.close();
 
   const restarted = await context.newPage();

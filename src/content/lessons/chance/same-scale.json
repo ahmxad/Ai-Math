@@ -3,8 +3,8 @@
   "unitId": "unit.chance",
   "nodeId": "node.same-scale",
   "metadata": {
-    "title": "On the same scale",
-    "summary": "Subtract the mean, divide by the standard deviation.",
+    "title": "The z-score",
+    "summary": "The z-score says how many standard deviations a number is above or below the mean.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.same-scale-1",
-      "statement": "Rescale a number and a list"
+      "statement": "Calculate the z-score of a number, and rescale a list"
     },
     {
       "id": "objective.same-scale-2",
-      "statement": "Go back to the old scale"
+      "statement": "Find a number from its z-score"
     },
     {
       "id": "objective.same-scale-3",
-      "statement": "Say what a layer norm does"
+      "statement": "Explain how a transformer rescales its vectors"
     }
   ],
   "introducesSymbolId": "symbol.z-score",
@@ -41,9 +41,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Layer norm",
-      "explanation": "Many models bring the list of each word back to the same scale in every layer. So the numbers stay in a range in which training works well.",
-      "example": "A list with the mean $3$ and the variance $16$: rescaling turns the entry $13$ into $2.5$."
+      "title": "Rescaling in every layer",
+      "explanation": "Many models rescale the vector of each word in every layer. So the numbers stay in a range in which training works well.",
+      "example": "In a vector with the mean $5$ and the variance $9$, rescaling turns the entry $11$ into $2$."
     }
   ],
   "bookSectionIds": [
@@ -101,10 +101,10 @@
     {
       "id": "step.two-tests",
       "type": "story",
-      "prompt": "Two tests",
+      "prompt": "Two classes, two scales",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Graph paper with two rows of points. The upper row has points at 1, 3 and 5. The lower row has points at 6, 7 and 8.",
+        "altText": "Graph paper with two rows of dots. The upper row is labelled class 1, with dots at 1, 3 and 5. The lower row is labelled class 2, with dots at 6, 7 and 8.",
         "interactive": false,
         "x": {
           "min": 0,
@@ -112,7 +112,7 @@
         },
         "y": {
           "min": 0,
-          "max": 3
+          "max": 4
         },
         "points": [
           {
@@ -121,7 +121,8 @@
           },
           {
             "x": 3,
-            "y": 2
+            "y": 2,
+            "label": "class 1"
           },
           {
             "x": 5,
@@ -133,7 +134,8 @@
           },
           {
             "x": 7,
-            "y": 1
+            "y": 1,
+            "label": "class 2"
           },
           {
             "x": 8,
@@ -142,48 +144,60 @@
         ]
       },
       "body": [
-        "Two teachers give points in different ways. In the first class the points lie around $3$ and spread widely. In the second class they lie around $7$, close together.",
-        "To compare them, bring both on the same scale. First move each list, so that its mean is $0$. Then stretch or shrink it, so that $\\sigma$ is $1$."
+        "Two teachers give points in different ways. In the first class, three people got $1$, $3$ and $5$ points, and in the second class $6$, $7$ and $8$. Compared with the rest of the class, which is better: $5$ points in the first class or $8$ in the second?",
+        "To find out, bring both lists to the same scale. Then each has the mean $0$ and the standard deviation $1$."
       ]
     },
     {
       "id": "step.formula",
       "type": "story",
-      "prompt": "Two moves in one formula",
+      "prompt": "The z-score",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5. A dot labelled mu sits on 0. A dot labelled one sigma higher sits on 1.",
+        "altText": "A number line for the points, from 40 to 100, with a number at every tenth step. Five dots are labelled with their z-scores: 50 has minus 2, 60 has minus 1, 70 has 0, 80 has 1, and 90 has 2.",
         "interactive": false,
         "range": {
-          "min": -5,
-          "max": 5
+          "min": 40,
+          "max": 100
         },
-        "tick": 1,
+        "tick": 10,
         "marks": [
           {
-            "value": 0,
-            "label": "$\\mu$"
+            "value": 50,
+            "label": "$-2$"
           },
           {
-            "value": 1,
-            "label": "$\\mu + \\sigma$"
+            "value": 60,
+            "label": "$-1$"
+          },
+          {
+            "value": 70,
+            "label": "$0$"
+          },
+          {
+            "value": 80,
+            "label": "$1$"
+          },
+          {
+            "value": 90,
+            "label": "$2$"
           }
         ]
       },
       "body": [
-        "Subtract the mean, then divide by the standard deviation. The new number is often called $z$.",
-        "$z$ says how many $\\sigma$ a number lies from the mean. Above the mean it is above zero, below the mean it is below zero.",
-        "Read it aloud: z equals x minus mu, divided by sigma. It works only if $\\sigma$ is not $0$."
+        "In a test, the mean is $70$ points, and $\\sigma$ is $10$. A result of $90$ points is $20$ above the mean, which is $2$ standard deviations. So its **z-score** is $2$.",
+        "To calculate a z-score, subtract the mean, and divide by the standard deviation. Below the mean, it is negative.",
+        "Read it aloud: z equals x minus mu, over sigma. This works only if $\\sigma$ is not $0$."
       ],
       "latex": "z = \\frac{x - \\mu}{\\sigma}"
     },
     {
       "id": "step.below",
       "type": "fill-number",
-      "prompt": "A list has $\\mu = 20$ and $\\sigma = 4$. How many $\\sigma$ does $x = 14$ lie from the mean? Use a minus if it is below.",
+      "prompt": "A list has $\\mu = 20$ and $\\sigma = 4$. What is the z-score of $x = 14$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 40, with a number at every tenth step. Dots labelled x and mu sit on 14 and on 20.",
+        "altText": "A number line from 0 to 40, with a number at every tenth step. A dot labelled x is at 14, and a dot labelled mu is at 20.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -215,9 +229,8 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "$14$ lies below the mean.",
-            "misconception": "You may have subtracted $x$ from the mean.",
-            "hint": "Which number comes first in the formula?"
+            "explanation": "If you subtract $x$ from the mean, you get $\\frac{20 - 14}{4} = 1.5$. But $14$ is below the mean.",
+            "hint": "Which number comes first in the numerator, $x$ or $\\mu$?"
           }
         },
         {
@@ -227,9 +240,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-6$ is $14 - 20$.",
-            "misconception": "You may have stopped too early.",
-            "hint": "Now divide $-6$ by $\\sigma$."
+            "explanation": "$-6$ is only the numerator, $14 - 20$.",
+            "hint": "One standard deviation is $4$. How many of them are $-6$?"
           }
         },
         {
@@ -239,16 +251,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is $14 - 5$.",
-            "misconception": "You may have divided only the mean by $4$.",
-            "hint": "Work out the numerator first. Then divide it by $\\sigma$."
+            "explanation": "If you divide only the mean by $4$, you get $14 - 5 = 9$.",
+            "hint": "Calculate the whole numerator first."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of standard deviations.",
-        "misconception": "There are two moves, and the order matters.",
-        "hint": "First $14 - 20$. Then divide by $4$."
+        "explanation": "This is not the z-score of $14$.",
+        "hint": "How far is $14$ from the mean, and on which side?"
       },
       "check": {
         "kind": "numeric",
@@ -279,35 +289,49 @@
           "den": 2
         }
       },
-      "whyCorrect": "$14 - 20$ is $-6$, and $\\frac{-6}{4}$ is $-1.5$. So $14$ lies one and a half standard deviations below the mean."
+      "whyCorrect": "The difference from the mean is $14 - 20 = -6$, and $\\frac{-6}{4} = -1.5$. So $14$ is one and a half standard deviations below the mean."
     },
     {
       "id": "step.list",
       "type": "story",
-      "prompt": "A whole list",
+      "prompt": "Rescaling a list",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Graph paper with two rows of points. The upper row has points at 1, 3 and 5. The lower row has points at about minus 1.2, at 0 and at about 1.2.",
+        "altText": "Graph paper with three rows of dots. Class 1 has dots at 1, 3 and 5, and class 2 at 6, 7 and 8. Below them, the new list has dots at about minus 1.2, at 0 and at about 1.2.",
         "interactive": false,
         "x": {
-          "min": -5,
-          "max": 5
+          "min": -2,
+          "max": 8
         },
         "y": {
           "min": 0,
-          "max": 3
+          "max": 5
         },
         "points": [
           {
             "x": 1,
-            "y": 2
+            "y": 4
           },
           {
             "x": 3,
-            "y": 2
+            "y": 4,
+            "label": "class 1"
           },
           {
             "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 2,
+            "label": "class 2"
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
             "y": 2
           },
           {
@@ -320,23 +344,23 @@
           },
           {
             "x": 1.22,
-            "y": 1
+            "y": 1,
+            "label": "new list"
           }
         ]
       },
       "body": [
-        "Do this with every number of a list. We call this rescaling the list. In the picture, $[1, 3, 5]$ becomes about $[-1.2, 0, 1.2]$.",
-        "The new list has the mean $0$ and the standard deviation $1$. This is true for every list, if its numbers are not all the same.",
-        "The reason: subtracting $\\mu$ moves the mean to $0$. Dividing by $\\sigma$ divides the spread by itself, and that gives $1$."
+        "Rescaling a list means replacing every number by its z-score. The first class, $[1, 3, 5]$, has the mean $3$ and a standard deviation of about $1.63$, so it becomes about $[-1.2, 0, 1.2]$. The second class, $[6, 7, 8]$, gives the same new list, so $5$ points in the first class are as good as $8$ in the second.",
+        "The new list has the mean $0$, because $\\mu$ was subtracted. Its standard deviation is $1$, because every difference was divided by the old one."
       ]
     },
     {
       "id": "step.rescale",
       "type": "mcq",
-      "prompt": "Rescale the list $[3, 3, 11, 11]$. What comes out?",
+      "prompt": "Which list do you get when you rescale $[3, 3, 11, 11]$?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. Dots sit on 3 and on 11, two on each.",
+        "altText": "A number line from 0 to 20, with a number at every second step. Dots are at 3 and 11. Each one is labelled twice, because the list has two numbers there.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -345,10 +369,12 @@
         "tick": 2,
         "marks": [
           {
-            "value": 3
+            "value": 3,
+            "label": "twice"
           },
           {
-            "value": 11
+            "value": 11,
+            "label": "twice"
           }
         ]
       },
@@ -451,9 +477,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The mean is $0$, but the standard deviation is still $4$.",
-            "misconception": "You may have stopped after the first move.",
-            "hint": "What is $\\sigma$ of this list?"
+            "explanation": "This list has the mean $0$, but its standard deviation is still $4$.",
+            "hint": "What comes after subtracting the mean?"
           }
         },
         {
@@ -652,9 +677,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "The mean of this list is $0.5$, not $0$.",
-            "misconception": "You may have put the smallest number on $0$ and the largest on $1$.",
-            "hint": "Which number becomes $0$: the smallest one or the mean?"
+            "explanation": "Here the smallest number became $0$ and the largest became $1$, so the mean is $0.5$, not $0$.",
+            "hint": "What is the mean of $[3, 3, 11, 11]$? Subtract it from each number."
           }
         },
         {
@@ -755,9 +779,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the distances were divided by $16$.",
-            "misconception": "You may have divided by the variance.",
-            "hint": "What is the root of $16$?"
+            "explanation": "If you divide by the variance, $16$, you get $\\frac{-4}{16} = -0.25$.",
+            "hint": "What is $\\sigma$, if the variance is $16$?"
           }
         }
       ],
@@ -1017,15 +1040,15 @@
           }
         }
       },
-      "whyCorrect": "The mean is $7$. Every distance is $4$, so $\\sigma$ is $4$. $\\frac{3 - 7}{4}$ is $-1$ and $\\frac{11 - 7}{4}$ is $1$."
+      "whyCorrect": "The mean is $7$, and every number is $4$ away from it, so $\\sigma = 4$. The z-scores are $\\frac{3 - 7}{4} = -1$ and $\\frac{11 - 7}{4} = 1$."
     },
     {
       "id": "step.back",
       "type": "story",
-      "prompt": "And back again",
+      "prompt": "From the z-score back to the number",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. Dots labelled mu and x sit on 50 and on 65.",
+        "altText": "A number line from 0 to 100, with a mark at every tenth step and a number at every twentieth. A dot labelled mu is at 50, and a dot labelled x is at 65.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -1044,18 +1067,19 @@
         ]
       },
       "body": [
-        "To go back, undo both moves in the opposite order. First multiply by $\\sigma$, then add $\\mu$.",
-        "With $\\mu = 50$ and $\\sigma = 10$, the number $z = 1.5$ belongs to $15 + 50$, so to $65$."
+        "If you know the z-score, you can find the number $x$. Undo both calculations, the last one first: multiply by $\\sigma$, then add $\\mu$.",
+        "Take $\\mu = 50$, $\\sigma = 10$ and the z-score $1.5$. The number is $10 \\cdot 1.5 = 15$ above the mean, so it is $15 + 50 = 65$.",
+        "Read it aloud: x equals sigma times z, plus mu."
       ],
       "latex": "x = \\sigma z + \\mu"
     },
     {
       "id": "step.go-back",
       "type": "fill-number",
-      "prompt": "A list has $\\mu = 30$ and $\\sigma = 5$. One number has $z = -2$. What was this number?",
+      "prompt": "A list has $\\mu = 30$ and $\\sigma = 5$. One of its numbers has the z-score $-2$. Which number is it?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 60, with a number at every tenth step. A dot labelled mu sits on 30.",
+        "altText": "A number line from 0 to 60, with a number at every tenth step. A dot labelled mu is at 30.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -1082,9 +1106,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$28$ is $30 - 2$.",
-            "misconception": "You may have forgotten to multiply by $\\sigma$.",
-            "hint": "How long is one $\\sigma$ here?"
+            "explanation": "If you add only $-2$ to the mean, you get $28$. But $-2$ counts standard deviations.",
+            "hint": "How much are two standard deviations here?"
           }
         },
         {
@@ -1094,9 +1117,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$40$ lies above the mean.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "On which side of the mean is a $z$ below zero?"
+            "explanation": "If you overlook the minus sign, you get $10 + 30 = 40$, which is above the mean.",
+            "hint": "On which side of the mean is a number with a negative z-score?"
           }
         },
         {
@@ -1106,9 +1128,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-10$ is $5 \\cdot (-2)$.",
-            "misconception": "You may have stopped too early.",
-            "hint": "This is the distance to the mean. Where is the number?"
+            "explanation": "$-10$ is $5 \\cdot (-2)$, which is only the difference from the mean.",
+            "hint": "You have multiplied by $\\sigma$. Which calculation comes after it?"
           }
         },
         {
@@ -1118,16 +1139,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$140$ is $5 \\cdot (-2 + 30)$.",
-            "misconception": "You may have added the mean first.",
-            "hint": "Undo the last move first: that was the division."
+            "explanation": "If you add the mean before you multiply, you get $5 \\cdot (-2 + 30) = 140$.",
+            "hint": "For a z-score, the division comes last. So undo it first."
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the old number.",
-        "misconception": "There are two moves to undo.",
-        "hint": "Go $2$ times $\\sigma$ to the left of the mean."
+        "explanation": "The z-score of this number is not $-2$.",
+        "hint": "On which side of the mean is this number, and how far away?"
       },
       "check": {
         "kind": "numeric",
@@ -1162,7 +1181,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$5 \\cdot (-2)$ is $-10$, and $-10 + 30$ is $20$. Check it: $\\frac{20 - 30}{5} = -2$."
+      "whyCorrect": "Multiply by $\\sigma$, then add $\\mu$: $5 \\cdot (-2) + 30 = -10 + 30 = 20$. Check: $\\frac{20 - 30}{5} = -2$."
     },
     {
       "id": "step.stays",
@@ -1170,11 +1189,11 @@
       "prompt": "What stays the same",
       "visual": {
         "kind": "coordinate-plane",
-        "altText": "Graph paper with two rows of points. The upper row has points at 1, 3 and 5. The lower row has points at about minus 1.2, at 0 and at about 1.2.",
+        "altText": "Graph paper with two rows of dots. The upper row has dots at 0, 2, 3, 4 and 6. The lower row has dots at minus 1.5, minus 0.5, 0, 0.5 and 1.5.",
         "interactive": false,
         "x": {
-          "min": -5,
-          "max": 5
+          "min": -2,
+          "max": 6
         },
         "y": {
           "min": 0,
@@ -1182,7 +1201,11 @@
         },
         "points": [
           {
-            "x": 1,
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 2,
             "y": 2
           },
           {
@@ -1190,11 +1213,19 @@
             "y": 2
           },
           {
-            "x": 5,
+            "x": 4,
             "y": 2
           },
           {
-            "x": -1.22,
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": -1.5,
+            "y": 1
+          },
+          {
+            "x": -0.5,
             "y": 1
           },
           {
@@ -1202,23 +1233,27 @@
             "y": 1
           },
           {
-            "x": 1.22,
+            "x": 0.5,
+            "y": 1
+          },
+          {
+            "x": 1.5,
             "y": 1
           }
         ]
       },
       "body": [
-        "Rescaling moves the whole list and stretches it evenly. $\\sigma$ is above zero, so nothing is turned around.",
-        "The order stays, and the pattern of near and far stays. The largest number is still the largest."
+        "Rescaling moves a list, and it stretches or shrinks it evenly. In the picture, $[0, 2, 3, 4, 6]$ has $\\sigma = 2$. So in the new list, every gap between two numbers is half as wide.",
+        "A wide gap is still wider than a narrow one. The order does not change either, because $\\sigma$ is positive. So the largest number is still the largest."
       ]
     },
     {
       "id": "step.constant",
       "type": "mcq",
-      "prompt": "Somebody wants to rescale the list $[4, 4, 4]$. What goes wrong?",
+      "prompt": "Someone wants to rescale the list $[4, 4, 4]$. What goes wrong?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 10. Three dots lie on top of each other on 4.",
+        "altText": "A number line from 0 to 10. One dot at 4 is labelled 4, 4, 4, because all three numbers are at the same place.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -1227,7 +1262,8 @@
         "tick": 1,
         "marks": [
           {
-            "value": 4
+            "value": 4,
+            "label": "4, 4, 4"
           }
         ]
       },
@@ -1237,9 +1273,8 @@
           "label": "The mean is $4$, but it should be $0$.",
           "correct": false,
           "feedback": {
-            "explanation": "The first move makes any mean $0$.",
-            "misconception": "You may have thought that the mean must be $0$ before.",
-            "hint": "What do the numbers become after the first move? What comes next?"
+            "explanation": "The old mean can be any number. Subtracting it makes the new mean $0$.",
+            "hint": "What does the list become when you subtract $4$? What comes next?"
           }
         },
         {
@@ -1247,24 +1282,22 @@
           "label": "Three numbers are too few.",
           "correct": false,
           "feedback": {
-            "explanation": "The formula works for short lists too.",
-            "misconception": "You may have thought that a mean needs many numbers.",
-            "hint": "Try both moves with this list. Where do you get stuck?"
+            "explanation": "The formula also works for three numbers, as with $[1, 3, 5]$.",
+            "hint": "Try both calculations with this list. Which one is not possible?"
           }
         },
         {
           "id": "right",
-          "label": "$\\sigma$ is $0$: the division fails.",
+          "label": "$\\sigma$ is $0$, so the division is not possible.",
           "correct": true
         },
         {
           "id": "nothing",
-          "label": "Nothing: the result is $[1, 1, 1]$.",
+          "label": "Nothing. The result is $[1, 1, 1]$.",
           "correct": false,
           "feedback": {
-            "explanation": "The first move gives $[0, 0, 0]$, not $[4, 4, 4]$.",
-            "misconception": "You may have divided $4$ by $4$.",
-            "hint": "By which number do you divide after the first move?"
+            "explanation": "If you divide by the mean, you get $[1, 1, 1]$. But the mean is subtracted, which gives $[0, 0, 0]$.",
+            "hint": "By which number do you divide after that?"
           }
         }
       ],
@@ -1272,15 +1305,15 @@
         "kind": "conceptual",
         "rationale": "The question asks which move of the method is not possible."
       },
-      "whyCorrect": "All numbers are the same, so every distance is $0$ and $\\sigma$ is $0$. The second move would divide by zero."
+      "whyCorrect": "All numbers are the same, so every difference from the mean is $0$, and so is $\\sigma$. The second calculation would divide by zero."
     },
     {
       "id": "step.norm",
       "type": "story",
-      "prompt": "Layer norm",
+      "prompt": "Rescaling in a transformer",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the four numbers 3, 3, 11, 11, and below it the rescaled list minus 1, minus 1, 1, 1.",
+        "altText": "A vector with the entries 3, 3, 11 and 11, labelled before. Below it is the rescaled vector with the entries minus 1, minus 1, 1 and 1, labelled after.",
         "interactive": false,
         "matrices": [
           {
@@ -1308,18 +1341,18 @@
         ]
       },
       "body": [
-        "In a transformer, each word is a long list of numbers. In every layer, many models rescale each list by itself. This is called layer norm.",
-        "$\\sigma$ is the root of the variance. Before taking the root, the program adds a tiny number to the variance. So it never divides by $0$.",
-        "At the end, the number at each place is multiplied by one more number. Then another one is added. Each place has its own two numbers for this. Training finds them, just as it finds the weights. So the list can still get another scale, if that works better."
+        "In a transformer, each word is a vector with many entries. In every layer, many transformers rescale each vector by itself.",
+        "If all entries were the same, $\\sigma$ would be $0$. So the program adds a tiny number to the variance before it takes the square root.",
+        "After that, the model can choose a new scale for each entry: it multiplies the entry by one number and adds a second one. Training finds these numbers."
       ]
     },
     {
       "id": "step.norm-entry",
       "type": "fill-number",
-      "prompt": "A layer norm works on a list with the mean $3$ and the variance $16$. One entry is $13$. What is it after subtracting the mean and dividing by $\\sigma$?",
+      "prompt": "A transformer rescales a vector with the mean $3$ and the variance $16$. One of its entries is $13$. What is its z-score?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. Dots labelled mu and entry sit on 3 and on 13.",
+        "altText": "A number line from 0 to 20, with a number at every second step. A dot labelled mu is at 3, and a dot labelled entry is at 13.",
         "interactive": false,
         "range": {
           "min": 0,
@@ -1351,9 +1384,8 @@
             "den": 8
           },
           "feedback": {
-            "explanation": "$0.625$ is $10$ divided by $16$.",
-            "misconception": "You may have divided by the variance.",
-            "hint": "What is $\\sigma$ when $\\sigma^2$ is $16$?"
+            "explanation": "If you divide by the variance, you get $\\frac{10}{16} = 0.625$.",
+            "hint": "What is $\\sigma$, if $\\sigma^2 = 16$?"
           }
         },
         {
@@ -1363,9 +1395,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is $13 - 3$.",
-            "misconception": "You may have stopped after the first move.",
-            "hint": "What comes after subtracting the mean?"
+            "explanation": "$10$ is only the difference from the mean, $13 - 3$.",
+            "hint": "How many standard deviations is this? Find $\\sigma$ first."
           }
         },
         {
@@ -1375,16 +1406,14 @@
             "den": 4
           },
           "feedback": {
-            "explanation": "$3.25$ is $13$ divided by $4$.",
-            "misconception": "You may have forgotten the mean.",
-            "hint": "How far is $13$ from the mean?"
+            "explanation": "If you do not subtract the mean, you get $\\frac{13}{4} = 3.25$.",
+            "hint": "How far above the mean is $13$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the rescaled entry.",
-        "misconception": "The variance is given, not the standard deviation.",
-        "hint": "First take the root of $16$. Then use the formula."
+        "explanation": "This is not the z-score of $13$.",
+        "hint": "The variance is $16$. What is the standard deviation?"
       },
       "check": {
         "kind": "numeric",
@@ -1418,7 +1447,7 @@
           "den": 2
         }
       },
-      "whyCorrect": "$\\sigma$ is the root of $16$, so $4$. $13 - 3$ is $10$, and $\\frac{10}{4}$ is $2.5$."
+      "whyCorrect": "The square root of $16$ is $4$, so $\\sigma = 4$. The z-score is $\\frac{13 - 3}{4} = \\frac{10}{4} = 2.5$."
     }
   ]
 }

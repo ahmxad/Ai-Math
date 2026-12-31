@@ -25,6 +25,10 @@ test('a goal decides which lesson is next, and after it the course goes on', () 
   expect(after()).toBe(adding!.id);
   expect(after(adding!)).toBe(dots!.id);
   expect(after(adding!, dots!)).toBe(extra!.id);
+  // At the end of a lesson that the goal does not need, the course goes on from there.
+  const aimed = finishLesson(aimAt(empty, 'goal.dots', now), adding!, now);
+  expect(nextLesson(aimed, fixtureCurriculum, adding!.id)?.id).toBe(dots!.id);
+  expect(nextLesson(finishLesson(aimAt(empty, 'goal.dots', now), extra!, now), fixtureCurriculum, extra!.id)?.id).toBe(adding!.id);
   // A goal that a later version does not know is the same as none.
   expect(nextLesson(aimAt(empty, 'goal.gone', now), fixtureCurriculum)?.id).toBe(adding!.id);
 });

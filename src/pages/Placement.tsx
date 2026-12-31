@@ -66,7 +66,7 @@ function Test(props: { readonly test: PlacementTest }) {
         <Match when={question()} keyed>
           {({ group, question: { lessonId, stepId } }) => (
             <>
-              <div class="flex flex-wrap items-center justify-between gap-x-4 px-5 pt-2">
+              <div class="player-position flex flex-wrap items-center justify-between gap-x-4 px-5 pt-2">
                 <p id="position" class="text-base text-muted">
                   Topic {props.test.groups.indexOf(group) + 1} of {topics()}: {group.title}
                 </p>

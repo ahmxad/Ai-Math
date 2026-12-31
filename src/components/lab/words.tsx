@@ -242,10 +242,10 @@ const PARTS = [
   ['Numbers', 0.08, 'numbers'],
   ['Attention', 0.24, 'head1'],
   ['Network', 0.5, 'network'],
-  ['Chances', 0.69, 'chance'],
+  ['Probabilities', 0.69, 'chance'],
 ] as const;
 
-/** The text runs down through the model to the chances of the next word. */
+/** The text runs down through the model to the probabilities of the next word. */
 export function Transformer(props: SceneProps) {
   const text = createMemo(() => textOf(props.values));
   /** Everything about one text together, so that the drawing never mixes two of them. */
@@ -286,7 +286,7 @@ export function Transformer(props: SceneProps) {
           <For each={PARTS}>
             {([name, share, part], index) => (
               <Show when={come(index()) > 0.5}>
-                <Tag scene={props} part={part} x={left() + 42} y={y(share)}>
+                <Tag scene={props} part={part} x={left() + 52} y={y(share)}>
                   {name}
                 </Tag>
               </Show>

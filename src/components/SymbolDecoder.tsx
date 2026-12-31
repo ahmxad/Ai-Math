@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show, useContext } from 'solid-js';
 import type { SymbolEntry } from '../contracts/curriculum.ts';
+import { signIn } from '../services/text.ts';
 import { CurriculumContext } from '../state/curriculum.ts';
 import { BookmarkButton } from './BookmarkButton.tsx';
 import { Formula, RichText } from './RichText.tsx';
@@ -47,7 +48,7 @@ export function SymbolSheet(props: { readonly symbol: SymbolEntry; readonly onCl
       onClose={() => props.onClose()}
       action={<BookmarkButton id={props.symbol.id} name={props.symbol.name} />}
       sign={
-        <span class="text-3xl">
+        <span class="text-[min(1.875rem,10vw)] leading-tight">
           <RichText text={`$${props.symbol.latex}$`} />
         </span>
       }
@@ -79,8 +80,8 @@ export function SymbolTile(props: { readonly symbol: SymbolEntry; readonly onOpe
   );
 }
 
-/** Buttons for the given symbols. Each one opens its explanation on top of the page. */
-export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] }) {
+/** Buttons for the given symbols, as they look in `latex`. Each one opens its explanation on top of the page. */
+export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[]; readonly latex?: string }) {
   const [open, setOpen] = createSignal<SymbolEntry | null>(null);
   return (
     <>
@@ -90,16 +91,15 @@ export function SymbolChips(props: { readonly symbols: readonly SymbolEntry[] })
             <li>
               <button
                 type="button"
-                class="flex min-h-11 items-center gap-2 rounded-card bg-primary-soft px-3.5 text-base"
+                class="flex min-h-11 items-stretch overflow-hidden rounded-card border border-edge text-left text-base active:bg-primary-soft"
                 onClick={() => setOpen(symbol)}
               >
-                <span aria-hidden="true">
-                  <RichText text={`$${symbol.latex}$`} />
+                <span aria-hidden="true" class="grid min-w-11 place-items-center bg-primary-soft px-2.5">
+                  <RichText text={`$${signIn(props.latex ?? '', symbol)}$`} />
                 </span>
-                <span>
+                <span class="self-center px-3">
                   <span class="sr-only">Explain symbol: </span>
                   {symbol.name}
-                  <span aria-hidden="true"> ?</span>
                 </span>
               </button>
             </li>

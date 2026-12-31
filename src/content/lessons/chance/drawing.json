@@ -3,8 +3,8 @@
   "unitId": "unit.chance",
   "nodeId": "node.drawing",
   "metadata": {
-    "title": "Draw one",
-    "summary": "A distribution gives chances. Drawing gives one outcome.",
+    "title": "Sampling",
+    "summary": "Sampling means choosing one outcome at random, so that likely outcomes come up more often than unlikely ones.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -17,11 +17,11 @@
     },
     {
       "id": "objective.drawing-2",
-      "statement": "Say about how often an outcome comes when you draw many times"
+      "statement": "Calculate about how often an outcome comes up in many samples"
     },
     {
       "id": "objective.drawing-3",
-      "statement": "Say why a chatbot can give another answer each time"
+      "statement": "Explain why a chatbot can give a different answer each time"
     }
   ],
   "introducesSymbolId": "symbol.drawn",
@@ -38,9 +38,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Another answer each time",
-      "explanation": "A chatbot draws the next word from its distribution, adds it to the text and starts again. So the same question can lead to different answers.",
-      "example": "With “Yes” at $0.5$ and “Sure” at $0.3$, about $3$ of $10$ answers start with “Sure”."
+      "title": "A different answer each time",
+      "explanation": "A chatbot samples the next word from its distribution, adds it to the text and starts again. So the same question can lead to different answers.",
+      "example": "Suppose the first word is “Yes” with a probability of $0.5$ and “Sure” with $0.3$. Then about $3$ of $10$ answers start with “Sure”."
     }
   ],
   "bookSectionIds": [
@@ -50,57 +50,57 @@
     {
       "id": "step.bag",
       "type": "story",
-      "prompt": "One hand in the bag",
+      "prompt": "Choosing at random",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars. Red: 0.7. Blue: 0.3.",
+        "altText": "Two bars. Star: 0.7. Moon: 0.3.",
         "interactive": true,
         "outcomes": [
           {
-            "label": "red",
+            "label": "star",
             "probability": 0.7
           },
           {
-            "label": "blue",
+            "label": "moon",
             "probability": 0.3
           }
         ]
       },
       "body": [
-        "A bag holds $7$ red and $3$ blue balls. You know the distribution. But you do not know which ball comes next.",
-        "Now take one ball without looking. You get red or blue, never “$0.7$ red”. This is called drawing. Here the word has nothing to do with pictures."
+        "A box holds $7$ cards with a star and $3$ with a moon, and you take one without looking. The card is chosen at random: nobody can say which one comes, but a star is more likely.",
+        "One outcome that is chosen in this way is a **sample** from the distribution. Choosing one is called sampling."
       ]
     },
     {
       "id": "step.sign",
       "type": "story",
-      "prompt": "Drawn from",
+      "prompt": "The sign for sampling",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars. Red: 0.7. Blue: 0.3.",
+        "altText": "Two bars. Star: 0.7. Moon: 0.3.",
         "interactive": false,
         "outcomes": [
           {
-            "label": "red",
+            "label": "star",
             "probability": 0.7
           },
           {
-            "label": "blue",
+            "label": "moon",
             "probability": 0.3
           }
         ]
       },
       "body": [
-        "For this, papers use a small wave. On the right stands the distribution $p$. On the left stands the outcome that came up.",
-        "Read it aloud: x is drawn from p. Programmers also say: we sample $x$ from $p$.",
-        "Two waves above each other mean “about equal”. One wave means “drawn from”."
+        "Papers write sampling with a small wave. On the left is the outcome $x$ that came up, and on the right is the distribution $p$.",
+        "$x$ can be “star” this time and “moon” the next time. A variable whose value is chosen at random is called a **random variable**.",
+        "Read it aloud: x is sampled from p. Many papers say “drawn from”."
       ],
       "latex": "x \\sim p"
     },
     {
       "id": "step.possible",
       "type": "mcq",
-      "prompt": "The bars show $p$. Let $x \\sim p$. What can $x$ be?",
+      "prompt": "The bars show $p$. Let $x \\sim p$. Which values can $x$ have?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Cat: 0.6. Dog: 0.4. Bird: 0.",
@@ -131,9 +131,8 @@
           "label": "Only “cat”",
           "correct": false,
           "feedback": {
-            "explanation": "“dog” comes up too, in about $4$ of $10$ draws.",
-            "misconception": "You may have thought that the most likely outcome always wins.",
-            "hint": "What does the bar of “dog” say?"
+            "explanation": "“dog” has a probability of $0.4$, so it comes up in about $4$ of $10$ samples.",
+            "hint": "Which bars are longer than zero?"
           }
         },
         {
@@ -141,9 +140,8 @@
           "label": "“cat”, “dog” or “bird”",
           "correct": false,
           "feedback": {
-            "explanation": "“bird” has the chance $0$.",
-            "misconception": "You may have counted all names in the picture.",
-            "hint": "What does a chance of $0$ mean?"
+            "explanation": "“bird” has a probability of $0$.",
+            "hint": "What does a probability of $0$ mean?"
           }
         },
         {
@@ -151,9 +149,8 @@
           "label": "$0.6$",
           "correct": false,
           "feedback": {
-            "explanation": "$0.6$ is the chance of “cat”. It is not an outcome.",
-            "misconception": "You may have mixed up $x$ and $p(x)$.",
-            "hint": "What do you draw: a chance or an animal?"
+            "explanation": "$0.6$ is the probability of “cat”. It is not an outcome.",
+            "hint": "What is sampled here, a number or an animal?"
           }
         }
       ],
@@ -161,46 +158,50 @@
         "kind": "conceptual",
         "rationale": "The question asks which outcomes can come up. It is about the meaning of the sign."
       },
-      "whyCorrect": "$x$ is one outcome with a chance above $0$. That is “cat” or “dog”. “bird” has the chance $0$, so it does not come."
+      "whyCorrect": "$x$ is an outcome with a probability above $0$, so it is “cat” or “dog”. The probability of “bird” is $0$, so it does not come up."
     },
     {
       "id": "step.many",
       "type": "story",
-      "prompt": "Draw many times",
+      "prompt": "Many samples",
       "visual": {
         "kind": "probability-chart",
-        "altText": "Two bars: what came up in 1000 draws. Red: 0.704. Blue: 0.296.",
+        "altText": "Two bars for the shares in 1000 samples. Star: 0.704. Moon: 0.296.",
         "interactive": false,
         "outcomes": [
           {
-            "label": "red",
+            "label": "star",
             "probability": 0.704
           },
           {
-            "label": "blue",
+            "label": "moon",
             "probability": 0.296
           }
         ]
       },
       "body": [
-        "Draw once, and put the ball back. Do this $1000$ times. Here red came up $704$ times, close to $0.7$ of all draws.",
-        "With only $10$ draws, the share can be far from $0.7$. The more independent draws, the closer the shares usually come to the chances."
+        "Suppose you take a card, note it and put it back, $1000$ times. The box is the same each time, so the samples are independent. If $704$ cards show a star, their share is $0.704$, close to $0.7$.",
+        "With only $10$ samples, the share can be far from $0.7$. The more independent samples you take, the closer the shares usually come to the probabilities."
       ]
     },
     {
       "id": "step.how-often",
       "type": "fill-number",
-      "prompt": "A distribution has $p(b) = 0.15$. You draw $400$ times, and the draws are independent. About how often does another outcome than $b$ come up?",
+      "prompt": "A distribution has $p(b) = 0.15$. You take $400$ independent samples. About how many of them are not $b$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 400, with a mark at every fortieth step and a number at every two hundredth. There are no dots.",
+        "kind": "probability-chart",
+        "altText": "Two bars. b: 0.15. Not b: a question mark and no bar.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 400
-        },
-        "tick": 40,
-        "marks": []
+        "outcomes": [
+          {
+            "label": "$b$",
+            "probability": 0.15
+          },
+          {
+            "label": "not $b$",
+            "probability": null
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -216,8 +217,7 @@
           },
           "feedback": {
             "explanation": "$60$ is about how often $b$ comes up.",
-            "misconception": "You may have overlooked the word “another”.",
-            "hint": "How many of the draws are left?"
+            "hint": "How many of the $400$ samples are left?"
           }
         },
         {
@@ -227,8 +227,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$85$ would be right for $100$ draws.",
-            "misconception": "You may have taken $85$ out of $100$ as the answer.",
+            "explanation": "$85$ would be right for $100$ samples.",
             "hint": "How many hundreds are in $400$?"
           }
         },
@@ -239,16 +238,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$385$ is $400 - 15$.",
-            "misconception": "You may have subtracted $15$ draws. But $15$ is the number for each hundred.",
-            "hint": "How often does $b$ come up in $400$ draws?"
+            "explanation": "$385$ is $400 - 15$. But $b$ comes up about $15$ times in each hundred.",
+            "hint": "How often does $b$ come up in $400$ samples?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of the other draws.",
-        "misconception": "You may have mixed up $b$ and the rest.",
-        "hint": "Which share is left for all the other outcomes? Take this share of $400$."
+        "explanation": "This is not the number of samples with another outcome.",
+        "hint": "What is the probability of all other outcomes together?"
       },
       "check": {
         "kind": "numeric",
@@ -281,46 +278,46 @@
           "den": 1
         }
       },
-      "whyCorrect": "All other outcomes together have the chance $1 - 0.15 = 0.85$. $0.85 \\cdot 400$ is $340$. A real count will be close to it."
+      "whyCorrect": "All other outcomes together have a probability of $1 - 0.15 = 0.85$, and $0.85 \\cdot 400 = 340$. A real count is usually close to this number, but not exactly the same."
     },
     {
       "id": "step.how",
       "type": "story",
-      "prompt": "How a program draws",
+      "prompt": "How a program samples",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 0 to 1. Dots labelled end of a, end of b and end of c sit on 0.5, on 0.8 and on 1.",
+        "altText": "A number line from 0 to 1, with a mark at every tenth. The part of a ends at 0.5, and the part of b ends at 0.8. The rest, up to 1, is the part of c. One more dot is at 0.62, in the part of b.",
         "interactive": false,
         "range": {
           "min": 0,
           "max": 1
         },
-        "tick": 1,
+        "tick": 0.1,
         "marks": [
           {
             "value": 0.5,
-            "label": "end of a"
+            "label": "$a$ ends"
+          },
+          {
+            "value": 0.62,
+            "label": "$0.62$"
           },
           {
             "value": 0.8,
-            "label": "end of b"
-          },
-          {
-            "value": 1,
-            "label": "end of c"
+            "label": "$b$ ends"
           }
         ]
       },
       "body": [
-        "A program puts the shares one after the other on the line from $0$ to $1$. Here $a$ has $0.5$, $b$ has $0.3$ and $c$ has $0.2$.",
-        "Then it takes a random number between $0$ and $1$. All places on the line are equally likely. The part where the number falls is the outcome.",
-        "A longer part is hit more often. So each outcome gets exactly its chance."
+        "A program gives each outcome a part of the line from $0$ to $1$. The length of this part is the probability: $0.5$ for $a$, $0.3$ for $b$ and $0.2$ for $c$.",
+        "Then it takes a random number from the line. Here $0.62$ is in the part of $b$, so the sample is $b$.",
+        "All places on the line are equally likely, so the probability of each outcome is the length of its part."
       ]
     },
     {
       "id": "step.falls",
       "type": "mcq",
-      "prompt": "The shares are $a$: $0.4$, $b$: $0.35$, $c$: $0.2$, $d$: $0.05$, in this order. The random number is $0.82$. Which outcome is drawn?",
+      "prompt": "A program puts these four parts on the line from $0$ to $1$, first $a$ and last $d$. The random number is $0.82$. What is the sample?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Four bars. a: 0.4. b: 0.35. c: 0.2. d: 0.05.",
@@ -381,9 +378,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$a$ ends at $0.4$.",
-            "misconception": "You may have taken the largest share.",
-            "hint": "Put the shares one after the other. Where does each part end?"
+            "explanation": "The part of $a$ goes from $0$ to $0.4$, so $0.82$ is not in it.",
+            "hint": "The next part begins at $0.4$. Where does it end?"
           }
         },
         {
@@ -422,9 +418,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$b$ goes from $0.4$ to $0.75$.",
-            "misconception": "You may have taken the end nearest to $0.82$. But $0.82$ lies after it.",
-            "hint": "Put the shares one after the other. Where does each part end?"
+            "explanation": "The part of $b$ goes from $0.4$ to $0.75$, and $0.82$ comes after its end.",
+            "hint": "At which numbers do the parts after it begin and end?"
           }
         },
         {
@@ -499,9 +494,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$d$ starts only at $0.95$.",
-            "misconception": "You may have cut the line into four equal parts. But the shares are not equal.",
-            "hint": "Put the shares one after the other. Where does each part end?"
+            "explanation": "The part of $d$ is the last $0.05$ of the line, so it begins at $0.95$.",
+            "hint": "Start at $0$, and add the probabilities one after the other. Where does each part end?"
           }
         }
       ],
@@ -645,12 +639,12 @@
           }
         }
       },
-      "whyCorrect": "$a$ ends at $0.4$, and $b$ ends at $0.4 + 0.35 = 0.75$. Then $c$ goes on to $0.75 + 0.2 = 0.95$. The number $0.82$ falls into this part."
+      "whyCorrect": "$a$ ends at $0.4$, $b$ ends at $0.4 + 0.35 = 0.75$, and $c$ ends at $0.75 + 0.2 = 0.95$. The number $0.82$ is between $0.75$ and $0.95$, so it is in the part of $c$."
     },
     {
       "id": "step.answers",
       "type": "story",
-      "prompt": "Why the answers differ",
+      "prompt": "Different answers to one question",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars for the first word of an answer. Yes: 0.5. Sure: 0.3. Well: 0.2.",
@@ -671,15 +665,15 @@
         ]
       },
       "body": [
-        "Ask a chatbot the same question twice. Often you get two different answers. For each word it draws from a distribution.",
-        "Say the first word is another one. Then every later word follows another text. So the two answers can move further and further apart.",
-        "Many programs can also always take the most likely word. Then nothing is drawn."
+        "If you ask a chatbot the same question twice, you often get two different answers, because it samples each word. The bars show made-up numbers for the first word.",
+        "If the first word is different, each later word follows a different text, so the answers can differ more and more.",
+        "Many programs can also always take the most likely word. Then nothing is sampled."
       ]
     },
     {
       "id": "step.always-top",
       "type": "mcq",
-      "prompt": "A program always takes the most likely word: nothing is drawn. The chances are “Yes” $0.5$, “Sure” $0.3$ and “Well” $0.2$. You ask $100$ times. How often does it start with “Sure”?",
+      "prompt": "The bars are for the first word of an answer. A chatbot always takes the most likely word, so nothing is sampled. In $100$ answers, how often is “Sure” the first word?",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars. Yes: 0.5. Sure: 0.3. Well: 0.2.",
@@ -710,9 +704,8 @@
           "label": "About $30$ times",
           "correct": false,
           "feedback": {
-            "explanation": "That would be right if the word were drawn.",
-            "misconception": "You may have overlooked “always”.",
-            "hint": "What does the program do with a word that is not the most likely one?"
+            "explanation": "This would be right if the first word were sampled.",
+            "hint": "What does this chatbot do with a word that is not the most likely one?"
           }
         },
         {
@@ -720,9 +713,8 @@
           "label": "Exactly $30$ times",
           "correct": false,
           "feedback": {
-            "explanation": "Not even drawing gives exactly $30$ every time.",
-            "misconception": "You may have taken a chance as a fixed plan.",
-            "hint": "What does the program do with a word that is not the most likely one?"
+            "explanation": "Even with sampling, the count would not be exactly $30$ every time.",
+            "hint": "Which word does this chatbot take, whatever the other bars show?"
           }
         },
         {
@@ -730,9 +722,8 @@
           "label": "Once",
           "correct": false,
           "feedback": {
-            "explanation": "There is no turn for the other words.",
-            "misconception": "You may have thought that each word gets a turn.",
-            "hint": "Which word does it take the first time? And the next time?"
+            "explanation": "The words do not take turns. The rule is the same for each of the $100$ answers.",
+            "hint": "Which word does it take the first time, and which one the second time?"
           }
         }
       ],
@@ -740,57 +731,43 @@
         "kind": "conceptual",
         "rationale": "The rule “always the most likely” decides. No chance is calculated."
       },
-      "whyCorrect": "“Yes” is the most likely word every time. So “Sure” is never taken, although its chance is $0.3$."
+      "whyCorrect": "“Yes” is the most likely word each time. So “Sure” is never taken, although its probability is $0.3$."
     },
     {
       "id": "step.read",
       "type": "mcq",
       "prompt": "A paper says $x \\sim p$. Which sentence says the same?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
       "choices": [
         {
           "id": "about",
           "label": "$x$ is about as large as $p$.",
           "correct": false,
           "feedback": {
-            "explanation": "For “about equal” there are two waves.",
-            "misconception": "You may have thought of the sign $\\approx$.",
-            "hint": "How many waves does this sign have?"
+            "explanation": "The sign for “about equal” has two waves, as in $\\approx$.",
+            "hint": "Which two things are on the left and on the right of a single wave?"
           }
         },
         {
           "id": "top",
-          "label": "$x$ is the outcome that has the largest chance in $p$.",
+          "label": "$x$ is the outcome with the largest probability in $p$.",
           "correct": false,
           "feedback": {
-            "explanation": "Other outcomes can come up too.",
-            "misconception": "You may have thought that the largest chance always wins.",
-            "hint": "What happens when you draw many times?"
+            "explanation": "Less likely outcomes can come up too, if their probability is not $0$.",
+            "hint": "What happens if you sample many times?"
           }
         },
         {
           "id": "chance",
-          "label": "$x$ is the chance that $p$ happens.",
+          "label": "$x$ is the probability that $p$ happens.",
           "correct": false,
           "feedback": {
-            "explanation": "$x$ is an outcome, and $p$ holds the chances.",
-            "misconception": "You may have mixed up the two sides.",
-            "hint": "On which side stands the distribution?"
+            "explanation": "$p$ is a distribution, and a distribution is not something that happens.",
+            "hint": "On which side of the sign are the probabilities?"
           }
         },
         {
           "id": "right",
-          "label": "$p$ gives the chances, and $x$ is what came up.",
+          "label": "$x$ is one outcome, chosen at random with the probabilities in $p$.",
           "correct": true
         }
       ],
@@ -798,7 +775,7 @@
         "kind": "conceptual",
         "rationale": "The question asks for the meaning of a sign."
       },
-      "whyCorrect": "On the left stands what came up. On the right stands the distribution from which it was drawn."
+      "whyCorrect": "On the left is the outcome that came up. On the right is the distribution that it was sampled from."
     }
   ]
 }

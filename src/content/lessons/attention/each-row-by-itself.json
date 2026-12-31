@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.each-row-by-itself",
   "metadata": {
-    "title": "Each row by itself",
-    "summary": "A small network works on what each token has collected.",
+    "title": "The feed-forward network",
+    "summary": "After attention, a small network works on the row of each token on its own.",
     "estimatedMinutes": 9
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.each-row-by-itself-1",
-      "statement": "Read the formula of the feed-forward layer"
+      "statement": "Explain how the task of the feed-forward network differs from the task of attention"
     },
     {
       "id": "objective.each-row-by-itself-2",
-      "statement": "Work out the hidden layer and the result for one row"
+      "statement": "Calculate the hidden layer and an entry of the output for one row"
     },
     {
       "id": "objective.each-row-by-itself-3",
-      "statement": "Count the weights of this layer"
+      "statement": "Count the weights of a feed-forward network"
     }
   ],
   "introducesSymbolId": "symbol.feed-forward",
@@ -29,6 +29,7 @@
     "symbol.correction"
   ],
   "usesSymbolIds": [
+    "symbol.approx",
     "symbol.brackets",
     "symbol.decimal-point",
     "symbol.dot",
@@ -45,9 +46,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Where most of the weights are",
-      "explanation": "In the first transformer the hidden layer is four times as wide as $d$. Take one attention and one such layer together. Then this layer has about two thirds of their weights.",
-      "example": "There, $d = 512$, and the hidden layer has $2048$ neurons. Our model has only $2$ neurons, because its language is so small."
+      "title": "Where many of the weights are",
+      "explanation": "In the first transformer, the hidden layer had four times as many neurons as a row has entries. So one feed-forward network had about twice as many weights as one attention with all its heads.",
+      "example": "There, $d$ was $512$, and the hidden layer had $2048$ neurons. Our model needs only $2$, because its language is so small."
     }
   ],
   "bookSectionIds": [
@@ -57,7 +58,7 @@
     {
       "id": "step.collected",
       "type": "story",
-      "prompt": "Collected, but not yet used",
+      "prompt": "A network after attention",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48.",
@@ -75,17 +76,17 @@
         "numbered": true
       },
       "body": [
-        "Attention brings numbers from one row to another. Now each token must work with what it has collected.",
-        "For this there is a small network with one hidden layer. You know such a network from the last level. It takes one row, and it gives back one row."
+        "Attention brings information from one row to another. Then the model has to use it in each row.",
+        "For this, each row goes through a small network with one hidden layer, as in the lesson “The forward pass”. The output has as many entries as the input. In a transformer, this network is called the **feed-forward network**."
       ]
     },
     {
       "id": "step.formula",
       "type": "story",
-      "prompt": "The formula of the paper",
+      "prompt": "The formula of the feed-forward network",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "W 1. Row 1: 0, 2. Row 2: 1, minus 1. Row 3: 0, 0. Row 4: 0, 0. B 1. Row 1: 2, 0. W 2. Row 1: 0, minus 1, 0, 0. Row 2: minus 1, 2, 0, minus 1.",
+        "altText": "W 1. Row 1: 0, 2. Row 2: 1, minus 1. Row 3: 0, 0. Row 4: 0, 0. b 1. Row 1: 2, 0. W 2. Row 1: 0, minus 1, 0, 0. Row 2: minus 1, 2, 0, minus 1.",
         "interactive": false,
         "texts": [
           [
@@ -101,19 +102,19 @@
         ]
       },
       "body": [
-        "This is the feed-forward layer. Papers write $\\operatorname{FFN}(x)$ for it, where $x$ is the row of one token. First comes $W_1$ and a bias, then ReLU, then $W_2$ and a bias.",
-        "The input stands on the left, because a token is a row. Our model leaves out $b_2$. It would be a row of zeros.",
-        "Read it aloud: the larger of zero and x W one plus b one, times W two, plus b two."
+        "Papers write $\\operatorname{FFN}(x)$, where $x$ is the row of one token. First come the weights $W_1$ and the biases $b_1$, then ReLU, then $W_2$ and $b_2$.",
+        "The row is on the left of the weights, as for the queries. In our model, $b_2$ is zero, so we leave it out.",
+        "Read it aloud: the maximum of zero and x W one plus b one, times W two, plus b two."
       ],
       "latex": "\\max(0, x W_1 + b_1) W_2 + b_2"
     },
     {
       "id": "step.hidden",
       "type": "story",
-      "prompt": "Two hidden neurons",
+      "prompt": "A neuron of the hidden layer",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. W 1. Row 1: 0, 2. Row 2: 1, minus 1. Row 3: 0, 0. Row 4: 0, 0. N times W 1, plus b 1, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3.",
+        "altText": "The text is “Mia calls Tom”. N, rounded. Mia: 1.7, minus 0.24, minus 0.73, minus 0.73. calls: 0.74, 1.11, minus 1.43, minus 0.42. Tom: 0.05, minus 0.2, minus 1.33, 1.48. W 1. Row 1: 0, 2. Row 2: 1, minus 1. Row 3: 0, 0. Row 4: 0, 0. N times W 1, plus b 1, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. The second entry of Mia is marked in the last matrix.",
         "interactive": false,
         "texts": [
           [
@@ -134,18 +135,17 @@
         }
       },
       "body": [
-        "Look at the row “Mia” and at the second column of $W_1$: $2$, $-1$, $0$, $0$.",
-        "This neuron asks: a name, but no verb so far? For “Mia” it gives about $2 \\cdot 1.7 + 0.24$, so about $3.64$. The answer is a clear yes.",
-        "“Tom” is a name too, but it gets only $0.3$. Attention has found a verb, and has made the first entry of “Tom” small."
+        "Each column of $W_1$ holds the weights of one neuron. The second neuron has the weight $2$ for the first entry, “name”, and $-1$ for the second one, “verb”. So its result is large for a name.",
+        "For “Mia”, it is $2 \\cdot 1.7 + 0.24 \\approx 3.64$. “Tom” gets only about $0.3$, because attention has found a verb before it and made its first entry small. So this neuron finds a name without a verb before it."
       ]
     },
     {
       "id": "step.bend",
       "type": "story",
-      "prompt": "The bend",
+      "prompt": "The activation function",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Tom helps Mia”. N times W 1, plus b 1, rounded. Tom: 1.47, 3.74. helps: 3.19, minus 0.07. Mia: 0.87, minus 0.39. H, rounded. Tom: 1.47, 3.74. helps: 3.19, 0. Mia: 0.87, 0.",
+        "altText": "The text is “Tom helps Mia”. N times W 1, plus b 1, rounded. Tom: 1.47, 3.74. helps: 3.19, minus 0.07. Mia: 0.87, minus 0.39. H, rounded. Tom: 1.47, 3.74. helps: 3.19, 0. Mia: 0.87, 0. Row helps is marked.",
         "interactive": false,
         "texts": [
           [
@@ -165,19 +165,18 @@
         }
       },
       "body": [
-        "The bias $b_1$ is added to every row. Then ReLU cuts off everything below zero.",
-        "The picture shows another text, “Tom helps Mia”, because here some numbers are below zero.",
-        "For “helps” and “Mia” the second neuron is below zero, so it becomes $0$. A verb is there already, and this neuron is silent."
+        "The biases $b_1$ are the same for every row. ReLU then replaces each negative number by $0$, and the result is the matrix $H$.",
+        "The picture shows another text, “Tom helps Mia”, because it has negative numbers. “Tom” is the only name before the verb, so only there the second neuron gives a positive number."
       ],
       "latex": "H = \\max(0, N W_1 + b_1)"
     },
     {
       "id": "step.silent",
       "type": "mcq",
-      "prompt": "A row is $[2, 5, 1, 0]$. The first hidden neuron has the weights $[-1, 1, 0, 0]$, the second one $[3, -2, 1, 0]$. There is no bias. What is the hidden layer after ReLU?",
+      "prompt": "A row is $[2, 5, 1, 0]$. The first hidden neuron has the weights $[-1, 1, 0, 0]$, and the second one has $[3, -2, 1, 0]$. The biases are $0$. What does the hidden layer give after ReLU?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A row with four entries: 2, 5, 1, 0.",
+        "altText": "A row with the entries 2, 5, 1 and 0. The weights of the two neurons are the columns of W 1. First neuron: minus 1, 1, 0, 0. Second neuron: 3, minus 2, 1, 0.",
         "interactive": false,
         "matrices": [
           {
@@ -189,6 +188,31 @@
                 1,
                 0
               ]
+            ]
+          },
+          {
+            "label": "$W_1$",
+            "rows": [
+              [
+                -1,
+                3
+              ],
+              [
+                1,
+                -2
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "columnNames": [
+              "first",
+              "second"
             ]
           }
         ]
@@ -248,9 +272,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "These are the numbers before ReLU.",
-            "misconception": "You may have forgotten the bend.",
-            "hint": "What does ReLU do with a number below zero?"
+            "explanation": "$[3, -3]$ is the result before ReLU.",
+            "hint": "What does ReLU do with a negative number?"
           }
         },
         {
@@ -307,9 +330,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the minus sign was removed.",
-            "misconception": "You may have confused ReLU with the distance from zero.",
-            "hint": "What does ReLU do with a number below zero?"
+            "explanation": "If you only remove the minus sign of $-3$, you get $[3, 3]$. This is the absolute value and not ReLU.",
+            "hint": "What is $\\max(0, -3)$?"
           }
         },
         {
@@ -366,8 +388,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the two neurons are exchanged.",
-            "misconception": "You may have mixed up the two lists of weights.",
+            "explanation": "Here the results of the two neurons are swapped.",
             "hint": "What does the first neuron give?"
           }
         },
@@ -575,15 +596,15 @@
           }
         }
       },
-      "whyCorrect": "The first neuron gives $-2 + 5 = 3$. The second one gives $6 - 10 + 1 = -3$, and ReLU turns this into $0$."
+      "whyCorrect": "The first neuron gives $-2 + 5 = 3$. The second one gives $6 - 10 + 1 = -3$, and ReLU replaces it by $0$."
     },
     {
       "id": "step.back",
       "type": "story",
-      "prompt": "Back to four entries",
+      "prompt": "The output of the network",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. W 2. Row 1: 0, minus 1, 0, 0. Row 2: minus 1, 2, 0, minus 1. H times W 2, rounded. Mia: minus 3.64, 5.52, 0, minus 3.64. calls: minus 0.38, minus 2.34, 0, minus 0.38. Tom: minus 0.3, minus 1.2, 0, minus 0.3.",
+        "altText": "The text is “Mia calls Tom”. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3. W 2. Row 1: 0, minus 1, 0, 0. Row 2: minus 1, 2, 0, minus 1. H times W 2, rounded. Mia: minus 3.64, 5.52, 0, minus 3.64. calls: minus 0.38, minus 2.34, 0, minus 0.38. Tom: minus 0.3, minus 1.2, 0, minus 0.3. The second entry of Mia is marked in the last matrix.",
         "interactive": false,
         "texts": [
           [
@@ -604,25 +625,42 @@
         }
       },
       "body": [
-        "$W_2$ makes a row with $4$ entries again. Look at the second column: $-1$ and $2$. It writes to the place “verb”.",
-        "For “Mia” this gives about $-1.76 + 2 \\cdot 3.64$, so about $5.52$. That is a strong sign: a verb must come next."
+        "$W_2$ gives each row $4$ entries again, and the result is the matrix $F$.",
+        "The second column of $W_2$ is for a verb. “Mia” gets about $-1.76 + 2 \\cdot 3.64$, so about $5.52$: a verb must come next.",
+        "The first entry of “Mia”, about $-3.64$, says that no name comes next. This corrects the $2$ that did not fit after attention."
       ],
       "latex": "F = H W_2"
     },
     {
       "id": "step.second-table",
       "type": "fill-number",
-      "prompt": "The hidden layer of a token is $[4, 7]$. A column of $W_2$ is $[-5, 2]$. There is no bias. What is this entry of the result?",
+      "prompt": "The hidden layer gives $[4, 7]$ for a token. A column of $W_2$ is $[-5, 2]$, from top to bottom, and its bias is $0$. Which entry of the output do they give?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a number at every twentieth step. There are no dots.",
+        "kind": "matrix-grid",
+        "altText": "A row for the hidden layer with the entries 4 and 7. A column of W 2 with the entries minus 5 and 2, from top to bottom.",
         "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 20,
-        "marks": []
+        "matrices": [
+          {
+            "label": "hidden layer",
+            "rows": [
+              [
+                4,
+                7
+              ]
+            ]
+          },
+          {
+            "label": "column of $W_2$",
+            "rows": [
+              [
+                -5
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -637,8 +675,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$34$ is $20 + 14$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-5$, you get $20 + 14 = 34$.",
             "hint": "What is $4 \\cdot (-5)$?"
           }
         },
@@ -649,9 +686,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$0$ would come out if there were another ReLU.",
-            "misconception": "You may have cut off a number below zero.",
-            "hint": "There is no bend after $W_2$."
+            "explanation": "With another ReLU, the result would be $0$. But there is no ReLU after $W_2$.",
+            "hint": "What are the two products, and what is their sum?"
           }
         },
         {
@@ -661,16 +697,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-20$ is only the first product.",
-            "misconception": "You may have stopped too early.",
+            "explanation": "$-20$ is only the first product, $4 \\cdot (-5)$.",
             "hint": "What does the second neuron add?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the entry.",
-        "misconception": "After $W_2$ there is no bend.",
-        "hint": "Multiply each neuron by its weight. Then add."
+        "explanation": "This is not the dot product of the row and the column.",
+        "hint": "Multiply the entries with the same index, and add the products."
       },
       "check": {
         "kind": "numeric",
@@ -715,12 +749,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$-20 + 14$ is $-6$. The result may lie below zero, because there is no ReLU after $W_2$."
+      "whyCorrect": "$4 \\cdot (-5) + 7 \\cdot 2 = -20 + 14 = -6$. The output can be negative, because there is no ReLU after $W_2$."
     },
     {
       "id": "step.same-weights",
       "type": "story",
-      "prompt": "The same network for each token",
+      "prompt": "The same network for every token",
       "visual": {
         "kind": "mini-transformer",
         "altText": "The text is “Mia calls Tom”. H, rounded. Mia: 1.76, 3.64. calls: 3.11, 0.38. Tom: 1.8, 0.3.",
@@ -738,63 +772,45 @@
         "numbered": true
       },
       "body": [
-        "All tokens go through the same small network, with the same weights. No token sees another one here. The paper says “position-wise” for this.",
-        "So the two parts share the work. Attention moves numbers between the rows. The feed-forward layer works inside each row."
+        "All tokens go through the same network, with the same weights. Each row is calculated on its own, so here no token takes in information from another one. The paper about the first transformer calls this “position-wise”.",
+        "So attention brings information from row to row, and the feed-forward network works inside each row."
       ]
     },
     {
       "id": "step.who-sees",
       "type": "mcq",
-      "prompt": "Which part of the model can bring something from the row “Mia” into the row “calls”?",
-      "visual": {
-        "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
-        "interactive": false,
-        "texts": [
-          [
-            "Mia",
-            "calls",
-            "Tom"
-          ]
-        ],
-        "tables": [
-          "x"
-        ]
-      },
+      "prompt": "Which part of the model can bring information from the row of “Mia” into the row of “calls”?",
       "choices": [
         {
           "id": "ffn",
-          "label": "the feed-forward layer",
+          "label": "The feed-forward network",
           "correct": false,
           "feedback": {
-            "explanation": "It works on each row by itself.",
-            "misconception": "You may have thought that a network connects everything.",
-            "hint": "In which part does a row get shares of other rows?"
+            "explanation": "It calculates the output for “calls” only from the row of “calls”.",
+            "hint": "Which part calculates a weight for each pair of tokens?"
           }
         },
         {
           "id": "norm",
-          "label": "layer norm",
+          "label": "Layer norm",
           "correct": false,
           "feedback": {
-            "explanation": "It uses only the entries of one row.",
-            "misconception": "You may have thought that the mean runs over all tokens.",
-            "hint": "In which part does a row get shares of other rows?"
+            "explanation": "It rescales the row of “calls” with the mean and the variance of this row only.",
+            "hint": "In which part does a token take in the values of other tokens?"
           }
         },
         {
           "id": "embedding",
-          "label": "the table of embeddings",
+          "label": "The embedding matrix",
           "correct": false,
           "feedback": {
-            "explanation": "It gives a token the same row in every text.",
-            "misconception": "You may have thought that vectors know the text.",
-            "hint": "In which part does a row get shares of other rows?"
+            "explanation": "It has one row for each token of the vocabulary, and this row is the same in every text.",
+            "hint": "In which part does a token take in the values of other tokens?"
           }
         },
         {
           "id": "right",
-          "label": "attention",
+          "label": "Attention",
           "correct": true
         }
       ],
@@ -802,23 +818,12 @@
         "kind": "conceptual",
         "rationale": "The question asks which part connects the rows. Nothing is calculated."
       },
-      "whyCorrect": "Only attention mixes values from different rows. All other parts work on one row at a time."
+      "whyCorrect": "In attention, “calls” takes in the values of other tokens, each multiplied by an attention weight. The other three work on each token on its own."
     },
     {
       "id": "step.count",
       "type": "fill-number",
       "prompt": "A model has $d = 10$ and $40$ hidden neurons. How many weights do $W_1$ and $W_2$ have together, without the biases?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 1000, with a number at every two hundredth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1000
-        },
-        "tick": 200,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 800,
@@ -832,9 +837,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$400$ is only one of the two tables.",
-            "misconception": "You may have forgotten the way back.",
-            "hint": "$W_1$ goes from $10$ to $40$. Where does $W_2$ go?"
+            "explanation": "$400$ is the number of weights in only one of the two matrices.",
+            "hint": "$W_1$ leads from $10$ entries to $40$. What does $W_2$ do?"
           }
         },
         {
@@ -844,9 +848,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$50$ is $10 + 40$.",
-            "misconception": "You may have added.",
-            "hint": "How many numbers does a table with $10$ rows and $40$ columns hold? There are two tables."
+            "explanation": "$50$ is the sum $10 + 40$.",
+            "hint": "How many weights does a matrix with $10$ rows and $40$ columns have?"
           }
         },
         {
@@ -856,16 +859,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1600$ is $40 \\cdot 40$.",
-            "misconception": "You may have used the hidden layer twice.",
-            "hint": "How many entries does a row have, before and after?"
+            "explanation": "$1600$ is $40 \\cdot 40$. But a row has only $10$ entries before and after the network.",
+            "hint": "What is the shape of $W_1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of weights.",
-        "misconception": "There are two tables.",
-        "hint": "$W_1$ is $10 \\times 40$. Which shape does $W_2$ have?"
+        "explanation": "This is not the number of weights in both matrices.",
+        "hint": "$W_1$ is $10 \\times 40$. What is the shape of $W_2$?"
       },
       "check": {
         "kind": "numeric",
@@ -910,7 +911,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "$10 \\cdot 40$ is $400$, and $40 \\cdot 10$ is $400$ too. Together that is $800$."
+      "whyCorrect": "$W_1$ is $10 \\times 40$, and $W_2$ is $40 \\times 10$. Each has $400$ weights, so together they have $800$."
     }
   ]
 }

@@ -3,8 +3,8 @@
   "unitId": "unit.vectors",
   "nodeId": "node.table-of-numbers",
   "metadata": {
-    "title": "A table of numbers",
-    "summary": "Rows go across, columns go down.",
+    "title": "Matrices",
+    "summary": "A matrix is a table of numbers with rows and columns.",
     "estimatedMinutes": 7
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.table-of-numbers-1",
-      "statement": "Tell rows from columns"
+      "statement": "Tell the rows of a matrix from its columns"
     },
     {
       "id": "objective.table-of-numbers-2",
-      "statement": "Read a matrix written between square brackets"
+      "statement": "Read a matrix written in square brackets"
     },
     {
       "id": "objective.table-of-numbers-3",
-      "statement": "Say what the weights of a layer look like as a table"
+      "statement": "Explain how the weights of a layer form a matrix"
     }
   ],
   "introducesSymbolId": "symbol.matrix",
@@ -33,8 +33,8 @@
   ],
   "aiApplications": [
     {
-      "title": "A layer is a matrix",
-      "explanation": "The weights of a whole layer stand in one matrix. A graphics card can work through such a table very fast, because all rows are treated the same way.",
+      "title": "The weights of a layer",
+      "explanation": "The weights of a layer of neurons form one matrix. Graphics cards can calculate with such a matrix very quickly, because they work on many entries at the same time.",
       "example": "A layer with $512$ inputs and $2048$ neurons has a matrix with more than a million weights."
     }
   ],
@@ -45,10 +45,10 @@
     {
       "id": "step.week",
       "type": "story",
-      "prompt": "Two shops, three days",
+      "prompt": "Rows and columns",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A table with two rows and three columns. Row 1: 4, 7, 2. Row 2: 5, 1, 8. The first row and the first column are marked.",
+        "altText": "A table of sold loaves. Its rows are shop 1 and shop 2, and its columns are day 1, day 2 and day 3. Row 1: 4, 7, 2. Row 2: 5, 1, 8. Row 1 and column 1 are marked.",
         "interactive": true,
         "matrices": [
           {
@@ -64,6 +64,15 @@
                 1,
                 8
               ]
+            ],
+            "rowNames": [
+              "shop 1",
+              "shop 2"
+            ],
+            "columnNames": [
+              "day 1",
+              "day 2",
+              "day 3"
             ]
           }
         ],
@@ -73,15 +82,15 @@
         }
       },
       "body": [
-        "Two shops sell bread on three days. One list is not enough now. So we write one list for each shop, below each other.",
-        "Each shop has a row. A row goes across, from left to right. Each day has a column. A column goes down.",
-        "Move the marks. Shop $2$ sold $8$ loaves on day $3$: find this number."
+        "This table shows how much bread two shops sold on three days. Each shop has a row, which goes across, and each day has a column, which goes down.",
+        "Rows are counted from the top, and columns from the left. So the $8$ in row $2$ and column $3$ says that shop $2$ sold $8$ loaves on day $3$.",
+        "Choose other rows and columns, and read the numbers."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "A matrix",
+      "prompt": "A name for the table",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix W with two rows and three columns. Row 1: 4, 7, 2. Row 2: 5, 1, 8.",
@@ -105,15 +114,15 @@
         ]
       },
       "body": [
-        "Such a table is called a matrix. Two or more of them are called matrices. Large square brackets hold it together.",
-        "A matrix often has a capital letter as its name, such as $W$ or $A$. Lists and numbers mostly get small letters."
+        "The sold loaves form a table of numbers, written in large square brackets. Such a table is called a **matrix**, and the plural is matrices. As in a vector, each number is an entry.",
+        "In formulas, the whole matrix has one name, usually a capital letter such as $W$ or $A$. Small letters are usually for vectors and single numbers."
       ],
       "latex": "W = \\begin{bmatrix} 4 & 7 & 2 \\\\ 5 & 1 & 8 \\end{bmatrix}"
     },
     {
       "id": "step.row-two",
       "type": "mcq",
-      "prompt": "Which list is row $2$ of this matrix?",
+      "prompt": "Which numbers are in row $2$ of $W$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix W with four rows and two columns. Row 1: 6, 1. Row 2: 3, 9. Row 3: 8, 5. Row 4: 2, 7.",
@@ -295,9 +304,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This list goes down. It is column $2$.",
-            "misconception": "You may have mixed up rows and columns.",
-            "hint": "A row goes across, like a line of text."
+            "explanation": "These are the numbers in column $2$, from top to bottom.",
+            "hint": "Does a row go across or down?"
           }
         },
         {
@@ -354,9 +362,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is row $3$.",
-            "misconception": "You may have started to count at $0$, or from the bottom.",
-            "hint": "Count from the top: one, two."
+            "explanation": "This is row $3$. It is the second one only if you count from the bottom.",
+            "hint": "Begin at the top and count: one, two."
           }
         },
         {
@@ -413,9 +420,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is row $1$.",
-            "misconception": "You may have counted the first row as row $2$.",
-            "hint": "Count from the top: one, two."
+            "explanation": "This is row $1$, the one at the top.",
+            "hint": "Rows are counted from the top. Which row comes next?"
           }
         }
       ],
@@ -523,12 +529,12 @@
           }
         }
       },
-      "whyCorrect": "Rows go across and are counted from the top. The second one is $3$, $9$."
+      "whyCorrect": "Row $2$ is the second row from the top. From left to right, it holds $3$ and $9$."
     },
     {
       "id": "step.column-sum",
       "type": "fill-number",
-      "prompt": "What is the sum of column $1$?",
+      "prompt": "What is the sum of the numbers in column $1$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix W with three rows and three columns. Row 1: 2, 9, 4. Row 2: minus 3, 6, 1. Row 3: 7, 5, 8.",
@@ -569,9 +575,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is the sum of row $1$.",
-            "misconception": "You may have mixed up rows and columns.",
-            "hint": "A column goes down."
+            "explanation": "$15$ is the sum of row $1$: $2 + 9 + 4$.",
+            "hint": "A column goes down. Which numbers are below the $2$?"
           }
         },
         {
@@ -581,9 +586,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is $2 + 3 + 7$.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "What stands in the middle of column $1$?"
+            "explanation": "If you overlook the minus sign of $-3$, you get $2 + 3 + 7 = 12$.",
+            "hint": "What is $2 - 3$?"
           }
         },
         {
@@ -593,16 +597,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$20$ is the sum of column $2$.",
-            "misconception": "You may have counted from $0$.",
-            "hint": "Column $1$ is the first one from the left."
+            "explanation": "$20$ is the sum of column $2$: $9 + 6 + 5$.",
+            "hint": "Columns are counted from the left. Which one is the first?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the sum of column $1$.",
-        "misconception": "It is easy to mix up rows and columns.",
-        "hint": "Column $1$ goes down on the left side."
+        "explanation": "This is not the sum of the numbers in column $1$.",
+        "hint": "Column $1$ goes down on the left. Which three numbers does it hold?"
       },
       "check": {
         "kind": "numeric",
@@ -632,15 +634,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "Column $1$ goes down on the left: $2$, $-3$, $7$. The sum is $6$."
+      "whyCorrect": "Column $1$ holds $2$, $-3$ and $7$. The sum is $2 - 3 + 7 = 6$."
     },
     {
       "id": "step.rows-are-lists",
       "type": "story",
-      "prompt": "Every row is a list",
+      "prompt": "Rows as vectors",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix with three rows and two columns. Row 1: 2, 1. Row 2: 3, 1. Row 3: 0, 2.",
+        "altText": "A matrix A with three rows and two columns. Row 1: 2, 1. Row 2: 3, 1. Row 3: 0, 2.",
         "interactive": false,
         "matrices": [
           {
@@ -663,22 +665,22 @@
         ]
       },
       "body": [
-        "You can see a matrix as vectors below each other. Then every row is a vector of its own.",
-        "A language model does this with a sentence. Each piece of text becomes a list, and the lists become the rows of one matrix. Three pieces give three rows.",
-        "You can also read the same matrix column by column. Both ways are used in papers."
+        "Each row of a matrix is a vector, so a matrix can hold many vectors.",
+        "A chatbot uses this for a text: the vectors of the words become the rows of one matrix. Here, three words with two entries each give three rows and two columns.",
+        "The columns of a matrix are vectors too, and papers use both."
       ]
     },
     {
       "id": "step.text-rows",
       "type": "mcq",
-      "prompt": "A model gives each word a list of $4$ numbers. Each list becomes one row. A text has $5$ words. What does its matrix look like?",
+      "prompt": "A model gives each word a vector with $4$ entries, and each vector becomes one row. A text has $5$ words. What does its matrix look like?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A smaller example: 2 words with 3 numbers each. Row 1: 1, 0, 2. Row 2: 3, 1, 1.",
+        "altText": "A smaller example: the matrix for a text with 2 words, and vectors with 3 entries. Row 1: 1, 0, 2. Row 2: 3, 1, 1.",
         "interactive": false,
         "matrices": [
           {
-            "label": "two words, three numbers each",
+            "label": "2 words, 3 entries each",
             "rows": [
               [
                 1,
@@ -700,9 +702,8 @@
           "label": "$4$ rows and $5$ columns",
           "correct": false,
           "feedback": {
-            "explanation": "Then there would be only $4$ words.",
-            "misconception": "You may have mixed up rows and columns.",
-            "hint": "Each word gets a row. How many words are there?"
+            "explanation": "With $4$ rows, the matrix has room for only $4$ words.",
+            "hint": "Each word has one row. How many words are there?"
           }
         },
         {
@@ -710,9 +711,8 @@
           "label": "$1$ row and $20$ columns",
           "correct": false,
           "feedback": {
-            "explanation": "There are $20$ numbers, but not in one long row.",
-            "misconception": "You may have put all lists behind each other.",
-            "hint": "Each list gets a row of its own."
+            "explanation": "If you write all vectors one after the other, you get one row with $20$ numbers.",
+            "hint": "Each vector has a row of its own. How many vectors are there?"
           }
         },
         {
@@ -725,9 +725,8 @@
           "label": "$5$ rows and $5$ columns",
           "correct": false,
           "feedback": {
-            "explanation": "The number of columns does not come from the number of words.",
-            "misconception": "You may have used the number of words twice.",
-            "hint": "How many numbers stand in one row?"
+            "explanation": "The $5$ rows are right. But with $5$ columns, each word would have $5$ entries.",
+            "hint": "How many entries does the vector of one word have?"
           }
         }
       ],
@@ -735,7 +734,7 @@
         "kind": "conceptual",
         "rationale": "The question asks for the form of the table that a rule describes."
       },
-      "whyCorrect": "Each of the $5$ words gets a row. Each row has $4$ numbers, so there are $4$ columns."
+      "whyCorrect": "Each of the $5$ words has one row, so there are $5$ rows. Each row holds $4$ entries, so there are $4$ columns."
     },
     {
       "id": "step.layer",
@@ -743,11 +742,11 @@
       "prompt": "The weights of a layer",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with two rows and three columns. Row 1: 2, 1, 0. Row 2: 1, minus 1, 3. The first row is marked.",
+        "altText": "A matrix with a row for each of two neurons and a column for each of three inputs. Neuron 1: 2, 1, 0. Neuron 2: 1, minus 1, 3. The row of neuron 1 is marked.",
         "interactive": false,
         "matrices": [
           {
-            "label": "$W$",
+            "label": "inputs",
             "rows": [
               [
                 2,
@@ -759,6 +758,15 @@
                 -1,
                 3
               ]
+            ],
+            "rowNames": [
+              "neuron 1",
+              "neuron 2"
+            ],
+            "columnNames": [
+              "1",
+              "2",
+              "3"
             ]
           }
         ],
@@ -767,15 +775,15 @@
         }
       },
       "body": [
-        "One neuron has a list of weights, one for each input. A layer is a group of neurons that all get the same inputs.",
-        "Write the weights of each neuron as a row. Then the whole layer is one matrix. Here are $2$ neurons with $3$ inputs each.",
-        "That is why the letter $W$ is so common in papers: it holds the weights of a layer."
+        "In a layer, all neurons get the same inputs, and each neuron has one weight for each input.",
+        "Write the weights of each neuron as one row. Here are $2$ neurons with $3$ inputs each. Row $1$ belongs to neuron $1$, and column $2$ to input $2$. So the weight of neuron $1$ for input $2$ is $1$.",
+        "This matrix is called the weight matrix of the layer, and its usual name is $W$."
       ]
     },
     {
       "id": "step.one-weight",
       "type": "fill-number",
-      "prompt": "Each row holds the weights of one neuron. Which weight does neuron $3$ have for input $2$?",
+      "prompt": "In this weight matrix, each row belongs to one neuron, and each column to one input. Which weight does neuron $3$ have for input $2$?",
       "visual": {
         "kind": "matrix-grid",
         "altText": "A matrix W with three rows and three columns. Row 1: 4, 1, 6. Row 2: 0, 7, minus 5. Row 3: 9, minus 2, 8.",
@@ -816,9 +824,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-5$ stands in row $2$, column $3$.",
-            "misconception": "You may have mixed up the neuron and the input.",
-            "hint": "Neuron $3$ is a row."
+            "explanation": "$-5$ is the weight of neuron $2$ for input $3$.",
+            "hint": "Which row belongs to neuron $3$?"
           }
         },
         {
@@ -828,9 +835,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is the weight for input $1$.",
-            "misconception": "You may have taken the first number in the row.",
-            "hint": "Go to the second column."
+            "explanation": "$9$ is the weight of neuron $3$ for input $1$.",
+            "hint": "The row is right. Which column belongs to input $2$?"
           }
         },
         {
@@ -840,16 +846,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The sign is missing.",
-            "misconception": "You may have overlooked the minus.",
-            "hint": "Look at this entry again."
+            "explanation": "The place is right, but the sign is not.",
+            "hint": "Look at this entry again. What is in front of the $2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "This weight belongs to another place.",
-        "misconception": "Neurons are rows, inputs are columns.",
-        "hint": "Go down to row $3$. Then go across to column $2$."
+        "explanation": "This is not the weight of neuron $3$ for input $2$.",
+        "hint": "Find row $3$ first. Then go across to column $2$."
       },
       "check": {
         "kind": "numeric",
@@ -864,7 +868,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "Row $3$ belongs to neuron $3$: $9$, $-2$, $8$. The weight for input $2$ is the second one."
+      "whyCorrect": "Row $3$ holds the weights of neuron $3$: $9$, $-2$ and $8$. The second one belongs to input $2$, so the weight is $-2$."
     }
   ]
 }

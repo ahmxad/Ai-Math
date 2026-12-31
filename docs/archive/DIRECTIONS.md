@@ -1,6 +1,6 @@
 # Directions for the look
 
-**The user chose Light on 2026-12-24.** How it works and what is open: [LIGHT.md](LIGHT.md). This file is the record of how it was found.
+**The user chose Light on 2026-12-24.** How it works and what is open: [LIGHT.md](../design/LIGHT.md). This file is the record of how it was found.
 
 Stage 5B. The rule: something with the scale of a night sky and the precision of a Swiss watch, in which a scared 14-year-old feels at home.
 

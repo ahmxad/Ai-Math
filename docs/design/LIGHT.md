@@ -1,7 +1,7 @@
 # Light: the chosen direction
 
 The user chose Light on 2026-12-24, after the three prototypes were open on their phone. Cloth and Tape stay in `prototypes/` as a record. This file is what stage 5C needs to
-know about it. How it was found: [DIRECTIONS.md](DIRECTIONS.md). What the app must become: [APP-VISION.md](APP-VISION.md), which wins over this file.
+know about it. How it was found: [DIRECTIONS.md](../archive/DIRECTIONS.md). What the app must become: [APP-VISION.md](APP-VISION.md), which wins over this file.
 
 ## The idea
 

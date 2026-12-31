@@ -3,8 +3,8 @@
   "unitId": "unit.papers",
   "nodeId": "node.how-it-grows",
   "metadata": {
-    "title": "How the work grows",
-    "summary": "What a paper says about cost, without any seconds.",
+    "title": "Big O notation",
+    "summary": "Big O notation says how fast the work of a program grows when its input becomes longer.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.how-it-grows-1",
-      "statement": "Read $O(n^2)$"
+      "statement": "Find the big O of a number of steps"
     },
     {
       "id": "objective.how-it-grows-2",
-      "statement": "Say what happens to the work when $n$ doubles"
+      "statement": "Calculate how much the work grows if $n$ becomes larger"
     },
     {
       "id": "objective.how-it-grows-3",
-      "statement": "Say what $O$ leaves out"
+      "statement": "Say what big O leaves out"
     }
   ],
   "introducesSymbolId": "symbol.order",
@@ -30,15 +30,16 @@
     "symbol.brackets",
     "symbol.dot",
     "symbol.equals",
+    "symbol.fraction-bar",
     "symbol.plus",
     "symbol.power",
     "symbol.root"
   ],
   "aiApplications": [
     {
-      "title": "Why long texts cost more",
-      "explanation": "A chatbot can only read a limited number of tokens at once. One reason is the square in attention.",
-      "example": "Many papers promise attention with $O(n)$. They leave out some of the scores, or work out only a rough result."
+      "title": "The limit for long texts",
+      "explanation": "A chatbot can only read a limited number of tokens at once. One reason is that attention calculates $n^2$ scores for $n$ tokens.",
+      "example": "Many papers present a kind of attention with $O(n)$. These methods leave out some of the scores, or their result is only approximately the same."
     }
   ],
   "bookSectionIds": [
@@ -48,10 +49,10 @@
     {
       "id": "step.curves",
       "type": "story",
-      "prompt": "Two ways to grow",
+      "prompt": "Two programs with different work",
       "visual": {
         "kind": "function-graph",
-        "altText": "Two curves. One is 4 times n. The other is n squared. They meet at n equals 4, with the height 16.",
+        "altText": "Two graphs for n from 0 to 8. 4 n is a straight line, and n squared is a curve. They meet at n = 4, at the height 16. After that, n squared is higher.",
         "interactive": true,
         "variable": "n",
         "x": {
@@ -98,14 +99,14 @@
         ]
       },
       "body": [
-        "A program works on $n$ tokens. One program needs $4n$ steps of work, another one needs $n^2$.",
-        "Move the ball. For a short text, $n^2$ is less. After $n = 4$ it is more, and the gap grows and grows."
+        "Two programs calculate something for a text with $n$ tokens. The first one needs $4n$ calculations, and the second one needs $n^2$.",
+        "Move the ball. For a short text, $n^2$ is smaller. Above $n = 4$, $4n$ is smaller, and the difference becomes larger and larger."
       ]
     },
     {
       "id": "step.sign",
       "type": "story",
-      "prompt": "Only the way it grows",
+      "prompt": "The part that grows fastest",
       "visual": {
         "kind": "equation",
         "altText": "The formula: 5 n squared plus 30 n plus 8 is O of, open bracket, n squared, close bracket.",
@@ -117,33 +118,23 @@
         ]
       },
       "body": [
-        "For $n = 1000$, the part $5n^2$ is five million, and $30n$ is only thirty thousand. So for large $n$, only the part with the square counts.",
-        "The factor $5$ does not change the way it grows. So it is left out as well. What is left is the way it grows: $O(n^2)$. Read it aloud: O of n squared."
+        "A program needs $5n^2 + 30n + 8$ calculations. For $n = 1000$, $5n^2$ is five million, and $30n$ is only $30\\,000$. So for large $n$, only the part with $n^2$ matters.",
+        "The factor $5$ is left out too, because the work grows in the same way without it: twice the $n$ gives four times the work.",
+        "This notation for how fast the work grows is called **big O**. Read it aloud: O of n squared. $O(1)$ means that the work does not grow at all."
       ]
     },
     {
       "id": "step.which",
       "type": "mcq",
-      "prompt": "A program needs $4n + 900$ steps of work. Which sign says most exactly how this grows?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: 4 n plus 900.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "4n + 900"
-          }
-        ]
-      },
+      "prompt": "A program needs $4n + 900$ calculations. Which notation says most exactly how this grows?",
       "choices": [
         {
           "id": "square",
           "label": "$O(n^2)$",
           "correct": false,
           "feedback": {
-            "explanation": "Nothing here is squared.",
-            "misconception": "You may have thought of attention.",
-            "hint": "Which part grows with $n$?"
+            "explanation": "There is no square in $4n + 900$.",
+            "hint": "Which part of $4n + 900$ grows with $n$?"
           }
         },
         {
@@ -151,9 +142,8 @@
           "label": "$O(1)$",
           "correct": false,
           "feedback": {
-            "explanation": "That would mean that the work never grows.",
-            "misconception": "You may have looked at the large number $900$.",
-            "hint": "What happens to $4n$ when $n$ is a million?"
+            "explanation": "$O(1)$ means that the work does not grow with $n$.",
+            "hint": "What happens to $4n$ if $n$ doubles?"
           }
         },
         {
@@ -166,9 +156,8 @@
           "label": "$O(\\sqrt{n})$",
           "correct": false,
           "feedback": {
-            "explanation": "A root grows more slowly than $4n$.",
-            "misconception": "You may have looked for something small.",
-            "hint": "What happens to $4n$ when $n$ doubles?"
+            "explanation": "$\\sqrt{n}$ grows more slowly than $4n$.",
+            "hint": "If $n$ grows from $100$ to $10\\,000$, by which factor does $4n$ grow?"
           }
         }
       ],
@@ -176,23 +165,12 @@
         "kind": "conceptual",
         "rationale": "The question asks which part matters for large n. Nothing is calculated."
       },
-      "whyCorrect": "For large $n$, $900$ no longer matters, and the factor $4$ is left out."
+      "whyCorrect": "For large $n$, the $900$ hardly matters. The factor $4$ is left out, so $O(n)$ remains."
     },
     {
       "id": "step.double",
       "type": "fill-number",
-      "prompt": "The work is $O(n^2)$, and $n$ is large. The text gets three times as long. By which factor does the work grow, about?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "The work of a program grows like $O(n^2)$, and $n$ is large. By about which factor does the work grow if the text becomes three times as long?",
       "answer": {
         "op": "rat",
         "num": 9,
@@ -206,8 +184,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That would be $O(n)$.",
-            "misconception": "You may have overlooked the square.",
+            "explanation": "$3$ would be the factor for $O(n)$.",
             "hint": "What is $(3n)^2$?"
           }
         },
@@ -218,9 +195,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $3 \\cdot 2$.",
-            "misconception": "You may have multiplied by the exponent.",
-            "hint": "What is $(3n)^2$?"
+            "explanation": "$6$ is $3 \\cdot 2$, but the exponent $2$ is not a factor.",
+            "hint": "What is $3^2$?"
           }
         },
         {
@@ -230,16 +206,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $2^3$.",
-            "misconception": "You may have changed the two numbers around.",
+            "explanation": "$8$ is $2^3$. Here the base and the exponent are swapped.",
             "hint": "What is $3 \\cdot 3$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the factor.",
-        "misconception": "The factor of $n$ is squared.",
-        "hint": "Put $3n$ in the place of $n$."
+        "explanation": "This is not the factor by which the work grows.",
+        "hint": "Substitute $3n$ for $n$ in $n^2$."
       },
       "check": {
         "kind": "numeric",
@@ -288,12 +262,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$(3n)^2$ is $9n^2$."
+      "whyCorrect": "$(3n)^2 = 9n^2$, so the work is about nine times as large."
     },
     {
       "id": "step.attention",
       "type": "story",
-      "prompt": "Two letters at once",
+      "prompt": "The work for attention",
       "visual": {
         "kind": "equation",
         "altText": "The formula: O of, open bracket, n squared times d, close bracket.",
@@ -310,20 +284,20 @@
           },
           {
             "latex": "d",
-            "meaning": "the number of entries in the vector of a token"
+            "meaning": "the number of entries in the row of a token"
           }
         ]
       },
       "body": [
-        "Here two numbers can be large: the length $n$ of the text, and the width $d$ of the vectors. Papers want to know how the work grows with both. So both letters stay in the O.",
-        "Attention compares each token with each token: $n \\cdot n$ pairs. With all heads together, each pair needs about $d$ products. So this part of the work is $O(n^2 \\cdot d)$.",
-        "The tables for $q$, $k$ and $v$ cost extra. Many papers leave them out here."
+        "In attention, both $n$ and $d$ can be large. So papers keep both letters, to say how the work grows with each of them.",
+        "Attention compares each token with each token, which gives $n \\cdot n$ pairs. With all heads together, each pair needs about $d$ products. So the work for the scores is $O(n^2 \\cdot d)$.",
+        "Calculating the queries, keys and values needs work too, but many papers do not count it here."
       ]
     },
     {
       "id": "step.feed-forward",
       "type": "story",
-      "prompt": "The other part of a block",
+      "prompt": "The work for the feed-forward network",
       "visual": {
         "kind": "equation",
         "altText": "The formula: O of, open bracket, n times d squared, close bracket.",
@@ -340,30 +314,19 @@
           },
           {
             "latex": "d",
-            "meaning": "the number of entries in the vector of a token"
+            "meaning": "the number of entries in the row of a token"
           }
         ]
       },
       "body": [
-        "A feed-forward layer handles each token by itself. Its tables have a few times $d \\cdot d$ weights. Each weight is used once for each token.",
-        "O leaves out the fixed factor. So this part of the work is $O(n \\cdot d^2)$.",
-        "In one result $n$ is squared, in the other one $d$. So when one letter is much larger, it says which part costs more. When they are close, the factors that O leaves out decide."
+        "The matrices of a feed-forward network have a few times $d \\cdot d$ weights, and each weight is used once for each token. Without the constant factor, this is $O(n \\cdot d^2)$.",
+        "Here $d$ is squared, and in attention $n$ is squared. So for a very long text, attention needs more work. If $d$ is much larger than $n$, it is the feed-forward network. If both are similar, the factors that big O leaves out decide."
       ]
     },
     {
       "id": "step.compare",
       "type": "fill-number",
-      "prompt": "A text has $n = 100$ tokens, and $d = 500$. The number $n \\cdot d^2$ is how many times as large as $n^2 \\cdot d$?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: n squared times d, n times d squared.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "n^2 \\cdot d, \\quad n \\cdot d^2"
-          }
-        ]
-      },
+      "prompt": "A text has $n = 100$ tokens, and $d$ is $500$. The product $n \\cdot d^2$ is larger than $n^2 \\cdot d$. How many times as large is it?",
       "answer": {
         "op": "rat",
         "num": 5,
@@ -377,9 +340,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ is $5^2$.",
-            "misconception": "You may have squared the factor.",
-            "hint": "Both have $n \\cdot d$ in common. What is left on each side?"
+            "explanation": "If you compare only $d^2$ with $n^2$, you get $25$. But the other factors, $n$ and $d$, are different too.",
+            "hint": "What is left if you divide both products by $n \\cdot d$?"
           }
         },
         {
@@ -389,9 +351,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The square stands at another letter.",
-            "misconception": "You may have thought that both are the same.",
-            "hint": "Both have $n \\cdot d$ in common. What is left on each side?"
+            "explanation": "The products are different, because in each of them another number is squared.",
+            "hint": "Which factors do both products contain?"
           }
         },
         {
@@ -401,16 +362,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is $n \\cdot d$.",
-            "misconception": "You may have worked out the common part.",
-            "hint": "What is left when you divide both by $n \\cdot d$?"
+            "explanation": "$50\\,000$ is $n \\cdot d$, which both products contain.",
+            "hint": "What is left if you divide both products by $n \\cdot d$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the factor.",
-        "misconception": "You may have compared the wrong parts.",
-        "hint": "Divide both by $n \\cdot d$. Then compare what is left."
+        "explanation": "This is not the right factor between the two products.",
+        "hint": "Both products contain $n \\cdot d$. Which factor is left in each of them?"
       },
       "check": {
         "kind": "numeric",
@@ -469,15 +428,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "Leave out the common part $n \\cdot d$. Then $d = 500$ and $n = 100$ are left. $500$ divided by $100$ is $5$. For this short text, comparing the tokens is the cheaper part."
+      "whyCorrect": "Both products contain $n \\cdot d$. Without it, $d = 500$ is left in the first one and $n = 100$ in the second one, and $\\frac{500}{100} = 5$."
     },
     {
       "id": "step.not-said",
       "type": "story",
-      "prompt": "What O does not say",
+      "prompt": "What big O does not say",
       "visual": {
         "kind": "function-graph",
-        "altText": "Two curves. 4 times n is above n squared up to n equals 4.",
+        "altText": "Two graphs for n from 0 to 8. 4 n is a straight line, and n squared is a curve. Below n = 4, n squared is lower. They meet at n = 4, at the height 16.",
         "interactive": true,
         "variable": "n",
         "x": {
@@ -524,24 +483,14 @@
         ]
       },
       "body": [
-        "It says nothing about seconds, and nothing about small $n$. $O(n)$ can hide a factor of a million.",
-        "“Our method is $O(n)$ and the old one is $O(n^2)$”: for your short text, the old one can still be faster."
+        "Big O says nothing about seconds, and nothing about small $n$. In the picture, the program with $n^2$ needs less work for texts with fewer than $4$ tokens.",
+        "The factor that $O(n)$ leaves out can also be a million. So if a paper says “our method is $O(n)$, and the old one is $O(n^2)$”, the old one can still be faster for your text."
       ]
     },
     {
       "id": "step.small",
       "type": "fill-number",
-      "prompt": "Method A needs $100n$ steps of work, method B needs $n^2$. How many steps of work does the faster one need for $n = 20$?",
-      "visual": {
-        "kind": "equation",
-        "altText": "The formula: 100 n, n squared.",
-        "interactive": false,
-        "lines": [
-          {
-            "latex": "100n, \\quad n^2"
-          }
-        ]
-      },
+      "prompt": "Method A needs $100n$ calculations, and method B needs $n^2$. For $n = 20$, how many calculations does the method with less work need?",
       "answer": {
         "op": "rat",
         "num": 400,
@@ -555,9 +504,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "That is method A.",
-            "misconception": "You may have thought that $O(n)$ is always faster.",
-            "hint": "What does B need for $n = 20$?"
+            "explanation": "$2000$ is the number for method A.",
+            "hint": "How many calculations does method B need?"
           }
         },
         {
@@ -567,16 +515,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$40$ is $20 \\cdot 2$.",
-            "misconception": "You may have multiplied by the exponent.",
+            "explanation": "$40$ is $20 \\cdot 2$, but the exponent $2$ is not a factor.",
             "hint": "What is $20 \\cdot 20$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the smaller number of steps.",
-        "misconception": "You may have worked out only one of the methods.",
-        "hint": "Put $n = 20$ into both. Take the smaller result."
+        "explanation": "This is not the smaller of the two numbers.",
+        "hint": "Substitute $20$ for $n$ in $100n$ and in $n^2$."
       },
       "check": {
         "kind": "numeric",
@@ -619,12 +565,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "B needs $20^2 = 400$ and A needs $2000$. Only above $n = 100$ is A faster."
+      "whyCorrect": "Method A needs $100 \\cdot 20 = 2000$ calculations, and method B needs $20^2 = 400$. Method A needs less work only if $n$ is above $100$."
     },
     {
       "id": "step.one",
       "type": "story",
-      "prompt": "When nothing grows",
+      "prompt": "Work that does not grow",
       "visual": {
         "kind": "equation",
         "altText": "The formula: O of 1, O of n, O of, open bracket, n squared, close bracket.",
@@ -636,34 +582,22 @@
         ]
       },
       "body": [
-        "$O(1)$ means: the work does not grow with $n$. Read it aloud: O of one. Looking at the first token takes the same work in a message and in a book.",
-        "In tables of papers, columns often have names like “time” and “memory”. Signs like these stand below them."
+        "$O(1)$ means that the work does not grow with $n$. For example, looking up the first token of a text needs the same work for a message and for a book. Read it aloud: O of one.",
+        "In papers, tables often have columns with names such as “time” and “memory”. Their entries are often written in big O, like the three here."
       ]
     },
     {
       "id": "step.long",
       "type": "mcq",
-      "prompt": "A company wants to work with texts that are $10$ times as long. Which part of its model will make trouble first?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A company wants to use texts that are $10$ times as long. Which part of its model grows the most?",
       "choices": [
         {
           "id": "embed",
-          "label": "Looking up the vector of each token: $O(n)$",
+          "label": "Looking up the embeddings: $O(n)$",
           "correct": false,
           "feedback": {
-            "explanation": "This grows only ten times.",
-            "misconception": "You may have looked for the first part of the model.",
-            "hint": "Which one grows a hundred times?"
+            "explanation": "This work grows only by the factor $10$, like the text.",
+            "hint": "By which factor does $n^2$ grow?"
           }
         },
         {
@@ -673,12 +607,11 @@
         },
         {
           "id": "ffn",
-          "label": "The feed-forward layers: $O(n)$ for a fixed $d$",
+          "label": "The feed-forward networks: $O(n)$ for a fixed $d$",
           "correct": false,
           "feedback": {
-            "explanation": "This grows only ten times.",
-            "misconception": "You may have thought of its many weights.",
-            "hint": "Which one grows a hundred times?"
+            "explanation": "For a fixed $d$, this work grows only by the factor $10$.",
+            "hint": "By which factor does $n^2$ grow?"
           }
         },
         {
@@ -686,9 +619,8 @@
           "label": "Choosing the next token from the last row: $O(1)$",
           "correct": false,
           "feedback": {
-            "explanation": "This does not grow at all.",
-            "misconception": "You may have mixed up small and large growth.",
-            "hint": "Which one grows a hundred times?"
+            "explanation": "$O(1)$ means that this work does not grow with the text.",
+            "hint": "By which factor do $n$ and $n^2$ grow?"
           }
         }
       ],
@@ -696,7 +628,7 @@
         "kind": "conceptual",
         "rationale": "The question asks which growth is the largest. Nothing is calculated."
       },
-      "whyCorrect": "The text grows by the factor $10$, and the number of scores by $10^2 = 100$."
+      "whyCorrect": "If $n$ becomes $10$ times as large, the number of scores becomes $10^2 = 100$ times as large."
     }
   ]
 }

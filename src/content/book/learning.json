@@ -5,7 +5,7 @@
   "sections": [
     {
       "id": "section.prediction",
-      "title": "The prediction",
+      "title": "Models and predictions",
       "lessonIds": [
         "lesson.prediction"
       ],
@@ -15,13 +15,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A model is a function that should come close to real data. Its prediction is written $\\hat{y}$, the real value $y$. The error is $\\hat{y} - y$. It is above zero when the model says too much, and below zero when it says too little. Training changes the numbers inside the model, never the data."
+          "text": "A model is a function whose weights and biases are adjusted to examples. For an input $x$, its output is the prediction $\\hat{y}$. The value that the prediction should have is the target $y$. The error is the prediction minus the target, $\\hat{y} - y$. It is positive if the prediction is too large, and negative if it is too small. Training changes the weights and biases of the model, and the examples stay the same."
         }
       ]
     },
     {
       "id": "section.how-wrong",
-      "title": "The loss",
+      "title": "Mean squared error",
       "lessonIds": [
         "lesson.how-wrong"
       ],
@@ -31,13 +31,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "The loss $L$ is one number for all errors of a model. The mean squared error is $L = \\frac{1}{n} \\sum_{i=1}^{n} (\\hat{y}_i - y_i)^2$. Squares keep errors from cancelling, and make large errors count much more. A loss of $0$ means that all predictions on these examples are exact. It says nothing sure about new examples."
+          "text": "The loss $L$ is one number that says how wrong the predictions of a model are. The mean squared error is the mean of all squared errors: $L = \\frac{1}{n} \\sum_{i=1}^{n} (\\hat{y}_i - y_i)^2$. Squares are never negative, so they cannot cancel, and large errors count much more than small ones. Many papers write $y_i - \\hat{y}_i$, which has the same square. A loss of $0$ means that all predictions for these examples are exact. For new examples, they can still be wrong."
         }
       ]
     },
     {
       "id": "section.all-the-weights",
-      "title": "Theta",
+      "title": "Parameters",
       "lessonIds": [
         "lesson.all-the-weights"
       ],
@@ -47,13 +47,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\theta$ stands for all numbers of a model that training can change: weights and biases, called parameters. A layer with $n$ inputs and $m$ neurons has $m \\cdot n$ weights and $m$ biases. The gradient $\\nabla L(\\theta)$ has one entry for each parameter. Some layers have no bias."
+          "text": "The parameters of a model are the numbers that training changes: its weights and biases. Papers write all of them together as one vector $\\theta$. A layer with $n$ inputs and $m$ neurons has $m \\cdot n$ weights and $m$ biases, but some layers have no biases. The loss is a function of $\\theta$, and its gradient $\\nabla L(\\theta)$ has one entry for each parameter."
         }
       ]
     },
     {
       "id": "section.model-with-its-weights",
-      "title": "The model and its numbers",
+      "title": "Models and their parameters",
       "lessonIds": [
         "lesson.model-with-its-weights"
       ],
@@ -63,7 +63,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$f_\\theta(x)$ is the output of a model for the input $x$, when its parameters are $\\theta$. When you use the model, $\\theta$ is fixed and $x$ changes. In training the examples are fixed and $\\theta$ changes. $p_\\theta(x)$ is a chance that the model gives. It is not the same as the real chance."
+          "text": "$f_\\theta(x)$ is the output of a model with the parameters $\\theta$ for the input $x$. The subscript is not an index: it says which numbers the function calculates with. When you use a model, $\\theta$ stays the same and the input changes. In training, the examples stay the same and $\\theta$ changes. $p_\\theta(x)$ is the probability that a model gives to $x$, which can be different from the real one."
         }
       ]
     },
@@ -79,7 +79,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "One move is $w \\leftarrow w - 0.1 \\cdot L'(w)$: subtract a part of the slope. For many parameters it is $\\theta \\leftarrow \\theta - 0.1 \\cdot \\nabla L(\\theta)$. The minus sign leads downhill. Near a lowest place the slope is small, so the moves get shorter. Where the slope is $0$, the rule stops, also when there is a lower valley elsewhere."
+          "text": "Gradient descent makes the loss smaller, one move after the other. For a single weight, one move is $w \\leftarrow w - 0.1 \\cdot L'(w)$: it subtracts a part of the slope. For all parameters, it is $\\theta \\leftarrow \\theta - 0.1 \\cdot \\nabla L(\\theta)$. The minus sign leads downhill. Near a minimum, the slope is small, so the moves become shorter. Where the slope is $0$, the parameters stay the same, even if there is a lower minimum somewhere else."
         }
       ]
     },
@@ -95,13 +95,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "The learning rate $\\eta$ says which part of the slope is used in one move: $w \\leftarrow w - \\eta \\cdot L'(w)$. If it is too small, training is slow. If it is too big, the moves jump over the valley and the loss can grow. People choose it, often by trying, and often change it during training. Settings like this are called hyperparameters."
+          "text": "The learning rate $\\eta$ sets how far the parameters move: $w \\leftarrow w - \\eta \\cdot L'(w)$. If it is too small, training takes too long. If it is too large, the moves jump over the minimum, and the loss can rise. The learning rate is a hyperparameter: people choose it before training, usually by trying. Often it follows a plan and becomes smaller towards the end."
         }
       ]
     },
     {
       "id": "section.now-and-next",
-      "title": "Now and next",
+      "title": "The update rule",
       "lessonIds": [
         "lesson.now-and-next"
       ],
@@ -111,7 +111,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\theta_t$ is the whole $\\theta$ after $t$ moves, and $\\theta_0$ is the start. Gradient descent is written $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$. The gradient is taken where you stand now, so each move needs a new one. The small $t$ counts moves. It is not a place in a list."
+          "text": "$\\theta_t$ are the parameters after $t$ updates, and $\\theta_0$ is the start. The update rule of gradient descent is $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$. The gradient is calculated at the current parameters, so each update needs a new one. The gradient and the update together are one training step. The subscript $t$ counts updates. It is not the index of an entry."
         }
       ]
     },
@@ -127,7 +127,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A batch $\\mathcal{B}$ is the set of examples for one move. Its mean loss is $\\frac{1}{n} \\sum_{i \\in \\mathcal{B}} L_i$, with $n$ examples in the batch. The gradient of a random batch is rough, but on average it is the exact one. The usual mistake shrinks with the square root of $n$, for independent examples. An epoch is one pass through all examples. Training with batches is called stochastic gradient descent."
+          "text": "A batch $\\mathcal{B}$ is the set of examples for one update. Its loss is the mean $\\frac{1}{n} \\sum_{i \\in \\mathcal{B}} L_i$, where $n$ is the number of examples in the batch. The gradient of a random batch is not exact, but its expected value is. For independent examples, its standard deviation is divided by $\\sqrt{n}$. An epoch is over when each example was used once. Training with random batches is called stochastic gradient descent, or SGD."
         }
       ]
     },
@@ -143,13 +143,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\sigma(x) = \\frac{1}{1 + e^{-x}}$ turns any number into one between $0$ and $1$. At $0$ it is one half. $\\sigma(-x) = 1 - \\sigma(x)$. Its slope is $\\sigma'(x) = \\sigma(x) \\cdot (1 - \\sigma(x))$: at most $0.25$, and almost $0$ far out. The score before a sigmoid is also called a logit."
+          "text": "$\\sigma(x) = \\frac{1}{1 + e^{-x}}$ turns any number into one between $0$ and $1$. At $x = 0$, it is one half. The values at $x$ and at $-x$ add up to $1$, so $\\sigma(-x) = 1 - \\sigma(x)$. The slope is $\\sigma'(x) = \\sigma(x) \\cdot (1 - \\sigma(x))$. It is at most $0.25$, and almost $0$ far from the middle."
         }
       ]
     },
     {
       "id": "section.why-a-bend",
-      "title": "Why a bend?",
+      "title": "Activation functions",
       "lessonIds": [
         "lesson.why-a-bend"
       ],
@@ -157,13 +157,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Layers that only multiply and add melt into one: $3(2x + 1) - 2 = 6x + 1$. An activation function between them, such as ReLU or the sigmoid, prevents that. With bends, a network can follow curves. Without them it can only draw straight lines, however many layers it has."
+          "text": "Layers that only multiply by weights and add biases are linear, and one layer can replace two of them: $3(2x + 1) - 2 = 6x + 1$. An activation function between the layers, such as ReLU, the sigmoid or tanh, is not linear. With it, the graph of a network can follow curves. Without it, the graph is a straight line, however many layers there are."
         }
       ]
     },
     {
       "id": "section.small-network",
-      "title": "Forward",
+      "title": "The forward pass",
       "lessonIds": [
         "lesson.small-network"
       ],
@@ -173,13 +173,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A small network: $h = \\max(0, Wx + b)$, and then the output from $h$ with its own weights and bias. $W$ has one row for each hidden neuron and one column for each input. ReLU works on each entry alone. The way from the input to the output is called the forward pass."
+          "text": "The forward pass goes from the input to the output. In a small network, the hidden layer gives $h = \\max(0, Wx + b)$, and the output neuron uses $h$ with its own weights and bias. $W$ has one row for each neuron of the hidden layer and one column for each input. ReLU works on each entry alone."
         }
       ]
     },
     {
       "id": "section.small-network-back",
-      "title": "Backward",
+      "title": "The backward pass",
       "lessonIds": [
         "lesson.small-network-back"
       ],
@@ -187,7 +187,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Start with the signal $2(\\hat{y} - y)$ for the squared error, and walk back. Multiply by each weight on the way, and by the slope of ReLU: $1$ above zero, $0$ below. The slope for a weight is the signal that arrives at its neuron, times the number that goes through the weight. A neuron that is cut off gets no signal. If that happens for all examples, it is called dead."
+          "text": "The backward pass starts with the slope for the prediction, which is $2(\\hat{y} - y)$ for the squared error. On the way back, multiply by each weight on the path and by the slope of ReLU. This slope is $1$ for a positive input and $0$ for a negative one. At the end of the path, multiply by the number that the weight is multiplied by. If the input of ReLU is negative for all examples, the slopes for the weights of this neuron are $0$, and the neuron is called dead."
         }
       ]
     },
@@ -203,13 +203,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$\\operatorname{softmax}(s)_i = \\frac{e^{s_i}}{\\sum_j e^{s_j}}$. All results are above zero and make $1$ together. The order of the scores stays. Adding the same number to all scores changes nothing, so only differences count. With two scores, $x$ and $0$, the first chance is the sigmoid $\\sigma(x)$."
+          "text": "Softmax turns a list of scores into a distribution: $\\operatorname{softmax}(s)_i = \\frac{e^{s_i}}{\\sum_j e^{s_j}}$. All probabilities are above $0$ and add up to $1$, and the order of the scores stays the same. If you add the same number to all scores, nothing changes, so only the differences count. The numbers that go into softmax are called logits. For the two scores $x$ and $0$, the first probability is the sigmoid $\\sigma(x)$."
         }
       ]
     },
     {
       "id": "section.sharper-or-flatter",
-      "title": "The temperature",
+      "title": "Temperature",
       "lessonIds": [
         "lesson.sharper-or-flatter"
       ],
@@ -219,13 +219,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Multiplying all scores by a number above $1$ makes softmax sharper: the largest score gets more. $\\operatorname{softmax}(s / T)$ divides by the temperature $T$, a number above zero. $T$ below $1$ is sharper, $T$ above $1$ is flatter. Very large differences between the scores have the same effect as a very low temperature. That is why attention divides its scores before softmax, as you will see."
+          "text": "Before softmax, all scores can be divided by the temperature $T$, a positive number: $\\operatorname{softmax}(s / T)$. If $T$ is below $1$, the distribution becomes sharper, and the highest score gets more. If $T$ is above $1$, it becomes flatter. Doubling all scores is the same as $T = \\frac{1}{2}$, and it squares every power of $e$."
         }
       ]
     },
     {
       "id": "section.right-answer-as-list",
-      "title": "One-hot lists",
+      "title": "One-hot vectors",
       "lessonIds": [
         "lesson.right-answer-as-list"
       ],
@@ -233,7 +233,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "A one-hot list has a $1$ at the place of the right answer, and $0$ everywhere else. It is a distribution. $y \\cdot p$ is the chance that $p$ gives to the right answer. $p - y$ says how much each answer got too much or too little, and its entries make $0$ together. The right answer is also called the target or the label."
+          "text": "A one-hot vector $y$ has a $1$ for the right word and $0$ for all others, and it is a distribution. The dot product $y \\cdot p$ is the probability that the model gives to the target. The difference $p - y$ says how much each word got too much or too little, and its entries add up to $0$. Papers also call the target the label."
         }
       ]
     },
@@ -249,13 +249,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "$H(y, p) = -\\sum_i y_i \\log p_i$. With a one-hot $y$ it is the surprise of the right answer: $-\\log$ of its chance. It is $0$ only if the right answer got the chance $1$. For a text, take the mean over all words. A model that gives $n$ answers the same chance has the loss $\\log n$. Some papers report the perplexity: $e$ to the power of the mean loss. In general $y$ can be any distribution, not only a one-hot list."
+          "text": "The cross-entropy is $H(y, p) = -\\sum_i y_i \\log p_i$. If $y$ is a one-hot vector, it is the surprise of the right word, minus the logarithm of its probability. It is $0$ only if this probability is $1$. The loss of a text is the mean over all its words. A model that gives $n$ words the same probability has the loss $\\log n$. Some papers give the perplexity, which is $e$ to the power of the mean loss. In general, $y$ can be any distribution."
         }
       ]
     },
     {
       "id": "section.prediction-minus-truth",
-      "title": "Prediction minus truth",
+      "title": "The gradient of cross-entropy",
       "lessonIds": [
         "lesson.prediction-minus-truth"
       ],
@@ -263,13 +263,13 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "For softmax followed by the cross-entropy, the slope for each score is $\\frac{\\partial L}{\\partial s_i} = p_i - y_i$. It lies between $-1$ and $1$, and all slopes together make $0$. So the score of the right answer is pushed up, and the others are pushed down. The more wrong the model is, the larger the push."
+          "text": "For softmax followed by the cross-entropy, the slope of the loss for each logit is its probability minus its target: $\\frac{\\partial L}{\\partial s_i} = p_i - y_i$. It is always between $-1$ and $1$, and all slopes add up to $0$. If an update changed the logits directly, the logit of the right word would become larger, and all others smaller. The more wrong the model is, the larger are the slopes."
         }
       ]
     },
     {
       "id": "section.review-learning",
-      "title": "Review",
+      "title": "Review of training",
       "lessonIds": [
         "lesson.review-learning"
       ],
@@ -277,7 +277,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "This lesson mixes most of the level: loss, gradient descent, batches, networks, sigmoid, softmax and cross-entropy. Two older ideas come back too: the expected value and the gradient. If a question was hard, go back to the lesson that teaches it."
+          "text": "This lesson mixes most of the level: loss, gradient descent, batches, networks, the sigmoid, softmax and cross-entropy. Two older ideas come back too, the expected value and the gradient. If a question was hard, go back to the lesson that teaches it."
         }
       ]
     }

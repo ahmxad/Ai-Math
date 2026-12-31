@@ -24,9 +24,10 @@ Every screen and every state it can have: [SCREENS.md](SCREENS.md).
 | `src/styles/index.css`, `body` and headings | Text size 1.125 rem, line heights 1.6 and 1.25 | Same |
 | `Plane.tsx`, `basics.tsx`, `graphs.tsx`, `NeuralNetwork.tsx` | Measures inside an SVG that is 300 wide: margins, dots with radius 4 to 9, arrow heads, dash patterns, distances of labels | They are coordinates of a drawing. Radii and dashes can become tokens |
 | `Plane.tsx`, `basics.tsx` | Estimated widths of digits, 7 and 9 units each, decide which axis numbers fit | Belongs to `--text-tick` and `--font-tick`: check it when the font changes |
-| `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high (58 % beside the question on a wide screen), and at least 11 rem | A choice of layout |
+| `Plane.tsx`, `fitScreen` | A picture is at most 34 % of the screen high, and at least 11 rem. On a wide screen it is as high as the bars and its controls allow (`--fit` in `index.css`) | A choice of layout |
 | `src/components/lab/*.tsx`, `.lab-*` in `index.css` | Radii, line widths and distances inside a drawing, the widths 23, 48, 56 and 64 rem where the layout changes, the text colour `#1c1503` on a yellow word | Coordinates of a drawing. The yellow is the same in both themes, so its text colour is too |
 | `MiniTransformer.tsx` | Widths of 36 to 48 px and a height of 32 px for each entry of a table, chosen by what fits on 320 px | Check them with new fonts |
+| `grow.ts`, `.formula-lines`, `.picture-low` and `--closer` in `index.css` | On a laptop, a written picture fills about 60 % of its panel and grows at most 2.2 times; the names in a drawing are 1.25 rem and come 1.25 rem closer to their arrows; a number line has a low card | Chosen from pictures at 1366 × 768 and 1024 × 768 |
 | `Icon.tsx` | Line widths and radii | Own small drawings |
 | `TopicPicture.tsx`, `.level-*`, `.topic-*`, `.symbol-tabs` in `index.css` | Drawings of 48 by 48 with lines of 2, tiles of 4.5 rem, borders of 1.5 and 3 px, how much of a colour is mixed in | Own small drawings, and shares that were chosen by the measured contrast |
 | `src/world/shaders.ts`, `creature.ts`, `still.ts` | Colours of light, shadow and metal | A shader cannot read CSS. The ground and the colour of each level do come from the tokens |
@@ -39,7 +40,6 @@ measures of the drawings do.
 
 - Labels of arrows can cover a number on an axis.
 - The graph paper of `distance` in `corner-to-corner` has two steps in one box.
-- Some number lines beside a question say nothing about it. They are there because every step has a picture.
 - The general feedback of some number questions names no reason for the mistake.
 - Buttons for symbols can offer a meaning that is taught later.
 - The numbers of the upright axis stand on the curve where a graph crosses the axis, such as in `squash`.

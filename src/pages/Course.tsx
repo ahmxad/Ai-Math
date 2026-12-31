@@ -59,7 +59,7 @@ export function Course() {
         )}
         onPick={id => navigate(links.level(partOf(id)!.unitId))}
       />
-      <div class="flex items-baseline justify-between gap-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-3">
         <h1 class="text-title">Course</h1>
         <p class="text-base text-muted">{count(progress(), lessons)} finished</p>
       </div>
@@ -74,7 +74,7 @@ export function Course() {
               <li class="grid">
                 <a href={links.level(level.unit.id)} class={['level-row', { 'level-row-done': isFull(), 'level-row-now': isNow() }]} style={{ ...levelColour(index()), '--done': `${done() / level.lessons.length}` }}>
                   <LevelSign unitId={level.unit.id} index={index()} isOn={done() > 0} />
-                  <span class="min-w-0 flex-1 leading-snug">
+                  <span class="min-w-0 flex-1 self-start leading-snug">
                     <span class="block text-base">
                       Level {index()}
                       <Show when={isNow()}>
@@ -188,7 +188,7 @@ function OneLevel(props: { readonly level: CurriculumUnit }) {
           </a>
         )}
       </Show>
-      <ol class="mt-5 grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+      <ol class={['mt-5 grid gap-3 md:grid-cols-2 md:gap-4', { 'xl:grid-cols-3': partsOf(props.level).length !== 4 }]}>
         <For each={partsOf(props.level)}>
           {part => {
             const done = () => doneIn(progress(), { lessons: lessonsOf(part) });

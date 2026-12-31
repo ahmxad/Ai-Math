@@ -430,3 +430,56 @@ The order of the user, with what was decided on the way.
   - `start.spec.ts` still does not look at messages at all: it blocks, slows and removes the files of the start itself.
 - **GitHub:** the working branch is pushed after every finished step, as a backup. Merging into `main` needs one approval for each stage, publishing always needs its own, and nothing is ever force-pushed.
 - **WebKit asks the computer whether there is a connection**, also for a page from the same computer. When the laptop has no Wi-Fi, WebKit tests fail with "You are offline". Then run them on the phone, and do not search for a fault in the app.
+
+## Final stage, from 2026-12-28
+
+- **GitHub runs all tests, in 17 jobs side by side.** The job "All tests" looks at the results of the others and always runs, because GitHub counts a skipped job as passed. The rule for `main` and the workflow that publishes ask only for
+  this one name.
+- **A push and a pull request of the same branch are both tested.** The second one tests the branch merged into `main`, which is what will be published.
+- **One script takes all pictures**, `scripts/look.ts`. It replaces `screenshots.ts` and the private `.look.ts`.
+- **Two scripts that measure the speed on the phone moved from `tools/` to `scripts/`.** The rest of `tools/` is not used any more. It is only on the laptop, Git ignores it, and it can be deleted: the scripts that wrote the lessons are in the tag
+  `archive/authoring-tools-clean`, and running them today would undo later corrections.
+- **A wide screen has a stage.** From 1024 px, the picture stands in a panel on the left that has the height of the screen and never moves. The question stays at the top of the right column, and the answers and the feedback pass below it.
+  What explains an answer, such as the rods of light, stands with the picture. Before, the phone layout was only spread out. The whole page scrolls, not a part of it, so that wheel, keyboard and screen readers work as everywhere.
+- **Tables and short equations are enlarged on the stage**, because they are written signs without a size of their own. From 1600 px, the letters grow too.
+- **A question may have no picture.** Then a wide screen has one column in the middle. An explanation and a slider always have a picture.
+- **The pictures behind the pages cannot stop the start.** With automatic colours only the pictures of one theme were stored, so the app did not open without a connection after the theme had changed. A test does this now.
+- **Tests wait until something is saved, not only until it is shown.** The app shows a change at once and writes it a moment later. Only a test closes a page in between.
+- **Firefox gets a virtual screen on GitHub** (`xvfb-run`), because it refuses WebGL without one.
+- **One wide sky for every screen**, 2250 pixels instead of 900. It is 24 KB larger at night and 11 KB by day. A second picture only for wide screens would have saved that, but then a tablet that is turned
+  without a connection has the wrong one.
+- **The app always tries to load**, and the result decides what it says. `navigator.onLine` is only a hint for what comes after a failure: wait, or try again at once. It also keeps the offer of the download away. The service worker answers with
+  504 when nobody answered, and the page then says "No connection".
+- **"Next lesson" goes on from the finished lesson.** With a goal it stays on the way to the goal, but only when the lesson belongs to it. At the end of the course it comes back to what was skipped. Today keeps its rule.
+- **A button for a symbol has two parts, the sign and its name.** The question mark is gone.
+- **A new word is bold where a lesson explains it**, as in a textbook: `**word**` in the file, `<dfn>` in the app. `npm run validate:content` checks that each word of [WORDS.md](WORDS.md) is bold in its lesson, and that nothing else is.
+- **The browser tests that go offline also stop the server.** Playwright's `setOffline` does not reach the service worker of Firefox.
+- **The rods of a sum of products appear only when they explain an answer.** Before the first answer, they were an empty number line below the keys.
+- **A button for a symbol shows it as it looks in the step**: a matrix is an $A$ here and a $W$ there. This holds for single letters.
+- **The version is the commit and its day**, such as "1a2b3c4, 28 December 2026". Nobody can forget to raise it, and a report names the exact code.
+- **"Report a mistake" opens GitHub in a new tab**, filled in with the lesson, the step and the version. It needs an account there. The app itself sends nothing.
+- **The pictures for a shared link and for installing are photographs of the app**, made by `scripts/make-pictures.ts`. They are not stored for offline use. Make them again when the look or these lessons change.
+- **Ids, numbers and answers of old questions stay**, with three exceptions: a question where a wrong method gives the right answer, a goal that no question practises, and a question that repeats another one. These get other numbers or a new question with a new id.
+- **Words of Level 5 come in steps.** A change of the weights is a "move" until `now-and-next` teaches **update**. A training step is the gradient and the update together. The right answer is the **target** from `prediction` on. "Token" and
+  "language model" come only in Level 6.
+- **In the backward pass, a slope arrives.** The course never calls it a signal, and never calls ReLU a gate, because a learner would take these for new words.
+- **"Read it aloud:" everywhere.** Until 2026-12-31, Levels 1 and 2 said "You say:" in most places. An editor (AI) who read one lesson of each unit in a row noticed the change, and for somebody with little English "You say" is not clearly an instruction. A minus before a sum is read "minus the sum".
+- **Level 0 does not guess any more.** "Perhaps you ..." and "You may have ..." stood in 52 places of its feedback and nowhere later. Now it calculates the slip, as the other levels do.
+- **The last page brings a new example.** In 26 lessons it repeated the numbers that the learner had just used. The explanation stays, because Course shows it too.
+- **Papers have second names for things that the course teaches.** A reader (AI) who knew only our words opened the eight papers and missed about twenty. Each is now said once, in one sentence, where the thing is taught (`docs/WORDS.md`, "Second names"). Two gaps were larger and got a step and a question: how to read an integral (`under-the-e`), and the normal distribution of a vector (`bold-letters`).
+- **A review counts for the commit that the reviewer read.** What changed later stays missing until the last sweep, also after a small change.
+- **A slope of −1.125 is shown as −1.13.** `slopeAt` rounds away the error of the computer before the number is shortened.
+- **A formula has one form, and the screen decides about its lines.** The file gives the lines for a phone. `formulasOf` finds out which lines belong to one formula: a line of its own compares something. A laptop joins these lines again, and a phone moves the later ones in.
+- **On a laptop, written signs grow and drawings do not.** An art director (AI) found formulas of 130 pixels in panels of 684. A formula now grows until it fills a good part of its panel, but only as long as it stays on one line.
+- **The mean on a number line is a triangle below it** (`isMean`), because a dot looked like one more number of the list.
+- **A summary has the units of its level as headings and links.** Before, 21 texts of the same look stood below each other.
+- **A formula read aloud says where a fraction and a power end**, but only where somebody who listens could take it for another formula: "open bracket 4 plus 1 close bracket over 2", and "open bracket, negative 3, close bracket squared". Short ones stay short.
+- **A new page gets the focus on its title**, as a new step always did. Only a new grade scrolls to the feedback, and not a choice after it.
+- **On a screen of up to 20rem in height the bars scroll away.** That is a laptop at 400 %. A phone on its side is higher and keeps them. On a wide screen the question always stays too, so there the limit is 26rem.
+- **With letters of 150 % and more on a phone, everything stands in one column.** Below 17rem of width the words of rows and cards stand under their icon, and a wide picture scrolls by itself. Below 15rem the cards of a pair and the slider get lines of their own too.
+- **The Lab has its wide layout only from 30rem of height.** On a large phone on its side, the picture had 50 to 150 pixels.
+- **After a wrong answer the question stays only if 144 pixels are left below it.** The room that is left counts, and not a share: on the smallest phone the longest question
+  takes 63 % and still leaves 159 pixels, but on a phone at 200 % many questions would leave nothing.
+- **“Less motion” gives transitions a duration of zero, and not of 0.01 ms.** With a duration above zero, every change of every property starts a transition, also of `zoom`. On a laptop, the pictures with written signs were measured during it and jumped between two sizes on every frame, only for people who had asked for no motion.
+- **A contrast theme of the device wins over the choice “Dark” or “Light”.** The browser replaces only some of our colours, so the others have to fit its background.
+- **In a question with pairs, each card fits only one sign.** "One number" was also true for an entry of a matrix, and the app refused it (`bold-letters`, step 5). Where a second reading is near, it has a feedback of its own.

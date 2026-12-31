@@ -3,8 +3,8 @@
   "unitId": "unit.attention",
   "nodeId": "node.keep-and-correct",
   "metadata": {
-    "title": "Keep it, and correct it",
-    "summary": "The result of attention is added to the input. It does not replace it.",
+    "title": "Residual connections",
+    "summary": "A residual connection adds the input of a part to its output. This keeps the information of the input and makes deep networks easier to train.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,20 +13,21 @@
   "objectives": [
     {
       "id": "objective.keep-and-correct-1",
-      "statement": "Add a correction to an input"
+      "statement": "Calculate the result of a residual connection"
     },
     {
       "id": "objective.keep-and-correct-2",
-      "statement": "Say what is lost without this addition"
+      "statement": "Explain why the input and the output of a part must have the same shape"
     },
     {
       "id": "objective.keep-and-correct-3",
-      "statement": "Say why it helps the slopes in deep models"
+      "statement": "Calculate the slope of $x + f(x)$"
     }
   ],
   "introducesSymbolId": null,
   "usesSymbolIds": [
     "symbol.attention-output",
+    "symbol.attention-result",
     "symbol.brackets",
     "symbol.decimal-point",
     "symbol.derivative",
@@ -45,9 +46,9 @@
   ],
   "aiApplications": [
     {
-      "title": "Why models can be so deep",
-      "explanation": "Residual connections come from networks for pictures. They made it possible to train networks with more than $100$ layers. Today almost every large model has them.",
-      "example": "In many papers you see them as an arrow that goes around a part and ends in a plus sign."
+      "title": "Residual connections in deep models",
+      "explanation": "Residual connections became known through networks for images. There, they helped to train networks with more than $100$ layers. Today, almost every large language model uses them.",
+      "example": "In a drawing of a network, a residual connection is usually an arrow that goes around a part and ends at a plus sign."
     }
   ],
   "bookSectionIds": [
@@ -57,10 +58,10 @@
     {
       "id": "step.lost",
       "type": "story",
-      "prompt": "What would be lost?",
+      "prompt": "Information that is missing in $O$",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15.",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. The matrix O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. Row calls is marked in both.",
         "interactive": false,
         "texts": [
           [
@@ -79,17 +80,18 @@
         }
       },
       "body": [
-        "$O$ is the result of all heads, the second table. Compare the row “calls” in $X$ and in $O$. In $X$ the second place has a $2$. It says: I am a verb.",
-        "In $O$ this place has a $0$. Nothing is written there. If $O$ replaced $X$, the model would forget that this token is a verb."
+        "The second matrix is $O$, the output of attention. Compare its row for “calls” with the row in $X$.",
+        "In $X$, the second entry is $2$ and says that this token is a verb. In $O$, the second entry is $0$.",
+        "So if the next part of the model got only $O$, it could not use this information any more."
       ]
     },
     {
       "id": "step.add",
       "type": "story",
-      "prompt": "So add it",
+      "prompt": "Adding the input to the output",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. The matrix O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15. Row Mia is marked in all three.",
         "interactive": false,
         "texts": [
           [
@@ -109,19 +111,19 @@
         }
       },
       "body": [
-        "The model keeps $X$ and adds $O$. So $O$ is only a correction. This is called a residual connection. “Residual” means what is left to do: the part learns only the change.",
-        "The row “Mia” becomes $[2, 0, 1, -1] + [2, 0, -2, 0] = [4, 0, -1, -1]$. The third entry was $1$: I am “Mia”. Now it is $-1$: the next name is “Tom”. Here the correction is strong enough to write over the old number.",
-        "Read it aloud: X plus O."
+        "Therefore the model adds $X$ and $O$. Adding the input of a part to its output is called a **residual connection**. Now the row of “calls” still has its $2$.",
+        "A residual is what is left over: if you subtract the input from the result, only the output of the part is left.",
+        "The output can also replace an entry. For “Mia”, the third one becomes $1 - 2 = -1$, which now stands for the name that comes later, “Tom”."
       ],
       "latex": "X + O"
     },
     {
       "id": "step.explore",
       "type": "slider-lab",
-      "prompt": "Choose an entry. See what was there before, and what was added.",
+      "prompt": "Choose a row and a column of $X + O$, and see which two entries are added.",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Both heads side by side, times W O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. The matrix O, rounded. Mia: 2, 0, minus 2, 0. calls: 1.57, 0, minus 2, 0.19. Tom: minus 1.38, 0, minus 1.76, 3.15. X plus O, rounded. Mia: 4, 0, minus 1, minus 1. calls: 1.57, 2, minus 1, 0.19. Tom: 0.62, 0, minus 2.76, 4.15.",
         "interactive": true,
         "texts": [
           [
@@ -196,10 +198,10 @@
     {
       "id": "step.add-it",
       "type": "mcq",
-      "prompt": "A token comes in with $[5, -1, 2]$. The correction is $[-2, 4, 0]$. Which vector goes to the next part?",
+      "prompt": "The input of a part is $[5, -1, 2]$, and its output is $[-2, 4, 0]$. With a residual connection, which vector goes to the next part?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with three entries comes in: 5, minus 1, 2.",
+        "altText": "Two vectors. The input of the part: 5, minus 1, 2. The output of the part: minus 2, 4, 0.",
         "interactive": false,
         "matrices": [
           {
@@ -209,6 +211,16 @@
                 5,
                 -1,
                 2
+              ]
+            ]
+          },
+          {
+            "label": "output",
+            "rows": [
+              [
+                -2,
+                4,
+                0
               ]
             ]
           }
@@ -291,9 +303,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "That is only the correction.",
-            "misconception": "You may have replaced the input.",
-            "hint": "What happens with the input?"
+            "explanation": "$[-2, 4, 0]$ is only the output of the part. The input is missing.",
+            "hint": "What does a residual connection do with the input?"
           }
         },
         {
@@ -372,9 +383,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the correction was subtracted.",
-            "misconception": "You may have worked out input minus correction.",
-            "hint": "Is the correction added or subtracted?"
+            "explanation": "$[7, -5, 2]$ is the input minus the output.",
+            "hint": "Which sign is between $X$ and $O$ in the formula?"
           }
         },
         {
@@ -529,9 +539,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here the entries were multiplied.",
-            "misconception": "You may have confused this with a dot product.",
-            "hint": "What does the model do with input and correction?"
+            "explanation": "Here the entries of the input and the output are multiplied.",
+            "hint": "Which sign is between $X$ and $O$ in the formula?"
           }
         }
       ],
@@ -754,15 +763,15 @@
           }
         }
       },
-      "whyCorrect": "$5 - 2$ is $3$, $-1 + 4$ is $3$, and $2 + 0$ is $2$. Where the correction is $0$, the input stays."
+      "whyCorrect": "Add the entries with the same index: $5 + (-2) = 3$, $-1 + 4 = 3$ and $2 + 0 = 2$."
     },
     {
       "id": "step.nothing",
       "type": "story",
-      "prompt": "A part may also say nothing",
+      "prompt": "A part with the output zero",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists. The input: 4, 1. The correction: 0, 0. The result: 4, 1.",
+        "altText": "Three vectors. The input: 4, 1. The output of the part: 0, 0. The result: 4, 1.",
         "interactive": false,
         "matrices": [
           {
@@ -775,7 +784,7 @@
             ]
           },
           {
-            "label": "correction",
+            "label": "output",
             "rows": [
               [
                 0,
@@ -795,24 +804,33 @@
         ]
       },
       "body": [
-        "If a part has nothing to add, it gives $0$. Then the input goes through unchanged.",
-        "Without the addition, each part would first have to learn to repeat its input. That is hard. To learn a small change is easier."
+        "Sometimes a part has nothing to add for a token. Then its output is $0$, and the input goes on unchanged.",
+        "Without the residual connection, the part would have to repeat its whole input, and training would first have to find weights for this. Calculating only the change is usually easier."
       ]
     },
     {
       "id": "step.wanted",
       "type": "fill-number",
-      "prompt": "An entry comes in as $6$. After the addition it should be $-1$. Which correction must the part give?",
+      "prompt": "An entry of the input is $6$. After the residual connection, it should be $-1$. Which output must the part give for this entry?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 10 to 10, with a mark at every second step and a number at every fourth. There are no dots.",
+        "altText": "A number line from minus 3 to 7 with two dots: the input at 6 and the result at minus 1.",
         "interactive": false,
         "range": {
-          "min": -10,
-          "max": 10
+          "min": -3,
+          "max": 7
         },
-        "tick": 2,
-        "marks": []
+        "tick": 1,
+        "marks": [
+          {
+            "value": 6,
+            "label": "input"
+          },
+          {
+            "value": -1,
+            "label": "result"
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -827,9 +845,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the result would be $6 - 1 = 5$.",
-            "misconception": "You may have written down the wanted result.",
-            "hint": "The input $6$ is still there."
+            "explanation": "With the output $-1$, the result is $6 - 1 = 5$.",
+            "hint": "How far is it from $6$ to $-1$?"
           }
         },
         {
@@ -839,9 +856,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the result would be $13$.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "Must the correction go up or down?"
+            "explanation": "With the output $7$, the result is $6 + 7 = 13$.",
+            "hint": "Must the output be positive or negative to get from $6$ to $-1$?"
           }
         },
         {
@@ -851,15 +867,13 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the result would be $1$.",
-            "misconception": "You may have stopped at the wrong side of zero.",
-            "hint": "How far is it from $6$ down to $-1$?"
+            "explanation": "With the output $-5$, the result is $6 - 5 = 1$.",
+            "hint": "How far is it from $6$ down to $0$, and then to $-1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "With this correction the result is not $-1$.",
-        "misconception": "The input is added to the correction.",
+        "explanation": "With this output, the result is not $-1$.",
         "hint": "How far is it from $6$ to $-1$, and in which direction?"
       },
       "check": {
@@ -883,21 +897,35 @@
           "den": 1
         }
       },
-      "whyCorrect": "$6 + (-7)$ is $-1$. The correction is the wanted result minus the input."
+      "whyCorrect": "The output is the result minus the input: $-1 - 6 = -7$. Check: $6 + (-7) = -1$."
     },
     {
       "id": "step.slopes",
       "type": "story",
-      "prompt": "A direct way for the slopes",
+      "prompt": "The slope of a residual connection",
       "visual": {
-        "kind": "function-machine",
-        "altText": "A machine with the rule x plus 0.1 times x. The number 2 goes in, and 2.2 comes out.",
+        "kind": "function-graph",
+        "altText": "Two straight lines that start at 0. The graph of f of x equals 0.1 x is almost flat: it rises by 0.1 for each unit to the right. The graph of y equals x plus 0.1 x rises by 1.1 for each unit.",
         "interactive": false,
-        "variable": "x",
-        "input": 2,
-        "machines": [
+        "functions": [
           {
-            "label": "$x + 0.1x$",
+            "expression": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 1,
+                  "den": 10
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$f(x)$"
+          },
+          {
             "expression": {
               "op": "add",
               "args": [
@@ -920,32 +948,31 @@
                   ]
                 }
               ]
-            }
+            },
+            "label": "$y$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": 0,
+          "max": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 6
+        }
       },
       "body": [
-        "On the way back, slopes are multiplied from part to part. Small slopes make a tiny product. You saw this in long chains.",
-        "Now $y = x + f(x)$. Slopes add up, so its slope is $1 + f'(x)$. The $1$ comes from the direct way.",
-        "In the picture the part is $f(x) = 0.1x$. Its slope is only $0.1$, but the whole slope is $1.1$. Ten slopes of $1.1$ multiplied make about $2.6$. Ten slopes of $0.1$ make almost $0$."
+        "In a deep network, the backward pass multiplies many slopes, and small ones give a vanishing gradient.",
+        "With a residual connection, a part $f$ gives $y = x + f(x)$. By the sum rule, its slope is $1 + f'(x)$, and the $1$ comes from the input.",
+        "In the picture, $f$ has the slope $0.1$, but $y$ has the slope $1.1$. For ten such parts, the product is about $2.6$ instead of almost $0$."
       ],
       "latex": "\\frac{dy}{dx} = 1 + f'(x)"
     },
     {
       "id": "step.slope",
       "type": "fill-number",
-      "prompt": "A part has the slope $f'(x) = -0.3$. What is the slope of $y = x + f(x)$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "For a certain input $x$, a part has the slope $f'(x) = -0.3$. What is the slope of $y = x + f(x)$ there?",
       "answer": {
         "op": "rat",
         "num": 7,
@@ -960,8 +987,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$-0.3$ is the slope of the part alone.",
-            "misconception": "You may have forgotten the direct way.",
+            "explanation": "$-0.3$ is only the slope of the part $f$.",
             "hint": "What is the slope of $x$?"
           }
         },
@@ -972,8 +998,7 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.3$ is $1 + 0.3$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-0.3$, you get $1 + 0.3 = 1.3$.",
             "hint": "What is $1 + (-0.3)$?"
           }
         },
@@ -984,16 +1009,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is only the direct way.",
-            "misconception": "You may have forgotten the part.",
-            "hint": "There are two ways. Their slopes are added."
+            "explanation": "$1$ is only the slope of the input $x$.",
+            "hint": "Which other slope is added to it?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the slope.",
-        "misconception": "There are two ways from $x$ to $y$.",
-        "hint": "The slope of $x$ is $1$. Add the slope of the part."
+        "explanation": "This is not the slope of $x + f(x)$.",
+        "hint": "By the sum rule, add the slopes of $x$ and $f(x)$."
       },
       "check": {
         "kind": "numeric",
@@ -1018,15 +1041,15 @@
           "den": 10
         }
       },
-      "whyCorrect": "$1 - 0.3$ is $0.7$. The slope of the part alone would be only $-0.3$."
+      "whyCorrect": "$x$ has the slope $1$, and $f(x)$ has the slope $-0.3$. By the sum rule, $y$ has the slope $1 + (-0.3) = 0.7$."
     },
     {
       "id": "step.same-shape",
       "type": "mcq",
-      "prompt": "$X$ has the shape $3 \\times 4$. A part gives a table with the shape $3 \\times 2$. Why can it not be added to $X$?",
+      "prompt": "$X$ has the shape $3 \\times 4$, and $Z_1$, the result of head $1$, has the shape $3 \\times 2$. Why can the two not be added?",
       "visual": {
         "kind": "mini-transformer",
-        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1.",
+        "altText": "The text is “Mia calls Tom”. X. Mia: 2, 0, 1, minus 1. calls: 0, 2, 1, 0. Tom: 2, 0, minus 1, 1. Z 1, rounded. Mia: 0, 1. calls: 0.09, 1. Tom: 1.57, 0.79.",
         "interactive": false,
         "texts": [
           [
@@ -1036,43 +1059,42 @@
           ]
         ],
         "tables": [
-          "x"
-        ]
+          "x",
+          "z1"
+        ],
+        "numbered": true
       },
       "choices": [
         {
           "id": "tokens",
-          "label": "The part has lost a token.",
+          "label": "One token has no row in $Z_1$.",
           "correct": false,
           "feedback": {
-            "explanation": "Both tables have $3$ rows, so no token is missing.",
-            "misconception": "You may have mixed up rows and columns.",
-            "hint": "Try to add the first rows of both tables, place by place. What happens?"
+            "explanation": "Both matrices have $3$ rows, one for each token.",
+            "hint": "Try to add the two rows of “Mia”, entry by entry. What happens?"
           }
         },
         {
           "id": "right",
-          "label": "Two entries in each row have no partner.",
+          "label": "Two entries in each row of $X$ have no partner.",
           "correct": true
         },
         {
           "id": "order",
-          "label": "$X$ must stand on the right.",
+          "label": "$Z_1$ must come before $X$ in the sum.",
           "correct": false,
           "feedback": {
-            "explanation": "The order does not matter for adding.",
-            "misconception": "You may have thought of a product.",
-            "hint": "Try to add the first rows of both tables, place by place. What happens?"
+            "explanation": "In a sum of two matrices, the order makes no difference.",
+            "hint": "How many entries does each row have in $X$, and in $Z_1$?"
           }
         },
         {
           "id": "weights",
-          "label": "A table without weights cannot be added.",
+          "label": "Only matrices of weights can be added.",
           "correct": false,
           "feedback": {
-            "explanation": "Any two tables of the same shape can be added.",
-            "misconception": "You may have thought that only weights are added.",
-            "hint": "Try to add the first rows of both tables, place by place. What happens?"
+            "explanation": "Any two matrices of the same shape can be added.",
+            "hint": "Do these two matrices have the same shape?"
           }
         }
       ],
@@ -1080,7 +1102,7 @@
         "kind": "conceptual",
         "rationale": "The question asks for the reason, not for a number."
       },
-      "whyCorrect": "Only tables of the same shape can be added. That is why $W^O$ brings the heads back to $d$ entries."
+      "whyCorrect": "Only matrices of the same shape can be added. For this reason, $W^O$ gives each token a row with $d$ entries again."
     }
   ]
 }

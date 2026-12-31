@@ -3,8 +3,8 @@
   "unitId": "unit.learning",
   "nodeId": "node.right-answer-as-list",
   "metadata": {
-    "title": "The right answer as a list",
-    "summary": "One place is 1, all others are 0.",
+    "title": "One-hot vectors",
+    "summary": "The target can be written as a vector with one $1$ and otherwise only zeros, and then it can be compared with probabilities.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.right-answer-as-list-1",
-      "statement": "Write a right answer as a one-hot list"
+      "statement": "Write a target as a one-hot vector"
     },
     {
       "id": "objective.right-answer-as-list-2",
-      "statement": "Pick the chance of the right answer with a dot product"
+      "statement": "Find the probability of the target with a dot product"
     },
     {
       "id": "objective.right-answer-as-list-3",
-      "statement": "Compare the chances with the right answer, place by place"
+      "statement": "Calculate the error for each word, $p - y$"
     }
   ],
   "introducesSymbolId": null,
@@ -37,9 +37,9 @@
   ],
   "aiApplications": [
     {
-      "title": "What the model should have said",
-      "explanation": "For each piece of text in the training data, the right answer is a one-hot list over all pieces the model can choose from.",
-      "example": "If “milk” is the second of three words, its list is $[0, 1, 0]$."
+      "title": "A target for each word",
+      "explanation": "When a chatbot is trained on a text, each word of the text is a target: after the words before it, the model should give this word a large probability. In formulas, each target is a one-hot vector.",
+      "example": "If a model can choose from four words, and the target is the last one, then $y = [0, 0, 0, 1]$."
     }
   ],
   "bookSectionIds": [
@@ -49,7 +49,7 @@
     {
       "id": "step.two-forms",
       "type": "story",
-      "prompt": "Two different forms",
+      "prompt": "Three numbers and a word",
       "visual": {
         "kind": "probability-chart",
         "altText": "Three bars from the model. Tea: 0.6. Milk: 0.3. Salt: 0.1.",
@@ -70,17 +70,17 @@
         ]
       },
       "body": [
-        "The model has given three words their chances. Then the real text goes on with “milk”.",
-        "So on one side there is a list of numbers, and on the other side a word. To compare them, we need the same form."
+        "A model gives probabilities to three words. In the real text, the next word is “milk”, so this is the target.",
+        "To calculate how wrong the model is, we have to compare the target with the three probabilities. So the word must become numbers too."
       ]
     },
     {
       "id": "step.one-hot",
       "type": "story",
-      "prompt": "One place is hot",
+      "prompt": "A vector for the target",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists for the words tea, milk, salt. The chances p: 0.6, 0.3, 0.1. The right answer y: 0, 1, 0.",
+        "altText": "Two lists, one below the other, with a column for each of the words tea, milk and salt. The probabilities p are 0.6, 0.3 and 0.1. The target y is 0, 1 and 0.",
         "interactive": false,
         "matrices": [
           {
@@ -91,6 +91,11 @@
                 0.3,
                 0.1
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk",
+              "salt"
             ]
           },
           {
@@ -106,29 +111,41 @@
         ]
       },
       "body": [
-        "Write the right answer as a list too: $1$ at the place of the right word, and $0$ everywhere else. This is called a one-hot list.",
-        "It is a distribution as well: nothing is below zero, and all together make $1$. All of the chance lies on one word."
+        "Write the target as a vector $y$ with one entry for each word: $1$ for the right word, and $0$ for all others. This is called a **one-hot vector**, because only one entry is “hot”.",
+        "It is a distribution too: no entry is negative, and the entries add up to $1$. The right word has the probability $1$."
       ],
       "latex": "y = [0, 1, 0]"
     },
     {
       "id": "step.write-it",
       "type": "mcq",
-      "prompt": "A model chooses from four animals, in this order: cat, dog, bird, fish. The right answer is “bird”. Which list is $y$?",
+      "prompt": "A model can choose from four animals, in this order: cat, dog, bird, fish. The target is “bird”. Which vector is $y$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with four chances from the model: 0.4, 0.1, 0.2, 0.3.",
+        "altText": "The probabilities p of a model for four animals. Cat: 0.4. Dog: 0.1. Bird: 0.2. Fish: 0.3.",
         "interactive": false,
         "matrices": [
           {
             "label": "$p$",
             "rows": [
               [
-                0.4,
-                0.1,
-                0.2,
+                0.4
+              ],
+              [
+                0.1
+              ],
+              [
+                0.2
+              ],
+              [
                 0.3
               ]
+            ],
+            "rowNames": [
+              "cat",
+              "dog",
+              "bird",
+              "fish"
             ]
           }
         ]
@@ -139,9 +156,8 @@
           "label": "$[0, 1, 0, 0]$",
           "correct": false,
           "feedback": {
-            "explanation": "That is the list for “dog”.",
-            "misconception": "You may have counted the first place as zero.",
-            "hint": "At which place does “bird” stand?"
+            "explanation": "This is the vector for “dog”, because the second entry is $1$.",
+            "hint": "At which place in the order is “bird”?"
           }
         },
         {
@@ -149,9 +165,8 @@
           "label": "$[1, 0, 0, 0]$",
           "correct": false,
           "feedback": {
-            "explanation": "That is the list for “cat”, the guess of the model.",
-            "misconception": "You may have looked for the largest chance.",
-            "hint": "$y$ says what is true, not what the model guesses."
+            "explanation": "This is the vector for “cat”, the animal with the highest probability.",
+            "hint": "Does $y$ describe the prediction or the target?"
           }
         },
         {
@@ -164,9 +179,8 @@
           "label": "$[0, 0, 3, 0]$",
           "correct": false,
           "feedback": {
-            "explanation": "The entries of a distribution make $1$ together.",
-            "misconception": "You may have written the number of the place into the list.",
-            "hint": "Which number stands at the hot place?"
+            "explanation": "The place is right. But the entries of a one-hot vector are only $0$ and $1$.",
+            "hint": "Which number does the right word get?"
           }
         }
       ],
@@ -174,32 +188,12 @@
         "kind": "conceptual",
         "rationale": "The list follows from the order of the names. Nothing is calculated."
       },
-      "whyCorrect": "“bird” stands at place $3$. So the third entry is $1$, and all others are $0$."
+      "whyCorrect": "“bird” is the third animal. So the third entry is $1$, and all others are $0$."
     },
     {
       "id": "step.zeros",
       "type": "fill-number",
-      "prompt": "A chatbot chooses from $50\\,000$ pieces of text. For each real next piece, $y$ is a one-hot list. How many zeros does it have?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "A small part of such a list: 0, 0, 1, 0, 0, 0.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "a part of $y$",
-            "rows": [
-              [
-                0,
-                0,
-                1,
-                0,
-                0,
-                0
-              ]
-            ]
-          }
-        ]
-      },
+      "prompt": "A chatbot can choose from $50\\,000$ words, and the target is written as a one-hot vector. How many of its entries are $0$?",
       "answer": {
         "op": "rat",
         "num": 49999,
@@ -213,8 +207,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "One of the entries is not zero.",
-            "misconception": "You may have forgotten the hot place.",
+            "explanation": "$50\\,000$ is the number of all entries, and one of them is not $0$.",
             "hint": "How many entries are $1$?"
           }
         },
@@ -225,9 +218,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the number of ones.",
-            "misconception": "You may have counted the hot place.",
-            "hint": "How many places are left?"
+            "explanation": "$1$ is the number of entries that are not $0$.",
+            "hint": "How many entries are left?"
           }
         },
         {
@@ -237,16 +229,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$49\\,998$ is two less than $50\\,000$.",
-            "misconception": "You may have subtracted one too many.",
-            "hint": "How many entries are $1$?"
+            "explanation": "With $49\\,998$ zeros, two entries would not be $0$.",
+            "hint": "How many entries of a one-hot vector are $1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the number of zeros.",
-        "misconception": "The list is long, but its form is simple.",
-        "hint": "The list has $50\\,000$ entries. How many of them are not zero?"
+        "explanation": "This is not the number of zeros.",
+        "hint": "The vector has $50\\,000$ entries. How many of them are not $0$?"
       },
       "check": {
         "kind": "numeric",
@@ -269,15 +259,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "One entry is $1$, and all others are $0$. $50\\,000 - 1$ is $49\\,999$."
+      "whyCorrect": "One entry is $1$, and all others are $0$. So there are $50\\,000 - 1 = 49\\,999$ zeros."
     },
     {
       "id": "step.pick",
       "type": "story",
-      "prompt": "It picks one chance",
+      "prompt": "The probability of the target",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. y: 0, 1, 0. p: 0.6, 0.3, 0.1. Only the second places give a product that is not zero.",
+        "altText": "Two lists, one below the other, with a column for each of the words tea, milk and salt. The target y is 0, 1 and 0. The probabilities p are 0.6, 0.3 and 0.1. Only the column for milk gives a product that is not 0.",
         "interactive": false,
         "matrices": [
           {
@@ -288,6 +278,11 @@
                 1,
                 0
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk",
+              "salt"
             ]
           },
           {
@@ -303,26 +298,15 @@
         ]
       },
       "body": [
-        "Take the dot product of $y$ and $p$. Each zero removes one entry. Only the entry at the hot place is left.",
-        "So the result is the chance that the model gave to the right answer. The next lesson uses this."
+        "Calculate the dot product of $y$ and $p$. Each $0$ in $y$ removes one probability, and the $1$ keeps the probability of the right word.",
+        "So the result is the probability that the model gave to the target. In the next lesson, you need it for the loss."
       ],
       "latex": "0 \\cdot 0.6 + 1 \\cdot 0.3 + 0 \\cdot 0.1 = 0.3"
     },
     {
       "id": "step.dot",
       "type": "fill-number",
-      "prompt": "A model gives $p = [0.6, 0.15, 0.25]$. The right answer is $y = [0, 1, 0]$. What is the dot product of $y$ and $p$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A line from 0 to 1 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 1
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A model gives $p = [0.6, 0.15, 0.25]$, and the target is $y = [0, 1, 0]$. What is the dot product of $y$ and $p$?",
       "answer": {
         "op": "rat",
         "num": 15,
@@ -337,9 +321,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is the sum of all chances.",
-            "misconception": "You may have added all entries of $p$.",
-            "hint": "What do the zeros in $y$ do?"
+            "explanation": "$1$ is the sum of all three probabilities.",
+            "hint": "What is $0 \\cdot 0.6$?"
           }
         },
         {
@@ -349,9 +332,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.6$ is the largest chance.",
-            "misconception": "You may have looked at the guess of the model.",
-            "hint": "At which place is $y$ hot?"
+            "explanation": "$0.6$ is the highest probability, but the target is the second word.",
+            "hint": "What is $0 \\cdot 0.6$?"
           }
         },
         {
@@ -361,16 +343,14 @@
             "den": 100
           },
           "feedback": {
-            "explanation": "$0.85$ is the chance of the two other answers.",
-            "misconception": "You may have looked at the places with the zeros.",
-            "hint": "What do the zeros in $y$ do?"
+            "explanation": "$0.85$ is $0.6 + 0.25$, the two probabilities that $y$ removes.",
+            "hint": "Which entry of $y$ is $1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the dot product.",
-        "misconception": "It is easy to look at the wrong place.",
-        "hint": "Multiply place by place. Which product is not zero?"
+        "explanation": "This is not the dot product of $y$ and $p$.",
+        "hint": "First multiply the entries with the same index."
       },
       "check": {
         "kind": "numeric",
@@ -454,15 +434,15 @@
           "den": 100
         }
       },
-      "whyCorrect": "The first and the last product are zero. The second one is $1 \\cdot 0.15 = 0.15$. That is the chance of the right answer."
+      "whyCorrect": "The first and the third product are $0$, and the second one is $1 \\cdot 0.15 = 0.15$. This is the probability of the target."
     },
     {
       "id": "step.differences",
       "type": "story",
-      "prompt": "Too much, too little",
+      "prompt": "The prediction minus the target",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Three lists. p: 0.6, 0.3, 0.1. y: 0, 1, 0. The difference p minus y: 0.6, minus 0.7, 0.1.",
+        "altText": "Three lists, one below the other, with a column for each of the words tea, milk and salt. The probabilities p are 0.6, 0.3 and 0.1. The target y is 0, 1 and 0. The difference p minus y is 0.6, minus 0.7 and 0.1.",
         "interactive": false,
         "matrices": [
           {
@@ -473,6 +453,11 @@
                 0.3,
                 0.1
               ]
+            ],
+            "columnNames": [
+              "tea",
+              "milk",
+              "salt"
             ]
           },
           {
@@ -498,26 +483,15 @@
         ]
       },
       "body": [
-        "Now subtract $y$ from $p$, place by place. That is the error for each word.",
-        "“tea” got $0.6$ too much, “salt” $0.1$ too much. “milk” got $0.7$ too little, so its error is below zero."
+        "Now the target is a vector too, so you can subtract it from the probabilities. The result is the error for each word.",
+        "“tea” got $0.6$ too much and “salt” $0.1$ too much, because both should get $0$. “milk” got $0.7$ too little, so its error is negative."
       ],
       "latex": "p - y = [0.6, -0.7, 0.1]"
     },
     {
       "id": "step.one-error",
       "type": "fill-number",
-      "prompt": "A model gives $p = [0.2, 0.5, 0.3]$. The right answer is $y = [1, 0, 0]$. What is the first entry of $p - y$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "A model gives $p = [0.2, 0.5, 0.3]$, and the target is $y = [1, 0, 0]$. What is the first entry of $p - y$?",
       "answer": {
         "op": "rat",
         "num": -8,
@@ -532,9 +506,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.8$ is $1 - 0.2$.",
-            "misconception": "You may have subtracted $p$ from $y$.",
-            "hint": "Which list comes first in $p - y$?"
+            "explanation": "$0.8$ is $1 - 0.2$, the target minus the prediction.",
+            "hint": "Which vector comes first in $p - y$?"
           }
         },
         {
@@ -544,9 +517,8 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$0.2$ is the first entry of $p$.",
-            "misconception": "You may have subtracted $0$.",
-            "hint": "What stands at the first place of $y$?"
+            "explanation": "$0.2$ is the first entry of $p$ alone.",
+            "hint": "What is the first entry of $y$?"
           }
         },
         {
@@ -556,15 +528,13 @@
             "den": 10
           },
           "feedback": {
-            "explanation": "$1.2$ is $0.2 + 1$.",
-            "misconception": "You may have added.",
-            "hint": "What does the minus sign ask for?"
+            "explanation": "If you add instead of subtracting, you get $0.2 + 1 = 1.2$.",
+            "hint": "Which sign is between $p$ and $y$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the first entry of the difference.",
-        "misconception": "It is easy to mix up the order.",
+        "explanation": "This is not the first entry of $p - y$.",
         "hint": "Subtract the first entry of $y$ from the first entry of $p$."
       },
       "check": {
@@ -588,31 +558,12 @@
           "den": 10
         }
       },
-      "whyCorrect": "$0.2 - 1$ is $-0.8$. The right answer got $0.8$ too little."
+      "whyCorrect": "$0.2 - 1 = -0.8$. The right word got $0.8$ too little."
     },
     {
       "id": "step.sum",
       "type": "mcq",
-      "prompt": "You add up all entries of $p - y$. What do you get, whatever the model says?",
-      "visual": {
-        "kind": "probability-chart",
-        "altText": "Three bars from the model. Tea: 0.6. Milk: 0.3. Salt: 0.1.",
-        "interactive": false,
-        "outcomes": [
-          {
-            "label": "tea",
-            "probability": 0.6
-          },
-          {
-            "label": "milk",
-            "probability": 0.3
-          },
-          {
-            "label": "salt",
-            "probability": 0.1
-          }
-        ]
-      },
+      "prompt": "The vector $p$ holds the probabilities of a model, and $y$ is a one-hot vector. What do all entries of $p - y$ add up to?",
       "choices": [
         {
           "id": "one",
@@ -624,9 +575,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$1$ is the sum of $p$ alone.",
-            "misconception": "You may have forgotten to subtract $y$.",
-            "hint": "What is the sum of $y$?"
+            "explanation": "The entries of $p$ alone add up to $1$.",
+            "hint": "What do the entries of $y$ add up to?"
           }
         },
         {
@@ -649,9 +599,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Then both lists would be added.",
-            "misconception": "You may have overlooked the minus sign.",
-            "hint": "What is the sum of $p$, and what is the sum of $y$?"
+            "explanation": "The entries of $p + y$ would add up to $2$.",
+            "hint": "What do the entries of $p$ add up to, and those of $y$?"
           }
         },
         {
@@ -664,9 +613,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$-1$ is what subtracting $y$ does.",
-            "misconception": "You may have forgotten the sum of $p$.",
-            "hint": "What is the sum of $p$, and what is the sum of $y$?"
+            "explanation": "The entries of $-y$ alone add up to $-1$.",
+            "hint": "What do the entries of $p$ add up to?"
           }
         }
       ],
@@ -694,33 +642,45 @@
           }
         }
       },
-      "whyCorrect": "The entries of $p$ make $1$ together, and those of $y$ too. $1 - 1$ is $0$. What the right word has too little, the others have too much."
+      "whyCorrect": "The entries of $p$ add up to $1$, and those of $y$ too. So the sum is $1 - 1 = 0$. The right word got too little, and the others got exactly this much too much."
     },
     {
       "id": "step.stored",
       "type": "story",
-      "prompt": "Nobody writes all the zeros",
+      "prompt": "Saving only the index",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list with the places of the right words in a text: 17, 4, 230, 9.",
+        "altText": "The words of a text, each with its index in the list of all words. I: 17. Like: 4. Cold: 230. Milk: 9.",
         "interactive": false,
         "matrices": [
           {
-            "label": "places",
+            "label": "index",
             "rows": [
               [
-                17,
-                4,
-                230,
+                17
+              ],
+              [
+                4
+              ],
+              [
+                230
+              ],
+              [
                 9
               ]
+            ],
+            "rowNames": [
+              "I",
+              "like",
+              "cold",
+              "milk"
             ]
           }
         ]
       },
       "body": [
-        "A list with $49\\,999$ zeros for each word would waste a lot of memory. So programs store only the place of the right word, such as $17$.",
-        "In papers you still read “one-hot vector”, because the formulas are shorter with it."
+        "A vector with $49\\,999$ zeros for each word of a text would need a lot of memory. So programs save only the index of the right word, such as $9$ for “milk”.",
+        "Papers still say “one-hot vector”, because it makes the formulas shorter."
       ]
     }
   ]

@@ -1,6 +1,7 @@
 import { flush } from 'solid-js';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { LessonStepType } from '../../src/contracts/curriculum.ts';
+import { NoAnswer } from '../../src/services/content.ts';
 import { finishLesson, newProgress, recordAnswer } from '../../src/services/progress.ts';
 import { click, fixtureCurriculum, fixtureLessons, renderApp, text } from './render-app.tsx';
 
@@ -42,6 +43,32 @@ test('story: shows the text, the formula and the symbols in it', () => {
   expect(document.activeElement?.tagName).toBe('H1');
   next();
   expect(document.querySelectorAll('input[type=radio]')).toHaveLength(2);
+});
+
+test('what is hidden below is offered, also when a busy device reports two changes at once', () => {
+  let report: IntersectionObserverCallback = () => {};
+  vi.stubGlobal('IntersectionObserver', class {
+    constructor(callback: IntersectionObserverCallback) {
+      report = callback;
+    }
+    observe() {}
+    disconnect() {}
+  });
+  openStep('story');
+  const entry = (isIntersecting: boolean) => ({ isIntersecting, boundingClientRect: { top: 700 } }) as IntersectionObserverEntry;
+  const down = () => document.querySelector('[aria-label="Scroll down"]');
+  report([entry(true), entry(false)], {} as IntersectionObserver);
+  flush();
+  expect(down()).not.toBeNull();
+  report([entry(false), entry(true)], {} as IntersectionObserver);
+  flush();
+  expect(down()).toBeNull();
+  vi.unstubAllGlobals();
+});
+
+test('a question without a picture shows none', () => {
+  openStep('match-pairs');
+  expect(document.querySelectorAll('main [role=img]')).toHaveLength(0);
 });
 
 test('mcq: a wrong answer explains itself, and the learner can try again', () => {
@@ -95,6 +122,7 @@ test('tap-build: pieces can be added, taken back and checked', () => {
     ['Remove 1', 'Remove = 3', 'Remove +', 'Remove 2'],
   );
   click('Remove = 3');
+  expect(document.activeElement?.textContent).toBe('= 3');
   piece('= 3');
   next();
   expect(status()).toContain('Correct');
@@ -115,6 +143,7 @@ test('match-pairs: a wrong pair explains itself, and matched pairs are numbered'
   tap('Second column', '2');
   tap('First column', '1 + 1');
   expect(text('[aria-label="First column"]')).toContain('Matched, pair 1');
+  expect(text('main [role=status]')).toBe('Right, 1 of 2 pairs matched');
   expect(mainButton().disabled).toBe(true);
   tap('First column', '1 + 2');
   tap('Second column', '3');
@@ -204,6 +233,31 @@ test('feedback jumps into view without gliding when the learner asked for less m
   vi.unstubAllGlobals();
 });
 
+test('only a new grade scrolls to the feedback, not every choice after it', () => {
+  // A phone.
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  openStep('mcq');
+  choose('7');
+  next();
+  expect(scroll).toHaveBeenCalledTimes(1);
+  // The question stays at the top now, and nothing may stop behind it.
+  expect(document.documentElement.style.scrollPaddingTop).not.toBe('');
+  choose('3');
+  expect(scroll).toHaveBeenCalledTimes(1);
+  next();
+  expect(document.documentElement.style.scrollPaddingTop).toBe('');
+  vi.unstubAllGlobals();
+});
+
+test('on a wide screen the question is always at the top, so nothing may stop behind it, also before an answer', () => {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(min-width: 64rem)' }));
+  openStep('mcq');
+  expect(document.documentElement.style.scrollPaddingTop).not.toBe('');
+  vi.unstubAllGlobals();
+});
+
 test('the learner can go back, and practise a finished lesson again from the start', () => {
   openStep('mcq');
   click('Previous step');
@@ -233,6 +287,30 @@ test('a lesson that cannot be loaded says so, and can be tried again', async () 
   isOnline = true;
   click('Try again');
   await expect.poll(() => text('h1')).toBe('Fixture prompt.');
+});
+
+test('a lesson that nobody answers for names the connection, whatever the browser says about it', async () => {
+  const loadLesson = async () => {
+    throw new NoAnswer();
+  };
+  expect(navigator.onLine).toBe(true);
+  renderApp('/lesson/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
+  await expect.poll(() => text('h1')).toBe('No connection');
+});
+
+test('when the connection is back, the lesson opens by itself, even if the browser says so too early', async () => {
+  let answers = -Infinity;
+  const loadLesson = async () => {
+    answers += 1;
+    if (answers < 3) throw new NoAnswer();
+    return lesson;
+  };
+  renderApp('/lesson/adding', undefined, undefined, undefined, { ...fixtureCurriculum, loadLesson });
+  await expect.poll(() => text('h1')).toBe('No connection');
+  // The first try after this event gets no answer yet, and no second event comes.
+  answers = 1;
+  window.dispatchEvent(new Event('online'));
+  await expect.poll(() => document.querySelector('#position'), { timeout: 4000 }).not.toBeNull();
 });
 
 test('help and hint of a review wait until the learner asks', () => {

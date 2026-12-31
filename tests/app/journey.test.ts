@@ -27,6 +27,14 @@ test('a chosen start skips what is before it, and those lessons come at the very
   expect(doneIn(progress, { lessons })).toBe(3);
 });
 
+test('at the end of a lesson the course goes on from there, and only at its end back to what is missing', () => {
+  const [one, two, three] = lessons;
+  expect(nextLesson(finishLesson(empty, file(1), now), fixtureCurriculum, two!.id)).toBe(three);
+  expect(nextLesson(finishLesson(empty, file(2), now), fixtureCurriculum, three!.id)).toBe(one);
+  // A repeated lesson, with the next one finished too.
+  expect(nextLesson(finishLesson(finishLesson(empty, file(0), now), file(1), now), fixtureCurriculum, one!.id)).toBe(three);
+});
+
 test('a finished or started lesson says so, also before the chosen start', () => {
   const answered = recordAnswer(empty, file(0), { stepId: 'step.mcq', correct: true, tries: 1 }, now);
   expect(states(startAt(answered, lessons[2]!.nodeId, now))).toEqual(['started', 'skipped', 'open']);
@@ -52,4 +60,6 @@ test('in the real course, the first unfinished lesson is always next, whatever i
   // Lessons that were finished further on change nothing.
   expect(nextLesson(finished([1, 2, 7]), curriculum)).toBe(all[0]);
   expect(nextLesson(finished([0, 2, 7]), curriculum)).toBe(all[1]);
+  // Somebody who opens a lesson far ahead stays there.
+  expect(nextLesson(finished([150]), curriculum, all[150]!.id)).toBe(all[151]);
 });

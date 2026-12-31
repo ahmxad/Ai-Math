@@ -3,8 +3,8 @@
   "unitId": "unit.vectors",
   "nodeId": "node.length",
   "metadata": {
-    "title": "How long is an arrow?",
-    "summary": "One number for the length of a whole list.",
+    "title": "The length of a vector",
+    "summary": "The length of a vector is calculated from all of its entries. The length of a difference is the distance between two vectors.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.length-1",
-      "statement": "Work out the length $\\lVert v \\rVert$ of a vector"
+      "statement": "Calculate the norm $\\lVert v \\rVert$ of a vector"
     },
     {
       "id": "objective.length-2",
-      "statement": "Say how the length changes when a number multiplies the vector"
+      "statement": "Explain how the norm changes when a scalar multiplies the vector"
     },
     {
       "id": "objective.length-3",
-      "statement": "Use the length for the distance between two vectors"
+      "statement": "Use the norm for the distance between two vectors"
     }
   ],
   "introducesSymbolId": "symbol.norm",
@@ -43,8 +43,8 @@
   "aiApplications": [
     {
       "title": "A limit for each change",
-      "explanation": "In training, the arrow of changes sometimes gets very long. Such a huge change can ruin the model. Many programs work out its length first. If it is above a limit, they multiply all entries by a small number. Then the arrow has the length of the limit, and its direction stays.",
-      "example": "With the limit $1$, changes with the length $5$ are multiplied by $0.2$."
+      "explanation": "In training, one vector says how each weight should change. If this vector gets very long, the change can ruin the model. So many programs calculate its norm, and if it is above a limit, they scale the vector down to the limit. Its direction stays the same.",
+      "example": "With the limit $1$, a vector with the norm $5$ is multiplied by $0.2$."
     }
   ],
   "bookSectionIds": [
@@ -261,7 +261,7 @@
       "prompt": "The length of an arrow",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero, 3 steps right and 4 steps up.",
+        "altText": "An arrow from the origin, 3 steps right and 4 steps up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -280,17 +280,17 @@
         ]
       },
       "body": [
-        "The arrow $[3, 4]$ goes $3$ steps right and $4$ up. These two ways meet in a square corner.",
-        "So its length is the straight way: the square root of $9 + 16$. That is $5$."
+        "This arrow goes $3$ steps right and $4$ steps up. The two ways form a right angle, so the Pythagorean theorem gives its length: $\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.",
+        "This is also called the length of the vector $[3, 4]$."
       ]
     },
     {
       "id": "step.write",
       "type": "story",
-      "prompt": "Two lines on each side",
+      "prompt": "The norm",
       "visual": {
         "kind": "vector-plane",
-        "altText": "An arrow from zero, 3 steps right and 4 steps up, labelled v.",
+        "altText": "The arrow v goes from the origin 3 steps right and 4 steps up.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -309,9 +309,9 @@
         ]
       },
       "body": [
-        "Two lines on each side of a vector ask: how long is it? Read it aloud: the length of v. Papers also say the norm of v.",
-        "In the formula, $v_1^2$ means: take the first entry of $v$, then square it.",
-        "With one line on each side you asked how far a number is from zero. This is the same question for a list."
+        "The length of a vector is written with two lines on each side, $\\lVert v \\rVert$. AI papers call it the **norm** of $v$.",
+        "In the formula, $v_1$ and $v_2$ are the two entries. Square them, add the squares, and take the root.",
+        "One line on each side is the absolute value, the distance of a number from zero. The norm is the distance from the origin to the tip."
       ],
       "latex": "\\lVert v \\rVert = \\sqrt{v_1^2 + v_2^2}"
     },
@@ -319,22 +319,6 @@
       "id": "step.two",
       "type": "fill-number",
       "prompt": "What is $\\lVert [-12, 5] \\rVert$?",
-      "visual": {
-        "kind": "matrix-grid",
-        "altText": "A list with the numbers minus 12 and 5.",
-        "interactive": false,
-        "matrices": [
-          {
-            "label": "a list",
-            "rows": [
-              [
-                -12,
-                5
-              ]
-            ]
-          }
-        ]
-      },
       "answer": {
         "op": "rat",
         "num": 13,
@@ -348,9 +332,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$17$ is $12 + 5$.",
-            "misconception": "You may have added the two ways.",
-            "hint": "The straight way is shorter."
+            "explanation": "$17$ is $12 + 5$, the way to the left and then up. The arrow is shorter.",
+            "hint": "What are the squares of $-12$ and $5$?"
           }
         },
         {
@@ -360,9 +343,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$169$ is the square of the length.",
-            "misconception": "You may have forgotten the root.",
-            "hint": "Which number between $10$ and $20$ gives $169$ when you multiply it by itself?"
+            "explanation": "$169$ is the square of the norm, $144 + 25$.",
+            "hint": "Which number between $10$ and $20$ has the square $169$?"
           }
         },
         {
@@ -372,16 +354,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is the size of $-12 + 5$.",
-            "misconception": "You may have added the entries.",
-            "hint": "Square each entry, then add. Take the root at the end."
+            "explanation": "$7$ is the absolute value of $-12 + 5$. But the entries are squared before you add them.",
+            "hint": "What is $(-12)^2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the length.",
-        "misconception": "Square, add, take the root.",
-        "hint": "What is $(-12)^2$? A square is never below zero."
+        "explanation": "This is not the norm of the vector.",
+        "hint": "What is $(-12)^2$? A square is never negative."
       },
       "check": {
         "kind": "numeric",
@@ -425,15 +405,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$144 + 25$ is $169$, and the square root of $169$ is $13$."
+      "whyCorrect": "The sum of the squares is $(-12)^2 + 5^2 = 144 + 25 = 169$. So the norm is $\\sqrt{169} = 13$."
     },
     {
       "id": "step.longer",
       "type": "story",
-      "prompt": "More than two entries",
+      "prompt": "The norm with more entries",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list v with the numbers 2, 3 and 6.",
+        "altText": "A vector v with the entries 2, 3 and 6.",
         "interactive": false,
         "matrices": [
           {
@@ -449,19 +429,19 @@
         ]
       },
       "body": [
-        "A list with more entries has a length too. Square every entry, add up all the squares, and take the root at the end.",
-        "Here $4 + 9 + 36$ is $49$. The length is the root of $49$: seven.",
-        "With the sum sign, one formula works for any number of entries."
+        "The calculation is the same for any number of entries: square each one, add the squares, and take the root at the end.",
+        "For this vector, the sum is $4 + 9 + 36 = 49$, so the norm is $\\sqrt{49} = 7$. The dimension is $3$, because there are three entries.",
+        "With the sum sign, one formula is enough for every dimension."
       ],
       "latex": "\\lVert v \\rVert = \\sqrt{\\sum_i v_i^2}"
     },
     {
       "id": "step.three",
       "type": "fill-number",
-      "prompt": "What is the length of $v = [4, -4, 7]$?",
+      "prompt": "What is the norm of $v = [4, -4, 7]$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list v with the numbers 4, minus 4 and 7.",
+        "altText": "A vector v with the entries 4, minus 4 and 7.",
         "interactive": false,
         "matrices": [
           {
@@ -489,8 +469,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is $4 - 4 + 7$. It is also what comes out if the second square counts as $-16$.",
-            "misconception": "You may have kept the minus sign, or added without squaring.",
+            "explanation": "You get $7$ if you add the entries without squaring them, or if you calculate $(-4)^2$ as $-16$.",
             "hint": "What is $-4 \\cdot (-4)$?"
           }
         },
@@ -501,9 +480,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is $4 + 4 + 7$.",
-            "misconception": "You may have added the sizes without squaring.",
-            "hint": "What is $7^2$? Square all three entries, then add and take the root."
+            "explanation": "$15$ is $4 + 4 + 7$, the sum without the squares.",
+            "hint": "What is $7^2$?"
           }
         },
         {
@@ -513,16 +491,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$81$ is the square of the length.",
-            "misconception": "You may have forgotten the root.",
-            "hint": "Which number times itself is $81$?"
+            "explanation": "$81$ is the square of the norm, $16 + 16 + 49$.",
+            "hint": "Which number has the square $81$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the length.",
-        "misconception": "There are three squares here.",
-        "hint": "Work out $4^2$, $(-4)^2$ and $7^2$. Add them, and take the root."
+        "explanation": "This is not the norm of $v$.",
+        "hint": "Square each of the three entries first."
       },
       "check": {
         "kind": "numeric",
@@ -579,15 +555,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$16 + 16 + 49$ is $81$, and $9 \\cdot 9$ is $81$."
+      "whyCorrect": "The sum of the squares is $16 + 16 + 49 = 81$. So the norm is $\\sqrt{81} = 9$."
     },
     {
       "id": "step.self",
       "type": "story",
-      "prompt": "A list with itself",
+      "prompt": "The dot product of a vector with itself",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "The list 2, 3, 6, written twice.",
+        "altText": "The vector v with the entries 2, 3 and 6, written twice, one below the other.",
         "interactive": false,
         "matrices": [
           {
@@ -613,27 +589,16 @@
         ]
       },
       "body": [
-        "What is the dot product of a list with itself? Each entry is multiplied by itself. So you get the sum of the squares.",
-        "That is the length before the root is taken: the square of the length. For $[2, 3, 6]$ it is $49$.",
-        "Papers use this often, because it saves the root."
+        "In $v \\cdot v$, every entry is multiplied by itself, so you get the sum of the squares. The root of this sum is the norm. So $v \\cdot v$ is the square of the norm.",
+        "For $v = [2, 3, 6]$, the dot product is $49$, and the norm is $7$.",
+        "Papers often use the square of the norm, because it needs no root."
       ],
       "latex": "v \\cdot v = \\lVert v \\rVert^2"
     },
     {
       "id": "step.from-length",
       "type": "fill-number",
-      "prompt": "A vector $v$ has the length $5$. What is $v \\cdot v$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 40, with a number at every fifth step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 40
-        },
-        "tick": 5,
-        "marks": []
-      },
+      "prompt": "A vector $v$ has the norm $5$. What is $v \\cdot v$?",
       "answer": {
         "op": "rat",
         "num": 25,
@@ -647,9 +612,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is $2 \\cdot 5$.",
-            "misconception": "You may have doubled the length.",
-            "hint": "The length is multiplied by itself."
+            "explanation": "If you double the norm, you get $2 \\cdot 5 = 10$.",
+            "hint": "What does the exponent $2$ in $\\lVert v \\rVert^2$ mean?"
           }
         },
         {
@@ -659,16 +623,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is the length itself.",
-            "misconception": "You may have thought that both are the same.",
-            "hint": "Which one still needs a root?"
+            "explanation": "$5$ is the norm itself, the root of $v \\cdot v$.",
+            "hint": "Which number has the square root $5$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the dot product of $v$ with itself.",
-        "misconception": "You do not need the entries of $v$.",
-        "hint": "How do you get from the length to its square?"
+        "explanation": "This is not the dot product of $v$ with itself.",
+        "hint": "You do not need the entries. How are $v \\cdot v$ and the norm connected?"
       },
       "check": {
         "kind": "numeric",
@@ -691,15 +653,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$v \\cdot v$ is the square of the length, and $5 \\cdot 5$ is $25$. The entries of $v$ do not matter."
+      "whyCorrect": "The dot product $v \\cdot v$ is the square of the norm, so it is $5^2 = 25$. This is true for every vector with the norm $5$."
     },
     {
       "id": "step.stretch",
       "type": "story",
-      "prompt": "Stretching changes the length",
+      "prompt": "The norm of a scaled vector",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Two arrows from zero in opposite directions. v goes 2 right and 1 up. Minus 2v goes 4 left and 2 down.",
+        "altText": "Two arrows from the origin in opposite directions. The arrow v goes 2 steps right and 1 up. The arrow minus 2v goes 4 steps left and 2 down.",
         "interactive": false,
         "x": {
           "min": -5,
@@ -723,27 +685,16 @@
         ]
       },
       "body": [
-        "Multiply a vector by $2$, and its length doubles. Multiply it by $-2$, and its length also doubles. Only the direction turns around.",
-        "A length is never below zero. So the absolute value of the number counts. In the formula, $c$ stands for this number.",
-        "Only one vector has the length $0$: the one with zeros everywhere."
+        "If you multiply a vector by $2$, its norm doubles. With $-2$, the norm doubles as well, because the minus sign only turns the arrow around.",
+        "So only the absolute value of the scalar counts. In the formula, $c$ is the scalar.",
+        "The norm is never negative. It is $0$ only if all entries are zero."
       ],
       "latex": "\\lVert c v \\rVert = \\lvert c \\rvert \\cdot \\lVert v \\rVert"
     },
     {
       "id": "step.minus-three",
       "type": "fill-number",
-      "prompt": "A vector $v$ has the length $6$. What is $\\lVert -3v \\rVert$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 40 to 40, with a mark at every fifth step and a number at every twentieth. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": -40,
-          "max": 40
-        },
-        "tick": 5,
-        "marks": []
-      },
+      "prompt": "A vector $v$ has the norm $6$. What is $\\lVert -3v \\rVert$?",
       "answer": {
         "op": "rat",
         "num": 18,
@@ -757,9 +708,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "A length is never below zero.",
-            "misconception": "You may have kept the minus sign.",
-            "hint": "What does the minus sign change: the length or the direction?"
+            "explanation": "$-18$ is $-3 \\cdot 6$, but a norm is never negative.",
+            "hint": "What does the minus sign change, the direction or the length?"
           }
         },
         {
@@ -769,9 +719,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is $6 - 3$.",
-            "misconception": "You may have read the minus sign as “subtract $3$”.",
-            "hint": "$-3v$ means $-3$ times $v$."
+            "explanation": "If you subtract $3$ from the norm, you get $6 - 3 = 3$. But $-3v$ means $-3$ times $v$.",
+            "hint": "How many times as long as $v$ is this arrow?"
           }
         },
         {
@@ -781,16 +730,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$54$ is $9 \\cdot 6$.",
-            "misconception": "You may have squared the $3$.",
-            "hint": "The arrow gets three times as long."
+            "explanation": "If you square the $3$, you get $9 \\cdot 6 = 54$.",
+            "hint": "Is the arrow $3$ times or $9$ times as long as $v$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the new length.",
-        "misconception": "Two things happen to the arrow, but only one changes its length.",
-        "hint": "How many times as long is the new arrow?"
+        "explanation": "This is not the norm of $-3v$.",
+        "hint": "How many times as long as $v$ is this arrow?"
       },
       "check": {
         "kind": "numeric",
@@ -818,15 +765,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The arrow turns around and gets three times as long: $3 \\cdot 6$ is $18$."
+      "whyCorrect": "The arrow turns around and becomes three times as long. So its norm is $\\lvert -3 \\rvert \\cdot 6 = 3 \\cdot 6 = 18$."
     },
     {
       "id": "step.distance",
       "type": "story",
-      "prompt": "The distance between two lists",
+      "prompt": "The distance between two vectors",
       "visual": {
         "kind": "vector-plane",
-        "altText": "Three arrows. u goes from zero 4 right and 1 up. v goes from zero 1 right and 3 up. The third goes from the tip of v to the tip of u.",
+        "altText": "Three arrows. The arrow u goes from the origin 4 steps right and 1 up. The arrow v goes from the origin 1 step right and 3 up. The arrow u minus v goes from the tip of v to the tip of u, 3 steps right and 2 down.",
         "interactive": false,
         "x": {
           "min": -1,
@@ -859,18 +806,19 @@
         ]
       },
       "body": [
-        "$u - v$ is the way from one tip to the other. So its length is the distance between $u$ and $v$. Read it aloud: the length of the vector u minus v.",
-        "This works for any number of entries: subtract, square, add up, take the root."
+        "The arrow $u - v$ goes from the tip of $v$ to the tip of $u$. So its norm is the distance between the two vectors.",
+        "Here $u - v = [3, -2]$, and the distance is $\\sqrt{9 + 4} = \\sqrt{13}$, about $3.6$.",
+        "This works for any number of entries: subtract the vectors, and calculate the norm of the difference."
       ],
       "latex": "\\lVert u - v \\rVert"
     },
     {
       "id": "step.apart",
       "type": "fill-number",
-      "prompt": "Let $u = [10, -1, 4]$ and $v = [8, 3, 0]$. What is $\\lVert u - v \\rVert$?",
+      "prompt": "Let $u = [10, -1, 4]$ and $v = [8, 3, 0]$. What is the distance $\\lVert u - v \\rVert$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Two lists. u is 10, minus 1, 4. v is 8, 3, 0.",
+        "altText": "Two vectors, one below the other. u has the entries 10, minus 1 and 4. v has the entries 8, 3 and 0.",
         "interactive": false,
         "matrices": [
           {
@@ -908,9 +856,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$10$ is $2 + 4 + 4$.",
-            "misconception": "You may have added the sizes of the differences without squaring.",
-            "hint": "Square each difference, then add. Take the root at the end."
+            "explanation": "$10$ is $2 + 4 + 4$, the sum of the differences without their signs. They are not squared yet.",
+            "hint": "What are the squares of the three differences?"
           }
         },
         {
@@ -920,9 +867,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$36$ is the square of the distance.",
-            "misconception": "You may have forgotten the root.",
-            "hint": "Which number times itself is $36$?"
+            "explanation": "$36$ is the square of the distance, $4 + 16 + 16$.",
+            "hint": "Which number has the square $36$?"
           }
         },
         {
@@ -932,16 +878,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$2$ is $2 - 4 + 4$.",
-            "misconception": "You may have added the differences.",
-            "hint": "Square each difference, then add. Take the root at the end."
+            "explanation": "$2$ is $2 - 4 + 4$, the sum of the differences. They are not squared yet.",
+            "hint": "What is $(-4)^2$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the distance.",
-        "misconception": "First subtract one list from the other, place by place.",
-        "hint": "The differences are $10 - 8$, $-1 - 3$ and $4 - 0$."
+        "explanation": "This is not the distance between $u$ and $v$.",
+        "hint": "Calculate the vector $u - v$ first. Its first entry is $10 - 8$."
       },
       "check": {
         "kind": "numeric",
@@ -1022,7 +966,7 @@
           "den": 1
         }
       },
-      "whyCorrect": "The differences are $2$, $-4$ and $4$. Their squares add up to $4 + 16 + 16$, so $36$. The root is $6$."
+      "whyCorrect": "The difference $u - v$ is $[2, -4, 4]$, and the sum of its squares is $4 + 16 + 16 = 36$. So the distance is $\\sqrt{36} = 6$."
     }
   ]
 }

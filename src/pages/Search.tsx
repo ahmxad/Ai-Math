@@ -32,7 +32,7 @@ export function Search() {
         aria-label="Search the course"
         placeholder="Word or symbol"
         enterkeyhint="search"
-        class="block min-h-13 w-full rounded-card border border-edge bg-surface px-4"
+        class="block min-h-13 w-full rounded-card border border-edge bg-surface px-4 placeholder:text-muted"
         value={words()}
         onInput={event => setWords(event.currentTarget.value)}
       />
@@ -56,7 +56,7 @@ export function Search() {
         <For each={found()}>
           {hit => (
             <li>
-              <a href={hit.to} class="flex min-h-16 items-center gap-4 py-2">
+              <a href={hit.to} class="list-row flex min-h-16 items-center gap-4 py-2">
                 <span class="w-9 flex-none text-center text-xl text-primary" aria-hidden="true">
                   <Show when={hit.latex} fallback={<Icon name={ICON[hit.kind]} isOn />}>
                     {latex => <RichText text={`$${latex()}$`} />}

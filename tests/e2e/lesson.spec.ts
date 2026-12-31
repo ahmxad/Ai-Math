@@ -67,6 +67,55 @@ for (const { lesson, step, index } of longest) {
   });
 }
 
+// A phone at 200 %, a laptop window at 200 %, and at 400 %. There the question can be higher than the room that is left.
+for (const [width, height] of [[206, 390], [683, 328], [320, 256]] as const) {
+  test(`on a zoomed page of ${width} x ${height}, the explanation of a mistake starts in sight`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    for (const { lesson, step, index } of longest) {
+      const wrong = step.type === 'mcq' ? step.choices.find(({ correct }) => !correct) : step.type === 'spot-error' ? step.lines.find(({ isError }) => !isError) : undefined;
+      if (!wrong) continue;
+      await openStep(page, lesson, index);
+      await page.locator(`input[value="${wrong.id}"]`).check();
+      // With the keyboard, the way to the button leads through everything below the answers.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await mainButton(page).press('Enter');
+      await expect(page.getByText('Not correct')).toBeAttached();
+      const isSeen = () =>
+        page.evaluate(() => {
+          const title = [...document.querySelectorAll('main [role=status] p')].find(own => own.textContent!.includes('Not correct'))!;
+          const { left, top, bottom } = title.getBoundingClientRect();
+          return [top + 2, bottom - 2].every(y => title.contains(document.elementFromPoint(left + 4, y)));
+        });
+      await expect.poll(isSeen, { message: lesson.id }).toBe(true);
+    }
+  });
+}
+
+test('a message about saving is seen, and scrolls away, so that it never covers a question', async ({ page }) => {
+  // A phone at 200 %, where the message is almost as high as the screen.
+  await page.setViewportSize({ width: 206, height: 390 });
+  await page.goto('/');
+  const lesson = lessons.find(found => found.id === 'lesson.now-and-next')!;
+  await openStep(page, lesson, 5);
+  // Now the disk is full.
+  await page.evaluate(() => {
+    IDBObjectStore.prototype.put = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  const notice = page.getByText('Your latest progress could not be saved.');
+  // First the message appears on a step that is open, then it is there before the step.
+  for (const step of lesson.steps.slice(5, 7)) {
+    await playStep(page, step, false);
+    await expect(page.locator('h1')).toBeFocused();
+    await expect(notice).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(notice).not.toBeInViewport();
+});
+
 test('a ball on the number line follows the finger all the way', async ({ page }) => {
   await openLesson(page, lessons[0]!);
   const line = (await page.locator('main svg[role=img]').boundingBox())!;

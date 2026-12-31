@@ -84,7 +84,6 @@ async function run() {
       throw new DownloadError('storage');
     });
     signal.throwIfAborted();
-    if (!navigator.onLine && missing().length > 0) return show('waiting');
     show('loading');
     let failures = 0;
     while (true) {
@@ -115,6 +114,7 @@ async function run() {
         });
       } catch (error) {
         arriving.clear();
+        // It has been tried. What the browser says about the connection only decides whether to try again at once or to wait.
         const isBroken = error instanceof DownloadError && error.trouble === 'connection' && navigator.onLine;
         failures = stored.size > had ? 1 : failures + 1;
         if (signal.aborted || !isBroken || failures === TRIES) throw error;
@@ -175,7 +175,7 @@ async function look() {
 
 const goOn = () => {
   const isStuck = phase === 'looking' || phase === 'waiting' || (phase === 'failed' && trouble === 'connection');
-  if (navigator.onLine && document.visibilityState === 'visible' && isStuck && !running) void next(look);
+  if (document.visibilityState === 'visible' && isStuck && !running) void next(look);
 };
 
 /** The course on this device. */

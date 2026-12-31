@@ -68,3 +68,25 @@ test('an empty notebook says what will appear in it', () => {
   renderApp('/practice/mistakes');
   expect(main()).toContain('Questions that you answer wrong at first will appear here.');
 });
+
+test('more mistakes are shown below, and the focus is on the first new one', () => {
+  const many = Array.from({ length: 12 }, (_, index) => ({ ...noted.mistakes[0]!, stepId: `step.${index}` as const }));
+  renderApp('/practice/mistakes', { ...noted, mistakes: many });
+  const entries = () => document.querySelectorAll('main ol > li');
+  expect(entries()).toHaveLength(10);
+  click('Show more');
+  expect(entries()).toHaveLength(12);
+  expect(entries()[10]!.contains(document.activeElement)).toBe(true);
+});
+
+test('a lesson with two wrong questions is named once at the end of the round', () => {
+  renderApp('/repeat', recordAnswer(noted, adding, { ...wrong, stepId: 'step.idea' }, now));
+  for (const [no, yes] of [['7', '3'], ['A letter of a word', 'An unknown number']] as const) {
+    answer(no);
+    answer(yes);
+    press();
+  }
+  expect(text('h1')).toBe('Practice finished');
+  expect(main()).toContain('0 of 2 correct on the first try.');
+  expect(document.querySelectorAll('main ul a')).toHaveLength(1);
+});

@@ -3,8 +3,8 @@
   "unitId": "unit.learning",
   "nodeId": "node.why-a-bend",
   "metadata": {
-    "title": "Why a network needs a bend",
-    "summary": "Layers without a bend melt into one.",
+    "title": "Activation functions",
+    "summary": "A function such as ReLU between two layers lets a network do more than a single layer can.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.why-a-bend-1",
-      "statement": "Turn two layers without a bend into one"
+      "statement": "Replace two linear layers by a single one"
     },
     {
       "id": "objective.why-a-bend-2",
-      "statement": "Say what a bend makes possible"
+      "statement": "Calculate the output of a small network with ReLU"
     },
     {
       "id": "objective.why-a-bend-3",
-      "statement": "Say what an activation function is"
+      "statement": "Explain why a network needs activation functions"
     }
   ],
   "introducesSymbolId": null,
@@ -40,9 +40,9 @@
   ],
   "aiApplications": [
     {
-      "title": "A bend between the layers",
-      "explanation": "In a neural network, layers that multiply and add take turns with activation functions. That is what makes deep networks possible: with bends, more layers can really do more.",
-      "example": "In the network of a chatbot there are many small networks with a bend in the middle. You will build one in the next level."
+      "title": "Between the layers of a network",
+      "explanation": "In a neural network, there is usually an activation function between two linear layers. Because of it, a network with several layers can do more than a single layer.",
+      "example": "Many chatbots contain many small networks with two linear layers and an activation function between them. You will calculate one in Level 6."
     }
   ],
   "bookSectionIds": [
@@ -126,10 +126,10 @@
     {
       "id": "step.two-machines",
       "type": "story",
-      "prompt": "Two layers in a row",
+      "prompt": "Two linear layers in a row",
       "visual": {
         "kind": "function-machine",
-        "altText": "Two machines in a row. The first one is times 2, plus 1. The second one is times 3, minus 2. The number 1 goes in, 3 comes out of the first machine, and 7 of the second.",
+        "altText": "Two functions, one below the other. The number 1 goes into the first one, 2x + 1, which gives 3. The 3 goes into the second one, 3x minus 2, which gives 7.",
         "interactive": true,
         "variable": "x",
         "input": 1,
@@ -189,16 +189,17 @@
         ]
       },
       "body": [
-        "Each layer here only multiplies and adds. Try some inputs. Do two such layers really do more than one?"
+        "Each layer in the picture only multiplies by a weight and adds a bias, so it is a linear function.",
+        "Make the input larger by $1$, several times. By how much does the last output grow each time?"
       ]
     },
     {
       "id": "step.melt",
       "type": "story",
-      "prompt": "They melt into one",
+      "prompt": "One layer instead of two",
       "visual": {
         "kind": "function-machine",
-        "altText": "One machine: times 6, plus 1. The number 1 goes in, and 7 comes out.",
+        "altText": "One function, 6x + 1. The number 1 goes in, and 7 comes out.",
         "interactive": true,
         "variable": "x",
         "input": 1,
@@ -233,26 +234,15 @@
         ]
       },
       "body": [
-        "Put the first layer into the second one: $3(2x + 1) - 2$. Open the brackets: $6x + 3 - 2$, so $6x + 1$.",
-        "That is a straight line again. One single layer with the weight $6$ and the bias $1$ does the same work."
+        "The last output grows by $6$ each time. To see why, substitute $2x + 1$ for the input of the second layer, and expand.",
+        "The result is a linear function again. So a single layer with the weight $6$ and the bias $1$ can replace both."
       ],
       "latex": "3(2x + 1) - 2 = 6x + 1"
     },
     {
       "id": "step.one-weight",
       "type": "fill-number",
-      "prompt": "Layer $1$ is $4x + 1$. Its output goes into layer $2$, which is $2x + 3$. One single layer does the same. What is its weight?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Layer $1$ calculates $4x + 1$. Its output goes into layer $2$, which calculates $2x + 3$. A single layer can replace both. What is its weight?",
       "answer": {
         "op": "rat",
         "num": 8,
@@ -266,9 +256,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $4 + 2$.",
-            "misconception": "You may have added the weights.",
-            "hint": "Put the first layer into the second one. By what is $4x$ multiplied?"
+            "explanation": "$6$ is the sum of the two weights, $4 + 2$.",
+            "hint": "Substitute $4x + 1$ for the input of layer $2$. What is $4x$ multiplied by?"
           }
         },
         {
@@ -278,9 +267,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$4$ is the weight of the first layer.",
-            "misconception": "You may have left out the second layer.",
-            "hint": "What does the second layer do to $4x$?"
+            "explanation": "$4$ is the weight of layer $1$ only.",
+            "hint": "What does layer $2$ do with $4x$?"
           }
         },
         {
@@ -290,16 +278,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$5$ is the bias of the new layer.",
-            "misconception": "You may have mixed up weight and bias.",
-            "hint": "Which number stands in front of $x$?"
+            "explanation": "$5$ is the bias of the new layer, $2 \\cdot 1 + 3$.",
+            "hint": "The weight is the number that multiplies $x$. Which one is it here?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the weight of the new layer.",
-        "misconception": "It is easy to look at one layer only.",
-        "hint": "Work out $2(4x + 1) + 3$. Which number stands in front of $x$?"
+        "explanation": "This is not the weight of the new layer.",
+        "hint": "Expand $2(4x + 1) + 3$. Which number multiplies $x$?"
       },
       "check": {
         "kind": "derivative",
@@ -354,23 +340,12 @@
           "den": 1
         }
       },
-      "whyCorrect": "$2(4x + 1) + 3$ is $8x + 2 + 3$, so $8x + 5$. The weight is $8$."
+      "whyCorrect": "Both layers together calculate $2(4x + 1) + 3 = 8x + 2 + 3 = 8x + 5$. So the weight is $8$."
     },
     {
       "id": "step.one-bias",
       "type": "fill-number",
-      "prompt": "Layer $1$ is $3x - 2$. Its output goes into layer $2$, which is $4x + 17$. One single layer does the same. What is its bias?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Layer $1$ calculates $3x - 2$. Its output goes into layer $2$, which calculates $4x + 17$. A single layer can replace both. What is its bias?",
       "answer": {
         "op": "rat",
         "num": 9,
@@ -384,9 +359,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is $-2 + 17$.",
-            "misconception": "You may have added the two biases.",
-            "hint": "The first bias goes through the second layer too."
+            "explanation": "$15$ is the sum of the two biases, $-2 + 17$. But layer $2$ also multiplies the first bias by its weight.",
+            "hint": "What does layer $2$ do with $-2$?"
           }
         },
         {
@@ -396,9 +370,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$17$ is the bias of the second layer.",
-            "misconception": "You may have forgotten the first bias.",
-            "hint": "What does the second layer do to $-2$?"
+            "explanation": "$17$ is the bias of layer $2$ only. The bias of layer $1$ also changes the output.",
+            "hint": "What does layer $2$ do with $-2$?"
           }
         },
         {
@@ -408,8 +381,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$25$ is $8 + 17$.",
-            "misconception": "You may have lost the minus sign.",
+            "explanation": "If you overlook the minus sign of $-2$, you get $8 + 17 = 25$.",
             "hint": "What is $4 \\cdot (-2)$?"
           }
         },
@@ -420,16 +392,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is the weight of the new layer.",
-            "misconception": "You may have mixed up weight and bias.",
-            "hint": "Which number stands without $x$?"
+            "explanation": "$12$ is the weight of the new layer, $4 \\cdot 3$.",
+            "hint": "The bias is the number without $x$. Which one is it here?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the bias of the new layer.",
-        "misconception": "It is easy to forget that the first bias is multiplied too.",
-        "hint": "Work out $4(3x - 2) + 17$. Which number stands without $x$?"
+        "explanation": "This is not the bias of the new layer.",
+        "hint": "Expand $4(3x - 2) + 17$. Which number remains without $x$?"
       },
       "check": {
         "kind": "numeric",
@@ -464,15 +434,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$4(3x - 2) + 17$ is $12x - 8 + 17$, so $12x + 9$. The bias is $9$."
+      "whyCorrect": "Both layers together calculate $4(3x - 2) + 17 = 12x - 8 + 17 = 12x + 9$. So the bias is $9$."
     },
     {
       "id": "step.hundred",
       "type": "story",
-      "prompt": "A hundred layers",
+      "prompt": "A hundred linear layers",
       "visual": {
         "kind": "function-graph",
-        "altText": "One straight line. It starts at 1 and climbs 1 for two steps to the right.",
+        "altText": "Two axes and a straight line. It starts at the height 1 on the y-axis and rises by 1 for every 2 steps to the right.",
         "interactive": false,
         "variable": "x",
         "x": {
@@ -512,18 +482,57 @@
         ]
       },
       "body": [
-        "This works again and again. So a hundred layers without a bend are still one straight line. All the extra weights would be wasted.",
-        "With tables it is the same: multiply all the tables, and one single table is left."
+        "This works again and again, so even a hundred linear layers are together only one linear function. Its graph is a straight line.",
+        "With many neurons in each layer, it is the same: the product of all weight matrices is a single matrix."
       ]
     },
     {
       "id": "step.bend",
       "type": "story",
-      "prompt": "Put a bend between",
+      "prompt": "Two neurons with ReLU",
       "visual": {
         "kind": "function-graph",
-        "altText": "A graph like a letter V. From the left it falls to 0 at x = 0, and then it climbs.",
+        "altText": "Two graphs. The first one is 0 to the left of zero and rises by 1 with each step to the right of zero. The second one falls from the height 4 at x = minus 4 to 0 at x = 0, and stays 0 to the right of zero.",
         "interactive": false,
+        "functions": [
+          {
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "var",
+                  "name": "x"
+                }
+              ]
+            },
+            "label": "$\\max(0, x)$"
+          },
+          {
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "rat",
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "op": "neg",
+                  "arg": {
+                    "op": "var",
+                    "name": "x"
+                  }
+                }
+              ]
+            },
+            "label": "$\\max(0, -x)$"
+          }
+        ],
         "variable": "x",
         "x": {
           "min": -4,
@@ -532,70 +541,18 @@
         "y": {
           "min": 0,
           "max": 5
-        },
-        "functions": [
-          {
-            "expression": {
-              "op": "add",
-              "args": [
-                {
-                  "op": "max",
-                  "args": [
-                    {
-                      "op": "rat",
-                      "num": 0,
-                      "den": 1
-                    },
-                    {
-                      "op": "var",
-                      "name": "x"
-                    }
-                  ]
-                },
-                {
-                  "op": "max",
-                  "args": [
-                    {
-                      "op": "rat",
-                      "num": 0,
-                      "den": 1
-                    },
-                    {
-                      "op": "neg",
-                      "arg": {
-                        "op": "var",
-                        "name": "x"
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            "label": "$y$"
-          }
-        ]
+        }
       },
       "body": [
-        "Now let two neurons cut off below zero. The first one gives $\\max(0, x)$, the second one $\\max(0, -x)$. Add both.",
-        "Left of zero only the second one works, right of zero only the first one. Together they draw a V. No straight line can do that."
+        "Two neurons with ReLU get the same input, one with the weight $1$ and one with $-1$. The picture shows their outputs.",
+        "The next layer adds them. Wherever one output is above zero, the other is $0$. So the graph of the sum has the shape of a V. No linear function can do this."
       ],
       "latex": "y = \\max(0, x) + \\max(0, -x)"
     },
     {
       "id": "step.two-bends",
       "type": "fill-number",
-      "prompt": "A tiny network adds $\\max(0, 2x - 1)$, $\\max(0, 4 - x)$ and $\\max(0, x - 3)$. What comes out for $x = 6$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Three neurons with ReLU calculate $\\max(0, 2x - 1)$, $\\max(0, 4 - x)$ and $\\max(0, x - 3)$. What is the sum of their outputs for $x = 6$?",
       "answer": {
         "op": "rat",
         "num": 14,
@@ -609,9 +566,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is $11 + (-2) + 3$.",
-            "misconception": "You may have forgotten to cut off the second part.",
-            "hint": "What is the larger one of $0$ and $-2$?"
+            "explanation": "Without ReLU, the second neuron gives $-2$, and you get $11 - 2 + 3 = 12$.",
+            "hint": "What is $\\max(0, -2)$?"
           }
         },
         {
@@ -621,9 +577,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $11 + 2 + 3$.",
-            "misconception": "You may have lost a minus sign.",
-            "hint": "What is $4 - 6$?"
+            "explanation": "If you calculate $6 - 4$ instead of $4 - 6$, you get $11 + 2 + 3 = 16$.",
+            "hint": "What is $4 - 6$, and what does ReLU do with it?"
           }
         },
         {
@@ -633,9 +588,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$11$ is only the first part.",
-            "misconception": "You may have taken the largest part.",
-            "hint": "What happens to the results of the three parts?"
+            "explanation": "$11$ is the output of the first neuron only.",
+            "hint": "What are the outputs of the other two neurons?"
           }
         },
         {
@@ -645,16 +599,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Only one of the three parts is $0$.",
-            "misconception": "You may have cut off all parts.",
-            "hint": "Look at each part alone."
+            "explanation": "Only the second neuron gives $0$.",
+            "hint": "What is $2 \\cdot 6 - 1$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the output for $6$.",
-        "misconception": "Each part has its own cut.",
-        "hint": "Work out each part alone. Cut off what is below zero. Then add."
+        "explanation": "This is not the sum of the three outputs.",
+        "hint": "Calculate the output of each neuron on its own, with ReLU, before you add."
       },
       "check": {
         "kind": "numeric",
@@ -748,25 +700,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "The first part is $2 \\cdot 6 - 1 = 11$. The second one is $4 - 6 = -2$, so it is cut off to $0$. The third one is $3$. Together they are $14$."
+      "whyCorrect": "The outputs are $\\max(0, 11) = 11$, $\\max(0, -2) = 0$ and $\\max(0, 3) = 3$. Their sum is $14$."
     },
     {
       "id": "step.activation",
       "type": "story",
-      "prompt": "The name for a bend",
+      "prompt": "A function between two layers",
       "visual": {
         "kind": "function-graph",
-        "altText": "Two graphs. ReLU is 0 on the left and climbs like x on the right. The sigmoid is a flat curve between 0 and 1.",
+        "altText": "Three graphs. ReLU is 0 to the left of zero and rises like y = x to the right of zero. The sigmoid is a flat S-shaped curve between 0 and 1. Tanh is a steeper S-shaped curve through the origin, between minus 1 and 1.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -4,
-          "max": 4
-        },
-        "y": {
-          "min": -1,
-          "max": 4
-        },
         "functions": [
           {
             "expression": {
@@ -814,42 +757,46 @@
                 ]
               }
             },
-            "label": "$\\sigma(x)$"
+            "label": "sigmoid"
+          },
+          {
+            "expression": {
+              "op": "tanh",
+              "arg": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "tanh"
           }
-        ]
-      },
-      "body": [
-        "The function between two layers is called the activation function. It must not be a straight line, or the layers melt into one.",
-        "ReLU is one, the sigmoid is another. Newer networks often use functions that look like ReLU with a round corner."
-      ]
-    },
-    {
-      "id": "step.which-graph",
-      "type": "mcq",
-      "prompt": "A network has two layers, and no bend at all. Which of these can it draw?",
-      "visual": {
-        "kind": "coordinate-plane",
-        "altText": "Empty graph paper from minus 4 to 4.",
-        "interactive": false,
+        ],
+        "variable": "x",
         "x": {
           "min": -4,
           "max": 4
         },
         "y": {
-          "min": -4,
+          "min": -1,
           "max": 4
-        },
-        "points": []
+        }
       },
+      "body": [
+        "A function between two layers that is not linear is called an **activation function**. Without it, a single layer could replace both.",
+        "The picture shows three: ReLU, the sigmoid, and tanh (say “tanch”), a similar curve with values between $-1$ and $1$. Newer networks often use functions that look like ReLU with a round corner."
+      ]
+    },
+    {
+      "id": "step.which-graph",
+      "type": "mcq",
+      "prompt": "A network has two linear layers and no activation function between them. Which function can it calculate?",
       "choices": [
         {
           "id": "relu",
           "label": "$y = \\max(0, 9x)$",
           "correct": false,
           "feedback": {
-            "explanation": "This graph has a bend at $0$.",
-            "misconception": "You may have thought that two layers can make one bend.",
-            "hint": "What do you get when you put one line into another one?"
+            "explanation": "The graph of this function has a bend at $x = 0$, so it is not a straight line.",
+            "hint": "What do two linear layers give together?"
           }
         },
         {
@@ -857,9 +804,8 @@
           "label": "$y = x^2$",
           "correct": false,
           "feedback": {
-            "explanation": "This is a curve, a valley.",
-            "misconception": "You may have thought that two layers multiply $x$ by itself. Weights multiply $x$ only by numbers.",
-            "hint": "What do you get when you put one line into another one?"
+            "explanation": "The graph of this function is a parabola. A linear layer multiplies $x$ by a weight, but never by $x$ itself.",
+            "hint": "What do two linear layers give together?"
           }
         },
         {
@@ -872,9 +818,8 @@
           "label": "$y = \\lvert x \\rvert$",
           "correct": false,
           "feedback": {
-            "explanation": "This graph looks like a V, with a bend at $0$.",
-            "misconception": "You may have thought of the network with two cuts.",
-            "hint": "What do you get when you put one line into another one?"
+            "explanation": "The graph of this function has the shape of a V, so it is not a straight line.",
+            "hint": "What do two linear layers give together?"
           }
         }
       ],
@@ -882,32 +827,20 @@
         "kind": "conceptual",
         "rationale": "The question asks which graph is a straight line. Nothing is calculated."
       },
-      "whyCorrect": "Without a bend, two layers are one straight line. Only $-4x + 7$ is a straight line."
+      "whyCorrect": "Two linear layers together are one linear function, and its graph is a straight line. Of the four functions, only $-4x + 7$ has such a graph."
     },
     {
       "id": "step.remove",
       "type": "mcq",
-      "prompt": "Somebody removes every activation function from a trained network with $10$ layers. What is the smallest number of layers that can do the same work as what is left?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
-      },
+      "prompt": "Someone removes all activation functions from a trained network with $10$ layers. What is the smallest number of layers that can replace the rest?",
       "choices": [
         {
           "id": "ten",
           "label": "$10$ layers",
           "correct": false,
           "feedback": {
-            "explanation": "The layers are still there, but nothing keeps them apart.",
-            "misconception": "You may have counted the layers instead of asking what they do.",
-            "hint": "What happens to two layers without a bend between them?"
+            "explanation": "The network still has $10$ layers, but fewer can calculate the same.",
+            "hint": "What can replace two linear layers in a row?"
           }
         },
         {
@@ -915,24 +848,22 @@
           "label": "$5$ layers",
           "correct": false,
           "feedback": {
-            "explanation": "Two layers melt into one, but it does not stop there.",
-            "misconception": "You may have joined the layers only once.",
-            "hint": "What happens when you join the results again?"
+            "explanation": "One layer can replace two, so $5$ are enough. But these $5$ are linear too.",
+            "hint": "What can you do with two of these $5$?"
           }
         },
         {
           "id": "none",
-          "label": "no layer at all",
+          "label": "No layer at all",
           "correct": false,
           "feedback": {
-            "explanation": "The numbers are still multiplied and added.",
-            "misconception": "You may have thought that the activation functions do all the work.",
-            "hint": "What do the weights and biases still do?"
+            "explanation": "Without a layer, the output would be the input itself. But the weights and biases still change it.",
+            "hint": "What kind of function do the weights and biases give together?"
           }
         },
         {
           "id": "right",
-          "label": "a single layer",
+          "label": "A single layer",
           "correct": true
         }
       ],
@@ -940,7 +871,7 @@
         "kind": "conceptual",
         "rationale": "The question asks what happens to layers without a bend. Nothing is calculated."
       },
-      "whyCorrect": "Two layers without a bend melt into one. Then this one melts with the next, and so on. In the end a single layer is left."
+      "whyCorrect": "Without activation functions, all layers are linear. One layer can replace the first two, then this one and the third, and so on. In the end, a single layer is left."
     }
   ]
 }

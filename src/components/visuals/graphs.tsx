@@ -127,13 +127,14 @@ export function VectorPlane(props: PictureProps<'vector-plane'>) {
     const length = Math.hypot(x, y) || 1;
     const gap = offset(props.visual.x) * 1.2;
     const end = tip(vector);
+    const beside = (from: { readonly x: number; readonly y: number }, away: { readonly x: number; readonly y: number }) => ({ x: from.x + away.x * gap, y: from.y + away.y * gap, away, text });
     // A longer arrow the same way would run through a label past the tip, so that one goes beside it.
-    if (vectors().some(other => covers(other, vector))) return { x: x + (y / length) * gap, y: y - (x / length) * gap, text };
-    if (!vectors().some(({ from }) => from)) return { x: x + (x / length) * gap, y: y + (y / length || 1) * gap, text };
+    if (vectors().some(other => covers(other, vector))) return beside({ x, y }, { x: y / length, y: -x / length });
+    if (!vectors().some(({ from }) => from)) return beside({ x, y }, { x: x / length, y: y / length || 1 });
     const middle = { x: end.x - x / 2, y: end.y - y / 2 };
     const isLeft = (middle.x - centre().x) * -y + (middle.y - centre().y) * x >= 0;
-    const side = (isLeft ? 1 : -1) * gap;
-    return { x: middle.x + (-y / length) * side, y: middle.y + (x / length) * side, text };
+    const side = isLeft ? 1 : -1;
+    return beside(middle, { x: (-y / length) * side, y: (x / length) * side });
   };
   /** Steep arrows that start at zero run through the numbers beside the upright axis. */
   const isSteep = (side: 1 | -1) => vectors().some(({ x, y, from }) => !from && x * side > 0 && Math.abs(y) > Math.abs(x));
@@ -268,7 +269,7 @@ export function FunctionGraph(props: PictureProps<'function-graph'>) {
           </>
         )}
       </Plane>
-      <ul class="mt-2 flex flex-wrap justify-center gap-x-5 text-base" aria-hidden="true">
+      <ul class="picture-legend mt-2 flex flex-wrap justify-center gap-x-5 text-base" aria-hidden="true">
         <For each={props.visual.functions}>
           {({ label }, index) => (
             <li class="flex items-center gap-2">

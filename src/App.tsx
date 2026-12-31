@@ -8,7 +8,7 @@ import { About, Course, Level, Part } from './pages/Course.tsx';
 import { Downloads } from './pages/Downloads.tsx';
 import { Formula } from './pages/Formula.tsx';
 import { Goals } from './pages/Goals.tsx';
-import { Home } from './pages/Home.tsx';
+import { Continue, Home } from './pages/Home.tsx';
 import { IdeaMap } from './pages/IdeaMap.tsx';
 import { Install } from './pages/Install.tsx';
 import { InstrumentPage, Lab } from './pages/Lab.tsx';
@@ -38,6 +38,7 @@ export function createApp(history?: RouterHistory) {
     base: import.meta.env.BASE_URL,
     ...(history && { history }),
     routes: [
+      { path: '/continue', component: Continue },
       { path: '/lesson/:id', component: LessonPage },
       { path: '/placement', component: Placement },
       { path: '/review', component: Review },

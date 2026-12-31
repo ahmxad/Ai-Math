@@ -9,6 +9,7 @@ test.use({ viewport: { width: 320, height: 568 } });
 /** Nothing is wider than the phone, and what is hidden below is announced. */
 const expectFit = (page: Page, where: string) =>
   // Both are read at one moment, and again until the page stops scrolling: only a lasting problem counts.
+  // A busy runner once needed 3.4 seconds for the first reading alone, so the limit is longer than that.
   expect
     .poll(
       () =>
@@ -23,7 +24,7 @@ const expectFit = (page: Page, where: string) =>
             isEndHiddenSilently: isEndHidden && !document.querySelector('[aria-label="Scroll down"]'),
           };
         }),
-      { message: where, timeout: 3000 },
+      { message: where, timeout: 10_000 },
     )
     .toEqual({ pixelsTooWide: 0, isEndHiddenSilently: false });
 
@@ -71,6 +72,18 @@ test('no formula is wider than its tile, in any tab of the symbols', async ({ pa
         }),
       );
     await expect.poll(tooWide).toEqual([]);
+  }
+});
+
+test('the sheet of a symbol with a long sign fits, and "Close" can be tapped', async ({ page }) => {
+  for (const id of ['attention', 'arg-max', 'concat']) {
+    await page.goto(`/symbols?open=${id}`);
+    const sheet = page.getByRole('dialog');
+    await sheet.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await sheet.evaluate(own => own.scrollWidth - own.clientWidth), id).toBe(0);
+    await sheet.getByRole('button', { name: 'Close' }).tap();
+    await expect(sheet).toHaveCount(0);
   }
 });
 

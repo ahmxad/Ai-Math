@@ -58,6 +58,18 @@ test('fill-number: exact by default, within the tolerance when there is one', ()
   expect(gradeNumber(third, 0.3).correct).toBe(false);
 });
 
+test('fill-number: a mistake without an end as a decimal is recognised from two decimals on, but the answer stays exact', () => {
+  const fill = {
+    ...step('fill-number'),
+    notation: 'decimal',
+    answer: { op: 'rat', num: 3, den: 4 },
+    fallbackFeedback: fallback,
+    mistakes: [{ value: { op: 'rat', num: 2, den: 3 }, feedback: specific }],
+  } as const;
+  for (const typed of [0.67, 0.66, 0.667]) expect(gradeNumber(fill, typed)).toEqual({ correct: false, feedback: specific });
+  for (const typed of [0.7, 0.68, 0.65, 0.76]) expect(gradeNumber(fill, typed)).toEqual({ correct: false, feedback: fallback });
+});
+
 test('slider-lab: all targets must be reached together, and known wrong positions have their own feedback', () => {
   const goal = step('slider-lab').goal!;
   const [target] = goal.targets;

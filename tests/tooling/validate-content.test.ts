@@ -50,6 +50,7 @@ test.concurrent.each<[name: string, file: string, pointer: string, value: unknow
   ['unbalanced dollar', LESSON, 'steps/0/prompt', 'It costs $5', /unbalanced/],
   // Pictures of tables
   ['table with uneven rows', LESSON, 'steps/0/visual', table([[1, 2], [3]]), /rows of a table must be equally long/],
+  ['table with a column without a name', LESSON, 'steps/0/visual', { ...table([[1, 2]]), matrices: [{ label: '', rows: [[1, 2]], columnNames: ['rain'] }] }, /one name for each row/],
   ['tables that cannot be multiplied', LESSON, 'steps/0/visual', { ...table([[1, 2]], [[1, 2]]), product: true }, /as many columns in the first/],
   ['row that does not exist', LESSON, 'steps/0/visual', { ...table([[1, 2]]), selected: { row: 2 } }, /selected row or column does not exist/],
   // C. symbols

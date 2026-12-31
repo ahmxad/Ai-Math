@@ -13,6 +13,8 @@ export interface PlaneLabel {
   readonly x: number;
   readonly y: number;
   readonly text: string;
+  /** Which way it lies from its arrow, as a step of the length 1. In a large picture, it comes closer again. */
+  readonly away?: { readonly x: number; readonly y: number };
 }
 
 export interface Scale {
@@ -188,8 +190,9 @@ export function Plane(props: PlaneProps) {
         {label => (
           <span
             aria-hidden="true"
-            class="pointer-events-none absolute -translate-1/2 rounded bg-surface/85 px-1 text-base leading-tight"
+            class="pointer-events-none absolute rounded bg-surface/85 px-1 text-base leading-tight"
             style={{
+              translate: `calc(-50% - ${label().away?.x ?? 0} * var(--closer, 0rem)) calc(-50% + ${label().away?.y ?? 0} * var(--closer, 0rem))`,
               left: `${(scale.x(label().x) / WIDTH) * 100}%`,
               top: `${(scale.y(label().y) / height()) * 100}%`,
             }}

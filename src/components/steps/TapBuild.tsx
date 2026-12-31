@@ -16,6 +16,12 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
     if (attempt.isOver()) return;
     setOrder(ids => (ids.includes(id) ? ids.filter(other => other !== id) : [...ids, id]));
   };
+  let parts!: HTMLElement;
+  /** The piece disappears with the focus on it, so the focus goes to its place among the parts. */
+  const remove = (id: string) => {
+    toggle(id);
+    if (!attempt.isOver()) [...parts.querySelectorAll('button')].find(({ value }) => value === id)?.focus();
+  };
 
   return (
     <StepFrame
@@ -38,7 +44,7 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
       >
         <For each={order()} fallback={<span class="text-muted">Tap the parts below</span>}>
           {id => (
-            <button type="button" class="token" onClick={() => toggle(id)}>
+            <button type="button" class="token" onClick={() => remove(id)}>
               <span class="sr-only">Remove </span>
               <span>
                 <RichText text={label(id)} />
@@ -48,7 +54,7 @@ export function TapBuild(props: StepProps<TapBuildStep>) {
         </For>
       </div>
       <Show when={!attempt.isOver()}>
-        <div role="group" aria-label="Parts" class="mt-4 flex flex-wrap justify-center gap-2">
+        <div ref={element => (parts = element)} role="group" aria-label="Parts" class="mt-4 flex flex-wrap justify-center gap-2">
           <For each={tray()}>
             {token => (
               // A used piece keeps its place, so nothing jumps and the keyboard focus is not lost.

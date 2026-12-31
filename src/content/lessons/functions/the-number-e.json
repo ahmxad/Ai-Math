@@ -4,7 +4,7 @@
   "nodeId": "node.the-number-e",
   "metadata": {
     "title": "The number e",
-    "summary": "AI uses powers of one special number, about 2.718.",
+    "summary": "The number $e$ is about $2.718$, and its powers turn scores into numbers above zero.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.the-number-e-1",
-      "statement": "Say what $e$ is"
+      "statement": "Say what the number $e$ is"
     },
     {
       "id": "objective.the-number-e-2",
-      "statement": "Use the rules for powers with $e$"
+      "statement": "Use the rules for powers with the base $e$"
     },
     {
       "id": "objective.the-number-e-3",
-      "statement": "Say why $e^x$ is useful for scores"
+      "statement": "Explain why $e^x$ is useful for scores"
     }
   ],
   "introducesSymbolId": "symbol.e",
@@ -43,8 +43,8 @@
   "aiApplications": [
     {
       "title": "From scores to numbers above zero",
-      "explanation": "A chatbot takes $e$ to the power of each score. This is the first half of softmax, the step that turns scores into chances.",
-      "example": "The scores $2$, $0$ and $-1$ become about $7.4$, $1$ and $0.37$. All are above zero, and the best word is still first."
+      "explanation": "A chatbot gives each possible next word a score. The program then takes $e$ to the power of each score. This is the first of two steps that turn scores into chances.",
+      "example": "The scores $3$ and $2$ become about $20.1$ and $7.4$. Both are above zero, and the larger score still has the larger number."
     }
   ],
   "bookSectionIds": [
@@ -97,10 +97,10 @@
     {
       "id": "step.a-number",
       "type": "story",
-      "prompt": "A number with a name",
+      "prompt": "A number with the name $e$",
       "visual": {
         "kind": "number-line",
-        "altText": "A line from 2 to 3, cut into 10 equal parts. A dot labelled e sits a little to the right of 2.7.",
+        "altText": "A number line from 2 to 3, divided into 10 equal parts. A dot labelled e is a little to the right of 2.7.",
         "interactive": false,
         "range": {
           "min": 2,
@@ -115,28 +115,19 @@
         ]
       },
       "body": [
-        "The letter $e$ is not a place for any number. It is one fixed number, a bit above $2.7$.",
-        "Its digits never end, like those of $\\sqrt{2}$. So people gave it a name."
+        "The letter $e$ always stands for the same number, a little larger than $2.7$. So it is not a variable.",
+        "Its digits never end, like those of $\\sqrt{2}$, so people write the letter instead. The next step shows what is special about this number."
       ],
       "latex": "e \\approx 2.718"
     },
     {
       "id": "step.power",
       "type": "story",
-      "prompt": "Powers of e",
+      "prompt": "The function $e^x$",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve. On the left it runs close above the axis. It goes through 0, 1 and climbs faster and faster. At 1 its height is about 2.7, at 2 about 7.4. A ball sits at 0, 1.",
+        "altText": "Two axes, the curve y = e to the power of x and the dashed curve y = 2 to the power of x. Both go through (0, 1) and rise faster and faster. At 1 the height of the first one is about 2.7, and at 2 it is about 7.4. The heights of the dashed one are 2 and 4. A ball is at (0, 1).",
         "interactive": true,
-        "variable": "x",
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -1,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -151,13 +142,36 @@
               }
             },
             "label": "$y = e^x$"
+          },
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "rat",
+                "num": 2,
+                "den": 1
+              },
+              "exponent": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = 2^x$"
           }
-        ]
+        ],
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "y": {
+          "min": -1,
+          "max": 9
+        }
       },
       "body": [
-        "The curve looks like $2^x$, but it climbs a bit faster. With each step to the right it is multiplied by $e$.",
-        "Why this strange number? With it, formulas about change become very short. You will see that in level 4.",
-        "Read it aloud: e to the power of x."
+        "With the base $e$, each step to the right multiplies the height by $e$. To the right of zero, this curve rises faster than the dashed one. Read it aloud: e to the power of x.",
+        "Why this base? This curve is always as steep as it is high: at the height $3$, for example, it rises like a line with the slope $3$. Level 4 explains why this helps."
       ],
       "latex": "f(x) = e^x"
     },
@@ -165,17 +179,6 @@
       "id": "step.zero",
       "type": "fill-number",
       "prompt": "What is $e^0$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
       "answer": {
         "op": "rat",
         "num": 1,
@@ -190,9 +193,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "The exponent $0$ does not make the result zero.",
-            "misconception": "You may have multiplied $e$ by $0$.",
-            "hint": "What is $2^0$? The rule is the same for every number except zero."
+            "explanation": "$e$ multiplied by $0$ is $0$. But here $0$ is the exponent.",
+            "hint": "What is $2^0$? The same rule holds for the base $e$."
           }
         },
         {
@@ -202,16 +204,14 @@
             "den": 500
           },
           "feedback": {
-            "explanation": "That is $e^1$.",
-            "misconception": "You may have read the exponent as $1$.",
-            "hint": "What is $2^0$? The rule is the same for every number except zero."
+            "explanation": "$2.718$ is about $e$, which is $e^1$.",
+            "hint": "By what do you divide to get from $e^1$ to $e^0$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not $e$ to the power of zero.",
-        "misconception": "The base is a letter now, but the rules are the old ones.",
-        "hint": "What is $2^0$? The rule is the same for every number except zero."
+        "explanation": "This is not $e$ to the power of zero.",
+        "hint": "What is $2^0$? The same rule holds for the base $e$."
       },
       "check": {
         "kind": "numeric",
@@ -229,25 +229,16 @@
           "den": 1
         }
       },
-      "whyCorrect": "Any number except zero to the power of $0$ is $1$. So $e^0 = 1$."
+      "whyCorrect": "With the exponent $0$, every base except $0$ gives $1$. So $e^0 = 1$."
     },
     {
       "id": "step.above-zero",
       "type": "story",
-      "prompt": "Always above zero",
+      "prompt": "Negative exponents",
       "visual": {
         "kind": "function-graph",
-        "altText": "Graph paper with a curve. At minus 1 its height is about 0.37. Further left it comes closer and closer to the axis, but stays above it.",
+        "altText": "Two axes and the curve y = e to the power of x. A dot on it is at (minus 1, 0.37). Further left, the curve comes closer and closer to the x-axis but stays above it.",
         "interactive": false,
-        "variable": "x",
-        "x": {
-          "min": -5,
-          "max": 5
-        },
-        "y": {
-          "min": -1,
-          "max": 9
-        },
         "functions": [
           {
             "expression": {
@@ -263,29 +254,33 @@
             },
             "label": "$y = e^x$"
           }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -4,
+          "max": 2
+        },
+        "y": {
+          "min": -1,
+          "max": 4
+        },
+        "points": [
+          {
+            "x": -1,
+            "y": 0.37
+          }
         ]
       },
       "body": [
-        "A minus in the exponent divides, as always. So $e^{-1}$ is $1$ divided by $e$, about $0.37$.",
-        "Whatever the exponent is, the result is above zero."
+        "As with every base, a negative exponent means one divided by the power. So $e^{-1}$ is $1$ divided by $e$. This is about $0.37$, the height of the dot.",
+        "Each further step to the left divides by $e$ again, but the height stays above zero for every $x$."
       ],
       "latex": "e^{-1} = \\frac{1}{e} \\approx 0.37"
     },
     {
       "id": "step.between",
       "type": "mcq",
-      "prompt": "Which of these lies between $0$ and $1$?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": -5,
-          "max": 5
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Which of these numbers is between $0$ and $1$?",
       "choices": [
         {
           "id": "small",
@@ -313,9 +308,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$e^2$ is about $7.4$.",
-            "misconception": "You may have thought that a small exponent gives a small result.",
-            "hint": "For which exponent is the result exactly $1$? Which side of it do you need?"
+            "explanation": "$e^2$ is $e \\cdot e$, which is about $7.4$.",
+            "hint": "For which exponent is the result exactly $1$? Do you need a larger or a smaller one?"
           }
         },
         {
@@ -334,9 +328,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is about $-7.4$. The minus stands in front.",
-            "misconception": "You may have overlooked where the minus stands.",
-            "hint": "Is this number above or below zero? What does a negative exponent do instead?"
+            "explanation": "The minus sign is in front of the power, so this is about $-7.4$.",
+            "hint": "What does a minus sign in the exponent mean?"
           }
         },
         {
@@ -362,9 +355,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "This is $-2$ times $e$, about $-5.4$.",
-            "misconception": "You may have read $-2$ as the exponent.",
-            "hint": "Is this number above or below zero? What does a negative exponent do instead?"
+            "explanation": "Here $-2$ is not an exponent. $-2$ times $e$ is about $-5.4$.",
+            "hint": "Which of the choices are above zero?"
           }
         }
       ],
@@ -434,15 +426,15 @@
           }
         }
       },
-      "whyCorrect": "$e^{-2}$ is $1$ divided by $e^2$. That is above zero, but less than $1$."
+      "whyCorrect": "$e^{-2}$ is $1$ divided by $e^2$. This is above zero, and it is less than $1$, because $e^2$ is more than $1$."
     },
     {
       "id": "step.join",
       "type": "story",
-      "prompt": "Joining powers",
+      "prompt": "Multiplying and dividing powers of $e$",
       "visual": {
         "kind": "arithmetic-groups",
-        "altText": "Two groups of dots with a plus sign between them. The first group has 2 dots, the second has 3.",
+        "altText": "Two groups of dots with a plus sign between them. The first group has 2 dots, and the second has 3.",
         "interactive": false,
         "operation": "add",
         "groups": [
@@ -451,26 +443,15 @@
         ]
       },
       "body": [
-        "You know the rule from $2^3 \\cdot 2^2 = 2^5$: to multiply powers with the same base, add the exponents.",
-        "It holds for $e$ too. For example, $e^2 \\cdot e^3 = e^5$. The dots show the exponents."
+        "Each dot is one factor $e$: two for $e^2$ and three for $e^3$. The product $e^2 \\cdot e^3$ has $2 + 3 = 5$ factors, so it is $e^5$.",
+        "You know these rules from powers of $2$: to multiply, add the exponents, and to divide, subtract them. They also hold for negative exponents."
       ],
       "latex": "e^a \\cdot e^b = e^{a + b}"
     },
     {
       "id": "step.same",
       "type": "match-pairs",
-      "prompt": "Match the two names of the same number.",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Match the expressions that have the same value.",
       "pairs": [
         {
           "id": "five",
@@ -613,89 +594,117 @@
           "leftPairId": "zero",
           "rightPairId": "minus",
           "feedback": {
-            "explanation": "The exponent is $2 - 2$, not $-1$.",
-            "misconception": "You may have miscounted by one.",
-            "hint": "Add the two exponents."
+            "explanation": "$\\frac{1}{e}$ is $e^{-1}$. But $2$ and $-2$ do not add up to $-1$.",
+            "hint": "What is $2 + (-2)$?"
           }
         },
         {
           "leftPairId": "one",
           "rightPairId": "five",
           "feedback": {
-            "explanation": "Dividing subtracts the exponents. It does not add them.",
-            "misconception": "You may have used the rule for times.",
-            "hint": "What is $3 - 2$?"
+            "explanation": "If you add the exponents, you get $3 + 2 = 5$. But this is a division.",
+            "hint": "What do you do with the exponents when you divide?"
           }
         },
         {
           "leftPairId": "minus",
           "rightPairId": "one",
           "feedback": {
-            "explanation": "The exponent is $2 - 3$. That is below zero.",
-            "misconception": "You may have lost the minus sign.",
-            "hint": "What does a negative exponent mean?"
+            "explanation": "$e$ is $e^1$. But $2$ and $-3$ do not add up to $1$.",
+            "hint": "Is $2 + (-3)$ above or below zero?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "These two are not the same number.",
-        "misconception": "The rules for times and for divided by are easy to mix up.",
-        "hint": "For times, add the exponents. For divided by, subtract the second one from the first."
+        "explanation": "In at least one pair, the values are different.",
+        "hint": "If you multiply, add the exponents. If you divide, subtract the second one from the first."
       },
       "verification": {
         "kind": "pairs"
       },
-      "whyCorrect": "The exponents are $2 + 3 = 5$, $3 - 2 = 1$, $2 - 2 = 0$ and $2 - 3 = -1$."
+      "whyCorrect": "The exponents are $2 + 3 = 5$, $3 - 2 = 1$, $2 - 2 = 0$ and $2 - 3 = -1$. This gives $e^5$, $e$, $1$ and $\\frac{1}{e}$."
     },
     {
       "id": "step.scores",
       "type": "story",
       "prompt": "From scores to numbers above zero",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10. Dots labelled tea, milk and salt sit on 7.4, on 1 and on 0.37.",
+        "kind": "function-graph",
+        "altText": "Two axes and the curve y = e to the power of x, where x is the score. Three dots on it show that the score 2 gives 7.4, the score 0 gives 1, and the score minus 1 gives 0.37.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
+        "functions": [
+          {
+            "expression": {
+              "op": "pow",
+              "base": {
+                "op": "const",
+                "name": "e"
+              },
+              "exponent": {
+                "op": "var",
+                "name": "x"
+              }
+            },
+            "label": "$y = e^x$"
+          }
+        ],
+        "variable": "x",
+        "x": {
+          "min": -5,
+          "max": 5
         },
-        "tick": 1,
-        "marks": [
+        "y": {
+          "min": -1,
+          "max": 9
+        },
+        "points": [
           {
-            "value": 7.39,
-            "label": "tea"
+            "x": 2,
+            "y": 7.39
           },
           {
-            "value": 1,
-            "label": "milk"
+            "x": 0,
+            "y": 1
           },
           {
-            "value": 0.37,
-            "label": "salt"
+            "x": -1,
+            "y": 0.37
           }
         ]
       },
       "body": [
-        "A chatbot gives each possible next word a score. Say “tea” has $2$, “milk” has $0$ and “salt” has $-1$.",
-        "What it needs is a chance for each word. A chance is a number from $0$ to $1$, never below zero. So the program first takes $e$ to the power of each score.",
-        "Now all numbers are above zero, and the order is the same. They are not chances yet: one more step follows in a later level."
+        "A chatbot gives each possible next word a score, such as $2$ for “tea”, $0$ for “milk” and $-1$ for “salt”. It needs a chance for each word. Chances are shares of one whole, so they are never negative.",
+        "So it first takes $e$ to the power of each score. The dots show the results. All are above zero, and a larger score still gives a larger result. Level 5 shows the second step."
       ],
       "latex": "e^2 \\approx 7.4, \\quad e^0 = 1, \\quad e^{-1} \\approx 0.37"
     },
     {
       "id": "step.which-word",
       "type": "mcq",
-      "prompt": "Three words have scores below zero: “red” $-3$, “blue” $-1$ and “green” $-2$. For which word is $e$ to the power of its score the largest?",
+      "prompt": "Three words have negative scores: “red” $-3$, “blue” $-1$ and “green” $-2$. For which word is $e$ to the power of its score the largest?",
       "visual": {
         "kind": "number-line",
-        "altText": "A number line from minus 5 to 5 without any dots.",
+        "altText": "A number line from minus 4 to 1. Dots are at minus 3 for red, at minus 2 for green and at minus 1 for blue.",
         "interactive": false,
         "range": {
-          "min": -5,
-          "max": 5
+          "min": -4,
+          "max": 1
         },
         "tick": 1,
-        "marks": []
+        "marks": [
+          {
+            "value": -3,
+            "label": "red"
+          },
+          {
+            "value": -1,
+            "label": "blue"
+          },
+          {
+            "value": -2,
+            "label": "green"
+          }
+        ]
       },
       "choices": [
         {
@@ -724,9 +733,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here you divide by $e$ three times. That gives the smallest number.",
-            "misconception": "You may have compared the scores without their minus signs.",
-            "hint": "Which score is the largest?"
+            "explanation": "$e^{-3}$ is the smallest of the three, because $1$ is divided by $e$ three times.",
+            "hint": "Which score is the furthest right on the number line?"
           }
         },
         {
@@ -742,9 +750,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "Here you divide by $e$ twice.",
-            "misconception": "You may have taken the word in the middle.",
-            "hint": "Which score is the largest?"
+            "explanation": "For $e^{-2}$, $1$ is divided by $e$ twice. One of the other words has a larger result.",
+            "hint": "For which score do you divide by $e$ less often?"
           }
         }
       ],
@@ -791,23 +798,12 @@
           }
         }
       },
-      "whyCorrect": "$-1$ is the largest score. With the base $e$, a larger exponent gives a larger power, also when the exponents are negative."
+      "whyCorrect": "$-1$ is the largest score. The curve $e^x$ rises everywhere, even to the left of zero, so the largest score gives the largest result."
     },
     {
       "id": "step.how-many-times",
       "type": "mcq",
-      "prompt": "One word has the score $3$, another has the score $1$. The program takes $e$ to the power of each score. Divide the first result by the second: how many times as large is it?",
-      "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 10 without any dots.",
-        "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 10
-        },
-        "tick": 1,
-        "marks": []
-      },
+      "prompt": "Two words have the scores $3$ and $1$. The program takes $e$ to the power of each score. Divide the first result by the second: how many times as large is it?",
       "choices": [
         {
           "id": "square",
@@ -832,8 +828,7 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$3$ is one score divided by the other.",
-            "misconception": "You may have compared the scores, not the powers.",
+            "explanation": "$3$ is the first score divided by the second. But the results are powers of $e$.",
             "hint": "Divide $e^3$ by $e^1$. What happens to the exponents?"
           }
         },
@@ -847,9 +842,8 @@
           },
           "correct": false,
           "feedback": {
-            "explanation": "$2$ is how far apart the scores are.",
-            "misconception": "You may have forgotten the $e$.",
-            "hint": "Divide $e^3$ by $e^1$. What happens to the exponents?"
+            "explanation": "$2$ is the difference between the two scores. It is not a power of $e$ yet.",
+            "hint": "Which rule do you use to divide $e^3$ by $e^1$?"
           }
         },
         {
@@ -866,8 +860,7 @@
           "correct": false,
           "feedback": {
             "explanation": "$e^3$ is the first result itself.",
-            "misconception": "You may have forgotten the second word.",
-            "hint": "The second result is $e^1$. Divide by it."
+            "hint": "What is the second result? Divide by it."
           }
         }
       ],
@@ -904,7 +897,7 @@
           }
         }
       },
-      "whyCorrect": "$\\frac{e^3}{e^1} = e^{3 - 1} = e^2$. That is about $7.4$ times."
+      "whyCorrect": "$\\frac{e^3}{e^1} = e^{3 - 1} = e^2$, so the first result is about $7.4$ times as large."
     }
   ]
 }

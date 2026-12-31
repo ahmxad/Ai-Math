@@ -33,6 +33,7 @@ on the page Backup in the settings.
 
 ## What has been tested
 
-Playwright tests the app in Chromium, Firefox and WebKit on Linux. WebKit is the engine of Safari, but this is
-not a real iPhone: installing, the Home Screen, storage limits and VoiceOver are not tested there. Test on a real iPhone
+Playwright tests the app in Chromium, Firefox and WebKit on Linux. WebKit is the engine of Safari. In December 2026, Safari on a
+simulated iPhone (`scripts/iphone.mjs`, on GitHub) also opened the pages, the Lab, the download and a lesson without a network.
+Neither is a real iPhone: installing, the Home Screen, speed, storage limits and VoiceOver are not tested. Test on a real iPhone
 before claiming iPhone support.

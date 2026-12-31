@@ -3,8 +3,8 @@
   "unitId": "unit.learning",
   "nodeId": "node.small-network",
   "metadata": {
-    "title": "A small network, forward",
-    "summary": "Every step of a whole network, by hand.",
+    "title": "The forward pass",
+    "summary": "The forward pass calculates the output of a network layer by layer, from the input to the prediction.",
     "estimatedMinutes": 10
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,15 @@
   "objectives": [
     {
       "id": "objective.small-network-1",
-      "statement": "Read the picture of a small network"
+      "statement": "Read the weights of a small network from its picture"
     },
     {
       "id": "objective.small-network-2",
-      "statement": "Work out the hidden layer"
+      "statement": "Calculate the outputs of the hidden layer"
     },
     {
       "id": "objective.small-network-3",
-      "statement": "Work out the output of the network"
+      "statement": "Calculate the output of the network"
     }
   ],
   "introducesSymbolId": "symbol.hidden",
@@ -41,9 +41,9 @@
   ],
   "aiApplications": [
     {
-      "title": "The forward pass",
-      "explanation": "Each time you ask a chatbot, its network runs forward: from the input through all layers to the output. For each new piece of text it runs again.",
-      "example": "For the input $[3, 1]$ the small network gives $h = [4, 0]$ and then $\\hat{y} = 9$."
+      "title": "Forward passes in a chatbot",
+      "explanation": "When you ask a chatbot something, its network makes a forward pass, from the input through all layers to the output. An answer needs many of them, usually at least one for each word.",
+      "example": "For the input $[3, 1]$, the small network of this lesson gives $h = [4, 0]$ in the hidden layer and then the prediction $\\hat{y} = 9$."
     }
   ],
   "bookSectionIds": [
@@ -53,10 +53,10 @@
     {
       "id": "step.parts",
       "type": "story",
-      "prompt": "The parts",
+      "prompt": "The parts of a network",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 2 from x 1 and minus 1 from x 2. To h 2: minus 1 from x 1 and 2 from x 2. To the output: 2 from h 1 and 3 from h 2.",
+        "altText": "A small network in three columns. On the left are the inputs x 1 and x 2, in the middle the neurons h 1 and h 2, and on the right the output y hat. The weights to h 1 are 2 from x 1 and minus 1 from x 2. The weights to h 2 are minus 1 from x 1 and 2 from x 2. The weights to y hat are 2 from h 1 and 3 from h 2.",
         "interactive": false,
         "layers": [
           [
@@ -91,18 +91,18 @@
         ]
       },
       "body": [
-        "This network has two inputs, two neurons in the middle, and one output. The number on each line is its weight. A dashed line has a weight below zero.",
-        "The middle layer is called hidden: it is neither the input nor the output. Its numbers are $h_1$ and $h_2$. The hidden neurons use ReLU. The output does not: nothing is cut off there.",
-        "Each neuron also has a bias, which the picture does not show. The biases are $-1$ for $h_1$, $0$ for $h_2$ and $1$ for $\\hat{y}$."
+        "This network has two inputs and one output, and the numbers on the lines are its weights.",
+        "The layer in the middle is called a **hidden layer**, because it is neither the input nor the output. Its two neurons use ReLU and have the outputs $h_1$ and $h_2$. The output neuron has no ReLU.",
+        "The biases are not in the picture. They are $-1$ for $h_1$, $0$ for $h_2$ and $1$ for $\\hat{y}$."
       ]
     },
     {
       "id": "step.multiply",
       "type": "story",
-      "prompt": "First: the table of weights",
+      "prompt": "The weighted sums",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix W with the rows 2, minus 1 and minus 1, 2 is multiplied by the column 3, 1. The result is the column 5, minus 1.",
+        "altText": "A matrix W with the rows 2, minus 1 and minus 1, 2, times the vector x with the entries 3 and 1. The result has the entries 5 and minus 1. Row 1 is marked.",
         "interactive": true,
         "matrices": [
           {
@@ -136,17 +136,17 @@
         }
       },
       "body": [
-        "The weights into the hidden layer make a table $W$: one row for each neuron. The input is $x = [3, 1]$.",
-        "Each row meets the input. The first neuron gets $2 \\cdot 3 + (-1) \\cdot 1 = 5$, the second one gets $-1 \\cdot 3 + 2 \\cdot 1 = -1$."
+        "The weights of the hidden layer form a matrix $W$ with one row for each neuron. The input is the vector $x = [3, 1]$.",
+        "Each neuron needs the dot product of its row and $x$. For the first one, this is $2 \\cdot 3 + (-1) \\cdot 1 = 5$. Choose the second row to see the other calculation."
       ]
     },
     {
       "id": "step.hidden",
       "type": "story",
-      "prompt": "Then: bias and bend",
+      "prompt": "The biases and ReLU",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "Four lists. W times x: 5, minus 1. The bias: minus 1, 0. The sum: 4, minus 1. After ReLU: 4, 0.",
+        "altText": "Four lists, one below the other, with a column for the first neuron and one for the second. W times x: 5 and minus 1. The biases b: minus 1 and 0. The sum of both: 4 and minus 1. The outputs h after ReLU: 4 and 0.",
         "interactive": false,
         "matrices": [
           {
@@ -156,6 +156,10 @@
                 5,
                 -1
               ]
+            ],
+            "columnNames": [
+              "first",
+              "second"
             ]
           },
           {
@@ -168,7 +172,7 @@
             ]
           },
           {
-            "label": "sum",
+            "label": "$Wx + b$",
             "rows": [
               [
                 4,
@@ -188,19 +192,19 @@
         ]
       },
       "body": [
-        "Add the biases: $5 - 1 = 4$ and $-1 + 0 = -1$. Then ReLU cuts off what is below zero. It looks at each number alone.",
-        "So the hidden layer is $h = [4, 0]$. The second neuron passes nothing on.",
-        "Read it aloud: h equals the larger of zero and W x plus b."
+        "Add the bias of each neuron: $5 - 1 = 4$ and $-1 + 0 = -1$. Then ReLU works on each entry alone. It keeps the $4$ and replaces the $-1$ by $0$.",
+        "So the hidden layer gives $h = [4, 0]$.",
+        "Read it aloud: h equals the maximum of zero and W x plus b."
       ],
       "latex": "h = \\max(0, Wx + b)"
     },
     {
       "id": "step.output",
       "type": "story",
-      "prompt": "Last: the output",
+      "prompt": "The output",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. The inputs are 3 and 1. Two neurons in the middle: 4 and 0. The output is 9. Weights to the first neuron: 2 and minus 1. To the second neuron: minus 1 and 2. To the output: 2 and 3.",
+        "altText": "The same network with its numbers. The inputs are 3 and 1, the neurons in the middle give 4 and 0, and the output is 9. The weights to the output are 2 from the 4 and 3 from the 0. The weights into the middle are 2 and minus 1 for the first neuron, and minus 1 and 2 for the second one.",
         "interactive": false,
         "layers": [
           [
@@ -235,8 +239,8 @@
         ]
       },
       "body": [
-        "The output takes the numbers of the hidden layer, not the inputs. Its weights are $2$ and $3$, and its bias is $1$.",
-        "So the prediction is $9$. That is the whole way forward. Papers call it the forward pass."
+        "The output neuron gets the numbers $4$ and $0$ from the hidden layer. It multiplies them by its weights $2$ and $3$, and adds its bias $1$. There is no ReLU here.",
+        "So the prediction is $9$, and the forward pass is complete."
       ],
       "latex": "\\hat{y} = 2 \\cdot 4 + 3 \\cdot 0 + 1 = 9"
     },
@@ -246,12 +250,12 @@
       "prompt": "The same network gets the input $x = [7, 2]$. The weights into $h_1$ are $2$ and $-1$, and its bias is $-1$. What is $h_1$?",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 2 from x 1 and minus 1 from x 2. To h 2: minus 1 from x 1 and 2 from x 2. To the output: 2 from h 1 and 3 from h 2.",
+        "altText": "The network with the inputs 7 and 2 on the left. The weights to h 1 are 2 from the first input and minus 1 from the second one. The weights to h 2 are minus 1 and 2. The weights to the output y hat are 2 from h 1 and 3 from h 2.",
         "interactive": false,
         "layers": [
           [
-            "$x_1$",
-            "$x_2$"
+            "7",
+            "2"
           ],
           [
             "$h_1$",
@@ -293,9 +297,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is $2 \\cdot 7 - 1 \\cdot 2$.",
-            "misconception": "You may have forgotten the bias.",
-            "hint": "What is added after the multiplications?"
+            "explanation": "$12$ is $2 \\cdot 7 + (-1) \\cdot 2$, without the bias.",
+            "hint": "What does the neuron add to this sum?"
           }
         },
         {
@@ -305,8 +308,7 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is $2 \\cdot 7 + 2 - 1$.",
-            "misconception": "You may have lost the minus of the second weight.",
+            "explanation": "If you overlook the minus sign of the weight $-1$, you get $14 + 2 - 1 = 15$.",
             "hint": "What is $-1 \\cdot 2$?"
           }
         },
@@ -317,9 +319,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$8$ is $7 + 2 - 1$.",
-            "misconception": "You may have left out the weights.",
-            "hint": "What does each weight do with its input?"
+            "explanation": "$8$ is $7 + 2 - 1$, without the weights.",
+            "hint": "Which weight is on the line from $x_1$ to $h_1$?"
           }
         },
         {
@@ -329,16 +330,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "ReLU cuts off only what is below zero.",
-            "misconception": "You may have thought that the minus signs make everything negative.",
-            "hint": "Work out the sum first."
+            "explanation": "If you swap the two inputs, you get $4 - 7 - 1 = -4$, and ReLU replaces it by $0$.",
+            "hint": "Which input does the weight $2$ belong to?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not $h_1$.",
-        "misconception": "There are three steps: weights, bias, bend.",
-        "hint": "Work out $2 \\cdot 7 + (-1) \\cdot 2$. Add the bias. Then use ReLU."
+        "explanation": "This is not the output $h_1$ of the first neuron.",
+        "hint": "Calculate the weighted sum $2 \\cdot 7 + (-1) \\cdot 2$ first."
       },
       "check": {
         "kind": "numeric",
@@ -398,15 +397,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$14 - 2$ is $12$, and with the bias it is $11$. That is above zero, so ReLU keeps it."
+      "whyCorrect": "The weighted sum is $2 \\cdot 7 + (-1) \\cdot 2 = 12$, and with the bias it is $11$. This is positive, so ReLU does not change it."
     },
     {
       "id": "step.out",
       "type": "fill-number",
-      "prompt": "For some input the hidden layer is $h = [2, 4]$. The output has the weights $2$ and $3$, and the bias $1$. What is $\\hat{y}$?",
+      "prompt": "For another input, the hidden layer gives $h = [2, 4]$. The output neuron has the weights $2$ and $3$ and the bias $1$. What is $\\hat{y}$?",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 2 from x 1 and minus 1 from x 2. To h 2: minus 1 from x 1 and 2 from x 2. To the output: 2 from h 1 and 3 from h 2.",
+        "altText": "The network with the numbers 2 and 4 in the hidden layer. The weights to the output y hat are 2 from the first neuron and 3 from the second one. The weights into the hidden layer are 2 and minus 1 for the first neuron, and minus 1 and 2 for the second one. The inputs are not known.",
         "interactive": false,
         "layers": [
           [
@@ -414,8 +413,8 @@
             "$x_2$"
           ],
           [
-            "$h_1$",
-            "$h_2$"
+            "2",
+            "4"
           ],
           [
             "$\\hat{y}$"
@@ -453,9 +452,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$16$ is $2 \\cdot 2 + 3 \\cdot 4$.",
-            "misconception": "You may have forgotten the bias of the output.",
-            "hint": "What is added at the end?"
+            "explanation": "$16$ is $2 \\cdot 2 + 3 \\cdot 4$, without the bias.",
+            "hint": "What does the neuron add to this sum?"
           }
         },
         {
@@ -465,9 +463,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$15$ is $3 \\cdot 2 + 2 \\cdot 4 + 1$.",
-            "misconception": "You may have swapped the two weights.",
-            "hint": "The second weight belongs to $h_2$."
+            "explanation": "If you swap the two weights, you get $3 \\cdot 2 + 2 \\cdot 4 + 1 = 15$.",
+            "hint": "Which weight is on the line from $h_2$?"
           }
         },
         {
@@ -477,9 +474,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is $2 + 4 + 1$.",
-            "misconception": "You may have left out the weights.",
-            "hint": "Each hidden number is multiplied by its weight."
+            "explanation": "$7$ is $2 + 4 + 1$, without the weights.",
+            "hint": "What is $h_2 = 4$ multiplied by?"
           }
         },
         {
@@ -489,16 +485,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Then the bias was multiplied too.",
-            "misconception": "You may have added the bias too early.",
-            "hint": "First all the multiplications, then the bias."
+            "explanation": "If you add the bias to both entries of $h$ first, you get $2 \\cdot 3 + 3 \\cdot 5 = 21$.",
+            "hint": "The bias is added only once, after the multiplications. What is $2 \\cdot 2 + 3 \\cdot 4$?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the output.",
-        "misconception": "It is easy to mix up the weights.",
-        "hint": "Multiply each hidden number by its own weight. Add both, and then the bias."
+        "explanation": "This is not the output of the network.",
+        "hint": "Multiply each entry of $h$ by its own weight first."
       },
       "check": {
         "kind": "numeric",
@@ -548,20 +542,20 @@
           "den": 1
         }
       },
-      "whyCorrect": "$2 \\cdot 2 + 3 \\cdot 4$ is $16$, and with the bias it is $17$."
+      "whyCorrect": "The weighted sum is $2 \\cdot 2 + 3 \\cdot 4 = 16$, and with the bias it is $17$."
     },
     {
       "id": "step.wrong-row",
       "type": "spot-error",
-      "prompt": "The same network gets the input $x = [4, 1]$. The biases are $-1$ for $h_1$, $0$ for $h_2$ and $1$ for $\\hat{y}$. Every row is calculated correctly. But not every row fits the network. Which is the first row that does not fit?",
+      "prompt": "The same network gets the input $x = [4, 1]$. The biases are $-1$ for $h_1$, $0$ for $h_2$ and $1$ for $\\hat{y}$. Every row is calculated correctly, but one uses the wrong weights. Which one?",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 2 from x 1 and minus 1 from x 2. To h 2: minus 1 from x 1 and 2 from x 2. To the output: 2 from h 1 and 3 from h 2.",
+        "altText": "The network with the inputs 4 and 1 on the left. The weights to h 1 are 2 from the first input and minus 1 from the second one. The weights to h 2 are minus 1 from the first input and 2 from the second one. The weights to the output y hat are 2 from h 1 and 3 from h 2.",
         "interactive": false,
         "layers": [
           [
-            "$x_1$",
-            "$x_2$"
+            "4",
+            "1"
           ],
           [
             "$h_1$",
@@ -655,9 +649,8 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row takes the weights $2$ and $-1$, and the bias $-1$. That is right for $h_1$.",
-            "misconception": "You may have looked for the bias in the picture. It stands only in the text.",
-            "hint": "Check the other rows in the same way. Which lines end at each neuron?"
+            "explanation": "This row is right. The lines to $h_1$ have the weights $2$ and $-1$, and its bias is $-1$.",
+            "hint": "Which lines in the picture end at $h_2$?"
           }
         },
         {
@@ -837,29 +830,28 @@
           },
           "isError": false,
           "feedback": {
-            "explanation": "This row uses the right weights and the right bias, and it uses the two results above it.",
-            "misconception": "You may have missed the bend. But the output has no ReLU.",
-            "hint": "Which weights belong to each hidden neuron?"
+            "explanation": "The weights $2$ and $3$ and the bias $1$ belong to $\\hat{y}$. The $6$ and the $7$ come from the rows above.",
+            "hint": "Compare the weights in the other two rows with the picture."
           }
         }
       ],
       "verification": {
         "kind": "lines"
       },
-      "whyCorrect": "The weights $2$ and $-1$ belong to the lines that end at $h_1$. The lines that end at $h_2$ have $-1$ and $2$. So $h_2$ gets $-4 + 2 = -2$, and ReLU turns it into $0$."
+      "whyCorrect": "The lines to $h_2$ have the weights $-1$ and $2$. So its sum is $-1 \\cdot 4 + 2 \\cdot 1 = -2$, and ReLU gives $0$. The output is then $2 \\cdot 6 + 3 \\cdot 0 + 1 = 13$."
     },
     {
       "id": "step.nothing",
       "type": "fill-number",
-      "prompt": "Now both inputs are $0$, and the biases are different: $3$ for $h_1$, $-5$ for $h_2$ and $1$ for $\\hat{y}$. The weights stay. What does the network give?",
+      "prompt": "Now both inputs are $0$, and the biases are different: $3$ for $h_1$, $-5$ for $h_2$ and $1$ for $\\hat{y}$. The weights stay the same. What is the output of the network?",
       "visual": {
         "kind": "neural-network",
-        "altText": "A small network. The inputs x 1 and x 2 go to two neurons, h 1 and h 2. These go to the output y hat. Weights to h 1: 2 from x 1 and minus 1 from x 2. To h 2: minus 1 from x 1 and 2 from x 2. To the output: 2 from h 1 and 3 from h 2.",
+        "altText": "The network with the inputs 0 and 0 on the left. The weights to h 1 are 2 and minus 1, and the weights to h 2 are minus 1 and 2. The weights to the output y hat are 2 from h 1 and 3 from h 2.",
         "interactive": false,
         "layers": [
           [
-            "$x_1$",
-            "$x_2$"
+            "0",
+            "0"
           ],
           [
             "$h_1$",
@@ -901,9 +893,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "Without inputs the biases still count.",
-            "misconception": "You may have thought that nothing in gives nothing out.",
-            "hint": "What are $h_1$ and $h_2$ if only the biases are left?"
+            "explanation": "Even if all inputs are $0$, the neurons still add their biases.",
+            "hint": "What is $h_1$ if its weighted sum is $0$?"
           }
         },
         {
@@ -913,9 +904,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$1$ is only the last bias.",
-            "misconception": "You may have thought that the hidden layer is $0$.",
-            "hint": "What are $h_1$ and $h_2$ if only the biases are left?"
+            "explanation": "$1$ is only the bias of the output neuron. But $h_1$ is not $0$.",
+            "hint": "What is $h_1$ if its weighted sum is $0$?"
           }
         },
         {
@@ -925,9 +915,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$-8$ is $2 \\cdot 3 + 3 \\cdot (-5) + 1$.",
-            "misconception": "You may have forgotten ReLU in the hidden layer.",
-            "hint": "What does ReLU make of $-5$?"
+            "explanation": "Without ReLU in the hidden layer, you get $2 \\cdot 3 + 3 \\cdot (-5) + 1 = -8$.",
+            "hint": "What is $\\max(0, -5)$?"
           }
         },
         {
@@ -937,16 +926,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ is $2 \\cdot 3$.",
-            "misconception": "You may have forgotten the bias of the output.",
-            "hint": "What is added at the end?"
+            "explanation": "$6$ is $2 \\cdot 3$, without the bias of the output neuron.",
+            "hint": "What does the output neuron add at the end?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the output.",
-        "misconception": "With zeros only the biases are left.",
-        "hint": "First the hidden layer: only biases, then ReLU. Then the output with its own weights and bias."
+        "explanation": "This is not the output of the network.",
+        "hint": "Calculate $h_1$ and $h_2$ first. Only their biases are left there."
       },
       "check": {
         "kind": "numeric",
@@ -1016,15 +1003,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The hidden layer gets $3$ and $-5$. ReLU makes $[3, 0]$ of it. The output is $2 \\cdot 3 + 3 \\cdot 0 + 1 = 7$."
+      "whyCorrect": "In the hidden layer, only the biases $3$ and $-5$ are left. ReLU replaces the $-5$ by $0$, so $h = [3, 0]$. The output is $2 \\cdot 3 + 3 \\cdot 0 + 1 = 7$."
     },
     {
       "id": "step.shape",
       "type": "mcq",
-      "prompt": "Another network has $4$ inputs and a hidden layer with $3$ neurons. What is the shape of the weight table $W$, if you work out $Wx$?",
+      "prompt": "Another network has $4$ inputs and a hidden layer with $3$ neurons. This layer calculates $Wx$. What is the shape of the weight matrix $W$?",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A list x with four numbers: 1, 0, 2, 5.",
+        "altText": "The input vector x, a column with the four entries 1, 0, 2 and 5.",
         "interactive": false,
         "matrices": [
           {
@@ -1057,9 +1044,8 @@
           "label": "$4$ rows and $3$ columns",
           "correct": false,
           "feedback": {
-            "explanation": "Then each row would have $3$ entries. But the input has $4$.",
-            "misconception": "You may have named the inputs first.",
-            "hint": "Each neuron has one row. How long is a row?"
+            "explanation": "In this matrix, each row has only $3$ weights. But a neuron needs one for each of the $4$ inputs.",
+            "hint": "Does a row of $W$ belong to a neuron or to an input?"
           }
         },
         {
@@ -1067,9 +1053,8 @@
           "label": "$4$ rows and $4$ columns",
           "correct": false,
           "feedback": {
-            "explanation": "That would be $4$ neurons.",
-            "misconception": "You may have thought that a weight table is always square.",
-            "hint": "How many rows are there?"
+            "explanation": "A matrix with $4$ rows belongs to a layer with $4$ neurons.",
+            "hint": "How many neurons does this hidden layer have?"
           }
         },
         {
@@ -1077,8 +1062,7 @@
           "label": "$3$ rows and $1$ column",
           "correct": false,
           "feedback": {
-            "explanation": "Then each neuron would have only one weight.",
-            "misconception": "You may have thought of the result, the hidden layer.",
+            "explanation": "This is the shape of the result $Wx$, with one number for each neuron.",
             "hint": "How many weights does each neuron need?"
           }
         }
@@ -1087,15 +1071,15 @@
         "kind": "conceptual",
         "rationale": "The shape is read from the number of neurons and inputs. Nothing is calculated."
       },
-      "whyCorrect": "There is one row for each of the $3$ neurons, and one column for each of the $4$ inputs. So $W$ is $3 \\times 4$, and $Wx$ has $3$ entries."
+      "whyCorrect": "$W$ has a row for each of the $3$ neurons and a column for each of the $4$ inputs. So its shape is $3 \\times 4$, and $Wx$ has $3$ entries."
     },
     {
       "id": "step.large",
       "type": "story",
-      "prompt": "The same, only larger",
+      "prompt": "Larger networks",
       "visual": {
         "kind": "matrix-grid",
-        "altText": "A matrix with 5 rows and 6 columns, filled with small numbers. Real tables have thousands of rows and columns.",
+        "altText": "A weight matrix W with 5 rows and 6 columns, filled with small whole numbers.",
         "interactive": false,
         "matrices": [
           {
@@ -1146,8 +1130,8 @@
         ]
       },
       "body": [
-        "Real layers have thousands of neurons, and a network has many layers. But most of the work is what you did: rows meet the input, add the bias, bend.",
-        "Chips for AI are built to do exactly these multiplications very fast."
+        "Real networks have many layers, with thousands of neurons in each one. But most of the work is what you did here: multiply by a weight matrix, add the biases, and use an activation function. Papers call a network of such layers a multilayer perceptron, or MLP. Every neuron gets every input, so the layers are fully connected.",
+        "Chips for AI are built to do these multiplications very fast."
       ]
     }
   ]

@@ -2,7 +2,9 @@ import { flush } from 'solid-js';
 import { render } from '@solidjs/web';
 import { afterEach, expect, test } from 'vitest';
 import type { Expr, VisualSpec } from '../../src/contracts/curriculum.ts';
+import { RichText } from '../../src/components/RichText.tsx';
 import { Picture } from '../../src/components/visuals/Picture.tsx';
+import { describe, formulasOf } from '../../src/services/visuals.ts';
 
 let dispose = () => {};
 afterEach(() => {
@@ -30,14 +32,22 @@ const PICTURES: [VisualSpec, string, string][] = [
   [{ ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: square }] }, 'x: more', 'At x equals 0.5 the height is 0.25'],
   [{ ...base, kind: 'derivative-tangent', ...axes, variable: 'x', at: 1, expression: square }, 'x: more', 'At x equals 1.5 the slope is 3'],
   [{ ...base, kind: 'gradient-descent', x: axes.x, variable: 'x', start: 4, learningRate: 0.25, steps: 3, expression: square }, 'Moves made: more', 'After 1 move: x equals 2, height 4'],
-  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }] }, 'Input: more', '3 goes in, and 5 comes out'],
-  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }, { label: '$f$', expression: square }] }, 'Input: less', '1 goes in, then 3, and 9 comes out'],
+  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }] }, 'Input: more', 'Input 3, output 5'],
+  [{ ...base, kind: 'function-machine', variable: 'x', input: 2, machines: [{ label: '$g$', expression: { op: 'add', args: [x, two] } }, { label: '$f$', expression: square }] }, 'Input: less', 'Input 1, then 3, output 9'],
   [{ ...base, kind: 'matrix-grid', matrices: [{ label: '$W$', rows: [[1, 2], [3, -4]] }], selected: { row: 2 } }, 'Column: more', 'Row 2, column 2: negative 4'],
   [{ ...base, kind: 'matrix-grid', matrices: [{ label: '$v$', rows: [[5, 6, 7]] }] }, 'Place: more', 'Place 2: 6'],
+  [{ ...base, kind: 'matrix-grid', matrices: [{ label: '', rows: [[1, 2], [3, 4]], rowNames: ['shop 1', 'shop 2'], columnNames: ['day 1', 'day 2'] }] }, 'Column: more', 'shop 1, day 2: 2'],
+  [{ ...base, kind: 'matrix-grid', matrices: [{ label: '', rows: [[3, 70]], columnNames: ['rooms', 'floor'] }] }, 'Place: more', 'floor: 70'],
   [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$W$', rows: [[1, 2], [3, -4]] }, { label: '$x$', rows: [[5], [6]] }] }, 'Row: more', '3 times 5 plus negative 4 times 6 equals negative 9'],
   [{ ...base, kind: 'matrix-grid', product: true, matrices: [{ label: '$A$', rows: [[1, 2]] }, { label: '$B$', rows: [[5, 0], [6, 1]] }] }, 'Column: more', '1 times 0 plus 2 times 1 equals 2'],
   [{ ...base, kind: 'probability-chart', outcomes: [{ label: 'rain', probability: 0.3 }, { label: 'sun', probability: 0.625 }] }, 'Outcome: more', 'sun: 0.625'],
 ];
+
+test('a line that the learner turns says two heights, because one would not tell that it turns', () => {
+  const line: Expr = { op: 'add', args: [{ op: 'mul', args: [{ op: 'var', name: 'w' }, x] }, { op: 'var', name: 'b' }] };
+  const graph: VisualSpec = { ...base, kind: 'function-graph', ...axes, variable: 'x', functions: [{ label: 'f', expression: line }] };
+  expect(describe(graph, { w: 3, b: -1 })).toBe('At $x = 0$ the height is $−1$, and at $x = 1$ it is $2$');
+});
 
 /** What a screen reader says. */
 const spokenText = (element: Element) => {
@@ -135,7 +145,7 @@ test('the mini transformer shows its tables, says which numbers are rounded, and
   const tables = [...document.querySelectorAll('[data-testid=mini-table]')];
   expect(tables.map(table => table.textContent.includes('rounded'))).toEqual([false, false, true]);
   expect(tables[1]!.textContent).toContain('−∞');
-  expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“calls”, “Mia”: e cubed over e cubed plus .* is about 0.95$/);
+  expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“calls”, “Mia”: e cubed over open bracket e cubed plus .* close bracket is about 0.95$/);
   document.querySelector<HTMLElement>('[aria-label="Row: more"]')!.click();
   flush();
   expect(spokenText(document.querySelector('[role=status]')!)).toMatch(/^“Tom”, “Mia”: .* is about 0.11$/);
@@ -151,11 +161,11 @@ test('the row that asks is marked in the queries, and the token that is asked in
 test('the learner can give the mini transformer another text', () => {
   const visual = { ...base, kind: 'mini-transformer', texts: [['Mia', 'calls'], ['Mia', 'calls', 'Tom']], tables: ['next'] } as const;
   dispose = render(() => <Picture visual={visual} />, document.body);
-  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The largest chance: “Tom”, about 0.85');
+  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The highest probability: “Tom”, about 0.85');
   document.querySelector<HTMLElement>('[aria-label="Text: more"]')!.click();
   flush();
   expect(document.querySelector('[data-testid=mini-text]')!.textContent).toBe('“Mia calls Tom”');
-  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The largest chance: “.”, about 0.84');
+  expect(spokenText(document.querySelector('[role=status]')!)).toBe('The highest probability: “.”, about 0.84');
 });
 
 test('a network shows its neurons and each weight, and a graph shows the examples', () => {
@@ -187,4 +197,27 @@ test('a graph numbers the first line below zero, also when it is close to the ze
   const zero = written.find(([text]) => text === '0');
   // The digits are less than 10 pixels high.
   expect(below![1] - zero![1]).toBeGreaterThan(12);
+});
+
+test('a new word is marked as the word that is defined here', () => {
+  dispose = render(() => <RichText text="The letter $x$ is a **variable**. It stands for a number." />, document.body);
+  flush();
+  expect(document.querySelector('dfn')!.textContent).toBe('variable');
+  expect(document.body.textContent).not.toContain('*');
+});
+
+test('words with a hyphen keep their text', () => {
+  dispose = render(() => <RichText text="The **z-score** of a number on the x-axis is not a one-way street." />, document.body);
+  flush();
+  expect(document.querySelector('dfn')!.textContent).toBe('z-score');
+  expect(document.body.textContent).toBe('The z-score of a number on the x-axis is not a one-way street.');
+});
+
+test('a formula that a phone breaks into lines is one formula, and two formulas stay two', () => {
+  const lines = (...all: [string, ...string[]]) => formulasOf(all.map(latex => ({ latex })) as unknown as Parameters<typeof formulasOf>[0]).map(group => group.length);
+  expect(lines('L = \\sum_{(x, y) \\in \\mathcal{Z}}', '\\log \\left( p_{i=1} \\right)')).toEqual([2]);
+  expect(lines('\\theta_t \\leftarrow \\theta_{t-1}', '- \\alpha \\cdot \\hat{m}_t')).toEqual([2]);
+  expect(lines('h = W_0 x + \\Delta W x', '= W_0 x + BAx')).toEqual([2]);
+  expect(lines('m_t \\leftarrow g_t', '\\theta_t {\\leftarrow} \\theta_{t-1}')).toEqual([1, 1]);
+  expect(lines('2 + 3 = 5', 'm = \\frac{a + b}{2}')).toEqual([1, 1]);
 });

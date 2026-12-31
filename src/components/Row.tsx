@@ -6,7 +6,7 @@ import { Icon, type IconName } from './Icon.tsx';
 export function Row(props: { readonly href: string; readonly name: string; readonly icon?: IconName; readonly sign?: JSX.Element; readonly children?: JSX.Element }) {
   return (
     <li>
-      <a href={props.href} class="flex min-h-16 items-center gap-4 py-2.5">
+      <a href={props.href} class="list-row flex min-h-16 items-center gap-4 py-2.5">
         <Show when={props.icon} fallback={props.sign}>
           {icon => (
             <span class="text-primary">

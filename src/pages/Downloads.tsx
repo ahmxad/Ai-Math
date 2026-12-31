@@ -46,13 +46,13 @@ export function Downloads() {
             Remove download
           </button>
         </Show>
-        <p class="mt-4 text-base text-muted">The app uses {inWords(used())} of storage on this device.{now().phase === 'idle' ? ` With the download, it uses ${inWords(used() + now().room)}.` : ''}</p>
+        <p class="mt-4 text-base text-muted">The app uses {inWords(used())} of storage on this device.{now().phase === 'idle' ? ` Unpacked, the download needs ${inWords(now().room)} more.` : ''}</p>
         <ul class="mt-6 divide-y divide-line border-y border-line">
           <For each={units}>
             {({ unit, lessons: own }, index) => {
               const isFull = () => storedOf(own) === own.length;
               return (
-                <li class="flex min-h-16 items-center gap-4 py-2">
+                <li class="list-row flex min-h-16 items-center gap-4 py-2">
                   <LevelSign unitId={unit.id} index={index()} isOn={isFull()} />
                   <span class="flex-1 leading-snug">
                     {unit.metadata.title}

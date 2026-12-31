@@ -3,8 +3,8 @@
   "unitId": "unit.papers",
   "nodeId": "node.under-the-e",
   "metadata": {
-    "title": "What stands under the E",
-    "summary": "Who is drawn, from where, and in which order.",
+    "title": "Expected values in papers",
+    "summary": "Below the sign for the expected value, papers write what is sampled, and from where.",
     "estimatedMinutes": 8
   },
   "prerequisiteLessonIds": [
@@ -13,15 +13,19 @@
   "objectives": [
     {
       "id": "objective.under-the-e-1",
-      "statement": "Say what is drawn below an $\\mathbb{E}$"
+      "statement": "Read below an $\\mathbb{E}$ what is sampled, and from where"
     },
     {
       "id": "objective.under-the-e-2",
-      "statement": "Work out an expected value over a small data set"
+      "statement": "Calculate an expected value over a small data set"
     },
     {
       "id": "objective.under-the-e-3",
-      "statement": "Say how a program guesses an expected value"
+      "statement": "Explain how a program estimates an expected value"
+    },
+    {
+      "id": "objective.under-the-e-4",
+      "statement": "Read an integral as a sum of values, each multiplied by its probability"
     }
   ],
   "introducesSymbolId": null,
@@ -48,11 +52,14 @@
     "symbol.x",
     "symbol.y"
   ],
+  "namesSymbolIds": [
+    "symbol.integral"
+  ],
   "aiApplications": [
     {
-      "title": "The goal of a whole paper",
-      "explanation": "The goal of training mostly stands in one line with an E: the mean loss over all data.",
-      "example": "$\\mathbb{E}_{x \\sim \\mathcal{D}}[L(x, \\theta)]$ in the paper is a mean over some examples in the program, for each move."
+      "title": "The goal of training",
+      "explanation": "Many papers write the goal of training in one line with an $\\mathbb{E}$: the expected loss over all data should become small.",
+      "example": "The paper writes $\\mathbb{E}_{x \\sim \\mathcal{D}}[L(x, \\theta)]$. For each update, the program calculates the mean loss of one batch."
     }
   ],
   "bookSectionIds": [
@@ -62,10 +69,10 @@
     {
       "id": "step.recall",
       "type": "story",
-      "prompt": "The mean in the long run",
+      "prompt": "Below the $\\mathbb{E}$",
       "visual": {
         "kind": "probability-chart",
-        "altText": "A chart of three outcomes. 1: 0.5, 2: 0.25, 4: 0.25.",
+        "altText": "Three bars. 1: 0.5. 2: 0.25. 4: 0.25.",
         "interactive": true,
         "outcomes": [
           {
@@ -83,18 +90,18 @@
         ]
       },
       "body": [
-        "Draw one of these numbers, again and again. The mean of what you draw gets close to $1 \\cdot 0.5 + 2 \\cdot 0.25 + 4 \\cdot 0.25 = 2$.",
-        "This is the expected value. Below the E stands what is drawn, and from where."
+        "If you sample one of these numbers many times, the mean usually comes close to $1 \\cdot 0.5 + 2 \\cdot 0.25 + 4 \\cdot 0.25 = 2$, the expected value.",
+        "Below the $\\mathbb{E}$, papers write what is sampled, and from where. Here $x$ is sampled from the distribution $p$."
       ],
       "latex": "\\mathbb{E}_{x \\sim p}[x] = 2"
     },
     {
       "id": "step.pairs",
       "type": "story",
-      "prompt": "Drawing from data",
+      "prompt": "Sampling from data",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the expected value, where the pair x, y is drawn from curly D, of y minus x.",
+        "altText": "The formula: the expected value, where the pair x, y is sampled from curly D, of y minus x.",
         "interactive": false,
         "lines": [
           {
@@ -109,17 +116,17 @@
         ]
       },
       "body": [
-        "In papers, things are often drawn from the data. Then each pair has the same chance.",
-        "Read it aloud: the expected value, where the pair x, y is drawn from D, of y minus x. In short: the mean of $y - x$ over the data."
+        "In papers, examples are often sampled from a data set $\\mathcal{D}$, where each one has the same probability. Here each example is a pair $(x, y)$, so the expected value is the mean of $y - x$ over all pairs.",
+        "Read it aloud: the expected value of y minus x, where the pair x, y is sampled from D."
       ]
     },
     {
       "id": "step.data-mean",
       "type": "fill-number",
-      "prompt": "$\\mathcal{D} = \\{(3, 8), (1, 2), (5, 11)\\}$, and each pair has the same chance. What is the expected value?",
+      "prompt": "Let $\\mathcal{D} = \\{(3, 8), (1, 2), (5, 11)\\}$, where each pair has the same probability. What is the expected value in the picture?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the expected value, where the pair x, y is drawn from curly D, of y minus x.",
+        "altText": "The formula: the expected value, where the pair x, y is sampled from curly D, of y minus x.",
         "interactive": false,
         "lines": [
           {
@@ -140,9 +147,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$12$ is the sum.",
-            "misconception": "You may have forgotten that each pair has the chance $\\frac{1}{3}$.",
-            "hint": "How many pairs are there?"
+            "explanation": "$12$ is the sum $5 + 1 + 6$.",
+            "hint": "How many pairs are in $\\mathcal{D}$?"
           }
         },
         {
@@ -152,9 +158,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$7$ is the mean of all $y$.",
-            "misconception": "You may have forgotten to subtract $x$.",
-            "hint": "What stands in the square brackets?"
+            "explanation": "$7$ is the mean of $8$, $2$ and $11$, the values of $y$ alone.",
+            "hint": "What do the square brackets hold?"
           }
         },
         {
@@ -164,16 +169,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$6$ belongs to the last pair.",
-            "misconception": "You may have taken the largest one.",
-            "hint": "What do the other two pairs give?"
+            "explanation": "$6$ is $11 - 5$, from the last pair alone.",
+            "hint": "What is $y - x$ for the other two pairs?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the expected value.",
-        "misconception": "You may have left out a pair.",
-        "hint": "Work out $y - x$ for each pair. Then take the mean."
+        "explanation": "This is not the mean of $y - x$.",
+        "hint": "Calculate $y - x$ for each pair first."
       },
       "check": {
         "kind": "numeric",
@@ -235,15 +238,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "The pairs give $5$, $1$ and $6$. $12$ divided by $3$ is $4$."
+      "whyCorrect": "For the three pairs, $y - x$ is $5$, $1$ and $6$. The sum is $12$, and $\\frac{12}{3} = 4$."
     },
     {
       "id": "step.order",
       "type": "story",
-      "prompt": "One after the other",
+      "prompt": "One sample after the other",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the expected value, where x is drawn from curly D, y is drawn from p of y given x, of r.",
+        "altText": "The formula: the expected value, where x is sampled from curly D, y is sampled from p of y given x, of r.",
         "interactive": false,
         "lines": [
           {
@@ -253,22 +256,22 @@
         "letters": [
           {
             "latex": "r",
-            "meaning": "a score for the pair $x$ and $y$"
+            "meaning": "how good the answer $y$ is"
           }
         ]
       },
       "body": [
-        "A comma below the E separates two draws. Read them from left to right.",
-        "First a question $x$ is drawn from the data. Then an answer $y$ is drawn from $p(y \\mid x)$, so it depends on the question. The score of both goes into the mean."
+        "A comma below the $\\mathbb{E}$ separates two samples. First, a question $x$ is sampled from the data. Then an answer $y$ is sampled from $p(y \\mid x)$, so it depends on the question.",
+        "If you sample many such pairs, the mean of $r$ usually comes close to the expected value."
       ]
     },
     {
       "id": "step.average",
       "type": "mcq",
-      "prompt": "$\\mathcal{D}$ is a set of questions, and $p(y \\mid x)$ is a chatbot. Over what is the mean taken here?",
+      "prompt": "$\\mathcal{D}$ is a set of questions, and a chatbot samples its answers from $p(y \\mid x)$. Over what is the mean taken here?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the expected value, where x is drawn from curly D, y is drawn from p of y given x, of r.",
+        "altText": "The formula: the expected value, where x is sampled from curly D, y is sampled from p of y given x, of r.",
         "interactive": false,
         "lines": [
           {
@@ -279,37 +282,34 @@
       "choices": [
         {
           "id": "fixed",
-          "label": "Over all questions, each with the right answer from the data",
+          "label": "Over all questions, each with its target answer from the data",
           "correct": false,
           "feedback": {
-            "explanation": "$y$ is not drawn from $\\mathcal{D}$.",
-            "misconception": "You may have thought of pairs.",
-            "hint": "What stands behind the second wave?"
+            "explanation": "Only $x$ is sampled from the data. $y$ comes from somewhere else.",
+            "hint": "What is on the right of the second wave?"
           }
         },
         {
           "id": "right",
-          "label": "Over questions from the data, with answers that the chatbot gives",
+          "label": "Over questions from the data, each with an answer from the chatbot",
           "correct": true
         },
         {
           "id": "one",
-          "label": "Over many answers that the chatbot gives to one single question",
+          "label": "Over many answers from the chatbot to one single question",
           "correct": false,
           "feedback": {
-            "explanation": "The question is drawn too.",
-            "misconception": "You may have overlooked the first part.",
-            "hint": "What stands behind the first wave?"
+            "explanation": "The question $x$ is sampled too, so it is not always the same.",
+            "hint": "What is on the right of the first wave?"
           }
         },
         {
           "id": "models",
-          "label": "Over many chatbots",
+          "label": "Over many chatbots, each with its own answer to the question",
           "correct": false,
           "feedback": {
-            "explanation": "There is only one $p$.",
-            "misconception": "You may have looked for something that is not there.",
-            "hint": "Which two letters are drawn?"
+            "explanation": "There is only one distribution $p$, so there is only one chatbot.",
+            "hint": "Which two letters are sampled?"
           }
         }
       ],
@@ -317,41 +317,57 @@
         "kind": "conceptual",
         "rationale": "The question asks what is drawn. Nothing is calculated."
       },
-      "whyCorrect": "$x$ comes from the data, and $y$ comes from the chatbot. So the mean changes when the chatbot changes."
+      "whyCorrect": "$x$ is sampled from the data, and $y$ from the chatbot. So if training changes the answers of the chatbot, this mean can change too."
     },
     {
       "id": "step.short",
       "type": "story",
-      "prompt": "Only a letter below",
+      "prompt": "Only a letter below the $\\mathbb{E}$",
       "visual": {
         "kind": "equation",
         "altText": "The formula: the expected value over t, of t squared.",
         "interactive": false,
         "lines": [
           {
-            "latex": "\\mathbb{E}_t[t^2]"
+            "latex": "\\mathbb{E}_{t}[t^2]"
           }
         ]
       },
       "body": [
-        "Sometimes only a letter stands there, or nothing at all. Then the text says from where it is drawn: “$t$ is drawn evenly from $1$ to $4$”.",
-        "Evenly means: each one has the same chance. So look for the sentence that belongs to the letter."
+        "Sometimes there is only a letter below the $\\mathbb{E}$, or nothing. Then the text says where it is sampled from, such as “$t$ is sampled uniformly from $\\{1, 2, 3, 4\\}$”.",
+        "So $t$ has a uniform distribution, and each number has the probability $\\frac{1}{4}$. The expected value of $t^2$ is $\\frac{1 + 4 + 9 + 16}{4} = 7.5$."
       ]
     },
     {
       "id": "step.even",
       "type": "fill-number",
-      "prompt": "$t$ is drawn evenly from $1$, $2$, $3$, $4$ and $5$. What is $\\mathbb{E}_t[t^2]$?",
+      "prompt": "$t$ is sampled uniformly from $\\{1, 2, 3, 4, 5\\}$. What is $\\mathbb{E}_{t}[t^2]$?",
       "visual": {
-        "kind": "number-line",
-        "altText": "A number line from 0 to 20, with a number at every second step. There are no dots.",
+        "kind": "probability-chart",
+        "altText": "Five bars of the same length, one for each number from 1 to 5. Each probability is 0.2.",
         "interactive": false,
-        "range": {
-          "min": 0,
-          "max": 20
-        },
-        "tick": 2,
-        "marks": []
+        "outcomes": [
+          {
+            "label": "1",
+            "probability": 0.2
+          },
+          {
+            "label": "2",
+            "probability": 0.2
+          },
+          {
+            "label": "3",
+            "probability": 0.2
+          },
+          {
+            "label": "4",
+            "probability": 0.2
+          },
+          {
+            "label": "5",
+            "probability": 0.2
+          }
+        ]
       },
       "answer": {
         "op": "rat",
@@ -367,8 +383,7 @@
           },
           "feedback": {
             "explanation": "$55$ is the sum of the five squares.",
-            "misconception": "You may have forgotten the chances.",
-            "hint": "Which chance does each $t$ have?"
+            "hint": "What is the probability of each $t$?"
           }
         },
         {
@@ -378,9 +393,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$9$ is the square of the mean.",
-            "misconception": "You may have squared at the end.",
-            "hint": "What stands in the brackets: $t$ or $t^2$?"
+            "explanation": "$9$ is $3^2$, the square of the mean.",
+            "hint": "What do the brackets hold, $t$ or $t^2$?"
           }
         },
         {
@@ -390,16 +404,14 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$3$ is the mean of $t$.",
-            "misconception": "You may have overlooked the square.",
-            "hint": "What stands in the brackets?"
+            "explanation": "$3$ is $\\mathbb{E}_{t}[t]$, the mean without the squares.",
+            "hint": "What do you do with each $t$ before you take the mean?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the expected value.",
-        "misconception": "Each of the five squares counts one fifth.",
-        "hint": "Square first. Then take the mean."
+        "explanation": "This is not the mean of the squares.",
+        "hint": "Calculate the square of each $t$ first."
       },
       "check": {
         "kind": "numeric",
@@ -487,15 +499,92 @@
           "den": 1
         }
       },
-      "whyCorrect": "$1 + 4 + 9 + 16 + 25$ is $55$, and one fifth of it is $11$."
+      "whyCorrect": "The squares are $1$, $4$, $9$, $16$ and $25$, and their sum is $55$. Each has the probability $\\frac{1}{5}$, so the expected value is $\\frac{55}{5} = 11$."
+    },
+    {
+      "id": "step.integral",
+      "type": "story",
+      "prompt": "Any number on a line",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where x is sampled from p, of f of x equals the integral of p of x times f of x, d x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{x \\sim p}[f(x)] ="
+          },
+          {
+            "latex": "\\int p(x) \\cdot f(x) \\, dx"
+          }
+        ]
+      },
+      "body": [
+        "Suppose $x$ can be any number on a line, as in the normal distribution. Then papers write the expected value with the sign $\\int$, as an **integral**.",
+        "Read it like a sum. Cut the area under the curve of $p$ into very thin strips. The probability of a strip is its height $p(x)$ times its small width $dx$. Multiply it by $f(x)$, and add up all strips.",
+        "Read it aloud: the integral of p of x times f of x, d x. This course does not calculate integrals."
+      ]
+    },
+    {
+      "id": "step.read-integral",
+      "type": "mcq",
+      "prompt": "In a paper, $p$ is a distribution. What is this integral?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the integral of p of x times x squared, d x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\int p(x) \\cdot x^2 \\, dx"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "largest",
+          "label": "The largest value of $x^2$",
+          "correct": false,
+          "feedback": {
+            "explanation": "This integral does not choose one value. It adds up all of them, each multiplied by a probability.",
+            "hint": "Which sign do you know for the largest value?"
+          }
+        },
+        {
+          "id": "square",
+          "label": "The square of the expected value of $x$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here each single $x$ is squared, and only then everything is added up.",
+            "hint": "By what is each $p(x)$ multiplied?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The expected value of $x^2$",
+          "correct": true
+        },
+        {
+          "id": "chance",
+          "label": "The probability of $x^2$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The probabilities come only from $p(x)$ and $dx$. Each of them is multiplied by a value.",
+            "hint": "What do you get if you multiply values by their probabilities and add?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what an integral means. Nothing is calculated."
+      },
+      "whyCorrect": "Each $x^2$ is multiplied by the probability of its thin strip, and everything is added up. This is $\\mathbb{E}_{x \\sim p}[x^2]$."
     },
     {
       "id": "step.guess",
       "type": "story",
-      "prompt": "How a program does it",
+      "prompt": "Estimating with a batch",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the expected value, where x is drawn from p, of f of x is about 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
+        "altText": "The formula: the expected value, where x is sampled from p, of f of x is about 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
         "interactive": false,
         "lines": [
           {
@@ -507,14 +596,14 @@
         ]
       },
       "body": [
-        "Nobody can go through all possible pictures or texts. So a program draws $n$ examples and takes their mean.",
-        "This is a guess for the expected value. In a paper you see the E, and in the program a mean over a batch."
+        "Nobody can go through all possible photos or texts. So a program samples $n$ examples from $p$ and takes the mean of $f(x)$. This mean is an estimate of the expected value.",
+        "So where a paper has an $\\mathbb{E}$, the program usually has the mean over a batch."
       ]
     },
     {
       "id": "step.batch",
       "type": "fill-number",
-      "prompt": "A program draws four examples from $p$. $f$ gives $2$, $3$, $6$ and $17$ for them. What is its guess for $\\mathbb{E}_{x \\sim p}[f(x)]$?",
+      "prompt": "A program samples four examples from $p$. For them, $f(x)$ is $2$, $3$, $6$ and $17$. What is its estimate of $\\mathbb{E}_{x \\sim p}[f(x)]$?",
       "visual": {
         "kind": "equation",
         "altText": "The formula: 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
@@ -530,6 +619,7 @@
         "num": 7,
         "den": 1
       },
+      "notation": "decimal",
       "mistakes": [
         {
           "value": {
@@ -538,9 +628,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$28$ is the sum.",
-            "misconception": "You may have forgotten the fraction in front.",
-            "hint": "What is $n$?"
+            "explanation": "$28$ is the sum of the four numbers.",
+            "hint": "What is $n$ here?"
           }
         },
         {
@@ -550,9 +639,8 @@
             "den": 1
           },
           "feedback": {
-            "explanation": "$17$ is the largest value.",
-            "misconception": "You may have mixed up mean and maximum.",
-            "hint": "What does the formula do with all four numbers?"
+            "explanation": "$17$ is only the largest of the four numbers.",
+            "hint": "Which numbers does the formula add?"
           }
         },
         {
@@ -562,16 +650,14 @@
             "den": 2
           },
           "feedback": {
-            "explanation": "That is the middle of the sorted numbers.",
-            "misconception": "You may have looked for the middle.",
-            "hint": "What does the formula do with all four numbers?"
+            "explanation": "$4.5$ is halfway between $3$ and $6$, the two numbers in the middle.",
+            "hint": "Do the numbers $2$ and $17$ count too?"
           }
         }
       ],
       "fallbackFeedback": {
-        "explanation": "That is not the guess.",
-        "misconception": "You may have left out one of the numbers.",
-        "hint": "Add the four numbers. Divide by $4$."
+        "explanation": "This is not the mean of the four numbers.",
+        "hint": "Calculate their sum first. What is $n$?"
       },
       "check": {
         "kind": "numeric",
@@ -614,15 +700,15 @@
           "den": 1
         }
       },
-      "whyCorrect": "$28$ divided by $4$ is $7$."
+      "whyCorrect": "The sum is $2 + 3 + 6 + 17 = 28$, and $n$ is $4$. So the estimate is $\\frac{28}{4} = 7$."
     },
     {
       "id": "step.better",
       "type": "mcq",
-      "prompt": "Another batch of four examples gives $9$ and not $7$. What should you think?",
+      "prompt": "Another batch of four examples gives the estimate $9$ instead of $7$. What does this tell you?",
       "visual": {
         "kind": "equation",
-        "altText": "The formula: the expected value, where x is drawn from p, of f of x is about 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
+        "altText": "The formula: the expected value, where x is sampled from p, of f of x is about 1 over n the sum from i equals 1 to n of f of, open bracket, x number i, close bracket.",
         "interactive": false,
         "lines": [
           {
@@ -636,37 +722,34 @@
       "choices": [
         {
           "id": "wrong",
-          "label": "One of the two calculations is wrong.",
+          "label": "One of the two calculations must be wrong.",
           "correct": false,
           "feedback": {
-            "explanation": "Both can be right. The examples were different ones.",
-            "misconception": "You may have thought that a mean is always the same.",
-            "hint": "What was drawn anew?"
+            "explanation": "Both can be right, because the batches hold different examples.",
+            "hint": "What was sampled again?"
           }
         },
         {
           "id": "changed",
-          "label": "The expected value has changed between the first batch and the second.",
+          "label": "The expected value has changed since the first batch.",
           "correct": false,
           "feedback": {
-            "explanation": "$p$ and $f$ are the same as before.",
-            "misconception": "You may have mixed up the guess and the true value.",
-            "hint": "Which of the two depends on the batch?"
+            "explanation": "$p$ and $f$ are the same as before, and so is the expected value.",
+            "hint": "Which side of $\\approx$ depends on the batch?"
           }
         },
         {
           "id": "last",
-          "label": "The newer one is the better one.",
+          "label": "The new estimate is better than the first one.",
           "correct": false,
           "feedback": {
-            "explanation": "Both batches have the same size.",
-            "misconception": "You may have thought that later means better.",
-            "hint": "What would make a guess more exact?"
+            "explanation": "Both batches have four examples, so the new one has no advantage.",
+            "hint": "What usually makes an estimate more exact?"
           }
         },
         {
           "id": "right",
-          "label": "Both are guesses, and more examples would bring them closer together.",
+          "label": "Both are estimates. With larger batches, they usually vary less.",
           "correct": true
         }
       ],
@@ -674,7 +757,7 @@
         "kind": "conceptual",
         "rationale": "The question asks about guesses and true values. Nothing is calculated."
       },
-      "whyCorrect": "Each batch is a new draw. With larger batches, the guesses usually lie closer together."
+      "whyCorrect": "Each batch is a new sample, so its mean is a little different. The more examples a batch has, the less its mean usually varies."
     }
   ]
 }

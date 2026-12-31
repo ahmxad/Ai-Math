@@ -27,7 +27,7 @@ export function Goals() {
   return (
     <>
       <Title page="Goal" />
-      <div class="columns-two">
+      <div class={{ 'columns-two': goal() !== undefined }}>
         <div>
           <Show when={goal()}>
             <Stage
@@ -77,11 +77,11 @@ export function Goals() {
             )}
           </Show>
         </div>
-        <fieldset class="mt-6 grid grid-cols-1 content-start gap-3">
+        <fieldset class={['mt-6 grid grid-cols-1 content-start gap-3', { 'md:grid-cols-2': !goal() }]}>
           <legend class={goal() ? 'mb-3 text-xl' : 'sr-only'}>{goal() ? 'Change goal' : 'Papers'}</legend>
           <For each={[...map.goals, null]}>
             {option => (
-              <label class="choice">
+              <label class="choice list-row">
                 <input
                   type="radio"
                   class="choice-dot"
@@ -95,7 +95,7 @@ export function Goals() {
                   {option?.title ?? 'Finish the whole course'}
                   <span class="block text-base text-muted">
                     {option ? `${option.paper}, ` : ''}
-                    {left(pathOf(option ?? undefined)) === 0 ? 'finished' : `${many(left(pathOf(option ?? undefined)))} left`}
+                    <span class="min-[17rem]:whitespace-nowrap">{left(pathOf(option ?? undefined)) === 0 ? 'finished' : `${many(left(pathOf(option ?? undefined)))} left`}</span>
                   </span>
                 </span>
               </label>

@@ -15,7 +15,7 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 |---|---|
 | write a component | `node_modules/solid-js/CHEATSHEET.md` and [docs/solid-2-migration.md](docs/solid-2-migration.md) |
 | fix a Solid diagnostic | `node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md` |
-| write or change content | [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
+| write or change content | [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md), [docs/WORDS.md](docs/WORDS.md), [docs/PICTURES.md](docs/PICTURES.md), [src/content/README.md](src/content/README.md) |
 | write an answer key | [docs/MATH-VERIFICATION.md](docs/MATH-VERIFICATION.md) |
 | state a general theorem | [docs/FORMAL-VERIFICATION.md](docs/FORMAL-VERIFICATION.md) |
 | change how something looks or where it is found | [docs/design/APP-VISION.md](docs/design/APP-VISION.md), all of it, then [docs/REDESIGN-NOTES.md](docs/REDESIGN-NOTES.md) |
@@ -24,21 +24,14 @@ Reasons for past choices: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Commands
 
-`npm run setup` prepares a checkout and is required once in every new worktree.
-Before every commit, run the checks that are relevant to the change. Before every merge into
-`main`, the full `npm run check` and `npm run test:e2e` must pass on the phone (on the
-laptop if it is not connected, see below), and `npm run verify:lean` on the laptop, because the phone
-has no Lean. What runs where is in [docs/STATE.md](docs/STATE.md).
-All scripts are in `package.json`.
+`npm run setup` prepares a checkout and is required once in every new worktree. All scripts are in `package.json`.
 
-Before a build, full check or browser test, see whether the phone answers (`ssh pixel true`). If not,
-run `adb forward tcp:8022 tcp:8022` and try once more.
-
-- Connected: run it on the phone with `npm run remote -- <command>`.
-- Not connected: tell the user once, then run it on the laptop with one Playwright worker and nothing
-  else heavy at the same time.
-- Lean always runs on the laptop.
-- Never skip a check because the phone is missing. In reports, say which machine ran each check.
+- Before every commit, run the checks that are relevant to the change. [docs/STATE.md](docs/STATE.md) names them.
+- After every push, GitHub runs everything: the full `npm run check`, Lean, and all browser tests in Chromium, Firefox and WebKit
+  (`.github/workflows/tests.yml`). `main` accepts only a commit whose job "All tests" passed, and only such a commit can be published.
+- Look at the result of every push. A red run is fixed before the next unit of work, and never explained away.
+- The phone (`ssh pixel true`, once more after `adb forward tcp:8022 tcp:8022`) is for measuring speed and for looking. It is not needed for tests.
+- On the laptop, start one heavy job at a time. In reports, say which machine ran each check.
 
 A `SessionStart` hook puts the Node.js version from `.nvmrc` on your `PATH`. If `node -v` still shows
 an older one, prefix commands with
@@ -111,7 +104,7 @@ Also:
 - No new dependency without a reason recorded in `docs/dependency-compatibility.md`. Versions
   are exact. Never use `--force` or `--legacy-peer-deps`.
 - No React, SolidStart, state-management library, UI kit or backend.
-- The design and the features are final (2026-12-27). Fix only bugs, accessibility and speed. Explorations live in `prototypes/`, which never ships and is exempt from
+- The design and the features are final (2026-12-27), except for what [docs/FINAL-STAGE.md](docs/FINAL-STAGE.md) orders. Fix only bugs, accessibility and speed. Explorations live in `prototypes/`, which never ships and is exempt from
   sections A and B, but not from C, D and E.
 - Logic and lesson data know nothing about looks. Colours, fonts, spacing and sizes come from the tokens in
   `src/styles/index.css`, also inside pictures. List every exception in `docs/REDESIGN-NOTES.md`.
@@ -163,7 +156,7 @@ course or website. State in the app that it was made with AI assistance.
 ## F. Stages
 
 The stages are in [PLAN.md](PLAN.md). There is `main` and at most one working branch, for one stage or level. After the user
-approves a stage, merge it into `main`, push `main`, and delete its branch, here and on GitHub. Merge only when all checks pass. Push the working branch after every finished step, as a backup. In stage 5 the stops are after 5B, 5C and 5E. After the report of any other stage or level, **stop and wait**: start the next one, also its
+approves a stage, merge it into `main` through a pull request with `gh`, and delete its branch, here and on GitHub. GitHub accepts the merge only when all tests passed. Push the working branch after every finished step, as a backup. The final stage is approved as a whole: work through [docs/FINAL-STAGE.md](docs/FINAL-STAGE.md) and stop at its end. After the report of any other stage or level, **stop and wait**: start the next one, also its
 branch or preparations, only when the user approves it. Inside an approved one, do not wait. Never start a level
 while the one before it fails the lesson gate: a level is finished only when every row of the gate in
 [docs/LESSON-STANDARD.md](docs/LESSON-STANDARD.md) is done for every lesson. Feedback from the user takes priority over everything.
@@ -208,7 +201,8 @@ Small, focused and working. One commit is one coherent change that is easy to re
 
 ## I. Reporting
 
-Update `docs/STATE.md` after every commit that changes the stage, the next action or a known problem.
+Update `docs/STATE.md` after every commit that changes the stage, the next action or a known problem, and keep it on one page. In the final stage,
+`docs/FINAL-PROGRESS.md` says what is done. Older history is in `docs/HISTORY.md` and `docs/archive/`.
 After each stage and level, send a short report: what works now, what was verified and with which
 result, what is still weak, and the commit hash. The report of a level has a table of the gate rows with the evidence.
 End it by asking whether to start the next one, then stop.
