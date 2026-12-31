@@ -92,6 +92,24 @@ for (const [width, height] of [[206, 390], [683, 328], [320, 256]] as const) {
   });
 }
 
+test('a message about saving scrolls away, so that it never covers a question', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  const lesson = lessons.find(found => found.id === 'lesson.now-and-next')!;
+  await openStep(page, lesson, 5);
+  // Now the disk is full.
+  await page.evaluate(() => {
+    IDBObjectStore.prototype.put = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  await playStep(page, lesson.steps[5]!, false);
+  const notice = page.getByText('Your latest progress could not be saved.');
+  await expect(notice).toBeInViewport();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(notice).not.toBeInViewport();
+});
+
 test('a ball on the number line follows the finger all the way', async ({ page }) => {
   await openLesson(page, lessons[0]!);
   const line = (await page.locator('main svg[role=img]').boundingBox())!;
