@@ -1,3 +1,5 @@
+import { openStep } from './open-step.ts';
+import { lessons, mainButton } from './play.ts';
 import { expect, test } from './test.ts';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Only Chrome can be started with larger letters.');
@@ -26,4 +28,20 @@ test('with letters twice as large, every control of an instrument can be reached
       expect(box.y + box.height, name).toBeLessThanOrEqual(844);
     }
   }
+});
+
+test('with letters twice as large, the buttons below a question fit on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  const lesson = lessons.find(found => found.id === 'lesson.three-views')!;
+  await openStep(page, lesson, 6);
+  const buttons = page.getByRole('contentinfo').getByRole('button');
+  await expect(mainButton(page)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Scroll down' })).toBeVisible();
+  for (const button of await buttons.all()) {
+    const { left, right, isCut } = await button.evaluate(own => ({ left: own.getBoundingClientRect().left, right: own.getBoundingClientRect().right, isCut: own.scrollWidth > own.clientWidth }));
+    const name = (await button.getAttribute('aria-label')) ?? (await button.textContent()) ?? '';
+    expect({ isCut, isInside: left >= 0 && right <= 360 }, name).toEqual({ isCut: false, isInside: true });
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
