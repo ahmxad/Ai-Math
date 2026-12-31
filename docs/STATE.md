@@ -6,8 +6,8 @@ Reasons: [DECISIONS.md](DECISIONS.md). Everything older, with all measurements a
 ## Now
 
 - **Online:** <https://ahmxad.github.io/Ai-Math/>, published on 2026-12-28 from `d350ea1`.
-- **In progress:** the final stage, on the branch `final-stage`. The order is [FINAL-STAGE.md](FINAL-STAGE.md). **What is done and the exact next step: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).** All lessons are written and reviewed (`check:reviews`: 0 missing). Open are
-  the last look at accessibility, and the end. The whole stage is approved: work through it without waiting. At the end open a pull request, do not merge it and do not publish.
+- **In progress:** the final stage, on the branch `final-stage`. The order is [FINAL-STAGE.md](FINAL-STAGE.md). **What is done and the exact next step: [FINAL-PROGRESS.md](FINAL-PROGRESS.md).** All lessons are written and reviewed (`check:reviews`: 0 missing). All reviews
+  are done and their findings repaired. Open is the end. The whole stage is approved: work through it without waiting. At the end open a pull request, do not merge it and do not publish.
 - Feedback of the user comes before everything else.
 
 ## Open

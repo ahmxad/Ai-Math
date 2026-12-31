@@ -475,7 +475,9 @@ The order of the user, with what was decided on the way.
 - **A summary has the units of its level as headings and links.** Before, 21 texts of the same look stood below each other.
 - **A formula read aloud says where a fraction and a power end**, but only where somebody who listens could take it for another formula: "open bracket 4 plus 1 close bracket over 2", and "open bracket, negative 3, close bracket squared". Short ones stay short.
 - **A new page gets the focus on its title**, as a new step always did. Only a new grade scrolls to the feedback, and not a choice after it.
-- **On a screen of up to 20rem in height the bars scroll away.** That is a laptop at 400 %. A phone on its side is higher and keeps them.
+- **On a screen of up to 20rem in height the bars scroll away.** That is a laptop at 400 %. A phone on its side is higher and keeps them. On a wide screen the question always stays too, so there the limit is 26rem.
+- **With letters of 150 % and more on a phone, everything stands in one column.** Below 17rem of width the words of rows and cards stand under their icon, and a wide picture scrolls by itself. Below 15rem the cards of a pair and the slider get lines of their own too.
+- **The Lab has its wide layout only from 30rem of height.** On a large phone on its side, the picture had 50 to 150 pixels.
 - **After a wrong answer the question stays only if 144 pixels are left below it.** The room that is left counts, and not a share: on the smallest phone the longest question
   takes 63 % and still leaves 159 pixels, but on a phone at 200 % many questions would leave nothing.
 - **“Less motion” gives transitions a duration of zero, and not of 0.01 ms.** With a duration above zero, every change of every property starts a transition, also of `zoom`. On a laptop, the pictures with written signs were measured during it and jumped between two sizes on every frame, only for people who had asked for no motion.

@@ -4,7 +4,7 @@ The order is [FINAL-STAGE.md](FINAL-STAGE.md). This file says what is done and w
 from these two files alone. It is updated in the same commit as the work. Branch: `final-stage`.
 
 **In progress, 2026-12-31.** All lessons are written, read by the editor and reviewed, and the sweep is finished: after six rounds `check:reviews` says 0 missing (reviews 261 to 272). The last round found 0 High and 0 Medium.
-Open: two fresh accessibility reviewers, and the end. **Next: “Next steps”.**
+All accessibility reviewers are done and their findings repaired. Open: the end. **Next: “Next steps”.**
 
 ## Parts
 
@@ -26,7 +26,7 @@ Open: two fresh accessibility reviewers, and the end. **Next: “Next steps”.*
 | J3 | A mathematician and an AI researcher | done, all serious findings fixed (`39416b7`) |
 | J4 | An editor reads one lesson of each unit in a row | done, fixed in the same commit |
 | J5 | An art director looks at pages and pictures | done: 0 High, 17 Medium, 21 Low. All Medium findings are fixed, 6 Low ones completely and 3 in part |
-| J6 | Accessibility of the new layouts, titles and descriptions | first reviewer: 0 Critical, 3 High, 9 Medium, 6 Low, repaired in `59f8d4e` and `014ace0`. Second reviewer: 2 High, 6 Medium and 4 Low, all repaired except one Low (`fc05e56`, `58001c5`, `a863669`, `dcb729e`). Third reviewer (stopped early): 1 Medium, 2 Low, all repaired (`506d32f`, `874eac5`, `9bc7de7`). **Open:** a fourth one checks the repairs that are left, a fifth one the pages outside of the lessons |
+| J6 | Accessibility of the new layouts, titles and descriptions | done. First reviewer: 0 Critical, 3 High, 9 Medium, 6 Low, repaired in `59f8d4e` and `014ace0`. Second reviewer: 2 High, 6 Medium and 4 Low, all repaired except one Low (`fc05e56`, `58001c5`, `a863669`, `dcb729e`). Third reviewer (stopped early): 1 Medium, 2 Low, all repaired (`506d32f`, `874eac5`, `9bc7de7`). Fourth reviewer, for the repairs that were left: 8 of 9 work, 5 Low, all repaired (`2e6bf11`, `2ab7fbc`, `c591808`). Fifth reviewer, for all pages outside of the lessons: 0 Critical, 0 High, 5 Medium, 8 Low, all repaired (`5800e33`, `8e1496a`, `19fbb93`, `c591808`, `816fe9e`). Nobody but the tests and the session itself has looked at these last repairs |
 | End | Gate, `FINAL-REVIEW.md`, pull request, report | open |
 
 ## Units
@@ -80,7 +80,6 @@ The texts of Level 0 are finished; only its pictures are looked at.
 No lesson file is half written, no draft is unread, and no finished review of a lesson is unrecorded.
 
 - **Repaired: red in WebKit on GitHub** (runs 52933797761 and 52936552247). A written picture was resized while the browser reported sizes, which WebKit calls an error. Now it happens in the next frame (`44f675f`). Every browser test listens for this error now.
-- **Two accessibility reviewers:** `tools/final-stage/rev/a11y4/report.md` (repairs in the lessons) and `rev/a11y5/report.md` (all other pages).
 - **Left from the last two rounds, all Low:** single words in `prediction-minus-truth` 9, `bold-letters` 9, `order-matters` 2, `missing-lines` 1, `fair-start` 6, `small-network-back` 8, `where-in-the-text` 9 and `what-is-assumed` 3. Each change would open its step again.
 - **Found by looking, and repaired:** on a laptop, with “less motion”, the written pictures jumped between two sizes on every frame (`e5f3faa`). It was there before this stage's last reviews, and no reviewer had seen it. All 644 written pictures were measured
   afterwards at 1366 × 768 in Chromium: none moves, none sticks out, none is hidden.
@@ -96,11 +95,9 @@ No lesson file is half written, no draft is unread, and no finished review of a 
 
 ## Next steps
 
-1. Look at the GitHub run of the last push. Everything must be green now.
-2. The two accessibility reports: read them, repair the findings, tests first, look at the result in pictures.
-3. Done: `where-in-the-text` 9, `prediction-minus-truth` 9 and `what-is-assumed` 3 were looked at in the app at 320 × 640 and 1366 × 768.
-4. If a text changes again, its reviews are missing again: `python3 tools/final-stage/round.py sheets tools/final-stage/rev/sweep7`, and so on, until `check:reviews` says 0.
-5. “The end”: the pictures for sharing again (`npm run build`, `npx tsx scripts/make-pictures.ts`), measure again (`npm run -s texts -- measure`), `docs/FINAL-REVIEW.md` = `tools/final-stage/review/head.md` and the output of `tools/final-stage/review/side.py` (made after the last change of a text),
+1. Look at the GitHub run of the last push. Everything must be green.
+2. If a text changes again, its reviews are missing again: `python3 tools/final-stage/round.py sheets tools/final-stage/rev/sweep7`, and so on, until `check:reviews` says 0.
+3. “The end”: the pictures for sharing again (`npm run build`, `npx tsx scripts/make-pictures.ts`), measure again (`npm run -s texts -- measure`), `docs/FINAL-REVIEW.md` = `tools/final-stage/review/head.md` and the output of `tools/final-stage/review/side.py` (made after the last change of a text),
    bring STATE, PLAN, DECISIONS and PAPER-NOTATION up to date, delete `tools/final-stage` from the tree, a green run, the pull request with `gh pr create`, the report of one page. It says that all reviewers were AI, that the update was not tried in Firefox, and that the words in the steps
    grew by up to 13 % in Levels 1 to 7 (Level 6, measured on 2026-12-31), more than the 10 % of the order. Do not merge and do not publish.
 
@@ -111,8 +108,9 @@ No lesson file is half written, no draft is unread, and no finished review of a 
 - **Update from the online version (`d350ea1`), 2026-12-31:** with a temporary test in Chromium and WebKit. The progress was the same afterwards, finished lessons with new steps stayed finished, a half-done lesson went on at the right step, and the app
   worked offline. Not tried in Firefox.
 - **Laptop, at `c004365`:** `validate:content`, `verify:answers`, `check:methods` passed, and `check:reviews` says 0 missing. At `9bc7de7`: all 726 unit tests, the types and `check:solid` passed, and in Chromium `wide lesson large-letters lab pages` in both builds (128 tests, before a last change of styles for screens below 15rem; `large-letters lesson pages app` again after it, 61 tests). Firefox is not installed on the laptop: GitHub tests it.
+- **Laptop, after the repairs of the fourth and fifth accessibility review:** all 730 unit tests, the types and `check:solid`, and in Chromium `wide lesson large-letters lab fit reset pages` in both builds (372 tests). Each new test failed on the build before the repairs.
 - **In dark at 390 pixels:** every step of Levels 6 and 7 was looked at on 2026-12-31. Nothing is hidden or cut off.
-- **GitHub:** run 52933797761 for `b78dd8e`: everything passed except “Check” (only `check:reviews`, which is 0 now) and one test in WebKit 5, see “Half done”. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
+- **GitHub:** run 52956738291 for `9bc7de7`: all 17 jobs passed. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
   packages is slow. Firefox sometimes starts there without WebGL; since `cd79ae7` the tests of the Lab allow this.
 
 ## Tools of this stage
