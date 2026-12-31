@@ -104,6 +104,9 @@ test('formulas are read the way a teacher reads them', () => {
     ['\\theta^* = \\argmin_\\theta L(\\theta)', 'theta star equals the arg min, over theta, of L of theta'],
     ['\\hat{m}_t \\coloneqq \\bar{\\alpha}_t', 'm hat sub t is defined as alpha bar sub t'],
     ['D_{\\mathrm{KL}}(p \\,\\|\\, q)', 'the K L divergence of p and q'],
+    ['\\int p(x) \\cdot x^2 \\, dx', 'the integral of p of x times x squared d x'],
+    ['\\mathcal{N}(\\mathbf{x}; \\boldsymbol{\\mu}, \\sigma^2 \\mathbf{I})', 'the normal distribution of bold x, with mean bold mu and variance sigma squared bold I'],
+    ['\\{(x^{(i)}, y^{(i)})\\}_{i=1}^{n}', 'the set of the pair x number i, y number i, for i equals 1 to n'],
     ['\\operatorname{softmax}(QK^T)', 'softmax of, open bracket, Q K transposed, close bracket'],
     ['\\min(d, k)', 'the smaller of d and k'],
     [

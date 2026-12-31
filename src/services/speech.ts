@@ -28,6 +28,7 @@ const NAMES: Readonly<Record<string, string>> = {
   '\\cos': 'the cosine of',
   '\\sin': 'the sine of',
   '\\dots': 'and so on',
+  '\\int': 'the integral of',
   '\\in': 'is in',
   '\\notin': 'is not in',
   '\\top': 'transposed',
@@ -212,8 +213,18 @@ export function speak(latex: string): string {
         if (isSquared) at += 2;
         value(`the ${isSquared ? 'squared ' : ''}${name} of ${isOpenSum(inner) ? `, open bracket, ${inner}, close bracket` : inner}`);
       } else if (token === '\\{') {
-        value(`the set of ${read(tokens.length, '\\}')}`);
+        const inside = read(tokens.length, '\\}');
         at++;
+        if (tokens[at] !== '_') {
+          value(`the set of ${inside}`);
+          continue;
+        }
+        // Behind a set, an index says how many elements there are.
+        at++;
+        value(`the set of ${inside.replace('the point', 'the pair')}, for ${argument()}`);
+        if (tokens[at] !== '^') continue;
+        at++;
+        words.push(`to ${argument()}`);
       } else if (token === '\\begin') {
         argument();
         value(`the matrix with rows ${read(tokens.length, '\\end')}`);
@@ -228,9 +239,10 @@ export function speak(latex: string): string {
         value('the normal distribution');
         if (tokens[at] !== '(') continue;
         at++;
-        const [mean, variance] = read(tokens.length, ')').split(', ');
+        const inside = read(tokens.length, ')').split('; ');
         at++;
-        words.push(`with mean ${mean} and variance ${variance}`);
+        const [mean, variance] = inside.at(-1)!.split(', ');
+        words.push(`${inside.length > 1 ? `of ${inside[0]!.trim()}, ` : ''}with mean ${mean} and variance ${variance}`);
       } else if (token === '\\mathbb') {
         const letter = argument();
         if (letter === 'E' && ['[', '_'].includes(tokens[at]!)) {

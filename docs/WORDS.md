@@ -181,6 +181,27 @@ Words of Level 0 that are used from then on: add, subtract, multiply, divide, su
 | transformer block | attention and a feed-forward network, each with a residual connection and a layer norm | one-block | | |
 | autoregressive | each new token is added to the text and becomes part of the next input | mini-transformer-writes | the model writes | |
 
+## Second names
+
+Papers use these words for things that the course calls by another name. Each is said once, in one sentence, where the thing is taught, and it is not used
+afterwards. A reader (AI) who knew only this list and the symbols missed them in the eight papers of `docs/PAPER-NOTATION.md`.
+
+- differentiable: has a slope at every point (lowest-place)
+- parameterized by: has these parameters (all-the-weights)
+- $f(x; \theta)$: $f_\theta(x)$ (model-with-its-weights)
+- inference: using a model after training (model-with-its-weights)
+- initialize: give the start values (model-with-its-weights)
+- minibatch: batch (a-few-at-a-time)
+- multilayer perceptron, MLP, fully connected: a network in which every neuron gets every input (small-network)
+- representation: a learned vector for a token (text-to-vectors)
+- generative: can sample new texts or images (mini-transformer-writes)
+- $\{\ldots\}_{i=1}^{n}$: a set with $n$ elements (sums-over-sets)
+- optimize: maximize or minimize (where-the-best-is)
+- converge: the loss hardly changes any more (hats-and-stars)
+- w.r.t., with respect to: the letter that changes (slopes-for-theta)
+- empirical: from tests, not from a proof (read-the-results)
+- magnitude, lower and upper bound, space, map, joint distribution, continuous, discrete: see the symbols (symbols $\lvert x \rvert$, $\le$, $\mathbb{R}$, $f(x)$, $P$, $p(x)$)
+
 ## Level 7
 
 | Word | In plain words | Lesson | Nickname | Not after it |
@@ -193,6 +214,7 @@ Words of Level 0 that are used from then on: add, subtract, multiply, divide, su
 | estimate * | a value that was worked out from data and is close to the true one, often with a hat | hats-and-stars | | |
 | optimal | the best possible one, often with a star | hats-and-stars | | |
 | proportional | equal except for a constant factor | in-proportion | | |
+| integral | a sum for a variable that can be any number on a line, written with $\int$. The course only reads it | under-the-e | | |
 | likelihood | the probability of the data, seen as a function of the parameters | log-likelihood | | |
 | KL divergence | how much longer a code gets, on average, when we use the wrong distribution | extra-surprise | extra surprise | |
 | objective * | the function that training makes as small or as large as possible | slopes-for-theta | | |
@@ -201,7 +223,7 @@ Words of Level 0 that are used from then on: add, subtract, multiply, divide, su
 | big O | how fast the work grows when the input grows | how-it-grows | how it grows | |
 | baseline | the older method that a new one is compared with | read-the-results | | |
 | low-rank | a large matrix written as the product of two thin ones | read-lora | | |
-| regularization | an extra term in the loss that keeps a model from changing too much | read-a-loss | rein | `the rein` |
+| regularization | often an extra term in the loss that keeps a model from changing too much; in general, what helps a model with new data | read-a-loss | rein | `the rein` |
 | momentum | a moving average of the gradients | memory-of-slopes | memory of slopes | `memory of` |
 | moving average | an average in which older values count less and less | memory-of-slopes | memory | |
 | bias correction | removes the pull towards zero at the start of a moving average | fair-start | fair start | |

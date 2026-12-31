@@ -50,6 +50,8 @@ from the papers themselves: the LaTeX sources on arXiv, and for Adam the printed
 | $\exp(x)$, and other ways to write what the learner knows | P | `other-ways-to-write` |
 | $\propto$, and $\sim$ with a second meaning, “about” | S | `in-proportion` |
 | $\mathbb{E}$ with several letters below, or only a distribution. The mean over a batch as a guess for it | G V F P | `under-the-e` |
+| $\int$, read as a sum over a variable that can be any number | G V F | `under-the-e` |
+| $\mathcal{N}(\mathbf{x}; \boldsymbol{\mu}, \sigma^2 \mathbf{I})$: the normal distribution of a vector | V F | `bold-letters` |
 | Log-likelihood, “maximum likelihood”, “negative log-likelihood” | G V S F P | `log-likelihood` |
 | $D_{\mathrm{KL}}(p \,\|\, q)$ | G V F P | `extra-surprise`, `order-matters` |
 | $\nabla_\theta$: which letters change, and which stay fixed | D G V F P | `slopes-for-theta` |
@@ -70,7 +72,8 @@ The plan had a lesson for $\forall$ (“for all”). The sign is in none of the 
 
 | Notation | Papers | Why |
 |---|---|---|
-| $\int$ | G V F | Needs a level of its own. The learner knows chance as an area under a curve, and that is what most of these integrals say |
+| Calculating an integral | G V F | Needs a level of its own. To follow these papers, it is enough to read $\int$ as a sum, which `under-the-e` teaches |
+| Latent variable, marginal likelihood, variational bound, and “inference” for finding a posterior | V F, latent also P | The language of models with a hidden cause, a topic of its own. The training objective of F needs none of these words |
 | $\boldsymbol{\Sigma}$ as a table of covariances | V F | Only for distributions of whole lists. These papers soon replace it by one number |
 | Singular values, $U^{\top} V$ in the appendix, $\lVert \cdot \rVert_F$ beyond its name | L | Used to analyse a result, not to state the method |
 | Regret bounds, convex functions, $\lVert \cdot \rVert_\infty$ | D | Proofs about convergence. A reader can use Adam without them |

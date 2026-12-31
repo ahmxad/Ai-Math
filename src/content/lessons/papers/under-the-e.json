@@ -22,6 +22,10 @@
     {
       "id": "objective.under-the-e-3",
       "statement": "Explain how a program estimates an expected value"
+    },
+    {
+      "id": "objective.under-the-e-4",
+      "statement": "Read an integral as a sum of values, each multiplied by its probability"
     }
   ],
   "introducesSymbolId": null,
@@ -47,6 +51,9 @@
     "symbol.vector",
     "symbol.x",
     "symbol.y"
+  ],
+  "namesSymbolIds": [
+    "symbol.integral"
   ],
   "aiApplications": [
     {
@@ -493,6 +500,83 @@
         }
       },
       "whyCorrect": "The squares are $1$, $4$, $9$, $16$ and $25$, and their sum is $55$. Each has the probability $\\frac{1}{5}$, so the expected value is $\\frac{55}{5} = 11$."
+    },
+    {
+      "id": "step.integral",
+      "type": "story",
+      "prompt": "Any number on a line",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the expected value, where x is sampled from p, of f of x equals the integral of p of x times f of x, d x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathbb{E}_{x \\sim p}[f(x)] ="
+          },
+          {
+            "latex": "\\int p(x) \\cdot f(x) \\, dx"
+          }
+        ]
+      },
+      "body": [
+        "Suppose $x$ can be any number on a line, as in the normal distribution. Then papers write the expected value with the sign $\\int$, as an **integral**.",
+        "Read it like a sum. Each value of $f$ is multiplied by the probability of a very thin strip: its height $p(x)$ times its small width $dx$.",
+        "Read it aloud: the integral of p of x times f of x, d x. This course does not calculate integrals."
+      ]
+    },
+    {
+      "id": "step.read-integral",
+      "type": "mcq",
+      "prompt": "In a paper, $p$ is a distribution. What is this integral?",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the integral of p of x times x squared, d x.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\int p(x) \\cdot x^2 \\, dx"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "largest",
+          "label": "The largest value of $x^2$",
+          "correct": false,
+          "feedback": {
+            "explanation": "An integral does not choose one value. It adds up all of them, each multiplied by a probability.",
+            "hint": "Which sign do you know for the largest value?"
+          }
+        },
+        {
+          "id": "square",
+          "label": "The square of the expected value of $x$",
+          "correct": false,
+          "feedback": {
+            "explanation": "Here each single $x$ is squared, and only then everything is added up.",
+            "hint": "By what is each $p(x)$ multiplied?"
+          }
+        },
+        {
+          "id": "right",
+          "label": "The expected value of $x^2$",
+          "correct": true
+        },
+        {
+          "id": "chance",
+          "label": "The probability of $x^2$",
+          "correct": false,
+          "feedback": {
+            "explanation": "The probabilities come only from $p(x)$ and $dx$. Each of them is multiplied by a value.",
+            "hint": "What do you get if you multiply values by their probabilities and add?"
+          }
+        }
+      ],
+      "verification": {
+        "kind": "conceptual",
+        "rationale": "The question asks what an integral means. Nothing is calculated."
+      },
+      "whyCorrect": "Each $x^2$ is multiplied by the probability of its thin strip, and everything is added up. This is $\\mathbb{E}_{x \\sim p}[x^2]$."
     },
     {
       "id": "step.guess",

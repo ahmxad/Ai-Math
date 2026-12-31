@@ -22,6 +22,10 @@
     {
       "id": "objective.bold-letters-3",
       "statement": "Calculate with the vector $\\mathbf{1}$"
+    },
+    {
+      "id": "objective.bold-letters-4",
+      "statement": "Read the normal distribution of a vector"
     }
   ],
   "introducesSymbolId": "symbol.bold",
@@ -33,9 +37,14 @@
     "symbol.in",
     "symbol.index",
     "symbol.matrix",
+    "symbol.mean",
     "symbol.minus",
+    "symbol.normal",
     "symbol.plus",
+    "symbol.power",
     "symbol.real",
+    "symbol.root",
+    "symbol.variance",
     "symbol.vector",
     "symbol.w",
     "symbol.x",
@@ -485,6 +494,105 @@
       "whyCorrect": "Here $\\mathbf{1} = [1, 1, 1]$, so the dot product is $2 \\cdot 1 + 5 \\cdot 1 + 1 \\cdot 1 = 8$. A dot product with $\\mathbf{1}$ is the sum of all entries."
     },
     {
+      "id": "step.normal",
+      "type": "story",
+      "prompt": "The normal distribution of a vector",
+      "visual": {
+        "kind": "equation",
+        "altText": "The formula: the normal distribution, with bold x, a semicolon, the mean bold mu and the variance sigma squared times bold I.",
+        "interactive": false,
+        "lines": [
+          {
+            "latex": "\\mathcal{N}(\\mathbf{x}; \\boldsymbol{\\mu}, \\sigma^2 \\mathbf{I})"
+          }
+        ],
+        "letters": [
+          {
+            "latex": "\\mathbf{x}",
+            "meaning": "the vector that is sampled"
+          },
+          {
+            "latex": "\\boldsymbol{\\mu}",
+            "meaning": "a vector with the mean of each entry"
+          },
+          {
+            "latex": "\\sigma^2 \\mathbf{I}",
+            "meaning": "the variance of each entry is $\\sigma^2$"
+          }
+        ]
+      },
+      "body": [
+        "A whole vector can be sampled from a normal distribution. Then entry $i$ has the mean $\\mu_i$, and every entry has the variance $\\sigma^2$. The identity matrix $\\mathbf{I}$ also says that the entries are independent.",
+        "The letter before the semicolon only says which vector is meant. Many papers leave it out."
+      ]
+    },
+    {
+      "id": "step.normal-entry",
+      "type": "fill-number",
+      "prompt": "Let $\\boldsymbol{\\mu} = [4, -2]$. A vector $\\mathbf{x}$ is sampled from $\\mathcal{N}(\\mathbf{x}; \\boldsymbol{\\mu}, 9 \\mathbf{I})$. What is the standard deviation of its entry $x_1$?",
+      "answer": {
+        "op": "rat",
+        "num": 3,
+        "den": 1
+      },
+      "mistakes": [
+        {
+          "value": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$9$ is the variance of each entry.",
+            "hint": "How do you get from the variance to the standard deviation?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 4,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$4$ is the mean of $x_1$. It says where the values lie, not how far they spread.",
+            "hint": "Which number stands in front of $\\mathbf{I}$?"
+          }
+        },
+        {
+          "value": {
+            "op": "rat",
+            "num": 81,
+            "den": 1
+          },
+          "feedback": {
+            "explanation": "$81$ is $9^2$. But $9$ is already the square of the standard deviation.",
+            "hint": "Which number, multiplied by itself, gives $9$?"
+          }
+        }
+      ],
+      "fallbackFeedback": {
+        "explanation": "This is not the standard deviation of $x_1$.",
+        "hint": "The number in front of $\\mathbf{I}$ is the variance of each entry."
+      },
+      "check": {
+        "kind": "numeric",
+        "expression": {
+          "op": "sqrt",
+          "arg": {
+            "op": "rat",
+            "num": 9,
+            "den": 1
+          }
+        },
+        "expected": {
+          "op": "rat",
+          "num": 3,
+          "den": 1
+        }
+      },
+      "whyCorrect": "The variance of each entry is $9$, and $\\sqrt{9} = 3$. The mean of $x_1$ is $4$, so it is often between $1$ and $7$."
+    },
+    {
       "id": "step.not-all",
       "type": "story",
       "prompt": "Papers without bold letters",
@@ -514,7 +622,7 @@
       },
       "body": [
         "Many papers use no bold letters at all. This is the same layer, but the formula alone does not show which letters are vectors.",
-        "Then the text gives the shapes. The next lesson is about such sentences."
+        "Then the text gives the shapes. The next lesson shows how papers write this."
       ]
     },
     {
