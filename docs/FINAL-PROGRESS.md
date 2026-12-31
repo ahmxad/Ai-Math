@@ -110,7 +110,7 @@ No lesson file is half written, no draft is unread, and no finished review is un
 - **Update from the online version (`d350ea1`), 2026-12-31:** with a temporary test in Chromium and WebKit. The progress was the same afterwards, finished lessons with new steps stayed finished, a half-done lesson went on at the right step, and the app
   worked offline. Not tried in Firefox.
 - **`check:reviews` fails and must fail:** the table counts the missing reviews. It keeps the jobs “Check” and “All tests” red on GitHub until step 4 is done.
-- **GitHub:** run 52931358856 for `7fb4b9b`: Lean, all of Chromium, and 8 of the 10 parts of Firefox and WebKit passed; the last two were cancelled by the next push. In “Check”, only `check:reviews` may be red. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
+- **GitHub:** run 52931358856 for `7fb4b9b`: Lean, all of Chromium, and 9 of the 10 parts of Firefox and WebKit passed; the last one (WebKit 3) was cancelled by the next push. In “Check”, only `check:reviews` may be red. The jobs sometimes stand still for many minutes while they install a browser, because the server with the
   packages is slow. Firefox sometimes starts there without WebGL; since `cd79ae7` the tests of the Lab allow this.
 
 ## Tools of this stage
