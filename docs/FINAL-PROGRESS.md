@@ -37,42 +37,42 @@ The texts of Level 0 are finished; only its pictures are looked at.
 
 | Level | Unit | Title | Lessons | Words | Text | Pictures | Reviews |
 |---|---|---|---|---|---|---|---|
-| 0 | `the-line` | The number line | 4 | — | — | done | 10 / 10 / 1 |
-| 0 | `times-and-turns` | Multiplication | 4 | — | — | done | 11 / 11 / 5 |
-| 0 | `parts-of-one` | Fractions | 5 | — | — | done | 3 / 3 / 5 |
-| 0 | `after-the-point` | Decimals | 5 | — | — | done | 14 / 14 / 1 |
-| 0 | `powers-and-roots` | Powers and roots | 7 | — | — | done | 18 / 18 / 3 |
-| 1 | `letters` | Variables and equations | 4 | done | done | done | 0 / 0 / 1 |
-| 1 | `machines-and-lines` | Functions and lines | 5 | done | done | done | 1 / 1 / 0 |
-| 1 | `curves-and-bends` | Curves | 5 | done | done | done | 2 / 2 / 5 |
-| 1 | `logs` | Logarithms | 6 | done | done | done | 3 / 3 / 5 |
-| 2 | `arrows` | Vectors | 5 | done | done | done | 0 / 0 / 2 |
-| 2 | `matching` | The dot product | 5 | done | done | done | 3 / 3 / 5 |
-| 2 | `tables` | Matrices | 6 | done | done | done | 1 / 1 / 3 |
-| 2 | `table-tricks` | Transpose and sets | 5 | done | done | done | 0 / 0 / 1 |
-| 3 | `chances` | Probability | 6 | done | done | done | 3 / 3 / 6 |
-| 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | 4 / 4 / 16 |
-| 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | 3 / 3 / 8 |
-| 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 1 / 1 / 0 |
-| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 4 / 4 / 3 |
-| 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 3 / 3 / 0 |
-| 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 3 |
-| 4 | `the-way-down` | The gradient | 5 | done | done | done | 2 / 2 / 2 |
-| 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 0 / 0 / 0 |
-| 5 | `downhill` | Gradient descent | 4 | done | done | done | 0 / 0 / 4 |
-| 5 | `first-network` | Neural networks | 4 | done | done | done | 1 / 1 / 4 |
-| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 3 / 3 / 2 |
+| 0 | `the-line` | The number line | 4 | — | — | done | 0 / 0 / 0 |
+| 0 | `times-and-turns` | Multiplication | 4 | — | — | done | 1 / 1 / 1 |
+| 0 | `parts-of-one` | Fractions | 5 | — | — | done | 0 / 0 / 0 |
+| 0 | `after-the-point` | Decimals | 5 | — | — | done | 1 / 1 / 1 |
+| 0 | `powers-and-roots` | Powers and roots | 7 | — | — | done | 0 / 0 / 1 |
+| 1 | `letters` | Variables and equations | 4 | done | done | done | 0 / 0 / 0 |
+| 1 | `machines-and-lines` | Functions and lines | 5 | done | done | done | 0 / 0 / 0 |
+| 1 | `curves-and-bends` | Curves | 5 | done | done | done | 0 / 0 / 0 |
+| 1 | `logs` | Logarithms | 6 | done | done | done | 1 / 1 / 1 |
+| 2 | `arrows` | Vectors | 5 | done | done | done | 0 / 0 / 0 |
+| 2 | `matching` | The dot product | 5 | done | done | done | 0 / 0 / 0 |
+| 2 | `tables` | Matrices | 6 | done | done | done | 0 / 0 / 1 |
+| 2 | `table-tricks` | Transpose and sets | 5 | done | done | done | 0 / 0 / 0 |
+| 3 | `chances` | Probability | 6 | done | done | done | 0 / 0 / 1 |
+| 3 | `middle-and-spread` | Mean and variance | 6 | done | done | done | 1 / 1 / 2 |
+| 3 | `bell-and-surprise` | The normal distribution | 4 | done | done | done | 0 / 0 / 1 |
+| 4 | `slope-of-a-curve` | Derivatives | 4 | done | done | done | 1 / 1 / 1 |
+| 4 | `slope-rules` | Rules for derivatives | 5 | done | done | done | 2 / 2 / 3 |
+| 4 | `chains-of-slopes` | The chain rule | 4 | done | done | done | 0 / 0 / 0 |
+| 4 | `back-through-a-network` | Backpropagation | 4 | done | done | done | 0 / 0 / 0 |
+| 4 | `the-way-down` | The gradient | 5 | done | done | done | 0 / 0 / 0 |
+| 5 | `being-wrong` | Predictions and loss | 4 | done | done | done | 1 / 1 / 1 |
+| 5 | `downhill` | Gradient descent | 4 | done | done | done | 0 / 0 / 0 |
+| 5 | `first-network` | Neural networks | 4 | done | done | done | 0 / 0 / 1 |
+| 5 | `scores-to-chances` | Softmax and cross-entropy | 6 | done | done | done | 1 / 1 / 3 |
 | 6 | `words-as-numbers` | Tokens and embeddings | 6 | done | done | done | 1 / 1 / 3 |
-| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 0 / 0 / 0 |
-| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 3 / 3 / 2 |
-| 6 | `one-block` | The transformer block | 6 | done | done | done | 5 / 5 / 4 |
-| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 4 / 3 / 1 |
-| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 4 / 4 / 2 |
-| 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 3 / 3 / 4 |
-| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 4 / 4 / 2 |
-| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 4 / 4 / 1 |
-| 7 | `first-papers` | Reading Attention and LoRA | 4 | done | done | done | 5 / 5 / 0 |
-| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 5 / 5 / 2 |
+| 6 | `who-looks-at-whom` | Queries, keys and values | 4 | done | done | done | 1 / 1 / 1 |
+| 6 | `attention-formula` | The attention formula | 5 | done | done | done | 1 / 1 / 2 |
+| 6 | `one-block` | The transformer block | 6 | done | done | done | 2 / 2 / 2 |
+| 6 | `whole-transformer` | The transformer | 5 | done | done | done | 4 / 4 / 4 |
+| 7 | `how-papers-speak` | Reading formulas | 5 | done | done | done | 2 / 2 / 2 |
+| 7 | `signs-of-papers` | Notation in papers | 7 | done | done | done | 4 / 4 / 4 |
+| 7 | `chance-in-papers` | Probability in papers | 4 | done | done | done | 2 / 2 / 2 |
+| 7 | `between-the-lines` | Reading derivations | 4 | done | done | done | 2 / 2 / 2 |
+| 7 | `first-papers` | Reading Attention and LoRA | 4 | done | done | done | 1 / 1 / 1 |
+| 7 | `on-your-own` | Reading Adam, DPO and diffusion | 6 | done | done | done | 1 / 1 / 1 |
 
 
 ## Half done

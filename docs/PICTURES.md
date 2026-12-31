@@ -15,7 +15,7 @@ lesson and fails when a lesson uses something the app cannot show.
 
 | `kind` | What moves | Sentence | Notes |
 |---|---|---|---|
-| `number-line` | `value`: the first mark | Now at 3 | One step is one `tick`. Other marks stay. `numbers: 'fractions'` writes ticks between whole numbers as fractions. |
+| `number-line` | `value`: the first mark | Now at 3 | One step is one `tick`. Other marks stay. A mark with `isMean` is a triangle below the line. `numbers: 'fractions'` writes ticks between whole numbers as fractions. |
 | `fraction` | `numerator`: the filled parts of the first bar | 3 of 4 equal parts | Equally long bars below each other, each with an optional label. |
 | `arithmetic-groups` | `group-1`, `group-2`, …: the size of each group | 2 + 3 = 5 | See below. |
 | `equation-balance` | the `variable`, 0 to 10 | Left 3, right 5. The right side is heavier. | Drawn level when not interactive. |

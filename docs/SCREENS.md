@@ -29,12 +29,12 @@ Each page has one main thing, set in bold.
 | All lessons `/course/list` | **The list** | Levels open and close |
 | Practice `/practice` | **The number of questions due**, *Start review* | None due: *Continue course*. Below: My mistakes, Placement test, *Practice by topic* with the units of each level |
 | Topic `/practice/topic/…` | **Five questions about one unit** | Full screen. From finished lessons, or from all when none is finished. Finished: five more |
-| My mistakes `/practice/mistakes` | *Repeat 5 questions* | Empty. Each entry: the question, my answer, why it was wrong, *Try again*. More than ten: *Show more*. Older entries have no answer |
+| My mistakes `/practice/mistakes` | *Repeat 5 questions* | Empty: *Continue course*. Each entry: the question, my answer, why it was wrong, *Try again*. More than ten: *Show more*. Older entries have no answer |
 | Lab `/lab` | **Eight small pictures in four groups** | Arrows and tables: vectors, matrices. Slopes and valleys: slopes, gradient descent. Probability: distributions, softmax. Language models: attention, mini transformer. One line for each |
 | Instrument `/lab/…` | **The picture, moved by hand** | Full screen. Moves by itself until the first touch; moved; playing. *What it is*, *Try this*, *In AI*, *Parts* and the lesson: tabs on a phone, a panel at the side on a laptop. A tap on a part of the picture explains it, and the row of part names stays. *Numbers* opens minus and plus. A swipe or the arrows go to the next one |
-| Bookmarks `/bookmarks` | **Marked lessons and symbols** | None yet; the newest first |
+| Bookmarks `/bookmarks` | **Marked lessons and symbols** | None yet: *Continue course*; the newest first |
 | Symbols `/symbols` | **104 symbols** | One tab for each level and one for more, grouped by unit, the last one is remembered; search in all tabs by name, sign or look, with and without results; a sheet with one symbol |
-| Summaries `/book`, `/book/…` | **Eight levels**, then all summaries of one | |
+| Summaries `/book`, `/book/…` | **Eight levels**, then all summaries of one, unit by unit | |
 | Papers `/papers` | **The six papers** | |
 | Progress `/progress` | **Lessons finished, and "You can now"** | New: what will appear here. Badges: earned; next ones behind one tap. Days in a row only from 2 on |
 | Settings `/settings` | **Appearance and graphics** | Below: Backup, Downloads, Install app, Placement test, *Reset progress* |
