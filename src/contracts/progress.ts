@@ -1,5 +1,5 @@
 /**
- * Learner progress contracts, version 1.
+ * Learner progress contracts.
  *
  * Plain JSON, stored locally. This describes what is saved, not game rules: how much XP
  * a lesson gives or when a level is reached is decided elsewhere. There is deliberately

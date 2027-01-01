@@ -23,7 +23,7 @@ The proofs also need Lean and about 12 GB of space: see [formal/README.md](../fo
 | `npm run check:solid` | rejects code for Solid 1 |
 | `npm test` | unit tests of the app and the scripts |
 | `npm run validate:content` | structure, references, formulas and words of the course |
-| `npm run check:methods` | no wrong method gives the right answer |
+| `npm run check:methods` | no wrong method gives the right answer, unless a written reason allows it |
 | `npm run check:reviews` | no question or text changed after its last review |
 | `npm run verify:answers` | proves the answers with SymPy |
 | `npm run verify:sympy` | the prover itself works |
@@ -48,7 +48,7 @@ GitHub runs everything for every push and every pull request ([tests.yml](../.gi
 | `npx tsx scripts/make-glass.ts`, `make-sky.ts`, `make-creature.ts` | make the files in `src/assets` |
 | `npx tsx scripts/make-pictures.ts` | makes the pictures in `public/screenshots` and `public/share.jpg` from the last build |
 | `node scripts/measure-speed.mjs`, `measure-drag.mjs` | measure frames, memory and delay in Chrome on an Android phone, over USB with `adb` |
-| `node scripts/iphone.mjs` | goes through the app in Safari on a simulated iPhone. Needs macOS. On GitHub: the workflow "iPhone simulator", started by hand |
+| `node scripts/iphone.mjs` | goes through the app in Safari on a simulated iPhone. Needs macOS. On GitHub: the workflow "iPhone simulator", started by hand or by a change of this script |
 
 The top of each script explains its options.
 

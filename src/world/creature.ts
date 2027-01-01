@@ -1,5 +1,5 @@
 /**
- * The lamp is alive: molten light with a new body for each level. A drop, then ripples, a star of arrows, a die, a hedgehog of slopes, valleys,
+ * The lamp: a small creature with a new body for each level. A drop, then ripples, a star of arrows, a die, a hedgehog of slopes, valleys,
  * eight arms that look at each other, and rings around all of it.
  */
 export const CREATURE_FRAGMENT = `#version 300 es

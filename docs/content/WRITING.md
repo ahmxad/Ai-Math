@@ -20,7 +20,7 @@ What a lesson must contain: [LESSONS.md](LESSONS.md).
 |---|---|---|
 | level | one of the eight main parts of the course | chapter, stage |
 | unit | four to eight lessons inside a level | cluster, topic, part |
-| lesson | one sitting of about five minutes | round, exercise |
+| lesson | one sitting of about 5 to 12 minutes | round, exercise |
 | step | one screen of a lesson | page, piece |
 | review | questions from finished lessons that come back later | repeat, refresh, practise again |
 | placement test | the test that suggests a first lesson | find your start |
@@ -52,8 +52,6 @@ What a lesson must contain: [LESSONS.md](LESSONS.md).
 | Everything: thick glass that bends the light, glow and dust. | All 3D effects. | 6 |
 
 ## In lessons
-
-Write like an experienced teacher who sits beside the reader.
 
 1. **Say what we want to find, why, how, and what the result means.** Not every step needs all four, but the reader must never ask "why are we doing this?"
 2. **One idea in each paragraph**, in two to four connected sentences.
@@ -113,7 +111,7 @@ Write like an experienced teacher who sits beside the reader.
 | Several ways lead there, or nobody knows | Only what is wrong | Here both are rows. An entry of $AB$ also needs a column. |
 
 - **Calculate every feedback to its end.** If the slip that you name does not give exactly this number, write something else. Two wrong answers never have the same cause.
-- Say what someone does, never what they think: not "If you think that ...", and not "You may have ...". `misconception` stays empty: everything is in the explanation.
+- Say what someone does, never what they think: not "If you think that ...", and not "You may have ...". In levels 1 to 7, `misconception` stays empty: everything is in the explanation.
 - The hint asks for one small next step. It contains neither the right answer nor the whole calculation, and it does not only repeat the question.
 - `fallbackFeedback` is for all other answers: say what the answer is not, then give the first step.
 - `whyCorrect` shows the calculation with the numbers of this question, and a check where one exists.

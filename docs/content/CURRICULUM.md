@@ -17,7 +17,7 @@ with rounded values, and says that a calculator gives them.
 **A sign with a second meaning** ($\sigma$, $\cdot$, $\times$, $\lvert\ \rvert$, $\mid$, $d$, $\alpha$, $B$, the hat, brackets after a
 letter) gets one sentence in the later lesson that names both meanings, and the Symbol Decoder explains both.
 
-In the files, a level is called `unit`, and a unit inside a level `part`. The last lesson of a level is a mixed review: only questions, in mixed order, also about
+In the files, a level is called `unit`, and a unit inside a level `part`. The last lesson of a level is a mixed review: almost only questions, in mixed order, also about
 earlier levels.
 
 ## Level 0. Numbers (`unit.numbers`)
@@ -207,7 +207,7 @@ One mini transformer runs through the whole level. Each lesson adds one part. Wh
 
 ## Level 7. Reading papers (`unit.papers`)
 
-Planned from the notation of eight papers, see [NOTATION.md](NOTATION.md). The method of the first lesson
+It teaches the notation of eight papers, see [NOTATION.md](NOTATION.md). The method of the first lesson
 comes back in every lesson: find what the letters mean, check the shapes, say it in words, try small numbers, ask what it is for.
 
 | Lesson | Idea | New symbol | AI |

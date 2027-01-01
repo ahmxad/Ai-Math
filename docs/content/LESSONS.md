@@ -17,7 +17,7 @@ Every lesson follows these rules and passes [the gate](../../gate/README.md). Ho
 5. **Try it.** Questions, easy ones first.
 6. **Use it.** One real place where AI does this.
 
-A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 to 10 minutes.
+A lesson has one main idea, 8 to 14 steps, at least four questions, and takes about 5 to 12 minutes.
 
 ## Rules
 
@@ -32,7 +32,7 @@ A lesson has one main idea, 8 to 14 steps, at least four questions, and takes 5 
 ### Nothing before it is taught
 
 - Never use a symbol, a word of mathematics or a method before the lesson that teaches it. That lesson is
-  a prerequisite on the map. Validation checks this for symbols; the beginner checks words and methods.
+  a prerequisite on the map. Validation checks this for symbols and for the words in [WORDS.md](WORDS.md); the beginner also checks methods.
 - Arithmetic in a question uses only what was practised: no negative times negative "on the side".
 - Start with small whole numbers. Use fractions, negatives and decimals only after their lessons.
 

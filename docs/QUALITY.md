@@ -11,10 +11,11 @@ wrong option is wrong, and that each target of a slider can be reached. [How it 
 **24 general rules, with Lean 4.** They are listed in [`formal/claims.json`](../formal/claims.json), such as log(ab) = log a + log b for positive numbers. Lean checks every step of a proof. It does not check that the theorem says the
 same as the sentence in the lesson. [How it works](../formal/README.md)
 
-**Wrong methods.** For each of the 899 questions, a program tries typical mistakes: a lost minus, adding instead of multiplying, a copied number, the longest choice. If one of them gives the right answer, the check fails, because then
-the question does not show whether somebody understood. [How it works](../gate/README.md#wrong-methods)
+**Wrong methods.** For each of the 899 questions, a program tries typical mistakes: a lost minus, adding instead of multiplying, a copied number, the longest choice. If one of them gives the right answer, the
+question may not show whether somebody understood. Then the check fails, unless a written reason says why this does no harm. 206 questions have such a reason. [How it works](../gate/README.md#wrong-methods)
 
-**Words and symbols.** A lesson may use a word or a symbol only after the lesson that teaches it. The validator checks this from [the list of words](content/WORDS.md).
+**Words and symbols.** A lesson may use a word or a symbol only after the lesson that teaches it. The validator checks this from [the list of words](content/WORDS.md). 32 of the 157 words also have an
+everyday meaning, such as "function", and may appear earlier.
 
 **The app.** Unit tests cover the logic. Browser tests run in Chromium, Firefox and WebKit, also without a connection and at 320 pixels of width. They include a check that no request goes to another host.
 

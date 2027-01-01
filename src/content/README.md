@@ -1,6 +1,6 @@
 # Curriculum content
 
-Plain JSON, one entity per file.
+Plain JSON. Each file holds one thing of its kind.
 
 | Location | Type in `src/contracts/curriculum.ts` |
 |---|---|
@@ -42,7 +42,7 @@ that a lesson only gives as a name to its own table, such as `A` for the shares 
 
 ## Map
 
-Nodes unlock when all their `prerequisites` are complete. Nodes without any are listed in
+The map is the order of teaching: a node comes after its `prerequisites`. The app uses it for suggestions and never locks a lesson. Nodes without any are listed in
 `rootNodeIds`. Every lesson, boss and chest has exactly one node, and both name each other. Core nodes
 never depend on an optional branch.
 

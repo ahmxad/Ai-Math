@@ -32,7 +32,7 @@ Everything is bundled. The app asks no other host for anything while it runs, an
 
 ## Content
 
-`src/contracts/curriculum.ts` is the schema. Every lesson, symbol, summary, level and badge is one JSON file in `src/content`, and the validator type-checks each of them against the contract.
+`src/contracts/curriculum.ts` is the schema. Every lesson, symbol, level and badge is one JSON file in `src/content`, the summaries have one file for each level, and the validator type-checks each of them against the contract.
 [src/content/README.md](../src/content/README.md) explains the folders.
 
 A lesson is a list of steps of seven kinds: `story`, `mcq`, `fill-number`, `match-pairs`, `tap-build`, `slider-lab` and `spot-error`. A step can have a picture of one of 15 kinds, described by data: a number line names its range and its

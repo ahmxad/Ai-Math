@@ -9,7 +9,7 @@ The best way to help is to say where a lesson is wrong or hard to understand.
 
 You do not need to know mathematics or programming. "I did not understand this sentence" is a useful report.
 
-Reports from mathematics teachers and from real beginners help most, because [neither has checked the course yet](docs/QUALITY.md#what-nobody-has-checked).
+Reports from mathematics teachers and from real beginners help most, because [no teacher has read the course, and no beginner has taken it from start to end](docs/QUALITY.md#what-nobody-has-checked).
 
 ## Change something
 

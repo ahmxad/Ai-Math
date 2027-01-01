@@ -66,7 +66,7 @@ from the papers themselves: the LaTeX sources on arXiv, and for Adam the printed
 | $\sin$ and $\cos$ as curves, for the positions in a text | A | `waves` and `where-in-the-text` in level 6 |
 | $\pi_\theta$, $r_\phi$, $\Phi$: other letters for a model and its parameters | L P | `read-a-loss`, `read-a-reward` |
 
-The plan had a lesson for $\forall$ (“for all”). The sign is in none of the eight papers, so the lesson was dropped.
+The sign $\forall$ (“for all”) is in none of the eight papers, so the course does not teach it.
 
 ## Out of scope
 

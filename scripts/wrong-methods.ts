@@ -401,6 +401,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (here.length > 0) isFailed = true;
     for (const problem of here) console.error(`${slug} ${problem}`);
   }
-  console.log(`${isFailed ? 'Failed' : 'No wrong method gives a right answer'}: ${tried} wrong methods tried on ${questions} question(s)`);
+  console.log(`${isFailed ? 'Failed' : 'No wrong method gives a right answer without a written reason'}: ${tried} wrong methods tried on ${questions} question(s)`);
   process.exitCode = isFailed ? 1 : 0;
 }

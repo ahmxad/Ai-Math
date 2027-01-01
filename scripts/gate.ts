@@ -4,7 +4,7 @@
  *   npm run gate -- sheets <folder> <lesson-slug ...>
  *     <slug>.questions.md   for the solver: the lesson without any answer or feedback
  *     <slug>.learner.md     for the beginner: everything a learner can read
- *     and prints what may break the standard
+ *     and prints what may break the rules for lessons
  *   npm run gate -- compare <lesson-slug> <answers.json>
  *     compares the answers of the solver with the answer key
  *   npm run gate -- record <commit> <solver|examiner|beginner> "<what was found>" <lesson-slug[:steps][=result] ...>
@@ -196,7 +196,7 @@ function textsIn(value: unknown, key = ''): string[] {
   return Object.entries(value).flatMap(([name, child]) => textsIn(child, Array.isArray(value) ? key : name));
 }
 
-/** Things that often break the rules for lessons. None of them is always wrong. */
+/** What often breaks the rules for lessons. None of these is always wrong. */
 export function warnings(lesson: Lesson): string[] {
   const found: string[] = [];
   for (const [index, step] of lesson.steps.entries()) {

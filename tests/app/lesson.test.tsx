@@ -319,7 +319,7 @@ test('help and hint of a review wait until the learner asks', () => {
   expect(closed()).toEqual(['Show help']);
   click('5');
   next();
-  // The explanation comes at once. The mix-up and the hint are behind a second request.
+  // The explanation comes at once. The misconception and the hint are behind a second request.
   expect(status()).toContain('This is one too many.');
   expect(closed()).toEqual(['Show help', 'Show hint']);
   expect(document.querySelector('[role=status] details')!.textContent).toContain('Hint:');

@@ -6,7 +6,7 @@ Choices that the code does not explain by itself and that still matter. Each say
 
 - **The mathematics of AI papers, and nothing else.** A topic is in the course only if the attention formula, a loss, an update rule or most papers need it. Integrals are read, never calculated.
 - **Short lessons with one new symbol at most.** That makes 178 of them, and each takes about 5 to 12 minutes.
-- **The real words are taught and then used.** Each word of [content/WORDS.md](content/WORDS.md) is explained once, in bold, and used from then on. The validator refuses a word before its lesson.
+- **The real words are taught and then used.** Each word of [content/WORDS.md](content/WORDS.md) is explained once, in bold, and used from then on. The validator refuses a word before its lesson, except words that also have an everyday meaning.
 - **No decimals, letters or negative numbers before their lessons**. Rules of level 0 are shown with numbers and checked for all numbers.
 - **The order of teaching and what a lesson rests on are two things.** `prerequisiteLessonIds` is the order, because saved progress depends on it. `needs` in `course-map.json` is what a lesson really uses, so that a goal can leave
   lessons out. In doubt a lesson is kept.
@@ -22,7 +22,7 @@ Choices that the code does not explain by itself and that still matter. Each say
 - **Papers are quoted by equation only.** What the letters mean is said in our own words. The app loads nothing from the links.
 - **A sign with two meanings** is told apart by what follows it: `\sigma(` is the sigmoid, `\sigma` alone the standard deviation.
 - **A vector is checked as one expression**: [a, b] is written as a + b·t, so that one check proves both entries.
-- **Questions keep their numbers and answers**, with three exceptions: a wrong method gives the right answer, a goal has no question, or two questions are the same.
+- **A released question keeps its numbers and its answer** when its text is improved, because learners have answers saved for it. Others are allowed only when the question itself is faulty.
 - **The placement test has no questions of its own.** It names questions of the lessons, which are checked already. It ends at the first topic that was not passed, so a beginner sees two questions. Its result is only a place to start.
 
 ## Learning
@@ -54,7 +54,7 @@ Choices that the code does not explain by itself and that still matter. Each say
 ## App
 
 - **Solid 2, no state library, no UI kit, no backend.** See [ARCHITECTURE.md](ARCHITECTURE.md).
-- **The glass is plain WebGL.** A 3D library would be the largest file of the app.
+- **The glass is plain WebGL.** A 3D library would be a large extra download.
 - **The first load shows real progress**: `vite.config.ts` writes the files and their sizes into `index.html`. A start that is stuck is tried again once by itself.
 - **The build has no preload hints**, because the script of the first load fetches the same files.
 - **The part to drag is an HTML element above the SVG.** Browsers ignore `touch-action` on a part of an SVG and would scroll the page.
