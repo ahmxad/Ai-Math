@@ -184,7 +184,7 @@ Words of Level 0 that are used from then on: add, subtract, multiply, divide, su
 ## Second names
 
 Papers use these words for things that the course calls by another name. Each is said once, in one sentence, where the thing is taught, and it is not used
-afterwards. A reader (AI) who knew only this list and the symbols missed them in the eight papers of `docs/PAPER-NOTATION.md`.
+afterwards. A reader (AI) who knew only this list and the symbols missed them in the eight papers of [NOTATION.md](NOTATION.md).
 
 - differentiable: has a slope at every point (lowest-place)
 - parameterized by: has these parameters (all-the-weights)

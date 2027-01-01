@@ -2,7 +2,7 @@
 
 `npm run verify:answers` proves every calculable answer in `src/content`. Any failure makes it exit
 with a non-zero status, and it is part of `npm run check`. General theorems are Lean's job, see
-[FORMAL-VERIFICATION.md](FORMAL-VERIFICATION.md).
+[formal/README.md](../../formal/README.md).
 
 ## Installation
 

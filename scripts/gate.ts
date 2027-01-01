@@ -1,5 +1,5 @@
 /**
- * Prepares and checks the lesson gate, see docs/LESSON-STANDARD.md.
+ * Prepares and checks the lesson gate, see gate/README.md.
  *
  *   npm run gate -- sheets <folder> <lesson-slug ...>
  *     <slug>.questions.md   for the solver: the lesson without any answer or feedback
@@ -8,7 +8,7 @@
  *   npm run gate -- compare <lesson-slug> <answers.json>
  *     compares the answers of the solver with the answer key
  *   npm run gate -- record <commit> <solver|examiner|beginner> "<what was found>" <lesson-slug[:steps][=result] ...>
- *     saves a finished review in docs/reviews, such as: record 1a2b3c4 examiner "One Low" machine:3,5 machine:7=low
+ *     saves a finished review in gate/reviews, such as: record 1a2b3c4 examiner "One Low" machine:3,5 machine:7=low
  *     without steps: the whole lesson; the step "page" is the title, the last page and the symbol help. The result is
  *     good, low, medium, high or critical, and good when left out
  *   npm run check:reviews
@@ -25,7 +25,7 @@ import { evaluate, parseNumber } from '../src/services/math.ts';
 import { shuffle } from '../src/services/shuffle.ts';
 
 const letter = (index: number) => String.fromCharCode(65 + index);
-const REVIEWS = 'docs/reviews';
+const REVIEWS = 'gate/reviews';
 
 /** The same order every time, so that the answers can be read back. */
 const choicesOf = (step: Extract<LessonStep, { type: 'mcq' }>) => shuffle(step.choices, `gate ${step.id}`);
@@ -196,7 +196,7 @@ function textsIn(value: unknown, key = ''): string[] {
   return Object.entries(value).flatMap(([name, child]) => textsIn(child, Array.isArray(value) ? key : name));
 }
 
-/** Things that often break the standard. The session decides: none of them is always wrong. */
+/** Things that often break the rules for lessons. None of them is always wrong. */
 export function warnings(lesson: Lesson): string[] {
   const found: string[] = [];
   for (const [index, step] of lesson.steps.entries()) {
@@ -227,7 +227,7 @@ type Reviewer = (typeof REVIEWERS)[number];
 const PASSING = ['good', 'low', 'medium'];
 const RESULTS = [...PASSING, 'high', 'critical'];
 
-/** One finished review, a file in docs/reviews. It is never changed afterwards. */
+/** One finished review, a file in gate/reviews. It is never changed afterwards. */
 export interface Review {
   readonly date: string;
   /** Holds the lessons as the reviewer read them. */

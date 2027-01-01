@@ -1,9 +1,8 @@
 # Writing style
 
-For every text in the app: buttons, headings, messages, unit names, and the explanations in lessons. The model is a good
-textbook publisher or a well-made system app. Many readers are not native speakers of English, and all of them are adults.
+For every text in the app: buttons, headings, messages, unit names, and the explanations in lessons. Many readers are not native speakers of English, and all of them are adults.
 
-All changed interface texts, old and new: [COPY-REVIEW.md](archive/COPY-REVIEW.md). What a lesson must contain: [LESSON-STANDARD.md](LESSON-STANDARD.md).
+What a lesson must contain: [LESSONS.md](LESSONS.md).
 
 ## Rules
 
@@ -66,10 +65,9 @@ Write like an experienced teacher who sits beside the reader.
 7. **Feedback names the mistake that leads to this answer.** Calculate where each mistake ends. If an overlooked minus sign leads to the choice, say so, with the numbers: "If you overlook the minus sign of $-2$, you get
    $18 + 27 = 45$".
 8. **No stiff phrases.** Say what the person does or sees.
-9. **Length, for each lesson of levels 1 to 7:** the steps may become up to 10% longer than before, because words are taught now. The feedback becomes shorter. A guess such as "It is easy to
-   miscount" is no reason for a mistake: leave the reason out.
+9. **Do not guess about the learner.** "It is easy to miscount" is no reason for a mistake: leave the reason out.
 10. **Use the real word, once it is taught.** Subtract, numerator, denominator, base and exponent are taught in Level 0, where the idea first appears. After that, write these words, and not "take away", "top number" or "small number".
-11. The rules of the lesson standard stay: nothing is used before it is taught, and one word has one meaning in the whole course.
+11. The rules for lessons apply too: nothing is used before it is taught, and one word has one meaning in the whole course.
 
 | Before | After |
 |---|---|
@@ -80,9 +78,7 @@ Write like an experienced teacher who sits beside the reader.
 
 ## The model lessons
 
-`keep-the-balance` (level 1), `rows-meet-columns` (level 2) and `three-views` (level 6) are the example for all lessons of levels 1 to 7. Read them before you write. Two versions of each
-were compared by a fresh beginner and a fresh examiner (both AI). The beginner preferred the version with everyday situations, and the examiner the exact one with plain headings. The model has
-both, and is shorter than either.
+`keep-the-balance` (level 1), `rows-meet-columns` (level 2) and `three-views` (level 6) are the example for all lessons of levels 1 to 7. Read them before you write. They combine everyday situations with exact sentences and plain headings.
 
 **A story step.** The heading names the mathematics. The text starts with one concrete case and its numbers, gives the reason for each step, and ends with a result or a check.
 
@@ -126,5 +122,3 @@ both, and is shorter than either.
 something narrower elsewhere. An AI does not know, think, want or see.
 
 **Everyday situations** are short, true for an adult, and finished: a question that is asked is also answered. Prices are in euros. One situation for one step is enough, and many steps need none.
-
-Whole lessons, old and new: [LESSON-STYLE-REVIEW.md](archive/LESSON-STYLE-REVIEW.md).

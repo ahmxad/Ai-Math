@@ -1,6 +1,6 @@
 # Notation in eight well-known papers
 
-What a learner meets in real papers, and where the course teaches it. Made before level 7 was written, on 2026-12-24,
+What a learner meets in real papers, and where the course teaches it. Made on 2026-12-24
 from the papers themselves: the LaTeX sources on arXiv, and for Adam the printed text. Nothing is listed from memory.
 
 | | Paper | Version read | Why this one |

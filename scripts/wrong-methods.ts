@@ -1,5 +1,5 @@
 /**
- * Finds questions that a wrong method answers correctly, see docs/LESSON-STANDARD.md.
+ * Finds questions that a wrong method answers correctly, see gate/README.md.
  *
  *   npm run check:methods [-- <lesson-slug ...>]     fails if a wrong method gives the right answer
  *   npm run check:methods -- --list <lesson-slug ...>  prints every method and what it gives

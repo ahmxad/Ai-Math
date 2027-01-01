@@ -1,9 +1,8 @@
 # Pictures
 
-Everything a picture looks like comes from the tokens in `src/styles/index.css`, see [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
-
 How the app draws each `VisualSpec`, for whoever writes lessons. A test plays every step of every
-lesson and fails when a lesson uses something the app cannot show.
+lesson and fails when a lesson uses something the app cannot show. Colours, fonts and line widths are not part of a lesson: they come from
+the tokens in `src/styles/index.css`, see [DESIGN.md](../DESIGN.md).
 
 - `interactive: true` lets the learner move the picture by dragging the amber part, with a slider, or
   with buttons, and shows a sentence that says what the picture shows now. **That sentence often is
@@ -42,7 +41,7 @@ columns fit next to each other at 320 px.
 `equation` shows an equation to read. It cannot be moved. `lines` breaks one equation where a phone is too narrow
 (about 25 signs in one line at 320 px), `letters` says what the letters mean, and `\boxed{...}` marks the part that the step is
 about. With `paper`, the source and a link stand below. The app loads nothing from there. A quoted equation is compared
-with the paper itself, see [PAPER-NOTATION.md](PAPER-NOTATION.md).
+with the paper itself, see [NOTATION.md](NOTATION.md).
 
 `neural-network` draws the layers from left to right and cannot be moved. `layers` says what stands in each neuron,
 such as `$x_1$` or `4`. `weights` has one table for each gap: a row for each neuron on the right, a column for each on
@@ -76,7 +75,7 @@ A letter without a parameter has no value, and the curve cannot be drawn.
   command.
 - After two wrong tries the learner may ask for the answer.
 - Buttons under a step open the Symbol Decoder for each glossary symbol found in its formulas.
-- Feedback appears as three paragraphs: the explanation, the misconception without a label, and "Hint:" with
+- Feedback appears as three paragraphs: the explanation, the misconception if there is one, and "Hint:" with
   the hint. Write them so that they read well as one text.
 - The last page lists the objectives under "What you learned", and then every AI application. Write
   statements that continue that sentence.

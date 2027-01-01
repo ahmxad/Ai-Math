@@ -49,7 +49,7 @@ never depend on an optional branch.
 ## Answers
 
 Every calculable question carries a specification that SymPy can prove, see
-[docs/MATH-VERIFICATION.md](../../docs/MATH-VERIFICATION.md). `conceptual` is only for questions
+[docs/content/ANSWERS.md](../../docs/content/ANSWERS.md). `conceptual` is only for questions
 with nothing to calculate.
 
 ## Checking
