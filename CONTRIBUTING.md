@@ -19,3 +19,5 @@ Reports from mathematics teachers and from real beginners help most, because [no
 4. Open a pull request. GitHub runs all tests, and only a change that passes can be merged.
 
 A changed question or text has to pass [the gate](gate/README.md) again. If you cannot run those reviews, say so in the pull request.
+
+What you contribute comes under the same licences as the project: MIT for code, CC BY 4.0 for lessons. See [docs/LICENSING.md](docs/LICENSING.md).

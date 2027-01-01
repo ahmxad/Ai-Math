@@ -11,6 +11,8 @@ Choices that the code does not explain by itself and that still matter. Each say
 - **The order of teaching and what a lesson rests on are two things.** `prerequisiteLessonIds` is the order, because saved progress depends on it. `needs` in `course-map.json` is what a lesson really uses, so that a goal can leave
   lessons out. In doubt a lesson is kept.
 - **No textbook, notes, sound, chests or boss battles.** The fields for chests and boss battles stay in the contracts, always empty, because removing them would need a migration and gain nothing.
+- **Two licences.** MIT for the code, and CC BY 4.0 for the lessons, because it is made for texts and pictures and lets teachers reuse them with credit. The name and the logo are reserved, so that a changed version is not taken for this one.
+  See [LICENSING.md](LICENSING.md).
 
 ## Content
 

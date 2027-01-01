@@ -14,7 +14,7 @@
   <a href="https://github.com/ahmxad/Ai-Math/actions/workflows/tests.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/ahmxad/Ai-Math/tests.yml?branch=main&amp;label=software%20tests&amp;logo=githubactions&amp;logoColor=white" alt="Result of the software tests"></a>
   <a href="docs/INSTALL.md#use-it-offline"><img src="https://img.shields.io/badge/offline-after%20a%20download-0f6e7c?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgNHYxMU03IDExbDUgNSA1LTVNNSAyMGgxNCIvPjwvc3ZnPg%3D%3D" alt="Works offline after a download"></a>
   <a href="docs/INSTALL.md#keep-a-backup"><img src="https://img.shields.io/badge/account%20or%20tracking-none-0f6e7c?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNiAxMWgxMnY5SDZ6TTguNSAxMVY4YTMuNSAzLjUgMCAwIDEgNyAwdjMiLz48L3N2Zz4%3D" alt="No account and no tracking"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-0f6e7c?logo=opensourceinitiative&amp;logoColor=white" alt="The code has the MIT licence"></a>
+  <a href="docs/LICENSING.md"><img src="https://img.shields.io/badge/licence-MIT%20and%20CC%20BY%204.0-0f6e7c?logo=opensourceinitiative&amp;logoColor=white" alt="Licence: MIT for the code, CC BY 4.0 for the lessons"></a>
 </p>
 
 <p align="center"><strong><a href="https://ahmxad.github.io/Ai-Math/">Open AI Math Quest</a></strong></p>
@@ -43,4 +43,4 @@ AI wrote the lessons, and AI reviewed them. Software checks the calculated answe
 
 [Install](docs/INSTALL.md) · [How the lessons are checked](docs/QUALITY.md) · [Help to improve it](CONTRIBUTING.md) · [For developers](docs/README.md)
 
-The code is under the [MIT licence](LICENSE).
+The code is under the [MIT licence](LICENSE), and the lessons are under [CC BY 4.0](LICENSE-CONTENT). The name and the logo are not licensed: [what this means](docs/LICENSING.md).

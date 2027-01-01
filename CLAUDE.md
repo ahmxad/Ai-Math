@@ -106,6 +106,8 @@ A question marked `conceptual` must have nothing to calculate.
 All lessons, examples, questions and pictures are original. Never copy or closely paraphrase a book,
 course or website. The app states that it was made with AI assistance.
 
+Code is MIT, lessons and `docs/content/` are CC BY 4.0, and the name and the logo are reserved: [docs/LICENSING.md](docs/LICENSING.md). Never change `LICENSE` or `LICENSE-CONTENT`.
+
 Released ids are never renamed.
 
 ## D. Offline first

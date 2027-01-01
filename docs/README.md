@@ -4,6 +4,7 @@
 
 - [Install](INSTALL.md): Android, iPhone, computer, offline use, backup
 - [How the lessons are checked](QUALITY.md), and what nobody has checked
+- [Licences](LICENSING.md): what may be used, and how to give credit
 
 **For developers**
 
