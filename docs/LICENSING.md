@@ -4,8 +4,8 @@ The code may be used under one licence and the lessons under another. The name a
 
 | What | Where | Rule |
 |---|---|---|
-| **Lessons:** texts, questions, explanations, and the pictures made for the lessons | `src/content/` | [CC BY 4.0](../LICENSE-CONTENT) |
-| **Rules for writing lessons** | `docs/content/` | [CC BY 4.0](../LICENSE-CONTENT) |
+| **Lessons:** texts, questions, explanations, and the pictures made for the lessons | `src/content/` | [CC BY 4.0](LICENSE-CONTENT) |
+| **Rules for writing lessons** | `docs/content/` | [CC BY 4.0](LICENSE-CONTENT) |
 | **The name "AI Math Quest" and the logo** | `docs/logo/`, and the icons in `public/` | All rights reserved |
 | **Fonts, KaTeX and other packages** | `src/assets/fonts/`, `node_modules/` | Their own licences, in `public/licenses/` and in `licenses/` of every build |
 | **Code**, and everything that is not named above | all other files | [MIT](../LICENSE) |

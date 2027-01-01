@@ -43,4 +43,4 @@ AI wrote the lessons, and AI reviewed them. Software checks the calculated answe
 
 [Install](docs/INSTALL.md) · [How the lessons are checked](docs/QUALITY.md) · [Help to improve it](CONTRIBUTING.md) · [For developers](docs/README.md)
 
-The code is under the [MIT licence](LICENSE), and the lessons are under [CC BY 4.0](LICENSE-CONTENT). The name and the logo are not licensed: [what this means](docs/LICENSING.md).
+The code is under the [MIT licence](LICENSE), and the lessons are under [CC BY 4.0](docs/LICENSE-CONTENT). The name and the logo are not licensed: [what this means](docs/LICENSING.md).
