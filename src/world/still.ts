@@ -1,6 +1,6 @@
 /**
  * Paints the glass once, on a plain canvas. The base of every graphics level: it is there before WebGL starts, and it stays when WebGL fails.
- * The tones are those of `shaders.ts`, so that nobody sees when the live glass takes over. `tools/stage-5c/same.mjs` measures the difference.
+ * The tones are those of `shaders.ts`, so that nobody sees when the live glass takes over. Both do the same calculation, `closeUp()` here and the shader there: change them together.
  */
 import type { Shard } from './glass.ts';
 import type { Colours } from './live.ts';
