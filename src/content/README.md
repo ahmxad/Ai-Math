@@ -4,13 +4,13 @@ Plain JSON, one entity per file.
 
 | Location | Type in `src/contracts/curriculum.ts` |
 |---|---|
-| `manifest.json` | `CurriculumManifest`: unit order, map, branches, chests |
+| `manifest.json` | `CurriculumManifest`: unit order, map, branches. The course has no chests |
 | `placement-test.json` | `PlacementTest`: topics in the order of the map. Its questions are questions of lessons, named by lesson and step |
 | `course-map.json` | `CourseMap`: units of four to eight lessons (called parts here), what each lesson really rests on, and the goals |
 | `search-words.json` | `SearchWords`: other words for lessons, and how each symbol looks |
 | `units/*.json` | `Unit`. The learner knows it as a level |
 | `lessons/**/*.json` | `Lesson` |
-| `bosses/*.json` | `BossBattle` |
+| `bosses/*.json` | `BossBattle`. Part of the contract, but the course has none |
 | `book/*.json` | `BookChapter` with its sections |
 | `glossary/*.json` | `SymbolEntry`: a symbol and its Decoder entry |
 | `badges/*.json` | `Badge`. Shown in the order of the file names, so these start with a number |
