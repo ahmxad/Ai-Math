@@ -1,5 +1,5 @@
 /**
- * Finds questions that a wrong method answers correctly, see docs/LESSON-STANDARD.md.
+ * Finds questions that a wrong method answers correctly, see gate/README.md.
  *
  *   npm run check:methods [-- <lesson-slug ...>]     fails if a wrong method gives the right answer
  *   npm run check:methods -- --list <lesson-slug ...>  prints every method and what it gives
@@ -401,6 +401,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (here.length > 0) isFailed = true;
     for (const problem of here) console.error(`${slug} ${problem}`);
   }
-  console.log(`${isFailed ? 'Failed' : 'No wrong method gives a right answer'}: ${tried} wrong methods tried on ${questions} question(s)`);
+  console.log(`${isFailed ? 'Failed' : 'No wrong method gives a right answer without a written reason'}: ${tried} wrong methods tried on ${questions} question(s)`);
   process.exitCode = isFailed ? 1 : 0;
 }

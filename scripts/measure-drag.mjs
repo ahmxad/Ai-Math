@@ -2,6 +2,7 @@
  *  node scripts/measure-drag.mjs <phone|laptop|mobile> --port=5195 [--out=file.json] [--slow=1] [--graphics=auto] [--only=vectors,...] [--trace]
  *  A real drag in every instrument of the Lab, in a production build.
  *  phone: `adb input swipe`, so the touch goes through Android and Chrome. laptop: mouse in 1440 x 900. mobile: touch in 390 x 844 on the laptop.
+ *  The phone is first tapped at 720, 1500 to find the page, so its screen needs to be larger than that.
  *  interval: between frames. delay: from the event to its handler. work: main thread for one frame. behind: how far the ball is behind the finger, in px and ms. */
 import { execFileSync, spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';

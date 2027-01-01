@@ -1,5 +1,5 @@
 /**
- * The shaders of the glass. Written for the strictest compiler we know, that of the Pixel 6 Pro: no arrays made in place, highp stated everywhere.
+ * The shaders of the glass. Written for the strictest compiler: some phones refuse arrays made in place and a precision that is not stated.
  *
  * The idea in one line: a shard hangs at P = A + (H − A) · a, where H is its place in the formula, a its own depth, and A the one spot from
  * which everything lines up. The camera C flies; when it reaches A, the pieces are a formula again. Lit or not, every piece stands at its place.

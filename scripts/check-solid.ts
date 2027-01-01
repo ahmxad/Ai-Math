@@ -4,7 +4,7 @@
  *   tsx scripts/check-solid.ts [files or directories]
  *
  * Without arguments it checks the whole project, package.json and tsconfig.json.
- * The rules follow docs/solid-2-migration.md. Mistakes that only show at run time
+ * The rules follow the guide to Solid 2 that solid-js ships, node_modules/solid-js/CHEATSHEET.md. Mistakes that only show at run time
  * (such as untracked reads) are caught by Solid's own diagnostics in the tests.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';

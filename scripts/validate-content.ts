@@ -6,7 +6,7 @@
  * 1. Shape: each JSON file is type-checked by tsc against src/contracts/curriculum.ts,
  *    so the contracts stay the only schema.
  * 2. Meaning: ids, references, prerequisite graph, formulas, answer keys.
- * 3. Words: docs/WORDS.md, for the content of the app.
+ * 3. Words: docs/content/WORDS.md, for the content of the app.
  *
  * Whether the answers are mathematically right is scripts/verify-answers.py's job.
  */
@@ -711,7 +711,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const strict = args.includes('--strict');
   const other = args.find(arg => !arg.startsWith('--'));
   const dir = resolve(other ?? join(REPO, 'src/content'));
-  const { problems, fileCount } = await validateContent(dir, strict, other ? undefined : readFileSync(join(REPO, 'docs/WORDS.md'), 'utf8'));
+  const { problems, fileCount } = await validateContent(dir, strict, other ? undefined : readFileSync(join(REPO, 'docs/content/WORDS.md'), 'utf8'));
   for (const problem of problems) console.error(`error ${problem}`);
   const where = relative(process.cwd(), dir) || '.';
   if (problems.length > 0) {

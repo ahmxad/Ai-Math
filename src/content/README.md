@@ -1,16 +1,16 @@
 # Curriculum content
 
-Plain JSON, one entity per file.
+Plain JSON. Each file holds one thing of its kind.
 
 | Location | Type in `src/contracts/curriculum.ts` |
 |---|---|
-| `manifest.json` | `CurriculumManifest`: unit order, map, branches, chests |
+| `manifest.json` | `CurriculumManifest`: unit order, map, branches. The course has no chests |
 | `placement-test.json` | `PlacementTest`: topics in the order of the map. Its questions are questions of lessons, named by lesson and step |
 | `course-map.json` | `CourseMap`: units of four to eight lessons (called parts here), what each lesson really rests on, and the goals |
 | `search-words.json` | `SearchWords`: other words for lessons, and how each symbol looks |
 | `units/*.json` | `Unit`. The learner knows it as a level |
 | `lessons/**/*.json` | `Lesson` |
-| `bosses/*.json` | `BossBattle` |
+| `bosses/*.json` | `BossBattle`. Part of the contract, but the course has none |
 | `book/*.json` | `BookChapter` with its sections |
 | `glossary/*.json` | `SymbolEntry`: a symbol and its Decoder entry |
 | `badges/*.json` | `Badge`. Shown in the order of the file names, so these start with a number |
@@ -42,14 +42,14 @@ that a lesson only gives as a name to its own table, such as `A` for the shares 
 
 ## Map
 
-Nodes unlock when all their `prerequisites` are complete. Nodes without any are listed in
+The map is the order of teaching: a node comes after its `prerequisites`. The app uses it for suggestions and never locks a lesson. Nodes without any are listed in
 `rootNodeIds`. Every lesson, boss and chest has exactly one node, and both name each other. Core nodes
 never depend on an optional branch.
 
 ## Answers
 
 Every calculable question carries a specification that SymPy can prove, see
-[docs/MATH-VERIFICATION.md](../../docs/MATH-VERIFICATION.md). `conceptual` is only for questions
+[docs/content/ANSWERS.md](../../docs/content/ANSWERS.md). `conceptual` is only for questions
 with nothing to calculate.
 
 ## Checking

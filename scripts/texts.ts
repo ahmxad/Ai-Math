@@ -3,16 +3,13 @@
  *
  *   npm run texts -- export <file.txt> <what ...>    what: a lesson slug (with the symbols it teaches and its summary), or a path in src/content
  *   npm run texts -- apply <file.txt ...>            writes changed lines back. An unknown line is an error, and nothing else can change
- *   npm run texts -- measure [commit]                the numbers that parts B, D and E of docs/FINAL-STAGE.md are judged by, for each level
  *
  * A line is `where<TAB>text`. `@` names the JSON file, `#` is a comment. The paragraphs of a body, and the lines of an example, are joined with ` || `. An empty
  * `misconception` is taken out.
  */
-import { execFileSync } from 'node:child_process';
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { Expr, Lesson, LessonStep } from '../src/contracts/curriculum.ts';
-import { isQuestion } from '../src/services/grading.ts';
+import type { Expr, Lesson } from '../src/contracts/curriculum.ts';
 import { evaluate } from '../src/services/math.ts';
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
@@ -99,50 +96,6 @@ function put(json: Json, path: string, text: string) {
   (box as Record<string | number, Json>)[index] = isBody(last, old) ? text.split(PARAGRAPH) : text;
 }
 
-const words = (text: string) => text.replace(/\$[^$]*\$/g, 'x').split(/\s+/).filter(Boolean).length;
-const sentences = (text: string) => text.split(/(?<=[.!?])\s+/).filter(Boolean);
-
-/** All texts of a step: what is said before an answer, and what is said after it. */
-function texts(step: LessonStep) {
-  const own = lines(step as unknown as Json).filter(line => !line.startsWith('#')).map(line => line.split('\t') as [string, string]);
-  const isAfter = (path: string) => /feedback|Feedback|whyCorrect/.test(path);
-  return {
-    before: own.filter(([path]) => !isAfter(path) && !path.startsWith('visual') && path !== 'latex').map(([, text]) => text),
-    after: own.filter(([path]) => isAfter(path)),
-  };
-}
-
-function measure(commit: string | undefined) {
-  const at = (path: string) => (commit ? execFileSync('git', ['show', `${commit}:${path}`], { encoding: 'utf8', maxBuffer: 1e8 }) : readFileSync(path, 'utf8'));
-  const list = commit ? execFileSync('git', ['ls-tree', '-r', '--name-only', commit, `${CONTENT}/lessons`], { encoding: 'utf8' }).split('\n').filter(path => path.endsWith('.json')) : lessonPaths;
-  const lessons = list.map(path => JSON.parse(at(path)) as Lesson);
-  const { unitIds } = JSON.parse(at(`${CONTENT}/manifest.json`)) as { unitIds: string[] };
-  const rows = unitIds.map((unitId, level) => {
-    const steps = lessons.filter(lesson => lesson.unitId === unitId).flatMap(lesson => lesson.steps);
-    const all = steps.map(texts);
-    const before = all.flatMap(({ before }) => before.flatMap(text => text.split(PARAGRAPH)));
-    const after = all.flatMap(({ after }) => after);
-    const said = sentences(before.join(' '));
-    const everything = [...before, ...after.map(([, text]) => text)].join(' ');
-    const count = (pattern: RegExp) => everything.match(pattern)?.length ?? 0;
-    const questions = steps.filter(isQuestion);
-    return {
-      level,
-      'words in steps': words(before.join(' ')),
-      'words in feedback': words(after.map(([, text]) => text).join(' ')),
-      'sentences of 6 words or fewer, %': Math.round((100 * said.filter(text => words(text) <= 6).length) / said.length),
-      '"You may have"': after.filter(([path, text]) => path.endsWith('misconception') && text.startsWith('You may have')).length,
-      'stand, stands': count(/\bstands?\b/gi),
-      chance: count(/\bchances?\b/gi),
-      table: count(/\btables?\b/gi),
-      questions: questions.length,
-      'only an empty line': questions.filter(({ visual }) => visual?.kind === 'number-line' && !visual.interactive && visual.marks.length === 0).length,
-      'no picture': questions.filter(({ visual }) => !visual).length,
-    };
-  });
-  console.table(rows);
-}
-
 /** Every text of a file with its place, for the check of the words. */
 export const textsOf = (file: object) =>
   lines(file as unknown as Json)
@@ -175,7 +128,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (problems.length > 0) throw new Error(`Nothing is written:\n${problems.slice(0, 20).join("\n")}\n${problems.length} in all`);
     for (const [path, json] of changed) writeFileSync(path, `${JSON.stringify(json, null, 2)}\n`);
     console.log(`${changed.size} files written`);
-  } else if (command === 'measure') measure(args[0]);
-  else throw new Error('Usage: export, apply or measure. See the top of scripts/texts.ts');
-
+  } else throw new Error('Usage: export or apply. See the top of scripts/texts.ts');
 }

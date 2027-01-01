@@ -36,7 +36,7 @@ const { engines } = JSON.parse(readFileSync(resolve(repo, 'package.json'), 'utf8
 const required = engines.node.replace('>=', '').split('.').map(Number);
 const current = process.versions.node.split('.').map(Number);
 if (current[0] < required[0] || (current[0] === required[0] && current[1] < required[1])) {
-  fail(`Node.js ${engines.node} is required, this is ${process.version}. See README.md, "Local setup"`);
+  fail(`Node.js ${engines.node} is required, this is ${process.version}. See docs/DEVELOPMENT.md`);
 }
 
 const version = pythonVersion('python3');

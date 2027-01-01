@@ -36,7 +36,7 @@ test.each(['determine', 'terminal', 'long-term'])('does not find term in â€œ%sâ€
 });
 
 test('the list of the course can be read, and every word has a lesson', () => {
-  const rows = readFileSync('docs/WORDS.md', 'utf8').split('\n').filter(line => /^\| (?!Word|-)/.test(line));
+  const rows = readFileSync('docs/content/WORDS.md', 'utf8').split('\n').filter(line => /^\| (?!Word|-)/.test(line));
   expect(rows.length).toBeGreaterThan(100);
   for (const row of rows) expect(row.split('|')).toHaveLength(7);
 });

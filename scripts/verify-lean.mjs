@@ -138,7 +138,7 @@ async function verify(formal, content) {
       run.stdout.setEncoding('utf8').on('data', text => (output += text));
       run.stderr.setEncoding('utf8').on('data', text => (output += text));
       run.on('error', error =>
-        fail(error.code === 'ENOENT' ? new VerificationError('Lean is not installed. See docs/FORMAL-VERIFICATION.md') : error),
+        fail(error.code === 'ENOENT' ? new VerificationError('Lean is not installed. See formal/README.md') : error),
       );
       run.on('close', status =>
         status === 0 ? done(output) : fail(new VerificationError(`lake ${args.join(' ')} failed:\n${output}`)),

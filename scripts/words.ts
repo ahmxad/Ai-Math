@@ -1,4 +1,4 @@
-/** The words of docs/WORDS.md: each one is taught in its lesson, not used before it, and its nickname is not used after it. */
+/** The words of docs/content/WORDS.md: each one is taught in its lesson, not used before it, and its nickname is not used after it. */
 import type { Lesson, SymbolEntry } from '../src/contracts/curriculum.ts';
 import { textsOf } from './texts.ts';
 

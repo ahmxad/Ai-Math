@@ -1,5 +1,5 @@
 /**
- * Photographs the living lamp for devices that draw no live 3D: npx tsx scripts/make-creature.ts
+ * Photographs the lamp, a small creature, for devices that draw no live 3D: npx tsx scripts/make-creature.ts
  * Writes src/assets/creature-night.webp and creature-day.webp, each with the eight bodies side by side. Run it again after a change to
  * src/world/creature.ts or to the colours of the levels.
  */
