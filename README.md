@@ -1,71 +1,44 @@
-# AI Math Quest
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/mark-light.svg">
+    <img src="docs/logo/mark-dark.svg" alt="" width="120" height="120">
+  </picture>
+</p>
 
-A free web app that takes a complete beginner from zero mathematics to reading AI research papers. It teaches only the
-mathematics that AI needs: 178 short lessons in eight levels, from numbers to transformers and real papers.
+<h1 align="center">AI Math Quest</h1>
 
-It works on a phone, a tablet or a computer. There is no account, no advertising and no tracking. Your progress stays on your
-device, so download a backup now and then: Settings, Backup.
+<p align="center">A free web app that teaches the mathematics behind AI, from the number line to research papers.</p>
 
-**Without the internet:** a lesson that you opened once stays available. For the whole course, tap "Download for offline use" on
-the page Course, or in Settings, Downloads. It is about 1 MB to download and takes about 4 MB on the device.
+<p align="center">
+  <a href="https://ahmxad.github.io/Ai-Math/"><img src="https://img.shields.io/badge/app-open-0f6e7c?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQgNGg2djZNMjAgNGwtOSA5TTEwIDVINXYxNGgxNHYtNSIvPjwvc3ZnPg%3D%3D" alt="Open the app"></a>
+  <a href="https://github.com/ahmxad/Ai-Math/actions/workflows/tests.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/ahmxad/Ai-Math/tests.yml?branch=main&amp;label=tests&amp;logo=githubactions&amp;logoColor=white" alt="Result of the tests"></a>
+  <a href="docs/INSTALL.md#use-it-offline"><img src="https://img.shields.io/badge/offline-after%20a%20download-0f6e7c?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgNHYxMU03IDExbDUgNSA1LTVNNSAyMGgxNCIvPjwvc3ZnPg%3D%3D" alt="Works offline after a download"></a>
+  <a href="docs/INSTALL.md#keep-a-backup"><img src="https://img.shields.io/badge/account%20or%20tracking-none-0f6e7c?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNiAxMWgxMnY5SDZ6TTguNSAxMVY4YTMuNSAzLjUgMCAwIDEgNyAwdjMiLz48L3N2Zz4%3D" alt="No account and no tracking"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-0f6e7c?logo=opensourceinitiative&amp;logoColor=white" alt="The code has the MIT licence"></a>
+</p>
 
-## Install it
+<p align="center"><strong><a href="https://ahmxad.github.io/Ai-Math/">Open AI Math Quest</a></strong><br>on a phone, a tablet or a computer</p>
 
-The app is online at <https://ahmxad.github.io/Ai-Math/>.
+<p align="center">
+  <img src="public/screenshots/phone-today.jpg" width="30%" alt="The first page: a large formula made of glass. The parts of finished lessons are lit. Below it is the button Continue.">
+  <img src="public/screenshots/phone-lesson.jpg" width="30%" alt="A lesson about equations: a picture of a scale, a slider to change x, and a short explanation.">
+  <img src="public/screenshots/phone-lab.jpg" width="30%" alt="The Lab: lines show how much the word they takes from each other word in a sentence.">
+</p>
 
-**Android:** open the address in Chrome, tap the three dots, then "Add to Home screen" or "Install app", and confirm.
+## What you get
 
-**iPhone and iPad:** open the address in Safari, tap the Share button, then "Add to Home Screen" and "Add". Open the app once
-from its new icon while you are still online. The installed app and Safari keep separate progress.
-More: [docs/ios-install.md](docs/ios-install.md).
-
-It was opened in Safari on a simulated iPhone: the pages, the Lab, the download and a lesson without a network worked.
-A simulator is not an iPhone, and the app has not been tested on a real one yet.
+- **178 short lessons** in eight levels. You only need to count, and to add and subtract small numbers.
+- **Questions that explain.** A wrong answer gets a reason and a hint, and you can try as often as you like.
+- **A Lab** with eight pictures that you can move and change.
+- **Real research.** In the last level, you read formulas from five AI papers.
+- **Private.** Your progress stays on your device.
 
 ## Made with AI
 
-AI wrote the lessons, and AI also reviewed them. Software checks the calculated answers (SymPy) and 24 general rules (Lean 4).
-No mathematics teacher has reviewed the course, so mistakes are possible. Please report them as an issue.
+AI wrote the lessons, and AI reviewed them. Software checks the calculated answers. No mathematics teacher has reviewed the course, so mistakes are possible: please [report them](CONTRIBUTING.md#report-a-mistake).
 
-## Development
+## More
 
-SolidJS 2, TypeScript, Vite 8, Tailwind CSS 4, KaTeX, Dexie, ts-fsrs and Workbox. Tests run on
-Vitest and Playwright. SymPy checks the answers and Lean 4 the general theorems; neither is part of
-the app.
+[Install](docs/INSTALL.md) · [How the lessons are checked](docs/QUALITY.md) · [Contribute](CONTRIBUTING.md) · [Documents](docs/README.md)
 
-### Local setup
-
-You need Node.js 24.15 or newer (`.nvmrc` names the tested version) and Python 3.10 or newer.
-
-```sh
-npm run setup                     # installs into node_modules and .venv only
-npx playwright install chromium firefox webkit   # once per computer, for the browser tests
-npm run dev                       # http://localhost:5173
-```
-
-`npm run check` also needs Lean: see [docs/FORMAL-VERIFICATION.md](docs/FORMAL-VERIFICATION.md).
-
-### Checks
-
-| Command | What it does |
-|---|---|
-| `npm run check` | everything below except the browser tests, and a production build |
-| `npm run typecheck` | TypeScript |
-| `npm run check:solid` | rejects Solid 1.x code |
-| `npm test` | unit and tooling tests |
-| `npm run validate:content` | curriculum structure, references and formulas |
-| `npm run check:methods` | no wrong method gives the right answer |
-| `npm run check:reviews` | no question changed after its last review |
-| `npm run verify:answers` | proves the answer keys with SymPy |
-| `npm run verify:lean` | checks the formal proofs |
-| `npm run test:e2e` | builds, then tests in Chromium, Firefox and WebKit, including offline. This takes more than an hour on one computer |
-
-GitHub runs all of them for every push and every pull request, in parallel ([tests.yml](.github/workflows/tests.yml)). `main` accepts only what passed.
-
-`npm run build` writes to `dist/`. `npm run build:pages` writes the build for GitHub Pages, below the path `/Ai-Math/`, to `dist-pages/`.
-
-Rules for contributors and agents are in [CLAUDE.md](CLAUDE.md).
-
-## Licence
-
-The code is under the [MIT licence](LICENSE). The licences of the font and the packages are in `public/licenses/`, and the build adds those of all bundled packages.
+The code is under the [MIT licence](LICENSE).
